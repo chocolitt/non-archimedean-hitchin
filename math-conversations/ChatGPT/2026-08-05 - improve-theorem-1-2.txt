@@ -1,0 +1,2288 @@
+Improve Theorem 1.2
+===================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-08-05 02:24 EDT ──
+
+See the attached two papers for reference. Improve Theorem 1.2 of Song-Sun to show that the image of the Hitchin map *restricted to the locus of slope-semistable bundles of slope zero* is A_X.
+
+
+── ASSISTANT ──
+
+Fix an ample divisor \(H\) on \(X\). I interpret “slope-semistable” in the usual **Higgs sense**: only \(\theta\)-invariant subsheaves are tested, and \(\mu_H(E)=0\).
+
+There is one genuine extra issue in passing from Song–Sun’s theorem to the slope-zero locus. Their decomposition theorem and direct-sum lemma control the characteristic polynomial, while Chen–Ngô’s spectral correspondence supplies rank-one spectral sheaves, but neither construction controls the determinant—or even the \(H\)-degree—of their pushforwards.
+
+The following isolates that issue and gives an unconditional improvement over a large locus.
+
+## A slope-zero refinement
+
+For an irreducible spectral datum
+
+\[
+b\in A_X^r(k),
+\]
+
+let
+
+\[
+\pi_b:Y_b\longrightarrow X
+\]
+
+be the normalization of the unique irreducible component of the spectral cover dominating \(X\). Thus \(Y_b\) is a normal projective surface, finite of degree \(r\) over \(X\). Put
+
+\[
+\mathcal A_b:=\pi_{b*}\mathcal O_{Y_b},
+\qquad
+d_H(b):=c_1(\mathcal A_b)\cdot H .
+\]
+
+Define
+
+\[
+\Lambda_H(b)
+:=
+\left\{
+c_1(\mathcal L)\cdot \pi_b^*H
+\; ;\;
+\mathcal L\text{ rank-one reflexive on }Y_b
+\right\}
+\subseteq \mathbf Z
+\]
+
+and the degree obstruction
+
+\[
+\epsilon_H(b):=[d_H(b)]
+\in \mathbf Z/\Lambda_H(b).
+\]
+
+### Theorem \(1.2'\)
+
+Let \((X,H)\) be a smooth polarized projective surface.
+
+1. For every irreducible spectral datum \(b\in A_X^r(k)\),
+
+  \[
+  2\epsilon_H(b)=r\epsilon_H(b)=0.
+  \]
+
+2. If \(\epsilon_H(b)=0\), then \(b\) is the spectral datum of a slope-stable Higgs bundle \((E_b,\theta_b)\) satisfying
+
+  \[
+  \deg_H(E_b)=0.
+  \]
+
+3. In particular, \(\epsilon_H(b)=0\) whenever \(r\) is odd.
+
+4. Let
+
+  \[
+  a=\sum_{\nu=1}^N m_\nu b_\nu
+  \]
+
+  be the factorization of a spectral datum into pairwise distinct irreducible spectral data, where \(b_\nu\) has degree \(r_\nu\). If
+
+  \[
+  \epsilon_H(b_\nu)=0
+  \quad\text{for all }\nu,
+  \]
+
+  then \(a\) is the spectral datum of a slope-polystable Higgs bundle of slope zero.
+
+Consequently, if
+
+\[
+A_{X,\mathrm{odd}}^n
+:=
+\left\{
+a\in A_X^n:
+\text{every irreducible factor of }a
+\text{ has odd degree}
+\right\},
+\]
+
+then
+
+\[
+A_{X,\mathrm{odd}}^n(k)
+\subseteq
+h_X\!\left(
+\mathcal M_{X,H}^{n,\mu\text{-ps},0}(k)
+\right).
+\]
+
+More generally, the desired equality
+
+\[
+h_X\!\left(
+\mathcal M_{X,H}^{n,\mu\text{-ss},0}(k)
+\right)
+=
+A_X^n(k)
+\]
+
+follows once one proves
+
+\[
+\epsilon_H(b)=0
+\tag{\(\mathrm N_H\)}
+\]
+
+for every even-degree irreducible spectral datum \(b\) of degree at most \(n\).
+
+## Proof
+
+### 1. Degree of a spectral pushforward
+
+Let \(\mathcal L\) be a rank-one reflexive sheaf on \(Y_b\). Since \(Y_b\) is a normal surface, \(\mathcal L\) is maximal Cohen–Macaulay. Because \(X\) is regular of dimension two and \(\pi_b\) is finite, \(\pi_{b*}\mathcal L\) is maximal Cohen–Macaulay over \(X\), hence locally free. The morphism \(Y_b\to T^*X\) gives
+
+\[
+E_{\mathcal L}:=\pi_{b*}\mathcal L
+\]
+
+its natural Higgs field.
+
+The determinant–norm formula, interpreted in codimension one for a reflexive sheaf, gives
+
+\[
+\det(\pi_{b*}\mathcal L)
+\simeq
+\det(\pi_{b*}\mathcal O_{Y_b})
+\otimes
+\operatorname{Nm}_{Y_b/X}(\mathcal L).
+\]
+
+Therefore
+
+\[
+\deg_H(\pi_{b*}\mathcal L)
+=
+d_H(b)+c_1(\mathcal L)\cdot\pi_b^*H.
+\tag{1}
+\]
+
+It follows immediately that \(\epsilon_H(b)=0\) is sufficient to choose \(\mathcal L\) with
+
+\[
+c_1(\mathcal L)\cdot\pi_b^*H=-d_H(b),
+\]
+
+and then (1) gives
+
+\[
+\deg_H(E_{\mathcal L})=0.
+\]
+
+### 2. Stability for irreducible spectral data
+
+Let \(K=K(X)\) and \(L=K(Y_b)\). Since \(b\) is irreducible, \(L/K\) is a field extension of degree \(r\). At the generic point,
+
+\[
+(E_{\mathcal L})_\eta
+\]
+
+is one-dimensional as an \(L\)-vector space.
+
+A proper saturated Higgs subsheaf of \(E_{\mathcal L}\) would therefore produce a proper nonzero \(L\)-submodule of this one-dimensional \(L\)-space, which is impossible. Thus
+
+\[
+(E_{\mathcal L},\theta_{\mathcal L})
+\]
+
+is slope-stable. Notice that this argument proves Higgs stability regardless of its slope; this is exactly where the irreducibility of \(b\) is used.
+
+### 3. Relative duality and the \(2\)-torsion obstruction
+
+Let
+
+\[
+\omega_{Y_b/X}
+:=
+\mathcal Hom_X(\pi_{b*}\mathcal O_{Y_b},\mathcal O_X)
+\]
+
+be the relative dualizing sheaf. It is rank-one reflexive on \(Y_b\), and finite duality gives
+
+\[
+\pi_{b*}\omega_{Y_b/X}
+\simeq
+\mathcal A_b^\vee .
+\]
+
+Consequently,
+
+\[
+\deg_H(\pi_{b*}\omega_{Y_b/X})=-d_H(b).
+\]
+
+Applying (1) to \(\omega_{Y_b/X}\), one obtains
+
+\[
+-d_H(b)
+=
+d_H(b)+
+c_1(\omega_{Y_b/X})\cdot\pi_b^*H,
+\]
+
+hence
+
+\[
+c_1(\omega_{Y_b/X})\cdot\pi_b^*H
+=
+-2d_H(b).
+\tag{2}
+\]
+
+Thus \(2d_H(b)\in\Lambda_H(b)\), proving
+
+\[
+2\epsilon_H(b)=0.
+\]
+
+On the other hand, if
+
+\[
+\Delta_b:=\det(\mathcal A_b),
+\]
+
+then
+
+\[
+c_1(\pi_b^*\Delta_b)\cdot\pi_b^*H
+=
+r\,c_1(\Delta_b)\cdot H
+=
+r\,d_H(b).
+\tag{3}
+\]
+
+Therefore \(r\epsilon_H(b)=0\).
+
+If \(r\) is odd, equations (2) and (3), together with \(\gcd(2,r)=1\), imply
+
+\[
+\epsilon_H(b)=0.
+\]
+
+In fact, writing \(s=(r+1)/2\), there is an explicit rank-one reflexive sheaf
+
+\[
+\mathcal L_b
+:=
+\omega_{Y_b/X}^{[s]}
+\otimes
+\pi_b^*\Delta_b,
+\tag{4}
+\]
+
+where \([s]\) denotes the reflexive power. From (2) and (3),
+
+\[
+\begin{aligned}
+c_1(\mathcal L_b)\cdot\pi_b^*H
+&=
+s(-2d_H(b))+r\,d_H(b)\\
+&=
+-(r+1)d_H(b)+r\,d_H(b)\\
+&=
+-d_H(b).
+\end{aligned}
+\]
+
+Thus
+
+\[
+\deg_H(\pi_{b*}\mathcal L_b)=0,
+\]
+
+and the resulting Higgs bundle is stable.
+
+### 4. Reassembling an arbitrary spectral datum
+
+Refine Song–Sun’s multiplicity decomposition by factoring the generic characteristic polynomial into irreducible factors:
+
+\[
+a=\sum_{\nu=1}^N m_\nu b_\nu .
+\]
+
+Such a factorization of spectral data can be performed globally; recent treatments formulate this explicitly in terms of the multiplication maps on the spectral base.  [arXiv: https://arxiv.org/html/2604.03217v1, https://arxiv.org/html/2604.03217v1]
+
+Assume \(\epsilon_H(b_\nu)=0\). Choose a slope-stable degree-zero Higgs bundle
+
+\[
+(E_\nu,\theta_\nu)
+\]
+
+with spectral datum \(b_\nu\). Then
+
+\[
+(E,\theta)
+:=
+\bigoplus_{\nu=1}^N
+(E_\nu,\theta_\nu)^{\oplus m_\nu}
+\]
+
+is slope-polystable because all stable summands have slope zero. Song–Sun’s additivity lemma gives
+
+\[
+\operatorname{sd}_X(E,\theta)
+=
+\sum_{\nu=1}^N m_\nu b_\nu
+=
+a.
+\]
+
+This completes the proof.
+
+## The even-degree gap
+
+For even \(r\), relative duality only shows that \(\epsilon_H(b)\) is potentially a nonzero element of order two. Nothing in Song–Sun’s decomposition or Chen–Ngô’s Cohen–Macaulayfication construction proves that this class vanishes.
+
+The issue is already transparent for a normal double spectral cover. Suppose
+
+\[
+\pi:Y\to X,
+\qquad
+\pi_*\mathcal O_Y\simeq
+\mathcal O_X\oplus L^{-1}.
+\]
+
+For a line bundle \(M\) on \(Y\),
+
+\[
+\det(\pi_*M)
+\simeq
+\operatorname{Nm}_{Y/X}(M)\otimes L^{-1},
+\]
+
+so
+
+\[
+\deg_H(\pi_*M)=0
+\quad\Longleftrightarrow\quad
+c_1(\operatorname{Nm}_{Y/X}M)\cdot H
+=
+c_1(L)\cdot H.
+\tag{5}
+\]
+
+The existence of the spectral cover or of its Cohen–Macaulayfication does not by itself imply the norm-degree equation (5).
+
+This is also exactly the slope-control issue identified in recent work: irreducible spectral data automatically give slope-stable Higgs sheaves, but after decomposing a spectral datum the stable pieces can have different slopes, so their direct sum need not be polystable.  [arXiv: https://arxiv.org/html/2604.03217v1, https://arxiv.org/html/2604.03217v1]
+
+Accordingly, the manuscript-ready form of the desired improvement is:
+
+> **Theorem 1.2′.** Assume the norm-degree condition \((\mathrm N_H)\) for the normalized irreducible spectral covers of degree at most \(n\). Then the image of the Hitchin map restricted to slope-polystable rank-\(n\) Higgs bundles of slope zero is \(A_X^n\). The norm-degree condition is automatic for all odd-degree irreducible factors.
+
+The unconditional all-rank assertion requires proving \((\mathrm N_H)\) for the even-degree cotangent spectral covers. I do not know a cotangent-spectral counterexample, so this identifies the precise remaining lemma rather than disproving the proposed strengthening.
+
+Finally, if “slope-semistable bundles” means that the **underlying vector bundle \(E\)** must be slope-semistable, rather than Higgs semistability, the irreducibility argument above is insufficient. That stronger conclusion is presently known under additional hypotheses ensuring that the normalized spectral covers are étale; in that situation the underlying pushforward bundles can even be chosen étale-trivializable with vanishing Chern classes.  [arXiv: https://arxiv.org/html/2604.03217v1, https://arxiv.org/html/2604.03217v1]
+
+
+── USER  2   ·   2026-08-05 04:45 EDT ──
+
+Ok, it looks like one needs to construct more reflexive rank one sheaves on the spectral cover. Do so and finish the proof.
+
+
+── ASSISTANT ──
+
+The proof cannot be finished as stated: the proposed strengthening is false, already in rank \(2\). There are smooth spectral covers for which **every** rank-one reflexive sheaf has pushforward of odd degree. Thus no degree-zero Higgs bundle exists over the corresponding spectral datum.
+
+Song–Sun’s decomposition and direct-sum argument controls the spectral datum but not the determinant or degree of the resulting bundle.  Chen–Ngô’s correspondence makes the obstruction decisive: over a generically reduced spectral datum, every Higgs bundle in the fiber comes from a rank-one maximal Cohen–Macaulay sheaf on the Cohen–Macaulay spectral surface.
+
+## Counterexample
+
+### Proposition
+
+There exist a smooth polarized projective surface \((X,H)\) and an irreducible rank-two spectral datum
+
+\[
+a\in A_X^2
+\]
+
+such that every rank-two Higgs bundle \((E,\theta)\) with spectral datum \(a\) satisfies
+
+\[
+\deg_H(E)\equiv 1\pmod 2.
+\]
+
+In particular,
+
+\[
+a\notin
+h_X\!\left(
+\mathcal M_{X,H}^{2,\mu\text{-ss},0}
+\right).
+\]
+
+This holds regardless of whether “semistable” refers to Higgs semistability or semistability of the underlying vector bundle, since the fiber contains no degree-zero bundle at all.
+
+### Proof
+
+#### 1. Two anti-invariant one-forms
+
+Choose smooth projective curves \(B_1,B_2\) of genus \(2\). For \(i=1,2\), choose a quadratic differential
+
+\[
+q_i\in H^0(B_i,K_{B_i}^{\otimes2})
+\]
+
+having four simple zeros. Let
+
+\[
+f_i:C_i\longrightarrow B_i
+\]
+
+be the smooth double cover inside \(\operatorname{Tot}(K_{B_i})\) defined by
+
+\[
+z_i^2=q_i,
+\]
+
+and let \(\iota_i\) be its deck involution.
+
+The tautological section \(z_i\in H^0(C_i,f_i^*K_{B_i})\), followed by
+
+\[
+f_i^*K_{B_i}\longrightarrow K_{C_i},
+\]
+
+defines a holomorphic one-form
+
+\[
+\alpha_i\in H^0(C_i,K_{C_i})
+\]
+
+satisfying
+
+\[
+\iota_i^*\alpha_i=-\alpha_i.
+\]
+
+Near a simple zero of \(q_i\), choose a coordinate \(x\) such that
+
+\[
+q_i=x(dx)^2.
+\]
+
+Writing \(x=u^2\) on \(C_i\), one has
+
+\[
+z_i=u,\qquad f_i^*(dx)=2u\,du,
+\]
+
+and hence
+
+\[
+\alpha_i=2u^2\,du.
+\tag{1}
+\]
+
+Thus \(\alpha_i\) vanishes precisely at the four ramification points of \(f_i\), with order two.
+
+Set
+
+\[
+Y=C_1\times C_2,\qquad
+\sigma=\iota_1\times\iota_2,
+\]
+
+and define
+
+\[
+\omega=p_1^*\alpha_1+p_2^*\alpha_2
+\in H^0(Y,\Omega_Y^1).
+\]
+
+Because
+
+\[
+\Omega_Y^1\simeq p_1^*K_{C_1}\oplus p_2^*K_{C_2},
+\]
+
+the zero locus of \(\omega\) consists exactly of pairs of zeros of \(\alpha_1\) and \(\alpha_2\). These are precisely the fixed points of \(\sigma\). There are
+
+\[
+4\cdot4=16
+\]
+
+such points. Moreover,
+
+\[
+\sigma^*\omega=-\omega.
+\tag{2}
+\]
+
+#### 2. Resolve the quotient
+
+Blow up the sixteen fixed points:
+
+\[
+\rho:\widetilde Y\longrightarrow Y.
+\]
+
+The involution lifts to \(\widetilde Y\). Define
+
+\[
+X:=\widetilde Y/\langle\sigma\rangle,
+\qquad
+\pi:\widetilde Y\longrightarrow X.
+\]
+
+The surface \(X\) is smooth. Indeed, locally at a fixed point the action on \(Y\) is
+
+\[
+(u,v)\longmapsto(-u,-v).
+\]
+
+On the blow-up chart \(v=uw\), the lifted action is
+
+\[
+(u,w)\longmapsto(-u,w),
+\]
+
+and the quotient has coordinates
+
+\[
+z=u^2,\qquad w.
+\]
+
+Thus locally
+
+\[
+\mathcal O_X=k[z,w]
+\longrightarrow
+\mathcal O_{\widetilde Y}=k[u,w],
+\qquad
+z\longmapsto u^2,
+\]
+
+which is finite flat of degree two.
+
+Let \(R_1,\dots,R_{16}\) be the exceptional curves on \(\widetilde Y\), and let
+
+\[
+E_j=\pi(R_j)\subset X.
+\]
+
+Then the \(E_j\) are disjoint \((-2)\)-curves,
+
+\[
+\pi^*E_j=2R_j,
+\]
+
+and \(\pi\) is branched along
+
+\[
+B=\sum_{j=1}^{16}E_j.
+\tag{3}
+\]
+
+#### 3. The descended symmetric differential
+
+We show that \((\rho^*\omega)^2\) descends to a regular rank-one symmetric differential on \(X\).
+
+Using the local expressions (1), we may write near a fixed point
+
+\[
+\omega=2u^2\,du+2v^2\,dv.
+\]
+
+On the blow-up chart \(v=uw\),
+
+\[
+\begin{aligned}
+\rho^*\omega
+&=
+2u^2\,du+2u^2w^2\,d(uw)\\
+&=
+2u^2(1+w^3)\,du+2u^3w^2\,dw.
+\end{aligned}
+\]
+
+Since \(z=u^2\), this becomes
+
+\[
+\rho^*\omega
+=
+u\bigl((1+w^3)\,dz+2zw^2\,dw\bigr).
+\]
+
+Put
+
+\[
+\beta=(1+w^3)\,dz+2zw^2\,dw\in\Omega_X^1.
+\]
+
+Then
+
+\[
+\rho^*\omega=u\,\pi^*\beta
+\]
+
+and consequently
+
+\[
+(\rho^*\omega)^2
+=
+u^2\pi^*(\beta^2)
+=
+\pi^*(z\beta^2).
+\tag{4}
+\]
+
+Away from the ramification divisor, descent follows from (2), and equation (4) proves regular extension across the ramification divisor. We therefore obtain
+
+\[
+s\in H^0(X,\operatorname{Sym}^2\Omega_X^1)
+\]
+
+such that
+
+\[
+\pi^*s=(\rho^*\omega)^2.
+\]
+
+Locally,
+
+\[
+s=z\beta^2.
+\tag{5}
+\]
+
+Hence the corresponding trace-free rank-two spectral datum has eigenforms
+
+\[
+\pm\sqrt z\,\beta.
+\]
+
+Let
+
+\[
+a=a_s\in A_X^2
+\]
+
+denote this datum; in Hitchin coordinates it is \((0,-s)\), up to the usual sign convention.
+
+Over the open set where \(\beta\neq0\), the spectral cover is
+
+\[
+u^2=z,
+\]
+
+and the eigenform on it is \(u\beta\). Thus it is exactly
+
+\[
+\pi:\widetilde Y\longrightarrow X.
+\]
+
+The zero locus of \(\beta|_{E_j}\) is finite, so this identification holds outside a codimension-two subset. The uniqueness of Chen–Ngô’s extension across codimension two then identifies \(\widetilde Y\) with the Cohen–Macaulay spectral surface associated with \(a\).
+
+The cover is connected, so the generic quadratic polynomial is irreducible. Therefore \(a\) is an irreducible spectral datum.
+
+#### 4. A polarization producing a parity obstruction
+
+Let
+
+\[
+\bar X=Y/\langle\sigma\rangle
+\]
+
+and let
+
+\[
+\nu:X\longrightarrow\bar X
+\]
+
+be the minimal resolution. Choose an ample Cartier divisor \(A\) on \(\bar X\), and put
+
+\[
+H_0=\nu^*A.
+\]
+
+Then
+
+\[
+H_0\cdot E_j=0
+\quad\text{for every }j.
+\]
+
+Choose integers
+
+\[
+e_1=2,\qquad e_j=1\quad (2\le j\le16).
+\]
+
+Thus
+
+\[
+\sum_{j=1}^{16}e_j=17.
+\tag{6}
+\]
+
+For \(m\gg0\), the divisor
+
+\[
+H=2mH_0-\sum_{j=1}^{16}e_jE_j
+\tag{7}
+\]
+
+is ample: \(-\sum e_jE_j\) is \(\nu\)-ample, and adding a sufficiently large pullback of an ample divisor makes it ample on \(X\).
+
+Pulling (7) back to \(\widetilde Y\) gives
+
+\[
+\begin{aligned}
+\pi^*H
+&=
+2m\pi^*H_0-\sum_j e_j\pi^*E_j\\
+&=
+2m\pi^*H_0-2\sum_j e_jR_j\\
+&=
+2\left(m\pi^*H_0-\sum_j e_jR_j\right).
+\end{aligned}
+\tag{8}
+\]
+
+Therefore
+
+\[
+D\cdot\pi^*H\in2\mathbf Z
+\tag{9}
+\]
+
+for every divisor \(D\) on \(\widetilde Y\).
+
+Since \(\pi\) is a flat double cover, there is a line bundle \(\mathcal L\) on \(X\) such that
+
+\[
+\pi_*\mathcal O_{\widetilde Y}
+\simeq
+\mathcal O_X\oplus\mathcal L^{-1},
+\qquad
+\mathcal L^{\otimes2}\simeq\mathcal O_X(B).
+\tag{10}
+\]
+
+Using \(E_j^2=-2\), the disjointness of the \(E_j\), and \(H_0\cdot E_j=0\), we obtain
+
+\[
+B\cdot H
+=
+\sum_j E_j\cdot H
+=
+2\sum_j e_j
+=
+34.
+\]
+
+It follows from (10) that
+
+\[
+c_1(\mathcal L)\cdot H
+=
+\frac12B\cdot H
+=
+17.
+\tag{11}
+\]
+
+#### 5. Every spectral sheaf gives odd degree
+
+Let \((E,\theta)\) be any Higgs bundle with spectral datum \(a\). By the Chen–Ngô spectral correspondence, it arises from a rank-one maximal Cohen–Macaulay sheaf \(\mathcal M\) on \(\widetilde Y\).
+
+But \(\widetilde Y\) is smooth. Hence every maximal Cohen–Macaulay sheaf on \(\widetilde Y\) is locally free, and every rank-one one is a line bundle. Thus
+
+\[
+\mathcal M\simeq\mathcal O_{\widetilde Y}(D)
+\]
+
+for some divisor \(D\).
+
+The determinant–norm formula gives
+
+\[
+\det(\pi_*\mathcal M)
+\simeq
+\operatorname{Nm}_\pi(\mathcal M)\otimes\mathcal L^{-1}.
+\]
+
+Consequently,
+
+\[
+\begin{aligned}
+\deg_H(E)
+&=
+c_1(\pi_*\mathcal M)\cdot H\\
+&=
+c_1(\mathcal M)\cdot\pi^*H
+-
+c_1(\mathcal L)\cdot H\\
+&=
+D\cdot\pi^*H-17.
+\end{aligned}
+\tag{12}
+\]
+
+By (9), the first term is even. Therefore
+
+\[
+\deg_H(E)\equiv1\pmod2.
+\]
+
+In particular, \(\deg_H(E)\neq0\) for every Higgs bundle in the fiber over \(a\). This proves the proposition.
+
+## Why additional reflexive sheaves cannot repair it
+
+This example deliberately makes the spectral cover smooth. Hence
+
+\[
+\{\text{rank-one reflexive sheaves on }\widetilde Y\}
+=
+\operatorname{Pic}(\widetilde Y).
+\]
+
+There are no non-locally-free reflexive sheaves to add. Zero-dimensional modifications are not maximal Cohen–Macaulay on a smooth surface and therefore do not push forward to vector bundles.
+
+The obstruction is the parity class
+
+\[
+[c_1(\mathcal L)\cdot H]
+=
+[17]
+\in
+\mathbf Z/2\mathbf Z.
+\]
+
+Tensoring by pullbacks of line bundles from \(X\) changes the degree by multiples of \(2\), and arbitrary line bundles on \(\widetilde Y\) also change it by even integers because \(\pi^*H\) is divisible by two.
+
+## The correct replacement
+
+For an irreducible spectral datum \(b\) with normal Cohen–Macaulay spectral surface
+
+\[
+\pi_b:Y_b\longrightarrow X,
+\]
+
+define
+
+\[
+d_H(b)
+=
+c_1(\pi_{b*}\mathcal O_{Y_b})\cdot H
+\]
+
+and the norm-degree lattice
+
+\[
+\Gamma_H(Y_b/X)
+=
+\left\{
+D\cdot\pi_b^*H:
+D\in\operatorname{Cl}(Y_b)
+\right\}
+\subseteq\mathbf Z.
+\]
+
+For a rank-one reflexive sheaf \(\mathcal O_{Y_b}(D)\),
+
+\[
+\deg_H\pi_{b*}\mathcal O_{Y_b}(D)
+=
+d_H(b)+D\cdot\pi_b^*H.
+\tag{13}
+\]
+
+Thus an irreducible datum \(b\) has a degree-zero spectral realization precisely when
+
+\[
+-d_H(b)\in\Gamma_H(Y_b/X).
+\tag{14}
+\]
+
+In the counterexample,
+
+\[
+d_H(a)=-17,
+\qquad
+\Gamma_H(\widetilde Y/X)\subseteq2\mathbf Z,
+\]
+
+so (14) fails.
+
+There is still a useful unconditional positive result for odd-degree irreducible covers. If \(r=\deg\pi_b\) is odd and
+
+\[
+\Delta_b=\det(\pi_{b*}\mathcal O_{Y_b}),
+\]
+
+then
+
+\[
+\mathcal F_b
+=
+\omega_{Y_b/X}^{[(r+1)/2]}
+\otimes
+\pi_b^*\Delta_b
+\]
+
+is rank-one reflexive and satisfies
+
+\[
+\deg_H(\pi_{b*}\mathcal F_b)=0.
+\]
+
+Indeed, finite duality gives
+
+\[
+c_1(\omega_{Y_b/X})\cdot\pi_b^*H=-2d_H(b),
+\]
+
+while
+
+\[
+c_1(\pi_b^*\Delta_b)\cdot\pi_b^*H=r\,d_H(b),
+\]
+
+and hence
+
+\[
+\frac{r+1}{2}(-2d_H(b))+r\,d_H(b)=-d_H(b).
+\]
+
+Song–Sun’s decomposition and direct-sum lemma then show that any datum whose irreducible factors all satisfy (14)—in particular, any datum all of whose irreducible factors have odd degree—has a slope-polystable degree-zero realization.
+
+Therefore Theorem 1.2 cannot be strengthened to all slope-zero semistable Higgs bundles without an additional norm-degree hypothesis. The even-degree obstruction is genuine, not merely a shortage of reflexive rank-one sheaves.
+
+
+── USER  3   ·   2026-08-05 08:55 EDT ──
+
+Aha. What if one is allowed to blow up the surface or change the polarization?
+
+
+── ASSISTANT ──
+
+Yes. **A single point blow-up, together with a suitable polarization on the blow-up, removes the degree obstruction completely.** In fact, for fixed rank \(n\), one can choose the blow-up and the polarization once and for all, independently of the spectral datum.
+
+Merely changing the polarization on the original surface does not give such a uniform result.
+
+Throughout, semistability means slope-semistability of the **Higgs bundle**, i.e. only Higgs-invariant subsheaves are tested.
+
+## Birational slope-zero theorem
+
+Let \((X,H)\) be a smooth polarized projective surface, and fix \(n\geq 1\). Blow up one point:
+\[
+f:\widetilde X=\operatorname{Bl}_pX\longrightarrow X,
+\]
+and let \(R\subset \widetilde X\) be the exceptional curve.
+
+Set
+\[
+N_n=\operatorname{lcm}(1,2,\ldots,n).
+\]
+Choose a sufficiently large positive multiple \(M\) of \(N_n\) such that
+\[
+\widetilde H:=M f^*H-R
+\]
+is ample. Such an \(M\) exists by the usual ampleness criterion for a point blow-up.
+
+Then
+\[
+\operatorname{sd}_{\widetilde X}\!\left(
+\mathcal M_{\widetilde X,\widetilde H}^{n,\mu\text{-ps},0}(k)
+\right)
+=
+A_{\widetilde X}^n(k).
+\tag{1}
+\]
+In particular, the same holds with “polystable” replaced by “semistable.”
+
+By Song–Sun’s birational invariance,
+\[
+A_X^n\xrightarrow{\sim}A_{\widetilde X}^n,
+\]
+so every spectral datum on \(X\), transported to the blow-up, is realized by a slope-zero polystable Higgs bundle on \((\widetilde X,\widetilde H)\). Song–Sun prove precisely that the spectral-data space is invariant under proper birational morphisms between smooth varieties. fileciteturn0file0
+
+## Proof
+
+### 1. Decompose the generic spectral cycle into irreducible factors
+
+Let
+\[
+a\in A_X^n(k),
+\qquad
+K=k(X),
+\]
+and write the generic spectral cycle as
+\[
+a_\eta=\sum_{\alpha=1}^s m_\alpha[\xi_\alpha],
+\tag{2}
+\]
+where the \(\xi_\alpha\) are distinct closed points of the \(K\)-vector space
+\[
+T^*_{X,\eta},
+\]
+and
+\[
+r_\alpha=[\kappa(\xi_\alpha):K].
+\]
+Thus
+\[
+\sum_{\alpha=1}^s m_\alpha r_\alpha=n.
+\tag{3}
+\]
+
+For each \(\alpha\), take the reduced closure of \(\xi_\alpha\) in the spectral scheme associated with \(a\), and let
+\[
+\nu_\alpha:Y_\alpha\longrightarrow Z_\alpha
+\]
+be its normalization. The composite
+\[
+\pi_\alpha:Y_\alpha\longrightarrow X
+\]
+is finite of degree \(r_\alpha\).
+
+Since \(Y_\alpha\) is a normal surface, it is Cohen–Macaulay. Since \(X\) is regular of dimension two, the finite \(\mathcal O_X\)-module
+\[
+E_\alpha:=(\pi_\alpha)_*\mathcal O_{Y_\alpha}
+\]
+is maximal Cohen–Macaulay and therefore locally free. The map
+\[
+Y_\alpha\longrightarrow T^*X
+\]
+gives \(E_\alpha\) a Higgs field \(\theta_\alpha\). This is the same spectral-module mechanism underlying Chen–Ngô’s description of Hitchin fibers by generic-rank-one Cohen–Macaulay sheaves on finite spectral surfaces. fileciteturn0file1
+
+Let
+\[
+b_\alpha=\operatorname{sd}_X(E_\alpha,\theta_\alpha).
+\]
+Generically \(b_\alpha\) is the irreducible cycle \([\xi_\alpha]\). Hence
+\[
+a=\sum_{\alpha=1}^s m_\alpha b_\alpha.
+\tag{4}
+\]
+Indeed, the two sides agree at the generic point, and spectral data embed in the ordinary Hitchin base, so equality at the generic point implies equality globally.
+
+### 2. Each irreducible factor is stable for every polarization
+
+At the generic point,
+\[
+(E_\alpha)_\eta\simeq \kappa(\xi_\alpha)
+\]
+as a \(K\)-vector space, and the generic Higgs algebra acts through the field
+\[
+L_\alpha:=\kappa(\xi_\alpha).
+\]
+Thus \((E_\alpha)_\eta\) is one-dimensional as an \(L_\alpha\)-vector space.
+
+Suppose \(F\subset E_\alpha\) is a saturated Higgs-invariant subsheaf with
+\[
+0<\operatorname{rk}F<r_\alpha.
+\]
+Then \(F_\eta\) is a nonzero proper \(L_\alpha\)-subspace of the one-dimensional \(L_\alpha\)-space \((E_\alpha)_\eta\), which is impossible. Therefore
+\[
+(E_\alpha,\theta_\alpha)
+\]
+is Higgs slope-stable for every polarization, irrespective of its degree.
+
+This polarization-independence is what permits the exceptional-divisor correction below.
+
+### 3. Pull back to the blow-up
+
+Transport \(b_\alpha\) to \(\widetilde X\) using the natural map induced by
+\[
+f^*\Omega_X^1\longrightarrow\Omega_{\widetilde X}^1.
+\]
+Equivalently, pull back the Higgs bundle:
+\[
+(f^*E_\alpha,f^*\theta_\alpha).
+\]
+Its generic Higgs representation is unchanged, so it is again stable for every polarization on \(\widetilde X\).
+
+Put
+\[
+d_\alpha=c_1(E_\alpha)\cdot H\in\mathbf Z.
+\tag{5}
+\]
+Because \(r_\alpha\leq n\) and \(M\) is divisible by every integer from \(1\) to \(n\),
+\[
+q_\alpha:=-\frac{M d_\alpha}{r_\alpha}
+\tag{6}
+\]
+is an integer.
+
+Define
+\[
+(\widetilde E_\alpha,\widetilde\theta_\alpha)
+:=
+\left(
+f^*E_\alpha\otimes\mathcal O_{\widetilde X}(q_\alpha R),
+\,
+f^*\theta_\alpha\otimes 1
+\right).
+\tag{7}
+\]
+
+Tensoring by a line bundle does not change the spectral datum, because
+\[
+\operatorname{End}\bigl(f^*E_\alpha\otimes\mathcal O(q_\alpha R)\bigr)
+\simeq
+\operatorname{End}(f^*E_\alpha).
+\]
+It also does not affect the generic irreducibility argument, so \((\widetilde E_\alpha,\widetilde\theta_\alpha)\) remains Higgs stable.
+
+### 4. Exceptional twisting makes the degree zero
+
+The relevant intersection identities are
+\[
+R^2=-1,
+\qquad
+f^*D\cdot R=0
+\]
+for every divisor \(D\) on \(X\). In particular,
+\[
+R\cdot\widetilde H
+=
+R\cdot(Mf^*H-R)
+=
+1.
+\tag{8}
+\]
+
+Now
+\[
+c_1(\widetilde E_\alpha)
+=
+f^*c_1(E_\alpha)+r_\alpha q_\alpha R.
+\]
+Therefore
+\[
+\begin{aligned}
+\deg_{\widetilde H}(\widetilde E_\alpha)
+&=
+\bigl(f^*c_1(E_\alpha)+r_\alpha q_\alpha R\bigr)
+\cdot(Mf^*H-R)\\
+&=
+M\,c_1(E_\alpha)\cdot H+r_\alpha q_\alpha\\
+&=
+M d_\alpha-
+r_\alpha\frac{M d_\alpha}{r_\alpha}\\
+&=0.
+\end{aligned}
+\tag{9}
+\]
+
+Thus every irreducible factor has acquired slope zero while remaining stable.
+
+### 5. Reassemble the datum
+
+Set
+\[
+(\widetilde E,\widetilde\theta)
+=
+\bigoplus_{\alpha=1}^s
+(\widetilde E_\alpha,\widetilde\theta_\alpha)^{\oplus m_\alpha}.
+\tag{10}
+\]
+Every stable summand has \(\widetilde H\)-slope zero, so this Higgs bundle is \(\widetilde H\)-polystable of slope zero.
+
+Additivity of spectral data under direct sums, used centrally by Song–Sun, gives
+\[
+\operatorname{sd}_{\widetilde X}(\widetilde E,\widetilde\theta)
+=
+\sum_{\alpha=1}^s
+m_\alpha f^\natural b_\alpha
+=
+f^\natural a.
+\tag{11}
+\]
+Since
+\[
+f^\natural:A_X^n\longrightarrow A_{\widetilde X}^n
+\]
+is an isomorphism, this proves (1). fileciteturn0file0
+
+## Why the blow-up works
+
+The mechanism is particularly clean:
+\[
+\deg_{\widetilde H}\mathcal O_{\widetilde X}(R)
+=
+R\cdot\widetilde H
+=
+1.
+\]
+Consequently, tensoring a rank-\(r\) bundle by \(\mathcal O(R)\) changes its degree by exactly \(r\).
+
+On the other hand, pulling back from \(X\) multiplies the old \(H\)-degree by \(M\):
+\[
+\deg_{\widetilde H}(f^*E)=M\deg_H(E).
+\]
+Choosing \(M\) divisible by \(r\) makes this pulled-back degree divisible by \(r\), after which an exceptional twist cancels it exactly.
+
+Thus the blow-up supplies a line bundle of degree \(1\), while the coefficient \(M\) clears all rank denominators.
+
+## Changing only the polarization on \(X\)
+
+Changing the polarization on the original surface can sometimes remove the obstruction, but not uniformly.
+
+For a stable irreducible factor \((E_\alpha,\theta_\alpha)\) of rank \(r_\alpha\), tensoring by a line bundle \(L_\alpha\) gives
+\[
+\deg_{H'}(E_\alpha\otimes L_\alpha)
+=
+c_1(E_\alpha)\cdot H'
++
+r_\alpha\,c_1(L_\alpha)\cdot H'.
+\tag{12}
+\]
+Thus, for a prescribed ample class \(H'\), this elementary correction works precisely when
+\[
+-c_1(E_\alpha)\cdot H'
+\in
+r_\alpha
+\left\{
+c_1(L)\cdot H':L\in\operatorname{Pic}(X)
+\right\}.
+\tag{13}
+\]
+Allowing all rank-one spectral sheaves replaces the group on the right by the larger norm-degree lattice of the spectral cover, but the same arithmetic issue remains.
+
+There need not be an ample class satisfying the required conditions for all factors. For example, if
+\[
+\operatorname{NS}(X)=\mathbf Z[A]
+\]
+and
+\[
+c_1(E_\alpha)\equiv qA
+\pmod{r_\alpha\operatorname{NS}(X)}
+\]
+with \(q\not\equiv0\pmod{r_\alpha}\), then every polarization is numerically a positive multiple of \(A\). No line-bundle twist can make the first Chern class numerically zero, and hence no change of polarization can force degree zero for that factor.
+
+So the conclusions are:
+
+\[
+\boxed{\text{Changing the polarization on }X\text{ may help, but is not uniformly sufficient.}}
+\]
+
+\[
+\boxed{\text{One point blow-up plus a suitable fixed polarization is always sufficient.}}
+\]
+
+The result is genuinely birational: it does not descend to the original surface in general. The correcting line bundles \(\mathcal O_{\widetilde X}(q_\alpha R)\) are exceptional. For negative \(q_\alpha\), their pushforwards involve powers of the ideal of the blown-up point and are generally not locally free; for positive \(q_\alpha\), the exceptional numerical correction disappears after descent. Thus birational invariance of \(A_X\) does not imply birational invariance of the slope-zero Higgs moduli problem.
+
+Finally, this argument proves Higgs slope-polystability. It does not show that the underlying vector bundles \(\widetilde E_\alpha\) are slope-semistable after forgetting the Higgs fields.
+
+
+── USER  4   ·   2026-08-05 09:43 EDT ──
+
+I’m a bit confused about this. Shouldn’t these Higgs bundles correspond to local systems, by NAHT? But \pi_1 is a birational invariant, so they should hence descend, right?
+
+
+── ASSISTANT ──
+
+Yes—**your descent argument is correct for Higgs bundles lying in the nonabelian-Hodge locus**. The missing point is that slope-polystability of slope zero is not enough to invoke nonabelian Hodge theory.
+
+Assume \(X\) is defined over \(\mathbf C\).
+
+## The extra hypotheses in NAHT
+
+The Corlette–Simpson correspondence is
+
+\[
+\left\{
+\begin{array}{c}
+\text{semisimple complex}\\
+\text{local systems on }X
+\end{array}
+\right\}
+\;\longleftrightarrow\;
+\left\{
+\begin{array}{c}
+\text{polystable Higgs bundles }(E,\theta)\\
+c_1(E)=c_2(E)=0\text{ in rational cohomology}
+\end{array}
+\right\}.
+\tag{1}
+\]
+
+It is not a correspondence with all polystable Higgs bundles satisfying merely
+
+\[
+\mu_H(E)=0.
+\]
+
+Indeed,
+
+\[
+\mu_H(E)=0
+\quad\Longleftrightarrow\quad
+c_1(E)\cdot H=0,
+\tag{2}
+\]
+
+which only kills one numerical component of \(c_1(E)\). It neither implies \(c_1(E)=0\) as a cohomology class nor imposes the necessary condition on \(c_2(E)\). :chatgpt-content-reference{index="0"}
+
+Thus the sentence in Chen–Ngô recalling the Simpson correspondence should be understood with the standard vanishing-Chern-class hypotheses. fileciteturn0file1
+
+Differential-geometrically, slope-zero polystability produces a Hermitian–Yang–Mills–Higgs metric satisfying an equation of the form
+
+\[
+\sqrt{-1}\Lambda_H
+\bigl(F_h+[\theta,\theta^{*h}]\bigr)=0.
+\]
+
+This says only that the relevant curvature has zero contraction with \(H\). It does not say that the corresponding Hitchin–Simpson connection is flat. Flatness is obtained only after the additional Chern-class/Bogomolov-equality condition.
+
+## What the exceptional twist does
+
+Recall the construction on the blow-up
+
+\[
+f:\widetilde X=\operatorname{Bl}_pX\longrightarrow X,
+\qquad R=f^{-1}(p),
+\]
+
+with
+
+\[
+\widetilde H=Mf^*H-R.
+\]
+
+For an irreducible spectral factor of rank \(r_\alpha\), we used
+
+\[
+(\widetilde E_\alpha,\widetilde\theta_\alpha)
+=
+\left(
+f^*E_\alpha\otimes
+\mathcal O_{\widetilde X}(q_\alpha R),
+\,f^*\theta_\alpha
+\right),
+\qquad
+q_\alpha=-\frac{M\,c_1(E_\alpha)\cdot H}{r_\alpha}.
+\tag{3}
+\]
+
+This gives
+
+\[
+c_1(\widetilde E_\alpha)\cdot\widetilde H=0,
+\]
+
+but
+
+\[
+c_1(\widetilde E_\alpha)
+=
+f^*c_1(E_\alpha)+r_\alpha q_\alpha[R].
+\tag{4}
+\]
+
+Since
+
+\[
+H^2(\widetilde X,\mathbf Q)
+=
+f^*H^2(X,\mathbf Q)\oplus\mathbf Q[R],
+\tag{5}
+\]
+
+the exceptional term in (4) is nonzero whenever \(q_\alpha\neq0\). Consequently, the very twist that corrects the slope normally prevents the bundle from belonging to the nonabelian-Hodge locus.
+
+There is an even more transparent test. Restrict the Higgs bundle to the exceptional curve \(R\simeq\mathbf P^1\). Since \(f|_R\) is constant,
+
+\[
+f^*E_\alpha|_R\simeq
+\mathcal O_R^{\oplus r_\alpha},
+\]
+
+while
+
+\[
+\mathcal O_{\widetilde X}(R)|_R
+\simeq \mathcal O_{\mathbf P^1}(-1).
+\]
+
+Therefore
+
+\[
+\widetilde E_\alpha|_R
+\simeq
+\mathcal O_{\mathbf P^1}(-q_\alpha)^{\oplus r_\alpha},
+\qquad
+\widetilde\theta_\alpha|_R=0
+\tag{6}
+\]
+
+as a Higgs bundle on \(R\).
+
+On the other hand, if \((\widetilde E_\alpha,\widetilde\theta_\alpha)\) came from a local system, its pullback to the simply connected curve \(R\) would correspond to the trivial local system. Functoriality of nonabelian Hodge theory would therefore force
+
+\[
+(\widetilde E_\alpha,\widetilde\theta_\alpha)|_R
+\simeq
+(\mathcal O_R^{\oplus r_\alpha},0).
+\tag{7}
+\]
+
+Comparing (6) and (7) shows immediately that
+
+\[
+q_\alpha=0
+\tag{8}
+\]
+
+is necessary for the exceptional twist to lie in the nonabelian-Hodge locus. The functoriality statement, including the triviality conclusion for maps inducing the trivial map on fundamental groups, is standard in the Corlette–Simpson correspondence. :chatgpt-content-reference{index="2"}
+
+Even when \(q_\alpha=0\), one still needs
+
+\[
+c_1(E_\alpha)=c_2(E_\alpha)=0.
+\]
+
+The spectral construction does not provide these vanishings automatically.
+
+## If it is a NAHT Higgs bundle, then it really does descend
+
+Now suppose that
+
+\[
+(\widetilde E,\widetilde\theta)
+\]
+
+is polystable on \(\widetilde X\) and has vanishing rational Chern classes. Let
+
+\[
+\rho_{\widetilde X}:
+\pi_1(\widetilde X)\longrightarrow \operatorname{GL}_n(\mathbf C)
+\]
+
+be its corresponding semisimple representation.
+
+For a blow-up of a smooth complex projective surface,
+
+\[
+f_*:\pi_1(\widetilde X)\xrightarrow{\sim}\pi_1(X)
+\tag{9}
+\]
+
+is an isomorphism. Hence there is a unique representation
+
+\[
+\rho_X:\pi_1(X)\longrightarrow\operatorname{GL}_n(\mathbf C)
+\]
+
+such that
+
+\[
+\rho_{\widetilde X}=\rho_X\circ f_*.
+\]
+
+Let \((E,\theta)\) be the polystable Higgs bundle on \(X\) corresponding to \(\rho_X\). Functoriality of the nonabelian Hodge correspondence then gives
+
+\[
+(\widetilde E,\widetilde\theta)
+\simeq
+f^*(E,\theta).
+\tag{10}
+\]
+
+So, in this setting, one obtains an equivalence
+
+\[
+f^*:
+\operatorname{Higgs}^{\mathrm{NAH}}(X)
+\xrightarrow{\sim}
+\operatorname{Higgs}^{\mathrm{NAH}}(\widetilde X).
+\tag{11}
+\]
+
+This is precisely the conclusion suggested by your \(\pi_1\)-argument. :chatgpt-content-reference{index="3"}
+
+Combining (11) with Song–Sun’s birational identification
+
+\[
+f^\natural:A_X^n\xrightarrow{\sim}A_{\widetilde X}^n
+\]
+
+gives
+
+\[
+f^\natural\!\left(
+\operatorname{Im}
+\bigl(
+\operatorname{sd}_X|
+_{\operatorname{Higgs}^{\mathrm{NAH}}(X)}
+\bigr)
+\right)
+=
+\operatorname{Im}
+\bigl(
+\operatorname{sd}_{\widetilde X}|
+_{\operatorname{Higgs}^{\mathrm{NAH}}(\widetilde X)}
+\bigr).
+\tag{12}
+\]
+
+Song–Sun prove the birational invariance of the spectral-data space \(A_X\); they do not assert birational invariance of the larger polarization-dependent slope-zero moduli problem. fileciteturn0file0
+
+## The resolution of the apparent contradiction
+
+There are therefore two quite different loci:
+
+\[
+\mathcal M^{\mu\text{-ps},0}_{X,H}
+=
+\left\{
+(E,\theta):
+\text{Higgs-polystable and }c_1(E)\cdot H=0
+\right\},
+\]
+
+and
+
+\[
+\mathcal M^{\mathrm{NAH}}_X
+=
+\left\{
+(E,\theta):
+\text{Higgs-polystable and }
+c_1(E)=c_2(E)=0
+\right\}.
+\]
+
+The second is contained in the first, but the inclusion is generally very far from equality.
+
+The blow-up argument enlarges what can be realized in the **first** locus: the exceptional divisor allows us to replace a nonzero degree by a nonzero primitive Chern class orthogonal to the new polarization. Such a bundle is slope zero but nonflat.
+
+For the **second** locus, your reasoning applies:
+
+\[
+\boxed{
+\text{blowing up cannot produce new nonabelian-Hodge spectral data.}
+}
+\]
+
+Every NAHT Higgs bundle on the blow-up descends, and changing the polarization does not help either: polarization can change the numerical equation \(c_1(E)\cdot H=0\), but it cannot make nonvanishing rational Chern classes vanish. Thus the blow-up construction bypasses the degree obstruction precisely by leaving the local-system locus.
+
+
+── USER  5   ·   2026-08-05 10:03 EDT ──
+
+So this argument shows one cannot in fact realize every point on A_X by a polystable Higgs bundle with vanishing Chern classes?
+
+
+── ASSISTANT ──
+
+**Yes, in general—but that conclusion uses the fiberwise parity obstruction, not merely the blow-up argument.**
+
+Let
+\[
+A^{n,\mathrm{NAH}}_X
+:=
+\operatorname{Im}\!\left(
+\operatorname{sd}_X:
+\mathcal M^{n,\mathrm{poly}}_{\mathrm{Dol}}
+(X;c_i=0)
+\longrightarrow A_X^n
+\right),
+\]
+where \(c_i=0\) means vanishing rational Chern classes. Over \(\mathbf C\), this is the Hitchin image of the semisimple-local-system locus.
+
+Song–Sun prove
+\[
+\operatorname{Im}\!\left(\operatorname{sd}_X:\mathcal M_X^n\to A_X^n\right)
+=A_X^n
+\]
+for the **full stack of Higgs bundles**. Their theorem does not fix the Hilbert polynomial, impose semistability, or require vanishing Chern classes; indeed, they explicitly distinguish their stack-theoretic theorem from the corresponding question for a moduli space with fixed Hilbert polynomial. fileciteturn0file0
+
+## What the blow-up argument alone says
+
+The exceptional twisting construction
+\[
+f^*E\otimes\mathcal O_{\widetilde X}(qR)
+\]
+shows that every spectral datum can be represented after blowing up by a Higgs-polystable bundle of slope zero for a suitable polarization. But when \(q\neq0\),
+\[
+c_1\!\left(f^*E\otimes\mathcal O(qR)\right)
+=
+f^*c_1(E)+rq[R]
+\neq0.
+\]
+Thus that particular construction does not land in the nonabelian-Hodge locus.
+
+By itself, this does **not** exclude the possibility that some entirely different Higgs bundle over the same spectral datum might have \(c_1=c_2=0\).
+
+## The parity example excludes every object in the fiber
+
+For the rank-two spectral datum \(a\) constructed above, the Cohen–Macaulay spectral surface
+\[
+\pi:Y_a\longrightarrow X
+\]
+is smooth and connected. Chen–Ngô’s spectral correspondence identifies the entire Hitchin fiber over such a generically reduced datum with rank-one maximal Cohen–Macaulay sheaves on \(Y_a\). Because \(Y_a\) is smooth, those are precisely line bundles on \(Y_a\). fileciteturn0file1
+
+Write the double cover as
+\[
+\pi_*\mathcal O_{Y_a}
+\simeq
+\mathcal O_X\oplus\mathscr L^{-1}.
+\]
+For every line bundle \(M\in\operatorname{Pic}(Y_a)\),
+\[
+\det(\pi_*M)
+\simeq
+\operatorname{Nm}_\pi(M)\otimes\mathscr L^{-1},
+\]
+and hence
+\[
+c_1(\pi_*M)\cdot H
+=
+c_1(M)\cdot\pi^*H-c_1(\mathscr L)\cdot H.
+\tag{1}
+\]
+
+The construction arranged that
+\[
+\pi^*H=2D
+\]
+for an integral divisor \(D\) on \(Y_a\), while
+\[
+c_1(\mathscr L)\cdot H=17.
+\]
+Consequently,
+\[
+c_1(M)\cdot\pi^*H\in2\mathbf Z
+\]
+and equation (1) gives
+\[
+c_1(\pi_*M)\cdot H\equiv1\pmod2
+\tag{2}
+\]
+for every \(M\in\operatorname{Pic}(Y_a)\).
+
+Thus every Higgs bundle \((E,\theta)\) in the fiber over \(a\) satisfies
+\[
+c_1(E)\cdot H\neq0.
+\]
+In particular,
+\[
+c_1(E)\neq0
+\quad\text{in }H^2(X,\mathbf Q).
+\]
+There is therefore no need even to examine \(c_2\): no object in the fiber has vanishing first Chern class.
+
+Hence
+\[
+a\notin A_X^{2,\mathrm{NAH}},
+\]
+and for this surface,
+\[
+\boxed{
+A_X^{2,\mathrm{NAH}}\subsetneq A_X^2.
+}
+\]
+
+This is stronger than failure of slope-zero semistable realization for the original polarization: the point \(a\) cannot be realized by **any** Higgs bundle with vanishing rational Chern classes, polystable or otherwise.
+
+## Birational interpretation
+
+Once this nonrealizability is established, blowing up cannot repair it inside the nonabelian-Hodge locus. Under
+\[
+A_X^n\simeq A_{\widetilde X}^n,
+\]
+the corresponding spectral datum on \(\widetilde X\) still has no vanishing-Chern-class realization. Otherwise it would correspond to a semisimple local system on \(\widetilde X\); since
+\[
+\pi_1(\widetilde X)\simeq\pi_1(X),
+\]
+that local system would descend to \(X\), contradicting the obstruction above.
+
+The slope-zero bundle produced by exceptional twisting therefore lies in
+\[
+\mathcal M_{\widetilde X,\widetilde H}^{\mu\text{-poly},0}
+\setminus
+\mathcal M_{\widetilde X}^{\mathrm{NAH}}.
+\]
+
+## Not every surface has strict inclusion
+
+The conclusion is that the proposed equality fails **in general**, not that it fails for every surface. For example, on an abelian surface, every spectral datum is constant and can be represented by a diagonal Higgs field on
+\[
+\mathcal O_X^{\oplus n}.
+\]
+That Higgs bundle is a direct sum of Higgs line bundles, hence polystable, and all its Chern classes vanish. Thus for an abelian surface one does have
+\[
+A_X^{n,\mathrm{NAH}}=A_X^n.
+\]
+
+So the accurate conclusion is
+\[
+\boxed{
+\text{Song–Sun surjectivity does not persist after imposing }c_i(E)=0;
+\text{ there are explicit surfaces where the NAH image is proper.}
+}
+\]
+
+Moreover, the parity example detects only the first-Chern-class obstruction. Even when the norm equation needed to kill \(c_1\) is solvable, Grothendieck–Riemann–Roch imposes an additional condition on \(c_2(\pi_*M)\), so the vanishing-Chern-class problem is substantially more restrictive than the slope-zero problem.
+
+
+── USER  6   ·   2026-08-05 10:16 EDT ──
+
+Is there a good characterization of the subset of the Hitchin base realizable by polystable Higgs bundles with vanishing Chern classes?
+
+
+── ASSISTANT ──
+
+Yes. There is a clean **spectral characterization on the generically reduced locus**, and it is probably the most useful general answer. Globally, the subset is usually called the **Dolbeault spectral base**.
+
+Assume that \(X\) is a connected smooth complex projective surface, and that “vanishing Chern classes” means vanishing in rational cohomology. Define
+\[
+A^{n}_{X,\mathrm{Dol}}
+:=
+\operatorname{sd}_{X}\!\left(M^{n}_{X,\mathrm{Dol}}\right)
+\subseteq A_X^n,
+\]
+where \(M^{n}_{X,\mathrm{Dol}}\) is the moduli space of rank-\(n\) Higgs-polystable bundles satisfying
+\[
+c_1(E)=c_2(E)=0.
+\]
+Current literature calls this the Dolbeault spectral base. It is a closed, weighted-\(\mathbf C^\times\)-invariant subset of \(A_X^n\), because the restricted Hitchin morphism is proper. :chatgpt-content-reference{index="0"}
+
+Song–Sun’s theorem identifies the image of the **full Higgs stack** with \(A_X^n\); it does not identify \(A^{n}_{X,\mathrm{Dol}}\). Indeed, they explicitly isolate the fixed-Hilbert-polynomial problem as a separate question. fileciteturn2file0
+
+## 1. Exact characterization on the generically reduced locus
+
+Let
+\[
+a\in A_X^{n,\heartsuit}
+\]
+be a spectral datum that is generically multiplicity-free, and let
+\[
+\pi_a:Y_a=X_a^{\mathrm{CM}}\longrightarrow X
+\]
+be its finite flat Cohen–Macaulay spectral surface.
+
+Chen–Ngô identify the entire Hitchin fiber over \(a\) with generic-rank-one maximal Cohen–Macaulay sheaves on \(Y_a\). More precisely,
+\[
+\operatorname{sd}_X^{-1}(a)
+\simeq
+\operatorname{MCM}_1(Y_a).
+\]
+For \(\mathcal F\in\operatorname{MCM}_1(Y_a)\), the corresponding Higgs bundle is
+\[
+E_{\mathcal F}:=\pi_{a*}\mathcal F
+\]
+with the spectral Higgs field. fileciteturn2file1
+
+Define
+\[
+\Delta_a:
+\operatorname{MCM}_1(Y_a)
+\longrightarrow
+\operatorname{Pic}(X)\times\mathbf Z,
+\qquad
+\mathcal F\longmapsto
+\left(
+\det\pi_{a*}\mathcal F,\,
+\chi(Y_a,\mathcal F)
+\right).
+\]
+
+Then the desired subset is characterized as follows.
+
+### Proposition
+
+For \(a\in A_X^{n,\heartsuit}\),
+\[
+a\in A^{n}_{X,\mathrm{Dol}}
+\]
+if and only if there exists a generic-rank-one maximal Cohen–Macaulay sheaf \(\mathcal F\) on \(Y_a\) such that
+
+\[
+\pi_{a*}\mathcal F
+\quad\text{is Higgs-polystable},
+\tag{P}
+\]
+\[
+\det(\pi_{a*}\mathcal F)\in\operatorname{Pic}^{\tau}(X),
+\tag{C1}
+\]
+and
+\[
+\chi(Y_a,\mathcal F)=n\chi(X,\mathcal O_X).
+\tag{C2}
+\]
+
+Here \(\operatorname{Pic}^{\tau}(X)\) is the subgroup of line bundles whose first Chern class is torsion, equivalently zero in \(H^2(X,\mathbf Q)\).
+
+### Proof
+
+Condition (C1) is exactly
+\[
+c_1(\pi_{a*}\mathcal F)=0
+\quad\text{in }H^2(X,\mathbf Q).
+\]
+
+Since \(\pi_a\) is finite,
+\[
+\chi(X,\pi_{a*}\mathcal F)=\chi(Y_a,\mathcal F).
+\]
+Riemann–Roch on the surface \(X\) gives
+\[
+\chi(X,E)
+=
+n\chi(X,\mathcal O_X)
++
+\frac12c_1(E)\cdot(c_1(E)-K_X)
+-c_2(E).
+\]
+Once \(c_1(E)=0\) rationally, this becomes
+\[
+\chi(X,E)=n\chi(X,\mathcal O_X)-c_2(E).
+\]
+Because \(H^4(X,\mathbf Q)\simeq\mathbf Q\), condition (C2) is therefore exactly
+\[
+c_2(E)=0.
+\]
+Together with (P), these are precisely the Dolbeault conditions.
+
+Equivalently, if
+\[
+\overline{\operatorname{Pic}}_{\mathrm{MCM}}^{\,\mathrm{poly}}(Y_a)
+\]
+denotes the locus of generic-rank-one MCM sheaves whose spectral pushforwards are polystable, then
+\[
+\boxed{
+a\in A^{n}_{X,\mathrm{Dol}}
+\iff
+\Delta_a^{-1}
+\left(
+\operatorname{Pic}^{\tau}(X)
+\times
+\{n\chi(\mathcal O_X)\}
+\right)
+\cap
+\overline{\operatorname{Pic}}_{\mathrm{MCM}}^{\,\mathrm{poly}}(Y_a)
+\neq\varnothing .
+}
+\tag{1}
+\]
+
+This is the determinant–Euler-characteristic slice of the compactified Picard of \(Y_a\).
+
+## 2. For an integral spectral surface, stability is automatic
+
+Suppose \(Y_a\) is integral. Let
+\[
+K=K(X),\qquad L=K(Y_a).
+\]
+For every generic-rank-one MCM sheaf \(\mathcal F\),
+\[
+(\pi_{a*}\mathcal F)_\eta
+\]
+is one-dimensional as an \(L\)-vector space.
+
+A positive-rank Higgs subsheaf would generically give an \(L\)-subspace of this one-dimensional \(L\)-space. It must therefore be either zero or everything. Thus the corresponding Higgs bundle has no proper positive-rank Higgs subsheaf and is stable for every polarization. This irreducibility-implies-stability observation is also used in recent work on the Dolbeault Hitchin image. :chatgpt-content-reference{index="3"}
+
+Consequently, for integral \(Y_a\), condition (P) may be omitted:
+
+\[
+\boxed{
+a\in A^{n}_{X,\mathrm{Dol}}
+\iff
+\exists\,\mathcal F\in\operatorname{MCM}_1(Y_a)
+\text{ with }
+\det(\pi_{a*}\mathcal F)\in\operatorname{Pic}^{\tau}(X)
+\text{ and }
+\chi(\mathcal F)=n\chi(\mathcal O_X).
+}
+\tag{2}
+\]
+
+This is a fairly concrete and genuinely necessary-and-sufficient criterion.
+
+## 3. Smooth integral spectral covers: a norm equation plus a quadratic equation
+
+Suppose further that \(Y_a\) is smooth. Then every rank-one reflexive or MCM sheaf is a line bundle
+\[
+\mathcal F=L=\mathcal O_{Y_a}(D).
+\]
+
+The determinant–norm identity gives
+\[
+\det(\pi_{a*}L)
+\simeq
+\operatorname{Nm}_{Y_a/X}(L)
+\otimes
+\det(\pi_{a*}\mathcal O_{Y_a}).
+\]
+Hence condition (C1) becomes
+\[
+\boxed{
+\operatorname{Nm}_{Y_a/X}(L)
+\otimes
+\det(\pi_{a*}\mathcal O_{Y_a})
+\in\operatorname{Pic}^{\tau}(X).
+}
+\tag{N}
+\]
+
+This is a translated Prym or norm equation. Numerically, it is the linear condition
+\[
+\pi_{a*}[D]
++
+c_1\!\left(\det\pi_{a*}\mathcal O_{Y_a}\right)
+=0
+\quad\text{in }\operatorname{NS}(X)_{\mathbf Q}.
+\]
+
+Riemann–Roch on \(Y_a\) gives
+\[
+\chi(Y_a,L)
+=
+\chi(Y_a,\mathcal O_{Y_a})
++
+\frac12D\cdot(D-K_{Y_a}).
+\]
+Thus condition (C2) becomes
+\[
+\boxed{
+D\cdot(D-K_{Y_a})
+=
+2\left(
+n\chi(X,\mathcal O_X)
+-
+\chi(Y_a,\mathcal O_{Y_a})
+\right).
+}
+\tag{RR}
+\]
+
+Therefore, for a smooth integral spectral cover,
+\[
+\boxed{
+a\in A^{n}_{X,\mathrm{Dol}}
+\iff
+\text{there is }D\in\operatorname{NS}(Y_a)
+\text{ satisfying (N) and (RR).}
+}
+\tag{3}
+\]
+
+The two obstructions have different characters:
+
+- (N) is a **linear norm-lattice obstruction** controlling \(c_1\);
+- (RR) is a **quadratic lattice obstruction** controlling \(c_2\).
+
+The earlier parity obstruction is a coarse one-dimensional shadow of (N). Vanishing Chern classes requires solving the full norm equation in \(\operatorname{NS}(X)_{\mathbf Q}\), followed by the quadratic Riemann–Roch equation.
+
+For a singular normal spectral surface, the same determinant-and-Euler criterion (2) remains valid; it is preferable to (RR), because singular Riemann–Roch introduces local correction terms.
+
+## 4. A conceptual global characterization
+
+Let
+\[
+\Sigma_X^r
+\subseteq A_X^r
+\]
+be the set of spectral data arising from stable Higgs bundles with vanishing Chern classes, equivalently from irreducible rank-\(r\) complex local systems under nonabelian Hodge theory.
+
+Because every semisimple local system is a direct sum of irreducible local systems, and spectral data are additive under direct sums,
+\[
+\boxed{
+A^{n}_{X,\mathrm{Dol}}
+=
+\bigcup_{\substack{n_1+\cdots+n_s=n\\ n_i>0}}
+\left(
+\Sigma_X^{n_1}
++\cdots+
+\Sigma_X^{n_s}
+\right).
+}
+\tag{4}
+\]
+Here the addition is addition of spectral cycles, equivalently multiplication of characteristic polynomials. Nonabelian Hodge theory identifies the Dolbeault moduli with the semisimple character variety, while Song–Sun prove the required additivity of spectral data. :chatgpt-content-reference{index="4"} fileciteturn2file0
+
+Formula (4) is exact on all strata, but it is representation-theoretic rather than numerical. Formulae (1)–(3) make it numerical on the generically reduced and especially the integral locus.
+
+For arbitrary nonreduced spectral data, the spectral cycle does not retain the nilpotent or Jordan-module structure of the Higgs field. Correspondingly, Song–Sun’s decomposition gives a powerful sufficient construction by direct sums, but they note that for a general datum they do not obtain a single spectral cover whose sheaves parametrize the whole fiber. fileciteturn2file0
+
+## 5. Cases where the subset is known explicitly
+
+Several substantial classes are now understood.
+
+### Numerically \(K\)-trivial varieties
+
+A 2026 result of Patel–Weissmann proves that if
+\[
+K_X\equiv0,
+\]
+then
+\[
+A^{n}_{X,\mathrm{Dol}}=A_X^n
+\]
+for every \(n\). More generally, equality holds under a condition excluding divisorial zero loci of the relevant discriminant symmetric differentials. Under that hypothesis, every spectral fiber even contains a Higgs bundle whose underlying vector bundle is étale-trivializable. :chatgpt-content-reference{index="7"}
+
+Thus abelian, K3, Enriques, and bielliptic surfaces satisfy equality, although in some of these cases the spectral base itself may be small.
+
+### Finite étale quotients of abelian varieties
+
+If \(Y\to X\) is a finite étale Galois cover with \(Y\) abelian and group \(G\), then
+\[
+\boxed{
+A^{n}_{X,\mathrm{Dol}}
+=
+\left(
+H^0(Y,\Omega_Y^1)^n\sslash S_n
+\right)^G.
+}
+\tag{5}
+\]
+In other words, after pullback to \(Y\), the characteristic polynomial must split into global translation-invariant one-forms, with its unordered set of roots preserved by \(G\). :chatgpt-content-reference{index="8"}
+
+### Finite fundamental group
+
+If \(\pi_1(X)\) is finite, every semisimple complex representation has finite, hence unitary, image. Its corresponding Higgs field is zero, so
+\[
+A^{n}_{X,\mathrm{Dol}}=\{0\}.
+\]
+There are simply connected smooth projective surfaces with nonzero rank-two spectral base, giving strict inclusions
+\[
+\{0\}=A^{2}_{X,\mathrm{Dol}}
+\subsetneq
+A_X^2.
+\]
+Such examples are exhibited by He–Liu. :chatgpt-content-reference{index="9"}
+
+## Conclusion
+
+The most useful general characterization is:
+
+\[
+\boxed{
+\text{On an integral spectral locus, }
+a\in A^{n}_{X,\mathrm{Dol}}
+\iff
+\text{the compactified Picard of }Y_a
+\text{ contains a rank-one MCM sheaf}
+}
+\]
+\[
+\boxed{
+\text{whose pushforward determinant is rationally trivial and whose Euler characteristic is }
+n\chi(\mathcal O_X).
+}
+\]
+
+For a smooth spectral cover, this becomes the explicit pair of equations (N) and (RR): one translated norm equation and one quadratic intersection equation.
+
+There is not currently a universal characterization solely by equations in the Hitchin coefficients for arbitrary \(X\) and all spectral strata. Recent work still formulates determining necessary and sufficient conditions for
+\[
+A^{n}_{X,\mathrm{Dol}}=A_X^n
+\]
+as an open general problem, while proving equality for \(K\)-trivial and more generally \(n\)-small varieties. :chatgpt-content-reference{index="10"}
+
+
+── USER  7   ·   2026-08-05 10:47 EDT ──
+
+Interesting. Now consider a point of the Hitchin base coming from the symmetric differentials associated to a p-adic local system on X (coming from the corresponding harmonic map to a building). Does this point lie in the Dolbeault spectral base?
+
+
+── ASSISTANT ──
+
+## General status
+
+Let \(K/\mathbf Q_p\) be a finite extension and let
+\[
+\rho:\pi_1(X)\longrightarrow \mathrm{GL}_r(K)
+\]
+be reductive. Denote by
+\[
+u_\rho:\widetilde X\longrightarrow \mathcal B_K
+\]
+a \(\rho\)-equivariant harmonic map to the Bruhat–Tits building.
+
+On the regular locus of \(u_\rho\), its image is locally contained in an apartment. Taking the \((1,0)\)-parts of the pullbacks of the standard linear functions on that apartment gives local holomorphic one-forms
+\[
+\omega_1,\ldots,\omega_r
+\]
+defined up to the Weyl-group action. Their elementary symmetric functions extend across the singular locus and define
+\[
+a_\rho
+=
+\bigl(
+\sigma_1(\omega_1,\ldots,\omega_r),\ldots,
+\sigma_r(\omega_1,\ldots,\omega_r)
+\bigr)
+\in
+\bigoplus_{i=1}^r H^0(X,\operatorname{Sym}^i\Omega_X^1).
+\]
+
+One knows that
+\[
+\boxed{a_\rho\in A_X^r,}
+\]
+the ordinary Chen–Ngô spectral base. He–Liu–Mok call the collection of such points the **non-Archimedean Dolbeault spectral base**. The terminology is slightly misleading for the present question: its definition only asserts containment in \(A_X^r\), not in the complex Dolbeault spectral base. :chatgpt-content-reference{index="0"}
+
+For the genuinely Dolbeault locus
+\[
+A_{X,\mathrm{Dol}}^r
+:=
+h_X\!\left(
+M_{\mathrm{Dol}}^r(X;c_i=0)
+\right),
+\]
+the general inclusion
+\[
+\boxed{
+A_{X,K}^{r,\mathrm{NA}}
+\stackrel{?}{\subseteq}
+A_{X,\mathrm{Dol}}^r
+}
+\tag{1}
+\]
+is **not currently known**.
+
+He–Liu–Mok ask a stronger compatibility question: after choosing an abstract field embedding \(K\hookrightarrow\mathbf C\), is the building datum \(a_\rho\) equal to the Hitchin datum of the complex Higgs bundle corresponding under NAH to the complexified representation? :chatgpt-content-reference{index="1"} As recently as January 2026, Lam–Litt ask even the weaker question whether the Hopf differentials of \(p\)-adic building maps lie in the span of the image of the quadratic complex Hitchin map. :chatgpt-content-reference{index="2"}
+
+Thus the presently established relationship is
+\[
+A_{X,K}^{r,\mathrm{NA}}
+\subseteq A_X^r,
+\]
+while inclusion in \(A_{X,\mathrm{Dol}}^r\) remains open in general.
+
+## What the surface spectral correspondence says
+
+Suppose \(X\) is a surface and \(a_\rho\) is generically reduced. Let
+\[
+\pi:Y_{a_\rho}^{\mathrm{CM}}\longrightarrow X
+\]
+be its Cohen–Macaulay spectral surface. Chen–Ngô identify the Hitchin fiber with generic-rank-one maximal Cohen–Macaulay sheaves on \(Y_{a_\rho}^{\mathrm{CM}}\). fileciteturn4file1
+
+Consequently,
+\[
+a_\rho\in A_{X,\mathrm{Dol}}^r
+\]
+is equivalent to the existence of a generic-rank-one MCM sheaf \(\mathcal F\) such that
+\[
+E=\pi_*\mathcal F
+\]
+is Higgs-polystable and
+\[
+c_1(E)=c_2(E)=0
+\quad\text{in rational cohomology}.
+\tag{2}
+\]
+
+For a surface, the Chern-class conditions may be written as
+\[
+\det(\pi_*\mathcal F)\in\operatorname{Pic}^{\tau}(X)
+\tag{3}
+\]
+and
+\[
+\chi(Y_{a_\rho}^{\mathrm{CM}},\mathcal F)
+=
+r\,\chi(X,\mathcal O_X).
+\tag{4}
+\]
+
+The harmonic map supplies the multivalued eigen-one-forms and hence the spectral surface, but it supplies no known canonical MCM sheaf satisfying (3)–(4). That is exactly the missing step.
+
+Song–Sun guarantee that \(a_\rho\), like every point of \(A_X^r\) on a surface, is realized by some Higgs bundle. Their construction does not impose vanishing Chern classes, so it does not prove (1). fileciteturn4file0
+
+In terms of our earlier parity discussion, the unresolved assertion is that **spectral data arising from \(p\)-adic harmonic maps might satisfy additional norm and Riemann–Roch constraints that arbitrary spectral data do not**. No general mechanism proving those constraints is presently available.
+
+## Why complexifying \(\rho\) does not settle the question
+
+An abstract embedding
+\[
+\sigma:K\hookrightarrow\mathbf C
+\]
+does produce a complex local system \(\sigma\circ\rho\), and its NAH Higgs bundle has vanishing rational Chern classes. But the two harmonic constructions use completely different norms:
+
+- \(a_\rho\) records the \(p\)-adic valuation geometry of \(\rho\) through the building;
+- the Higgs field of \(\sigma\circ\rho\) records the Archimedean harmonic metric.
+
+There is no reason for the two characteristic polynomials to agree.
+
+In fact, the literal stronger equality proposed by He–Liu–Mok needs some qualification. Let \(p\neq2\), choose a nonzero homomorphism
+\[
+\chi:\pi_1(X)\longrightarrow\mathbf Z,
+\]
+and set
+\[
+\rho_p(\gamma)
+=
+\begin{pmatrix}
+2^{\chi(\gamma)}&0\\
+0&2^{-\chi(\gamma)}
+\end{pmatrix}
+\in\mathrm{SL}_2(\mathbf Q_p).
+\tag{5}
+\]
+Its image lies in \(\mathrm{SL}_2(\mathbf Z_p)\), so it fixes a vertex of the building. The associated building map can be chosen constant, and hence
+\[
+a_{\rho_p}=0.
+\]
+
+Every abstract embedding \(\mathbf Q_p\hookrightarrow\mathbf C\) fixes \(2\). The complex representation obtained from (5) is nonunitary. Under complex NAH, it corresponds, up to the conventional normalization, to
+\[
+\theta=
+\begin{pmatrix}
+\eta&0\\
+0&-\eta
+\end{pmatrix},
+\qquad
+\eta\neq0,
+\]
+where \(\eta\) is the holomorphic part of the harmonic representative of
+\((\log 2)\chi\). Its quadratic Hitchin invariant is a nonzero multiple of
+\[
+\eta^2.
+\]
+Thus arbitrary field complexification cannot itself establish the desired inclusion. Notice that this example does **not** contradict (1): its \(p\)-adic datum is \(0\), and \(0\) certainly belongs to the Dolbeault spectral base.
+
+## Cases where the answer is yes
+
+The inclusion is known in several important situations.
+
+1. **Bounded \(p\)-adic monodromy.**  
+   The building map is constant, so \(a_\rho=0\), realized by
+   \[
+   (\mathcal O_X^{\oplus r},0).
+   \]
+
+2. **Rank one.**  
+   Every
+   \[
+   \eta\in H^0(X,\Omega_X^1)
+   \]
+   is the Hitchin invariant of \((\mathcal O_X,\eta)\). Hence
+   \[
+   A_{X,K}^{1,\mathrm{NA}}\subseteq A_{X,\mathrm{Dol}}^1
+   =
+   H^0(X,\Omega_X^1).
+   \]
+
+3. **Curves.**  
+   The degree-zero \(\mathrm{GL}_r\) Hitchin map is surjective, so every building spectral datum is realized by a polystable Higgs bundle with vanishing rational Chern classes.
+
+4. **Varieties for which \(A_{X,\mathrm{Dol}}^r=A_X^r\).**  
+   Patel–Weissmann recently prove this for their class of \(r\)-small varieties, which includes the \(K\)-trivial case. On such an \(X\), the already-known containment \(a_\rho\in A_X^r\) immediately gives
+   \[
+   a_\rho\in A_{X,\mathrm{Dol}}^r.
+   \] :chatgpt-content-reference{index="5"}
+
+So the precise answer is:
+
+\[
+\boxed{
+\text{A \(p\)-adic local system always produces a point of }A_X,
+\text{ but its membership in }A_{X,\mathrm{Dol}}
+\text{ is open in general.}
+}
+\]
+
+On a surface, a proof would amount to constructing from the building data a rank-one spectral MCM sheaf satisfying the determinant and Euler-characteristic conditions (3)–(4).

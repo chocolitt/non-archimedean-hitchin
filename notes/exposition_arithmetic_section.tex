@@ -1,0 +1,384 @@
+\section{The arithmetic microlocal object}\label{arith:section}
+
+We explain what information the harmonic map supplies at a singular
+point of the spectral surface. The point is to construct a sheaf whose
+singularities are controlled by the entire spectral germ. A local system
+on the smooth locus alone would not give this information.
+
+There are three steps. First, the local geometry of the building
+separates the relevant norm directions. Second, reduction between
+adjacent lattices produces a finite-field sheaf, and a Lipschitz
+estimate controls its singularities. Finally, we compare the result
+with the cubic in symplectic coordinates. We give the definitions
+needed for these steps before stating the construction precisely.
+
+\subsection{Norms and spectral forms}\label{arith:norms}
+
+Let $K$ be a non-Archimedean local field, with valuation
+$v:K^\times\to\mathbb Z$, valuation ring $\mathcal O$, uniformizer
+$\varpi$, and finite residue field $k$. An \emph{additive norm} on a
+finite-dimensional $K$-vector space $V$ is a function
+$\nu:V\to\mathbb R\cup\{+\infty\}$ such that
+\[
+ \nu(0)=+\infty,\qquad \nu(cv)=v(c)+\nu(v),\qquad
+ \nu(v+w)\geq\min\{\nu(v),\nu(w)\}.
+\]
+We use norms admitting a \emph{norm basis}: a basis $e_1,\ldots,e_r$
+and real numbers $a_1,\ldots,a_r$ for which
+\begin{equation}\label{arith:norm-basis}
+ \nu\left(\sum_i c_i e_i\right)=\min_i\{v(c_i)+a_i\}.
+\end{equation}
+These norms form the enlarged Bruhat--Tits building of $\mathrm{GL}(V)$.
+For our purposes its important features are its nonpositively curved piecewise Euclidean
+metric and its \emph{apartments}: the Euclidean spaces
+obtained by fixing a basis in \eqref{arith:norm-basis} and varying its
+heights $a_i$. The enlarged building retains their common additive
+constant. On bounded-rank norm spaces its metric is comparable with
+\[
+ d_\infty(\nu,\nu')=\sup_{v\ne0}|\nu(v)-\nu'(v)|.
+\]
+
+Let $B$ be a small ball in a smooth complex surface. We start with the
+restriction to $B$ of an actual pluriharmonic norm map associated with
+a $K$-local system, and trivialize that local system on $B$. Write the
+map as $x\mapsto\nu_x$. Here harmonic means locally energy minimizing
+for the building metric. On a neighborhood mapped into an apartment,
+pluriharmonicity means that the functions $a_i(x)$ are locally real
+parts of holomorphic functions. In particular,
+\[
+ \lambda_i=2\partial a_i,\qquad
+ da_i=\operatorname{Re}\lambda_i.
+\]
+The unordered collection of these forms gives the spectral cycle.
+
+We assume that the support of the spectral cycle is an embedded
+normal surface $Y\subset T^*B$, finite over $B$. The component we
+retain has generic spectral multiplicity one. This is substantive:
+normality of the reduced support would not exclude a repeated weight.
+Other components may be discarded after the block separation below;
+all assertions about rank-one microstalks concern the retained component. Let $y_0\in Y$ lie over $x_0\in B$, and restrict to
+the irreducible germ $Y_0=(Y,y_0)$. Write $\ell(y)$ for its covector in
+$T^*_{\pi(y)}B$ and $\lambda$ for the tautological one-form on $T^*B$.
+
+For the local construction we also assume that there is a holomorphic
+function $H$ on $Y_0$ with
+\begin{equation}\label{arith:primitive}
+ dH=\lambda|_{Y_0^{\mathrm{reg}}}.
+\end{equation}
+This assumption holds for the cubic germ occurring in the geometric
+argument. Indeed, on the cubic cone $C\subset\mathbb C^4$ put
+$\lambda_C=\iota_{E/2}\Omega_C$, where $E$ is the radial vector field.
+Since $E$ is tangent to $C$ and $C$ is Lagrangian,
+$\lambda_C|_{C^{\mathrm{reg}}}=0$. For a symplectic identification
+$\Phi:(Y_0,y_0)\simeq(C,0)$, an ambient primitive
+$\Phi^*\lambda_C-\lambda=dG$ gives $H=-G|_{Y_0}$.
+
+\subsection{The sheaf associated with a norm filtration}
+\label{arith:sheaf}
+
+On $B_{\mathbb R}\times\mathbb R$ consider the sheaf $\mathcal P$
+of locally constant $V$-valued sections satisfying
+\begin{equation}\label{arith:strict-sheaf}
+ \nu_x(v)>t.
+\end{equation}
+The strict inequality matters: by continuity, a vector satisfying it at
+one point satisfies it on a neighborhood. Thus its stalk is exactly the
+lattice $\{v:\nu_x(v)>t\}$. In an apartment, the jumps occur on the
+graphs $t=a_i(x)+n$, for $n\in\mathbb Z$. Crossing one generic graph
+changes the lattice by a one-dimensional $k$-quotient on a component
+of spectral multiplicity one.
+
+For example, take $V=K$ and $\nu_x(1)=a(x)$. Near the jump
+$t=a(x)$ the adjacent lattices are $\varpi\mathcal O\subset\mathcal O$.
+Their varying quotient is $k$ on $\{t<a(x)\}$ and zero on its
+complement, with extension by zero at the boundary. The conormal
+direction of this jump is $dt-da$. The general construction keeps
+track of many such jumps even where their fronts meet.
+
+We recall the sheaf-theoretic language used to keep track of these
+jumps. For a sheaf complex $F$ on a real manifold $N$, its
+\emph{microsupport} $\operatorname{SS}(F)\subset T^*N$ records the
+directions in which local sections fail to propagate. More precisely,
+$(z,\zeta)$ is outside this closed conic set if, uniformly for nearby
+test functions $f$ with differential near $\zeta$, the local cohomology
+\[
+ \bigl(R\Gamma_{\{f\geq f(z)\}}F\bigr)_z
+\]
+vanishes. Conic means invariant under positive scaling in cotangent
+fibers. At a smooth point of the microsupport, a transverse Morse test
+of this kind defines its \emph{microstalk}, a complex of coefficient
+spaces, up to a degree convention. A \emph{microsheaf germ} retains this
+information in a cotangent neighborhood: one inverts maps whose cones
+have no microsupport in that neighborhood. The Kashiwara--Schapira
+stack is obtained by sheafifying these local categories.
+We use these constructions over $k$; see \cite[Chapters~V--VIII]{KS}.
+
+Three properties will be used. Microsupport is unchanged away from the
+zero section by adding or removing a constant sheaf. It is controlled
+under exact triangles by the union of the other two microsupports.
+Finally, a bounded sheaf with finite stalks and subanalytic isotropic
+microsupport is real constructible. Here real constructible means
+locally constant with finite-dimensional stalks on the strata of a
+locally finite subanalytic stratification. Subanalytic sets are locally
+projections of relatively compact sets defined by real analytic
+equalities. Isotropic means that the
+symplectic form vanishes on the smooth strata in question.
+
+The following elementary estimate is what permits us to treat singular
+points, without presupposing that the harmonic map is subanalytic.
+
+\begin{lemma}\label{arith:cone-estimate}
+Suppose a norm family is $L$-Lipschitz for $d_\infty$. Locally choose
+constant lattices $L_+\subset\mathcal P\subset L_-$ with
+$\varpi L_-\subset L_+$, and put $F=\mathcal P/L_+$. Then $F$ is an
+ordinary sheaf of finite-dimensional $k$-spaces, and
+\begin{equation}\label{arith:cone-bound}
+ \operatorname{SS}(F)\subset
+ \{(x,t;\xi,\tau):\tau\geq0,\ |\xi|\leq L\tau\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The quotient embeds in the constant space $W=L_-/L_+$. For each
+$k$-subspace $S\subset W$, let $U_S$ be the locus where
+$S\subset F_{(x,t)}$. Choosing lifts $v_1,\ldots,v_m$ of a basis gives
+\[
+ U_S=\{(x,t):t<h_S(x)\},\qquad h_S(x)=\min_j\nu_x(v_j).
+\]
+For $S=0$ we set $h_0=+\infty$ and $U_0$ equal to the whole
+neighborhood; its coefficient summands below are zero, so it needs no
+Lipschitz estimate. Membership is independent of the lifts because $L_+$ is contained in
+every stalk. The function $h_S$ is $L$-Lipschitz. Extension by zero
+from its strict subgraph has the bound \eqref{arith:cone-bound}: the
+subgraph is invariant under sufficiently small translations in the
+downward cone $s<-L|v|$, and the microsupport cone criterion gives its
+opposite polar. In particular the conormal at a constant boundary
+$t=0$ points in the positive $dt$ direction.
+
+To pass this estimate to $F$, use the augmented complex with terms
+\[
+ C_q=\bigoplus_{S_0\subsetneq\cdots\subsetneq S_q\subseteq W}
+       (k_{U_{S_q},!}\otimes_k S_0),\qquad q\geq0.
+\]
+Its differential is the alternating sum of the face maps. Deleting
+the first subspace uses $S_0\hookrightarrow S_1$; deleting the last
+uses extension by zero for $U_{S_q}\subset U_{S_{q-1}}$. At a stalk,
+this is the augmented bar complex of the diagram of subspaces of that
+stalk, with its inclusion maps. The diagram has the stalk itself as
+terminal object, so this complex resolves $F$. The field $k$ is finite,
+hence there are finitely many subspaces and the complex is bounded.
+Every term satisfies the estimate, which therefore passes to $F$.
+\end{proof}
+
+\begin{remark}\label{arith:ordinary-quotient}
+This is an ordinary quotient between adjacent lattices. It is not
+$\mathcal P\otimes^{\mathbf L}_{\mathcal O}k$: that derived reduction
+can have an additional cohomology group. Finiteness of $k$ is used for
+the finite resolution, but no uniform bound as $k$ varies is needed.
+\end{remark}
+
+\subsection{The local building decomposition}\label{arith:blocks}
+
+We state the precise analytic input. Gromov--Schoen show that, at a
+point where the first-order derivative is nonzero, the entire nearby
+image is contained in a local totally geodesic product
+$F_0\times Q$, where $F_0$ is its derivative flat, the Euclidean
+factor carrying the first-order part of the map. The flat projection
+is smooth harmonic, while the residual projection has order greater
+than one at the point \cite[Lemma~6.2 and Theorem~6.3(ii)]{GS}.
+Order greater than one means that its displacement decays faster than
+linearly under rescaling. Their local gradient estimate then shows
+that its Lipschitz constants on shrinking balls tend to zero
+\cite[Theorem~2.4]{GS}. At a point with zero first-order derivative the
+same assertion applies to the whole map. The apartment-regular locus
+is dense \cite[Theorem~6.4]{GS}.
+
+This theorem concerns metric products. Its consequence for the fixed
+vector space underlying the norms requires the following argument.
+
+\begin{lemma}\label{arith:fixed-blocks}
+Call a norm block active at $(x_0,t_0)$ if its lattice filtration
+jumps at height $t_0$. Near this point, the lattice sheaf splits as a
+direct sum of constant pieces and active norm blocks. Each active block has a smooth flat
+height $a_\beta(x)$. After replacing $t$ by $t-a_\beta(x)$, its norm
+map has Lipschitz constants tending to zero as the base neighborhood
+shrinks. The covectors $da_\beta(x_0)$ are its first-order weight
+functionals, labeled also by their central jump phases.
+\end{lemma}
+
+\begin{proof}
+First suppose the central norm is a lattice vertex, represented by
+$\Lambda$. Nearby norms are weighted filtrations of
+$W=\Lambda/\varpi\Lambda$. Order the distinct weights of a generic direction in $F_0$ to obtain
+a partial flag, a nested sequence of residue subspaces. The opposite
+direction gives the reverse flag. Their intersections give a fixed
+decomposition $W=\bigoplus_\beta W_\beta$, indexed by the distinct
+coordinate weight functionals restricted to $F_0$. Every tangent
+apartment containing $F_0$ respects both flags, hence this
+decomposition. Thus all filtrations in the local product containing
+the map split under it.
+
+Choose compatible lifts
+$\Lambda=\bigoplus_\beta\Lambda_\beta$. They split the norms
+themselves in a $d_\infty$-ball of radius less than $1/2$. Indeed a
+vector's norm is determined by its leading valuation layer and the
+filtration on its nonzero residue. Higher valuation layers cannot
+change that value; different residue summands cannot cancel. It follows
+that the norm of a sum of block components is their minimum.
+
+At a nonvertex, use its periodic chain of lattices. The distinct
+central jump phases have a positive minimum cyclic gap. In a ball of
+radius less than half that gap, different central layers remain
+ordered. Apply the preceding residue argument in each graded piece and
+lift compatibly with the chain. Only the graded piece belonging to
+$t_0$ can jump near the specified height.
+
+These fixed vector-space decompositions realize a local product of
+norm buildings. Its block projections are energy minimizing, since
+energy is the sum of the factor energies and a variation in one factor
+is an allowed local variation. The derivative-flat contribution in
+each block is scalar, giving $a_\beta$. Removing it leaves a projection
+of the residual factor, with bounded metric distortion. The quoted
+gradient estimate proves the final assertion.
+\end{proof}
+
+\subsection{The singular spectral lift}\label{arith:clean-lift}
+
+On the etale locus of $Y\to B$, the spectral covectors are distinct.
+Comparing limits from the dense apartment-regular locus with the
+blocks of Lemma~\ref{arith:fixed-blocks} shows that every block on
+the retained multiplicity-one component has dimension one. Consequently the norm heights define an intrinsic
+labeled phase $\theta$ modulo $\mathbb Z$---the real norm height
+modulo its valuation period one---with
+$d\theta=\operatorname{Re}\lambda$. The etale part of a sufficiently
+small irreducible normal germ is connected: removing a proper complex
+analytic subset does not disconnect it. Thus
+\begin{equation}\label{arith:phase}
+ \theta=\operatorname{Re}H+c\pmod{\mathbb Z}
+\end{equation}
+for one constant $c$. This extends the phase across the singularity.
+Choose a real lift $\Theta=\operatorname{Re}H+c$ in a small height
+interval, and put $t_0=\Theta(y_0)$.
+
+Recall that a contact form $\alpha$ on a real $(2n+1)$-manifold
+satisfies $\alpha\wedge(d\alpha)^n\ne0$ everywhere. A Legendrian
+has dimension $n$ and is tangent to its kernel. The
+\emph{contactification} of $T^*B_{\mathbb R}$ is
+$T^*B_{\mathbb R}\times\mathbb R_t$ with contact form
+$dt-\operatorname{Re}\lambda$. The graph of $\Theta$ over $Y_0$ is
+Legendrian: its tangent spaces lie in the kernel of this contact form
+and have the maximal possible dimension. Equivalently, its positive
+conic lift to $T^*(B_{\mathbb R}\times\mathbb R)$ is
+\begin{equation}\label{arith:legendrian-lift}
+ \Lambda_{Y_0}^+=
+ \{(\pi(y),\Theta(y);-\tau\operatorname{Re}\ell(y),\tau):
+          y\in Y_0,\ \tau>0\}.
+\end{equation}
+The real-part map identifies a complex covector with a real covector
+on $B_{\mathbb R}$, so this notation loses no cotangent information.
+The region $\tau>0$ modulo positive cotangent dilation is exactly
+this contactification: set $\tau=1$ and identify
+$(x,t;\xi,1)$ with $(x,-\xi,t)$. Thus viewing our microsheaf on
+the positive cone is the same as viewing it near the Legendrian
+graph in the contact manifold.
+
+\begin{proposition}\label{arith:clean-germ}
+Under the hypotheses above, the norm filtration supplies a finite
+constructible $k$-microsheaf germ with support exactly
+$\Lambda_{Y_0}^+$. Its microstalk on the smooth locus has dimension one
+in a single degree. There are no additional microsupport directions
+at $y_0$. The construction works in any original rank and local
+projection degree.
+\end{proposition}
+
+\begin{proof}
+First isolate the chosen germ. At $x_0$, a block in
+Lemma~\ref{arith:fixed-blocks} has one limiting covector and one
+limiting phase. These limits may be taken on the same labeled sheets:
+the residual gradient estimate controls their derivatives, and norm
+continuity controls their heights. Continuity of the finite spectral
+cycle identifies the covector limits with its fiber. Embeddedness
+distinguishes its different points, while \eqref{arith:phase} puts
+all sheets of $Y_0$ in the same phase. Hence the block labeled by
+$(y_0,t_0)$ consists exactly of the sheets of this germ. Its rank is
+the degree of the original finite projection of $Y_0$.
+
+For this block, adjacent constant lattices near its central jump give
+the sheaf $F=\mathcal P/L_+$ of Lemma~\ref{arith:cone-estimate}.
+At any base point, apply Lemma~\ref{arith:fixed-blocks} again.
+Subtract a block's flat height. At the central point, on shrinking
+neighborhoods the estimate reads
+\[
+ |\xi+\tau\,da_\beta(x)|\leq L_\epsilon\tau,
+ \qquad L_\epsilon\longrightarrow0.
+\]
+Intersecting these cones leaves only the positive vertical ray in the
+shifted coordinates. In the original coordinates it is
+\[
+ \tau\bigl(dt-da_\beta(x)\bigr),\qquad \tau>0.
+\]
+An inactive height contributes nothing, since the lattice sheaf is
+locally constant there. Taking phase and derivative limits on the
+same sheets, as above, puts every remaining ray on
+\eqref{arith:legendrian-lift}. In particular, at the chosen vertex
+there is just its one covector, not a family of extra conormals.
+
+At every etale labeled front the lattice changes by one copy of $k$,
+so its microstalk is nonzero and one-dimensional. These fronts are
+dense. Closedness of microsupport therefore gives the reverse
+inclusion, proving equality away from the zero section. The finite holomorphic spectral parametrization and its holomorphic
+primitive make the lift subanalytic, and \eqref{arith:primitive}
+makes it Lagrangian. Finite stalks
+and the constructibility criterion recalled above show that $F$ is
+real constructible. Local microlocal propagation along a smooth
+Lagrangian carries the generic rank-one microstalk to its entire
+smooth locus.
+\end{proof}
+
+\subsection{Changing the symplectic coordinates}\label{arith:transport}
+
+For the cubic normal form, retain
+$\Phi^*\lambda_C-\lambda=dG$. The map
+\[
+ (z,t)\longmapsto\bigl(\Phi(z),t+\operatorname{Re}G(z)\bigr)
+\]
+is a local contact transformation: direct differentiation shows that
+it preserves $dt-\operatorname{Re}\lambda$. It takes the spectral
+lift to the cubic at constant height. A further translation makes
+that height zero. The quantized-contact-transformation theorem gives
+an equivalence of the local microlocal categories and transports the
+object of Proposition~\ref{arith:clean-germ}
+\cite[Corollary~7.2.2]{KS}, \cite[Theorem~4.10]{CKNS}.
+
+We specify the normalization when identifying its smooth-locus
+microstalks with a local system. In general their degree and sign
+identifications depend on \emph{Maslov data}, which trivialize the
+degree and orientation twists of the microlocal category. A complex
+symplectic ambient manifold has canonical such data; on a smooth
+complex Lagrangian, a spin structure gives the remaining identification
+with ordinary local systems \cite[Theorem~1.1 and Corollary~1.2]{CKNS}.
+Here a spin structure means a lift of the oriented real tangent bundle
+to its spin double cover. Its obstruction is $w_2$, and its choices,
+when they exist, form a torsor under $H^1(-,\mathbb Z/2)$.
+
+The punctured cubic retracts onto $S^3/\mu_3$ and has
+$H^1(-,\mathbb Z/2)=H^2(-,\mathbb Z/2)=0$. Its integral spin
+structure therefore exists and is unique. Transport this choice;
+the complex symplectic differential $d\Phi$ respects the ambient
+canonical data. A contact kernel on a sufficiently small contractible
+ambient graph can change the identification only by a constant line
+and a common degree shift. It cannot supply an order-three local
+system on the punctured cubic. Thus the normalized coefficient
+character is preserved, up to the automorphism of its fundamental
+group induced by $\Phi$.
+
+\begin{remark}\label{arith:scope}
+The conclusion is a microsheaf germ, with its rank-one $k$-local
+system on the punctured smooth support. Passing from this germ to a
+global conical microlocal category, or extracting a monodromy relation
+from a disk calculation, requires a further comparison. Neither is
+part of Gromov--Schoen's theorem. Also, an arbitrary
+coefficient-dependent spin trivialization can tensor the local system
+by a $k^\times$ character; throughout we fix the integral spin
+normalization before extending coefficients.
+\end{remark}

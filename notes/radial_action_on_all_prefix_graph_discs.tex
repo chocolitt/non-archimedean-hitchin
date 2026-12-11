@@ -1,0 +1,507 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Gm}{{\mathbf G_m}}
+\newcommand{\an}{\mathrm{an}}
+\title{A radial action on all prefix graph discs of a tropical ray}
+\date{}
+\begin{document}\maketitle
+
+Let $K=\mathbf C_p$, $v(p)=1$, $|x|=e^{-v(x)}$.
+In the analytic two-dimensional torus with coordinates $(X,Y)$ consider
+the tropical ray $v(X)=t>0$, $v(Y)=0$. Fix a finite set
+$A\subset\mathcal O_K$ of representatives of distinct residue classes,
+including $0$. Let $D$ be the closed Berkovich unit disc over $K$.
+For $n\ge1$ and $c_j\in A$ set
+\[
+                 P=1+\sum_{1\le j<n} c_j X^j .
+\]
+For every $t>0$ and $z\in D$, choose $X$ independently Gauss
+of radius $r=e^{-t}$ over $\mathcal H(z)$, and put
+\[
+                   Y=P(X)+X^n U(z).
+\]
+This defines a point $j_{P,n}(t,z)$ of the original torus. Here $U$
+is the coordinate of $D$. Denote the full image by $M_{P,n}$. For
+an infinite sequence $c=(c_1,c_2,\ldots)\in A^{\mathbf N}$
+also include the point $p_c(t)$ on its power-series graph
+$Y=1+\sum_{j\ge1}c_jX^j$ over the Gauss point of weight $t$ in
+$X$. Let $S$ be the union of all $M_{P,n}$ and all these infinite
+graphs, with its ordinary Berkovich subspace topology.
+
+\begin{theorem}\label{action}
+The space $S$ is closed over the open ray $t>0$. There is an action of
+the discrete group $\Q_{>0}^{\times}$ by homeomorphisms of $S$ above
+$t\mapsto at$, preserving each $M_{P,n}$ and each infinite graph
+setwise. Each $M_{P,n}$ is a product of the ray with the entire
+Berkovich coefficient disc $D$.
+Conversely, if a homeomorphism of $S$ covering $t\mapsto at$ for
+some $a>0$ preserves the two sets $M_{1,1}$ and $M_{1,2}$
+individually, then $a\in\Q_{>0}$.
+\end{theorem}
+
+The graphs in $S$ can have nonzero coefficients at infinitely many
+orders. On a fixed finite prefix, the next coefficient ranges over
+all four types of Berkovich points. The theorem allows arbitrary
+positive cancellation depths in that coefficient and compares
+these choices across all prefix lengths.
+
+\begin{lemma}\label{joins}
+Write $n<m$, $d=m-n$ and $r=e^{-t}$. Let $P,Q$ have levels $n,m$
+respectively. There is an equality
+$j_{P,n}(t,z)=j_{Q,m}(t,z')$ precisely under the following conditions.
+The polynomials have the form $Q=P+cX^n$ with $c\in A$,
+and, for some $0\le\rho\le1$, $z'$ is the
+Gauss point of the disc centered at $0$ of radius $\rho$ and
+$z$ is the Gauss point of the disc centered at $c$ of radius
+$r^d\rho$. A radius-zero disc means evaluation at its center.
+Distinct polynomials at the same level give disjoint sheets.
+\end{lemma}
+\begin{proof}
+Put $U=(Y-P)/X^n$ and $V=(Y-Q)/X^m$. At a possible common
+point $U,V$ are bounded by one. If the two prefixes differ at
+some $j<n$, the first difference has unit coefficient since the
+digits have distinct residues. The corresponding monomial strictly
+dominates every later term at $|X|=r<1$, contradicting the two
+bounds. This also proves the claim at equal levels.
+
+For the matching prefix put $c$ equal to the $n$th coefficient of
+$Q$ and write
+\[
+ U-c=\sum_{1\le i<d} c_{n+i} X^i + X^d V.
+\]
+If an intermediate digit is nonzero, write $e$ for the least such
+$i$. On the level $m$ chart the image of $U-c$ in the $K$-line
+is the disc Gauss point centered at zero of radius $r^e$. Indeed
+the leading monomial $c_{n+e}X^e$ gives this Gauss point since
+$X$ is Gauss over $\mathcal H(z')$. All other terms are
+strictly smaller in norm. For each $b\in K$, subtracting $b$
+gives the same norm as subtracting $b$ from that leading monomial,
+as $|c_{n+e}X^e-b|\ge r^e$. Such tests determine the marginal
+over the algebraically closed field $K$. In the level $n$ chart,
+$\|U-c-c_{n+e}X^e\|$ would therefore equal $r^e$ by independence
+of $X$ from $U$; in the level $m$ chart it is strictly smaller.
+So all intermediate digits must vanish.
+
+Now $U-c=X^d V$. In the level $m$ chart the $K$-marginal of
+$U-c$ is the zero-centered disc of radius $r^d|V|$. For positive
+$|V|$ this follows by expanding any $K$-polynomial in $X^d V$
+over $\mathcal H(z')$: the terms have distinct $X$ exponents,
+so the Gauss maximum applies. For $|V|=0$ the statement is
+immediate. Revisit the level $n$ chart with this forced marginal:
+the same calculation with $V=X^{-d}(U-c)$ forces its marginal to
+be the zero-centered disc of radius $|V|$. Conversely for these
+two marginals the change $(X,V)\mapsto(X,X^dV)$ transports the
+independent poly-Gauss norm to the independent poly-Gauss norm at
+the transformed radii. Indeed the monomial change is unimodular
+and does not identify exponent pairs. At radius zero one may use
+direct evaluation. This proves sufficiency.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{action}]
+Each $j_{P,n}$ is continuous by independent Gauss evaluation after
+substitution into polynomial tests: collect the finitely many $X$
+powers and evaluate their coefficients at $z$. All $Y$ have norm
+one since $r<1$. Laurent tests therefore follow after clearing
+denominators. The inverse on its image is the weight $t$ together
+with the Berkovich marginal of $(Y-P)/X^n$, so this is a product
+homeomorphism. Each sheet is compact over a compact $t$ interval.
+
+Use a simultaneous action of the positive rational multiplicative
+group on $D$ by ultrametric similarities $\theta_a$, fixing every
+digit in $A$. It sends the disc centered at $c$ of radius $R$ to
+the disc centered at $c$ of radius $R^a$ for $c\in A$. The
+construction in \cite[Theorem 1]{line} uses the isometry model
+with classical points given by the completion of finitely supported
+$\kappa$-valued words indexed by $\Q$ and dilation of indices by
+$a$. To fix the selected digits, initialize its
+label-preserving back-and-forth by matching each $c\in A$ to the
+word supported only at zero with coefficient $\bar c$, using the
+zero word for zero. The nonzero pairwise distance valuations of
+distinct points are all zero in this initial match and its leading
+residue labels agree, so exactly the same extension proof applies.
+The resulting similarities extend to the full Berkovich line by
+taking nested discs to their image nested discs. They preserve $D$
+since they fix zero and raise radii to their $a$th powers.
+
+On the sheets and limit graphs prescribe
+\[
+     j_{P,n}(t,z)\longmapsto j_{P,n}(at,\theta_a z),\qquad
+                         p_c(t)\longmapsto p_c(at).
+\]
+Lemma~\ref{joins} makes the rules agree on sheet intersections,
+since $(r^d\rho)^a=(r^a)^d\rho^a$. If a series graph lies on
+a level $n$ sheet, its prefix of degrees $<n$ must agree, and
+its terms of degree $>n$ must all vanish. For the latter claim
+if the first further nonzero digit is at $n+e$ then in the
+series graph $U-c_n$ has Gauss marginal with radius $r^e$,
+but $|U-c_n-c_{n+e}X^e|<r^e$, contradicting independence exactly
+as in Lemma~\ref{joins}. If all further terms vanish one has
+$z=c_n$, fixed by every $\theta_a$. Two distinct infinite sequences
+give distinct Gauss graphs at each weight: their first discrepant
+digit strictly dominates the difference, and, after truncating one
+series there, its own remaining tail has strictly smaller norm.
+Finite polynomial tests distinguish the points.
+
+On any compact weight interval $I\subset(0,\infty)$ the map
+$(t,c)\mapsto p_c(t)$ is continuous for the product topology on
+$A^{\mathbf N}$: the norm of each tail from degree $n$ on
+is at most $\exp(-n\min I)$ uniformly, and finite truncations are
+continuous. For polynomial tests, replacing the series in the
+second variable by such a truncation changes its value by an
+element whose norm is at most a constant (depending on the test
+and $I$) times this tail bound. This implies convergence of the
+corresponding real norms. Clearing Laurent denominators again
+suffices. The same estimate for arbitrary coefficients $z\in D$
+controls a sheet of level $n$ by the graph of its finite prefix.
+Any sequence from sheets of levels tending to infinity with
+weights in $I$ has a subsequence whose weights converge and
+whose zero-padded prefixes converge digitwise. By that estimate its
+limit is the resulting series graph. The images converge to the
+corresponding scaled graph by the same estimate on $aI$.
+For levels bounded, pass instead to a fixed sheet and use its
+compactness and product topology. Sequences of limit graphs
+are covered directly by compactness of $A^{\mathbf N}$. The
+analytic torus is metrizable over $K$ \cite{HLP}; these
+subsequence arguments prove closedness on slabs and continuity
+of the proposed maps. The formulas give the group law, including
+the inverse.
+
+Finally fix $t>0$ and intersect $M_{1,1}$ with $M_{1,2}$ above
+$t$. In the coefficient disc of the first sheet the intersection is
+the closed arc of zero-centered discs of all radii from $0$ to
+$e^{-t}$, by Lemma~\ref{joins}. The zero end is the unique
+endpoint of this arc that has order one in the coefficient tree;
+the other end has countably infinite order if $t\in\Q$ and
+order two if $t\notin\Q$, by the description of the Berkovich
+line over $K$ (type II and III respectively). Any homeomorphism
+preserving the two sheets carries this distinction across weights.
+Therefore it permutes the positive rational times, which
+forces $a\in\Q_{>0}$.
+\end{proof}
+
+\section*{All bounded analytic graph coefficients at once}
+Let $\mathcal F$ consist of all power series
+\[
+          f=\sum_{n\ge0}c_n X^n,\qquad
+            c_0\in\mathcal O_K^\times,\quad c_n\in\mathcal O_K\ (n\ge1).
+\]
+They converge uniformly on compact subannuli of $0<|X|<1$.
+For $t>0$, $f\in\mathcal F$ and $0\le R\le1$, let $p(t,f,R)$
+be the point at which $X$ is Gauss of weight $t$ and
+$Y=f(X)+V$ with $V$ independently Gauss of radius $R$.
+For $R=0$ this means $Y=f(X)$. Write $S_{\rm bd}$ for the
+closure of all these points in the positive tropical ray.
+
+\begin{theorem}\label{bounded}
+The discrete group $\Q_{>0}^{\times}$ acts by homeomorphisms on
+$S_{\rm bd}$ over weight dilation, preserving $S$.
+There is a choice of classical ultrametric similarities $\theta_a$
+such that on the indicated points the action is
+\[
+ p(t,f,R)\longmapsto p(at,f^a,R^a),\qquad
+             f^a=\sum_{n\ge0}\theta_a(c_n)X^n .
+\]
+It satisfies throughout this closed space the exact identities
+\[
+             |Y-f^a(X)|_{H_ax}=|Y-f(X)|_x^a
+                          \qquad(f\in\mathcal F).
+\]
+The earlier finite-prefix construction is the restriction for the
+chosen finite set of digit representatives and matching similarities.
+\end{theorem}
+\begin{proof}
+Use similarities as above, fixing $0$ and $1$. The indicated
+series have unit values on the Gauss ray since their constant
+terms are units and all other terms have norm strictly less than
+one.
+For two series $f,g$ the Gauss norm $|f-g|_t$ is the maximum of
+$|c_n-d_n|e^{-nt}$. It vanishes for $f=g$ and otherwise the
+maximum is attained. Hence $|f^a-g^a|_{at}=|f-g|_t^a$.
+The norm of $Y-g(X)$ at $p(t,f,R)$ is $\max(R,|f-g|_t)$.
+These identities prove the formula for tests at the marked points.
+
+We next check that these tests determine the closure and its actual
+topology. For fixed $t$ let $E_t$ be the completed residue field of
+the Gauss point of $X$. The marginal fiber is the Berkovich
+$Y$-torus over $E_t$. In it the marked points are the union of
+the rooted tree segments from the unit Gauss point to the
+$E_t$-rational endpoints $Y=f(X)$, taken over all $f\in\mathcal F$.
+The fiberwise closure $C_t$ of that union is compact.
+On $C_t$ the functions $|Y-f(X)|$, $f\in\mathcal F$, separate
+points. To see this, given distinct $x,y$ choose one of them,
+say $y$, that is not an ancestor of the other. Take a point $z$
+strictly on the arc from their join towards $y$. The component
+of the complement of $z$ containing $y$ is open and meets a
+marked segment, so a marked endpoint $f(X)$ lies in this
+component: the segment from a marked point in it to its endpoint
+stays on the same side. The join of $y$ with this endpoint lies
+strictly below $z$, while the join of $x$ with that endpoint
+lies strictly above $z$. Their values of $|Y-f(X)|$ are the
+radii of these two joins and are distinct. This last description
+follows from the concentric closed discs centered at the rational
+point $f(X)$: the first one containing $x$ is of radius
+$|Y-f(X)|_x$. The arcs and components used here are those of
+the Berkovich line over $E_t$, a dendrite by \cite{HLP}.
+The case that $x$ is an ancestor of $y$ is included.
+
+For any compact interval $I\subset(0,\infty)$ and fixed Laurent
+polynomial test $G(X,Y)$, its real norm at $p(t,f,R)$ is
+equicontinuous in $t\in I$, uniformly in $f\in\mathcal F$
+and $R\in[0,1]$. Multiply the test by a Laurent monomial
+so that it is polynomial. The monomial norm is a continuous
+nonvanishing function of $t$ independent of $f,R$, as $|Y|=1$.
+Replace $f$ by its degree-$N$ truncation $f_{\le N}$. In the
+Gauss field including $V$, the difference between
+$G(X,f+V)$ and $G(X,f_{\le N}+V)$ has norm at most
+$C_G\exp(-(N+1)\min I)$ because $|X|\le1$ and
+$|f+V|,|f_{\le N}+V|\le1$. The same bounds the absolute
+difference of the two real norms. In the truncated expression
+the coefficients of $X^iV^j$ belong to $K$, have norms bounded
+by a common constant depending only on $G$, and the indices
+belong to a fixed finite set for fixed $N$. The Gauss norm is
+the maximum of their norms times $e^{-it}R^j$; this gives
+uniform equicontinuity. This proves the assertion after taking
+$N$ large.
+
+In particular if $p(t_i,f_i,R_i)\to x$ with $t_i\to t>0$,
+replacing $t_i$ by $t$ gives the same limit by the polynomial
+test topology. Thus $S_{\rm bd}$ has fiber exactly $C_t$.
+It is compact over compact intervals. The tests $|Y-f(X)|$
+are continuous on each such slab by uniform convergence of
+the series. Map the slab into the product recording the
+weight and all these real tests in $[0,1]$. This is an
+embedding, by compactness, Hausdorffness, and the separation
+proved on each $C_t$. The formula permuting the test labels by
+$f\mapsto f^a$ and raising each test to its $a$th power is
+continuous between the ambient products (and scales the weight).
+It carries the marked dense subset to the marked subset on the
+dilated slab, hence its extension carries the embedded compact
+closure onto the dilated compact closure, by applying the
+same argument to $1/a$. The formulas agree on overlapping
+slabs and satisfy the group law. For a prefix sheet, approximate
+the Berkovich coefficient by classical ones in $D$. Its image
+formula agrees there with that of Theorem~\ref{action} by
+continuity. All infinite fixed-digit graphs are also among the
+marked points and are preserved.
+\end{proof}
+
+\section*{Descent after a tame rational power of the coordinate}
+Write $X=S^N$ for $N$ prime to $p$ and form the closed subspace
+of Theorem~\ref{bounded} in $(S,Y)$, with $v(S)>0$. Its image
+in the original $(X,Y)$ torus is closed over the positive ray
+by properness of this finite map.
+
+\begin{theorem}\label{tame}
+The action on the closed bounded-series subspace can be chosen to
+descend through $X=S^N$ simultaneously for every $N$ prime to $p$.
+On the resulting subspace with powers $X^{j/N}$ it acts by
+homeomorphisms and covers $v(X)\mapsto a v(X)$.
+\end{theorem}
+\begin{proof}
+For this assertion choose a multiplicative section
+$s:\Q\to K^\times$ of $v$ and the Teichm\"uller representatives
+$[u]$ of $u\in\kappa^\times$. We may take the finite digits
+to be Teichm\"uller representatives and zero. Let $\phi_a$
+be any simultaneous classical similarities from \cite{line} fixing
+zero, restricted to the open maximal ideal. For $z\ne0$ write
+uniquely $z=s(q)[u](1+h)$, with $h$ in that ideal. Define
+\[
+       \theta_a(z)=s(aq)[u](1+\phi_a(h)),\qquad \theta_a(0)=0 .
+\]
+This is an action by valuation similarities. For two nonzero points
+of different values the smaller value determines their distance
+valuation. At the same value but different residues the common
+value gives it. For the same residue and value the distance
+valuation is $q+v(h-h')$, which scales by $a$ by construction.
+These similarities commute with multiplication by all prime-to-$p$
+roots of unity, which are Teichm\"uller representatives.
+Their extensions to Berkovich discs can therefore be used in the
+preceding constructions.
+
+A deck translation $S\mapsto\zeta S$, $\zeta^N=1$, sends a graph
+label $f(S)$ to $f(\zeta^{-1}S)$ and fixes the independent radius.
+In degree $j$ this multiplies the coefficient by $\zeta^{-j}$,
+commuting with every $\theta_a$. Thus the homeomorphisms commute
+with the deck group on the marked points and on their entire
+closure. The fibers of the finite map on ordinary points are
+deck orbits (lift over a completed algebraic closure and use the
+transitivity on the $N$ coordinate roots). The compact-to-Hausdorff
+quotient on compact weight slabs gives the claimed descent.
+When $N$ divides another such $N'$, substitution
+$S=(S')^{N'/N}$ inserts zero coefficients and commutes with the
+formulas. Agreement on the marked points and density then give
+the same actions on the smaller image, wherever the two fixed
+subspaces are compared. The compactness issue for variable denominators is treated separately below.
+
+For comparison, a classical valuation similarity with factor
+$a\ne1$ fixing zero cannot intertwine multiplication by a
+primitive $p$th root $\zeta$ with multiplication by another
+primitive $p$th root. Applied to $z$ and $\zeta z$ this
+would imply $v(\zeta-1)=a v(\zeta-1)$ after subtracting
+the transformed valuation of $z$. Since $v(\zeta-1)=1/(p-1)$,
+the two sides differ. This excludes that coefficientwise
+equivariance argument for wild degree.
+\end{proof}
+
+\section*{The closed image of all tame denominators}
+Let $\mathcal N=\{N\ge1:p\nmid N\}$ ordered by divisibility,
+and write $S_N^{N}=X$, with $S_N=S_{N'}^{N'/N}$ for $N\mid N'$.
+Let $\mathcal F_{\rm t}$ be the union of all the bounded series
+in $S_N$ with unit constant term, viewed as series with exponents in
+$\mathbf Z_{\ge0}[1/\mathcal N]$ with bounded denominator
+\emph{for each individual series}. Different series can have
+arbitrarily different denominators. Let $S_{\rm t}$ be the
+closure in the original open ray of the images of all the
+subspaces of Theorem~\ref{tame}.
+
+\begin{theorem}\label{tower}
+The actions at individual tame degrees extend to an action by
+homeomorphisms of $\Q_{>0}^{\times}$ on the entire closed space
+$S_{\rm t}$, above $t\mapsto at$.
+\end{theorem}
+\begin{proof}
+Use the ordinary topological inverse limit of the ray spaces
+in $(S_N,Y)$. It is compact Hausdorff over compact weight slabs,
+where $t=v(X)$. Indeed each finite space with $t$ in such a slab
+and $|Y|=1$ is compact, and the inverse limit is a closed
+subset of their product. All spaces involved are metrizable since
+the set of levels is countable. Laurent tests at all finite
+levels generate its topology. The projection to the original ray
+is the quotient by the compact abelian group
+$C=\varprojlim_N\mu_N$. The inverse limit maps onto the bottom
+space since the finite levels are surjective. For any two lifts
+of a bottom point, the elements of $C$ taking the first to the
+second through a given level form a nonempty closed subset by
+finite-level transitivity and $C\to\mu_N$ surjective.
+These sets have the finite intersection property by divisibility,
+so a single element takes one to the other. Compactness gives the
+quotient topology on slabs.
+
+At every finite level require the marginal of $S_N$ to be the
+Gauss point with weight $t/N$. The corresponding condition is closed.
+At fixed $t$ the joint fiber with all these marginals identifies
+with the unit $Y$-torus over
+\[
+       E_{t,\rm t}=\widehat{\bigcup_{N\in\mathcal N}
+                          \mathcal H(\eta_{t/N})},
+\]
+using the isometric embeddings induced by the powers of $S_N$.
+Indeed the finite marginal fibers identify with lines restricted
+to $|Y|=1$ over the finite Gauss fields. Each compatible system
+of norms restricts to a seminorm on the union of their polynomial
+rings, bounded on a polynomial by the maximum norm of its
+coefficients. Thus it extends uniquely to the completed field's
+polynomial ring, preserving all its identities. This gives the
+bijection of the fibers, and compactness gives a homeomorphism.
+The completed field still has a countable dense subfield and
+nondiscrete value group, so its projective line has the dendrite
+topology used in Theorem~\ref{bounded}.
+
+Upstairs mark all points $p(t,f,R)$ with $f\in\mathcal F_{\rm t}$,
+$0\le R\le1$, using the $E_{t,\rm t}$-rational power-series
+value at the common compatible Gauss tuple. Close their union
+in the tower. We verify that its $t$-fiber is the fixed-$t$
+closed hull of the indicated segments, uniformly in unbounded
+denominators. Take a fixed polynomial test $G(S_M,Y)$ on a
+fixed finite level, clearing Laurent monomials as above. In
+$G(S_M,f+V)$, expand in powers $X^\alpha V^j$, first passing to
+the least common multiple of $M$ and a denominator for $f$.
+Here $X^\alpha$ means the corresponding integral power of the
+chosen root at this common level. All $\alpha$ are nonnegative,
+$0\le j\le\deg_Y G$, and the norms of the coefficients are
+bounded by $C_G$, the maximum norm of the coefficients of $G$,
+independently of $f$. The latter holds by the ultrametric
+inequality and the bound on all series coefficients. At each
+fixed denominator the expansion converges on the compact slab
+$I\subset(0,\infty)$; grouping equal monomials gives the Gauss
+supremum of
+\[
+                    |a_{\alpha,j}|e^{-\alpha t}R^j .
+\]
+For $\alpha>L$ these terms are uniformly bounded by
+$C_G e^{-L\min I}$ over every denominator. The functions with
+$\alpha\le L$ have a common Lipschitz constant at most $C_G L$
+in $t$, regardless of their number, so their supremum has that same
+bound. This proves equicontinuity in $t$ for all the marks for
+each fixed test. Multiplication by the cleared monomial only
+contributes its known continuous norm. Consequently a convergent
+sequence of marks with weights $t_i\to t$ has the same limit
+when each mark is transported to $t$ with $f_i,R_i$ unchanged.
+We have the asserted fiberwise hull description.
+
+On that hull the tests $|Y-f|$, $f\in\mathcal F_{\rm t}$,
+separate by the rational-endpoint argument in
+Theorem~\ref{bounded}, over $E_{t,\rm t}$. Each test belongs
+to a fixed finite-level analytic function on any slab, hence is
+continuous. They embed the compact closed marked hull on slabs
+when supplemented by $t$. Coefficientwise $\theta_a$ from
+Theorem~\ref{tame} gives $|f^a-g^a|_{at}=|f-g|_t$
+for \emph{all} $f,g\in\mathcal F_{\rm t}$ by moving to a
+common denominator and taking the Gauss maximum. Permuting the
+labels and raising real norms to the power $a$ therefore induces
+a homeomorphism of the closed hull onto the dilated closed hull,
+just as in Theorem~\ref{bounded}. The maps obey the group law.
+
+A deck element of $C$ acts on each finite-denominator series
+by its compatible tame roots, with which the chosen similarities
+commute. It preserves the hull and commutes with its radial
+homeomorphisms by density of the marked points. Thus the
+homeomorphisms descend through the compact quotient on slabs.
+The image of the hull is exactly the closure of the images of
+all finite-degree marked sets there, since compact images are
+closed and marks are dense upstairs. The ordinary degree
+closures have the same closed union as their marks. Restricting
+to interiors of slabs establishes the assertion over the open ray.
+\end{proof}
+
+\begin{lemma}\label{wild}
+For every $x\in S_{\rm t}$ one has
+\[
+                    |(Y-1)^p-X|_x\ge |X|_x .
+\]
+In particular, over every Gauss point of $X$ the wild graph
+$(Y-1)^p=X$ gives points outside the closed space carrying our action.
+\end{lemma}
+\begin{proof}
+Take an individual center $f(S_N)$, $p\nmid N$, and put $g=f-1$,
+$S_N^N=X$. At a fixed Gauss weight, the nonzero initial form of
+$g$ is a finite polynomial in the homogeneous variable
+$\operatorname{in}(S_N)$ over $\operatorname{gr}(K)$. Indeed only
+finitely many terms in this convergent series can have maximal norm.
+The Gauss variable is graded-transcendental over that coefficient
+ring, and $\operatorname{gr}(K)$ has characteristic $p$.
+When $|g|^p=|X|$, the initial form of $g^p$ is therefore a sum of
+terms in $\operatorname{in}(S_N)$ of degrees divisible by $p$.
+It cannot equal $\operatorname{in}(X)=\operatorname{in}(S_N)^N$.
+When the two norms differ, cancellation is also impossible.
+Thus $|g^p-X|=\max(|g|^p,|X|)$, including at $g=0$.
+Adding an independent Gauss variable $V$ of any radius to the
+graph coordinate cannot decrease the norm, since evaluation at
+$V=0$ gives the constant term of the polynomial in $V$.
+The inequality descends through $S_N^N=X$ and is closed under
+all limits across denominators. At a fixed Gauss point of $X$,
+adjoin a $p$th root of $X$ to its completed field and set
+$Y=1+X^{1/p}$, a unit since $t>0$. This gives a point in the
+original Berkovich torus with zero value on the left.
+\end{proof}
+The construction realizes every constant unit graph and every
+finite tame denominator simultaneously. A homeomorphism of the
+whole positive ray or of a saturated open tropical chart has
+additional fibers and attachment conditions.
+
+\begin{thebibliography}{9}
+\bibitem{line} \emph{Rational dilations of tropicalized rational-curve
+probes}, project note,
+\nolinkurl{rational_dilation_of_tropicalized_rational_curve_probes.tex}.
+\bibitem{HLP} E. Hrushovski, F. Loeser and B. Poonen,
+\href{https://arxiv.org/abs/1210.6485}{Berkovich spaces embed in Euclidean spaces},
+Enseign. Math. 60 (2014).
+\end{thebibliography}
+\end{document}

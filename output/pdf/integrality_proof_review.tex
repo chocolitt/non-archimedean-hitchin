@@ -1,0 +1,846 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.04in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\definecolor{ink}{RGB}{19,63,84}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={On the proof of integrality for rigid local systems}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\topic}[2]{\par\medskip\noindent\textbf{#1.}\enspace{\small\color{ink}#2.}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\noindent{\color{ink}\Large\bfseries #1\par}\vskip 5pt}
+\newcommand{\tline}[1]{\noindent{\small\itshape #1\par}\smallskip}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Conclusion and corrections}{verdict}
+\begin{center}
+{\Large\bfseries\color{ink} On the proof of integrality for rigid local systems\par}
+\smallskip
+{\small A report on Theorem 20.3.1 of \emph{Abelianization by relative trajectories\\
+and the spectral correspondence}\par}
+\end{center}
+\noindent
+I find the argument convincing, with the two local corrections below.
+The theorem concerns a semisimple complex local system of finite-order
+determinant on a smooth projective complex variety. Isolation of its
+character with that determinant fixed implies that the system admits a
+model over the ring of integers of a number field. The main issue is the
+existence of the family in Proposition 20.1.1. A family of representations
+realizing a ray in the Hitchin image would be insufficient. One needs a
+family specializing to the \emph{given} representation and on which the
+constant coefficients of all traces are integral.
+
+\topic{Dependence on the earlier results}{Lines 306--313, 5825--5976}
+For a curve one uses Proposition 12.5.1. On a surface one applies it on
+moving curves, compares the answers by Lemma 15.3.1, removes apparent
+collisions by Proposition 16.3.1 and constructs common summands by
+Proposition 17.1.1. The ordinary part of Lemma 17.2.1 and the norm
+calculation following it suffice for Lemma 19.2.1. The latter gives the
+family. The argument uses neither the proposed equivalence of categories
+nor the conditional dilation theorem. I have checked the assertions used
+in this chain. I make no judgment here on the additional classification
+and specialization statements.
+
+\topic{Rays near a mark}{Lines 2520--2556, 2777--2795}
+One must distinguish an arc drawn because a relative integral
+has the right argument from an arc carrying a term of the recursion.
+Only the latter must be primary near a collision. Here is an example. Take a degree-three cover $f:C\to B$ of an
+elliptic curve with four simple branch values, local permutations
+$(12),(12),(23),(23)$ and trivial handle permutations. Their product is
+one and they act transitively, so such a connected cover exists. Over the
+first value write $p$ for the ramification point and $q$ for the remaining
+point. For $\omega=f^*dz$ we have
+\[
+         \omega(p)=0,\qquad \omega(q)\ne0,\qquad
+         \int_p^q\omega=0
+\]
+for a suitable path. Indeed, approach a common base point on sheet 2,
+go around the third branch value and return on sheet 3 along the reverse
+approach. The projected loop is null homologous. Take the three graphs
+$0,\omega,\eta$, where $\eta$ is a nonzero holomorphic differential
+vanishing at $q$ (the genus is three). Switch from $0$ to $\omega$ at $p$.
+The resulting charge vanishes at the collision $q$ of $0$ and $\eta$, with
+nonzero derivative there. Its ray occurs at sufficiently large cutoff.
+The two ends near $q$ lie in different local components. A detour joining
+them must cross a fixed collar, so its length cannot be at most twice an
+action tending to zero. This deletes the spurious ray from the recursion
+near $q$, including before evaluation of the matrices.
+
+One can replace the sentence at lines 2546--2548 by the following.
+\emph{At each fixed cutoff, after shrinking about a collision, every
+term in the recursion is supported on a prescribed primary germ.
+The auxiliary graph may also contain arcs on which all coefficients
+are zero.} Use the same convention for the disks in Lemma 12.1.1.
+
+\topic{A sign convention}{Lines 3347--3350}
+With $\nu=-\log\nn{\cdot}$ the estimate is
+$\nu_z(u)-\nu_0(u)-\Re\xi(z)=o(|z|)$ in centered coordinates.
+For $\log\nn{u}$ the sign before $\Re\xi(z)$ is plus. The first case of
+restriction used in \S20 follows directly from the ordinary apartment law.
+
+\parttitle{1. The harmonic norm and the spectral support}{harmonic}
+\tline{Proposition 20.1.1, lines 5837--5929}
+\topic{The target of the harmonic map}{Lines 5858--5894}
+The Lefschetz isomorphism on fundamental groups allows successive cuts
+down to a surface. No spectral compatibility is needed to transport back a
+representation of this group. After finite extension the simple geometric
+constituents and a splitting are defined over a local field. A fixed point
+at infinity of the reduced building would give a proper invariant flag for
+the corresponding constituent. The alternative in
+\href{https://arxiv.org/pdf/2408.02783\#page=41}{Breiner--Dees--Mese,
+Theorem 7.5} thus gives an equivariant harmonic map. The base is compact
+and the finite-dimensional building has finite rank. For rank one one
+uses just the central coordinate.
+
+For a constituent of rank $m$, the required real one-form in the center
+has periods $v(\det\rho_i)/m$, with the convention that the vector is
+continued around the loop. Thus the determinant of a parallel frame has
+the prescribed additive increment. Two norms on each constituent can be
+split simultaneously. Taking the union of the splitting bases shows that
+squares of distances add under orthogonal sum, also after extending the
+field. The image is complete and geodesically convex. Nearest point
+projection preserves the boundary values of a competitor and decreases
+energy weakly. This justifies using the product map in the larger building.
+For the field one may adjoin indeterminates with independent values
+spanning the missing rational directions in $\R$, take an algebraic
+closure, then a maximal immediate extension. The resulting residue field
+is algebraically closed and the value group divisible. Any finite
+extension would be immediate, so this maximal field is algebraically closed.
+
+\topic{Regularity and extension}{Lines 5896--5925}
+One can work on the local-field factors throughout this step.
+\href{https://www.numdam.org/item/PMIHES_1992__76__165_0.pdf\#page=62}{Gromov--Schoen,
+Theorem 6.4} bounds the real dimension of the singular set by $n-2$.
+\href{https://www.numdam.org/item/PMIHES_1992__76__165_0.pdf\#page=71}{Their
+Theorem 7.3} gives pluriharmonicity on the regular set. These hypotheses
+apply on choosing a K\"ahler metric. The unordered differentials agree on
+overlaps by the apartment transition rule. Indeed the change between two
+apartments agrees on their intersection with an affine Weyl identification,
+so the differentials differ only by a permutation. Local Lipschitz regularity
+bounds the symmetric tensors. A cutoff on a doubled ball of radius $a$
+costs $O(a^{n-1})$ in $L^1$ of its gradient. Taking the maximum of the
+cutoffs and summing these costs proves removability in the distributional
+$\bar\partial$ equation.
+
+Factorization persists at a limit by compactness of bounded lists of
+complex covectors. Unique factorization recovers the list. Testing the
+polynomial on a frame gives monic equations for every root coordinate,
+hence finiteness. At a point with the maximal number of distinct roots,
+separate the clusters by evaluation on a vector and on a nearby frame.
+Each cluster remains a single distinct root. The contour sum divided by
+its multiplicity recovers it holomorphically. Closedness holds by density,
+and the pointwise list at every exceptional point is a limit of ordinary
+lists. In particular there is no extra vertical component.
+
+\topic{One distinct sheet}{Lines 5481--5485, 5927--5931}
+The calculation on the next page makes the whole norm vary by one
+scalar. The representation in this case is simply
+$\rho_R(\gamma)=U^{v(\det\rho(\gamma))/r}\rho(\gamma)$.
+The sign is forced already in rank one, where the coefficient of
+$U^{v(a)}$ has absolute value $|a|=e^{-v(a)}$.
+
+\parttitle{2. Local splittings and collisions}{splittings}
+\tline{Lines 1338--1432, 2226--2428 and 3334--3360}
+\topic{The exterior-power argument}{Lemmas 7.1.1 and 13.2.1}
+Separate the distinct central covectors by evaluation on an open cone of
+real directions. For a cut after $k$ sheets the sum of their forms is
+closed and holomorphic. In degree $k$ the component of least slope is
+unique across this cut, even with multiplicities. If that component realizes the
+minimum in the formula for the additive norm of a vector at the start,
+it continues to do so. The vector realizes the least possible increment. On an overlapping apartment the same
+conclusion follows from equality on a subsegment of positive length.
+Translations of a broken segment avoiding the exceptional set are dense
+by the Hausdorff measure bound. Passing to the limit preserves extremal
+increments, since log norm ratios vary uniformly on nonzero vectors.
+
+Simultaneously split the two endpoint norms. On a broken segment through
+an intermediate point, the lower bounds add to the attained determinant
+increment. Hence each bound is attained separately. Apply this also to
+the greatest complementary increment. Equality of the product of the two
+determinant norms with the full determinant norm gives orthogonality by
+the cofactor formula. All cuts use the same ordered basis. Wedging a vector
+in a middle group with the preceding or following determinants gives the
+two bounds within that group. For a repeated sheet the bounds agree.
+This proves the scalar law and suffices on any curve meeting the ordinary
+locus. Isolated missing points are removable by comparison with harmonic
+replacement, or one can use the continuous norm and the punctured
+apartment calculation directly in the curve argument.
+
+\topic{Sectors and flags}{Lemmas 10.0.1 and 10.0.2}
+On a generic radius, the leading terms of the Puiseux differences give a
+strict radial order. At an exceptional direction choose short transverse
+segments between two generic radii. Both endpoint frames are fixed.
+Weighted pivoting has only finitely many possible pivot sequences. Each
+comparison, for any given sequence, has eventual constant sign by the
+Puiseux expansions, allowing equality. Thus one simultaneous basis works
+for all small segments. Slightly broken segments fill a wedge.
+
+On overlaps, an entry of the change of basis surviving reduction can only
+increase the real height. This gives a flag at each angle. For a string of
+interchanges in which no pair reverses twice, the intermediate flags are
+determined by the ends. Indeed refine each block interchange by moving
+its basis vectors past the other block, transporting the internal flags
+by projection. Lengths add. In complete flags the predecessor at each
+reverse step is the subspace induced by the initial flag in the affected
+two-dimensional quotient. Any two splittings of the ends mix only pairs
+in the same relative order at both ends, proving independence of refinement.
+
+For $\Delta=az^d(1+O(|z|^\epsilon))$ the angular derivative of
+$\arg\Delta$ is $d+O(|z|^\epsilon)>0$. Thus near a meeting each tied
+pair reverses once. This justifies continuing the flags in the angle of
+projection and gives opposite end flags at a fixed spatial angle off the
+primary rays. Their splitting can change only in the indicated primary
+directions. In lifting the finitely many bases, every entry lost on
+reduction has a strict margin dominating the height oscillation after
+shrinking. Agreement on reduction suffices. No exact lifting theorem for
+galleries is needed.
+
+\parttitle{3. The punctured curve}{punctured}
+\tline{Lemma 11.1.1 and the finite graph argument in \S3}
+\noindent A detour from sheet $i$ to sheet $j$ has charge
+$Z=\int\lambda$ along the lifted path. A wall lies over
+$Z=e^{i\theta}a$ with $a>0$, called its action. A primary detour goes
+to a collision and back, and a history records the continuations and
+compositions of primary entries in a term of the recursion.
+
+\topic{Genericity and finiteness}{Lines 439--455, 485--514, 2475--2556}
+For two nonzero composable charges $Z_1,Z_2$ consider the real locus
+$Z_1/Z_2\in\R_{>0}$. If the ratio is nonconstant, delete its critical
+points and apply Sard to the argument of $Z_2$ on this locus. This gives
+the required transversality after excluding a null set of phases. If the
+ratio is constant positive the two actions increase in the same direction
+on a common arc. The argument using transitivity of the sheets in \S3 is
+unnecessary in this case. Opposite arrows would make a nonzero aligned
+period. All these exclusions are countable unions of null sets.
+
+On the filled reduced support put the length element given by the
+minimum gap between distinct covectors times base length. In a ramified
+coordinate at a mark this is comparable to a power of the radius times
+ordinary length. The induced topology is the original one. A Cauchy tail
+on the universal cover of a component stays in a single lift of a small
+neighborhood of its projected limit, by the positive cost of leaving a
+slightly larger neighborhood. The lifted length space is therefore
+complete and locally compact, hence proper. An increase $b$ of action
+adds two lifted segments of length at most $b$ each. Concatenation adds
+the bounds. This proves finiteness of the filled relative classes at
+bounded action with endpoints in small charts. Puncture windings can
+affect a matrix even when they do not affect the charge.
+
+\topic{The actual recursion}{Lines 2558--2606}
+At an ordinary vertex, signed differences around an undirected circuit of
+aligned arrows sum to an aligned period, hence to zero. Thus actions are
+differences of potentials on the labels. The algebra of positive arrows
+is triangular, and discarding actions above the cutoff gives an ideal in
+the algebra with all composites included. For instance, if
+$J=1+xE_{21}+yE_{32}+zE_{31}$ then
+\[
+               J^{-1}=1-xE_{21}-yE_{32}+(yx-z)E_{31}.
+\]
+The term $yx$ has exactly the action assigned to $z$. This also checks
+the rule when one traverses coincident noncommuting arrows backwards.
+At a vertex the new linear term has coefficient $\pm1$. All proper
+factors have smaller positive action. Going backwards along an edge also
+decreases action. With finitely many vertex and label pairs, this gives
+finite expressions and rules out extra winding choices. Every required
+outgoing germ is listed by the length estimate. Artificial arcs with no
+input carry zero.
+
+\topic{Flatness and the meridian}{Lines 619--698, 2607--2634}
+At an ordinary point take the first cutoff above the finitely many aligned
+values there. The retained circuit is exact. In the resulting frame,
+subsequent changes have the form $J'J^{-1}$ with error controlled by
+$\nn{J'-J}$. Shrink to compare all norms with a single fixed norm.
+Reduction modulo any sufficiently small operator ball now gives a flat
+system, since the artificial ends are invisible at this precision.
+At a puncture use the primary model on a cut disk. All further changes
+tend uniformly to the identity in the central norm as the disk shrinks.
+The ultrametric inequality bounds products of arbitrary length by the
+largest error. The tangential limit consequently reads the full corrected
+meridian, including ordinary continuation and the sheet permutation.
+
+\parttitle{4. The linear estimate on a curve}{linear}
+\tline{Lemmas 12.1.1, 12.2.1 and 12.3.1}
+\noindent Put one puncture in each triangular face, including every
+collision in this way. Let $h>1$ bound transport in both directions on
+the short paths in use. At the vertices identify the sheet sums with
+the given fibers by $a_v$. For $e=vw$ put
+\[
+       C_e=a_w N_e(g,J)a_v^{-1} T_e^{-1}-1,\qquad D=dC ,
+\]
+where $T_e$ is the given transport and $N_e$ the corrected transport
+formed from the ordinary edge maps $g$ and the primary matrices $J$.
+Changing the vertex sheet bases removes exactly the diagonal blocks
+of $u_v=a_v^{-1}\dot a_v$. Denote a variation in this gauge by $w$.
+
+\topic{Uniform initial error}{Lines 2713--2835}
+Fix the local models and a positive cutoff before choosing the mesh.
+Near each mark omit the unused germs described on the first page.
+On a smaller disk all other corrections have a common strict bound
+after subtracting the identity. Take closed unions of triangles inside
+the model disks containing still smaller disks. Retraction of each
+punctured triangle onto its boundary makes the prescribed transports
+consistent, including windings. On the remaining compact set an entry
+of a change between distinct labelled apartment blocks has norm at
+most one on an open overlap. Its log norm, if the entry is nonzero,
+has differential $\Re(\lambda_i-\lambda_j)$ and cannot have an
+interior maximum. Relatively compact pieces therefore give a common
+bound $q<1$. This applies also in the annuli where a primary change is
+strict. Choose $\delta_0$ strictly between the largest such bound and
+one. For $h$ close enough to one, $h^4q\le\delta_0$ after including the
+local errors in $q$. Thus the order of choices in lines 3193--3195 is
+legitimate. Reserve one small ordinary face within an apartment.
+
+\topic{The variation}{Lines 2740--2764, 2920--3022}
+For $\nn C<h^{-100}$ the claim is $\nn w\le h^{100}\nn{Dw}$.
+Normalize a putative counterexample by $\nn w=1$, so
+$\nn{Dw}<h^{-100}$. The matrix
+\[
+       B=N u_vN^{-1}-\dot N N^{-1}
+       \quad\text{changes across a ray by}\quad
+       B_+=JB_-J^{-1}-\dot J J^{-1}.
+\]
+A change of varying ordinary frame adds a block diagonal logarithmic
+derivative of norm at most one. Conjugation on a single block is
+isometric. In a differentiated history each transported primary retains
+its norm bound, and the sum over positions costs no factor. Expansion
+of inverses in a geometric series gives the same bounds in every degree,
+so differentiation commutes with the action limit on smaller parameter
+balls.
+
+The discrepancy at the end of an edge is
+$a_w^{-1}\dot C_e(1+C_e)^{-1}a_w$ up to sign. In a single star the
+edge maps in flat coordinates are within $h^4\nn C<1$ of the identity.
+Their products and inverses are isometries in this frame. Thus even for
+arbitrary edge words, telescoping and conjugation by the short paths to
+a face point give error $<h^{-60}$. The retraction of the punctured
+face is important here. Flatness holds for \emph{all} nearby data on
+that face, so one can differentiate the homotopy identity.
+
+\topic{The maximum}{Lines 3007--3057}
+Let $M$ be the maximum of one and the supremum of the off-diagonal
+norms. In ordinary frames the diagonal starts at zero, and the crossing
+rule bounds it by $M$, first to precision $<1$, then in the limit.
+At an ordinary point all changes to the off-diagonal entries are
+uniformly smaller than $M$. A sequence tending to the supremum there
+can therefore be read in a single frame, where a maximal entry must
+increase in some direction. At a collision the same argument applies
+between different limiting groups to the full rectangular block. Primary
+changes preserve its central norm, and all its entries have the same
+first-order variation.
+
+\parttitle{5. Rotation and the solution of the edge equations}{newton}
+\tline{Lines 2844--2883, 3059--3097, 2636--2709 and 3099--3235}
+\topic{Within one group}{Lemma 12.2.1}
+Reduce the finite sector matrices modulo norm $<M$ at the center.
+Survival of the $(j,i)$ entry implies $\Re(H_j-H_i)\ge0$ throughout
+the sector, since a negative value would increase its moving norm.
+Replace $\Re$ by $\Re(e^{-i\beta}\,\cdot\,)$ for
+$|\beta-\theta|<\pi/2$. Validity of this condition is closed in $\beta$.
+At a tie in a sector the difference changes sign, forcing vanishing.
+At a boundary, primary arrows strictly increase the projected height.
+On the tied quotient the two matrices therefore have the same
+off-diagonal zeros, even with the inhomogeneous term. The sign change
+forces vanishing on both sides. Compactness gives openness. The interval
+contains zero, and every difference off the primary directions has
+negative projection somewhere in it. This excludes a maximal
+off-diagonal entry, including a limiting maximum at the center.
+
+Consequently $u_v$ is strictly small. Along an edge in continued ordinary
+frames the diagonal stays strictly small, whence so does
+$\dot g_e g_e^{-1}$ at the terminal change of frame. Follow the chosen
+path to the tangential fiber and read the primary matrices in order
+\emph{before} resetting the ordinary frame. With zero incoming reduction
+the outgoing reduction is strictly triangular and has zero
+off-diagonal entries, hence vanishes. Thus every $\dot n$ has norm
+less than one, contradicting the normalization.
+
+\topic{The missing equations}{Lemma 12.4.1}
+Put $R_0=r^2$, $D_0=\sum m_i^2$. The weighted discriminant has degree
+$-(R_0-D_0)\chi(X)$. A pair of primitive order $d$ adds $2dm_im_j$
+primary parameters and contributes $2(d-1)m_im_j$ to this degree,
+counting on the ordering cover and dividing by its degree. The
+difference sums to $\sum_s(c_s-D_0)$, where $c_s$ is the sum of squares
+of the group ranks at face $s$. For $v$ vertices, $e$ edges and $P_0$
+primary parameters, Euler's formula now gives
+\[
+   \dim\operatorname{dom}D=v(R_0-D_0)+eD_0+P_0
+                  =eR_0-\sum_s(R_0-c_s).
+\]
+
+Let $P$ keep the entries between distinct transported groups at each
+face and put $A=P d_E$, with $d_E$ the simplicial differential.
+The product around a triangle preserves these groups by the meridian
+calculation. Its linear term gives $\nn{AC}\le h^{40}\delta^2$, where
+$\delta=\nn C$. Differentiating the projection costs a factor times the
+meridian minus one, giving $\nn{AD}\le h^{40}\delta$. Indeed the
+projection and its derivative cost at most $h^8$, an edge error costs
+$h^2\delta$ and an edge derivative $h^{10}$. For the transpose, the
+trace representatives have zero group diagonal. If the dual edge
+differences have norm at most $d$, their norms truncated below at $h^2d$
+glue. Above this threshold the maximum propagates by subharmonicity.
+At the reserved vertex a maximum must be in an apartment diagonal
+block. Agreement on reduction forces a nonzero group diagonal, a
+contradiction. Trace duality and spherical completeness give the stated
+right inverse $B'$.
+
+\topic{Iteration}{Proposition 12.5.1}
+With $\Pi=1-B'A$, the perturbation of $D$ costs $h^{80}\delta<h^{-100}$.
+Thus $\Pi D$ maps bijectively onto $\ker A$ by the count.
+Also $\nn{\Pi C}\le\delta$. The correction costs $h^{100}\delta$, the
+residual linear error $h^{180}\delta^2$, and the higher terms at most
+$h^{210}\delta^2$. These imply the claimed contraction for
+$h^{1000}\delta_0<1$. All corrections preserve the strict comparison
+on the reserved face. At the limit the edge equations identify the
+systems on a retract of the punctured curve. The meridians are then
+trivial, so the data fill and auxiliary marks may be forgotten. The limiting
+isomorphism preserves the norms since its log operator norm and that
+of its inverse are subharmonic, extend continuously across the marks,
+and vanish at a vertex.
+
+\parttitle{6. What is uniform in a pencil?}{pencils}
+\tline{Lines 3648--3665, 3848--3935, 3967--4098 and 5933--5947}
+\topic{Ambient primitives}{The reduced support $S$}
+On a projective resolution the tautological one-form is holomorphic,
+closed, and zero on tangent vectors to a fiber of the resolution.
+A sufficiently small triangulated neighborhood of the compact fiber
+retracts onto it. All periods in that neighborhood vanish, as can be
+checked on piecewise smooth paths in a triangulation of the fiber.
+Set the primitives to zero on each component of the fiber. Properness
+allows one to shrink downstairs. On the fiber product the difference
+of the two primitives is constant on connected smooth strata. By local
+finiteness and properness only strata whose closures meet the central
+fiber need be kept. Their constants are zero. This gives a continuous
+primitive downstairs, holomorphic on the normalization, with subanalytic
+graph locally by proper projection. This argument explains why one can
+concatenate at an actual singular point even when the two branches are
+different. The period group is countable by triangulability.
+
+\topic{Members and marks}{Section 15.1}
+Work on a surface. At an ordinary point, annihilating the tangent by a
+fixed nonzero difference and killing the next derivative are independent
+conditions on first and second jets once the curve passes through the
+point. The excluded incidence therefore has positive codimension in
+the linear system. This allows several pairs to vanish at the same
+point, each to first order. The transverse local coverings at general
+discriminant points have constant permutations and, after removing
+vanishing leading coefficients, constant Puiseux orders.
+
+For high degree, two singular points or a degenerate Hessian at a
+singular point give codimension at least two. A general pencil avoids
+both. If $dH=A+B$ with $0<H\cdot A\le dH^2/2$, the index theorem gives
+$A\cdot B\ge d(H\cdot A)/2>1$, excluding a reducible nodal member.
+Curves integral for an ordinary kernel foliation form at most a
+one-dimensional family. The pointed incidence has finite fibers over a
+general point of the surface swept out, since each of the finitely many
+regular local kernels has a unique integral germ there. The requirement
+of identical vanishing is algebraic, for instance by taking the product
+over pairs of the squared projected differences. Thus one can arrange
+generic separation on every limiting member.
+
+On the finite parameter cover marking each tangency, the differential
+$dZ_a$ extends by pullback from the marked lifts. Off the base locus at
+a regular tangency one has $\lambda_j-\lambda_i=h\,df$ with $h\ne0$,
+where $f$ is the pencil map. Since $f(q_a(t))=t$ locally, $dZ_a$ is
+generically nonzero. Remove its finitely many zeros. Periods and the
+critical incidences for phases can be described in a countable family
+of local charts, exhausted by compact pieces. Their projections are
+measurable. Fubini on the countable set of pencils is legitimate.
+Lefschetz surjectivity preserves semisimplicity on each smooth member.
+
+\topic{Two distinct finiteness statements}{Lemmas 15.2.1 and 15.2.2}
+Near a regular parameter the fixed orders compare gap metrics uniformly.
+Bounded length gives finitely many filled classes and subanalytic cell
+decomposition bounds the number of edges and vertices. No recursive
+branch revisits the same vertex and ordered pair, and branching is bounded.
+After apparent entries vanish, a visit from an inner disk to the outside
+of its outer disk costs a fixed amount. Inside the disk an ambient
+primitive telescopes the entire visit. Outside, bounded ordinary length
+bounds the number of chart changes. This second argument permits
+degenerating projected marks on a smooth limiting curve.
+
+\parttitle{7. Comparison at an exceptional phase}{comparison}
+\tline{Lemma 15.3.1 and Remark 15.3.2, lines 4107--4302}
+\topic{The order of limits}{Lines 4129--4195}
+In the second application the limiting curve need only be smooth,
+meet the ordinary locus, and separate the projected labels generically.
+For either finite list every limiting charge on a small cut disk is a
+constant plus $H_j-H_i$, with nonconstant difference. Thus at any fixed
+accuracy there are finitely many incident arcs on the Puiseux cover.
+After shrinking they are polar graphs, either coincident or disjoint
+away from the center. Each open sector, however narrow, has a dense set
+of points avoiding the countably many levels.
+
+Compare two sequences using the same ultrafilter. A bounded scalar
+sequence with nonzero limiting norm has a bounded inverse on a set in
+the ultrafilter. Modulo sequences of limiting norm zero one therefore obtains a field. Orthogonal
+frames and their inverses are bounded in an ambient frame, by continuity
+of the given norm. Passing to this field preserves ranks and the maximum
+formula. On any fixed compact path missing the finite levels, low crossings
+eventually disappear. For two fixed test points in one sector one may
+use paths of uniformly bounded length within that sector. First take
+the limit along each such path, then let its endpoints approach the
+center. There is no need for one index to work for all paths.
+An error strictly smaller than one between bases in the varying norms
+preserves those norms exactly. This yields the constant sector frames
+to the chosen accuracy with the asserted exact scalar law.
+
+\topic{Coalescing arcs}{Lines 4196--4246}
+At a general point on an open limiting arc, avoid the zeros of the
+finitely many charge germs. The retained positive actions on a sufficiently
+short fixed transversal are bounded below by some $\delta>0$ for nearby
+curves. Terms with $k$ changes of sheet cost at most $Ce^{-ck\delta}$.
+Thus only bounded $k$ can matter, even without a uniform bound on the
+number of crossings. Take the limit and then shorten the transversal.
+For $Z=e^{i\theta}a_0+H_j-H_i$ the conversion to central norms multiplies
+the bound $e^{-\Re Z}$ by $e^{\Re(H_j-H_i)}$. The result is
+$e^{-ca_0}$, strictly less than one for $a_0>0$, uniformly for this
+finite list. The remaining changes on reduction increase the projected
+height for every $|\beta-\theta|<\pi/2$.
+
+\topic{The diagonal term}{Lines 4248--4301}
+If the off-diagonal supremum $M$ is positive, compactness and the finite
+sector frames at accuracy $<M$ give an entry of central norm $M$.
+Indeed, pass to a sector containing a subsequence tending to the
+supremum and use continuity of the finitely many block norms there.
+Extra cuts or centered levels can be avoided by moving each test
+point slightly at this accuracy. Write the comparison as $D+R$ with
+$D$ block diagonal. In $B'(D+R)B$
+one can reduce the two outer matrices for the $R$ term. The possibly
+larger term $B'DB$ preserves $\Im(e^{-i\theta}H)$ modulo the error.
+A tie for $\Re(e^{-i\beta}H)$ as well forces equality of the complex
+primitives, since the determinant of the two real functionals is
+$\cos(\beta-\theta)>0$. Distinct primitive values are separated on a
+small punctured disk. Hence the contribution of $D$ between different
+tied labels vanishes modulo norm $<M$. On a tied quotient the
+reductions of $B',B$ act by block diagonal isomorphisms. The order
+condition on $R$ implies that its tied entries on the two sides have
+the same zeros. Rotation therefore applies as on page 6,
+contradicting the maximal entry. If convergence over $K$ failed, two
+subsequences separated by a fixed positive amount would contradict
+this ultralimit comparison. The same proof at $M=1$ is local and
+compares with a fixed ambient apartment.
+
+\parttitle{8. Reading an apparent entry}{apparent}
+\tline{Lemmas 16.1.1 and 16.2.1, lines 4306--4516}
+\noindent For a marked ordered pair $a=(i,j)$ put $Z_a=H_j(q_a)-H_i(q_a)$
+using continued ambient primitives at the moving point $q_a$. Write
+$g_a$ for the minimum of $-\log\nn n$ over its primary entries $n$,
+with value $+\infty$ for the zero map. Let $G_a$ be the lower envelope
+over nearby admissible parameters, including the parameter itself when
+admissible. In particular $G_a(t)\le g_a(t)$ at such a parameter.
+
+\topic{The one linear term}{Lines 4322--4357}
+An apparent collision is a coincidence of projected covectors at a
+point where the ambient covectors are distinct. In a coordinate $z$
+on a regular member each colliding primitive difference, centered at
+the mark, is $z^2u_{ji}$ with $u_{ji}(0)\ne0$. Take a short interval
+about a ray direction, grouping coincident limiting directions. All
+its centered arrows increase a fixed order, by evaluating the real
+parts in the middle direction and using $c=\cos\theta>0$. A given
+ordered pair has one ray there if it occurs. Its primary coefficient
+continues linearly through a joint with coefficient one in the forward
+convention. A reverse crossing changes its linear sign and leaves the
+column-to-row direction of each contributing arrow unchanged. Every
+other confined contribution is a composition through intermediate
+labels. To make the perturbations precise, circles of radius $\rho$
+with centers displaced by $<\rho^2$ form a subanalytic family. The
+angular derivative of the argument of the centered difference is
+$2+O(\rho)$ there. Generic centers, radii and endpoint angles in the
+given margins meet the countably many transversality requirements.
+
+\topic{Measurement in the ambient space}{Lines 4359--4411}
+Apply the preceding local comparison to the limit on a fixed disk
+at accuracy less than one. There are finitely many sector frames,
+so their strictly contracting graph maps admit a common strict bound.
+Choose small fixed test endpoints and only then vary the curve.
+The norm of a graph vector at both centers and both endpoints is the
+norm on its indicated ambient block. Thus the operator norm of the
+projection from the incoming $i$ block to the outgoing $j$ block is
+multiplied, on changing center from $t$ to $s$, by
+\[
+                        e^{-\Re(Z_a(s)-Z_a(t))}.
+\]
+This is the target norm ratio divided by the source norm ratio.
+If primary norms approach one, choose such a pair of smallest order
+gap in a fixed interval. Every confined nonlinear term then has a
+uniformly strict bound. Leaving the disk costs a fixed positive amount.
+The linear term would force the projection norm to approach one,
+contradicting the uniform graph bound. This proves local strict
+positivity even at a parameter whose own phase is inadmissible.
+
+\topic{The alternative}{Lines 4440--4515}
+Choose a ray realizing the lower limit $G_a(t)$. If a competing term
+can reach the size $e^{-G_a(t)}$ in the limit, the total action is
+bounded and so is the number of primary factors. Pass to a subsequence
+fixing the list and the filled relative classes. A switch at an actual
+point of $S$ has zero primitive difference. At an apparent switch one
+subtracts $Z_l$. Continuation of a fixed representative shows that the
+remaining period is fixed locally, even for a dense period group.
+The norm inequality follows by lower limits, dropping genuine costs.
+Thus, with $A$ the limiting total action and $\Pi$ the period group,
+\[
+       e^{i\theta}A=Z_a(t)-\sum_l Z_l(t)\pmod{\Pi},
+       \qquad cA+\sum_l G_l(t)\le G_a(t).
+\]
+Otherwise the competing terms are uniformly smaller by a strict
+factor on small arcs. A nonzero limiting projection between fixed graph
+coordinates has locally constant norm. The displayed ratio now gives
+$G_a(s)\le G_a(t)+\Re(Z_a(s)-Z_a(t))$ on taking the lower envelope.
+
+\parttitle{9. Continuation and the infinite tree}{tree}
+\tline{The end of Lemma 16.2.1, Lemma 16.2.2 and Proposition 16.3.1}
+\topic{The uniform lower bound}{Lines 4435--4437, 4482--4485}
+I would expand this point. In a neighborhood of a regular parameter
+choose two \emph{fixed} concentric moving disks of radii $R/2,R$ at
+each mark, the larger containing no other mark. Let $m>0$ be a common
+lower bound for the projected gap on the collars, in these coordinates.
+A history ending in the inner disk which leaves the larger disk has
+action at least $mR/4$ by the length bound. In a product on a shrinking
+arc the same conclusion holds if any constituent history leaves.
+
+For a split at any fixed nearby parameter, a limiting total action
+$A<mR/4$ therefore comes entirely from histories confined to the larger
+disk. There all charges telescope to differences centered at that one
+mark. On an arc of radius $\rho$ each is $O(\rho^2)$. The factors in a
+product follow an increasing order, so there are at most $r-1$ of them.
+It follows that $A=0$. After exclusion of the unique linear term there
+are at least two primary factors. This proves local uniformity without
+requiring uniform separation of the rays. For example, the local
+primitive differences $z^2$ and $z^2(1+i(z-s))$ at phase zero have a
+common positive value at $z=s>0$, tending to zero with $s$. A lower
+bound for the actions of all nearby joints would be too strong.
+
+\topic{Limits of parameters}{Lines 4518--4583}
+At an exceptional member put disjoint balls about the finitely many
+limiting marks, nodes and other exceptional points. On the two collars
+at a node, as on the other collars, smooth convergence and generic
+separation give a positive lower bound. A small-action split is confined
+to one such ball. Center the ambient primitives separately at each point
+of the spectral fiber there. Telescoping on the approaching paths and
+then taking the limit at a fixed regular $t$ gives
+\[
+       e^{i\theta}A=(Z_a(t)-Z_a(b))-\sum_l(Z_l(t)-Z_l(b))
+\]
+exactly. No uniform bound on the number of switches near $b$ is needed.
+
+Along $dZ_a=-e^{i\theta}ds$ the permitted upper bound decreases at
+speed $c$. Lower semicontinuity preserves the bound at a regular
+endpoint. If continuation fails, (16.2) would extend it, so a split is
+available. Summing (16.4) on finite subtrees bounds the sum of all
+trajectory lengths and split actions by the initial cost divided by $c$.
+The metric $\min_a|dZ_a|$ induces the original compact topology. An
+infinite branch has a limit, necessarily exceptional since on a regular
+compact set a split costs either a positive action or a sibling of
+uniformly positive cost.
+
+\topic{No infinite sum of exceptional values}{Lines 4585--4624}
+The sum of the tail lengths tends to zero. By finite branching every
+remaining infinite subtree at large depth lies in a single exceptional
+disk, including its finite twigs. There the centered imaginary parts $I$
+are additive. Nonzero root mass $m_0=|I|$ could be distributed to children
+with mass at most $|I_l|$ each. Since locally $Z_a-Z_a(b)=u^n v(u)$
+with $v(0)\ne0$, one has $|dZ_a|\ge k|I_a|\,|d\log|u||$. The expected
+variation of $\log|u|$ on the resulting random branch is therefore finite,
+contrary to convergence to $b$. Thus the centered mass is zero. Only
+finitely many earlier splits remain, giving the claimed countable set
+of levels. Each is null since $dZ_a\ne0$ on the regular parameter curve.
+
+\parttitle{10. Passage from curves to the surface}{surface}
+\tline{Proposition 17.1.1, the ordinary part of Lemma 17.2.1 and lines 4954--4968}
+\noindent Write $U$ for the locus where the number of distinct ambient
+covectors is maximal. Let $V\subset U$ be obtained by removing the levels
+$\Im(e^{-i\theta}Z)=0$ for integrals $Z$ on $S$ between different
+points above the same base point. These levels have nonzero differential
+because $dZ=\lambda_j-\lambda_i\ne0$. There are only countably many
+local classes, so $V$ is dense.
+
+\topic{Independence of the curve}{Lines 4635--4693}
+Once apparent primary maps vanish, every nonzero history switches
+at actual points of the ambient support. At an apparent mark the
+meridian identity now fills the ordinary system as well. Removing the
+countable null sets still leaves a dense family in the linear system.
+At $x$ away from all ambient levels, smooth complete intersections
+through $x$ with separating tangent form a nonempty Zariski open in a
+linear system. This open set is connected in the complex topology.
+Approximate a pointed member by pointed curves of the dense family.
+Lemma 15.3.1 with the ambient lists gives a unique limit. For a sequence
+of pointed members, approximate the $n$th one so that both the geometric
+error and the projector error tend to zero. The same lemma then gives
+continuity of the limit. A continuous map to a non-archimedean matrix
+space is constant on a connected space. This is the required independence.
+
+\topic{Constancy to a given accuracy}{Lines 4695--4736}
+Here is a precise way of propagating the estimate. Use a relatively compact
+incidence chart and one fixed ambient flat frame. For each $A$ take
+projectors modulo the additive ball of radius $C e^{-cA}$ in that frame.
+The constant $C$ can be chosen using the uniform length bound for a
+short move in the chart and the comparison of the ambient norms. On the
+ordinary locus off the finite list, move along the limiting curve to a
+nearby ordinary test point missing \emph{every} level. On approximants
+this costs at most the stated error, and the far endpoints have a unique
+limit. Thus all sufficiently close approximants have the same class.
+Otherwise two sequences with distinct classes would contradict that
+estimate at the test point.
+
+This defines a locally constant class on the incidence chart off the
+finite levels, even at a projected tangency. Pull it back by a local
+section of evaluation, perturbing the tangent within the fiber at points
+of $V$. The centered imaginary levels order the labels in each group.
+Connectedness of the finite chamber now suffices. The set $V$ itself
+may be quite disconnected. Increasing the finite lists gives the
+one-sided limits at a general face.
+
+\topic{Bounds at the face}{Lines 4738--4804}
+Test a short transverse arc on approximating curves. The length tends
+to zero and an ordinary point admits no genuine detour of arbitrarily
+small action. At fixed cutoff the incident arrows therefore have
+positive limiting actions. Concatenation gives ambient charges, unique
+for fixed endpoints by period exclusion. There is no positive cycle,
+so a chain has at most $r-1$ changes. Multiplying the estimates gives
+$e^{-ca}$ for a block of action $a$, and orthogonality gives isometric
+diagonal blocks. A bounded sum uses bounded factors, so only finitely
+many germs occur locally. If the sum tends to zero, all the factors
+are centered in the same group by Lemma 15.2.2. For comparison with an
+ordinary apartment the local rotation proof works also in order one,
+when the angular derivative is $1+o(1)$. A uniform local lower bound
+for occurring actions propagates this strict comparison across the
+finitely many adjacent chambers.
+
+\parttitle{11. The weighted representation}{weighted}
+\tline{Lines 4808--4968 and Lemma 19.2.1, lines 5438--5612}
+\noindent Give the group algebra of the discrete additive group $\R$
+the maximum coefficient norm, and let $R$ be its completion over $K$.
+The basis monomials satisfy $U^dU^{d'}=U^{d+d'}$ and have norm one.
+Weight ordinary sheet transport along $\alpha$ by
+$U^{\Re\int_\alpha\lambda}$, and a jump of charge $Z$ by $U^{\Re Z}$.
+
+\topic{Ordinary transport}{Lines 4854--4968}
+At an ordinary point keep the diagonal blocks $T^o$ of the change
+$T$ from incoming to outgoing coordinates. At each finite precision,
+continue the incident charges to the central point. They form an acyclic
+order there. On the resulting triangular algebra taking the diagonal is
+multiplicative. In a finite chamber the flat transport is diagonal in
+the endpoint splittings to error $O(e^{-cA})$. Thus around a sufficiently
+small polygon the modified product equals the diagonal of the flat
+product to this accuracy. This gives a local system of blocks by the
+subdivision argument below. In the parallel apartment each sheet graph
+has the norm of its projected block. The diagonal identifications at
+crossings preserve the point norm, and the chamber projections are
+within $O(e^{-cA})$ of the identity in these block coordinates. At high
+accuracy this gives the exact scalar law (9.1).
+
+\topic{Reversal and convergence}{Lines 5481--5533}
+In outgoing coordinates put $J=T(T^o)^{-1}$. The diagonal of $T^{-1}$
+is $(T^o)^{-1}$. Thus the reverse jump in its own outgoing coordinates is
+\[
+                J_{\rm rev}=(T^o)^{-1}J^{-1}T^o.
+\]
+This is the inverse after ordinary identification. Every chain between
+fixed labels has the same total aligned charge. Consequently weighting
+the off-diagonal entries by $U^{\Re Z}$ commutes with triangular inversion.
+Inserting the whole $J$ at each retained crossing recovers the flat
+transport in the limit, since $JT^o=T$. The change from omitting terms
+above $A$ costs at most $\exp(C\ell-cA)$ along a path of length $\ell$,
+independently of the number of factors. The same bound holds after
+weighting. The map $d\mapsto U^d$ is discontinuous. Ordinary integrals
+add exactly on subdivision, so no continuity in the exponent is used.
+
+\topic{Relations, including at the discriminant}{Lines 5535--5586}
+Fix the cutoff before shrinking a ball about $p$. Gauge each label at
+each endpoint by $U^{\Re H_i^p}$. Ordinary degrees disappear. A retained
+arrow now has degree $\Re(Z-H_j^p+H_i^p)=\Re Z(p)$. Short paths in the
+primitive neighborhoods realize $Z(p)$ between actual points of $S_p$.
+Ordinary continuation may permute the sheets within one group. Between
+any two groups, two total charges would differ by an aligned period,
+hence agree. For a return to one group the degree is zero. Thus each
+block of the truncated loop minus the identity is multiplied by a single
+unit monomial. Its norm is unchanged, even when terms cancel. Restoring
+the tails gives error $O(e^{-cA})$.
+
+Fill a fixed relation by a piecewise smooth disk. On a sufficiently fine
+square grid, perturb the vertices into $V$ and the edges into general
+position with length bounded by a fixed multiple of the mesh. Real
+codimension two suffices to avoid the discriminant on edges. Reaching
+cells along a side and a row gives uniformly bounded conjugating lengths.
+The ultrametric inequality bounds the total error independently of the
+mesh. Letting $A$ grow proves the relation exactly. This argument
+also proves ordinary flatness when the disk lies in the ordinary locus.
+
+\parttitle{12. Isolation and the integral lattice}{arithmetic}
+\tline{Lines 5588--5612 and 5957--6092}
+\topic{Determinants and traces}{Equations (19.2) and (19.3)}
+Each crossing has determinant one. An ordinary segment contributes its
+real integral to the determinant exponent once per basis vector on its
+sheet. The permutation sign is unchanged. Around a loop the sum is the
+change of additive norm of a parallel determinant vector, namely
+$v(\det\rho(\gamma))$. In particular a finite-order determinant stays
+fixed. Augmentation recovers the given system since the full unweighted
+product is its flat transport. A constant conjugation arranges the
+specified base point and basis.
+
+A term of the trace returns to its initial block. If its degree is $d$,
+its operator $M$ satisfies $\nu(Mu)\ge\nu(u)+d$ by the scalar law on
+ordinary segments and the estimate at each crossing. In an orthonormal
+basis $|\operatorname{tr}M|\le e^{-d}$. For any tolerance, deleting
+terms using sufficiently high actions leaves finitely many choices on
+the fixed path. Thus grouping by degree is legitimate and
+$|b_{\gamma,0}|\le1$. Augmenting this estimate alone would say nothing
+about negative degrees.
+
+\topic{Isolation, including nilpotents}{Lemma 20.2.1}
+The completed group algebra consists of coefficient families vanishing
+at infinity on the discrete group $\R$. A nonzero family attains its
+maximum norm. Divide by a maximizing coefficient and reduce. The
+result has finite nonempty support and the coefficient at the sum of
+the two least exponents in a product cannot cancel. Thus the ring is a
+domain. Augmentation is continuous by the ultrametric inequality. The
+map to the fixed-determinant character scheme meets the isolated point
+there. That point is open and closed, so connectedness forces the whole
+image into it. Reducedness of the source kills the nilpotents. Consequently
+\[
+        \operatorname{tr}\rho_R(\gamma)
+        =\operatorname{tr}\rho(\gamma)\,U^0=b_{\gamma,0}U^0 .
+\]
+No tangent-space hypothesis enters. The scope of
+\href{https://arxiv.org/pdf/1711.06436}{Esnault--Groechenig, Theorem 1.1}
+and the projective examples in
+\href{https://arxiv.org/pdf/2206.03590}{de Jong--Esnault--Groechenig, \S3}
+agree with the distinction made in the manuscript.
+
+\topic{All places and one lattice}{Theorem 20.3.1}
+The finite determinant descends to a number field. The group has a
+finite presentation, so the representation scheme and its reductive
+quotient with fixed determinant have finite type over that field. Geometric irreducible
+components and their dimensions persist under algebraically closed
+extension, so an isolated point descends to $\overline{\Q}$ and stays
+isolated. The nonempty representation fiber has an algebraic point.
+Semisimplify there and choose a number field $F$ containing matrices for
+the resulting simple factors. Absolute simplicity persists on completion by the matrix algebra
+criterion. At each place extend the resulting embedding of $F$ to
+its algebraic closure in the chosen algebraically closed field.
+Applying the argument at every finite place gives traces in $\OO_F$.
+
+The monodromy span $D$ acts faithfully and semisimply, so its radical
+vanishes. After geometric extension the trace pairing is a sum of matrix
+trace pairings with nonzero multiplicities. The lattice dual to the span
+of a monodromy basis therefore bounds denominators of all monodromy
+matrices. The sum of the translates of $\OO_F^r$ is a full stable
+lattice by Noetherianity. For its determinant ideal $\mathfrak a$, write
+$\mathfrak a^n=(a)$. After adjoining $\sqrt[n]{a}$ the extended ideal
+equals $(\sqrt[n]{a})$ by unique factorization of ideals. The lattice
+is then free by the Steinitz classification. This proves the stated
+integral model.
+
+\medskip\noindent{\footnotesize\color{ink}Line numbers refer to the 6,150-line source
+\texttt{spectral\_lines\_by\_relative\_trajectory\_integration.tex},
+SHA-256 prefix \texttt{995ec5bf27962847}.}
+\end{document}

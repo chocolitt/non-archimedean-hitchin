@@ -1,0 +1,429 @@
+\section{The local defect and its global meaning}\label{sec:defect}
+
+Work over $\C$. Let $X$ be a smooth surface and
+$i:Y\hookrightarrow T^*X$ an integral normal Lagrangian surface, finite
+of degree $r$ over $X$ via $\pi$. Put $U=Y_{\reg}$ and let $j:U\hookrightarrow Y$.
+Fix a rank-one reflexive coherent sheaf $M$ on $Y$, so
+$L_U=M|_U$ is a line bundle and $M=j_*L_U$. Local statements below also
+apply to analytic germs; projectivity is needed only for the global
+Chern-number identity.
+
+Choose a resolution $\mu:Z\to Y$, an isomorphism over $U$, whose exceptional
+divisor has simple normal crossings. After refinement, choose a line
+bundle $\cL$ on $Z$ extending $L_U$. Write $f=\pi\mu$ and $g=i\mu$.
+For a singular point $y$, denote the exceptional curves over $y$ by $E_i$.
+A rational exceptional divisor is a rational linear combination of these
+curves. Their negative definite intersection matrix determines a unique
+such divisor $A_y$ by
+\begin{equation}\label{eq:A}
+ A_y\cdot E_i=\deg(\cL|_{E_i})-\frac12K_Z\cdot E_i.
+\end{equation}
+Here $K_Z$ denotes the canonical class. The term $f^*K_X$ has zero
+intersection with every $E_i$.
+
+The symplectic form $\omega$ on $T^*X$ gives the derivative complex
+\begin{equation}\label{eq:complex}
+ T_Z\xrightarrow{dg}g^*T(T^*X)
+       \xrightarrow{(dg)^t\omega}\Omega_Z^1.
+\end{equation}
+The composite is zero since $g^*\omega=0$. The complex is exact off the
+exceptional set, and its first map is injective as a sheaf map. Let
+$\cH^1,\cH^2$ be its middle and final cohomology sheaves, and use a
+subscript $y$ for their summands supported over $y$. Set
+\[
+ C_y=\chi(\cH^2_y)-\chi(\cH^1_y),\qquad
+ \epsilon_y(\cL)=\len_y(M/\mu_*\cL)+\len_yR^1\mu_*\cL.
+\]
+Here $\len_y$ denotes length over $\cO_{Y,y}$, and the Euler
+characteristic of a sheaf on the exceptional fiber is the alternating
+sum of the dimensions of its coherent cohomology. These dimensions
+are finite because its support is proper.
+The inclusion $\mu_*\cL\subset M$ comes from restriction to $U$; its
+quotient has finite length. Define
+\begin{equation}\label{eq:defect}
+ \boxed{\displaystyle
+ d_y(M;i)=-\frac12A_y^2+\frac{C_y}{24}-\epsilon_y(\cL).}
+\end{equation}
+One may resolve until the pullback of $M$, after removing torsion, is
+a line bundle; for this extension $\mu_*\cL=M$. Allowing other
+extensions will also let us use the canonical extension of a flat
+connection across the exceptional divisor, discussed in
+\S\ref{sec:finite}.
+
+\begin{proposition}\label{prop:localglobal}
+The number \eqref{eq:defect} depends only on the embedded germ $(Y,y)$
+and the module germ $M_y$, not on $\mu$ or $\cL$. If $X$ is projective and
+\begin{equation}\label{eq:half}
+ c_1(L_U)=\frac12c_1(\omega_U\otimes\pi^*\omega_X^{-1})
+ \quad\text{in }H^2(U,\Q),
+\end{equation}
+then $\mathcal E=\pi_*M$ is a vector bundle, $c_1(\mathcal E)=0$ rationally, and
+\begin{equation}\label{eq:global}
+ \boxed{\displaystyle
+ \int_Xc_2(\mathcal E)=r\chi(\cO_X)-\chi(Y,M)
+             =\sum_{y\in Y\setminus U}d_y(M;i).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First replace $\cL$ by $\cL(F)$ for an integral exceptional divisor $F$
+over $y$. Riemann--Roch on the exceptional divisor gives
+\[
+ A'_y=A_y+F,\qquad
+ \epsilon_y(\cL(F))-\epsilon_y(\cL)
+       =-A_y\cdot F-\frac12F^2.
+\]
+Indeed, the relative Euler characteristic changes by the negative of
+$\chi(\cL(F))-\chi(\cL)
+=c_1(\cL)\cdot F+(F^2-K_Z\cdot F)/2$; this difference is supported on $F$
+and is meaningful also locally. The two changes in \eqref{eq:defect}
+cancel. Any two extensions differ by such a divisor.
+
+For a point blowup $\beta:Z'\to Z$ over $y$, with exceptional curve $B$,
+take $\cL'=\beta^*\cL$. Then
+\[
+ A'_y=\beta^*A_y-\tfrac12B,\qquad
+ (A'_y)^2=A_y^2-\tfrac14,\qquad
+ \epsilon'_y=\epsilon_y,\qquad C'_y=C_y-3.
+\]
+For the last equality, the cotangent sequence of a blowup gives
+\[
+ 0\longrightarrow\beta^*\Omega_Z^1\longrightarrow\Omega_{Z'}^1
+   \longrightarrow\cO_B(-2)\longrightarrow0.
+\]
+Dualizing gives the tangent contribution $-[\cO_B(1)]$ in $K$-theory.
+Thus the difference between the derivative complex on $Z'$ and the
+derived pullback of \eqref{eq:complex} is
+$[\cO_B(-2)]-[\cO_B(1)]$, of Euler characteristic $-3$;
+derived pullback preserves the old Euler characteristic since
+$R\beta_*\cO_{Z'}=\cO_Z$.
+Thus the change in $d_y$ is $1/8-3/24=0$.
+A common resolution proves independence.
+
+For the global assertion, reflexive sheaves on normal surfaces are
+Cohen--Macaulay, so the finite pushforward $\mathcal E$ is locally free over the
+regular surface $X$. Put
+\[
+ a=c_1(\cL)-\tfrac12(K_Z-f^*K_X),\qquad
+ \Delta=p_1(TZ)-f^*p_1(TX),\quad p_1=c_1^2-2c_2.
+\]
+Condition \eqref{eq:half} implies $a=\sum_yA_y$ in $H^2(Z,\Q)$.
+The identity of coherent $K$-classes
+\[
+ [\cH^2]-[\cH^1]=[TZ]+[\Omega_Z^1]-g^*[T(T^*X)]
+\]
+shows that $\ch_2(\cH^2-\cH^1)=\Delta$.
+Their codimension-one classes cancel componentwise: at a generic point
+of an exceptional curve, work over its discrete valuation ring with
+uniformizer $t$. The saturated derivative image is a Lagrangian direct
+summand; suitable bases put $dg$ in diagonal form $t^a,t^b$ inside
+that summand. Its symplectic transpose has the same elementary
+divisors. Both cohomology modules consequently have length $a+b$.
+Consequently $\int_Z\Delta=\sum_y C_y$.
+Through degree four, the Todd-class ratio is
+\[
+ \frac{\td(TZ)}{f^*\td(TX)}
+   =e^{-(K_Z-f^*K_X)/2}(1-\Delta/24).
+\]
+Grothendieck--Riemann--Roch, with
+$[Rf_*\cL]=[\mathcal E]-[\pi_*(M/\mu_*\cL)]-[\pi_*R^1\mu_*\cL]$,
+therefore gives $c_1(\mathcal E)=f_*a=0$ and
+\[
+ \int_Xc_2(\mathcal E)=-\tfrac12\int_Za^2
+             +\tfrac1{24}\int_Z\Delta-\sum_y\epsilon_y(\cL).
+\]
+Distinct exceptional fibers are disjoint, giving the last equality in
+\eqref{eq:global}; surface Riemann--Roch gives the first.
+\end{proof}
+
+Thus $d_y=0$ is a local sufficient condition for the desired global
+index identity. The global condition only requires $\sum_y d_y=0$;
+no positivity assertion is implicit here. These are localized
+Riemann--Roch corrections, not Chern numbers of bundles on small balls.
+
+\section{Finite monodromy and the character geometric genus}\label{sec:finite}
+
+We temporarily consider a general finite-order coherent spectral line.
+In the application it is the whole tensor product in
+\eqref{intro:module}, including its half-canonical factor. We will
+verify this local finite-order property on the cubic in
+\S\ref{sec:cubic}. The deck character $\eta$ below is a character
+of the covering group, distinct from the residue-field character
+$\chi$ of Theorem~\ref{main}.
+
+For this section, replace $Y$ by a small neighborhood of a fixed
+singular point $y$, and write $U=Y\setminus\{y\}$. Assume that the
+\emph{entire line} $L_U$ has a specified flat structure with finite
+monodromy $\sigma:\pi_1(U)\to\mu_m\subset\C^\times$.
+Its kernel defines a cyclic cover of $U$ trivializing it.
+Normalize $Y$ in this cover to
+obtain $q:W\to Y$, with deck group $G$; we may take the connected cover
+corresponding to the image of the character. Choose the deck character
+$\eta$ so that
+\[
+ M=(q_*\cO_W)_\eta.
+\]
+Subscript $\eta$ always means this eigenspace convention, fixing the
+possible inversion between deck characters and monodromy.
+
+Let $Z_W$ be the normalization of the dominant component of
+$Z\times_YW$, equivalently the normalization of $Z$ in the function
+field of $W$. There is a commutative diagram
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ Z_W\arrow[r,"\nu"]\arrow[d,"p"'] & W\arrow[d,"q"]\\
+ Z\arrow[r,"\mu"'] & Y.
+\end{tikzcd}
+\]
+Here $p$ is finite, $\nu$ is proper and birational, and $p$ is branched
+only along the exceptional divisor. Since $Z_W$ is normal, hence
+Cohen--Macaulay, $p_*\cO_{Z_W}$ is locally free on the smooth surface $Z$.
+Its eigensheaf $\cD_\eta=(p_*\cO_{Z_W})_\eta$ is therefore a line bundle.
+The flat connection extends to a logarithmic connection on $\cD_\eta$,
+meaning one whose connection form has at most terms $\alpha_i\,dt_i/t_i$
+along local equations $t_i=0$ of the exceptional divisor. The constants
+$\alpha_i$ are its residues. Deligne's canonical extension is specified
+by requiring these residues to lie in $[0,1)$.
+For a positively oriented meridian $\gamma_i$ about $E_i$, write
+\begin{equation}\label{eq:residue}
+ \sigma(\gamma_i)=e^{-2\pi\sqrt{-1}\alpha_i},\qquad
+ 0\leq\alpha_i<1,\qquad D_{\alpha,y}=\sum_i\alpha_iE_i.
+\end{equation}
+A local cyclic-cover calculation identifies $\cD_\eta$ with the
+Deligne extension with these residues. Its $m$-th power satisfies
+\begin{equation}\label{eq:chernDeligne}
+ \cD_\eta^{\otimes m}\simeq\cO_Z(-mD_{\alpha,y}),\qquad
+ c_1(\cD_\eta)=-[D_{\alpha,y}]\quad\text{in }H^2(Z,\Q).
+\end{equation}
+At the generic point of $E_i$, let $e$ be the ramification index,
+which divides $m$. The local model $s^e=t$ has eigenframe
+$s^{e\alpha_i}$ and connection $d+\alpha_i\,dt/t$. Its $m$-th
+power is $t^{m\alpha_i}$. Checking these orders along every
+exceptional component proves
+\eqref{eq:chernDeligne}; see also \cite[\S3]{EV}.
+
+Choose a $G$-equivariant resolution $h:\widehat W\to W$. Define
+the \emph{character geometric genus over $y$} by
+\begin{equation}\label{eq:pg}
+ p_{g,\eta}(W/y)=
+ \dim_\C\left(
+   \bigoplus_{w\in q^{-1}(y)}(R^1h_*\cO_{\widehat W})_w
+ \right)_\eta.
+\end{equation}
+This is independent of the resolution. The direct sum is necessary
+when $G$ permutes several points over $y$.
+
+\begin{theorem}\label{thm:cover}
+For the Deligne extension $\cD_\eta$,
+\begin{equation}\label{eq:directimage}
+ \mu_*\cD_\eta=M,\qquad
+ \len_yR^1\mu_*\cD_\eta=p_{g,\eta}(W/y).
+\end{equation}
+Define the numerical exceptional canonical cycle by
+\[
+ K_y^{\exc}\cdot E_i=K_Z\cdot E_i
+                    =2g(E_i)-2-E_i^2.
+\]
+Then the local defect is
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ d_y(M;i)=-\frac18(K_y^{\exc}+2D_{\alpha,y})^2
+                    +\frac{C_y}{24}-p_{g,\eta}(W/y).}
+\end{equation}
+In particular, $d_y=0$ if and only if the character geometric genus
+equals the first two terms on the right.
+\end{theorem}
+
+\begin{proof}
+Normality of $W$ gives $\nu_*\cO_{Z_W}=\cO_W$, hence the first
+equality of \eqref{eq:directimage}. A normal cyclic cover of a smooth
+surface branched along a simple normal crossing divisor has quotient
+singularities, which are rational \cite[Lemma 3.24]{EV}. Thus, for a
+$G$-equivariant resolution $r:\widehat W\to Z_W$, one has
+$Rr_*\cO_{\widehat W}=\cO_{Z_W}$. Taking $h=\nu r$ and using finite
+pushforward and the exactness of character eigenspaces in characteristic
+zero gives
+\[
+ R\mu_*\cD_\eta
+       \simeq\bigl(q_*Rh_*\cO_{\widehat W}\bigr)_\eta.
+\]
+This proves the second equality of \eqref{eq:directimage}. Finally,
+\eqref{eq:A} and \eqref{eq:chernDeligne} give
+$A_y=-D_{\alpha,y}-K_y^{\exc}/2$; substitute in \eqref{eq:defect}.
+\end{proof}
+
+Neither the definition of $K_y^{\exc}$ nor the theorem requires a
+$\Q$-Gorenstein assumption or a rational homology sphere link.
+The interpretation is concrete: the exceptional intersection matrix
+and the residues determine the quadratic term; the derivative complex
+determines $C_y$; and the chosen character of the finite cover determines
+the remaining integer $p_{g,\eta}$. In particular, even if $W$ has
+rational singularities, so that every $p_{g,\eta}$ vanishes, the two
+geometric terms still have to cancel. Related eigenspace formulas in
+the rational homology sphere case appear in \cite[\S\S3,5.6]{Nem}.
+
+
+\begin{remark}[An intrinsic description of the character geometric genus]
+There is also a description which does not retain a chosen resolution.
+Let $\omega_W$ be the dualizing sheaf of the normal surface $W$,
+equivalently the reflexive extension of holomorphic two-forms from its
+smooth locus, and
+let $\omega_W^{\mathrm{GR}}\subset\omega_W$ be the subsheaf of canonical
+forms whose pullback is holomorphic on a resolution. This subsheaf is
+independent of the resolution: two resolutions admit a common refinement,
+and a meromorphic top form with a pole cannot become holomorphic after
+further blowups. Equivalently, one can test the absence of poles along
+all divisorial valuations centered above the singular points. Thus
+$\omega_W^{\mathrm{GR}}$ is defined by the analytic germ itself.
+
+Put $Q=R^1h_*\cO_{\widehat W}$. Dualizing the triangle
+$\cO_W\to Rh_*\cO_{\widehat W}\to Q[-1]$ and using
+Grauert--Riemenschneider vanishing gives the equivariant exact sequence
+\[
+ 0\longrightarrow h_*\omega_{\widehat W}\longrightarrow\omega_W
+ \longrightarrow Q^\vee\longrightarrow0.
+\]
+Here $Q^\vee$ is its finite-length dual from local duality; on its
+complex representation it is the contragredient dual
+\cite[proof of Lemma~54.8.8]{StacksDuality}. Thus the quotient measures
+forms holomorphic off the singularity which acquire a pole on a
+resolution. Taking character components gives
+\[
+ p_{g,\eta}(W/y)=
+ \dim_\C\left(
+ \bigoplus_{w\in q^{-1}(y)}
+ (\omega_W/\omega_W^{\mathrm{GR}})_w
+ \right)_{\eta^{-1}}.
+\]
+The inverse character appears because this is a duality. This description
+makes clear that the integer is an invariant of the finite analytic
+cover and its character, rather than of a chosen exceptional divisor.
+It is not in general determined by the topological monodromy alone.
+\end{remark}
+
+\section{The calculation on the cubic cone}\label{sec:cubic}
+
+Let $\mu_3\subset\C^\times$ act on $\C^2$ by
+$\zeta\cdot(u,v)=(\zeta u,\zeta v)$. Its invariant ring is the third
+Veronese ring, generated by $u^3,u^2v,uv^2,v^3$. Thus
+\[
+ Y_0=\Spec\C[u,v]^{\mu_3}
+   =\{ac=b^2,\ bd=c^2,\ ad=bc\}\subset\C^4.
+\]
+The form $\Omega_0=da\wedge dd-3\,db\wedge dc$ pulls back to zero on
+$\C^2$, so $Y_0$ is Lagrangian. It is normal, and its only singular
+point is the vertex $0$.
+
+Put $U_0=Y_0\setminus\{0\}$. Since $\C^2\setminus\{0\}$ is simply
+connected, its quotient map to $U_0$ is the universal cover; hence
+$\pi_1(U_0)=\mu_3$. For $j=0,1,2$, let
+\[
+ M_j=\bigoplus_{n\geq0}\C[u,v]_{3n+j},
+\]
+where the subscript denotes homogeneous polynomial degree. We use the
+same notation for the associated sheaf and its analytic germ. These are
+rank-one reflexive modules over the invariant ring. Their restrictions
+to $U_0$ are the three finite-order flat lines. They also represent all
+classes in the local divisor class group $\Cl(Y_0,0)=\Z/3$.
+For example, this follows by pulling a divisor to the factorial cover
+$\C^2$ and recording the character of an equation; the cover is unramified
+in codimension one. Reflexive tensor product adds subscripts modulo three.
+
+\begin{proposition}\label{num:cubic}
+For the embedded cubic cone,
+\[
+ d_0(M_0)=d_0(M_1)=0,\qquad d_0(M_2)=\frac13.
+\]
+\end{proposition}
+
+\begin{proof}
+The minimal resolution is
+$\mu:Z=\Tot\cO_{\mathbf P^1}(-3)\to Y_0$. Denote its zero section by
+$D$ and its projection by $q:Z\to\mathbf P^1$. Then
+$D^2=-3$ and adjunction gives $K_Z\cdot D=1$.
+The line bundle $\cL_j=q^*\cO_{\mathbf P^1}(j)$ extends $M_j|_{U_0}$.
+Indeed,
+\[
+ H^i(Z,\cL_j)=
+ \bigoplus_{n\geq0}H^i(\mathbf P^1,\cO_{\mathbf P^1}(3n+j)).
+\]
+It follows that $\mu_*\cL_j=M_j$ and $R^1\mu_*\cL_j=0$; the same
+statements hold on the germ by proper direct image. Thus
+$\epsilon_0(\cL_j)=0$.
+
+We compute the remaining geometric term in \eqref{eq:complex}.
+In an affine chart the resolved embedding is
+\[
+ g(s,t)=s\,v(t),\qquad v(t)=(1,t,t^2,t^3).
+\]
+Its derivative image is spanned by $v(t)$ and $s v'(t)$, while the
+saturated image is spanned by $v(t)$ and $v'(t)$. Here saturation means
+the largest subsheaf with the same generic fibers and torsion-free
+quotient in the ambient bundle. Because the saturated image is
+Lagrangian, it is the kernel of the second arrow of
+\eqref{eq:complex}. The middle cohomology is therefore a line on $D$.
+Tracking the fiber coordinate of $\cO(-3)$ and the tangent coordinate
+on $\mathbf P^1$ identifies it with
+$T_{\mathbf P^1}\otimes\cO_{\mathbf P^1}(-3)=\cO_D(-1)$.
+The image of the last arrow is generated locally by $ds,s\,dt$.
+Its cokernel is $\Omega_D^1=\cO_D(-2)$. Hence
+\[
+ \cH^1=\cO_D(-1),\qquad \cH^2=\cO_D(-2),\qquad C_0=-1.
+\]
+
+By definition, $A_0\cdot D=j-\tfrac12$, so
+$A_0=-(j-\tfrac12)D/3$. Substitution in \eqref{eq:defect} gives
+\[
+ d_0(M_j)=\frac{(j-\tfrac12)^2}{6}-\frac1{24}
+        =\frac{j(j-1)}6,
+\]
+which proves the proposition.
+\end{proof}
+
+\begin{lemma}\label{num:half}
+The canonical module of $Y_0$ is $M_1$. Its unique reflexive square
+root is $M_2$. Thus a trivial normalized coefficient in
+\eqref{intro:module} gives $M_2$, and either nontrivial coefficient gives
+$M_0$ or $M_1$.
+\end{lemma}
+
+\begin{proof}
+The form $du\wedge dv$ transforms by $\zeta^2$. An invariant canonical
+form consequently has a coefficient transforming by $\zeta$, which
+identifies the canonical module with $M_1$. Squaring a reflexive class
+multiplies its index by two, and $2j\equiv1\pmod3$ has the unique solution
+$j=2$. This proves the assertion. A possible inversion between deck
+characters and monodromy interchanges $M_1$ and $M_2$ as coefficient
+lines, but tensoring either nontrivial coefficient by $M_2$ still gives
+exactly the two classes $M_0,M_1$.
+\end{proof}
+
+\begin{remark}
+The finite-order formula of \S\ref{sec:finite} applies to the whole line $M_j|_{U_0}$.
+For $j=1,2$ the connected trivializing cover is $\C^2$; for $j=0$
+it is $Y_0$ itself, a rational singularity. Thus every character
+geometric genus appearing here is zero. The Deligne extension has residue $j/3$ along $D$ and
+is $\cL_j$. Nevertheless $d_0(M_2)=1/3$: finite monodromy and a smooth
+trivializing cover do not force the quadratic and derivative terms
+to cancel. Locally the half-canonical factor itself is torsion, so
+including it still gives a finite-order flat line. This local assertion
+does not assert that the entire spectral line on a projective $Y_{\reg}$
+is globally flat.
+\end{remark}
+
+\begin{example}[The projection degree is not fixed]\label{num:degree}
+The multiplicity of $Y_0$ is three, but a finite Lagrangian projection
+of its embedded germ need not have degree three. Set
+\[
+ x=a+d^2,\qquad y=b,\qquad \xi=-d,\qquad \eta=3c.
+\]
+These are Darboux coordinates, since
+$\Omega_0=d\xi\wedge dx+d\eta\wedge dy$.
+The fiber of $(x,y)$ at zero pulls back to
+$(u^3+v^6,u^2v)$ on $\C^2$ and has length fifteen. One can compute this
+length by intersecting $u^3+v^6$ with $u^2v$: the components $u=0$ and
+$v=0$ contribute $2\cdot6$ and $3$, respectively. The quotient
+$\C^2\to Y_0$ has generic degree three, so the projection $Y_0\to\C^2$
+has degree five. Thus the cubic normal form is a classification of
+singularities, not a restriction to local systems of rank three.
+\end{example}

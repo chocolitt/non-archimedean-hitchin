@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\ch}{\operatorname{ch}}
+
+\title{Stable branch curves of smooth spectral surfaces in arbitrary degree}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+These are geometric restrictions, independent of a representation
+or its residue characteristic.  In the stable branch class specified
+below, the presence of any cusp forces a single ramification component
+and makes every cameral reflection curve negative.  Thus there is no
+cusp-free ramification family from which to extract a fibration factor.
+No general ramification-parity theorem is claimed.
+
+\section{Hypotheses and conclusions}
+
+Let $X$ be a connected smooth projective complex surface, and let
+\[
+ S\hookrightarrow T^*X,\qquad \pi:S\longrightarrow X
+\]
+be a smooth connected reduced closed surface finite of degree $r$.
+Here $S$ is the full degree-$r$ spectrum, not merely the reduced
+support of a spectrum with multiplicities.
+Assume the following stable branch conditions:
+\begin{itemize}
+\item every ramification point is an ordinary fold
+$(u,v)\mapsto(u^2,v)$ or an ordinary cusp
+$(t,x)\mapsto(x,-t^3-xt)$;
+\item above a general branch point there is exactly one fold;
+\item the reduced branch curve has only ordinary cusps and nodes;
+at a cusp there is one local degree-three cusp block, and at a
+node there are two \emph{distinct} fold points, with independent
+transverse branch images.  All other points in those fibers
+are unramified.
+\end{itemize}
+In particular a node here is \emph{not} a corank-two source point
+with local map $(u,v)\mapsto(u^2,v^2)$.
+
+Write $R$ for the ramification divisor and $B$ for the reduced
+branch curve.  Let $c$ count ordinary cusps and $n$ count the
+independent-double-fold branch nodes, each with multiplicity one.
+Assume $c>0$.  Use
+\[
+ \pi_*\OO_S=\OO_X\oplus E^\vee,\qquad
+ e=c_1(E),\quad f=c_2(E).
+\]
+The bundle $E$ has rank $r-1$; $f$ denotes its Chern number.
+
+\begin{theorem}\label{thm:main}
+Under these hypotheses $X$ is minimal of general type and
+$c_2(X)>0$.  The curves $R$ and $B$ are irreducible, nef, and big;
+$R$ is smooth and is the normalization of $B$.  Moreover
+\begin{align}
+ R^2&=\frac{2c}{3},&
+ B^2&=\frac{10c}{3}+2n,&
+ K_XB&=r(r-1)c_2(X)-\frac c3,\label{eq:numbers}\\
+ e^2&=\frac n2+\frac{5c}{6},&
+ f&=\frac n4+\frac c3,&
+ 2g(R)-2&=r(r-1)c_2(X)+c.\label{eq:chern}
+\end{align}
+In particular
+\[
+ c\in6\Z,\qquad n\in4\Z.
+\]
+The Galois monodromy group on the $r$ sheets is the full
+symmetric group $S_r$.
+\end{theorem}
+
+The irreducibility and cameral conclusions below explain why a
+mixture of cusp-free and cusp-bearing branch components cannot
+occur in this connected stable-map setting.  They do not assert
+that such spectra exist.
+
+\section{Componentwise normal bundles and irreducibility}
+
+The source models imply that $R$ is a disjoint union of smooth
+curves $R_j$, each with multiplicity one.  At a branch node the
+two fold points are distinct points of $S$, so they do not
+create an intersection of ramification curves on $S$.
+Each $R_j$ maps isomorphically to the normalization of its
+image $B_j$, by the one-fold generic branch condition.
+Let $C_j$ be its reduced cusp divisor, of degree $c_j$.
+
+\begin{lemma}\label{lem:normal}
+For every ramification component,
+\[
+ N_{R_j/S}^{\otimes3}\simeq\OO_{R_j}(2C_j),
+ \qquad 3R_j^2=2c_j.
+\]
+If $n_j$ is the number of self-nodes of $B_j$, then
+\[
+ B_j^2=2n_j+\frac{10c_j}{3}.
+\]
+\end{lemma}
+
+\begin{proof}
+The tautological one-form on the projective surface $S$ is
+closed, so the embedding is Lagrangian.  Along $R_j$, let $K$
+and $I$ be the kernel and image of the restricted differential
+$d\pi:T_S|_{R_j}\to\pi^*T_X|_{R_j}$.  They are line subbundles,
+including at cusps.  The vertical derivative of the embedding
+identifies
+\[
+ K\simeq\operatorname{Ann}(I)
+       \simeq\pi^*\omega_X|_{R_j}\otimes I.
+\]
+At a fold, $K$ is transverse to $T_{R_j}$.
+At a cusp the local equations
+$R_j=\{x+3t^2=0\}$ and $K=\OO\,\partial_t$ show that
+$K\to N_{R_j/S}$ and $T_{R_j}\to I$ each have a simple zero.
+Thus, with $N=N_{R_j/S}$,
+\[
+ K=N(-C_j),\qquad I=T_{R_j}(C_j).
+\]
+Since the other ramification components are disjoint from $R_j$,
+adjunction and $\omega_S=\pi^*\omega_X\otimes\OO_S(R)$ give
+$T_{R_j}=\pi^*\omega_X^{-1}|_{R_j}\otimes N^{-2}$.
+Cancellation proves the line-bundle formula.
+This is the rank-independent computation of \cite{Normal}.
+
+Adjunction on $S$ gives
+$2g(R_j)-2=K_XB_j+2R_j^2$.
+The normalization genus formula for the nodal-cuspidal curve
+$B_j$ gives
+$2g(R_j)-2=K_XB_j+B_j^2-2n_j-2c_j$.
+Comparison proves the asserted self-intersection of $B_j$.
+\end{proof}
+
+\begin{proof}[Irreducibility]
+At least one $R_j$ has positive square, while every other
+$R_k$ has nonnegative square and is disjoint from $R_j$.
+The Hodge index theorem rules out such an $R_k$: the orthogonal
+complement of a positive-square class is negative definite,
+and a nonzero effective curve is not numerically zero.
+Therefore $R$ is irreducible, and so is $B$.
+Their squares in Lemma~\ref{lem:normal} are positive.
+An irreducible curve of positive square is nef and big.
+This proves the first two formulas in \eqref{eq:numbers}.
+\end{proof}
+
+\section{Chern classes, Euler characteristic, and congruences}
+
+The Lagrangian embedding gives the general-degree identities
+\begin{equation}\label{eq:lag}
+ c_2(S)=r^2c_2(X),\qquad
+ \frac{\Td(T_S)}{\pi^*\Td(T_X)}=\exp(-R/2).
+\end{equation}
+For clarity, the first follows from
+$N_{S/T^*X}\simeq T^*S$ and the compact-cycle identity
+$[S]=r[X]$ in $T^*X$.
+For the second use
+$[T_S]+[T^*S]=\pi^*([T_X]+[T^*X])$:
+the degree-four part of the logarithmic Todd-class ratio
+vanishes, and its degree-two part is $-R/2$.
+See also the full calculation in \cite{Tri}.
+
+Grothendieck--Riemann--Roch now gives, through degree four,
+\[
+ \ch(\pi_*\OO_S)=
+ r-\frac12\pi_*R+\frac18\pi_*(R^2).
+\]
+Comparison with
+$\ch(\OO_X\oplus E^\vee)=r-e+(e^2-2f)/2$
+proves
+\[
+ B=\pi_*R=2e,\qquad
+ 4e^2-8f=R^2=\frac{2c}{3}.
+\]
+Using $B^2=10c/3+2n$ gives both Chern-number formulas
+in \eqref{eq:chern}.
+In particular $c=6(e^2-2f)$ is divisible by six; then
+$n=4f-4c/3$ is divisible by four.
+
+Here is an independent bookkeeping of the canonical intersection.
+The smooth part of $B$ has Euler characteristic
+$\chi_{\rm top}(R)-c-2n$, and
+$\chi_{\rm top}(B)=\chi_{\rm top}(R)-n$.
+The fibers have $r$, $r-1$, and $r-2$ points respectively off
+$B$, on its smooth part, and at a cusp or node.
+Additivity of Euler characteristic therefore gives
+\[
+ c_2(S)=r\,c_2(X)-\chi_{\rm top}(R)-c.
+\]
+Combining this with \eqref{eq:lag} yields
+$2g(R)-2=r(r-1)c_2(X)+c$.
+Finally adjunction on $R$ gives
+$2g(R)-2=K_XB+2R^2$, proving the last formula
+in \eqref{eq:numbers}.
+
+\begin{remark}
+The discriminant of the trace pairing has simple zero along
+the generic branch, and consequently
+$\OO_X(B)\simeq(\det E)^{\otimes2}$.
+The effective residual divisor $D_0=\pi^*B-2R$ therefore
+still has the actual square
+\[
+ \OO_S(D_0)\simeq
+ \bigl(\pi^*\det E\otimes\OO_S(-R)\bigr)^{\otimes2}.
+\]
+In higher degree $D_0$ need not be smooth: unramified sheets
+over a cusp or node carry the corresponding singularity of $B$.
+This square identity concerns $D_0$, not $R$.
+\end{remark}
+
+\section{Why the base is of general type}
+
+\begin{lemma}\label{lem:fibers}
+If $X$ has a morphism to a smooth curve whose smooth general
+fiber has genus zero or one, then the branch of any smooth
+finite embedded spectral surface is vertical for that morphism.
+\end{lemma}
+
+\begin{proof}
+Choose a general fiber $F$ so that both $F$ and $\pi^{-1}F$
+are smooth.  For each connected component $D$ of $\pi^{-1}F$,
+write $g:D\to F$.  The bundle $V=\Omega_X^1|_F$ fits into
+\[
+ 0\longrightarrow\OO_F\longrightarrow V
+       \longrightarrow\Omega_F^1\longrightarrow0.
+\]
+If $F\simeq\mathbf P^1$, the quotient of $g^*V$ has negative
+degree.  Its global sections therefore all lie in the
+constant conormal line and descend to $F$.
+If $F$ has genus one, the sequence is an extension of
+$\OO_F$ by itself.  A split extension has only constant
+sections after any finite connected curve pullback.
+A nonsplit extension remains nonsplit: the pullback
+$H^1(F,\OO_F)\to H^1(D,\OO_D)$ is injective by trace.
+Its sections are again exactly the constant conormal line.
+In both cases every section of $g^*V$ descends.
+
+Apply this to the tautological section defining the closed
+embedding $D\hookrightarrow\operatorname{Tot}(V)$.
+It factors through the graph of a section on $F$, so the
+finite surjective map $g$ must be an isomorphism.
+The smoothness of the general fiber of $S\to C$, together
+with this tangent-direction isomorphism, shows that $\pi$
+is unramified everywhere above $F$.  Thus its branch is
+vertical.
+\end{proof}
+
+\begin{corollary}\label{cor:elliptic}
+Suppose $X$ has a genus-one fibration, $K_X^2=0$, and
+$c_2(X)>0$.  Then it admits no smooth reduced full finite
+embedded spectral surface of degree $r>1$, with any branch
+singularities.  This conclusion does not require a representation.
+\end{corollary}
+
+\begin{proof}
+The compact-cycle calculation makes the full spectrum connected
+because $c_2(X)>0$.
+By the proof of Lemma~\ref{lem:fibers}, a connected component
+$D$ of a general fiber on $S$ is an elliptic curve.
+After Stein factorization it is a fiber of a morphism with
+connected fibers, so $D^2=0$ and $K_SD=0$ by adjunction.
+Hodge index gives $K_S^2\le0$.
+On the other hand, the Lagrangian tangent identity used in
+\eqref{eq:lag} gives
+\[
+ K_S^2-2c_2(S)=r\bigl(K_X^2-2c_2(X)\bigr).
+\]
+Thus $K_S^2=2r(r-1)c_2(X)>0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Minimal general type and positive Euler characteristic]
+The degree is at least three because there is a cusp.
+The nonminimal-base theorem of \cite{Tri} excludes every
+$(-1)$-curve on $X$.
+The Enriques--Kodaira classification now leaves the following
+possibilities other than general type.
+
+A minimal ruled surface is excluded by Lemma~\ref{lem:fibers},
+since the nef and big $B$ cannot be orthogonal to a nonzero
+fiber class of square zero.
+The remaining minimal rational surface $\mathbf P^2$ has no
+nonzero symmetric differentials of positive degree, so has
+no reduced full spectrum of degree greater than one.
+
+A minimal surface of Kodaira dimension one has a genus-one
+fibration, and is excluded by the same lemma.
+In Kodaira dimension zero, a K3 surface has no symmetric
+differentials of positive degree by
+\cite[Corollary 8, p.~329]{Kob}; the same holds on an
+Enriques surface by its etale K3 cover.
+An abelian or bielliptic surface has a finite etale abelian
+cover.  There the cotangent bundle is trivial and all
+spectral coefficients are constant, so a reduced full
+spectrum is a union of constant graphs and is unramified.
+It cannot have cusps.
+For the vanishing used for $\mathbf P^2$, one may also apply
+\cite[Corollary 9]{Kob}.
+
+Therefore $X$ is minimal of general type and $K_X$ is nef.
+Since $K_XB\ge0$ and $c>0$, the last formula of
+\eqref{eq:numbers} implies $c_2(X)>0$.
+\end{proof}
+
+\section{Cameral curves and the failure of factor extraction}
+
+Let $p:Y\to X$ be the normalization of the Galois closure.
+Its sheets carry holomorphic one-forms
+$\omega_1,\ldots,\omega_r$ pulled back from the tautological
+one-form on $S$.
+The surface $Y$ is smooth under the stated hypotheses.
+Locally the inertia models are:
+\begin{itemize}
+\item a reflection of order two at a smooth branch point;
+\item the standard two-dimensional $S_3$ quotient at a cusp;
+\item the diagonal $(\Z/2)^2$ quotient at an independent-fold
+node, whose two generators are disjoint transpositions.
+\end{itemize}
+These follow by taking the local splitting cover of the
+quadratic fold blocks or of the cubic cusp block.
+
+A reflection curve $F$ is an irreducible ramification curve
+on $Y$ fixed by a transposition.  It is smooth, being a
+curve component of a finite-order automorphism's fixed locus.
+Let $C_F$ be its reduced divisor of points above cusps.
+
+\begin{proposition}\label{prop:cameral}
+For every reflection component,
+\[
+ N_{F/Y}^{\otimes(-3)}\simeq\OO_F(C_F).
+\]
+If $d_F=\deg(F\to R)$, then
+\[
+ \deg C_F=d_Fc,\qquad F^2=-\frac{d_Fc}{3}<0.
+\]
+At a cusp, three reflection curves intersect transversely,
+with the three noncommuting transpositions of $S_3$.
+At an independent-fold node, two reflection curves intersect
+transversely, and their transpositions commute.
+These are the only intersections between distinct reflection
+curves.  If $N_F$ counts points of $F$ above nodes, then
+\[
+ N_F=d_Fn,\qquad
+ \sum_{F'\ne F}FF'=2d_Fc+d_Fn.
+\]
+\end{proposition}
+
+\begin{proof}
+For the transposition interchanging $i,j$, put
+$\alpha=\omega_i-\omega_j$.
+At a fold, $\alpha$ vanishes to order two along $F$, with
+a nowhere-zero leading conormal term.
+Dividing by a local equation of $F$ squared gives a section
+of $N_{F/Y}^{-3}$.
+The embedded Lagrangian cusp calculation of \cite{Normal}
+shows that this section has a simple zero at a cusp:
+in ordered-root coordinates $z=t_i-t_j$, $w=t_k$, the
+leading conormal coefficient is a unit times $w$.
+The other $r-3$ sheets are unramified and do not alter that
+local calculation.
+
+There is no zero at an independent-fold node.
+Indeed, for the first fold block use source coordinates
+$(u,y)$ and the cover map $(u,y)\mapsto(u^2,y)$.
+Passing to $Y$ replaces $y$ by $v^2$, owing to the other
+fold block.  The first root difference has leading term
+\[
+ 4u^2P_u(0,v^2)\,du,
+\]
+where embeddedness makes $P_u(0,0)$ nonzero.
+Its leading conormal coefficient remains a unit at $v=0$.
+This proves the asserted divisor of the section.
+
+The local $S_3$ model has three distinct reflection lines
+at the cusp; the diagonal model has two axes at a node.
+In the former the map $F\to R$ is unramified.
+In the latter it has ramification index two over the
+corresponding point of the normalization of $B$.
+There are $c$ cusp points and $2n$ node preimages on $R$.
+Thus $C_F$ has degree $d_Fc$, while the number of node
+points on $F$ is $d_F(2n)/2=d_Fn$.
+Each cusp contributes two intersections with other
+reflection curves, and each node contributes one.
+\end{proof}
+
+\begin{remark}
+The normal-bundle identity is componentwise even before
+irreducibility is known.  For a reflection curve over $B_j$,
+its degree version reads
+$3F^2=-d_Fc_j$.
+Intersections at cusps involve noncommuting reflections,
+so they cannot be assigned to distinct commuting fibration
+factors as at independent-fold nodes.
+In the present $c>0$ case the stronger obstruction is that
+every $F$ is negative.  There is no square-zero reflection
+curve to which the Albanese fibration argument of \cite{SNC}
+could apply.
+\end{remark}
+
+\section{Monodromy and connectedness qualifications}
+
+\begin{proof}[The full symmetric monodromy assertion]
+Let $G\subseteq S_r$ be the monodromy group and let $N$ be
+the normal subgroup generated by all branch inertias.
+All its generators are transpositions.
+The quotient $X_0=Y/N\to X$ is finite etale: the local
+inertia at nodes and cusps is generated by the same
+codimension-one reflections, so no local ramification
+remains.
+
+Every finite etale pullback of the full smooth spectrum
+is connected when $c_2(X)\ne0$.
+Indeed, two disjoint components of degrees $a,b>0$ over
+an etale cover $X'$ would have intersection
+$ab\,c_2(X')\ne0$ in $T^*X'$, using the compact-cycle
+calculation in \eqref{eq:lag}.
+Apply this to $X_0$: the components of $S\times_X X_0$
+correspond to the $N$-orbits on the sheets.
+Hence $N$ is transitive.
+A transitive subgroup generated by transpositions is $S_r$:
+the graph whose edges are the generating transpositions
+is connected, and its edge transpositions generate all
+permutations.  Thus $N=G=S_r$.
+\end{proof}
+
+\begin{remark}
+If the initial full smooth spectrum is disconnected but
+has a cusp, apply the preceding arguments through the
+general-type conclusion to a connected cusp-bearing
+component, using its own degree and branch curve.
+This proves $c_2(X)>0$, after which the compact-cycle
+intersection argument forces the full spectrum to be
+connected after all.
+Thus disconnectedness introduces no further cusp case.
+Nothing here treats a nonreduced spectral cycle by
+discarding its multiplicities.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Kob}
+S.~Kobayashi,
+\emph{The first Chern class and holomorphic symmetric tensor fields},
+J.~Math.~Soc.~Japan \textbf{32} (1980), no.~2, 325--329.
+\href{https://www.jstage.jst.go.jp/article/jmath1948/32/2/32_2_325/_pdf}
+{Publisher's PDF}.
+\bibitem{Normal}
+\emph{The normal-bundle correction at a spectral cusp}.\newline
+Companion note \path{cusp_ramification_normal_bundles.tex}.
+\bibitem{SNC}
+\emph{Normal-crossing branch divisors of smooth spectral surfaces}.\newline
+Companion note \path{snc_branch_spectral_reduction.tex}.
+\bibitem{Tri}
+\emph{Geometric constraints on smooth triple spectral surfaces}.\newline
+Companion note \path{smooth_triple_spectral_constraints.tex}.
+\end{thebibliography}
+\end{document}

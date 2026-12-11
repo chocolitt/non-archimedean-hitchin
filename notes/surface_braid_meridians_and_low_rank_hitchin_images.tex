@@ -1,0 +1,361 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Conf}{Conf}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\title{The rank at which representations can see a surface braid meridian}
+\date{}
+\begin{document}\raggedbottom\maketitle
+
+Let $C$ be a compact Riemann surface of genus $g\ge1$, let $n\ge2$,
+and put $P_n(C)=\pi_1\Conf_n(C)$ for its pure braid group.
+Write $T_{ij}$ for a positive meridian of the diagonal $x_i=x_j$,
+defined up to conjugacy.
+
+\begin{theorem}\label{main}
+Over every field, every linear representation of $P_n(C)$ of rank
+$r\le g$ factors through $\pi_1(C)^n$. In the same range every
+representation of the full braid group factors through
+$\pi_1(C)^n\rtimes\mathfrak S_n$.
+\end{theorem}
+
+\begin{lemma}
+Suppose $A_1,\ldots,A_h,B_1,\ldots,B_h$ are $r\times r$ matrices
+such that $A_iB_j=B_jA_i$ for $i\ne j$, whereas $A_iB_i\ne B_iA_i$
+for every $i$. Then $h\le 2r-2$.
+\end{lemma}
+\begin{proof}
+Extend scalars to an algebraic closure. Take a vector $v$ and a
+covector $u$ with $u(v)\ne0$ and
+$u((A_iB_i-B_iA_i)v)\ne0$ for every $i$. Each is a nonempty open
+condition on the irreducible space of pairs $(v,u)$. Set $T=v\otimes u$.
+The $h$-by-$h$ matrix of the alternating form
+\[
+     \omega_T(A,B)=\tr(T(AB-BA))=\tr((TA-AT)B)
+\]
+on the two lists has nonzero diagonal entries and zero off-diagonal
+entries. Thus $h\le\operatorname{rank}\omega_T$. Since $T$ is
+semisimple with eigenspaces of dimensions $1$ and $r-1$ for $r\ge2$,
+its centralizer has dimension $1+(r-1)^2$. The trace pairing on the
+full matrix algebra is perfect in every characteristic, so
+$\operatorname{rank}\omega_T=r^2-1-(r-1)^2=2r-2$.
+For $r=1$ there is no noncommuting pair.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We may change the base configuration. Choose the standard one-vertex,
+one-face cell decomposition of $C$ with $2g$ edges, and its dual.
+Place the $i$th particle at the primal vertex and the $j$th at
+the dual vertex. Put all other particles off both one-skeleta.
+The primal edges give loops $\alpha_1,\ldots,\alpha_{2g}$ of the
+$i$th particle, and the dual edges give loops
+$\beta_1,\ldots,\beta_{2g}$ of the $j$th. Each primal edge crosses
+its own dual edge transversely once and misses all others.
+
+The boundary of the square $(s,t)\mapsto(\alpha_a(s),\beta_b(t))$,
+with the other particles stationary, is the commutator of the
+corresponding braids. If $a\ne b$ the square avoids all diagonals.
+If $a=b$ its interior meets the smooth ordinary part of the $ij$
+diagonal transversely once. Excising a small disk there shows that
+the commutator is conjugate to $T_{ij}$ or $T_{ij}^{-1}$.
+Thus if the image of $T_{ij}$ is nonidentity, the lemma gives
+$2g\le2r-2$. When $r\le g$ each meridian is killed. These
+meridians normally generate the kernel of
+$P_n(C)\to\pi_1(C^n)$, by general position for paths and disks
+in the smooth ambient product. The intersections of two distinct
+diagonals have real codimension at least four and can be avoided
+by the disks. This proves the pure assertion.
+
+In the unordered case the pure subgroup is normal. The natural
+map to the orbifold fundamental group of $[C^n/\mathfrak S_n]$
+is surjective and its kernel is the same pure meridian kernel, by
+the two exact sequences with quotient $\mathfrak S_n$. The
+orbifold group splits as the stated semidirect product, using
+a point of the small diagonal fixed by all permutations.
+\end{proof}
+
+\begin{proposition}\label{three}
+In genus $g\ge2$ every meridian in a rank-three representation of
+$P_n(C)$ acts either trivially or by a transvection. In particular
+every rank-three representation in characteristic zero whose
+meridians all have finite order factors through $\pi_1(C)^n$.
+\end{proposition}
+\begin{proof}
+Only $g=2$ remains. Use the four pairs from the preceding proof
+for a chosen meridian $T_{ij}$ and extend scalars to an algebraic
+closure. Write $A_i,B_i$ for the four pairs of matrices, with
+indices $1\le i\le4$, and $D_i=A_iB_i-B_iA_i$.
+Write $U$ for the meridian image. Its determinant is one since it
+is conjugate to a commutator or its inverse. Each $D_i$ has rank
+$\operatorname{rank}(U-I)$ by multiplication on the right by
+$(B_i A_i)^{-1}$. Suppose this rank is at least two.
+
+The matrices $I,B_1,\ldots,B_4$ are linearly independent: commuting
+a proposed relation with $A_i$ kills all but the term in $D_i$.
+The analogous assertion holds for the $A_i$. Each nonscalar $A_i$
+commutes with three $B_j$ and $I$, so its centralizer has dimension
+at least four. The Jordan forms in dimension three show that a
+nonscalar matrix with such a centralizer differs from a rank-one
+matrix by a scalar: a matrix of minimal polynomial of degree three
+is cyclic with centralizer of dimension three; the remaining
+nonscalar Jordan forms have one block of size two and a scalar
+block for one eigenvalue, or two eigenspaces of dimensions one and two.
+The same holds for $B_j$. Write the resulting rank-one parts
+$a_i\alpha_i$ and $b_j\beta_j$, respectively, in column--row notation.
+Then
+\[
+   D_i=\alpha_i(b_i)a_i\beta_i-\beta_i(a_i)b_i\alpha_i.
+\]
+Its rank is two, so both displayed scalars are nonzero and
+$a_i,b_i$ are linearly independent, as are $\alpha_i,\beta_i$.
+
+The $4$-by-$4$ matrix $M=(\alpha_i(b_j))$ has rank at most three
+and all four diagonal entries are nonzero. Some nonidentity
+permutation must therefore contribute nontrivially to the determinant
+expansion. For $i\ne j$, a nonzero $\alpha_i(b_j)$ implies that
+the two commuting rank-one parts $a_i\alpha_i,b_j\beta_j$ are
+proportional: their two products are equal and nonzero, so the image
+lines and row lines agree. In a nontrivial permutation cycle,
+if $i\mapsto j\mapsto k$ then $a_i\alpha_i$ is proportional to
+$b_j\beta_j$ and $a_j\alpha_j$ is proportional to $b_k\beta_k$.
+The two parts indexed by $j$ do not commute. This forces $k=i$,
+because $A_i$ would otherwise commute with $B_k$. Hence there
+is a transposition, say of indices one and two.
+
+The rank-one parts at index one, $P=a\alpha$ and $Q=b\beta$, each
+also occur up to scalar at index two with the roles reversed.
+Their common centralizer is commutative. Indeed any element $L$ of
+it satisfies $La=\lambda a$, $\alpha L=\lambda\alpha$,
+$Lb=\mu b$, $\beta L=\mu\beta$. Since $\alpha(b)\ne0$,
+$\lambda=\mu$. Now $L-\lambda I$ kills $\langle a,b\rangle$
+and maps into $\ker\alpha\cap\ker\beta$. The space of such maps
+is one dimensional. The whole common centralizer lies in an algebra
+spanned by the identity and one other matrix, hence is commutative.
+Both $A_3$ and $B_3$ commute with $P$ and $Q$, contradicting
+$D_3\ne0$. Thus $U-I$ has rank at most one. If $U-I=a\alpha$
+has rank one, then $1=\det U=1+\alpha(a)$, so $(U-I)^2=0$.
+\end{proof}
+
+\section*{Semisimple representations at the rank bound}
+We work over an algebraically closed field of arbitrary
+characteristic. Scalar extension gives this setting for every
+geometric character and every Berkovich character.
+
+\begin{proposition}\label{critical}
+Let $g\ge2$ and $r=g+1$. In any rank-$r$ representation, the
+pairs $xy$ with nonidentity meridian form a matching. In a
+semisimple representation at most one such pair can occur, and
+if it occurs its meridian satisfies
+$2\le\operatorname{rank}(\rho(T_{xy})-I)\le r-1$.
+\end{proposition}
+\begin{proof}
+Suppose $T_{xy}$ acts nontrivially and use the primal and dual
+loops above, moving $x$ and $y$ respectively. For a generic
+rank-one matrix $L=v\otimes u$ the pairing $\omega_L$ used in
+Theorem~\ref{main} has rank $2r-2=2g$. The invertible diagonal
+pairing shows that each list of $2g$ matrices gives a basis of
+$\End(V)/\ker\omega_L$. A matrix commuting with every $B_i$
+is orthogonal to their basis for every such $L$, so it commutes
+with $L$. Density gives commutation with all rank-one matrices,
+hence the matrix is scalar. The same holds with the two lists
+interchanged.
+
+Place the other particles in a small sector at $x$ disjoint
+from the two graphs, and join them to $x$ by spokes avoiding the
+dual graph. The meridian moving $x$ around any of these particles
+commutes with every $B_i$ by the collision-free product square.
+It is therefore scalar. Interchanging $x$ and $y$ gives the same
+conclusion for the other endpoint, since changing the base
+configuration only conjugates the meridian image.
+
+In fact every meridian has eigenvalue one in this rank.
+Otherwise all $D_i=A_iB_i-B_iA_i$ for its primal and dual loops
+are invertible, since their ranks equal the rank of the meridian
+minus the identity. The $2^{2g}$ products of distinct $A_i$ taken
+in increasing order, including the identity, are then linearly
+independent. Induct on the largest allowed index $k$. Commuting
+a relation with $B_k$ kills the terms omitting $A_k$ and replaces
+the final $A_k$ in every remaining term by $D_k$. Cancel $D_k$
+on the right and apply induction to obtain zero coefficients for
+all the latter terms, then apply induction to the former terms.
+This would give $r^2\ge2^{2g}$, whereas $r=g+1<2^g$. Thus scalar
+meridians are trivial, proving the matching assertion and the
+upper bound on the rank of the difference.
+
+Fill the diagonals whose meridians are trivial. The resulting
+partial configuration space is a product of copies of
+$\Conf_2(C)$ indexed by the matching and copies of $C$
+indexed by unmatched particles. General position for paths
+and disks, as in Theorem~\ref{main}, gives factorization
+through its fundamental group. A semisimple representation with
+a nontrivial meridian must be irreducible, since every proper
+constituent has rank at most $g$. An irreducible representation
+of the product is an external tensor product. Indeed its
+restriction to a factor is semisimple by normality, and the
+commuting factors preserve its isotypic summands, so there is
+only one type. Its multiplicity space carries the remaining
+factors. A factor detecting a meridian needs dimension at
+least $g+1$ by Theorem~\ref{main}. This leaves dimension one
+for every other factor, proving the single-pair assertion.
+
+It remains to exclude a rank-one difference for the pair $xy$.
+The subgroup $N_x$ moving only $x$ is normal by the fibration
+forgetting that particle \cite{FN}. It is generated by the
+$A_i$ and the spoke meridians just described. Indeed in the
+punctured surface one may omit the puncture loop around $y$
+using the single surface relator. The restriction to $N_x$ is
+semisimple: the translates of a simple $N_x$-submodule are simple
+and span $V$ by irreducibility of the whole group. Its commutant
+is scalar since a commuting endomorphism must commute with every $A_i$.
+Semisimplicity now implies that $N_x$ acts irreducibly.
+
+Fix $i$ and an eigenvalue $\lambda$ of $B_i$.
+The matrix $L=B_i-\lambda I$ is nonzero and singular.
+All the generators of $N_x$ except $A_i$ commute with $L$, so
+they preserve $\ker L$ and $\operatorname{im}L$. Irreducibility
+forces $A_i$ to preserve neither subspace. Choose $w\in\ker L$
+with $LA_iw\ne0$. Then $(A_iL-LA_i)w=-LA_iw$ lies in
+$\operatorname{im}L$. If $A_iL-LA_i$ had rank one, its whole
+image would lie in $\operatorname{im}L$, and the identity
+$A_iL=(A_iL-LA_i)+LA_i$ would force $A_i$ to preserve
+$\operatorname{im}L$. Thus $A_iB_i-B_iA_i$ has rank at least
+two, as does $\rho(T_{xy})-I$.
+\end{proof}
+
+\begin{theorem}\label{semisimple}
+For every $g\ge2$ and $n\ge2$, every geometrically semisimple
+rank-three representation of $P_n(C)$ factors through
+$\pi_1(C)^n$, in every characteristic. A geometrically semisimple
+rank-three representation of the full braid group factors
+through $\pi_1(C)^n\rtimes\mathfrak S_n$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{main} handles $g\ge3$. For $g=2$, a nontrivial
+meridian would have rank-one difference from the identity by
+Proposition~\ref{three} and rank at least two by
+Proposition~\ref{critical}. For the full braid group, restriction
+of a semisimple representation to the normal pure subgroup remains
+semisimple by the translate argument above. The description of
+the kernel in Theorem~\ref{main} finishes the proof.
+\end{proof}
+
+\section*{A smooth projective model with diagonal ramification}
+Let $\mathcal Y$ be the $m$th root stack of $\mathcal O(\Delta)$
+and its diagonal section on $C\times C$, $m\ge2$. Its orbifold
+group is $\Pi=P_2(C)/\langle\!\langle T_{12}^m\rangle\!\rangle$:
+locally one replaces a normal punctured disk by a disk with
+stabilizer $\Z/m$. Complex projective surfaces defined by finite
+branched covers of this diagonal are studied by Polizzi and Sabatino
+\cite{PS}. We consider the whole group $\Pi$ on a smooth projective
+model; the theorem does not require representations of its arbitrary
+finite-index subgroups to extend.
+
+\begin{corollary}
+There is a smooth projective fourfold $X$ and a morphism
+$f:X\to C^2$ inducing $\Pi\to\pi_1(C)^2$. For $r\le g$, and
+also for $r=3$ when $g=2$, its full Berkovich $\mathrm{SL}_r$
+Hitchin image over every non-archimedean local field is
+$f^* B_{\mathrm{Dol}}(C^2,r)$. This is also its complex
+Dolbeault image and is invariant under every complex weighted dilation.
+For $r\le g$ the factorization of characters through the coarse product
+holds on the entire characteristic-$p$ representation set.
+For $g=2$ and $r=3$ it holds on every geometric semisimple character,
+including when $p\mid m$. For framed representations in this case
+it holds on the horizontal special fibre and, if $p\nmid m$,
+on the entire characteristic-$p$ representation set.
+\end{corollary}
+\begin{proof}
+Take the connected unramified cover $C'\to C$ corresponding to the
+kernel of the map onto $H_1(C,\Z/m)$. On $C'\times C'$ the
+inverse diagonal is a disjoint union of smooth graphs. Its class
+in $H^2(C'\times C',\Z/m)$ is zero: by K\"unneth the two pure
+degree-two pieces pull back by the covering degree $m^{2g}$ and
+the two degree-one pullback maps are zero by construction.
+The Kummer sequence gives an $m$th root of its line bundle.
+The associated cyclic cover branched along the inverse diagonal
+is smooth projective, connected by total ramification and finite
+\'etale over the pullback root stack. Its composition with the
+base cover gives a finite \'etale manifold cover of $\mathcal Y$.
+Taking its normal core gives a connected smooth projective Galois
+manifold cover $S\to\mathcal Y$ with group $F$.
+
+Choose a simply connected smooth projective surface $Z$ with free
+$F$-action by the Godeaux--Serre construction. Set
+$X=(S\times Z)/F$. This smooth projective quotient maps to
+$\mathcal Y=[S/F]$ with simply connected fibre $Z$, so its
+fundamental group is $\Pi$. Explicitly its universal cover is
+$\widetilde S\times Z$, with $\Pi$ acting on the first factor by
+the lifts of $F$ and on the second by its quotient $F$.
+Composing with the coarse map gives $f$. In dimension $r\le g$,
+Theorem~\ref{main} identifies all linear representations with
+the pullbacks along $f$ of representations of $\pi_1(C)^2$, over
+any field. The same statement holds for analytic characters:
+over an algebraically closed complete extension of the completed
+residue field take a semisimple tuple, which factors by the same
+argument and hence defines a point of the target character variety.
+Equivalently the reduced framed representation schemes over any
+algebraically closed field coincide under pullback.
+For $r=3$ and $g=2$ Theorem~\ref{semisimple} gives the
+factorization on semisimple characters in every characteristic.
+For framed tuples use Proposition~\ref{three} and $T_{12}^m=1$
+when the characteristic does not divide $m$. The entries of
+$\rho(T_{12})-I$ vanish on the reduced generic framed representation
+scheme, hence on its scheme-theoretic closure and its special fibre
+at every prime.
+
+Functoriality of the harmonic tensors identifies the two images
+with their respective pullbacks. For the ordinary product of
+smooth curves the complex and full mixed-characteristic images
+agree in all ranks, by the product comparison
+\cite[Corollary~2]{Simple}. In equal characteristic the full
+image on a compact curve is likewise its whole trace-free
+Hitchin base: mixed-characteristic equality on the curve and
+the small-scale comparison \cite[Theorem~1]{Small} place this
+whole base in the horizontal equal-characteristic image.
+
+For clarity, on $C^2$ each irreducible block is an external tensor
+product of two curve representations. Its sheets are the pairwise
+sums of the sheets from the two factors. Direct sum takes their
+multiset union. These rules follow from the corresponding apartment
+maps for the building and from the tensor and direct-sum Higgs fields
+over $\C$. Separate each curve factor into a determinant-one
+representation and a scalar character by taking roots on a basis
+of $H_1(C,\Z)$. The trace-free spectra can now be realized over
+either field by the curve statement. Realize all scalar sheets by
+characters with the prescribed real periods: in equal characteristic
+use Gauss monomials for a $\Z$-basis of the finitely generated
+group of all those periods, adjoining independent variables of
+the indicated values to a common valued extension of the trace-free
+realizations. Such a common extension exists by amalgamation of
+valued fields over the completed algebraic closure of the base.
+Over $\C$ use real exponentials in the same log-period convention.
+Both constructions are homomorphisms from the period group, so the
+weighted sum-zero relation among scalar sheets gives total
+determinant one. This transfers the full product spectrum in both
+directions and proves the equal-characteristic assertion.
+\end{proof}
+
+\begin{thebibliography}{4}
+\bibitem{FN} E.~Fadell and L.~Neuwirth,
+\href{https://doi.org/10.7146/math.scand.a-10517}
+{\emph{Configuration spaces}}, Math. Scand. 10 (1962), 111--118.
+\bibitem{PS} F.~Polizzi and P.~Sabatino,
+\href{https://doi.org/10.1007/s10711-022-00720-8}
+{\emph{Extra-special quotients of surface braid groups and double
+Kodaira fibrations with small signature}}, Geom. Dedicata 216 (2022), 65.
+\bibitem{Simple} Project note,
+\emph{Reduction of fixed-scale Hitchin comparison to simple monodromy
+of spectral rank at least two},
+\nolinkurl{simple_monodromy_of_spectral_rank_at_least_two.tex}.
+\bibitem{Small} Project note, \emph{The mixed-characteristic Hitchin
+image near zero}, \nolinkurl{small_scale_mixed_characteristic_hitchin_image.tex}.
+\end{thebibliography}
+\end{document}

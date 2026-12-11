@@ -1,0 +1,390 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+
+\title{An odd-degree parity criterion from Hodge index}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This is a geometric sufficient condition for ramification parity,
+with no representation or residue-characteristic assumption.
+It includes a cuspidal degree-five case not covered by the
+normal-crossing reduction: ordinary folds and cusps, with no nodes.
+It does not settle arbitrary smooth spectral surfaces, nor assert
+that a surface with the specified degree-five cusp geometry exists.
+Connectedness of the full spectral surface is essential.
+
+\section{The invariant criterion}
+
+Let $X$ be a connected smooth projective complex surface and let
+\[
+ S\hookrightarrow T^*X,\qquad \pi:S\longrightarrow X
+\]
+be a smooth \emph{connected} reduced closed spectral surface,
+finite of degree $r$.  The source is projective, its tautological
+one-form is closed, and its embedding is Lagrangian.
+Finite flatness follows from miracle flatness.
+Write
+\[
+ R=c_1(\omega_{S/X}),\qquad B=\pi_*R,
+ \qquad A=\pi_*\OO_S,
+ \qquad e=-c_1(A)=c_1((\det A)^{-1}).
+\]
+In this section $B$ is the pushforward ramification class, not
+necessarily the class of the reduced branch divisor.
+We use the same symbol $R$ for the ramification divisor when
+forming its line bundle.
+
+\begin{theorem}\label{thm:criterion}
+One always has
+\[
+ \Delta:=B^2-rR^2\ge0.
+\]
+Equality holds if and only if
+\[
+ rR=\pi^*B\quad\text{in }H^2(S,\Q).
+\]
+If $r$ is odd and $\Delta=0$, then
+\[
+ R\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr),
+\]
+and the spectral point is realized by a stable Higgs bundle with
+vanishing rational Chern classes, stable for every polarization.
+An explicit spectral line bundle giving this realization is
+\begin{equation}\label{eq:M}
+ M=\pi^*(\det A)^{-1}\otimes
+       \OO_S\bigl(-\tfrac{r-1}{2}R\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $u=rR-\pi^*B$.  The projection formula gives
+\[
+ \pi_*u=0,\qquad
+ u^2=r^2R^2-rB^2=-r\Delta.
+\]
+For an ample divisor $H$ on $X$, its finite pullback is ample
+on $S$, and
+$u\cdot\pi^*H=(\pi_*u)\cdot H=0$.
+The class $u$ is of type $(1,1)$.
+Hodge index therefore gives $u^2\le0$, with equality precisely
+when $u=0$ in rational cohomology.  This proves the inequality
+and the equality criterion.
+
+The Lagrangian tangent identity is
+\[
+ [T_S]+[T^*S]=\pi^*([T_X]+[T^*X]).
+\]
+It implies the Todd-class identity
+\[
+ \frac{\operatorname{Td}(S)}{\pi^*\operatorname{Td}(X)}=e^{-R/2}.
+\]
+Grothendieck--Riemann--Roch for $A=\pi_*\OO_S$ yields
+$c_1(A)=-\pi_*R/2$, so $B=2e$ in rational cohomology.
+If $\Delta=0$, then $rR=2\pi^*e$.
+For odd $r$, the expression \eqref{eq:M} is an actual holomorphic
+line bundle, and
+\[
+ c_1(M)=\pi^*e-\frac{r-1}{2}R=\frac R2
+       \quad\text{in }H^2(S,\Q).
+\]
+This proves parity modulo torsion without requiring an actual
+square-root isomorphism $M^{\otimes2}\simeq\OO_S(R)$.
+
+The vector bundle $V=\pi_*M$ carries the Higgs field given by
+multiplication by the tautological covector.  GRR gives
+\[
+ \operatorname{ch}(V)
+ =\pi_*\exp(c_1(M)-R/2)=r.
+\]
+The generic Higgs algebra is the field extension defined by the
+connected smooth cover $S$.  Its rank-one module has no proper
+nonzero invariant subspace over the function field of $X$.
+Thus $(V,\theta)$ is stable for every polarization, and its
+rational Chern classes vanish.
+\end{proof}
+
+\begin{remark}[The defect when the inequality is strict]
+For any odd $r$, the same formula \eqref{eq:M} defines a
+spectral line bundle $M_0$, even without assuming $\Delta=0$.
+With $u=rR-\pi^*B$ as above,
+\[
+ c_1(M_0)-R/2=-u/2.
+\]
+Its pushforward is again stable for every polarization, and GRR
+gives
+\[
+ \det(\pi_*M_0)\simeq\OO_X,\qquad
+ c_2(\pi_*M_0)=\frac{r\Delta}{8}.
+\]
+For the actual determinant assertion, finite-flat duality gives
+$\pi_*\omega_{S/X}\simeq A^\vee$, hence
+$\operatorname{Nm}(\omega_{S/X})\simeq(\det A)^{-2}$.
+Consequently $\operatorname{Nm}(M_0)\simeq(\det A)^{-1}$, which
+cancels the factor $\det A$ in the determinant of its pushforward.
+The displayed second equality is one of Chern numbers; its
+integrality also proves $8\mid\Delta$ for odd $r$.
+Thus the explicit
+construction has a precisely measured nonzero second Chern class
+when $\Delta>0$; it does not solve the zero-Chern-class problem
+in that case.  A line bundle with rational first Chern class
+$u/2$ would remove the defect by tensoring $M_0$, but its
+existence is exactly the still-unproved ramification parity
+condition, since $r$ is odd and $B=2e$.
+\end{remark}
+
+\begin{remark}[Connectedness cannot be dropped]
+For a disconnected smooth spectrum, Theorem~\ref{thm:criterion}
+must be applied separately to the components, using each one's
+degree and pushforward ramification.
+The connected odd-ramification double example in \cite{Odd}
+has $R^2=B^2=0$.  Adding a disjoint elliptic graph gives a smooth
+degree-three spectrum with the same numerical equalities, but
+its double component still has odd ramification.
+Using the total odd degree would therefore give a false conclusion.
+\end{remark}
+
+\section{The cusp-node inequality}
+
+Assume now the stable branch hypotheses of \cite{Stable}:
+all ramification points are ordinary folds or ordinary cusps;
+a general branch point has exactly one fold; a branch cusp has
+one local degree-three cusp block; and each branch node comes
+from two distinct fold points with transverse branch images.
+All other points in those fibers are unramified.
+In particular, nodes here are not corank-two Kummer source
+points $(u,v)\mapsto(u^2,v^2)$.
+Let $c$ be the number of cusps and $n$ the number of these nodes,
+and suppose $c>0$.
+
+The geometric argument of \cite{Stable} proves connectedness
+even if it was not initially assumed, and shows that the
+ramification curve and reduced branch curve are irreducible.
+Here $B=\pi_*R$ is precisely the reduced branch class.
+
+\begin{corollary}\label{cor:bound}
+Under these hypotheses,
+\[
+ n\ge\frac{r-5}{3}\,c.
+\]
+If equality holds and $r$ is odd, the spectral cycle has a
+stable zero-rational-Chern-class Higgs realization.
+This assertion is independent of whether it arises from a
+$p$-adic representation.
+In particular, if $n=0$ and $c>0$, then $r\le5$.
+\end{corollary}
+
+\begin{proof}
+The componentwise Lagrangian normal-bundle calculation and
+the normalization genus formula give
+\[
+ R^2=\frac{2c}{3},\qquad B^2=\frac{10c}{3}+2n.
+\]
+Briefly, if $C$ is the cusp divisor on $R$, the kernel and
+image of $d\pi$ along $R$, together with adjunction, give
+$N_{R/S}^{\otimes3}=\OO_R(2C)$.
+Comparing adjunction on $R$ with the nodal-cuspidal genus
+formula on $B$ then gives the second equality.
+These arguments are written out in \cite{Stable}.
+Consequently
+\[
+ \Delta=B^2-rR^2
+   =2\left(n-\frac{r-5}{3}\,c\right).
+\]
+Apply Theorem~\ref{thm:criterion}.
+\end{proof}
+
+\begin{corollary}[Degree five without nodes]\label{cor:five}
+Let a full smooth reduced degree-five spectral surface have
+only ordinary folds and ordinary cusps, with at least one cusp,
+one fold over a general branch point, and no branch nodes or
+other branch singularities.
+Then its spectral point is realized by a stable Higgs bundle
+with vanishing rational Chern classes.
+In this case the ramification line has an actual holomorphic
+square root, not merely a half-class modulo torsion.
+In particular this proves the desired conclusion for every
+$2$-adic representation with this spectral geometry.
+One may take
+\[
+ M=\pi^*(\det\pi_*\OO_S)^{-1}\otimes\OO_S(-2R),
+ \qquad M^{\otimes2}\simeq\OO_S(R),\qquad V=\pi_*M.
+\]
+\end{corollary}
+
+\begin{proof}
+For $r=5$ and $n=0$, the bound of Corollary~\ref{cor:bound}
+is an equality.  Its odd-degree conclusion applies.
+
+We verify the stronger square-root assertion.  The ramification
+curve $R$ is smooth, irreducible, nef, and big.  Let $C$ be its
+cusp divisor, put $N=N_{R/S}$, and write
+$\pi^*B=2R+D_0$.  The local cusp model gives
+$D_0|_R=2C$: indeed, for $y=-t^3-xt$, the pullback of the
+branch equation factors, up to a nonzero constant, as
+\[
+ 4x^3+27y^2=(x+3t^2)^2(4x+3t^2),
+\]
+and the residual factor has order two on $x+3t^2=0$.
+There are no other intersections of $D_0$ with $R$ because
+there are no branch nodes or other singularities.
+Using $N^{\otimes3}\simeq\OO_R(2C)$, we obtain
+\[
+ \pi^*\OO_X(B)|_R
+   \simeq N^{\otimes2}\otimes\OO_R(2C)
+   \simeq N^{\otimes5}.
+\]
+Hence the numerically trivial line bundle
+\[
+ U=\OO_S(5R)\otimes\pi^*\OO_X(B)^{-1}
+\]
+restricts trivially to $R$.
+Since $U^{-1}(R)$ is nef and big, Serre duality and
+Kawamata--Viehweg vanishing \cite[Theorem 2.2, $D=0$]{Laz}
+give
+\[
+ H^1(S,U(-R))
+  \simeq H^1(S,\omega_S\otimes U^{-1}(R))^\vee=0.
+\]
+The restriction sequence therefore supplies a nonzero section
+of $U$.  A nonzero effective divisor cannot be numerically
+trivial, so that section has no zero divisor and $U\simeq\OO_S$.
+The actual discriminant isomorphism
+$\OO_X(B)\simeq(\det A)^{-2}$ now gives
+\[
+ M^{\otimes2}
+  \simeq\pi^*\OO_X(B)\otimes\OO_S(-4R)
+  \simeq\OO_S(R).
+\]
+\end{proof}
+
+\begin{remark}
+This is not an existence theorem for a degree-five cuspidal
+spectral surface.  The recorded identities do not themselves
+force $c=0$: when $r=5$ and $n=0$, they read
+\[
+ e^2=\frac{5c}{6},\qquad c_2(E)=\frac c3,\qquad
+ 2g(R)-2=20c_2(X)+c,
+\]
+where $A=\OO_X\oplus E^\vee$ and $6\mid c$.
+The theorem also does not claim that equality in the Hodge
+bound is necessary for parity.  When the inequality is strict,
+the nonzero primitive class $u$ remains, and this argument
+does not control its divisibility.
+In particular it does not resolve the triple cusp case.
+\end{remark}
+
+\section{A complementary upper bound on nodes}
+
+\begin{proposition}\label{prop:upper}
+In the same stable branch setting, if $r\ge4$ then
+\[
+ n\le\frac{(r-3)(r+4)}6\,c.
+\]
+Together with Corollary~\ref{cor:bound}, this is a two-sided
+restriction on the cusp and node counts.  Equality in this
+upper bound is not asserted to imply ramification parity.
+\end{proposition}
+
+\begin{proof}
+By \cite{Stable}, the connected Galois closure $p:Y\to X$
+is smooth with group $S_r$.  For a transposition $(ij)$,
+let $F_{ij}$ denote its total fixed divisor, allowing it
+to have several disjoint components.  Its total degree
+over the normalization $R$ of $B$ is $(r-2)!$.
+The cameral normal-bundle formula in \cite{Stable} gives
+\[
+ F_{ij}^2=-\frac{(r-2)!}{3}\,c.
+\]
+Two transpositions sharing one index meet only over cusps.
+Their subgroup is $S_3$, and its normalizer has order
+$6(r-3)!$, so there are $(r-3)!$ such intersections per cusp.
+Two disjoint transpositions meet only over independent-fold
+nodes.  Their subgroup is $({\Z}/2)^2$; its normalizer has
+order $8(r-4)!$, giving $2(r-4)!$ intersections per node.
+The local reflection and Kummer models make all these
+intersections transverse.  Thus
+\[
+ F_{12}F_{13}=(r-3)!c,\qquad
+ F_{12}F_{34}=2(r-4)!n.
+\]
+Set $v=F_{12}+F_{34}-F_{13}-F_{24}$.
+Every $F_{ij}$ has pushforward $(r-2)!B$, so $p_*v=0$.
+Hodge index against the ample class $p^*H$ gives $v^2\le0$.
+Expanding the four self-intersections, four adjacent-pair
+cross terms, and two disjoint-pair cross terms gives
+\[
+ v^2=4(r-4)!\left(2n-\frac{(r-3)(r+4)}3c\right).
+\]
+This proves the upper bound.
+\end{proof}
+
+\begin{remark}[The total-reflection intersection matrix is exhausted]
+The preceding two bounds are all the Hodge-index inequalities
+obtained from the span of the \emph{total} divisors $F_{ij}$
+and classes pulled back from $X$.
+Here is a direct linear-algebra check, for $r\ge4$.
+Let $V$ be the rational vector space with coordinates $a_{ij}$
+indexed by unordered pairs.  Its orthogonal decomposition for
+the ordinary Euclidean inner product is
+\[
+ V=\Q\mathbf1\oplus
+ \{a_{ij}=b_i+b_j:\textstyle\sum_i b_i=0\}\oplus
+ \{a:\textstyle\sum_{j\ne i}a_{ij}=0\text{ for every }i\}.
+\]
+The dimensions are $1$, $r-1$, and $r(r-3)/2$.
+These are the trivial, standard, and $(r-2,2)$ representations
+of $S_r$, respectively; the displayed decomposition also
+avoids needing their representation-theoretic description.
+
+Put $a_0=-(r-2)!c/3$, $a_1=(r-3)!c$, and $a_2=2(r-4)!n$.
+The Gram matrix of the divisors $F_{ij}$ is
+$a_0 I+a_1 J_1+a_2 J_2$, where $J_1$ joins pairs sharing exactly
+one index and $J_2$ joins disjoint pairs.
+On the three displayed summands, $J_1$ has eigenvalues
+$2(r-2)$, $r-4$, and $-2$, respectively.
+Using $I+J_1+J_2$ equal to the all-ones matrix gives the
+Gram eigenvalues
+\[
+ \begin{split}
+ \lambda_0&=(r-2)!\left(\frac53c+n\right),\\
+ \lambda_1&=2(r-3)!\left(\frac{r-5}{3}c-n\right),\\
+ \lambda_2&=(r-4)!\left(2n-\frac{(r-3)(r+4)}3c\right).
+ \end{split}
+\]
+The trivial summand represents
+$\sum_{i<j}F_{ij}=\tfrac12p^*B$ and is already pulled back.
+Both other summands push forward to zero, so Hodge index is
+exactly the requirement $\lambda_1,\lambda_2\le0$.
+These are the existing lower and upper node bounds.
+Additional information can still come from equality cases,
+from individual irreducible components of a total $F_{ij}$,
+or from divisors outside this span.  Such information is not
+encoded in the present three-entry intersection matrix.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Laz} R.~Lazarsfeld,
+\emph{A short course on multiplier ideals}, Theorem~2.2.
+\url{https://www.math.stonybrook.edu/~roblaz/Reprints/Lazarsfeld.PCMI.Short.Course.MI.pdf}.
+\bibitem{Stable} Companion note,
+\emph{Stable branch curves of smooth spectral surfaces in arbitrary degree},
+\path{stable_branch_spectral_constraints.tex}.
+\bibitem{Odd} Companion note,
+\emph{A smooth geometric spectral cover with odd ramification},
+\path{geometric_odd_ramification_example.tex}.
+\end{thebibliography}
+\end{document}

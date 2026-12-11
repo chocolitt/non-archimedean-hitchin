@@ -1,0 +1,130 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Recovering spectral unit characters from nonabelian traces}
+\date{}
+\begin{document}
+\maketitle
+
+Let $K$ be a finite extension of $\Q_p$, let $\omega$ be a uniformizer, and normalize $v(\omega)=1$. We study the output of nonabelianization in a fixed spectral network on a compact Riemann surface $X$ of genus at least two. The question is whether the downstairs character remembers the prescribed upstairs unit holonomies. We give a sufficient condition in any rank, verify it on a dense set of smooth rank-two spectra, and describe what one can retain formally at a resonant wall. The smooth-fiber comparison and the finite-mass estimates used below are inputs from the project manuscripts \cite{Fiber,Wall}.
+
+\section{Reading a spectral charge from a trace}
+Write $L=K_{\R,\omega}$. Explicitly its elements have the unique form
+\[
+ f=\sum_{0\le s<1}a_s T^s,\qquad a_s\in K,\qquad
+ \#\{s:a_s\ne0,\ v(a_s)+s\le C\}<\infty\quad(C\in\R).
+\]
+Here $T^a=\omega^{\lfloor a\rfloor}T^{a-\lfloor a\rfloor}$ and $T^aT^b=T^{a+b}$. The valuation is the minimum of $v(a_s)+s$ on the nonzero coefficients. A nonzero series has a unique lowest term, with a positive gap to the other terms, so division by that term followed by a geometric series gives its inverse. Coefficientwise completeness with the stated finiteness condition gives a complete field. Define $\CT(f)=a_0$. This is a continuous $K$-linear map.
+
+Let $\pi:\Sigma\to X$ be a smooth connected simply ramified degree-$r$ spectral cover with trace zero and ramification locus $R$. Write
+\[
+ H=H_1(\Sigma,\Z)/\operatorname{transfer}H_1(X,\Z),\qquad
+ P(c)=\operatorname{Re}\int_c\lambda,
+\]
+where $\lambda$ is the tautological form. Trace zero makes $P$ well defined. In this setting transfer is a split injection with free cokernel \cite{Fiber}. In a marked neighborhood choose a reference sign character $\epsilon$ on $\Sigma\setminus R$ with the prescribed meridian and determinant signs. Such a character exists by extending the meridian signs and correcting the determinant on the split transfer. At $K$-valued points $K^\times/\omega^\Z\cong\OO_K^\times$ by taking the unit representative. Relative to $\epsilon$, the free datum in the signed Tate fiber is therefore a homomorphism $u:H\to\OO_K^\times$. The corresponding spectral line over $L$ has holonomy
+\[
+ \epsilon(\gamma)\,u(c) T^{P(c)},\qquad c=[\gamma]\in H .
+\]
+
+Fix a network phase for which the signed path lift is defined. In a finite network the trace of the downstairs transport around $g\in\pi_1(X)$ is a finite sum. More generally suppose the signed path lift has finitely many terms at bounded detour mass, and that omitted terms have real weight at least $M\cos\theta-C_g$ at cutoff $M$, with $\cos\theta>0$. These are the estimates in \cite{Wall} for the rank-two application. The integral signed path identities then evaluate in the complete field $L$. Collecting closed lifts according to their class in $H$ gives
+\begin{equation}\label{expansion}
+ \tr\rho_u(g)=\sum_{c\in H} n_{g,c}\,u(c)T^{P(c)},\qquad n_{g,c}\in\Z.
+\end{equation}
+The reference signs are included in $n_{g,c}$. Every term for a fixed $c$ has the same weight $P(c)$ before collecting coefficients. Consequently only finitely many paths contribute to each $n_{g,c}$ and there are finitely many contributing paths below any given weight. This justifies regrouping and coefficient extraction. In particular the path-lift construction here only needs its forward formal identities and estimates, with no inverse theorem over $L$.
+
+\begin{proposition}\label{recovery}
+Suppose $P(c)\notin\Z$ for every nonzero $c\in H$. If $n_{g,c}\ne0$, the ordinary trace over $L$ determines the entire $K$-unit $u(c)$ by
+\[
+ u(c)=\frac{\CT\!\left(T^{-P(c)}\tr\rho_u(g)\right)}{n_{g,c}}.
+\]
+If the classes with $n_{g,c}\ne0$ for some $g$ generate $H$, finitely many ordinary traces recover $u$.
+\end{proposition}
+\begin{proof}
+The term indexed by $d$ contributes to the coefficient of $T^0$ after shifting exactly when $P(d-c)\in\Z$. The hypothesis forces $d=c$. The integer $n_{g,c}$ is invertible in $K$ when nonzero. The finitely generated group $H$ has a finite generating collection among the classes that occur, by writing a basis as finite integer combinations of them.
+\end{proof}
+
+The condition says exactly that $H\to\R/\Z$ induced by $P$ is injective. For fixed spectral value and phase, the inverse in Proposition~\ref{recovery} is continuous in the trace topology. The forward map on $\operatorname{Hom}(H,\OO_K^\times)$ is continuous because the Laurent polynomial cutoffs converge uniformly on unit holonomies.
+
+\section{Finding enough traces}
+\begin{proposition}\label{visibility}
+At a smooth fiber whose periods belong to $\Q$, fix a generic phase for which the project's arithmetic signed-line comparison holds after finite extension. The classes appearing with nonzero coefficient in \eqref{expansion}, as $g$ varies, generate $H$.
+\end{proposition}
+\begin{proof}
+Denote their span over $\Z$ by $H'$. If $H'\ne H$, the nonzero finitely generated abelian group $H/H'$ has a nontrivial finite cyclic quotient. It gives a nontrivial root-of-unity character $\tau$ of $H$ trivial on $H'$. Choose a finite extension $F/K$ containing its values and whose value group contains the prescribed finitely many basis periods. Choose an ordinary signed determinant-compatible $F$-line $D$ with these valuations, using the split transfer and the meridian signs as in \cite{Fiber}. Twisting $D$ by $\tau$ preserves its signs, valuations and determinant condition.
+
+Every term of charge $c$ in the collected trace for $D$ is multiplied by $\tau(c)$ in the trace for $D\otimes\tau$. This follows from the same signed path formula, with the actual holonomy of $D$ evaluated on each charge relative to $\epsilon$. Thus all traces coincide. Over a field of characteristic zero, equality of all traces identifies the two semisimple representations after algebraic closure. A conjugating matrix is already defined after a finite extension. The injectivity of ordinary nonabelianization over that extension, at the same phase, identifies the two spectral lines. This contradicts $\tau\ne1$.
+\end{proof}
+
+For rank two, choose one phase with $\cos\theta>0$ generic at all smooth rational-period spectra on $X$. Such spectra are countable by the marked real-period coordinates recalled below, and each excludes only countably many angles \cite{Wall}. Fix a simple-zero quadratic differential $q_0$ of rational real periods. Choose a finite collection $(g_j,c_j)$ given by Proposition~\ref{visibility}. For each $j$, take a mass cutoff so large that the lower weight bound for omitted terms exceeds $P_{q_0}(c_j)$ by a positive margin. In a sufficiently small marked neighborhood this inequality persists, and finite-mass stability at the regular phase keeps the signed path terms below the cutoff fixed \cite[Lemma on stability at finite mass]{Wall}. Thus each $n_{g_j,c_j}$ stays nonzero at nearby regular differentials for that phase.
+
+On the fixed surface, $q\mapsto P_q\in\operatorname{Hom}(H,\R)$ is a local real coordinate on the simple-zero locus. Its derivative is given by taking the real parts of the periods of $\pi^*\dot q/(2\lambda)$, which ranges over the anti-invariant holomorphic one-forms \cite{Wall}. Consequently rational-period seeds are dense. The failure of injectivity modulo $\Z$ is the countable union of hyperplanes $P(c)=n$ for $c\ne0$, $n\in\Z$. At a fixed phase one can also avoid the countably many phase-alignment conditions. In rank two each nonzero absolute charge has a nonconstant holomorphic period, and doubling a charge between branch points by the involution gives an absolute charge. The relevant nonzero alignment conditions therefore have empty interior. It follows that arbitrarily close to each rational-period seed there is a dense set in its marked neighborhood where Proposition~\ref{recovery} applies to these fixed traces. Taking the union of the resulting sets gives a dense set in the smooth simply ramified rank-two base. The network and reference signs are known inputs to recovery. This statement concerns the $L$-characters produced in those charts.
+
+There is a useful distinction between the resulting $L$-valued characters and their restrictions to the Berkovich space over $K$.
+\begin{proposition}\label{comparison}
+In rank two, assume $q$ is regular for the chosen phase and $H\to\R/\Z$ is injective. All the $\rho_u$ in \eqref{expansion} restrict to a single point of $M_B(X,\mathrm{SL}_2)_K^{\mathrm{an}}$. If the phase is generic at the nearby rational-period spectra as well, that point has harmonic spectrum $q$.
+\end{proposition}
+\begin{proof}
+In characteristic zero the affine $\mathrm{SL}_2$ character ring is generated by traces. For a polynomial over $K$ in any finite set of traces, multiply and collect \eqref{expansion}. Each resulting term has the form $b_c u(c)T^{P(c)}$ with $b_c\in K$ independent of $u$, because $u$ is a character. The cutoff bounds justify this multiplication and regrouping. Distinct nonzero terms have distinct weights $v(b_c)+P(c)$ modulo $\Z$. The norm of the sum is therefore independent of $u$, including when the sum is zero. These norms on the $K$-coordinate ring define the restricted Berkovich point.
+
+Choose smooth $q_j\to q$ with rational real periods $P_j$ in the same marking. The inputs $\epsilon u T^{P_j}$ take values in finite extensions of $K$ inside $L$, as can be seen on a homology basis. Ordinary nonabelianization gives points of spectrum $q_j$. To check convergence after restriction to $K$, first truncate each of finitely many trace generators at a fixed large mass. Finite-mass stability around $q$ supplies the same marked Laurent polynomials for all large $j$, approximating the selected traces uniformly. For any polynomial in these approximations, distinct exponents $c$ after collection have distinct limiting weights, by injectivity modulo $\Z$. Its seminorm thus converges to the limiting seminorm, including the case where the collected polynomial is identically zero. The increasing-mass error tends uniformly to zero for each fixed polynomial in the traces, since the trace norms are bounded near $q$. Hence the points converge on the whole character ring. Continuity and invariance of the harmonic map under valued field extension \cite{Fiber} prove the claim.
+\end{proof}
+
+\section{A positive wall and an independent period variable}
+One possible enhancement of the downstairs character retains the spectral cycle of each closed lifted path. In a marked chart, use the charge lattice $H$ above and introduce formal basis elements $X^c$ with $X^cX^d=X^{c+d}$. Allow sums $\sum_{c\in H}a_cX^c$ with $a_c\in\OO_K$ and only finitely many nonzero coefficients at $P(c)\le C$ for each real $C$. This support condition makes convolution well defined and evaluation $X^c\mapsto T^{P(c)}$ convergent. For every base loop $g$ record the series
+\[
+ \Theta_g=\sum_{c\in H}n_{g,c}u(c)X^c.
+\]
+Equivalently, these are the signed trace expansions with the universal character of $H$ inserted as a twist of the spectral line. The data consist of $b$ and this collection of series over the fixed marked group algebra. A change of marking transports its charge labels. Whenever the classes occurring with nonzero coefficient generate $H$, the coefficients of finitely many such series recover $u$, including at rational periods by Proposition~\ref{visibility}. This provides a precise enhancement on those charts. Evaluation recovers the ordinary traces and can combine several charge coefficients.
+
+In rank two a simple saddle wall of charge $\alpha$ changes the spectral coordinates by
+\[
+ x_\beta^- = x_\beta^+(1-\delta x_\alpha^+)^{\langle\alpha,\beta\rangle},
+ \qquad \delta\in\{1,-1\},\qquad P(\alpha)>0.
+\]
+Here the pairing is intersection with the vanishing charge and kills transfers and meridians. We use the side convention of \cite{HM,Wall}. If $P(\alpha)=1$, $x_\alpha^+=u_\alpha T$ and $\langle\alpha,\beta\rangle=1$, the normalized coefficient of $x_\beta^-$ is $u_\beta(1-\delta\omega u_\alpha)$. Both terms have degree zero modulo $\Z$. This is a failure of the coefficient-extraction test at resonance, without a claim that the whole representation then fails to determine $u$.
+
+Introduce an independent variable $Q$. Let $\mathcal N$ be the ring of formal sums $\sum_{s\in\R} a_s Q^s$ with $a_s\in\OO_K$ and finite support in $(-\infty,C]$ for every $C$. Multiplication is convolution. Evaluation $Q^s\mapsto T^s$ gives a ring map to $L$ because coefficients are bounded and the sums converge. For series whose lowest coefficient is a unit, let $\operatorname{in}(f)$ be its lowest monomial, including the full coefficient in $\OO_K^\times$. These series form a multiplicative group and $\operatorname{in}$ is multiplicative.
+
+Take $x_\gamma^+=u_\gamma Q^{P(\gamma)}$ in a reference chart (including the fixed signs in the character). The wall formula defines $x_\gamma^-$ over $\mathcal N$, also for negative intersection numbers by the geometric series. Since $P(\alpha)>0$, the initial monomial of the wall factor is $1$. Hence
+\[
+ \operatorname{in}(x_\gamma^-)=\operatorname{in}(x_\gamma^+)
+                  =u_\gamma Q^{P(\gamma)}.
+\]
+The same calculation holds with any wall factor $R(x_\alpha)$ with integral coefficients, $R(0)=1$, and positive charge weight. Thus a normalized lift in one chart and its forced continuation across a positive wall retain all the signed units on both sides. Evaluation intertwines the wall identities. No choice of a global system of normalized lifts is assumed.
+
+There is an exact measure of the ambiguity of evaluation on unrestricted formal units of order zero. Among $f=u+\sum_{s>0}a_s Q^s$ with $u\in\OO_K^\times$ and $f(T)=1$, the possible $u$ are precisely $1+\omega\OO_K$. Indeed the evaluated tail has strictly positive valuation, so $u$ reduces to $1$ in the residue field. Conversely, for each such $u$ take
+\[
+ f_u(Q)=u+\frac{1-u}{\omega}Q.
+\]
+It has integral coefficients, initial coefficient $u$, and value $1$ at $Q=T$. Keeping the formal lift can therefore record whole principal units that evaluation loses. This ambiguity is a statement about all allowable formal tails. It does not assert that all such tails occur in a particular spectral network.
+
+\section{A singular family in rank two}
+Let $p:S\to X$ be a connected unramified double cover, with involution $\sigma$ and permutation sign character $\varepsilon_p$. Choose a unit character $u:H_1(S,\Z)\to\OO_K^\times$ with $\operatorname{Nm}(u)=\varepsilon_p$, where the norm evaluates $u$ on transferred loops. One such character is obtained by lifting the class of the double cover to $\ell:\pi_1(X)\to\Z$ and taking $u_0(\gamma)=(-1)^{\ell(\gamma)/2}$ on $\pi_1(S)$. For an anti-invariant holomorphic form $\eta$ on $S$, put
+\[
+ \chi_{u,\eta}(\gamma)=u(\gamma)T^{\operatorname{Re}\int_\gamma\eta},
+ \qquad V_{u,\eta}=p_*\chi_{u,\eta}.
+\]
+These are determinant-one $L$-local systems because the norm of the period character is trivial and the determinant of the induced representation includes $\varepsilon_p$. For $\eta\ne0$, its real cohomology class is nonzero by Hodge decomposition. Restriction to $\pi_1(S)$ therefore gives two lines with different valuation characters, exchanged by a lift of the deck involution. Thus the induced system is irreducible, even after field extension. The building differential can be computed in the invariant apartment or after restriction to $S$. Its quadratic differential $q$ satisfies $p^*q=\eta^2$. Every zero has even order, so the spectral curve is singular at its zeros.
+
+For the fixed cover $p$, ordinary traces recover $(u,\eta)$ up to simultaneous pullback by $\sigma$, including at integral periods. In fact on $\pi_1(S)$ set $a=\chi_{u,\eta}$, $b=\sigma^*a$, and $t(h)=\tr V_{u,\eta}(h)=a(h)+b(h)$. If the characters differ, choose $h_0$ separating them. The roots of $Y^2-t(h_0)Y+1$ give $a(h_0),b(h_0)$ up to interchange. Having ordered them, recover
+\[
+ a(h)=\frac{t(h_0h)-b(h_0)t(h)}{a(h_0)-b(h_0)}.
+\]
+If the characters coincide, $a(h)=t(h)/2$ instead. Valuation gives the real periods of $\eta$, which determine $\eta$ by Hodge decomposition, and $u(h)=a(h)T^{-w(a(h))}$, where $w$ denotes the valuation of $L$. Give unit characters the pointwise topology and forms the usual vector-space topology, and pass to the quotient by simultaneous deck pullback. Then $z(u,\eta)=(u,z\eta)$ gives a continuous circle action in this topology. Its half-turn also has the description $(u,\eta)\mapsto(\sigma^*u,\eta)$. This example requires no choices of walls.
+
+The trace recovery and the formal wall calculation concern a known smooth spectral value. In particular a nonzero complex period can be rotated to have real part zero, so the hypothesis of Proposition~\ref{recovery} cannot hold along a whole circle orbit. Extending the construction to arbitrary singular systems with a compatible arithmetic marking would require a further reconstruction and specialization theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Fiber} Project manuscript, \emph{The nonarchimedean Hitchin map}, theorem on a smooth simply ramified fiber and section on the determinant. See also \emph{Abelianization and nonabelianization over a non-archimedean local field}, sections on the inverse with chamber lines and on integral path lifting.
+\bibitem{Wall} Project manuscript, \emph{Fixed-phase tensor powers at a wall on a closed surface}, sections on period coordinates and on integral path lifts and their lateral limits.
+\bibitem{HM} J. Horn and M. M\"oller, \emph{Wall-crossing formulas via spectral networks}, \href{https://arxiv.org/abs/2508.07727}{arXiv:2508.07727}, sections 4 and 6.
+\end{thebibliography}
+\end{document}

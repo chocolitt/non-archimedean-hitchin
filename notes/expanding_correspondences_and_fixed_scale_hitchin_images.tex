@@ -1,0 +1,195 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\newcommand{\C}{\mathbf C}\newcommand{\R}{\mathbf R}
+\title{Expanding correspondences and fixed-scale Hitchin images}
+\date{}
+\begin{document}\maketitle
+
+For a smooth connected projective complex variety $X$ of dimension
+$n\ge1$, the trace-free Hitchin base is
+\[
+       H=\bigoplus_{j=2}^r H^0(X,\operatorname{Sym}^j\Omega_X^1).
+\]
+Write $D_t$ for multiplication by $t^j$ in degree $j$.
+Denote the two determinant-one images by $B_{\C}$ and $B_K$, for
+the full Berkovich space over a finite extension $K/\mathbf Q_p$.
+We use two project comparisons. Any limit of $D_{1/t_i}a_i$ for
+$a_i\in B_K$ and $t_i\to\infty$ belongs to $B_\C$ \cite{Zoom}.
+The inclusion $B_K\subset B_\C$ implies equality \cite[Theorem 1]{Degree}.
+
+\begin{theorem}\label{correspondence}
+Fix $r$ and suppose $p_1,p_2:Y\to X$ are morphisms from a smooth
+connected projective variety of dimension $m\ge1$. Suppose both
+pullbacks on $H^0(X,\operatorname{Sym}^j\Omega_X^1)$ are injective
+for $2\le j\le r$, as holds if both maps are dominant. Assume an endomorphism
+$u$ of $\pi_1X$ satisfies $p_{2*}=u\circ p_{1*}$ on fundamental
+groups, up to the choice of base paths. For an ample divisor $L$ on
+$Y$ put $\xi=c_1(L)^{m-1}\cap[Y]$. If
+\[
+                p_{2*}\xi=q\,p_{1*}\xi\quad\text{in }H_2(X,\R)
+                   \qquad\text{for some }q>1,
+\]
+then $B_K=B_\C$ in rank $r$ at every mixed-characteristic prime.
+\end{theorem}
+
+The curve-class hypothesis may equivalently be tested numerically in
+$N_1(X)_\R$. For $n\ge2$, hard Lefschetz with an ample class $h$
+identifies the span of algebraic curve classes in cohomology with
+$h^{n-2}\operatorname{NS}(X)_\R$, by the Lefschetz $(1,1)$ theorem.
+The pairing of this space with $\operatorname{NS}(X)_\R$ is
+nondegenerate by the Hodge index theorem. For a curve $X$ the
+claim is just equality of degrees.
+
+\begin{proof}
+On the closed algebraic cone $\Sigma_X$ of pointwise multisets of
+trace-free cotangent vectors, form the continuous semipositive
+$(1,1)$-form
+\[
+             \Omega_b=\sum_i\sqrt{-1}\,\lambda_i\wedge
+                                           \overline{\lambda_i}.
+\]
+The formula includes multiplicity and is invariant under permutation.
+Continuity in both $x$ and $b$ follows from continuity of the unordered
+roots, also at collisions. In a cotangent frame this uses the finite
+coefficient map on unordered tuples, which is injective and proper
+onto its image.
+
+The form is closed as a current. On a smooth projective resolution
+of each normalized irreducible spectral component let $\alpha_i$ be
+the pullback of its tautological form. It is a closed holomorphic
+one-form since the resolution is compact K\"ahler. Push forward the
+smooth closed forms $\sqrt{-1}\,\alpha_i\wedge\bar\alpha_i$ to $X$
+and sum with multiplicities. This equals $\Omega_b$ as a current:
+in testing against a smooth form of complementary degree one can
+discard the complements of the finite \`etale locus on both sides,
+which have measure zero for the respective top-degree integrands.
+On that locus equality is the ordinary trace formula. The pullback
+identity $\Omega_{p_i^*b}=p_i^*\Omega_b$ holds as an identity of
+continuous forms. It also holds on cohomology: smoothing a closed
+continuous form by de Rham regularization yields cohomologous closed
+smooth forms converging uniformly; their pullbacks converge uniformly
+on the compact source. Consequently
+\[
+        \int_Y\Omega_{p_i^*b}\wedge c_1(L)^{m-1}
+                     =\langle[\Omega_b],p_{i*}\xi\rangle .
+\]
+One may use any smooth K\"ahler representative of $c_1(L)$ in the
+integral. Define $s(b)^2=\langle[\Omega_b],p_{1*}\xi\rangle$.
+It is positive for $b\ne0$: tensor injectivity makes $p_1^*b$
+nonzero, so the continuous semipositive integrand has positive
+trace on an open set. Also $s$ is continuous and $s(D_t b)=t s(b)$
+for $t>0$.
+
+Let $V_j$ be the complex span of the degree-$j$ entries of all points
+of $B_K\cup B_\C$. For a character $\rho$ in either theory, the
+systems pulled back along $p_2$ and along $p_1$ after precomposing
+$\rho$ with $u$ have the same character. Projective pullback preserves
+semisimplicity by harmonic bundle restriction over $\C$, and thus over
+any characteristic-zero field by embedding a finitely generated field of
+matrix coefficients into $\C$. Pullback compatibility of the spectral
+maps \cite{Functor}, including at analytic points by density, shows that the same is
+true of their spectra. Thus $p_2^*V_j\subset p_1^*V_j$. The two
+maps are injective on tensor sections, so these subspaces are equal.
+Define the invertible linear map $T=(p_1^*)^{-1}p_2^*$ on
+$V=\bigoplus_j V_j$, degree by degree. In particular $T B_K\subset B_K$.
+Let $S$ be the Zariski closure in $V$ of
+$\bigcup_{z\in\C^\times}D_zB_K$. This lies in the closed pointwise
+multiset cone $\Sigma_X$, since this cone is stable under $D_z$.
+Because $T$ commutes with the dilations and $TB_K\subset B_K$, we
+have $TS\subset S$. The decreasing chain of Zariski closed subsets
+$S\supset TS\supset T^2S\supset\cdots$ stabilizes. Invertibility
+on $V$ now gives $TS=S$.
+
+By the curve-class hypothesis and the pullback identity, $s(Tb)^2=
+q s(b)^2$ for $b\in S$. The invertible degree-preserving linear map
+$P=D_{1/\sqrt q}T$ thus preserves $S$ and $s$ in both directions. Each
+positive level of $s$ in $S$ is compact: the weighted radius
+$\max_j\|b_j\|^{1/j}$ has compact unit link, on which $s$ is
+continuous and strictly positive. For fixed $b\in B_K$ both tails
+of its $P$-orbit are consequently bounded. On their finite-dimensional
+linear span the powers $P^k$ are uniformly bounded for $k\in\mathbf Z$,
+as one sees on a basis drawn from the orbit. The closure of these
+operators is a compact group, so $P^{k_i}b\to b$ for a sequence of
+positive integers $k_i\to\infty$. But
+\[
+         P^{k_i}b=D_{q^{-k_i/2}}T^{k_i}b,\qquad T^{k_i}b\in B_K.
+\]
+The comparison at infinity gives $b\in B_\C$, and the compactly
+supported degree comparison finishes the proof.
+\end{proof}
+
+\begin{corollary}
+If $X$ has a polarized endomorphism, the two images agree in every
+rank at every mixed-characteristic prime.
+\end{corollary}
+\begin{proof}
+Take $Y=X$, $p_1=\mathrm{id}$, $p_2=f$ and an ample $L$ with
+$f^*c_1(L)=q c_1(L)$, $q>1$. The degree of $f$ is $q^n$, by top
+intersection. The projection formula gives $f_*\xi=q\xi$. One can
+also verify the normalization directly using a K\"ahler representative
+$\omega$ of $c_1(L)$. By closedness of $\Omega_{f^*b}$, replace
+$\omega^{n-1}$ in its energy integral by the cohomologous
+$q^{1-n}f^*(\omega^{n-1})$. Change of variables for a generically
+finite map now multiplies the original energy squared by
+$q^{1-n}\deg f=q$, including ramified or repeated sheets.
+\end{proof}
+
+\begin{corollary}
+The same equality holds if $X$ admits an int-amplified endomorphism,
+meaning $f^*L-L$ is ample for some ample divisor $L$.
+\end{corollary}
+\begin{proof}
+By Yoshikawa \cite[Theorem 1.3]{Yo} a finite quasi-\'etale cover
+$X'\to X$ admits an Albanese fibre space $a:X'\to A$ of Fano type
+over its abelian base. Smoothness of $X$ and purity make the cover
+\'etale. The smooth general fibre of $a$ is rationally connected
+by the rational connectedness theorem for varieties of Fano type
+(also recalled in \cite[Introduction]{Yo}), hence simply connected.
+
+In fact $a_*:\pi_1 X'\to\pi_1 A$ is an isomorphism. If $A$ is a
+point this follows at once. Otherwise take a dense smooth-fibration
+open $U\subset A$ with connected simply connected fibres.
+The homotopy sequence gives $\pi_1(a^{-1}U)\simeq\pi_1 U$, and the
+former surjects onto $\pi_1X'$. For each divisorial component of
+$A\setminus U$, choose a smooth projective curve in $A$ meeting it
+transversely at a general point (use $A$ itself in dimension one).
+The family pulled back to this curve has rationally connected general
+fibre, so Graber--Harris--Starr supplies a section \cite[Theorem 1.1]{GHS};
+one may first resolve its unique dominating component. Its restriction
+to a small transverse disk fills the lifted meridian in $X'$. These
+meridians normally generate the kernel of $\pi_1U\to\pi_1 A$ by
+transversality. Thus $\pi_1U\to\pi_1X'$ factors through $\pi_1A$,
+and $a_*$ is inverse to the induced surjection.
+
+It follows that $\pi_1X$ is virtually abelian. Equivalently the
+finite \`etale test $X'\to X$ has trivial commutator subgroup on
+$\pi_1X'$. The commutator-length comparison \cite[Theorem 1]{Comm}
+then applies to each datum in either image and yields equality. One
+can use directly its isotypic-block proof: a semisimple system
+restricts on a normal finite-index abelian subgroup to characters,
+and the induced blocks transport their scalar sheets and determinant
+phases between the fields. The int-amplified argument permits
+different expansion rates on different cohomology directions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Zoom} Project note, \emph{Limits of the complex and building
+Hitchin images}, \nolinkurl{asymptotic_complex_and_building_hitchin_images.tex}.
+\bibitem{Degree} Project note, \emph{A compactly supported degree
+argument for fixed-scale Hitchin images},
+\nolinkurl{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}.
+\bibitem{Comm} Project note, \emph{Single commutators, joint real
+period fibres, and fixed-scale Hitchin images},
+\nolinkurl{commutator_lengths_and_real_period_fibres.tex}.
+\bibitem{Functor} Project note, \emph{Geometric kernels and fixed-scale
+Hitchin images}, \nolinkurl{projective_geometric_diagrams_and_marked_hitchin_images.tex}.
+\bibitem{Yo} S. Yoshikawa, \emph{Structure of Fano fibrations of
+varieties admitting an int-amplified endomorphism},
+\href{https://arxiv.org/abs/2002.01257}{arXiv:2002.01257}.
+\bibitem{GHS} T. Graber, J. Harris and J. Starr,
+\emph{Families of rationally connected varieties},
+\href{https://arxiv.org/abs/math/0109220}{arXiv:math/0109220}.
+\end{thebibliography}
+\end{document}

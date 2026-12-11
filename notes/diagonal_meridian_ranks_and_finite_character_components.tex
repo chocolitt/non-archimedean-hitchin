@@ -1,0 +1,249 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\nc}[1]{\langle\!\langle #1\rangle\!\rangle}
+\newcommand{\Q}{\mathbf Q}\newcommand{\C}{\mathbf C}\newcommand{\Z}{\mathbf Z}
+\title{Diagonal meridians and components through finite characters}
+\date{}
+\begin{document}\raggedbottom\maketitle
+
+For a smooth projective curve $C$ of genus $g\ge2$, put $P=\pi_1(C)^2$
+and $\Gamma=\pi_1((C\times C)\setminus\Delta)/\nc{T^m}$, where $T$
+is a meridian of the diagonal. This is the group of the $m$th root
+stack along $\Delta$, with $\Gamma/\nc T=P$. It has smooth projective
+models mapping to the coarse product \cite{Braid}.
+
+\begin{proposition}\label{rank}
+Suppose $\rho$ is a semisimple representation over an algebraically
+closed field of characteristic zero.
+\begin{enumerate}
+\item An eigenvalue of $\rho(T)$ of order $n$ and multiplicity $d$
+satisfies $n\mid(2g-2)d$.
+\item If $\rho(T)$ is a scalar of order $n>1$, every irreducible
+constituent has dimension at least $n^g$. Equality forces finite
+projective image for that constituent. If $m$ is prime and
+$m\nmid(2g-2)$, every representation of rank $r\le m$ kills $T$.
+\item More precisely, impose that $T$ be central of order dividing
+$n$, and suppose a simple constituent $V$ has primitive central
+character there. Let $A,B$ be the preimages of the two factors of
+$P$. Let $A_0,B_0$ be their subgroups defined by the respective
+modulo-$n$ homology kernels. If $\sigma\boxtimes\tau$ is a simple type
+on $A_0\times B_0$ occurring in $V$, and $i,j$ are the sizes of its
+two type orbits under $A,B$, respectively, then
+\[
+       \dim V\ \ge\ n^g\sqrt{ij}\,\dim\sigma\,\dim\tau .
+\]
+In particular, below rank $4n^g$ the two factors cannot both have
+nontrivial projective action on their respective simple types.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The boundary of a tubular neighbourhood of $\Delta$ is a circle
+bundle of Euler number $\Delta^2=2-2g$. In its fundamental group
+the fibre $T$ is central, and a product of $g$ commutators equals
+$T^{\pm(2-2g)}$. This relation holds after inclusion into the
+complement and then in $\Gamma$. All the matrices in it preserve
+the chosen $T$-eigenspace. Taking its determinant proves (1).
+The argument works for any disjoint smooth branching curve, with
+its self-intersection replacing $2-2g$.
+
+Work in the quotient obtained by making $T$ central and imposing
+$T^n=1$. The existence of the given primitive character assures
+its order is exactly $n$. For lifts $a,b$ from the two factors,
+their commutator is $T^{\pm\langle\bar a,\bar b\rangle}$, where
+the bars denote classes in $H=H_1(C,\Z/n)$ and the pairing is
+intersection. Indeed the product square of transverse representatives
+meets the diagonal at their signed intersections. Its boundary is the
+commutator, and removing disks about these intersections writes it
+as a product of conjugated meridians with these signs. Centrality
+eliminates the conjugations; changing either lift by a power of $T$
+has no effect.
+
+It follows that $A_0$ commutes with $B$ and $B_0$ with $A$.
+Restriction of $V$ to their finite-index product image is semisimple,
+and its simple types are external tensors under the map from
+$A_0\times B_0$. The group acts transitively on the isotypic
+summands, with the actions on the two types independent. On the
+selected summand write $V_{\sigma,\tau}=\sigma\otimes\tau\otimes U$.
+Its stabilizers have images $H_A,H_B$ of indices $i,j$ in $H$.
+For a lift $a$ of an element of $H_A$ the action on this summand
+is $P_a\otimes I\otimes M_a$, since $a$ preserves $\sigma$ and
+commutes with $B_0$. For $b$ over $H_B$ it is
+$I\otimes Q_b\otimes N_b$. This follows by choosing an intertwiner
+of each simple type and then taking the commutant. Consequently
+\[
+        M_a N_b M_a^{-1}=\rho(T)^{\pm\langle a,b\rangle}N_b ,
+\]
+where the pairing now uses the residue classes. As $b$ varies the
+distinct characters of $H_A$ give linearly independent eigenvectors
+$N_b$ in $\operatorname{End}U$. Their number is
+$|H_B|/|H_B\cap H_A^\perp|\ge |H|/(ij)$ by the perfect pairing.
+Multiplying the resulting lower bound for $\dim U$ by
+$ij\dim\sigma\dim\tau$ proves (3). At dimension $n^g$ it gives
+$i=j=\dim\sigma=\dim\tau=1$, so the finite-index subgroup $A_0B_0$
+acts by scalars. This proves the scalar assertion of (2).
+For $m$ prime as specified, part (1) forces any nontrivial
+$T$-eigenspace to have dimension divisible by $m$. In rank
+$r\le m$ it would fill the whole space and contradict the scalar
+bound $m^g>m$.
+\end{proof}
+For these prime root orders and $r\le m$, the two full Hitchin images
+on the stated projective model are the respective pullbacks from
+$C\times C$ and hence agree at every mixed-characteristic prime
+\cite{Product}. For a Berkovich character the same factorization
+holds after taking a representative over an algebraically closed
+valued extension.
+
+\section*{Finite characters and rational nilpotent quotients}
+\begin{theorem}\label{deform}
+Let $\Gamma_1$ be finitely presented and $K\lhd\Gamma_1$ the kernel of
+a finite quotient $F$. Suppose $p:K\twoheadrightarrow H$ has kernel
+$N$ normal in $\Gamma_1$ and induces an isomorphism on rational $H^1$
+and an injection on rational $H^2$ (in the pullback direction).
+On every geometric characteristic-zero $\mathrm{SL}_r$ character
+component containing the character of a representation of $F$,
+all semisimple representations kill $N$. The statement holds also
+for $\mathrm{GL}_r$.
+\end{theorem}
+\begin{proof}
+The five-term cohomology sequence of $1\to N\to K\to H\to1$ gives
+$H^1(N,\Q)^H=0$. Equivalently the rational coinvariants
+$H_1(N,\Q)_H$ vanish. Let $\Theta$ deform the finite representation
+over a local Artin algebra of characteristic zero with maximal ideal
+$\mathfrak m$ and residue equal to the chosen coefficient field.
+Then $\Theta(K)$ is congruent to the identity. If $\Theta(N)$ is
+nontrivial, take the first nonzero degree $j$ in the
+$\mathfrak m$-adic filtration of $\Theta(N)-I$. Its degree-$j$
+matrix coefficients are additive on $N$ and invariant under $K$,
+as $\Theta(K)$ is trivial in degree zero. They factor through the
+vanishing rational coinvariants, a contradiction. This is the
+direction of rational Malcev completion comparison needed here.
+
+On the framed representation scheme at the chosen finite representation
+$\rho_0$, apply this to the universal matrices over each Artin
+truncation of the local ring. Krull intersection shows that every
+entry of $\rho(n)-I$, for $n\in N$, is zero in that local ring.
+Thus each irreducible framed component containing $\rho_0$ kills $N$.
+To see why this controls the character components, each irreducible
+framed component is invariant under conjugation by the connected
+group $\mathrm{GL}_r$ (equivalently use $\mathrm{SL}_r$). Its image
+under the affine good quotient is closed. These finitely many images
+cover the character variety, so for each character component through
+$[\rho_0]$ one framed component maps onto it. Over this character
+such a component contains an orbit whose closure contains the closed
+orbit of $\rho_0$, since $\rho_0$ is semisimple. Hence it contains
+$\rho_0$ itself. All its representations and their semisimplifications
+kill $N$. The argument holds over any algebraically closed field of
+characteristic zero, so also gives factorization for a Berkovich
+point of the corresponding geometric component after field extension.
+\end{proof}
+
+Here is a geometric way to verify the cohomology assumptions. For
+a generically finite dominant $h:S\to B$ between smooth projective
+varieties, replace $B$ by the connected finite \'etale cover $B'$
+with $\pi_1B'=h_*(\pi_1S)$ and lift $h$. If $b_1(S)=b_1(B)$, pullback
+on $H^1(B',\Q)$ is an isomorphism since pullbacks from $B$ and $B'$
+are injective by degree. Pullback on group $H^2$ is injective:
+group $H^2$ injects naturally into topological $H^2$ by the
+universal-cover spectral sequence, and the topological pullback is
+injective by degree. This also works if the equality is known for
+an intermediate connected \'etale cover of $B$ through which $h$ lifts.
+
+There is a variant detecting just one normal closure. Suppose $t\in
+\Gamma_1$ has finite order and conjugation by $t$ is the identity
+on $H^1(K,\Q)$. Put $E=\nc{t}$. On all the components of
+Theorem~\ref{deform} through representations of $F$, without assumptions
+on any $p$, every representation kills $E\cap K$. Indeed for such
+an Artin deformation $\Theta$, conjugation by $t$ fixes $\Theta(k)$
+for every $k\in K$. Otherwise at the first nonzero degree the
+differences $\Theta(tkt^{-1})\Theta(k)^{-1}-I$ give an additive
+function of $k$. Its sum around the finite $t$-orbit telescopes
+to zero at that degree. All terms coincide by the assumption on
+$H^1(K,\Q)$, so that function vanishes. All conjugates of $t$
+therefore centralize $\Theta(K)$. The subgroup $\Theta(E\cap K)$
+is central of finite index in $\Theta(E)$, whose commutator subgroup
+is finite by Schur's theorem. Its abelianization has exponent dividing
+the order of $t$ because conjugates of $t$ generate $E$. Thus all
+elements of $\Theta(E\cap K)$ have finite order, whereas the matrix
+congruence group $I+\mathfrak m\operatorname{Mat}_r$ is torsion-free.
+Passing from formal to character components is as in the proof.
+
+\section*{The double Kodaira quotients of order 64}
+Take $g=m=2$, and a diagonal double Kodaira quotient $\Gamma\to F$ of
+order $64$. Polizzi--Sabatino \cite[Proposition 5.1 and Theorem 5.2]{PS}
+construct its smooth Galois cover $S\to C^2$, branched along the
+diagonal with inertia two. Its group $K=\pi_1S$ is the kernel of
+$\Gamma\to F$. Its two Stein base curves $B_1,B_2$ are \'etale over
+$C$. For all seven groups in their table they calculate
+\[
+             b_1(S)=2g(B_1)+2g(B_2)\in\{8,12\};
+\]
+all have signature $32$. In each of their seven group presentations
+the derived subgroup is central of order two
+\cite[\S4]{PS}. The diagonal inertia is a nontrivial commutator
+and generates this subgroup.
+
+Put $H=\operatorname{im}(K\to P)$ and write $D\to C^2$ for the
+connected Galois \'etale cover corresponding to $H$. Normality of $H$
+follows from normality of $K$ and surjectivity $\Gamma\to P$.
+The map $S\to C^2$ factors through $B_1\times B_2$, so $D$ covers
+$B_1\times B_2$ and $b_1(D)=b_1(S)$ by the preceding argument.
+Put $Q=P/H=F/\nc{\bar T}$, with bars denoting images in $F$.
+The lift $S\to D$ is equivariant for $F\to Q$: in the description
+by based lifts to universal covers the deck action is induced by the
+same map $\Gamma\to P$. Equivalently, the lift sends the $F$-translates
+of its basepoint to the corresponding $Q$-translates, and uniqueness
+of lifts gives equivariance. The kernel $N$ of $K\to H$ is the
+kernel of the surjection
+\[
+               \Gamma\longrightarrow P\times_Q F .
+\]
+Indeed generators can be matched on the two factors and the remaining
+discrepancy in $H$ is the image of $K$. Theorem~\ref{deform} applies
+in every rank.
+
+The group $P\times_Q F$ is a finite central extension of $P$ with
+kernel $\langle\bar T\rangle=C_2$. Equivalently it is the quotient
+of $\Gamma$ imposing that $T$ be central: this central quotient
+surjects onto $P\times_Q F$ over $P$, and the kernel over $P$ has
+order at most two on the source and exactly two on the target. Thus
+on every component through any representation of any of the seven
+$F$, the meridian commutes with the entire represented group. This
+also applies when the initial finite representation is reducible
+and its meridian is a nonscalar matrix.
+
+For the spectral assertion take a simply connected smooth projective
+$Z$ with free $F$-action as in \cite{Braid}. The $F$-equivariant
+map above induces a morphism
+\[
+    (S\times Z)/F\longrightarrow (D\times Z)/F .
+\]
+Their fundamental groups are $\Gamma$ and $P\times_QF$, with the
+displayed quotient homomorphism between them. The action on $D$
+may be ineffective; the action on the products is free. Since the
+second group maps onto $P$ with finite kernel, the two full
+determinant-one Hitchin images of its projective model agree in
+every rank \cite[Theorem 1(1)]{Product}. By functoriality and
+complex Higgs scaling, every complex rotation of every spectrum
+from the components just identified occurs in both full images
+on the source. The realization after rotation may belong to a
+different component. The argument leaves open the other components,
+including any with irreducible generic representation and genuinely
+noncentral meridian.
+
+\begin{thebibliography}{3}
+\bibitem{PS} F.~Polizzi and P.~Sabatino,
+\href{https://arxiv.org/abs/2412.08260}{Groups of order 64 and
+non-homeomorphic double Kodaira fibrations with the same biregular
+invariants}.
+\bibitem{Braid} Project note,
+\href{surface_braid_meridians_and_low_rank_hitchin_images.tex}{The rank
+at which representations can see a surface braid meridian}.
+\bibitem{Product} Project note,
+\href{curve_products_fixed_scale_hitchin_images.tex}{Fixed-scale Hitchin
+images for surface group products and their covers}.
+\end{thebibliography}
+\end{document}

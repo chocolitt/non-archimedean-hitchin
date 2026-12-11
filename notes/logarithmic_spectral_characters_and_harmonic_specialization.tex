@@ -1,0 +1,1984 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=0.94in,top=0.85in,bottom=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,amsmath,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Logarithmic spectral characters and harmonic specialization}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\gr}{\operatorname{gr}}
+\title[Logarithmic spectral characters]{Logarithmic spectral characters and harmonic specialization}
+\date{}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{abstract}
+A representation of the fundamental group of a complex projective curve
+over a non-archimedean local field gives holomorphic differentials through
+its harmonic map to a building. We study how the differentials and the
+residue of the representation can vary in one family. On the smooth
+spectral locus we construct a logarithmic character functor in real period
+coordinates and compute its residue torsor. We give explicit determinant-one
+Betti families in arbitrary rank with varying spectra and compute the residue at a collision of two
+sheets. We identify the germ of a discretely valued building at any norm with a
+product of residue flag cones. In rank two this gives an explicit list
+of all harmonic disk germs at a vertex.
+We prove that the cohomology norm of a chosen metric is the uniform
+limit of norms from finite subdivisions. Examples on projective curves
+and surfaces exhibit global obstructions to a description of the full
+special fiber by local flags.
+\end{abstract}
+\maketitle
+
+\section{The comparison problem}
+Let $Y$ be a connected smooth projective complex variety and $K$ a finite
+extension of $\mathbf Q_p$, with ring of integers $\OO_K$, uniformizer
+$\pi$, and residue field $k$. Normalize $v(\pi)=1$. A Betti local system
+in this note is a representation of the ordinary topological fundamental
+group of $Y(\mathbf C)$. Its image can be unbounded. For a semisimple
+representation, one studies an equivariant pluriharmonic map from the
+universal cover to the enlarged building of $\GL_r$. On an open set of the regular locus
+mapping to a frame apartment, one can choose a flat frame in which the additive norm takes the form
+\[
+          \nu_y\Big(\sum c_i e_i\Big)=\min_i\{v(c_i)+h_i(y)\}.
+\]
+The $h_i$ are real pluriharmonic functions there. The covectors
+$2\partial h_i$ define an unordered spectral datum. Choices of a harmonic
+metric, in particular the common additive constant, are retained when
+a metric is part of the data. Even the trivial local system admits
+all constant norms as harmonic metrics. The cohomology
+norm in Theorem~\ref{coh:norm} depends on the chosen metric and is
+compatible with finite coefficient extensions by
+Corollary~\ref{coh:extension}. The existence and regularity results used
+here are those of Gromov--Schoen and their extensions
+\cite{GS,DM,BDM}.
+
+The base proposed for the family is the stack of real weights
+\[
+ X_K=\big[\operatorname{Spec}(\OO_K[\mathbf R_{\geq0}]/(t^1-\pi))
+                /D(\mathbf R/\mathbf Z)\big].
+\]
+Here $t^a t^b=t^{a+b}$, and the diagonalizable group acts by the
+grading $\deg(t^a)=[a]$. We use the fpqc quotient and its boundary log
+structure, induced by the displayed monomials on the atlas. The generic
+fiber of the base is $\operatorname{Spec}K$. Indeed, after inverting $\pi$ every
+homogeneous component has a unit, and the graded ring is a torsor for
+the grading group over its degree-zero part $K$. The closed substack cut out by all $t^a$ for $a>0$ is the residual
+gerbe $BD(\mathbf R/\mathbf Z)_k$. The atlas of the fiber cut out by
+$\pi$ alone still has nilpotents, since a positive power of every
+$t^a$ with $a>0$ is divisible by $\pi$.
+When computing residue decorations over a field we work on a fixed
+logarithmic test, choosing a point of the atlas if necessary. In
+particular we do not divide the decorations by automorphisms of that test.
+
+The reason for using this base is already visible on a single vector
+space. For a split norm of weights $h_i$ in a basis $e_i$, the degree
+$a$ closed lattice is
+$\bigoplus_i\pi^{\lceil a-h_i\rceil}\OO_K e_i$.
+The corresponding periodic Rees module is a sum of shifts of the
+rank-one module with $h=0$, so gives a vector bundle on $X_K$.
+Norms and their graded reductions in the setting of fiber functors
+are treated in \cite{Zie}. One passes from the periodic presentation to the atlas by setting
+the degree-one unit $\pi T$ equal to one, with $t^a=T^{-a}$ for
+$a\ge0$. Degree-preserving morphisms preserve all the closed lattices,
+which is exactly the condition that a linear map be norm-nonincreasing.
+These are finite rank coefficient objects. For instance a sheaf
+supported at the closed gerbe has zero generic vector space.
+
+A logarithmic parameter records both an ordinary unit and its possible
+boundary order. More precisely a log structure has a sheaf of monoids
+$M_S$ mapping to the multiplicative monoid of $\OO_S$, with the
+invertible part identified with $\OO_S^\times$. Its characteristic is
+$\overline M_S=M_S/\OO_S^\times$. A real valuation of the characteristic
+measures the orders of its boundary monomials. For example, at the
+node of $xy=\pi$ such a normalized valuation gives the two nonnegative
+numbers $u(x)$ and $u(y)$ with sum one. Even when the underlying test
+scheme is a point, its normalized valuations can form an interval.
+
+We consider two different moduli problems. The first, defined in
+\S\ref{spec:characters}, lives on logarithmic boundary strata. A
+character on a smooth spectral curve prescribes the real periods at
+every valuation of a stratum. Theorem~\ref{spec:centralcharacter} proves
+that it determines the moving spectral curve locally and computes all
+its remaining choices of units. The second problem is to realize those
+boundary data in a family whose generic fiber is the analytification of the Betti
+moduli space $M_B(Y,r)_K$. Where automorphisms are relevant we use
+the representation stack $[\operatorname{Rep}_r(\pi_1Y)/\mathrm{GL}_r]$.
+Its characteristic-zero affine GIT quotient parametrizes semisimple
+isomorphism classes over algebraically closed fields. A quotient-stack
+calculation of a generic fiber precedes this passage to semisimple
+characters. On actual Betti families we prove the comparison for characters
+induced from finite covers and exhibit a nonmonomial determinant-one
+family in every rank (\S\ref{sec:monomial} and \S\ref{spec:schottky}).
+These results have different domains of validity. In particular, the
+smooth spectral torus describes a boundary chart. A comparison with
+the nonabelian Betti space on a whole such chart requires a relative
+nonabelianization theorem.
+
+For singular spectral data there is an additional issue of admissibility.
+Proposition~\ref{resgerms:product} identifies all centered building
+germs over a discrete valuation ring with germs in spaces of residue flags.
+At a vertex of the rank-two building, directions are lines in a common
+residue plane. In \S\ref{star:sec} we determine which cyclically ordered
+collections of lines arise from a harmonic disk germ, and exhibit an
+arbitrary-rank calculation in terms of full flags. Sections~\ref{family:section} and~\ref{sec:obstruction} give algebraic
+specialization equations and obstructions to imposing only local
+conditions. All assertions about a global central fiber are subject
+to the comparison formulated in \S\ref{sec:remaining}.
+
+\section{Real periods on the smooth spectral locus}\label{spec:periods}
+
+Let $C$ be a smooth projective complex curve of genus $g\geq2$, let
+$r\geq2$, and put
+\[
+ B=\bigoplus_{j=1}^r H^0(C,K_C^{\otimes j}).
+\]
+For $b=(b_j)\in B$ let $p_b:\Sigma_b\longrightarrow C$ be the spectral
+curve in $T^*C$ with equation $w^r+b_1w^{r-1}+\cdots+b_r=0$ in a local
+trivialization of $K_C$. Write $B^\circ$ for the locus where $\Sigma_b$
+is smooth and connected, with a single ramification point of index two
+over each branch value. Its ramification set is denoted by $R_b$.
+The tautological form of $T^*C$ restricts to a holomorphic one-form
+$\lambda_b$ on $\Sigma_b$.
+
+Fix $b_0\in B^\circ$. On a sufficiently small ball $U$ about $b_0$ the
+homology groups of the compact and punctured spectral curves form
+constant local systems. Choose a marking of these groups, abbreviating
+$H_1(\Sigma_{b_0},\mathbf Z)$ to $H$ and
+$H_1(\Sigma_{b_0}\setminus R_{b_0},\mathbf Z)$ to $H^\circ$. Periods
+of $\lambda_b$ on meridians vanish. Thus the following map takes values
+in the real homology dual of the compact surface. It is given by
+\[
+ {\rm Per}:U\longrightarrow {\rm Hom}(H,\mathbf R),\qquad
+ {\rm Per}(b)(\gamma)=\operatorname{Re}\int_{\gamma_b}\lambda_b .
+\]
+
+\begin{proposition}\label{spec:localcoordinates}
+After shrinking $U$, the map ${\rm Per}$ is a real-analytic diffeomorphism
+onto an open subset $W$ of ${\rm Hom}(H,\mathbf R)$.
+\end{proposition}
+\begin{proof}
+Write the spectral equation in coordinates $z,w$ as $F_b(z,w)=0$, with
+$\lambda_b=w\,dz$. An integral cycle may be represented by a sum of
+paths avoiding the inverse images of all branch values. To compute the
+derivative of its period, transport the paths while keeping their
+projections to $C$ fixed. For sufficiently small changes of $b$ this
+gives their Gauss--Manin transport. In the complex tangent direction
+$\dot b$ the derivative is the period of the form
+\[
+ \eta_{\dot b}=-\dot F_b\,\frac{dz}{\partial F_b/\partial w}.
+\]
+At a ramification point the quotient $dz/F_w$ equals $-dw/F_z$ on
+$\Sigma_b$. Smoothness implies $F_z\ne0$ there. Hence $\eta_{\dot b}$
+extends holomorphically over $\Sigma_b$. If it vanishes, the polynomial
+$\dot F_b$ of degree at most $r-1$ vanishes on all $r$ roots over the
+unramified locus, and all its coefficients vanish. By adjunction
+$K_{\Sigma_b}=p_b^*K_C^{\otimes r}$, whence
+$g(\Sigma_b)=1+r^2(g-1)=\dim_{\mathbf C}B$. Consequently
+$\dot b\mapsto\eta_{\dot b}$ is an isomorphism onto
+$H^0(\Sigma_b,K_{\Sigma_b})$. Taking the real part in cohomology is a
+real-linear isomorphism from this vector space to $H^1(\Sigma_b,\mathbf R)$
+by Hodge decomposition. The conclusion follows by the real inverse
+function theorem. These period coordinates are the real special
+coordinates of the Hitchin system studied in \cite{BH}.
+\end{proof}
+
+\section{Signed logarithmic characters on a period chart}\label{spec:characters}
+
+We first specify tests on a single logarithmic stratum. Let $Q$ be a
+sharp saturated integral monoid, written additively, with a distinguished
+element $\delta$. An element $q\in Q^{\rm gp}$ is bounded by $\delta$
+if both $N\delta+q$ and $N\delta-q$ belong to $Q$ for some positive
+integer $N$. The normalized cone of the stratum is
+\[
+ K(Q,\delta)=\{u:Q\longrightarrow\mathbf R_{\geq0}\text{ additive}:
+                         u(\delta)=1\}.
+\]
+We use strata for which this set is nonempty. For a chart over the
+ordinary logarithmic valuation ring, $\delta$ is the image of the
+uniformizer in the characteristic. For a chart over the logarithmic
+real-weight root stack there is a map $\mathbf R_{\geq0}\to Q$ carrying
+$1$ to $\delta$. Such $Q$ need not be finitely generated. In fact an
+additive map $\mathbf R\to Q^{\rm gp}$ is zero if $Q^{\rm gp}$ is a
+finitely generated free abelian group. A fine chart for the ordinary
+logarithmic trait can instead be extended along
+$\mathbf N\to\mathbf R_{\geq0}$. In the resulting chart, a normalized
+valuation restricts to the identity on the real scalars, since this
+restriction is additive and nondecreasing. The normalized valuations
+are therefore the same as before extension. Equivalently this follows
+by the universal property of the monoid pushout, followed by integralization,
+saturation and sharpening.
+
+Locally on a logarithmic stratum $S$ we choose an identification of its
+characteristic with the constant monoid $Q$. Thus on its strict site
+one has an exact sequence of abelian sheaves
+\[
+ 1\longrightarrow\mathcal O_S^\times\longrightarrow M_S^{\rm gp}
+ \longrightarrow \underline{Q^{\rm gp}}\longrightarrow 0.
+\]
+Write $D=\ker(H^\circ\to H)$. Define a framed signed logarithmic
+character on a marked chart $U$ to be a homomorphism
+$\chi:H^\circ\to\Gamma(S,M_S^{\rm gp})$ with the following properties,
+working locally on $S$ if its characteristic is locally constant.
+Each positively oriented small meridian maps to the ordinary unit
+$-1$. The characteristic homomorphism consequently factors through
+$\beta:H\to Q^{\rm gp}$. Its values are bounded by $\delta$, and the
+map
+\[
+ K(Q,\delta)\longrightarrow {\rm Hom}(H,\mathbf R),\qquad
+                       u\longmapsto u\circ\beta
+\]
+takes values in $W={\rm Per}(U)$. One may restrict to a specified
+subdomain of the cone whenever the last condition holds only there.
+We use the word framed to indicate that we take characters themselves.
+Thus the statement below describes a sheaf of lifts. Ordinary scalar
+automorphisms of an unframed line must be added if one uses the stack
+of local systems. The sign has its ordinary value in $\mathcal O_S^\times$,
+including over a ring of residue characteristic two.
+
+\begin{theorem}\label{spec:centralcharacter}
+Fix $U,Q,\delta,\beta$ as above.
+\begin{enumerate}
+\item There is a unique map $b:K(Q,\delta)\to U$ satisfying
+$\operatorname{Re}\int_{\gamma_{b(u)}}\lambda_{b(u)}=u(\beta(\gamma))$
+for all $\gamma\in H$. It is the inverse period map applied to
+$u\circ\beta$. In particular it is real analytic on the relative
+interiors of finite-dimensional polyhedral charts.
+\item The sheaf of signed logarithmic characters of characteristic
+$\beta$ on the strict site of $S$ is a torsor for the ordinary split
+torus ${\rm Hom}(H,\mathbf G_m)$. Over a geometric logarithmic point
+of residue field $k$ its set of lifts is nonempty and is a torsor for
+${\rm Hom}(H,k^\times)$. The torus dimension is $2+2r^2(g-1)$.
+\item These constructions commute with change of logarithmic test and
+with restriction to a subcone. They glue under change of marking on
+overlaps of the spectral charts.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first assertion follows from Proposition~\ref{spec:localcoordinates}.
+For the second, meridians identify $D$ with
+$\mathbf Z^{R_{b_0}}/\mathbf Z(1,\ldots,1)$. Riemann--Hurwitz gives
+$\#R_{b_0}=2r(r-1)(g-1)$, so the indicated signs define a character
+of $D$. Split the surjection $H^\circ\to H$ as a map of abelian groups,
+which is possible because $H$ is free. Locally on $S$ lift the images
+of a basis of $H$ through $M_S^{\rm gp}\to\underline{Q^{\rm gp}}$.
+Together with the signs, these give a signed lift. Two lifts of the
+same $\beta$ differ by a unique unit-valued character of $H$. After a
+basis choice the sheaf of such lifts is a product of frame torsors of
+line bundles, so this describes the torsor on nonreduced strict tests
+as well. The assertion at a geometric point follows by choosing the
+basis lifts there.
+
+A morphism of tests with characteristic map $\phi:Q\to Q'$ carrying
+$\delta$ to $\delta'$ sends $\beta$ to $\phi\beta$ and $\chi$ to its
+pullback. For $u'\in K(Q',\delta')$ the equality
+$u'(\phi\beta)=(u'\phi)\beta$ proves compatibility of the spectral
+curves. For the lifted torsors the base-change map is equivariant for
+the same split torus and is an isomorphism locally once a section has
+been chosen. Restricting the cone gives the same formula. Changes of
+marking identify the exact sequences $D\to H^\circ\to H$, preserve the
+positively oriented meridians up to permutation, and carry the period
+maps to one another. The gluing is along the actual overlaps in
+$B^\circ$, where the curve is the same, before forgetting its marking.
+No global injectivity of the period map is needed.
+\end{proof}
+
+\subsection*{Evaluation at the origin of the weight parameter}
+Take a split geometric log point on the monomial-zero atlas itself.
+Its characteristic is $Q=\mathbf R_{\geq0}$ and $\delta=1$, so
+$K(Q,1)$ consists of the identity valuation. Thus over this test a
+point in the proposed smooth central chart amounts exactly to a
+spectral curve $b\in U$ and a signed character with characteristic
+$\operatorname{Per}(b)$. For each particular $b$ the remaining choices
+are a torsor under $(k^\times)^{2g(\Sigma_b)}$ after choosing a homology
+basis. The statement for strict families over this point has the
+corresponding split algebraic torus as its sheaf of twists. The
+characteristic, and hence $b$, is locally constant on such a strict
+test. Variation of $b$ within one valuation cone first appears when
+one allows larger characteristic monoids, as in
+Proposition~\ref{spec:fullbox}.
+
+For example, before extension of weights consider the log node
+$xy=\pi$. On a split log point with characteristic $\mathbf N^2$ over
+the standard log point, the monomials $x,y$ have orders $(1,0),(0,1)$.
+With the lift of $\pi$ fixed, their unit factors at that point may be
+$(a,a^{-1})$ for any $a\in k^\times$. All these maps have the same
+underlying scheme point $x=y=0$. An automorphism of the source log
+point over the standard log point may change $a$. This explains why
+Theorem~\ref{spec:centralcharacter} specifies which test and which
+characteristic are held fixed. Its normalized cone includes both
+endpoints, where a monomial has valuation zero. In a toroidal model
+those faces also describe adjacent strata.
+
+For a fixed determinant this calculation applies to ratios after a
+reference lift of that determinant has been specified. The allowable
+unit twists form the kernel of the norm on character tori. The norm
+sends a character of $H$ to its composite with the transfer
+$H_1(C,\mathbf Z)\to H$. This kernel description applies without a choice of norm preimages on rational
+points. In particular the trace of the sheet
+forms is $-b_1$. Integrating it over a loop on $C$ computes the
+period of $\lambda_b$ on its transfer (choose the loop disjoint from
+the branch points). Thus $b_1=0$ is equivalent to the vanishing of
+the real periods on transferred cycles, by Hodge theory on $C$.
+Fixing the determinant of the logarithmic character itself requires
+prescribing its transferred holonomies, including their unit parts.
+
+\begin{proposition}\label{spec:fullbox}
+Every $b_0\in B^\circ$ belongs to an explicit full-dimensional moving
+family of the preceding logarithmic spectral data over a real-weight
+logarithmic point.
+\end{proposition}
+\begin{proof}
+Put $n={\rm rank}\,H$, choose a basis $m_1,\ldots,m_n$ of
+${\rm Hom}(H,\mathbf Z)$, and put $c={\rm Per}(b_0)$. Take $e>0$
+sufficiently small that $c+\sum_i s_i m_i\in W$ for every
+$s\in J=[-e,e]^n$. In the abelian group $\mathbf R\oplus\mathbf Z^n$
+of affine functions on $J$ with integral linear part, take $Q_J$ to be
+the submonoid of functions nonnegative on $J$. It is sharp, integral
+and saturated. Each affine function is a difference of elements of
+$Q_J$, by adding a large constant. The constant function $1$ is an
+order unit. Every normalized valuation on $Q_J$ is evaluation at a
+unique $s\in J$. Indeed its restriction to constant real functions
+is the identity, and applying it to $e\pm s_i\in Q_J$ puts each of
+its coordinate values between $-e$ and $e$. The converse is immediate.
+Define $\beta(\gamma)\in Q_J^{\rm gp}$ by the affine function
+\[
+                s\longmapsto c(\gamma)+\sum_{i=1}^n s_i m_i(\gamma).
+\]
+Use the split log point with characteristic $Q_J$ over a residue
+field $k$. It is a test over the real-weight logarithmic base by the
+inclusion of the constant nonnegative functions. A signed lift exists
+by Theorem~\ref{spec:centralcharacter}, or directly by the split chart.
+Its evaluated periods run over the indicated real box, and its
+spectral curves run over the inverse period image of that box.
+\end{proof}
+
+The last proposition concerns families over the logarithmic boundary.
+In particular it does not supply a $K$-local system on a mixed
+characteristic annulus with those prescribed spectra. Relative
+nonabelianization would be needed for that assertion. One can also
+see directly why the period charts used here stop at the smooth
+boundary. For a quadratic differential $q$ with simple zeroes, the
+spectral curves $w^2=tq$ are smooth for $t\ne0$ and have periods
+scaling as $\sqrt t$ on a chosen branch. At $t=0$ the underlying
+reduced spectral curve is $C$, so the marked homology group of the
+smooth double cover does not extend as the homology of that reduced
+curve.
+
+\subsection*{Smooth spectral multisections in higher dimension}
+There is a version of the period calculation for a smooth projective
+$Y$ of arbitrary dimension. Suppose $Z\subset T^*Y$ is a compact
+connected smooth complex Lagrangian, finite of degree $r$ over $Y$.
+The local deformation space of such an embedded Lagrangian is smooth
+with tangent $H^0(Z,\Omega^1_Z)$, by the deformation theorem recalled
+in \cite[Section~2]{Hitchin}. The ambient cotangent bundle is
+quasi-projective and K\"ahler. In a sufficiently small proper
+deformation of $Z$ the projections remain finite, by properness and
+the openness of quasi-finiteness. The degree is locally constant,
+for instance by computing the topological degree of the projections.
+The deformed manifolds are again compact K\"ahler.
+
+The restriction of the tautological form $\lambda$ is closed on each
+Lagrangian, and the same real period map is a local diffeomorphism to
+$H^1(Z,\mathbf R)$. Indeed the normal-bundle isomorphism with
+$\Omega^1_Z$ is contraction with $d\lambda$. The derivative of
+$\int\lambda$ in a normal direction $v$ is the period of
+$\iota_vd\lambda$, since the other term in the Lie derivative is
+exact. Taking real parts gives the Hodge isomorphism as before.
+The unsigned version of the logarithmic character construction thus
+works on these charts. If $H_1(Z,\mathbf Z)$ has torsion, the
+characteristic character kills it because $Q^{\rm gp}$ is torsion-free
+for a sharp saturated monoid. It lifts locally by splitting off the
+free part and giving the torsion subgroup trivial images. The sheaf
+of unit twists is the whole diagonalizable group $D(H_1(Z,\mathbf Z))$,
+which can have nonreduced finite factors. A prescribed sign on
+meridians of a branch divisor requires a compatible signed reference
+character on its complement. The curve argument used parity and the
+single relation among puncture meridians for this purpose.
+
+\section{Comparison on covers and under tensoring by a line}
+\label{sec:monomial}
+Let $S$ be a logarithmic test over the base, and denote the
+characteristic of $\pi$ by $\delta$. Consider the abelian sheaf
+\[
+ U_\pi(S)=\{m\in\Gamma(S,M_S^{\rm gp}):\ 
+      -N\delta\leq\bar m\leq N\delta
+               \text{ locally for some }N\}.
+\]
+The order is that of the characteristic monoid, so the difference of
+the larger element and the smaller belongs to the monoid. On the
+generic fiber $\delta=0$ and sharpness forces $\bar m=0$. Thus $U_\pi$
+there is exactly $\mathbf G_m$, including on tests with an additional
+log structure. For the logarithmic multiplicative group and the
+boundedness condition see \cite{MW}. For a discrete valuation ring
+with its divisorial log structure and uniformizer $\pi$, the log group
+at the closed stalk before reduction is $K^\times$.
+
+Let $D\to Y$ be a finite covering of degree $r$, given the pulled-back
+complex structure. Choose a base point on each connected component
+$D_j$, and consider
+\[
+                    \prod_j\operatorname{Hom}(H_1(D_j,\mathbf Z),U_\pi).
+\]
+This is a sheaf of based characters on logarithmic tests. Its generic
+fiber parametrizes the monodromy of a local system with a chosen
+unordered splitting into lines permuted as this covering. In this
+description the character on each component is based, and the
+permutation cover is identified with $D$. To see the assertion without
+a choice of matrix presentation, attach a line to each lift of a point
+of $Y$. Transport along a path permutes the lifts and transports each
+line along its lifted path. In the other direction restriction to the
+stabilizer of a chosen sheet recovers its line. Choosing paths from the
+base points only chooses frames in the induced representation. Forgetting
+the covering and the lines can identify different marked objects.
+
+At a normalized valuation the characteristic character on $D_j$ is a
+real cohomology class. On a smooth projective variety, taking real parts
+identifies $H^0(D_j,\Omega^1_{D_j})$ real linearly with
+$H^1(D_j,\mathbf R)$. Write $\omega_j$ for the corresponding form. For
+an actual valued line character with these periods, integrate
+$\operatorname{Re}\omega_j$ on the universal cover to obtain its harmonic
+height. The period equation makes it descend with the line, with the
+convention that transporting a vector around a loop gains the valuation
+of its holonomy. On the induced local system take the orthogonal sum of
+these norms. In a flat splitting on the universal cover this map is
+pluriharmonic into a Euclidean apartment. Nearest-point projection to the
+apartment proves energy minimality on each disk. Thus the spectral
+covectors downstairs are precisely the forms on the individual sheets.
+This proves the comparison with harmonic metrics for all such actual
+characters and explains the boundary formula for the log functor.
+
+The first-order calculation at a nodal spectral curve gives one test of
+any proposed singular extension of this construction. Suppose $Y=C$,
+the covering $D$ is connected and unramified, and the spectral map
+$D\to T^*C$ defined by the form $\omega$ of a line $L$ is the
+normalization of a generically reduced curve whose only singularities
+are $N$ transverse nodes. Set
+$D^{(2)}=(D\times_C D)\setminus\Delta$. Writing $p_1,p_2$ for the
+two projections, put $M=\operatorname{Hom}(p_1^*L,p_2^*L)$. Then
+\[
+ H^1(C,\operatorname{End}(p_*L))=
+ H^1(D,K)\oplus H^1(D^{(2)},M),\qquad
+ \dim_K H^1(D^{(2)},M)=2N.
+\]
+Indeed the diagonal and off-diagonal matrix entries are the direct
+images of $K$ on $D$ and $M$ on $D^{(2)}$, respectively. On each
+component $Z$ of the latter cover the form
+$p_2^*\omega-p_1^*\omega$ is nonzero. It has some nonzero real period
+by Hodge theory, which is the valuation of a holonomy of $M$.
+Thus $H^0(Z,M)=H^2(Z,M)=0$, by the same argument for the dual and
+Poincar\'e duality. Euler characteristic gives
+$\dim H^1(Z,M)=2g(Z)-2$, the number of zeroes of the difference form
+with multiplicity. Each node contributes two simple zeroes, one for
+each ordering of its two branches. Deformations over
+$K[\epsilon]/(\epsilon^2)$ modulo changes of frame reducing to the
+identity are classified by the first cohomology of the endomorphism
+system. Varying a line on the normalization accounts for precisely
+the first summand. Hence a node contributes two transverse tangent
+directions to this Betti problem. This tangent calculation concerns
+the generic fiber and does not assert their independent integrality.
+See also the project note \cite{Nodal}.
+
+There is also a comparison for twists of a chosen harmonic
+local system. Multiplying each transport matrix by a line character
+adds the same harmonic height to all the apartment coordinates, in the
+above convention. Indeed the enlarged building splits metrically into
+the reduced building and the real determinant coordinate. Twisting
+preserves the first factor. The added scalar function is harmonic in
+the second. Hence the spectral covectors translate by the holomorphic
+one-form of the twisting character. In a family of such twists the
+characteristic can vary over an entire logarithmic cone. This only varies
+the scalar part of the spectral datum. The next construction varies
+the trace-free part as well.
+
+\section{A moving determinant-one family with four residual directions}
+\label{spec:schottky}
+
+Consider a mixed-characteristic family of surface-group representations. Its harmonic differential varies along a real
+interval, and even for a fixed point of that interval an ordinary
+residue parameter varies. Both assertions can be checked directly on
+two matrices.
+
+Fix a surjection $\pi_1(C)\twoheadrightarrow F(a,b)$ onto the free group
+on two letters. For example, use the first two $a$-generators in a
+standard surface presentation and send the other generators to the
+identity. Take the formal chart over $\mathcal O_K$ obtained by
+$\pi$-adically completing
+\[
+ \mathcal O_K[x,y,c,c^{-1},(c-1)^{-1}]/(xy-\pi).
+\]
+Put $z=\pi x$. At a point of its analytic generic fiber, normalize the
+valuation by $v(\pi)=1$. Then $t=v(z)=1+v(x)\in[1,2]$ and
+$v(c)=v(c-1)=0$. The closed nodal stratum $x=y=0$ has residue
+coordinate $c$ and normalized valuation interval $v(x)+v(y)=1$.
+Interior points of the interval have center on the nodal stratum.
+The endpoints allow a center on its two adjacent components. These
+models may be pulled back to the real-weight base. Since $z$ is a unit
+on the generic fiber, the following matrices define one analytic family
+of actual surface-group representations, given by
+\[
+ A=\begin{pmatrix}z&0\\0&z^{-1}\end{pmatrix},\qquad
+ G=\begin{pmatrix}1&1\\1&c\end{pmatrix},\qquad B=GAG^{-1},
+ \qquad a\longmapsto A,\quad b\longmapsto B .
+\]
+
+\begin{theorem}\label{spec:schottkytheorem}
+For the fixed epimorphism and complex structure of $C$, there is a
+nonzero holomorphic quadratic differential $q_*$ on $C$ with the
+following properties.
+\begin{enumerate}
+\item At any analytic point of the indicated family the marked minimal
+invariant tree is the Cayley tree of $F(a,b)$ with every edge of length
+$2t$, in the normalization in which $\operatorname{diag}(z,z^{-1})$
+translates by $2v(z)$. The Hopf differential is $t^2 q_*$. These
+quantities are independent of $c$.
+\item At the standard vertex the four labeled edge directions in the
+residue plane are $[1:0],[0:1],[1:1],[1:\bar c]$ up to reordering the
+positive and negative directions. Every ordered quadruple of distinct
+points of a residue projective line occurs up to projective change of
+coordinates when $\bar c$ varies over the field with $0,1$ removed.
+The residue of a single regular analytic character function is
+$\bar c/(\bar c-1)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $F$ be the completed residue field at the analytic point, $o$ the
+standard norm vertex, and use the tree of splittable norms on $F^2$
+modulo scalar. Its standard apartment is the axis of $A$. The matrix
+$G$ lies in $\operatorname{GL}_2(\mathcal O_F)$, so it fixes $o$ and
+carries this axis to the axis of $B$. The directions of the first axis
+at $o$ are the reductions of the two coordinate lines. Those of the
+second axis are their images under $\bar G$. The four directions are
+distinct because $\bar c\ne0,1$. This argument also applies to a
+nondiscrete valuation. Two different reductions among the indicated
+lines give opposite rays in the apartment of an integral basis
+lifting the two residue lines.
+
+Map each Cayley edge to the segment between the corresponding two orbit
+points of $o$. The four segments incident to $o$ have distinct initial
+directions and length $2t$. Equivariance gives the same property at
+every vertex. Thus each reduced edge path maps to a geodesic in the
+target tree, proving that the map is an isometric embedding. Its image
+is the minimal invariant subtree, since every edge belongs to the axis of a
+conjugate of $a$ or $b$, and any invariant subtree contains each such
+axis. In particular the action does not preserve a line, an end, or a
+point. The matrices are absolutely
+irreducible since their pairs of eigenlines are disjoint.
+
+Let $T_*$ be the same Cayley tree with edges of length two. The
+standard existence theorem for an equivariant harmonic map into a tree
+applies to $\widetilde C\to T_*$ because the action has no fixed end.
+For example one can realize $T_*$ as the minimal subtree in the above
+construction at $t=1$ over a finite unramified extension with at least
+three residue elements, use the Gromov--Schoen equivariant existence
+theorem in its locally compact building, and project to this closed
+convex subtree. Write $q_*$ for the Hopf differential. The differential
+is nonzero. On the regular set a harmonic map to a tree is locally a
+real harmonic function, and its Hopf differential vanishes there only
+where its derivative vanishes. The singular set has measure zero, so
+$q_*=0$ would give energy zero and a constant equivariant map. The
+image group has no fixed point. The tree harmonic map results used here
+are recalled in \cite[Section~2.4]{CH}.
+
+Multiplying all lengths of $T_*$ by $t$ multiplies the energy and Hopf
+differential by $t^2$ and preserves energy minimality. Composing the
+scaled map with our isometric embedding gives an energy minimizer in
+the full norm tree: projecting any competitor onto the embedded tree
+is equivariant and cannot increase energy. The image subtree is
+complete, so the projection exists even if a larger target tree must
+first be completed. Equivariant energy minimizers for this nonabelian
+tree action have the same Hopf differential. This proves the first
+assertion, including at analytic points with nondiscrete value group.
+
+One can read the four directions off integral matrices on the original
+formal chart. The reductions of $zA$ and $zA^{-1}$ are the two
+coordinate projectors, and $zB,zB^{-1}$ reduce to their $\bar G$-conjugates.
+Their image lines give the stated quadruple. A projective transformation
+takes any ordered triple of distinct field-valued points to the first
+three of the list. In those coordinates the fourth determines $\bar c$.
+Finally, direct multiplication gives
+\[
+ \frac{\operatorname{tr}(AB)}{\operatorname{tr}(A)\operatorname{tr}(B)}
+ =\frac{c(z^4+1)-2z^2}{(c-1)(1+z^2)^2}.
+\]
+Here $1+z^2$ is an integral analytic unit. Reduction of this expression
+gives $\bar c/(\bar c-1)$, including in residue characteristic two.
+\end{proof}
+
+This calculation fixes the complex curve and the epimorphism to the
+free group throughout. It realizes the four residue directions in one
+global Betti family. It does not assert that four different branches
+occur in the local image of the harmonic map on one disk in $C$.
+The smoothness or branching type of the spectral double cover of $q_*$
+is unnecessary in this example.
+
+\subsection*{Independent spectral parameters in higher rank}
+In higher rank several eigenvalue valuations can vary independently. Put $d=\lfloor r/2\rfloor$. For $1\le i\le d$
+use independent charts $x_i y_i=\pi$ and put $z_i=\pi^{2i}x_i$.
+On their formal generic fiber the $s_i=v(z_i)$ vary independently in
+$[2i,2i+1]$. Take the matrix $D$ with diagonal entries
+\[
+       z_1,\ldots,z_d,\quad (1\ \text{if }r\text{ is odd}),\quad
+                              z_d^{-1},\ldots,z_1^{-1}.
+\]
+Take as additional parameter a matrix $P$ with all its square minors
+invertible over the parameter ring. This is an open subscheme of
+$\GL_{r,\OO_K}$, nonempty geometrically in every residue characteristic, since
+the product of the generic minors is a nonzero polynomial. Complete the
+product of this open scheme and the displayed charts along $\pi$.
+In particular all these minors are units in the valuation ring at
+every analytic point of the resulting formal generic fiber. Use the
+same epimorphism to the free group as before and send its generators
+to $D$ and $PDP^{-1}$.
+
+\begin{theorem}\label{thm:allr}
+These determinant-one representations are absolutely irreducible and do
+not preserve an unordered splitting into lines, even after a field
+extension. There is a fixed nonzero quadratic differential $q$ on $C$
+such that the family admits harmonic metrics with spectral polynomial
+\[
+       \xi^{\,r-2d}\prod_{i=1}^d(\xi^2-s_i^2 q).
+\]
+Here $q$ is computed using signed distance in the Cayley tree with
+\emph{unit} edge lengths. In particular the construction gives $d$
+independently varying real parameters in the trace-free spectrum.
+\end{theorem}
+\begin{proof}
+Work at a valued point, with coefficient field $F$. Write
+$\alpha_1<\cdots<\alpha_r$ for the ordered list of the valuations of
+the diagonal entries of $D$. It is invariant as a multiset under change
+of sign. We claim that for every reduced word of length $n$ the ordered
+valuations of its elementary divisors are $n\alpha_1,\ldots,n\alpha_r$.
+Here elementary divisors are taken relative to the standard lattice.
+Over an arbitrary valuation ring, Gaussian elimination using an entry of
+least valuation gives the diagonalization of a finite invertible matrix
+by integral changes of basis. The minimum valuation of its $j$-rowed
+minors is therefore the sum of its first $j$ elementary divisor valuations.
+
+For each of the four letters choose the integral eigenbasis ordered by
+increasing eigenvalue valuation. Divide the $j$th exterior-power matrix of the letter by the
+product of its first $j$ eigenvalues. Its reduction is the rank-one
+projection onto the wedge of the first $j$ eigenvectors for $j<r$.
+For successive letters in a reduced word, the composite of these
+projections has a contraction factor equal to the leading
+$j$-rowed minor of the change of ordered eigenbases. For equal letters
+this is one. For different generators it is, up to sign, a minor of
+$P$ or $P^{-1}$, hence a unit. Opposite letters of the same generator
+are excluded by reduction of the word. A product of these rank-one
+operators remains nonzero since every consecutive contraction is
+nonzero. This proves the claimed minimum valuation of all $j$-rowed
+minors. The assertion for $j=r$ follows from the determinant.
+
+Give the trace-zero apartment its Euclidean metric on the hyperplane of
+vectors with coordinate sum zero. It follows that the displacement of
+the standard norm under a reduced word of length $n$ is
+$n\|\alpha\|_2$. Join the images of adjacent vertices of the Cayley
+tree by geodesics. Every reduced path between vertices has length equal
+to the distance of its endpoints, so is a geodesic. Extending a segment
+to one with vertex endpoints proves that the map embeds the entire
+tree with lengths multiplied by $\|\alpha\|_2$. Its image is complete
+and convex. This last argument uses the fact that the two generators
+have the same ordered vector of valuations. Arbitrary pairs of Cartan
+vectors would not give the length equality.
+
+Compose a harmonic map to the unit-edge tree with this embedding.
+Projection to the image shows it is harmonic in the full building, as
+in Theorem~\ref{spec:schottkytheorem}. On a regular interval write $H$
+for signed unit-tree distance. On the image the apartment coordinates
+have derivatives $\alpha_i\,dH$ up to permutation and reversal. One
+can use a single apartment on a straight segment through a vertex, since
+two opposite regular germs on the segment have a common apartment
+locally. Equivalently the velocity on either side has the same unordered
+coordinates, and the coefficients agree by continuation. Set
+$q=(2\partial H)^2$, which extends on $C$ and is nonzero by the
+unit-tree version of the preceding proof. The symmetric multiset of
+$\alpha_i$ gives the asserted polynomial in either orientation.
+
+Finally the eigenvalues of each generator, and of each positive power
+of it, have distinct valuations. An invariant subspace of $D$ over any
+extension is spanned by a subset of the coordinate vectors. An invariant
+subspace of $PDP^{-1}$ is spanned by a subset of the columns of $P$.
+No nonzero column belongs to a proper coordinate subspace. This proves
+absolute irreducibility. If a set of $r$ independent lines were
+permuted by both generators, their $r!$th powers would fix every line.
+The corresponding two eigenline sets are disjoint. This proves the
+last assertion about monodromy.
+\end{proof}
+For $r\ge3$ the spectral polynomial in the theorem factors globally.
+Thus absolute irreducibility of the representation is compatible with
+a reducible spectral cover. These examples give a comparison for a
+specific family on the singular locus when $r\ge3$.
+
+\subsection*{A collision in rank four}
+Use one chart $xy=\pi$ and put $z_1=\pi x$, $z_2=\pi y$.
+Keep the matrix parameter $P$ of Theorem~\ref{thm:allr}. The same two
+generators $D=\operatorname{diag}(z_1,z_2,z_2^{-1},z_1^{-1})$ and
+$PDP^{-1}$ define an analytic family on this chart. Write $t=v(x)$.
+The spectral polynomial of its tree-valued harmonic metric is
+\[
+  \bigl(\xi^2-(1+t)^2q\bigr)\bigl(\xi^2-(2-t)^2q\bigr),
+  \qquad 0\leq t\leq1,
+\]
+where $q$ uses the unit-edge convention of Theorem~\ref{thm:allr}.
+In particular the spectral curve becomes the double of the divisor
+$\xi^2=\tfrac94q$ at the midpoint of this interval.
+
+Away from the midpoint the proof of Theorem~\ref{thm:allr} applies
+after ordering the weights. At the midpoint the weights are
+$(s,s,-s,-s)$ with $s=3/2$. To check the tree embedding there, refine
+the coordinate partial flags for the positive and negative directions
+to mutually opposite full coordinate flags, using reverse orders.
+Take their $\bar P$-translates for the other generator. Each coordinate
+flag is opposite each translated flag because all minors of $\bar P$
+are nonzero. Thus any two of the four outgoing directions at the
+standard vertex belong to closures of opposite chambers in the
+spherical residue building. In an apartment containing those chambers,
+opposition interchanges their points of the indicated type, since the
+ordered weights are invariant under reversal followed by negation.
+The angle is therefore $\pi$, including for these partial flags.
+Every reduced path is consequently a local geodesic and hence a
+geodesic in the building. The tree embedding, projection argument,
+and calculation in signed distance now give the displayed polynomial.
+
+There is also a residual parameter at the collision. On the open
+chart of the blowup of $(x,y)$ where $u=x/y$ is invertible, one has
+$x=uy$ and $uy^2=\pi$. Every valuation centered there has $t=1/2$.
+The reduced exceptional stratum $y=0$ has $\bar u\in\mathbf G_m$,
+and the two integral operators $z_1D$ and $z_1D^{-1}$ reduce to
+\[
+ \operatorname{diag}(0,0,\bar u,1),\qquad
+ \operatorname{diag}(1,\bar u,0,0),
+\]
+respectively. Thus even on the repeated spectral component the labeled
+unit ratio can vary while the harmonic polynomial stays fixed.
+
+\subsection*{An integral chart for pairs with ordered eigenlines}
+\label{spec:gaugechart}
+Let $T=\mathbf G_m^r$. Write $V\subset\mathrm{GL}_r$ for the open
+subscheme on which every square minor is invertible, and let $W\subset V$
+be the slice of matrices whose first row and first column consist of ones.
+These schemes and the following calculation are defined over $\mathbf Z$.
+
+\begin{proposition}\label{spec:gaugeslice}
+Fix two ordered lists of invertible eigenvalues $a_i,b_j$, with the
+pairwise differences invertible within each list. The stack of pairs
+$(A,B)$ up to simultaneous $\mathrm{GL}_r$-conjugation, having these
+ordered eigensystems and relative eigenbasis matrix in $V$, is
+$W\times B\mathbf G_m$. In particular its coarse space is the open
+$W$ of $\mathbf A^{(r-1)^2}$. For $i,j>1$ its coordinates are
+\[
+ h_{ij}=\frac{p_{ij}p_{11}}{p_{i1}p_{1j}}
+ =\frac{\operatorname{tr}(E_i F_j E_1 F_1)}
+ {\operatorname{tr}(E_i F_1)\operatorname{tr}(E_1 F_j)},
+\]
+where $P=(p_{ij})$ expresses the $B$-eigenbasis in the $A$-eigenbasis
+and $E_i,F_j$ are the respective eigenprojectors.
+\end{proposition}
+\begin{proof}
+Each eigenline is locally free of rank one. In local eigenbases the pair
+is $A=\operatorname{diag}(a_i)$, $B=P\operatorname{diag}(b_j)P^{-1}$.
+Changing the two bases acts by $P\mapsto D_1^{-1} P D_2$ for
+$(D_1,D_2)\in T\times T$. Thus the quotient is $[V/(T\times T)]$.
+The diagonal scalar subgroup acts trivially. Modulo this scalar there
+is a unique row and column rescaling making the first row and column
+ones. The other entries are exactly the displayed $h_{ij}$, and all
+minors remain invertible. This gives a global slice and the effective
+action is free. The scalar subgroup splits off $T\times T$, for example
+using the first coordinate of $D_1$. This proves the asserted stack
+formula, including over nonreduced tests.
+
+For the trace formula, $E_i$ is the coordinate projector and
+$(F_j)_{i\ell}=p_{ij}(P^{-1})_{j\ell}$. The numerator is therefore
+$p_{ij}(P^{-1})_{j1}p_{11}(P^{-1})_{1i}$. The denominator is
+$p_{i1}(P^{-1})_{1i}p_{1j}(P^{-1})_{j1}$, a unit by the cofactor
+formula and the condition on minors. The projectors are themselves
+polynomials in the matrices, with denominators given by differences
+of eigenvalues, for instance $E_i=\prod_{m\ne i}(A-a_m I)/(a_i-a_m)$.
+Thus the coordinates descend to the ordered character chart.
+\end{proof}
+
+To extend this chart over the valuation ring, let $\mathfrak A$ be a
+toroidal formal model of the eigenvalue parameters on which the
+valuations in each ordered list range in pairwise disjoint ordered
+intervals. The eigenvalues are invertible on its analytic generic
+fiber. Take the $\pi$-adic completion of $W_{\mathfrak A}$ with ordinary
+scalar inertia $B\mathbf G_m$. Its tube is the locus on which the
+normalized matrix is integral and all its minors are units. The generic
+pair is given there by the two matrices in the proof with $P=(h_{ij})$
+completed by ones. Over a geometric special point of the eigenvalue
+model its residual stack is exactly $W_{\bar k}\times B\mathbf G_{m,\bar k}$.
+In particular the residual coordinates are extracted from simultaneous
+conjugation invariants, although the individual eigenprojectors need
+not be integral on an arbitrary model. For determinant-one eigenvalue
+lists this computation uses $\mathrm{GL}_r$ as the change-of-basis
+group. If a volume form is included and bases preserve it, the scalar
+inertia becomes $\mu_r$ in the fppf topology.
+
+Pullback along the chosen epimorphism $\pi_1(C)\twoheadrightarrow F(a,b)$
+identifies this with a chart for the locus of surface representations
+factoring through that quotient. The two-generator matrices are
+recovered by evaluating on chosen lifts of $a,b$. On the subfamily
+where the eigenvalue lists coincide with the regular self-opposite list
+of the tree construction, the parameter $W$ varies these residual
+configurations while the marked tree and its harmonic spectrum remain
+fixed at each fixed tuple of eigenvalue valuations.
+
+\section{The residue cone at an arbitrary norm}\label{resgerms:sec}
+
+We identify the full germ of the building over a discretely valued field
+using only residue vector spaces and norms over the trivially valued
+residue field. This gives an exact local lifting criterion independent of a
+choice of subdivision. Assume $v(F^\times)=\mathbb Z$, let $v(\varpi)=1$,
+and let $V$ be a finite-dimensional $F$-vector space. Use the enlarged
+building of split additive norms, retaining the common translation of
+all heights. On this building write
+\[
+ d_\infty(\nu,\mu)=\sup_{x\ne0}|\nu(x)-\mu(x)|
+\]
+and use the usual Euclidean metric in each apartment when discussing
+harmonic maps.
+
+Fix a norm $\nu_0$. Its set of finite heights has the form
+$\bigcup_{j=1}^h(a_j+\mathbb Z)$ with distinct $a_j\in[0,1)$.
+Let $\delta>0$ be the least positive difference of two heights.
+Let
+\[
+ E_j=\{x:\nu_0(x)\ge a_j\}/\{x:\nu_0(x)>a_j\}
+\]
+with the convention $\nu_0(0)=+\infty$. Give the scalars of $E_j$ their
+trivial absolute value. Denote by $\mathcal N_k(E_j)$ its space of real
+additive ultrametric norms. Such a norm is a flag with a real height on
+each jump. Each height attained by a nonzero vector contributes a
+nonzero graded piece, so there are at most $\dim E_j$ such heights.
+Choosing a splitting basis of the flag defines an apartment.
+The origin $0_j$ assigns height zero to every nonzero vector.
+As for ordinary buildings, the Euclidean distance of two norms in
+a common splitting basis is the Euclidean distance of their weight tuples.
+
+\begin{proposition}\label{resgerms:product}
+For $0<2\epsilon<\delta$, the open $d_\infty$-ball of radius $\epsilon$
+about $\nu_0$ is naturally isometric, for the Euclidean building
+metrics, to the product of the $d_\infty$-balls of radius $\epsilon$
+about $0_j$ in $\mathcal N_k(E_j)$. In particular these are exact
+metric neighborhoods. The $F$-linear isometry group of $(V,\nu_0)$ acts
+on this product through its surjection onto $\prod_j\mathrm{GL}(E_j)$.
+\end{proposition}
+
+\begin{proof}
+Let $(\beta_j)$ belong to the indicated product. If $x\ne0$ has
+height $a_j+n$ for $\nu_0$, set
+\begin{equation}\label{resgerms:formula}
+ \nu_\beta(x)
+    =a_j+n+\beta_j(\overline{\varpi^{-n}x}\,),
+       \qquad \overline{\varpi^{-n}x}\in E_j\setminus\{0\}.
+\end{equation}
+Changing the uniformizer multiplies this residue by a nonzero
+$k$-scalar, which has no effect. The same observation proves scalar
+homogeneity. To verify the triangle inequality, two old heights which
+are different differ by at least $\delta$. Their order is preserved
+under the corrections $\beta_j$, and the sum has the leading residue
+of the lower one. When the old heights agree and the residues do not
+cancel, apply the residue ultrametric inequality. When they cancel,
+the next possible old height is at least $\delta$ greater, which still
+dominates either perturbation. We set $\nu_\beta(0)=+\infty$.
+
+Conversely, take $d_\infty(\nu,\nu_0)<\epsilon$. For nonzero
+$\bar x\in E_j$ represented by $x$ put $\beta_j(\bar x)=\nu(x)-a_j$.
+Another lift has difference of old height at least $a_j+\delta$,
+hence new height strictly greater than $\nu(x)$. This proves
+well-definedness. Homogeneity over $k$ and the ultrametric inequality
+descend from the corresponding properties of $\nu$. These constructions
+are inverse by scalar homogeneity.
+
+To see the metric assertion, choose in each $E_j$ a basis splitting
+both residue flags under comparison, and lift its vectors to height
+$a_j$ in $V$. The lifted vectors form a basis splitting $\nu_0$.
+Indeed the dimensions of the residue spaces sum to $\dim_F V$, as
+one sees in any splitting basis of $\nu_0$. In a nontrivial linear
+combination the terms with least old height all come from a single
+phase, and their residues in the chosen basis of $E_j$ cannot cancel.
+Formula~\eqref{resgerms:formula} shows that this same basis splits
+both perturbed norms. Terms of larger old height cannot overtake
+them. Euclidean squared distances in the common apartment are therefore
+the sum of the squared distances of the blocks. This proves also that
+every constructed norm is split.
+An isometry of $\nu_0$ takes initial vectors to their images in the
+corresponding $E_j$, so its action factors as asserted. In the lifted
+splitting basis independent lifts of invertible residue matrices on
+the blocks preserve $\nu_0$ and induce all desired automorphisms.
+\end{proof}
+
+It follows that a continuous germ of a pluriharmonic map with value
+$\nu_0$ at a marked point is equivalent, in a chosen flat frame, to
+a tuple of pluriharmonic germs into the residue norm spaces, all taking
+the value $0_j$ at that point. One first shrinks the germ into the
+neighborhood of Proposition~\ref{resgerms:product}. On a smaller
+metric ball the local isometry identifies the harmonic-map problem,
+and the energy into a Euclidean product is the sum of the energies of
+the components. The same argument on each holomorphic disk applies
+to pluriharmonic maps. Conversely every such tuple defines a germ in
+the building through~\eqref{resgerms:formula}. In particular the
+local realizability of a centered germ over a discrete valuation ring
+depends only on its height phases and the corresponding residue
+spaces. Finite-distance transports between different marked points
+and equivariant gluing still require data.
+
+At a lattice norm there is one block, $E=L/\varpi L$.
+Modulo the common real translation, its norm space is the Euclidean
+cone over the spherical building of flags in $E$. To see this, order the weights
+of a basis, record its flag and adjacent differences, and identify
+the common faces when a difference becomes zero.
+In rank two this is the star with one ray for each line in $E$.
+
+For a valued extension $F'/F$ the graded spaces of the split norm
+satisfy
+\[
+  \operatorname{gr}_{\nu_0'}(V\otimes_F F')
+     \simeq
+  \operatorname{gr}_{\nu_0}(V)\otimes_{\operatorname{gr}F}
+                                    \operatorname{gr}F'.
+\]
+The canonical graded map is an isomorphism in a splitting basis.
+For an unramified extension this extends each $E_j$ by the residue
+field extension. For a discretely valued ramified extension, different
+old phases can belong to the same new phase. Its degree-$b$ space is
+the direct sum of
+$E_j\otimes_k\operatorname{gr}^{b-a_j}F'$ over $j$ with
+$b-a_j\in v(F'^\times)$. One then applies the proposition with the
+new positive height gap. For dense value groups the gap used in its
+proof is absent.
+
+\section{A harmonic disk and its residue flags}\label{star:sec}
+
+We give a local admissibility criterion which can be checked using only residue
+flags. It applies to germs with a prescribed radial profile at a single vertex.
+All the flag configurations that satisfy the criterion occur as germs of actual
+harmonic maps.
+
+Let $F$ be a complete discretely valued field, with valuation ring $A$,
+uniformizer $\varpi$, and residue field $k$. Let $o=[L]$ be a vertex of the
+tree of $\mathrm{PGL}_2(F)$. Its directions are the lines in
+$E=L/\varpi L$. Indeed, the neighboring vertex in the direction
+$\ell\subset E$ is represented by the inverse image $L_\ell$ of $\ell$
+in $L$. This representative satisfies
+$\varpi L\subsetneq L_\ell\subsetneq L$.
+
+\begin{proposition}\label{star:criterion}
+Fix $m\geq2$ and $m$ labeled lines $\ell_1,\ldots,\ell_m\subset E$ in
+cyclic order. In a disk about $0\in\mathbb C$, put
+\[
+                    p_m(z)=|\operatorname{Re}(z^{m/2})|.
+\]
+The absolute value makes this single valued for odd $m$. Its zero set cuts
+the disk into $m$ sectors. Send the $j$th sector distance $c p_m(z)$ from
+$o$ along $\ell_j$, where $c>0$, and send the zero set to $o$. Shrink the
+disk so these distances are shorter than one edge. The resulting map is
+harmonic if and only if
+\[
+                \ell_j\ne\ell_{j+1}\qquad (j\bmod m).
+\]
+For every admissible configuration the quadratic differential obtained by
+squaring twice the $(1,0)$-differential of a signed distance coordinate is
+$c^2(m/2)^2 z^{m-2}\,dz^2$.
+\end{proposition}
+
+\begin{proof}
+Inside a sector a signed distance coordinate is the real part of a
+holomorphic function. At a nonzero point on a separating ray, choose a
+local branch of $z^{m/2}$ and write $t=c\operatorname{Re}(z^{m/2})$,
+changing its sign if necessary. The differential $dt$ is nonzero there.
+If the neighboring labels are distinct, the two target segments together
+form a geodesic segment, on which the map has coordinate $t$.
+Such a map minimizes energy locally, since competitors can first be projected
+to the segment, and the real harmonic function minimizes scalar Dirichlet
+energy. If the labels coincide, the coordinate on the common segment
+is $|t|$. On a small disk meeting both sides its scalar harmonic
+replacement takes values in the same segment and has strictly smaller
+energy. This proves necessity and proves sufficiency off the origin.
+
+For sufficiency at $0$, the map has finite energy there since its speed
+is $O(|z|^{m/2-1})$. Take its harmonic Dirichlet replacement on a smaller
+round disk. Existence, interior continuity, and energy minimality follow
+from the Dirichlet theorem for complete CAT(0) targets
+(Korevaar--Schoen, \emph{Sobolev spaces and harmonic maps for metric
+space targets}, Theorem~2.2 and Section~2.4, \cite{KS}).
+On the punctured disk the distance between the two maps is subharmonic. Indeed,
+their product is harmonic and the distance function is convex on the
+product of the target with itself \cite{LMTV}. The distance is bounded near the
+origin, so the removable singularity theorem for subharmonic functions
+extends it there. Its Sobolev boundary trace vanishes. The maximum
+principle gives equality of the maps. For the differential, on every
+sector a signed coordinate is $\pm c\operatorname{Re}(z^{m/2})$, and
+squaring removes the choice of sign.
+\end{proof}
+
+\begin{proposition}\label{star:normal-form}
+Every nonconstant germ of a harmonic map from a Riemann surface to this
+tree which takes the center to a vertex is of the form in
+Proposition~\ref{star:criterion} in a suitable local complex coordinate,
+with $c=1$. The number of sectors equals two plus the order of the Hopf
+differential in the normalization of that proposition.
+\end{proposition}
+
+\begin{proof}
+Write $u$ for the given harmonic germ. By continuity shrink to a disk
+whose image is contained in the open metric ball of radius less than
+one edge length about $o=u(0)$. Put $f(z)=d(u(z),o)$. At every point
+with $f>0$ the image locally lies in the interior of a single edge,
+where $f$ is a harmonic distance coordinate. The holomorphic Hopf
+differential $q$ of a tree-valued harmonic map is normalized here to
+equal $(2\partial f)^2$ on those edge neighborhoods. Holomorphicity
+follows from domain variation of the energy on a surface. For this
+tree description see Daskalopoulos--Dostoglou--Wentworth,
+\cite{DDW}.
+If $q$ vanishes identically near $0$, $f$ is locally constant on
+$\{f>0\}$. Each of its positive level sets is then both open and
+closed in the disk. Since $f(0)=0$, the map is constant there.
+
+Otherwise let $m-2$ be the order of $q$ at $0$ and choose its natural
+coordinate $z$ with $q=(d(z^{m/2}))^2$. Such a coordinate follows
+by integrating a square root of $q$, on the double cover for odd $m$,
+and absorbing the resulting nonvanishing holomorphic factor into $z$.
+Shrink to a round disk. Each open sector has a choice of
+$w=\pm z^{m/2}$ mapping it biholomorphically to a half-disk
+$\operatorname{Re}w>0$. Put $t=\operatorname{Re}w$.
+Each vertical slice of the half-disk is a connected interval $J$.
+On $J\cap\{f>0\}$ one has $2\partial f=\pm dw$ locally, so $f$
+is constant on each connected component of this open set. A component
+with positive constant value has no endpoint in $J$ at which $f=0$,
+by continuity. Thus on all of $J$ either $f=0$ or $f$ is a single
+positive constant. In both cases $u$ is constant on $J$, since a positive
+level of distance in the open metric star is a discrete set, and $J$
+is connected. We have therefore written $u=\gamma_j(t)$ on sector $j$.
+
+For every point $p$ of the tree, $d(\gamma_j(t),p)$ is convex in $t$,
+since its pullback is a subharmonic function of $\operatorname{Re}w$
+alone. For $a<t<b$, applying this to
+$p=\gamma_j(a)$ and $p=\gamma_j(b)$ bounds the two subinterval
+distances by their proportional shares of $d(\gamma_j(a),\gamma_j(b))$.
+The triangle inequality makes both bounds equalities.
+Consequently $\gamma_j$ is a constant-speed geodesic. Its limit as
+$t\downarrow0$ is $o$, as one sees on the radial bisector of the sector.
+No sector can be constant, since the Hopf differential of a constant
+map is zero there. On its positive part $(2\partial f)^2=dw^2$
+fixes its speed to be one. It follows that the map in each sector
+follows a single labeled edge, to distance $t$ from $o$.
+Continuity from either side now sends each separating ray to $o$ as
+well. The necessity statement of Proposition~\ref{star:criterion}
+excludes equality of adjacent labels.
+\end{proof}
+
+At a target point interior to an edge, continuity puts the image of
+the entire germ in a segment. There the map is an ordinary real
+harmonic function in a flat coordinate.
+
+In particular, nonadjacent sectors may have the same label. The effective
+stack of residue decorations with the vertex and sector labeling fixed is
+\[
+ \left[
+   \big\{(\ell_1,\ldots,\ell_m)\in(\mathbb P^1_k)^m:
+                              \ell_j\ne\ell_{j+1}\text{ for all }j\big\}
+                              /\mathrm{PGL}_{2,k}
+ \right].
+\]
+The open condition and quotient are compatible with extending the residue
+field. Every element of $\mathrm{PGL}_2(k)$ lifts to a change of frame of
+$L$, by lifting the entries of an invertible matrix. Two such labeled
+germs are consequently equivalent by a projective change of flat frame
+fixing $o$ precisely when their tuples lie in the same residue orbit.
+This statement concerns equivalence classes and the effective residue
+action. The stabilizer over $F$ also contains the congruence kernel.
+Three distinct labels give one orbit. With four distinct labels, fixing
+the first three at $\infty,0,1$ identifies the remaining parameter with
+$\mathbb P^1_k\setminus\{\infty,0,1\}$. Thus the cross-ratio varies
+among actual harmonic germs with a fixed quadratic differential.
+
+\subsection*{Several vertices}
+The incidence maps in a one-edge diagram have a simple intrinsic
+description. For $L'=L_\ell$, inclusion and multiplication by $\varpi$
+give
+\[
+ E'=L'/\varpi L' \ \mathop{\rightleftarrows}^{f}_{g}\ E=L/\varpi L,
+ \qquad
+ \operatorname{im}f=\ker g=\ell,\qquad
+ \operatorname{im}g=\ker f=\varpi L/\varpi L'.
+\]
+In particular both maps have rank one. For several vertices one can solve the lattice realization problem
+explicitly.
+
+\begin{proposition}\label{star:tree}
+Let $G$ be a finite rooted tree. At each vertex $v$ take a two-dimensional
+$k$-space $E_v$. At each edge with parent $v$ and child $w$ take rank-one
+maps $f_{vw}:E_w\to E_v$ and $g_{vw}:E_v\to E_w$, satisfying
+$\operatorname{im}f_{vw}=\ker g_{vw}$ and
+$\operatorname{im}g_{vw}=\ker f_{vw}$.
+For any discrete valuation ring $A$ with residue field $k$ and uniformizer
+$\varpi$, this diagram is realized by rank-two lattices and the two
+maps above, up to isomorphisms at all vertices. The resulting map to the
+tree of lattice classes is an isometric simplicial embedding precisely
+when all incident image lines in each $E_v$ are pairwise distinct.
+\end{proposition}
+
+\begin{proof}
+Choose a lattice $L_v$ at the root with a reduction marking
+$\phi_v:E_v\xrightarrow{\sim}L_v/\varpi L_v$. Suppose a marked lattice
+has been constructed at $v$. For each child $w$ let $L_w$ be the inverse
+image of $\phi_v(\operatorname{im} f_{vw})$ in $L_v$. Denote the two
+resulting maps on residues by $f_0,g_0$. We construct a marking
+$\phi_w$ which intertwines both prescribed maps. Its restriction to
+$\operatorname{im}g_{vw}$ is uniquely prescribed by
+$\phi_w g_{vw}=g_0\phi_v$, since the two sides have the same kernel
+in $E_v$. On the quotient by this line, $f_0\phi_w=\phi_v f_{vw}$
+prescribes an isomorphism to
+$(L_w/\varpi L_w)/\ker f_0$. Choose a complement to the first line and
+lift this quotient isomorphism. The two prescriptions give an isomorphism
+with the required compositions. Induction on the distance from the root
+completes the construction. The incoming direction from the parent at
+$w$ is $\operatorname{im}g_{vw}$, and outgoing directions are the
+images of the maps from its children. Pairwise distinctness is exactly
+local injectivity. A locally injective simplicial map between trees
+takes every reduced edge path to a reduced edge path and preserves its
+length. The converse follows by examining two incident edges.
+\end{proof}
+
+\subsection*{A one-vertex calculation in arbitrary rank}
+Let $o=[L]$ now be a vertex of the building of $\mathrm{PGL}_r(F)$ for
+$r\geq2$, and put $E=L/\varpi L$. Fix a Euclidean unit vector $b$ in
+the trace-zero standard apartment with
+\[
+          b_1>\cdots>b_r,\qquad b_i=-b_{r+1-i}.
+\]
+A full flag $D$ of $E$ specifies the unique direction of type $b$ in the
+corresponding chamber of the spherical link at $o$. This follows also
+from the lattice description. The proper intermediate lattices between
+$\varpi L$ and $L$ are precisely inverse images of proper, nonzero
+subspaces of $E$, and flags give simplices in the link. Choose a short
+segment from $o$ in the specified direction inside the star of $o$.
+
+\begin{proposition}\label{star:higher}
+For $m$ cyclically labeled full flags $D_1,\ldots,D_m$, define a disk
+map by sending sector $j$ distance $c p_m(z)$ in direction $D_j$ of
+type $b$. The disk can be chosen small enough for all the prescribed
+segments. This map is harmonic precisely when consecutive flags are
+opposite, that is,
+\[
+             D_j^i\oplus D_{j+1}^{r-i}=E
+                     \qquad(1\leq i<r,\ j\bmod m).
+\]
+The effective residue stack of decorations is the quotient by
+$\mathrm{PGL}_{r,k}$ of this open subscheme of $\operatorname{Flag}(k^r)^m$.
+In each sector the spectral forms are
+$c b_i\,(m/2)z^{m/2-1}dz$, taken without an ordering.
+\end{proposition}
+
+\begin{proof}
+Two flags admit a common splitting basis over $k$. Lift it to a basis
+of $L$ to obtain an apartment containing both short sector germs.
+The two directions in this apartment are permutations $b',b''$ of $b$.
+Using the transverse coordinate $t$ from Proposition~\ref{star:criterion},
+the map on the neighboring sectors has coordinates $t b'$ for $t\geq0$
+and $-t b''$ for $t\leq0$, measured from $o$. This continuous
+piecewise harmonic function is weakly harmonic across $t=0$ if and
+only if $b'=-b''$: its normal derivative otherwise jumps, and its
+Euclidean harmonic replacement in the apartment decreases energy.
+When the two vectors are negatives the map lies on a straight
+geodesic and minimizes energy by projection. Since $b$ is regular and
+self-opposite, the negative vector belongs precisely to the opposite
+flag. The argument at the origin is that of
+Proposition~\ref{star:criterion}. On the interior of a sector the
+apartment coordinates are $\pm c b_i\operatorname{Re}(z^{m/2})$ up
+to permutation. The multiset of coefficients is invariant under sign,
+which also proves the assertion for odd $m$.
+\end{proof}
+
+There is already a trivalent invariant in rank three. Write a full flag
+as a pair $(p_i,\ker a_i)$, where $p_i$ is represented by a nonzero
+vector and $a_i(p_i)=0$. On the open of pairwise opposite flags
+the triple ratio
+\[
+   \frac{a_1(p_2)a_2(p_3)a_3(p_1)}
+        {a_1(p_3)a_3(p_2)a_2(p_1)}
+\]
+is defined and independent of all scalings. Take
+$p_1=e_1$, $a_1=e_3^*$, $p_2=e_3$, $a_2=e_1^*$,
+$p_3=e_1+e_2+e_3$, and
+$a_3=e_1^*-(1+d)e_2^*+d e_3^*$ for $d\in k^\times$. The flags are
+pairwise opposite and the ratio is $d^{-1}$. These disk maps have the
+same rank-three spectral forms. Thus residue incidence data can vary
+at a trivalent vertex even with those forms fixed. The calculation
+applies to the radial profile and common regular type just specified.
+For an arbitrary singular harmonic germ there need not be a
+decomposition into sectors mapping to single rays.
+
+\subsection*{A branch length on one logarithmic annulus}
+The residue calculation at a vertex admits a family in which the distance
+to the next branch point varies. On $xy=\varpi$, let $F_s$ be the
+completed residue field of the Gauss point of weight $v(x)=s$,
+$0\le s\le1$, where $v(\varpi)=1$. Its valuation on Laurent polynomials
+is $v_s(\sum a_ix^i)=\min_i(v(a_i)+is)$. Use the four lines
+with coordinates $0,1,x,\infty$ in $\mathbb P^1(F_s)$, ordered as
+written, with $z$ corresponding to $F_s(e_1+ze_2)$ and $\infty$ to
+$F_s e_2$. All four lines are defined by a single tuple of sections on
+the generic annulus. Write $o_s$ for the standard lattice vertex. We
+use the real tree of split norms up to homothety, normalized so an edge
+for the original field has length one.
+
+For $v(z)\ge0$, the unit-speed ray from $o_s$ with endpoint $z$ is given
+in additive norm coordinates by
+\[
+ H_{t,z}(a e_1+b e_2)
+        =\min\{v(a),v(b-az)-t\},\qquad t\ge0 .
+\]
+Indeed, in the integral basis $(e_1+ze_2,e_2)$ its weights are $(0,-t)$.
+For two such endpoints $z,z'$, the rays agree up to and including
+distance $v(z-z')$. For $t\leq v(z-z')$ the ultrametric inequality gives
+both pointwise inequalities between the displayed norms. Beyond that
+distance, evaluation at $e_1+ze_2$ distinguishes the norms. They agree
+at $e_2$, so their homothety classes are distinct as well.
+
+The rays to $0$ and $x$ thus have common initial segment of length $s$.
+The other pairs of consecutive directions in the displayed cyclic
+ordering diverge at $o_s$. Indeed $v_s(1-x)=0$ also at $s=0$ by the Gauss
+formula, and $\infty$ has a direction distinct from that of any of our
+finite integral endpoints. At $s>0$ the ends $0,x$ separate at the
+lattice $\mathcal O_{F_s}e_1+\mathcal O_{F_s}xe_2$.
+In the reduction of its indicated basis their labels are the lines
+with coordinates $0,1$. At $s=0$ the residue of $x$ is transcendental
+over $k$, and all four directions at $o_s$ are distinct there.
+
+Take the four sectors of $|\operatorname{Re}(w^2)|$ in a fixed disk
+in the complex $w$-plane. On each sector travel distance
+$c|\operatorname{Re}(w^2)|$ along its assigned ray. The proof of
+Proposition~\ref{star:criterion} applies for every $s$. Neighboring
+rays form a geodesic, each sector maps to a geodesic ray, and the
+solution extends harmonically across the center. This argument uses only
+the finite subtree spanned by the four ray segments on the closed disk,
+which is a complete convex target also for nondiscrete value groups.
+Choose $c$ so all the distances up to a value greater than one occur.
+For every $s$ the resulting harmonic map has quadratic differential
+$4c^2w^2\,dw^2$. Its image contains the entire common segment, whose
+length runs over $[0,1]$. This is a simultaneous construction on the
+valuation fibers using fixed line sections. It exhibits variation of the
+branching data even at fixed spectral differential.
+
+\section{Equations for specialization in a fixed frame}\label{family:section}
+
+There is a specialization problem which uses only the fundamental group.
+It gives a necessary test for any proposed specialization of harmonic
+local systems. Let $O$ be a discrete valuation ring with fraction field
+$K$, residue field $k$, and uniformizer $\pi$. Fix a presentation of a
+group $\Gamma$ with $n$ generators and finitely many relators. Let
+$R=K[\operatorname{Rep}_r(\Gamma)]$ be the coordinate ring of its
+framed representation scheme. Write $U_i$ and $V_i$ for the matrices of
+the $i$th generator and its inverse in the universal representation.
+For nonnegative integers $a_i,b_i$, form the subalgebra
+\[
+ B=O\bigl[(\pi^{a_i}U_i)_{jl},(\pi^{b_i}V_i)_{jl}
+       \mid 1\leq i\leq n,\ 1\leq j,l\leq r\bigr]\subset R.
+\]
+A point over a valuation ring extending $O$ with $\pi\ne0$ is a
+representation in the given frame for which the indicated scaled entries
+are integral. Thus the bounds refer to the actual matrices, including
+their inverses. Write $X_i,Y_i$ for independent matrices of variables of
+the same sizes.
+
+\begin{proposition}\label{family:dvr}
+The scheme $\operatorname{Spec}B$ is flat of finite presentation
+over $O$, with generic fiber $\operatorname{Rep}_r(\Gamma)$. Its
+formation commutes with extension of valuation rings $O\subset O'$ for
+the specified scales $\pi^{a_i},\pi^{b_i}$. Its special fiber is
+computed as follows. Start with the equations $U_iV_i=V_iU_i=1$ and
+the matrix equations for the relators. Substitute
+$U_i=\pi^{-a_i}X_i$, $V_i=\pi^{-b_i}Y_i$, clear denominators, and let
+$J\subset O[X_i,Y_i]$ be the ideal generated by the resulting entries.
+The defining ideal of the special fiber in $k[X_i,Y_i]$ is the reduction
+of
+\[
+                (J:\pi^\infty)=\bigcup_{m\geq0}(J:\pi^m).
+\]
+\end{proposition}
+
+\begin{proof}
+The evaluation homomorphism from $O[X_i,Y_i]$ to $R$ has image $B$.
+After inverting $\pi$, its kernel is generated by the substituted
+equations, since the change of variables is invertible there and the
+original equations present the representation scheme. The integral
+kernel is the contraction of this localized ideal, hence equals
+$(J:\pi^\infty)$. As an $O$-submodule of a $K$-vector space, $B$ is
+torsion-free and therefore flat. Finite presentation follows from
+Noetherianity. Finally $O'$ is flat over $O$, so tensoring $B\subset R$
+with $O'$ and then embedding in $R\otimes_K\operatorname{Frac}(O')$
+identifies $B\otimes_O O'$ with the subalgebra generated there by the
+same scaled entries.
+\end{proof}
+
+Equivalently, for every nonzero polynomial relation after substitution,
+multiply by a power of $\pi$ so that the minimum valuation of its
+coefficients is zero and reduce its coefficients. All such reductions
+generate the special ideal. Simultaneous conjugation by
+$\operatorname{GL}_{r,O}$ preserves the algebra $B$, since the scale
+on a matrix is the same at every entry. The resulting quotient stack
+has the Betti representation stack as its generic fiber. Pullback to
+the norm stack gives a framed chart and its quotient there. These
+charts impose bounds on monodromy. Conditions involving the complex
+structure of the source require further input.
+
+\subsection*{A subdivision in the parameter space}
+Flat closure over a trait need not commute with restriction from a
+two-dimensional logarithmic chart to a trait. This happens already
+with two choices of scale for the same scalar holonomy. Take the local
+ring
+\[
+ A=\bigl(O[x,y]/(xy-\pi)\bigr)_{(x,y)},\qquad
+ \mathfrak m=(x,y)A,
+\]
+at the node. It is regular of dimension two with regular parameters
+$x,y$. Both parameters are invertible after $\pi$ is inverted. The
+generic character $z$ of a one-dimensional torus gives the integral
+algebra
+\[
+ B_A=A[U=xz,\ V=yz,\ W=\pi z^{-1}]
+           \subset A[1/\pi][z,z^{-1}].
+\]
+This is the schematic closure of the generic framed chart in affine
+three-space over $A$.
+
+\begin{proposition}\label{family:subdivision}
+The $A$-algebra $B_A$ fails to be flat. For the trait
+$O'=O[\varpi]/(\varpi^2-\pi)$ mapping to this chart by
+$x=y=\varpi$, the pullback $B_A\otimes_A O'$ has a nonzero element
+annihilated by $\varpi$. On the two charts of the blowup of $(x,y)$ the
+schematic closures of the generic framed chart are flat, and their
+pullbacks to every further trait meeting the generic fiber compute
+the corresponding trait closures.
+\end{proposition}
+
+\begin{proof}
+Grade $B_A$ by degree in $z$. Its degree-one summand is precisely
+$\mathfrak m z$. Indeed every monomial of degree one has at least
+one factor among $U,V$, and the remaining degree-zero factors have
+coefficients in $A$. A flat finitely generated module over the local
+ring $A$ is free. The ideal $\mathfrak m$ has rank one and needs two
+generators, so the displayed direct summand is not flat. Moreover
+$U,V$ are independent in the degree-one summand of the closed fiber,
+which is $(\mathfrak m/\mathfrak m^2)z$. In the pullback along the
+specified trait the equality $yU=xV$ gives $\varpi(U-V)=0$.
+Independence in the closed fiber shows that $U-V$ is nonzero, while
+the closure formed directly over $O'$ has $U=V$.
+
+On the blowup chart with $y=xt$, write $A'=A[y/x]$. The schematic
+closure has $V=tU$ and is given by
+\[
+                      A'[U,W]/(UW-x\pi).
+\]
+Indeed the images of $1$, $U^j$, and $W^j$ for $j\ge1$ lie in
+distinct Laurent degrees and their coefficients are nonzero in the
+domain $A'$. They span by the displayed relation. This proves the
+presentation and shows that these elements form an $A'$-basis. The
+analogous chart with $x=yt'$ has the same calculation with $U$
+replaced by $V$. The same Laurent degree argument works over each
+further valuation ring with nonzero generic value of $\pi$. In
+particular the local closures agree after pullback to any such trait.
+\end{proof}
+
+On the normalized cone $v(x)+v(y)=1$, this blowup divides the chart
+at $v(x)=v(y)$. On that wall $t=y/x$ is a unit and the equation
+$V=tU$ also specifies its residual coefficient. The wall therefore
+affects the residual equation for two copies of the same holonomy.
+
+\section{A global obstruction and a curve comparison}\label{sec:obstruction}
+Consider the part of a proposed central fiber in which the norm is a
+constant lattice type and the spectral covectors vanish. Given an
+invariant lattice $L$ in a representation, its reduction $L/\pi L$
+is an ordinary residue local system. The converse lifting question
+already depends on the topology of $Y$.
+
+\begin{proposition}\label{thm:obstruction}
+For every prime $p$ there is a smooth projective complex surface $Y$
+and an absolutely irreducible rank-two local system on $Y$ over
+$\mathbf F_{p^2}$ which cannot occur as the reduction of an invariant
+lattice of any rank-two characteristic-zero local system. This holds
+after arbitrary extension of the valued coefficient field and the
+residue field. The residual point lies outside the topological closure
+of the generic fiber in the integral framed representation scheme.
+\end{proposition}
+\begin{proof}
+Put $G=\SL_2(\mathbf F_{p^2})$ and take its natural representation
+$\bar\rho$. The upper and lower unipotent subgroups have different
+unique invariant lines, so $\bar\rho$ is absolutely irreducible. The
+upper unipotent subgroup $U$ is the additive group of $\mathbf F_{p^2}$,
+and every nonidentity element acts nonscalarly. In a characteristic-zero
+rank-two representation the restriction to $U$ can be diagonalized over
+an algebraic closure. The ratio of its two characters maps
+$(\mathbf Z/p)^2$ into $\mu_p$. Some nonidentity element therefore acts
+by a scalar. Being scalar is a closed condition on matrices and is
+preserved upon reduction in any invariant lattice. More intrinsically,
+in the framed representation scheme the finite union, over
+$1\ne u\in U$, of the closed loci where $u$ acts scalarly contains the
+underlying generic fiber. It misses $\bar\rho$ even geometrically.
+
+For completeness, realize $G$ as $\pi_1(Y)$. Take enough copies of
+the complex regular representation that the union of the nontrivial
+projective fixed loci has codimension greater than two in the resulting
+projective space. This is possible since each nonidentity element acts
+with at least two distinct eigenvalues, and the eigenspace codimensions
+grow with the number of copies. In the finite projective quotient choose
+a general complete-intersection surface cut out by sufficiently ample
+hyperplanes. It misses the image of those fixed loci and is smooth by
+Bertini in the free locus. The inverse image is a smooth complete
+intersection of ample hypersurfaces in projective space, hence is
+connected and simply connected by Lefschetz. Its free quotient is
+the required surface. This is the Godeaux--Serre construction.
+\end{proof}
+
+On each small ball of $Y$, the residual local system of
+Proposition~\ref{thm:obstruction} is constant, has a local lift, and
+satisfies every flag condition satisfied by the trivial system. Thus
+local harmonic admissibility plus a residual local-system cocycle
+cannot characterize the \emph{liftable} special fiber in all
+dimensions. A moduli problem allowing vertical objects could contain
+this point. It would have to distinguish these objects from
+specializations.
+
+\begin{proposition}\label{thm:curvelift}
+Let $C$ be a smooth projective complex curve of genus $g\ge1$.
+At every absolutely irreducible residue representation the integral
+framed $\GL_r$ representation scheme of $\pi_1(C)$ is smooth over
+the coefficient DVR. In particular a residue representation there
+lifts over any complete coefficient DVR with the given residue field
+and structural map. The resulting local system has a constant
+invariant norm in a flat frame on the universal cover.
+\end{proposition}
+\begin{proof}
+Use the map
+\[
+   F:\GL_r^{2g}\longrightarrow\SL_r,\qquad
+          (A_1,B_1,\ldots,A_g,B_g)\longmapsto\prod_{j=1}^g[A_j,B_j].
+\]
+The framed scheme is $F^{-1}(1)$. With right or left trivializations
+chosen consistently, the differential of $F$ at a representation is
+the final coboundary $\operatorname{End}(k^r)^{2g}\to
+\operatorname{End}(k^r)$ in cellular cochains for the usual polygonal
+decomposition of $C$, with adjoint local coefficients. Indeed a
+first-order change of each oriented edge transport contributes its
+infinitesimal change conjugated by the transport along the preceding
+boundary path, with the inverse-edge term of the opposite sign. This
+is both the product derivative and the cellular coboundary. The
+cokernel therefore has dimension $\dim H^2(C,\operatorname{End}\bar V)$.
+By Poincar\'e duality and the perfect trace pairing on matrices this
+equals $\dim H^0(C,\operatorname{End}\bar V)=1$. The determinant
+identity puts the image in the trace-zero subspace. They have the
+same dimension, including when $p$ divides $r$. As both group schemes
+in the display are smooth over the DVR, the relative Jacobian criterion
+makes $F$ smooth at the residue point. Its fiber over the identity
+section is smooth there. Formal smoothness lifts the specified matrices
+successively modulo powers of the uniformizer, and completeness
+produces a representation with values in $\GL_r(\OO)$. Its standard
+lattice is invariant. The constant map to the corresponding vertex
+is harmonic and has zero spectral differential.
+\end{proof}
+
+\subsection*{A global obstruction on a projective curve}
+
+The following example distinguishes a local question about stars from a
+global question about monodromy.  We give the edges of the Bruhat--Tits
+tree length one.
+
+\begin{proposition}\label{star:nonlinear-monodromy}
+Let $C$ be a smooth projective complex curve of genus at least three.
+There is a minimal action of $\pi_1(C)$ on the Bruhat--Tits tree $T$ of
+$\mathrm{PGL}_2(\mathbf Q_3)$ with the following properties.
+Every group element agrees near every point of $T$ with an element of
+$\mathrm{PGL}_2(\mathbf Q_3)$, and there is a surjective equivariant
+harmonic map $\widetilde C\to T$.  No isometry of $T$ conjugates the
+action into $\mathrm{PGL}_2(\mathbf Q_3)$.
+\end{proposition}
+
+\begin{proof}
+Put $L_0=\mathbf Z_3e_1+\mathbf Z_3e_2$ and $o=[L_0]$.  The matrices
+\[
+ A=\begin{pmatrix}1&0\\0&3\end{pmatrix},\qquad
+ P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad B=PAP^{-1}
+\]
+give two translations $A,B$ of length one. The four
+neighbors $A^{\pm1}o,B^{\pm1}o$ correspond, respectively, to the
+residue lines spanned by $e_1,e_2,e_1+e_2,e_1-e_2$.  The orbit map
+from the Cayley tree on the free generators $A,B$ is consequently a
+local bijection onto the four-valent tree $T$.  A reduced path maps to
+a reduced path and every path starting at $o$ lifts.  Hence the orbit
+map is an isomorphism.  The axes of $A$ and $B$ meet only at $o$.
+Every nonempty invariant subtree contains both axes and their translates,
+and these cover $T$.  In particular the action is minimal and fixes no end.
+
+Write $L_1=\mathbf Z_3e_1+3\mathbf Z_3e_2$, $w=[L_1]=Ao$ and
+$g=I+3E_{21}$.  This matrix fixes the edge $[o,w]$ pointwise.
+On $L_0/3L_0$ it induces the identity.  In the basis
+$(e_1,3e_2)$ of $L_1$ its reduction is
+$\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$,
+which fixes the backward direction at $w$ and permutes the other three.
+Cut $T$ at the midpoint of $[o,w]$.  Define $s$ to be the identity on
+the $o$ side and $g$ on the $w$ side.  These prescriptions fix the
+midpoint and give a tree automorphism.  It is locally projective linear,
+even at the midpoint where both formulas agree on an open segment.
+This property is stable under composition and inversion.  The
+automorphism $s$ is nontrivial and fixes every end of the $o$ side.
+An element of $\mathrm{PGL}_2(\mathbf Q_3)$ fixing three points of
+$\partial T=\mathbf P^1(\mathbf Q_3)$ is the identity.  Conjugation by
+a tree isometry preserves the number of fixed ends.  Thus no such
+conjugation takes $s$ into $\mathrm{PGL}_2(\mathbf Q_3)$.
+
+The usual surface presentation gives a surjection $\pi_1(C)\to F_3$
+by sending three of the $a$-generators to free generators and all
+remaining generators to $1$.  Send the free generators to $A,B,s$.
+For $D=A,B$ one has $d(x,Dx)=1+2d(x,\operatorname{Ax}(D))$.
+Since their four axis directions at $o$ exhaust its link, one of the
+two distances to the axes is $d(x,o)$.  Therefore the maximum
+generator displacement has bounded sublevel sets.  The equivariant
+existence theorem of Korevaar and Schoen gives a harmonic map
+$\widetilde C\to T$ (\emph{Global existence theorems for harmonic maps
+to non-locally compact spaces}, Theorem~2.1.3,
+\href{https://doi.org/10.4310/CAG.1997.v5.n2.a4}{Comm. Anal. Geom.
+\textbf{5} (1997), 333--387}).  Its image is connected and hence a
+subtree.  It is invariant, so minimality makes the map surjective.
+\end{proof}
+
+For any prescribed $R>0$ the example can be chosen so that every group
+element agrees on every ball of radius $R$ with a projective linear
+transformation.  In the proof replace $g$ by $g_N=I+3^NE_{21}$ for
+an integer $N>2R+3$.  Each vertex at distance at most $N$ from $o$ has
+a representative $M$ with $3^NL_0\subset M\subset L_0$, and $g_N$
+and its inverse preserve $M$.  A radius-$R$ ball meeting both halves
+lies inside the fixed ball of radius $N-1$ about $o$.  On the other
+balls the automorphism is given by a single one of its defining
+formulas.  It is still nontrivial, since it moves the vertex
+$[\mathbf Z_3e_1+3^{N+1}\mathbf Z_3e_2]$ on the $w$ side.
+Agreement on each ball of a fixed radius is preserved by composition
+and inversion.
+
+Thus harmonicity and projective linearity on balls of any fixed radius
+do not suffice to recognize the actions on trees which arise from
+linear monodromy.  The missing datum admits a simple description for
+a tree with a specified identification of its ends with
+$\mathbf P^1(\mathbf Q_3)$.  An automorphism is projective linear
+exactly when it preserves the $\mathbf Q_3$-valued cross ratio of every
+ordered quadruple of distinct ends.  Indeed, a unique projective
+transformation takes any fixed ordered triple to its images, and the
+cross ratio then determines the image of every fourth point.  Agreement
+on ends implies agreement on vertices, since every vertex is the center
+of a tripod of ends.  This criterion uses the full cross ratios of ends.
+There is also an equivalent test at all finite depths.  If a single
+tree automorphism $h$ agrees on $B_n(o)$ with some $h_n$ in
+$\mathrm{PGL}_2(\mathbf Q_3)$ for each positive integer $n$, all
+$h_n$ lie in a single coset of the compact group
+$\mathrm{PGL}_2(\mathbf Z_3)$.  A convergent subsequence has limit
+agreeing with $h$ on every vertex.  Hence $h$ itself is projective linear.
+
+\subsection*{A projective linearity test in every rank}
+Suppose one has retained an action of a group $\Gamma$ on the
+\emph{entire} reduced building of $\mathrm{PGL}_r(F)$ over a
+non-archimedean local field, with its apartments. Its spherical
+building at infinity is the incidence geometry of flags in $F^r$.
+When $r=2$ this gives the set of ends. Retaining the identification
+over $F$ puts a field-valued cross-ratio on quadruples of collinear
+distinct projective points.
+
+\begin{proposition}\label{thm:infinity}
+An apartment-preserving simplicial isometry of the reduced building is induced
+by a unique element of $\mathrm{PGL}_r(F)$ if and only if it preserves
+the dimensions of flags at infinity and all these $F$-valued
+cross-ratios. If every element of $\Gamma$ passes this test, the
+resulting action lifts to $\mathrm{GL}_r(F)$ precisely when its
+scalar obstruction in $H^2(\Gamma,F^\times)$ vanishes. The set of
+lifts of this fixed homomorphism, when nonempty, is a torsor for
+$\operatorname{Hom}(\Gamma,F^\times)$.
+\end{proposition}
+\begin{proof}
+Projective linear transformations preserve the stated data. Conversely,
+compose the boundary action with a projective transformation to fix a
+projective frame, taken to be $[e_1],\ldots,[e_r],[\sum e_i]$.
+Incidence gives a projective frame for the image since it detects
+general position. On each coordinate line $ij$, the third point
+$[e_i+e_j]$ is fixed. It is the intersection of that line with the
+span of $[\sum e_i]$ and the other coordinate points. The cross-ratio
+with the three fixed points determines every point on the line.
+For any $[x]$ with $(x_i,x_j)\ne(0,0)$, project from the span of the
+other coordinate points onto this line. Incidence identifies the result
+as $[x_ie_i+x_je_j]$. Thus all coordinate ratios, and consequently
+$[x]$ itself, are fixed. For $r=2$ the argument consists just of
+fixing a triple and taking its cross-ratios.
+
+An automorphism fixing the boundary fixes each frame apartment as a
+set. Indeed its opposite boundary chambers determine their common
+decomposition into lines and hence that apartment of split norms.
+For any vertex $o$ choose an integral basis in which it is standard.
+Intersect its apartment with those obtained by replacing $e_j$ with
+$e_j+e_i$, for all $i\ne j$. A diagonal norm of weights $h_i$ is
+split in the changed basis exactly when $h_i\ge h_j$. If $h_i<h_j$,
+the expression $e_j=(e_j+e_i)-e_i$ violates the splitting formula.
+If $h_i\ge h_j$, the basis change and its inverse preserve the
+diagonal norm. The intersection therefore consists of the single
+reduced norm $o$. Thus every vertex is fixed, hence so is every
+simplex pointwise. This also proves uniqueness.
+
+Finally choose matrices $A_\gamma$ representing the projective
+transformations. The scalars
+$A_\gamma A_\eta A_{\gamma\eta}^{-1}$ are a two-cocycle with trivial
+action on $F^\times$. Rescaling the matrices changes it by a
+coboundary. It can be made identically one exactly when the indicated
+class vanishes. Two multiplicative choices differ by a scalar character.
+\end{proof}
+For example, the projective classes of $\operatorname{diag}(1,-1)$
+and $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ commute,
+but their matrix commutator is $-I$ over a field of characteristic zero.
+Assign these two classes to the first pair in a surface presentation
+and the identity to the remaining generators. Every choice of matrix
+lifts has relator $-I$, even after extending the coefficient field.
+This gives a nonzero lifting obstruction on a projective curve.
+
+This criterion deals with a global valued-field datum. Constructing
+the corresponding global incidence and unit data from a logarithmic
+residue diagram is part of the specialization problem.
+
+\section{The norm on cohomology}\label{coh:section}
+Let $Y$ be a compact smooth manifold without boundary, $E$ a local
+system of finite-dimensional $K$-vector spaces, and $\nu$ a continuous
+field of additive norms on $E$. Here $K$ is complete and discretely
+valued, with $v(\pi)=1$. Continuity is taken in a flat frame for the
+metric
+\[
+ d(\nu,\mu)=\sup_{s\ne0}|\nu(s)-\mu(s)|.
+\]
+Harmonicity will play no part in this construction. For $a\in\mathbf R$
+let $\mathcal P^{>a}$ be the subsheaf of $E$ whose local flat sections
+$s$ satisfy $\nu_y(s_y)>a$ at every point of their domain. Its stalk at
+$y$ is the strict ball in $E_y$, by continuity. Put $H=H^i(Y,E)$ and
+\[
+ I^i(a)=\operatorname{im}\bigl(H^i(Y,\mathcal P^{>a})\longrightarrow H\bigr).
+\]
+
+\begin{theorem}\label{coh:norm}
+There is a unique additive norm $\alpha_i$ on $H$ with strict balls
+$I^i(a)$. Its closed ball of height $a$ is $\bigcap_{b<a} I^i(b)$.
+Both kinds of balls are full $\OO_K$-lattices. The norm is computed,
+uniformly on $H\setminus\{0\}$, by finite diagrams on triangulations
+of mesh tending to zero.
+\end{theorem}
+
+We describe the diagrams. Let $\mathcal T$ be a finite combinatorial
+triangulation of $Y$. Denote by $S_\sigma$ the closed star of a
+nonempty simplex $\sigma$. Flat sections on $S_\sigma$ are identified
+with any one of its fibers since $S_\sigma$ is contractible. Set
+\[
+ L_\sigma(a)=
+ \{s\in\Gamma(S_\sigma,E):\nu_z(s_z)\ge a
+                         \text{ for every }z\in|\sigma|\}.
+\]
+For a face $\tau\subset\sigma$, restriction from $S_\tau$ to
+$S_\sigma$ is an isomorphism on flat sections. Its inverse carries
+$L_\sigma(a)$ into $L_\tau(a)$. Give the open dual cell $D(\sigma)^\circ$
+in the barycentric subdivision the stalk $L_\sigma(a)$, with these
+maps as generizations. This defines a subsheaf $\mathcal L_{\mathcal T}(a)$
+of $E$. Indeed $D(\sigma)\subset S_\sigma$, and at a boundary cell the
+generization map is the inclusion under flat transport. Equivalently one
+takes the local flat sections whose values belong to the prescribed
+stalk at every point. Write
+\[
+ J^i_{\mathcal T}(a)=
+ \operatorname{im}\bigl(H^i(Y,\mathcal L_{\mathcal T}(a))\longrightarrow H\bigr),
+ \qquad
+ \alpha_{i,\mathcal T}(h)=\sup\{a:h\in J^i_{\mathcal T}(a)\}.
+\]
+In all these formulas the norm of zero is $+\infty$.
+
+\begin{lemma}\label{coh:finite}
+The complex $R\Gamma(Y,\mathcal L_{\mathcal T}(a))$ is the derived
+inverse limit of the finite diagram $\sigma\mapsto L_\sigma(a)$ with
+arrows from cofaces to faces. The modules $J^i_{\mathcal T}(a)$ are
+the closed balls of the additive norm $\alpha_{i,\mathcal T}$.
+\end{lemma}
+\begin{proof}
+Write $c\le d$ for dual cells ordered by the face relation and $L_c$
+for their assigned stalks. The complex computing this derived limit has
+in degree $j$ the product of $L_{c_j}$ over chains
+$c_0<\cdots<c_j$, with the usual alternating differential, using
+$L_{c_{j-1}}\to L_{c_j}$ for the last face. To obtain a sheaf
+resolution, put each such summand on $\overline{c_0}$ as a constant
+sheaf and push it forward by the closed inclusion. On the stalk at a
+point of $c$, only the chains with $c\le c_0$ remain. Prepending $c$
+contracts the augmented complex, with zero for a repeated vertex in the
+normalized complex. Each closed dual cell is a ball, so every summand
+is acyclic for global sections. This gives the claimed finite complex,
+compatibly with the inclusion into the analogous complex for $E$.
+
+Each $L_\sigma(a)$ lies between two homothetic coordinate lattices in
+a flat frame by compactness and continuity. It is a full lattice since
+$\OO_K$ is a discrete valuation ring. The finite complex becomes the
+complex for $E$ on inverting $\pi$. Thus $J^i_{\mathcal T}(a)$ is
+finitely generated and spans $H$. These lattices decrease with $a$, and
+translation by one multiplies them by $\pi$. Moreover
+$L_\sigma(a)=\bigcap_{b<a}L_\sigma(b)$. On a bounded interval there
+are only finitely many strict inclusions in this nested family, since
+the quotient of the two endpoint lattices has finite length. Thus for
+$b<a$ sufficiently close to $a$ the two diagrams at $a$ and $b$
+agree. The same holds for their cohomological images. Boundedness,
+periodicity, and this endpoint convention now show that
+$J^i_{\mathcal T}(a)=\{\alpha_{i,\mathcal T}\ge a\}$.
+The additive norm axioms follow from the module and scaling properties
+of the lattices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{coh:norm}]
+Let $\omega_{\mathcal T}$ be the maximum over $\sigma$ of the
+oscillation of $\nu$ on $S_\sigma$ in its flat trivialization, measured
+by $d$. For $\epsilon>\omega_{\mathcal T}$ there are inclusions of sheaves
+\[
+ \mathcal P^{>a+\epsilon}\ \subset\ \mathcal L_{\mathcal T}(a)\
+ \subset\ \mathcal P^{>a-\epsilon}.
+\]
+To see this on the stalk at $y\in D(\sigma)^\circ$, compare the height
+at $y$ with its values on $|\sigma|$ inside the same $S_\sigma$.
+Taking cohomological images gives
+\[
+ I^i(a+\epsilon)\ \subset\ J^i_{\mathcal T}(a)\
+ \subset\ I^i(a-\epsilon).
+\]
+Equivalently, $I^i(a)$ lies between $J^i_{\mathcal T}(a+\epsilon)$
+and $J^i_{\mathcal T}(a-\epsilon)$, so it too is a full lattice.
+Multiplication by $\pi$ identifies $I^i(a)$ with $I^i(a+1)$.
+The decreasing family therefore defines a finite additive norm on
+nonzero classes by $\alpha_i(h)=\sup\{a:h\in I^i(a)\}$.
+
+Stalkwise, $\mathcal P^{>a}=\varinjlim_{n}\mathcal P^{>a+1/n}$.
+On a compact Hausdorff space sheaf cohomology commutes with filtered
+colimits. Recall that sections on each compact subset commute with
+such colimits by finite closed shrinking of a local gluing cover.
+Consequently a filtered colimit of soft sheaves is soft. Applying a
+functorial flabby resolution before passing to the colimit gives the
+cohomology assertion, since compact Hausdorff spaces are paracompact.
+It follows that $I^i(a)=\bigcup_n I^i(a+1/n)=\{\alpha_i>a\}$.
+The asserted description of the closed ball follows, and it too is a
+full lattice by the same bounds.
+
+The inclusions give
+\[
+ \sup_{h\ne0}|\alpha_{i,\mathcal T}(h)-\alpha_i(h)|
+ \le\omega_{\mathcal T}
+\]
+when $H\ne0$, by letting $\epsilon$ decrease to $\omega_{\mathcal T}$.
+Fix a Riemannian distance on $Y$. Each star has diameter at most twice
+the mesh. A finite cover by relatively compact flat charts and uniform
+continuity there imply that $\omega_{\mathcal T}$ tends to zero with
+the mesh. Thus the resulting norm is independent of triangulation.
+\end{proof}
+
+Over a discrete valuation ring the closed balls of $\alpha_i$ give a
+split norm. Indeed their images between a lattice $\Lambda=\{\alpha_i
+\ge0\}$ and $\pi\Lambda=\{\alpha_i\ge1\}$ form a finite flag.
+Lift a residue basis adapted to the flag at the largest heights of its
+members. The lifts form a basis of $\Lambda$, and reduction in each
+successive quotient gives
+$\alpha_i(\sum c_j e_j)=\min_j(v(c_j)+\alpha_i(e_j))$.
+The closed filtration therefore gives a vector bundle on $X_K$ by
+the norm Rees construction. For a flat global section the formula in
+degree zero specializes to $\alpha_0(s)=\min_{y\in Y}\nu_y(s_y)$.
+
+\begin{corollary}\label{coh:extension}
+For a finite extension $K'/K$ of non-archimedean local fields, the norm
+of Theorem~\ref{coh:norm} commutes with extension of scalars on the
+coefficient local system and its given metric. Both valuations are
+normalized by $v(\pi)=1$ for the original uniformizer.
+\end{corollary}
+\begin{proof}
+Choose an orthogonal $K$-basis $(u_j)$ of $K'$. For example, multiply
+unit lifts of a residue-field basis by the powers of a uniformizer of
+$K'$ from zero through the ramification index minus one. Distinct powers
+have different heights modulo $\mathbf Z$, and at each fixed power
+the residues of the unit lifts are independent. The degree formula
+$[K':K]=ef$ gives the required basis. Write $d_j=v(u_j)$.
+For any fiber norm on $E_y$, evaluate in a splitting basis to get
+\[
+ \nu'_y\Bigl(\sum_j u_j x_j\Bigr)
+          =\min_j\{d_j+\nu_y(x_j)\},\qquad x_j\in E_y .
+\]
+Indeed one first takes the minimum in the orthogonal coefficient
+basis and then in the fiber basis. Thus as sheaves of $\OO_K$-modules
+the strict cut of the extended metric at $a$ is
+$\bigoplus_j u_j\mathcal P^{>a-d_j}$. Taking cohomology and its image
+in $H^i(Y,E)\otimes_K K'$ respects this finite direct sum. The same
+minimum formula with $\alpha_i$ in place of $\nu_y$ follows by the
+strict-ball description of Theorem~\ref{coh:norm}. It is precisely the
+scalar-extended norm.
+\end{proof}
+
+\section{The remaining comparison}\label{sec:remaining}
+There are two ways to specify a boundary object in the preceding
+calculations. The signed character on a smooth marked spectral chart
+is defined on the log stratum itself, even if the test has empty generic
+fiber. At a singular value a proposed replacement is a diagram of
+residue spaces of a periodic filtration. For an actual discrete valued
+lift with $v(\pi)=1$ the diagram is obtained from
+\[
+ P_y(a)=\{v:\nu_y(v)>a\},\qquad P_y(a+1)=\pi P_y(a).
+\]
+For fixed $a$ take locally flat sections satisfying the strict cut
+near $(y,a)$ in $Y\times\mathbf R$. Continuity makes the stalk there
+the indicated strict ball. As sheaves for fixed heights one can also
+restrict from the product. For $a<b\leq a+1$, maps from height $b$ to
+height $a$ are inclusions on these stalks. Their quotients are killed
+by $\pi$. For $a<b<c\le a+1$ the three quotients form the usual
+short exact sequence. One retains these maps, their translations,
+and the marked closed balls at a point, recoverable as intersections
+of strict balls at smaller heights. At a single isolated jump the
+quotient across it is a residue space of its multiplicity. Over a
+nondiscrete field the individual leading spaces are
+$\{\nu_y\ge a\}/\{\nu_y>a\}$, with scalar action by the graded
+residue field. Quotients of a whole interval need not be vector spaces
+over the residue field in that case.
+
+There is an endpoint issue with scalar extension. Write the norm
+algebra also in the periodic presentation
+$A=\bigoplus_{a\in\mathbf R}\pi^{\lceil a\rceil}\OO_K T^a$.
+This is the Rees algebra with the degree-one unit $\pi T$ before
+quotienting by the full weight group. The closed cuts of the standard
+norm line give $A$. Its strict cuts give the homogeneous ideal
+$I=\bigoplus_a\{c:v(c)>a\}T^a$. It satisfies $I^2=I$. For a
+homogeneous term of positive slack $v(c)-a$, choose
+$0<e<v(c)-a$ and write it as $T^{-e}(cT^{a+e})$, both factors
+in $I$. Thus $I\otimes_A(A/I)=0$. Simply reducing the strict
+Rees module would destroy even a constant line. The residue maps
+above are obtained by comparing cuts or by reducing a closed
+lattice. The construction of the norm on cohomology uses the
+closed cuts of the resulting cohomology norm for its Rees bundle.
+
+\subsection*{A candidate on logarithmic tests}
+There is an explicit extension of the character side to tests $S\to X_K$
+which meet both fibers. Fix the marked groups $H^\circ\to H$ and the
+open set $W$ of Section~\ref{spec:periods}. Take homomorphisms
+$H^\circ\to U_\pi(S)$ with the stated meridian signs. At each geometric
+point over $\pi=0$ require that the characteristic homomorphism
+evaluated at every normalized valuation have image in $W$ as a real
+period vector. Here one uses the stalk of the characteristic, even
+when it is not constant on $S$. This is a sheaf for strict \'etale
+covers. The unit bounds are local, and a morphism of tests carries the
+characteristic to the new characteristic and restricts each normalized
+valuation back to the old one. These observations prove functoriality
+and descent. On the generic base the functor gives the ordinary signed
+character torus. On the strict boundary strata with nonempty normalized cone considered
+in Section~\ref{spec:characters}, its evaluation is exactly
+Theorem~\ref{spec:centralcharacter}. The period condition is vacuous at
+a stalk with empty normalized cone. A purely
+generic log test sees the entire torus. Imposing the period bounds on
+an analytic generic fiber uses a valued or formal model of that test.
+
+The proposed Betti comparison is to identify the resulting analytic
+period charts with charts of the Betti space by relative
+nonabelianization. On the singular locus our candidate local objects
+are periodic diagrams of cuts with the exact sequences above and with
+germs in the residue flag cones. Their admissibility must include
+global transport. The examples in Sections~\ref{family:section}
+and~\ref{sec:obstruction} give conditions on that transport and on
+the integral equations it satisfies.
+
+\subsection*{The relative nonabelianization problem}
+Use a marking, a rational compact box in the real period coordinates
+of Proposition~\ref{spec:localcoordinates}, and a reference signed
+character. After a finite coefficient extension realizing its rational
+endpoints as valuations, the corresponding analytic test for the
+based spectral characters is a polyannulus in a torus, with coordinates
+the holonomies of a basis of $H$. One must construct there a relative
+rank-$r$ Betti local system (with descent if a frame is only local)
+whose evaluated harmonic spectra are the inverse period map.
+In frames this requires invertible analytic matrices satisfying the
+surface relator. A comparison of the moduli functors also requires
+compatibility of these local systems and their integral lattices with
+changes of marking, overlaps, and valued extensions, together with
+a local inverse on the claimed locus. A bijection on isomorphism
+classes over each discretely valued field alone supplies none of
+the analytic transition morphisms. For a prescribed finite consistent
+spectral network, the path transport formula in \cite{Project} gives
+a morphism on the decorated character locus by matrix multiplication
+and addition of detour terms. The additional issue is its compatibility
+with the harmonic norms for moving spectral curves and with forgetting
+the decorations. The fixed-field signed-line
+calculation in the project manuscript \cite{Project} motivates this
+comparison. In the reverse direction, the local analytic period-unit
+calculation in \cite{Units} applies at absolutely irreducible framed
+points with generically reduced spectrum, under the hypotheses there.
+On a marked smooth chart one may choose representatives for a basis of
+$H$ in the ordinary locus. Normalize $v=-\log|\cdot|$ by the choice of absolute value,
+invert the period units if needed, choose a section $H\to H^\circ$ of the homology surjection, and shrink to a common
+neighborhood for the finitely many units. Together with the meridian signs these define an
+analytic spectral character with the prescribed valuations in the
+corresponding normalization of the spectral forms. Two such choices
+differ by a character in units of absolute value one throughout the
+neighborhood. The residues of these units still matter in the torsor
+of Theorem~\ref{spec:centralcharacter}. Theorems~\ref{spec:schottkytheorem} and~\ref{thm:allr}
+verify actual families in particular directions without assuming
+that comparison.
+
+At a general singular value, one would additionally need an intrinsic
+class of relative residue diagrams, descent under refinement, and
+a lifting or specialization theorem for the identified flat part.
+Propositions~\ref{resgerms:product} and~\ref{star:criterion}--\ref{star:higher} give such local
+tests for the stated disk models. Proposition~\ref{star:nonlinear-monodromy}
+shows that even a uniform finite bound on the depth of linearity tests
+for tree monodromy is insufficient on a curve. On a full marked
+building the additional field-valued test is
+Proposition~\ref{thm:infinity}. Proposition~\ref{family:subdivision}
+exhibits the effect of refining the \emph{parameter} as well as the
+source. Proposition~\ref{thm:obstruction} rules out a criterion based
+only on local flag incidence in general. A canonical stack over
+$X_K$ with these comparison properties, including formation of a cohomology
+bundle in families and its base change, remains to be constructed.
+
+\begin{thebibliography}{99}
+\bibitem{BH} D. Baraglia and Z. Huang,
+\href{https://arxiv.org/abs/1707.04975}{Special K\"ahler geometry of the
+Hitchin system and topological recursion}.
+\bibitem{BDM} C. Breiner, B. Dees and C. Mese,
+\href{https://arxiv.org/abs/2408.02783}{Harmonic maps into Euclidean
+buildings and non-Archimedean superrigidity}.
+\bibitem{CH} J. Chen and S. He,
+\href{https://arxiv.org/abs/2511.03469}{On the non-Archimedean Hitchin
+map for $\mathrm{SL}_2(F)$}.
+\bibitem{DDW} G. Daskalopoulos, S. Dostoglou and R. Wentworth,
+\href{https://arxiv.org/abs/math/9810033}{Character varieties and harmonic
+maps to $\mathbf R$-trees}.
+\bibitem{DM} Y. Deng and C. Mese,
+\href{https://arxiv.org/abs/2410.07871}{Existence and unicity of
+pluriharmonic maps to Euclidean buildings and applications}.
+\bibitem{GS} M. Gromov and R. Schoen,
+\href{https://doi.org/10.1007/BF02699433}{Harmonic maps into singular
+spaces and $p$-adic superrigidity for lattices in groups of rank one}.
+\bibitem{Hitchin} N. Hitchin,
+\href{https://arxiv.org/abs/math/9901069}{The moduli space of complex
+Lagrangian submanifolds}.
+\bibitem{KS} N. Korevaar and R. Schoen,
+\href{https://doi.org/10.4310/CAG.1993.v1.n4.a4}{Sobolev spaces and
+harmonic maps for metric space targets}.
+\bibitem{LMTV} H. Lavenant, L. Monsaingeon, L. Tamanini and D. Vorotnikov,
+\href{https://arxiv.org/abs/2107.09589}{Convex functions defined on
+metric spaces are pulled back to subharmonic ones by harmonic maps}.
+\bibitem{MW} S. Molcho and J. Wise,
+\href{https://arxiv.org/abs/1807.11364}{The logarithmic Picard group
+and its tropicalization}, \S\S2.1.3 and 2.2.7.
+\bibitem{Nodal} Project note, \emph{Three constructions at a singular
+spectral curve}, Theorem~1.
+
+\bibitem{Project} Project manuscript, \emph{Abelianization and
+nonabelianization over a non-archimedean local field},
+sections on norm lattices and simply ramified harmonic fibers.
+\bibitem{Units} Project note, \emph{Analytic units and balancing for persistent
+periods of building spectra}, Theorem~1.
+\bibitem{Zie} P. Ziegler,
+\href{https://arxiv.org/abs/2203.17073}{Normed fiber functors}.
+\end{thebibliography}
+\end{document}

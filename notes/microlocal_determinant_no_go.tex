@@ -1,0 +1,325 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{Three obstructions to direct microlocal determinant constructions}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This note records failures of three specific operations: ordinary
+pullback to a surface cycle in the spectral variety, the stalkwise
+determinant of the lattice sheaf, and a stabilized superdeterminant
+depending only on finite residue-field quotients.  The determinant
+failure occurs for an actual globally harmonic lattice sheaf on a
+projective surface with smooth reduced spectrum.
+None of these statements is a counterexample to ramification parity,
+or a proof that every conceivable index or projective-bundle
+comparison must fail.
+
+Put $\OO=\Z_2$.  Additive norms use the convention
+\[
+ \nu_x(cv)=v_2(c)+\nu_x(v),\qquad
+ L_x(t)=\{v:\nu_x(v)>t\},\qquad L_x(t+1)=2L_x(t).
+\]
+In an apartment with weights $a_i(x)$, the spectral convention is
+$\lambda_i=2\partial a_i$, so that
+$\operatorname{Re}\lambda_i=da_i$.
+
+\section{Pullback to a cycle need not have smooth microsupport}
+
+Suppose $\cP$ is the periodic lattice sheaf on
+$X_{\R}\times\R/\Z$, and its nonzero microsupport is the positive
+lift of a smooth finite spectral variety $S$.
+For a smooth map $f:\Sigma\to S$ from an oriented real surface, put
+\[
+ g=\pi\circ f,\qquad
+ G=(g,\mathrm{id}):\Sigma\times\R/\Z
+                  \longrightarrow X_{\R}\times\R/\Z.
+\]
+The inverse-image operation itself is noncharacteristic.  Indeed
+\[
+ dG^T(\xi,\tau)=(dg^T\xi,\tau),
+\]
+so a nonzero covector with $\tau>0$ cannot pull back to zero.
+This does not imply that the image of the original microsupport
+under this cotangent correspondence is smooth or has distinct
+branches.
+
+\begin{proposition}\label{prop:cycle}
+Already at a simple fold, pulling back along a normal disk in $S$
+produces two smooth Legendrian branches which meet tangentially.
+Thus this operation does not turn the selected spectral sheet into
+an isolated clean microlocal component on the disk.
+\end{proposition}
+
+\begin{proof}
+Use the local smooth Lagrangian fold
+\[
+ \pi(u,v)=(z=u^2,v),\qquad \ell=u\,dz,
+ \qquad \pi^*\ell=2u^2du=d(2u^3/3).
+\]
+The ramification curve is $u=0$.  Restrict to the normal disk
+$f(u)=(u,v_0)$ in $S$.  The two pulled-back phases and covectors are
+\[
+ h_\pm(u)=\operatorname{Re}(\pm2u^3/3),\qquad dh_\pm.
+\]
+Consequently the two pulled-back positive Legendrian branches are
+the first-jet graphs $j^1h_+$ and $j^1h_-$, with the convention
+that the positive conormal to a phase graph is
+$dt-dh_\pm$.  At $u=0$ their values, differentials, and Hessians
+agree.  They are distinct away from $u=0$, but have the same
+tangent space there.  Their union is not smooth.
+
+For the usual local harmonic fold model both branches have nonzero
+generic $\F_2$ microstalk, so they are actually present in the pulled
+microsupport, not merely allowed by its upper bound.  The model is
+also obtained by the cubic generating-family construction, the
+rank-two instance of \cite{Cusp}.
+\end{proof}
+
+A transverse intersection of a surface cycle with ramification can
+have this normal-disk local model.  Thus restricting to arbitrary
+integral two-cycles cannot be followed by a blanket appeal to a
+theorem for smooth curve spectra.  The abstract pullback of the
+microlocal category and its sign obstruction along $f$ still makes
+sense; Proposition~\ref{prop:cycle} concerns the different operation
+of ordinarily pulling back $\cP$ and then trying to select one clean
+component of its microsupport.  It does not identify these two
+operations at the tangential collision.
+
+\section{An actual global harmonic example}
+
+Let
+\[
+ E=\C/(\Z+i\Z),\qquad X=E\times E,
+\]
+and use coordinates $(z_1,z_2)$ on its universal cover.
+For a deck transformation
+\[
+ \gamma:(z_1,z_2)\longmapsto
+ (z_1+m_1+in_1,z_2+m_2+in_2)
+\]
+define
+\[
+ \rho(\gamma)=
+ \begin{pmatrix}2^{-m_1}&0\\0&2^{m_1}\end{pmatrix}
+ \in\mathrm{SL}_2(\Q_2).
+\]
+On $V=\Q_2e_1\oplus\Q_2e_2$, put $s=\operatorname{Re}z_1$ and
+\[
+ \nu_z(c_1e_1+c_2e_2)
+       =\min\{v_2(c_1)+s,\ v_2(c_2)-s\}.
+\]
+The signs in the representation are essential.  Direct substitution
+gives the equivariance identity
+\[
+ \nu_{\gamma z}(\rho(\gamma)v)=\nu_z(v).
+\]
+The norm map lies in a single building apartment and has
+pluriharmonic weights $(s,-s)$.  It is a genuine equivariant
+pluriharmonic map.  Its full spectral surface is the disjoint union
+of the graphs of $dz_1$ and $-dz_1$.  These graphs are smooth and
+disjoint everywhere, and the spectral projection is etale.  In
+particular $R=0$ in this example.
+
+The strict-lattice sheaf on the universal cover is
+\begin{equation}\label{eq:globalP}
+ L_z(t)=2^{\lfloor t-s\rfloor+1}\OO e_1
+             \oplus2^{\lfloor t+s\rfloor+1}\OO e_2.
+\end{equation}
+It descends by
+\[
+ (z,t,v)\sim(\gamma z,t+n,2^n\rho(\gamma)v),\qquad n\in\Z.
+\]
+Its ordinary stalks are free of rank two and its rationalization is
+the corresponding flat local system.  Its nonzero microsupport has
+only the two positive conormals to the fronts $t=s$ and $t=-s$,
+modulo the period.
+
+\section{The stalkwise determinant creates extra microsupport}
+
+Near $s=t=0$, set
+\[
+ x=t-s,\qquad y=t+s.
+\]
+These are independent real coordinates; the other real coordinates
+are spectators.  Define a rank-one subsheaf $I_x$ of the constant
+sheaf $\OO$ by the stalks
+\[
+ (I_x)_p=\begin{cases}
+ \OO,&x(p)<0,\\
+ 2\OO,&x(p)\ge0.
+ \end{cases}
+\]
+The generization from a point of the front toward $x<0$ is
+$2\OO\hookrightarrow\OO$, and that toward $x>0$ is an isomorphism.
+Define $I_y$ similarly.  Equation~\eqref{eq:globalP} gives
+\[
+ \cP=I_x\oplus I_y,
+ \qquad
+ D:=\bigwedge^2_{\OO}\cP=I_x\otimes_{\OO}I_y.
+\]
+The tensor product here is also the derived tensor product, since
+the ordinary stalks of each factor are flat over $\OO$.
+The determinant lattice has values
+\[
+ \begin{array}{c|cc}
+       &y<0&y\ge0\\\hline
+ x<0   &\OO&2\OO\\
+ x\ge0 &2\OO&4\OO
+ \end{array}
+\]
+with the evident inclusion generizations.
+
+\begin{proposition}\label{prop:det}
+The covector $d(x+y)=2dt$ belongs to $\SS(D)$ at the origin,
+although it does not belong to $\SS(\cP)$ there.  The local Morse
+complex for this covector has
+\[
+ H^1\simeq\F_2,
+ \qquad H^2\simeq\F_2,
+\]
+and no other cohomology.
+\end{proposition}
+
+\begin{proof}
+In a sufficiently small ball take the open half-ball
+$H=\{x+y<0\}$.  Cover it by
+\[
+ U_x=H\cap\{x<0\},\qquad U_y=H\cap\{y<0\}.
+\]
+On $U_x$ the first factor is constant and the second crosses its
+single front, so $R\Gamma(U_x,D)=2\OO$ in degree zero.
+Similarly $R\Gamma(U_y,D)=2\OO$.
+Their intersection lies in the negative-negative quadrant and has
+sections $\OO$, with no higher cohomology.  These assertions also
+follow from
+$0\to2\OO\to I_y\to j_!\F_2\to0$ and the contractibility of the
+corresponding half-spaces.
+
+The Cech complex for $H$ is consequently
+\[
+ [\,2\OO\oplus2\OO\xrightarrow{(a,b)\mapsto a-b}\OO\,].
+\]
+The stalk of $D$ at the origin is $4\OO$.  The local-cohomology
+triangle for $\{x+y\ge0\}$ therefore represents its Morse complex
+by
+\begin{equation}\label{eq:morse}
+ \left[\,
+ 4\OO\xrightarrow{a\mapsto(a,a)}
+ 2\OO\oplus2\OO\xrightarrow{(a,b)\mapsto a-b}\OO
+ \,\right]
+\end{equation}
+in cohomological degrees $0,1,2$.
+Its first differential is injective.  The next kernel is the
+diagonal $2\OO$, giving $H^1=2\OO/4\OO$; the final cokernel is
+$\OO/2\OO$.  Both are $\F_2$.
+
+Nonvanishing of this Morse complex puts $d(x+y)$ in $\SS(D)$.
+By contrast $\SS(\cP)$ is the union of the positive $dx$ and $dy$
+conormals.  Neither is proportional to $dx+dy$.
+\end{proof}
+
+The added covector has zero normalized spatial component.  The
+original spectral covectors are $\pm dz_1$, so this extra direction
+is genuinely absent from the smooth full spectrum.  The determinant
+operation fails to preserve clean spectral microsupport even before
+any ramification is introduced.
+
+\begin{remark}[Determinant lattice versus determinant norm]
+The sheaf $D=\bigwedge^2\cP$ uses the lattices
+$\det L_z(t)$.  They satisfy $\det L_z(t+1)=4\det L_z(t)$.
+They are not the strict lattices of the induced determinant norm.
+The latter has weight $s+(-s)=0$:
+\[
+ \nu_{\det}(c\,e_1\wedge e_2)=v_2(c),\qquad
+ L_{\det\nu}(t)=2^{\lfloor t\rfloor+1}\OO(e_1\wedge e_2).
+\]
+It is constant as a norm map on $X$ and has only the zero spectral
+one-form.  Thus the determinant norm forgets the two original
+sheets, whereas the determinant lattice sheaf creates additional
+microsupport.  These are different failures of different operations.
+\end{remark}
+
+\section{A finite-quotient superdeterminant obstruction}
+
+\begin{proposition}\label{prop:superdet}
+Let $\mathcal V$ be the groupoid of finite-dimensional
+$\F_2$-vector spaces, with direct sum as symmetric monoidal
+operation.  There is no strong symmetric-monoidal functor from
+$\mathcal V$ to complex superlines under tensor product which
+sends the one-dimensional vector space to an odd superline.
+\end{proposition}
+
+\begin{proof}
+Suppose such a functor $D$ exists.  Its action on automorphisms of
+$\F_2^3$ is a character
+\[
+ \chi:\mathrm{GL}_3(\F_2)\longrightarrow\C^*.
+\]
+For distinct indices $i,j,k$, let $T_{ij}=1+E_{ij}$.  Direct
+multiplication gives
+\[
+ T_{ij}=[T_{ik},T_{kj}],
+\]
+so $\chi(T_{ij})=1$.
+Over $\F_2$ the transposition of the first two coordinates is
+\[
+ S_{12}=T_{12}T_{21}T_{12}.
+\]
+It must therefore act as $+1$ on $D(\F_2^3)$.
+But symmetric monoidality identifies this action with the exchange
+of the first two factors in
+$D(\F_2)\otimes D(\F_2)\otimes D(\F_2)$.
+Exchanging two odd superlines acts as $-1$, a contradiction.
+\end{proof}
+
+In particular, finite graded quotients cannot by themselves support
+a stabilized complex superdeterminant that assigns the usual odd
+Morse parity to a length-one quotient and respects direct sums and
+their symmetries.  Assigning even parity avoids the contradiction
+but loses precisely that sign.  This is not a no-go theorem for
+all constructions using the full $\Z_2$-lattice data: an integral
+swap matrix has determinant $-1$, and the displayed characteristic-
+two matrix relations do not hold for its indicated integral lifts.
+
+\section{The remaining comparison problem}
+
+All three propositions concern explicit operations, not the
+existential statement
+\[
+ [R]\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+The global example above has $R=0$.  A successful proof by an
+index or projective-lifting comparison would need to handle the
+colliding branches on surface pullbacks and retain more information
+than either ordinary determinants or finite graded quotients.
+This note supplies no such comparison and asserts no counterexample
+to numerical parity.
+
+\begin{thebibliography}{9}
+\bibitem{Cusp} Companion note,
+\emph{A local ordinary cusp in the $\mathrm{SL}_3(\Q_2)$ building},
+\path{local_cusp_building_model.tex}.
+\bibitem{KS}
+M. Kashiwara and P. Schapira,
+\emph{Sheaves on manifolds}, Grundlehren der mathematischen
+Wissenschaften \textbf{292}, Springer, 1990.
+\end{thebibliography}
+\end{document}

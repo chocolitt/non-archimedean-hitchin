@@ -1,0 +1,1287 @@
+Clarify harmonic maps to buildings
+==================================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-10-31 13:30 EDT ──
+
+In what generality to Gromov-Schoen's theory of harmonic maps to buildings work? E.g. if X is a Riemann surface and V is a K-local system on X with K a general valued field, can one construct a harmonic map to some building from this data?
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 13:30 EDT ──
+
+I’ll check which hypotheses are needed on the valued field, the representation, and the surface, and distinguish the original Gromov–Schoen theorem from later extensions.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 13:31 EDT ──
+
+The later theory allows non-discrete valuations and buildings that are not locally compact. The points that still need care are completeness of the target, hypotheses preventing minimizing maps from escaping to infinity, and energy at punctures when the surface is noncompact.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 13:33 EDT ──
+
+For a compact surface, the useful existence theorem says that an action on a complete Euclidean building admits an equivariant harmonic map if it fixes no point at infinity. Reductivity matters: already over \(\mathbb Q_p\), upper triangular surface-group representations can fail to admit one. For general real-valued fields, spherical completeness is a separate issue from ordinary completeness.
+
+
+── ASSISTANT   ·   2026-10-31 13:34 EDT ──
+
+**Yes, well beyond locally compact fields—but not for an arbitrary local system without further hypotheses.** The main distinctions are the valuation’s rank, completeness of the target, and reductivity of the monodromy.
+
+Write the local system as
+\[
+\rho:\pi_1(X)\longrightarrow \mathrm{GL}_n(K).
+\]
+The map one seeks is a **\(\rho\)-equivariant harmonic map from \(\widetilde X\)**, rather than a map from \(X\) itself.
+
+A useful general existence theorem is:
+
+> Let \(M\) be a compact Riemannian manifold and \(B\) a complete, finite-dimensional Euclidean building, without any local compactness assumption. If an isometric action of \(\pi_1(M)\) on \(B\) fixes no point of \(\partial_\infty B\), then there exists an equivariant energy-minimizing harmonic map \(\widetilde M\to B\).
+
+This follows from Korevaar–Schoen’s theory for finite-rank CAT(0) targets; a convenient statement is [Theorem 7.5 and the preceding discussion in Breiner–Dees–Mese](https://arxiv.org/html/2408.02783v2#S7.SS2). Thus existence is not specific to surfaces or even Kähler manifolds.
+
+For your example, suppose first that \(K\) has a **real-valued non-Archimedean valuation**
+\[
+v:K^\times\longrightarrow\mathbb R.
+\]
+There is a natural affine building \(B(\mathrm{PGL}_n,K)\), described using homothety classes of splittable ultrametric norms on \(K^n\). To retain the determinant character, use the enlarged building for \(\mathrm{GL}_n\), which has an additional real factor. See [Rémy–Thuillier–Werner, §1.2](https://bremy.perso.math.cnrs.fr/BerkoParis_final.pdf).
+
+Here are concrete conclusions for **compact \(X\)**:
+
+- If \(K\) is complete and discretely valued, an irreducible \(\rho\) has no fixed point at infinity in its projective building, so the theorem applies. Semisimple representations are handled by decomposing into irreducible summands and treating their scalar factors separately. **The residue field can be infinite:** for example, \(K=\mathbb C((t))\) is allowed.
+- Non-discrete real valuations are also allowed, but the usual norm building need not be metrically complete. For complete \(K\), spherical completeness is the relevant stronger condition; ordinary completeness alone does not suffice. Passing to a spherically complete valued extension supplies a complete building. See [Martin–Schillewaert–Steinke–Struyve](https://arxiv.org/abs/1108.0845).
+- Consequently, **a geometrically semisimple local system over any real-valued non-Archimedean field admits such a map after a suitable valued scalar extension**. This is a deduction from the existence theorem: split into absolutely irreducible summands, apply the theorem to each projective building, and supply the scalar components by harmonic real-valued functions with prescribed periods. In characteristic zero, semisimplicity already implies geometric semisimplicity. This statement does not assert descent of the map to the original \(K\)-building.
+
+There is also a modern extension of the *regularity* part of Gromov–Schoen. Their original treatment used locally finite simplicial targets. [Breiner–Dees–Mese, Theorem 1.1](https://arxiv.org/html/2408.02783v2#S1), extends the codimension-two singular-set theorem to complete Euclidean buildings that need not be locally finite, including non-simplicial ones. Thus the extension covers substantially more than weak existence.
+
+Two limitations are worth keeping explicit.
+
+**An arbitrary representation can fail to admit a harmonic map, already over \(\mathbb Q_p\).** For example, a closed surface group of genus at least two surjects onto \(F_2\); send its free generators to
+\[
+A=\begin{pmatrix}p&0\\0&p^{-1}\end{pmatrix},
+\qquad
+U=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Their action on the Bruhat–Tits tree fixes one end, has no global fixed point, and preserves no line. Such an action admits no equivariant harmonic map from the universal cover of a compact surface: the tree criterion requires a nontrivial minimal action fixing an end to preserve a line. See [Daskalopoulos–Wentworth, Theorem 3.6](https://math.umd.edu/~raw/papers/teich.pdf). Reductivity is a sufficient hypothesis; it is not necessary, since some nonsemisimple representations have bounded image and hence constant equivariant maps.
+
+**“General valued field” can mean something outside this metric theory.** A valuation in an arbitrary ordered abelian group produces a \(\Lambda\)-building, rather than an ordinary real metric building. The usual Dirichlet energy and harmonic-map theory do not apply directly. One needs additional choices, such as a real-valued coarsening when available.
+
+Finally, if \(X\) is **noncompact**, finite energy is an additional issue. At a puncture, peripheral monodromy of positive translation length forces infinite energy, by the angular-energy lower bound proportional to \(\int dr/r\). Elliptic peripheral monodromy allows finite-energy comparison maps. There are also existence results allowing controlled infinite energy; for quasi-projective domains and non-Archimedean local fields, see [Deng–Mese, Theorem A](https://ydeng.perso.math.cnrs.fr/harmonic2.pdf).
+
+
+── USER  2   ·   2026-10-31 13:38 EDT ──
+
+Can you give me an overview of the spherical completion of C_p? What is its value group?
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 13:38 EDT ──
+
+I’ll check the value group and the uniqueness question, since “spherical completion” is stronger than ordinary metric completion.
+
+
+── ASSISTANT   ·   2026-10-31 13:39 EDT ──
+
+**Its value group is still \(\mathbb Q\)**, with the normalization \(v(p)=1\). If \(L=\mathbb C_p^{\mathrm{sc}}\) denotes a spherical completion, then
+\[
+v(L^\times)=\mathbb Q,\qquad
+|L^\times|=p^{\mathbb Q},\qquad
+\widetilde L=\overline{\mathbb F}_p.
+\]
+Indeed, \(L/\mathbb C_p\) is an **immediate extension**, meaning that both the value group and residue field are preserved. [Poonen, §7](https://math.mit.edu/~poonen/papers/amsval.pdf)
+
+The distinction from ordinary completeness concerns nested closed balls. Metric completeness guarantees an intersection when their radii tend to zero. **Spherical completeness guarantees an intersection for every nested family of nonempty closed balls**, including families whose radii approach a positive limit. Such families can have empty intersection in \(\mathbb C_p\). A spherical completion supplies points in these missing intersections, and does so for nested families in the enlarged field as well. Since \(\mathbb C_p\) is already metrically complete, it is a closed proper subfield of \(L\). [Conrad’s notes, §11.3](https://math.stanford.edu/~conrad/Perfseminar/Notes/L11.pdf)
+
+Equivalently, \(L\) is a **maximal immediate extension**: it admits no further proper immediate extension. For \(\mathbb C_p\), this extension is algebraically closed and unique up to a **nonunique valued-field isomorphism over \(\mathbb C_p\)**. Thus “the spherical completion” specifies an isomorphism class, rather than a canonical construction with unique comparison maps. [Conrad, Theorem 11.3.2 and Remark 11.3.5](https://math.stanford.edu/~conrad/Perfseminar/Notes/L11.pdf)
+
+There is a useful explicit model using **Hahn–Witt series**. Its elements have unique formal expansions
+\[
+x=\sum_{q\in S}[a_q]\,p^q,
+\]
+where \(S\subset\mathbb Q\) is well ordered and \([a_q]\) are Teichmüller representatives from \(\overline{\mathbb F}_p\). For nonzero \(x\),
+\[
+v(x)=\min\{q:a_q\ne0\}.
+\]
+These are formal generalized series: their exponents may accumulate at a finite real number, so they need not converge as ordinary \(p\)-adic sums. Arithmetic incorporates mixed-characteristic carrying. The field is large:
+\[
+\operatorname{trdeg}_{\mathbb C_p}L=2^{\aleph_0}.
+\]
+[Poonen, §§4–7](https://math.mit.edu/~poonen/papers/amsval.pdf)
+
+The series model also explains how spherical completeness is compatible with value group \(\mathbb Q\): rational exponents may accumulate at an irrational number, while the valuation of each nonzero series remains its **least rational exponent**. In the building discussion, passing to \(L\) supplies the needed completeness while preserving the valuation group.
+
+
+── USER  3   ·   2026-10-31 13:40 EDT ──
+
+Is there a natural further extension with value group \mathbb{R}?
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 13:40 EDT ──
+
+I’ll check the Hahn–Witt construction with real exponents, including whether it gives a canonical extension.
+
+
+── ASSISTANT   ·   2026-10-31 13:41 EDT ──
+
+**Yes. The Hahn–Witt construction works with exponent group \(\mathbb R\).** Write \(L_\Gamma\) for Poonen’s mixed-characteristic Hahn–Witt field with residue field \(\overline{\mathbb F}_p\) and exponent group \(\Gamma\). Its elements have formal expansions
+\[
+x=\sum_{\gamma\in S}[a_\gamma]p^\gamma,
+\qquad S\subset\Gamma\ \text{well ordered},
+\]
+with mixed-characteristic carrying and
+\[
+v(x)=\min\{\gamma:a_\gamma\neq0\}.
+\]
+
+The inclusion \(\mathbb Q\subset\mathbb R\) gives an inclusion of the series models
+\[
+L_{\mathbb Q}\hookrightarrow L_{\mathbb R}.
+\]
+After identifying \(L_{\mathbb Q}\) with a spherical completion, this supplies
+\[
+\mathbb C_p\hookrightarrow\mathbb C_p^{\mathrm{sc}}
+\hookrightarrow L_{\mathbb R},
+\]
+where
+\[
+v(L_{\mathbb R}^{\times})=\mathbb R,\qquad
+|L_{\mathbb R}^{\times}|=\mathbb R_{>0},\qquad
+\widetilde{L_{\mathbb R}}=\overline{\mathbb F}_p.
+\]
+Moreover, \(L_{\mathbb R}\) is **algebraically closed and spherically complete**. [Poonen, §§4–5](https://math.mit.edu/~poonen/papers/amsval.pdf)
+
+This construction has a strong universality property: every real-valued extension of \(\mathbb C_p^{\mathrm{sc}}\) with the same residue field embeds into \(L_{\mathbb R}\) over \(\mathbb C_p^{\mathrm{sc}}\). Consequently, the spherically complete extension with these invariants is unique up to nonunique valued-field isomorphism over \(\mathbb C_p^{\mathrm{sc}}\). The series models give a natural inclusion; identifying them with previously chosen fields involves choices. These assertions follow from [Poonen’s Theorem 2](https://math.mit.edu/~poonen/papers/amsval.pdf).
+
+
+── USER  4   ·   2026-10-31 13:51 EDT ──
+
+Let X be a compact Riemann surface and M_B(X,r) the character variety parametrizing rank r representations of \pi_1(X) into GL_r. Let M^{an} be the Berkovich analytification of M_B(X,r)_{Q_p}. Does this construction yield a map from M^{an} to the Hitchin base of X?
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 13:51 EDT ──
+
+I’ll check how the harmonic-map construction interacts with Berkovich points, especially descent from a representative over a valued extension and the regularity of the resulting map.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 13:52 EDT ──
+
+A harmonic map to a building does give the expected Hitchin coefficients: on a region mapped into one apartment, take symmetric polynomials in the holomorphic differentials of its coordinates. The remaining issue is which claims follow for the whole Berkovich space—well-definedness at each point and continuity need separate arguments.
+
+
+── ASSISTANT   ·   2026-10-31 13:58 EDT ──
+
+**Yes, this suggests a natural non-Archimedean Hitchin map**
+\[
+\Phi_{X,p}:|M^{\mathrm{an}}|\longrightarrow
+\mathcal A_X:=\bigoplus_{i=1}^{r}H^0(X,K_X^{\otimes i}),
+\]
+with \(\mathcal A_X\) regarded as a complex vector space. But I should qualify the assertion: constructing the spectral data is straightforward; proving independence of choices—and then continuity on the whole Berkovich space—requires additional results beyond harmonic-map existence.
+
+Here is the construction.
+
+A Berkovich point \(x\) gives a character over its completed residue field \(\mathscr H(x)\). After a valued algebraic extension, it is represented by a semisimple representation
+\[
+\rho_x:\pi_1(X)\longrightarrow \mathrm{GL}_r(L_x).
+\]
+Enlarging \(L_x\) further to a spherically complete field, one can construct an equivariant harmonic map
+\[
+u_x:\widetilde X\longrightarrow
+\mathcal B^{\mathrm{ext}}(\mathrm{GL}_r,L_x).
+\]
+Here the enlarged building retains the determinant direction. The existence and regularity theory discussed earlier supplies the relevant harmonic maps and an apartment-valued description away from the singular set. [Breiner–Dees–Mese](https://arxiv.org/html/2408.02783v2)
+
+On a regular open set, write the apartment coordinates as
+\[
+u_x=(u_1,\ldots,u_r).
+\]
+The forms \(\lambda_j=\partial u_j\) are holomorphic. Define
+\[
+\prod_{j=1}^{r}(T-\lambda_j)
+=
+T^r+a_1T^{r-1}+\cdots+a_r.
+\]
+Apartment changes have linear part in \(S_r\), so the \(a_i\) patch together. Local Lipschitz bounds and removability across the singular set give
+\[
+a_i\in H^0(X,K_X^{\otimes i}).
+\]
+This harmonic-map-to-Hitchin-base construction is described explicitly in [Katzarkov–Noll–Pandit–Simpson, §3.1, Lemma 3.6](https://arxiv.org/pdf/1311.7101).
+
+The substantive point is **uniqueness of this spectral differential**, rather than uniqueness of \(u_x\). One needs to show that changing the harmonic minimizer or enlarging the valued field leaves the \(a_i\) unchanged. There are precise local parallelism and uniqueness results giving this in the local-field setting: see [Deng–Mese, Theorems B and C](https://ydeng.perso.math.cnrs.fr/harmonic2.pdf). Their stated hypotheses are non-Archimedean local fields; I would not silently treat that reference as proving the full arbitrary-valued-field statement needed for every Berkovich point.
+
+Two features of your formulation are especially useful:
+
+- **The scale is fixed.** Normalize \(v_x(p)=1\). Then the construction gives actual differentials in \(\mathcal A_X\). Rescaling the valuation by \(c>0\) rescales \(a_i\) by \(c^i\).
+- **The coefficient field must vary.** The field from our previous discussion with residue field \(\overline{\mathbb F}_p\) cannot realize every Berkovich point: \(\widetilde{\mathscr H(x)}\) can be transcendental over \(\mathbb F_p\).
+
+In rank one, the entire construction is unambiguous and continuous:
+\[
+(\mathbb G_m^{2g})^{\mathrm{an}}
+\longrightarrow H^1(X,\mathbb R)
+\longrightarrow H^0(X,K_X).
+\]
+The first arrow sends a character to \(\gamma\mapsto-\log_p|\rho(\gamma)|\); the second takes the \((1,0)\)-part of its harmonic representative.
+
+For arbitrary rank, therefore, your proposed map is exactly the right candidate. **I cannot substantiate from the references checked a theorem asserting a canonical continuous map on the entire \(M^{\mathrm{an}}\) in this generality.** The two ingredients to verify are spectral-data independence for general complete real buildings and continuous dependence as the Berkovich point varies.
+
+
+── USER  5   ·   2026-10-31 14:02 EDT ──
+
+OK, try to prove well-definedness and continuity.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:02 EDT ──
+
+I’ll work through independence of choices first, then continuity under convergence of Berkovich points. If the argument breaks, I’ll identify the precise missing lemma.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:08 EDT ──
+
+There’s a promising way to compare two minimizers: interpolate between them by geodesics. The interpolation minimizes energy on a cylinder, so building regularity can be applied to the whole family. This may give uniqueness of the Hitchin coefficients even when the harmonic maps differ.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:11 EDT ──
+
+I found an important correction to my earlier answer: the upper triangular \(\mathbb Q_p\) example is not an obstruction. Matrices sufficiently close to the identity fix any prescribed bounded part of the norm building, so harmonic local sections can survive a small nonsemisimple perturbation. That also provides a route to showing that the spectral data depend only on semisimplification.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:14 EDT ──
+
+The remaining continuity step has a workable argument: retract nearby harmonic maps onto an apartment of the limit building. A folding retraction has Weyl-group derivatives almost everywhere, so it preserves both energy density and the invariant polynomials. Energy convergence should then give convergence of every Hitchin coefficient. A finite-word spectral-radius bound supplies the uniform energy bound needed for Berkovich convergence.
+
+
+── ASSISTANT   ·   2026-10-31 14:18 EDT ──
+
+I think both can be proved. The key is to combine harmonic-map compactness with **folding retractions**, which retain all the Weyl-invariant differentials, including those of degree greater than two.
+
+Here is the argument. It also corrects my earlier upper triangular counterexample: the gluing argument below shows that it does admit a harmonic map.
+
+Fix \(v(p)=1\), the standard Euclidean metric on the apartments of the enlarged \(\mathrm{GL}_r\)-building, and a smooth metric in the conformal class of \(X\). Write
+\[
+\mathcal A_X=\bigoplus_{i=1}^r H^0(X,K_X^i).
+\]
+For an equivariant harmonic map \(u\), denote its spectral data by \(h(u)\in\mathcal A_X\), using the convention
+\[
+\prod_{j=1}^r(T-\partial u_j)
+=T^r+a_1T^{r-1}+\cdots+a_r.
+\]
+
+The proposed conclusion is
+\[
+\boxed{\Phi_{X,p}:|M_B(X,r)_{\mathbb Q_p}^{\mathrm{an}}|
+\longrightarrow\mathcal A_X
+\quad\text{is well-defined and continuous}.}
+\]
+The following is a proof assembled from standard building and harmonic-map results; I am not citing a published theorem with precisely this formulation.
+
+**1. Spectral data converge under harmonic-map convergence.**
+
+We first need a strengthening of ordinary energy convergence.
+
+Let \(B_n\) be enlarged \(\mathrm{GL}_r\)-buildings, with their specified type-\(A\) structures, and let
+\[
+u_n:\widetilde X\longrightarrow B_n
+\]
+be equivariant harmonic maps with uniformly bounded energies. Suppose they converge in the Korevaar–Schoen sense to a harmonic map \(u_\infty\) into a typed ultralimit building. Then
+\[
+h(u_n)\longrightarrow h(u_\infty).
+\tag{1}
+\]
+
+Here is the essential argument.
+
+Choose a disk \(D\subset\widetilde X\) whose image under \(u_\infty\) lies in an apartment \(A_\infty\). Such disks exist by building regularity. Lift \(A_\infty\) to apartments \(A_n\subset B_n\), and identify their coordinates with \(\mathbb R^r\). For the norm buildings used here, apartments can be lifted by lifting a basis from the ultraproduct field.
+
+Choose folding retractions
+\[
+R_n:B_n\longrightarrow A_n.
+\]
+Their restrictions to any apartment are affine Weyl isometries on a finite cover by convex pieces. This follows from the apartment-covering and retraction results in [Bennett–Schwer, §7, especially Corollary 7.7](https://arxiv.org/pdf/1003.3050).
+
+Consequently, for a map \(u\) that is locally apartment-valued almost everywhere,
+\[
+|d(R_nu)|^2=|du|^2,
+\qquad
+\sigma_i(\partial(R_nu))=\sigma_i(\partial u)
+\quad\text{a.e.}
+\tag{2}
+\]
+Indeed, on each measurable piece the differential changes by an element of \(S_r\). Locality of weak derivatives handles points mapping into the boundaries of the pieces.
+
+Set \(f_n=R_nu_n\). On a slightly smaller disk,
+\[
+f_n\longrightarrow u_\infty
+\]
+uniformly in Euclidean coordinates: the retractions are \(1\)-Lipschitz and fix \(A_n\).
+
+Harmonic-map compactness supplies convergence of local energies. The uniform Lipschitz bounds ensure the boundary-layer hypothesis in [Korevaar–Schoen, Theorem 3.11](https://doi.org/10.4310/CAG.1997.v5.n2.a4). Together with (2), this gives
+\[
+\int_D|df_n|^2\longrightarrow\int_D|du_\infty|^2.
+\]
+Uniform convergence gives weak convergence of the gradients, so equality of their limiting norms gives
+\[
+df_n\longrightarrow du_\infty
+\quad\text{strongly in }L^2(D).
+\]
+The gradients are uniformly bounded. Applying the invariant polynomials therefore gives
+\[
+\sigma_i(\partial f_n)\longrightarrow
+\sigma_i(\partial u_\infty)
+\quad\text{in }L^2(D).
+\]
+By (2), these are the Hitchin coefficients of \(u_n\).
+
+Finally, restriction to \(D\) defines a norm on the finite-dimensional space \(H^0(X,K_X^i)\). Thus convergence on this one disk implies convergence of the global sections. This proves (1).
+
+This argument is what recovers the higher coefficients: convergence of pullback metrics alone would not suffice.
+
+**2. Two minimizers for the same action have the same spectral data.**
+
+Let \(u_0,u_1\) be equivariant energy minimizers into the same complete building \(B\). The function \(d(u_0,u_1)\) descends to a subharmonic function on compact \(X\), hence
+\[
+d(u_0(z),u_1(z))=c
+\]
+is constant. Their geodesic interpolations \(u_t\), \(0\le t\le1\), are also minimizers.
+
+Consider
+\[
+U:\widetilde X\times[0,1]\longrightarrow B,
+\qquad U(z,t)=u_t(z).
+\]
+This is itself harmonic in the interior of the cylinder. To see this, let \(m\) be the minimum equivariant energy on \(X\), with energy defined without a factor \(1/2\). Any equivariant competitor \(V\) with the prescribed values at \(t=0,1\) satisfies
+\[
+\begin{aligned}
+E(V)
+&=\int_0^1 E_X(V_t)\,dt
++\int_X\int_0^1|\partial_tV|^2\,dt\\
+&\ge m+\int_Xd(u_0(z),u_1(z))^2\\
+&=m+c^2\operatorname{Vol}(X).
+\end{aligned}
+\]
+The interpolation \(U\) attains this bound.
+
+Apply [Breiner–Dees–Mese’s regularity theorem](https://arxiv.org/html/2408.02783v2#S1) to this three-dimensional domain. The singular set has Hausdorff dimension at most one. In particular, no two-dimensional slice \(\widetilde X\times\{t\}\) can consist entirely of singular points.
+
+Near a regular point, \(U\) lies in one apartment. Because its vertical paths are affine geodesics, write
+\[
+U(z,t)=a(z)+t\,b(z).
+\]
+Harmonicity implies that \(a,b\) are harmonic on the surface patch, while constant vertical speed gives \(|b|=c\). Therefore
+\[
+0=\Delta|b|^2=2|db|^2,
+\]
+so \(b\) is constant. Hence \(\partial_XU\), and therefore its invariant polynomials, are independent of \(t\) on this patch.
+
+For every \(t\in(0,1)\), there is such a patch. Equality there implies equality of the global holomorphic Hitchin coefficients. Thus \(h(u_t)\) is locally constant on \((0,1)\), hence constant. Applying (1) as \(t\to0,1\) yields
+\[
+h(u_0)=h(u_1).
+\tag{3}
+\]
+
+Scalar extension introduces no ambiguity either. An extension between the complete norm buildings under consideration is a type-preserving isometric embedding with closed convex image. A harmonic map remains harmonic after this embedding, by projecting competitors back to the image. Two choices can be compared in a common valued extension, where their semisimple representations are conjugate. Equation (3) then compares their spectral data.
+
+This establishes pointwise well-definedness on the Berkovich character variety.
+
+**3. Spectral data depend only on semisimplification—even when a nonsemisimple representation occurs as a limit.**
+
+This is needed for continuity.
+
+The elementary observation is that **the pointwise stabilizer of a bounded subset of a norm building contains a neighborhood of the identity**. For example, if every norm \(N\) in the subset satisfies
+\[
+C^{-1}N_0\le N\le C N_0,
+\]
+then \(\|A-I\|_{N_0}<C^{-2}\) implies
+\[
+N((A-I)v)<N(v),
+\]
+and hence \(N(Av)=N(v)\).
+
+Now let \(\sigma\) admit an equivariant harmonic map. Choose a finite good cover of \(X\), with lifts to \(\widetilde X\). In these trivializations the map is given by local maps \(v_i\), related on overlaps by finitely many matrices \(\sigma(\gamma_{ij})\). Their images are bounded.
+
+If a representation \(\tau\) is sufficiently close to \(\sigma\) on generators, then
+\[
+\sigma(\gamma_{ij})^{-1}\tau(\gamma_{ij})
+\]
+fixes the relevant local images pointwise. Thus the **same maps \(v_i\)** glue using the transition matrices of \(\tau\). They give a \(\tau\)-equivariant harmonic map with exactly the same spectral data. On a compact source, these locally harmonic sections are global energy minimizers by convexity of the NPC energy functional.
+
+Over an algebraically closed valued field, choose a composition-series basis for \(\rho\). Diagonal conjugations give
+\[
+\rho_t=g_t\rho g_t^{-1}\longrightarrow\rho^{\mathrm{ss}}
+\qquad(|t|\to0).
+\]
+Apply the preceding gluing argument to a harmonic map for \(\rho^{\mathrm{ss}}\). For sufficiently small \(t\), it produces a harmonic map for \(\rho_t\) with the same spectral data. Conjugating back produces one for \(\rho\). Equation (3) then shows that **every** harmonic minimizer for \(\rho\) has these data:
+\[
+h(\rho)=h(\rho^{\mathrm{ss}}).
+\tag{4}
+\]
+
+This proves the semisimplification compatibility needed below. It also explains the error in my earlier upper triangular example: sufficiently small upper triangular perturbations can act identically on all the bounded local images used for gluing.
+
+**4. Berkovich convergence gives bounded energy and the correct limiting character.**
+
+Let \(x_n\to x\) in \(M^{\mathrm{an}}\). Choose semisimple representatives \(\rho_n\) over algebraically closed, spherically complete valued fields \(L_n\), enlarged to have value group \(\mathbb R\).
+
+Fix a finite symmetric generating set \(S\) of \(\pi_1(X)\), including the identity. Let \(c_j(w)\) denote the \(j\)-th characteristic-polynomial coefficient of the word \(w\). These are regular functions on the character variety.
+
+Define the continuous function
+\[
+R(y)=
+\max\left\{
+1,\;
+|c_j(w)(y)|^{1/(jk)}
+:\ 1\le k\le r^2,\ w\in S^k,\ 1\le j\le r
+\right\}.
+\tag{5}
+\]
+The non-Archimedean joint spectral radius theorem bounds the least simultaneous operator norm of the generators by this finite collection of spectral radii; see [Breuillard, Theorem 7](https://arxiv.org/pdf/2103.09089).
+
+Thus, after choosing a suitable norm, the generators and their inverses have operator norms at most \(pR(x_n)\). Their displacements in the enlarged building are bounded by
+\[
+\sqrt r\,\log_p\!\bigl(pR(x_n)\bigr).
+\]
+An equivariant map constructed from a fixed triangulation of \(X\) consequently gives the energy bound
+\[
+E(u_n)\le C_{X,r}\bigl(1+\log_pR(x_n)\bigr)^2
+\tag{6}
+\]
+for harmonic minimizers \(u_n\).
+
+Since \(R(x_n)\to R(x)\), the energies are uniformly bounded. The NPC interior estimates give uniform local Lipschitz bounds on \(\widetilde X\). In particular, the Hitchin coefficients form a bounded sequence in \(\mathcal A_X\).
+
+Fix \(z_0\in\widetilde X\). Conjugate \(\rho_n\) so that \(u_n(z_0)\) is the standard norm. Equivariance and the Lipschitz bound imply that, in these bases, every generator matrix and its inverse have uniformly bounded entries.
+
+Take a nonprincipal ultralimit. The bounded matrix entries define a representation
+\[
+\rho_\omega:\pi_1(X)\longrightarrow\mathrm{GL}_r(L_\omega),
+\]
+where \(L_\omega\) is the metric ultraproduct field. The corresponding based norm buildings have ultralimit the norm building over \(L_\omega\): bounded norm points can be represented by change-of-basis matrices with uniformly bounded matrices and inverses, and bases lift in the reverse direction.
+
+Harmonic-map compactness gives an equivariant harmonic limit
+\[
+u_\omega:\widetilde X\longrightarrow B(L_\omega).
+\]
+For every invariant regular function \(f\),
+\[
+|f(\rho_\omega)|
+=\lim_\omega |f(\rho_n)|
+=|f(x)|.
+\tag{7}
+\]
+Thus \(\rho_\omega\) has Berkovich character \(x\). It need not be semisimple, which is precisely why step 3 matters.
+
+Applying spectral convergence and then (4),
+\[
+\lim_\omega \Phi_{X,p}(x_n)
+=h(u_\omega)
+=h(\rho_\omega^{\mathrm{ss}})
+=\Phi_{X,p}(x).
+\tag{8}
+\]
+Equivalently, take any convergent subsequence of the bounded Hitchin coefficients and apply this argument to it: its limit must be \(\Phi_{X,p}(x)\). Hence the entire sequence converges.
+
+Finally, a finite-type Berkovich space over the separable field \(\mathbb Q_p\) is metrizable, so sequential continuity suffices. Therefore
+\[
+x_n\longrightarrow x
+\quad\Longrightarrow\quad
+\Phi_{X,p}(x_n)\longrightarrow\Phi_{X,p}(x).
+\qquad\square
+\]
+
+
+── USER  6   ·   2026-10-31 14:19 EDT ──
+
+Cool. We showed in another conversation that the image of this Hitchin map on M^{an}(K), where K is a finite extension of Q_p, consisted of spectral covers such that the restriction of the Liouville form to their normalization has rational real periods. If we now work on all of M^{an}, is the map surjective?
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:19 EDT ──
+
+I’ll check whether arbitrary spectral data can be realized by representations over real-valued fields. The rational-period restriction disappears on the full Berkovich space, but that alone doesn’t prove surjectivity.
+
+
+── ASSISTANT   ·   2026-10-31 14:20 EDT ──
+
+Was the earlier rational-real-period result an if-and-only-if characterization, allowing finite extensions K/ℚₚ, or only a necessary condition?
+- If and only if, allowing finite K
+- Only a necessary condition
+
+
+── USER  7   ·   2026-10-31 14:21 EDT ──
+
+If and only if, allowing finite K
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:23 EDT ──
+
+With the if-and-only-if statement you confirmed, yes. Rational real periods are dense in the smooth spectral-curve locus, and bounded Hitchin coefficients give a uniform energy bound. That bound keeps the corresponding characters in a compact Berkovich subset, so the image is closed. The same argument appears to show that the map is proper.
+
+
+── ASSISTANT   ·   2026-10-31 14:24 EDT ──
+
+**Yes—using the if-and-only-if characterization you confirmed, the map is surjective.** In fact, the preceding compactness argument shows something stronger:
+\[
+\Phi_{X,p}:M^{\mathrm{an}}\longrightarrow\mathcal A_X
+\]
+is **proper**. Surjectivity follows because its image is both closed and dense.
+
+Write the argument first for \(g(X)\ge2\).
+
+**1. The rational-real-period locus is dense.**
+
+Let \(\mathcal A_X^{\mathrm{reg}}\) be the locus of smooth spectral curves. Set
+\[
+N=\dim_{\mathbb C}\mathcal A_X=r^2(g-1)+1.
+\]
+A smooth spectral curve \(\Sigma_a\) has genus \(N\).
+
+On a small simply connected neighborhood \(U\subset\mathcal A_X^{\mathrm{reg}}\), identify the integral homology groups by Gauss–Manin transport and consider
+\[
+P:U\longrightarrow\mathbb R^{2N},
+\qquad
+a\longmapsto
+\left(\operatorname{Re}\int_{\gamma_j}\lambda_a\right)_{j=1}^{2N}.
+\]
+**This is a local real diffeomorphism.**
+
+Indeed, contraction with \(d\lambda\) identifies an infinitesimal spectral-curve deformation with a holomorphic differential:
+\[
+T_a\mathcal A_X\simeq H^0(\Sigma_a,K_{\Sigma_a}).
+\]
+Differentiating the periods gives the real periods of that differential. This is the spectral-curve description of the special Kähler coordinates; see [Hitchin, §§2.3–3.3](https://arxiv.org/pdf/1910.05170).
+
+The real-linear map
+\[
+H^0(\Sigma_a,K_{\Sigma_a})
+\longrightarrow H^1(\Sigma_a,\mathbb R),
+\qquad
+\alpha\longmapsto[\operatorname{Re}\alpha]
+\]
+is an isomorphism: if \(\operatorname{Re}\alpha\) is exact, it is an exact harmonic form and therefore zero. The dimensions agree. Thus \(dP\) is invertible.
+
+Consequently, \(P^{-1}(\mathbb Q^{2N})\) is dense in \(U\). Since the smooth spectral-curve locus is dense in the entire Hitchin base, your characterization implies
+\[
+\overline{
+\bigcup_{[K:\mathbb Q_p]<\infty}
+\Phi_{X,p}\bigl(M^{\mathrm{an}}(K)\bigr)
+}
+=\mathcal A_X.
+\tag{1}
+\]
+
+**2. The harmonic Hitchin map is proper.**
+
+Let \(C\subset\mathcal A_X\) be compact. Bounded Hitchin coefficients give a uniform bound on the roots \(\lambda_1,\ldots,\lambda_r\) of the spectral polynomial, measured using a fixed metric on \(K_X\).
+
+For a harmonic map with spectral data \(a\), its energy is
+\[
+E(u)=c\int_X\sum_{j=1}^r|\lambda_j|^2\,d\mathrm{vol},
+\tag{2}
+\]
+for a fixed normalization constant \(c>0\). Hence
+\[
+\Phi_{X,p}(x)\in C
+\quad\Longrightarrow\quad
+E(u_x)\le E_C.
+\]
+The harmonic-map estimates then give a uniform Lipschitz bound.
+
+Fix \(z_0\in\widetilde X\) and finitely many generators \(s\) of \(\pi_1(X)\). Equivariance gives
+\[
+d\bigl(u_x(z_0),\rho_x(s)u_x(z_0)\bigr)
+\le L_C\,d(z_0,sz_0).
+\tag{3}
+\]
+After a valued scalar extension and conjugation, arrange that \(u_x(z_0)\) is the standard norm. Equation (3) uniformly bounds the operator norms of every generator matrix and its inverse.
+
+Therefore every \(x\in\Phi_{X,p}^{-1}(C)\) has a lift to one fixed compact affinoid domain
+\[
+\mathcal R_B
+\subset
+\operatorname{Hom}(\pi_1(X),\mathrm{GL}_r)^{\mathrm{an}},
+\]
+defined by bounds on the entries of generator matrices and their inverses.
+
+The image of \(\mathcal R_B\) under the quotient morphism is compact and contains \(\Phi_{X,p}^{-1}(C)\). Continuity of \(\Phi_{X,p}\) makes this inverse image closed, so it is compact. Thus \(\Phi_{X,p}\) is proper, and its image is closed.
+
+Combining closedness with (1),
+\[
+\boxed{\Phi_{X,p}(M^{\mathrm{an}})=\mathcal A_X.}
+\]
+
+This also realizes every singular spectral datum: approximate it by smooth rational-real-period data, and properness supplies a limiting Berkovich point.
+
+For genus one, surjectivity follows directly from diagonal characters with arbitrary real valuations of their periods; for genus zero the Hitchin base is a point.
+
+
+── USER  8   ·   2026-10-31 14:27 EDT ──
+
+In the ESBT project we described the general fibers of this map as torsors for a group (namely integral characters of the spectral curve, when it is smooth), at least in rank 2. Does this description also extend to Berkovich spaces?
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:27 EDT ──
+
+I’ll look for the ESBT discussion so I can check the precise torsor statement, then examine what changes for Berkovich points over varying completed residue fields.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:29 EDT ──
+
+The notes distinguish formal spectral-character actions from the rank-two abelianization construction. For the Berkovich question, the key issue is whether abelianization works in analytic families: a description of field-valued points alone would not establish an analytic torsor.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 14:30 EDT ──
+
+I found the relevant discussion. It proposed a phase-dependent parametrization of the whole smooth rank-two fiber, but left an inverse-gluing lemma to prove. The abelian parameter space does extend explicitly to Berkovich geometry, including irrational period valuations. Identifying it with the entire Hitchin fiber still requires that inverse theorem in analytic families.
+
+
+── ASSISTANT   ·   2026-10-31 14:32 EDT ──
+
+**The abelian torsor extends naturally to Berkovich geometry. Identifying it with the entire Hitchin fiber requires an analytic version of abelianization.** There is a qualification to our earlier discussion: on rereading the ESBT conversation, the whole-fiber parametrization was still conditional on the inverse-gluing lemma.
+
+Here is the precise extension, and what remains to prove.
+
+Fix a smooth spectral curve \(\Sigma=\Sigma_a\), with Liouville form \(\lambda\), and put
+\[
+\Lambda=H_1(\Sigma,\mathbb Z),\qquad
+\ell_a(\gamma)=\frac12\Re\int_\gamma\lambda,
+\]
+using the normalization of the rank-two ESBT construction. After handling the fixed ramification sign twist, the abelian parameters are characters with valuation \(\ell_a\).
+
+Consider the character torus
+\[
+T_\Sigma=\operatorname{Spec}\mathbb Q_p[\Lambda],
+\qquad
+\operatorname{trop}:T_\Sigma^{\mathrm{an}}
+\longrightarrow\operatorname{Hom}(\Lambda,\mathbb R).
+\]
+The prescribed-valuation parameter space is
+\[
+D_a=\operatorname{trop}^{-1}(\ell_a).
+\]
+This exists for **arbitrary real periods**, with no rationality assumption. If \(\gamma_1,\dots,\gamma_b\) is a basis and \(r_i=p^{-\ell_a(\gamma_i)}\), then
+\[
+D_a=
+\mathcal M\!\left(
+\mathbb Q_p\langle
+r_1^{-1}Z_1,r_1Z_1^{-1},\ldots,
+r_b^{-1}Z_b,r_bZ_b^{-1}
+\rangle\right).
+\]
+Thus it is an affinoid space, potentially non-strict when the radii are irrational. These arbitrary-radius affinoid domains are part of ordinary Berkovich geometry. [Gubler, §2](https://gubler.app.uni-regensburg.de/Publikationen/1108.6126.pdf)
+
+The acting group becomes the **unit character analytic group**
+\[
+U_\Sigma=\operatorname{trop}^{-1}(0)
+=\mathcal M\bigl(\mathbb Q_p\langle Z_1^{\pm1},\dots,Z_b^{\pm1}\rangle\bigr).
+\]
+For every complete valued extension \(F/\mathbb Q_p\),
+\[
+U_\Sigma(F)=\operatorname{Hom}(\Lambda,\mathcal O_F^\times).
+\]
+It is the maximal bounded analytic subgroup of the character torus. [Thuillier, slides 15–16](https://wis.kuleuven.be/events/archive/toric2011/slides/Thuillier.pdf)
+
+The torsor assertion is literal in the analytic category:
+\[
+U_\Sigma\times D_a\xrightarrow{\sim}D_a\times D_a,
+\qquad (M,L)\longmapsto(L\otimes M,L).
+\]
+The inverse takes the ratio of the two characters. After a complete valued extension admitting a character \(L_0\) of valuation \(\ell_a\), translation by \(L_0\) identifies \(D_a\) with \(U_\Sigma\). Such an extension always exists.
+
+For \(\mathrm{SL}_2\), impose the determinant constraint throughout: the acting group is
+\[
+P_\Sigma^0=
+\ker\!\left(U_\Sigma\xrightarrow{\operatorname{Nm}}U_X\right),
+\]
+and the parameter space is the corresponding twisted norm fiber. For \(\mathrm{GL}_2\), retain the full unit character group.
+
+Passing from this parameter space to the Hitchin fiber is the substantive step. Fix an admissible phase \(\theta\). The forward ESBT construction is well suited to analytic families: its finite-cut transports are analytic functions of the spectral holonomies, and the estimate
+\[
+\operatorname{ord}\bigl(P_T^{-1}P_{T'}-I\bigr)
+\ge T\sin\theta-C
+\]
+depends on the prescribed valuations, uniformly in the unit parameters. Establishing this estimate in the affinoid norm makes the transports converge to analytic matrices, giving an analytic nonabelianization map
+\[
+N_\theta:D_a\longrightarrow M_B(X,2)^{\mathrm{an}}
+\]
+with image in \(\Phi^{-1}(a)\).
+
+To conclude that this identifies **the entire fiber** with the torsor, we still need the inverse construction in families: the endpoint lines, inverse crossing products, and recovered spectral holonomies must vary analytically, with the requisite uniform convergence. A pointwise bijection over valued fields alone would not establish this. Also, since \(\Phi\) has a complex Hitchin base as target, its fiber initially has only a topological meaning; its analytic structure needs to be established through this parametrization.
+
+One Berkovich subtlety matters here: this is a torsor under an **analytic group**, not an ordinary simply transitive action on underlying point sets. Already
+\[
+\{x\in\mathbb G_m^{\mathrm{an}}:v_x(Z)=\alpha\}
+\]
+is a single Berkovich point over \(\mathbb Q_p\) when \(\alpha\) is irrational, although after a suitable field extension it becomes a translate of the unit analytic torus.
+
+So the precise proposed theorem is: **fixed-phase analytic abelianization identifies a smooth rank-two Hitchin fiber with a prescribed-valuation spectral-character torsor.** The torsor’s Berkovich construction is explicit; the outstanding issue is the global analytic inverse theorem. As in the ESBT discussion, the resulting action should depend on the phase through nonlinear wall crossing.
+
+
+── USER  9   ·   2026-10-31 16:23 EDT ──
+
+Has there been any work done describing abelianization/non-abelianization in this non-archimedean context?
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 16:24 EDT ──
+
+I’ll look for work over non-archimedean coefficient fields, and distinguish it from complex spectral-network constructions and tropical limits.
+
+
+── ASSISTANT UPDATE   ·   2026-10-31 16:24 EDT ──
+
+I found a direct precedent: Kuwagaki constructs nonabelianization over a Novikov field, and Nho relates spectral-network nonabelianization to family Floer theory. I’m checking their hypotheses and whether either treats mixed characteristic or the harmonic-map fibers we’ve been discussing.
+
+
+── ASSISTANT   ·   2026-10-31 16:27 EDT ──
+
+**Yes—there is genuine nonabelianization over Novikov fields, as well as work on the convergence problems relevant to our compact-surface setting.** I did not find a reference establishing precisely the mixed-characteristic Berkovich fiber–torsor theorem we discussed.
+
+The most relevant references are these.
+
+1. **Kuwagaki: nonabelianization over a Novikov field.**  
+   In [*On the generic existence of WKB spectral networks/Stokes graphs*](https://arxiv.org/html/2408.05399), §7.2 is explicitly titled “Non-abelianization over Novikov field.” Theorem 7.2 constructs
+   \[
+   \mathrm{Loc}_1(L,k)\longrightarrow
+   \mathrm{Loc}_r(C\setminus D,\Lambda_k),
+   \]
+   given a strongly GMN spectral Lagrangian \(L\), an unobstructed phase, and a spin structure. Here \(\Lambda_k\) is the real-exponent Novikov field over \(k\). The construction uses sheaf quantization and corrections of the form
+   \[
+   I+a_{\mathcal T}T^{m(\mathcal T)}E_{ij},
+   \]
+   completed in increasing action.
+
+   This is a direct nonarchimedean precedent. Its hypotheses are restrictive for our purposes: in rank two, the strongly GMN condition requires at least one pole, excluding a holomorphic quadratic differential on a compact surface. Also, the Novikov valuation is an equal-characteristic construction; it does not automatically supply a construction over \(\mathbb C_p\).
+
+2. **Horn–Möller: convergence for dense networks on compact surfaces.**  
+   [*Wall-crossing formulas via spectral networks*](https://arxiv.org/abs/2508.07727) (2025) looks particularly relevant to the missing convergence arguments. They construct path-lifting rules in completed modules of signed paths, including for **holomorphic quadratic differentials and recurrent trajectories**. Theorem 1.3 gives composition and homotopy invariance of these completed path liftings.
+
+   Their introduction explicitly identifies abelianization on closed Riemann surfaces along dense networks as an intended application, to be developed in a sequel. The paper itself proves formal convergence and wall crossing, rather than a Berkovich analytic parametrization. See §§3–4 and the “Outlook” on p. 5.
+
+   My inference is that their completed path sums are a promising starting point for our valued-field construction: one would evaluate paths using a spectral character and prove that the valuations of the terms tend to \(+\infty\). That evaluation and its uniformity in analytic families still need checking.
+
+3. **Fenyes: dynamical abelianization on compact surfaces.**  
+   [*A dynamical perspective on shear-bend coordinates*](https://arxiv.org/abs/1510.05757) develops abelianization for uniformly hyperbolic twisted \(\mathrm{SL}_2(\mathbb C)\)-local systems on compact surfaces. This is the closest established model for our construction using expanding and contracting lines and convergent products across dense critical leaves. The coefficients are complex, however; the paper does not establish its nonarchimedean analogue.
+
+4. **Finite-network constructions are algebraic.**  
+   Ionita–Morrissey’s [*Spectral Networks and Non-Abelianization*](https://arxiv.org/html/2103.12285) constructs nonabelianization for general reductive groups and explicitly proves algebraicity of the resulting map between moduli spaces. Their stated setting is over \(\mathbb C\), with specific network hypotheses.
+
+   This suggests that finite-network constructions should transfer to nonarchimedean coefficients once an appropriate field of definition is established. That is a base-change observation, rather than their stated theorem about nonarchimedean harmonic maps. Dense networks introduce an additional completion problem.
+
+5. **The Floer-theoretic interpretation is also developed.**  
+   Nho’s [*Family Floer theory, non-abelianization, and Spectral Networks*](https://arxiv.org/abs/2307.04213) identifies rank-two nonabelianization with family Floer theory under an exactness hypothesis. Casals–Nho’s [*Spectral Networks and Betti Lagrangians*](https://arxiv.org/abs/2504.08144) develops this substantially further. These provide geometric constructions and comparison theorems, but do not themselves give our mixed-characteristic Berkovich fiber description.
+
+For our specific question, **Kuwagaki supplies the direct valued-field precedent, while Horn–Möller and Fenyes address the compact-surface and dense-trajectory difficulties**. The additional theorem we would need combines these ingredients: mixed-characteristic coefficients, analytic dependence on spectral characters, and an inverse identifying the entire harmonic Hitchin fiber.
+
+
+── USER  10   ·   2026-11-02 16:29 EST ──
+
+Is there a good notion of a "holomorphic" complex-valued function on a Berkovich space? I am wondering if the Hitchin map we've described is more than just a continuous map.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 16:29 EST ──
+
+I’ll check the relevant notions of complex-valued functions in nonarchimedean geometry, and whether the proposed Hitchin map fits one of them.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 16:31 EST ──
+
+There’s a useful distinction here: real differential forms and pluriharmonic functions are well developed on Berkovich spaces, but their Dolbeault operator does not produce nonconstant complex-valued “holomorphic” functions. In rank one, our map has a stronger concrete description: it is tropicalization followed by a real-linear Hodge isomorphism. I’m checking what that suggests in higher rank.
+
+
+── ASSISTANT   ·   2026-11-02 16:32 EST ──
+
+**There are good notions of smooth and pluriharmonic complex-valued functions, but no standard intrinsic notion of “holomorphic complex-valued function” that would make our Hitchin map holomorphic.** A more promising strengthening is a local description by tropical coordinates and the special Kähler geometry of the Hitchin base.
+
+First, ordinary nonarchimedean analytic functions are different objects: \(f(x)\) belongs to the completed residue field \(\mathcal H(x)\). They do not naturally give complex-valued functions.
+
+There is, however, a differential calculus for real-valued functions on Berkovich spaces, developed by Chambert-Loir–Ducros and extended by Gubler–Jell–Rabinoff. Locally, a smooth function has the form
+\[
+F\bigl(-\log|f_1|,\ldots,-\log|f_m|\bigr),
+\]
+where the \(f_i\) are invertible analytic functions and \(F\) is an ordinary smooth real function. Complexifying gives a useful algebra of complex-valued smooth functions. [Gubler–Jell–Rabinoff](https://arxiv.org/abs/2111.05741)
+
+The catch is that the operators \(d',d''\) in this theory do **not** distinguish holomorphic functions as \(\partial,\bar\partial\) do in complex geometry:
+\[
+d''f=0\quad\Longleftrightarrow\quad f\text{ is locally constant}.
+\]
+On a tropical chart, \(d''f\) records all the real partial derivatives. Complexifying the coefficients does not change that. [Jell’s Poincaré lemma](https://arxiv.org/abs/1409.0676)
+
+The weaker condition \(d'd''f=0\) gives a meaningful analogue of pluriharmonicity. In particular, \(\log|g|\) is pluriharmonic for an invertible analytic function \(g\). But pluriharmonic functions form a vector space, generally not an algebra, so they cannot simply serve as holomorphic functions. [Gubler–Rabinoff, §7](https://arxiv.org/html/2506.13548)
+
+Our map has a particularly clean interpretation in **rank one**. Write
+\[
+M_B(X,1)^{\mathrm{an}}=(\mathbb G_m^{2g})^{\mathrm{an}}.
+\]
+Up to the fixed normalization of the harmonic differential, the map is
+\[
+(\mathbb G_m^{2g})^{\mathrm{an}}
+\xrightarrow{\operatorname{trop}}
+H^1(X,\mathbb R)
+\xrightarrow{H_X}
+H^0(X,K_X),
+\]
+where \(H_X(\ell)\) is the unique holomorphic form whose real periods are \(\ell\). The second arrow is a real-linear isomorphism.
+
+Consequently, every complex-linear coordinate of the rank-one Hitchin map is a complex linear combination of logarithmic absolute values. **It is therefore smooth and complex-valued pluriharmonic.** This is substantially stronger than continuity.
+
+Already in rank two, ordinary Hitchin coefficients need not be pluriharmonic. For example, consider the diagonal family
+\[
+\rho_t=\chi_t\oplus\chi_t^{-1},
+\]
+where \(\chi_t\) sends one homology generator to \(t\) and the others to \(1\). Put \(s=v(t)\). Its spectral forms are \(\pm s\omega\), for a fixed nonzero \(\omega\), so
+\[
+\det(T-\Phi(\rho_t))=T^2-s^2\omega^2.
+\]
+The coefficient is quadratic in the tropical coordinate \(s\), and its second derivative along the annulus skeleton is nonzero. Thus “the Hitchin coordinates are pluriharmonic” is not the right general statement.
+
+For higher rank, I think the interesting target is the following **local description**, conditional on the analytic abelianization we discussed. Near a smooth spectral curve, choose a locally constant homology basis and use real periods
+\[
+P(a)=\left(\frac12\Re\int_{\gamma_i}\lambda_a\right)_i
+\]
+as local real coordinates on the Hitchin base. These are the affine coordinates underlying its special Kähler structure. [Hitchin, *Integrable systems and Special Kähler metrics*](https://arxiv.org/abs/1910.05170)
+
+One would like suitable invertible nonarchimedean analytic functions \(T_i\), after appropriate choices or passage to a cover, satisfying
+\[
+\boxed{\qquad P\circ\Phi=(v(T_i))_i.\qquad}
+\]
+This would make \(\Phi\) locally **tropicalization followed by the real-analytic inverse period map**. Its complex-valued coordinates would then be smooth in the Berkovich differential calculus, even though they need not be pluriharmonic.
+
+The period domain also carries the complex structure transported from the Hitchin base. Using that additional structure, one could meaningfully speak of functions “holomorphic in the period variables.” This would depend on the complex structure of \(X\), rather than being intrinsic to the Berkovich character variety.
+
+So rank one gives a rigorous strengthening now. On the regular higher-rank locus, the local tropical factorization above is the stronger statement worth proving; continuity and a description of individual fibers do not yet establish it.
+
+
+── USER  11   ·   2026-11-02 16:41 EST ──
+
+Do you see a candidate for the T_i?
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 16:41 EST ──
+
+I’ll check whether the spectral holonomies give analytic functions as the spectral curve varies, and whether they descend from the representation space to the character variety.
+
+
+── ASSISTANT   ·   2026-11-02 16:44 EST ──
+
+**Yes: the candidates are the holonomies of the abelianized spectral line—the nonarchimedean analogues of GMN spectral coordinates.** The important point is to construct them using one fixed network on an analytic neighborhood.
+
+Fix \(x_0\) with smooth rank-two spectral curve \(\Sigma_0\), an admissible phase \(\theta\), and the sign convention at ramification. Choose cycles \(\gamma_i\) giving independent spectral holonomies; for \(\mathrm{SL}_2\), use the corresponding Prym parameters. Write \(\mathcal W\) for the network chosen at \(x_0\).
+
+The proposed functions are
+\[
+\boxed{\quad
+T_i(\rho)=\operatorname{Hol}_{\gamma_i}
+              \bigl(\operatorname{Ab}_{\mathcal W}(\rho)\bigr).
+\quad}
+\]
+This is exactly how spectral coordinates are defined in the complex theory. [Hollands–Neitzke, §8.2](https://arxiv.org/html/1312.2979#S8.SS2)
+
+There is a concrete matrix construction behind this formula. In rank two:
+
+1. Recover the two endpoint lines along the tilted trajectories.
+2. Across a critical ray, insert the unique unipotent correction identifying the two limiting splittings.
+3. Transport around \(\gamma_i\) using these corrected identifications and take the resulting scalar on the selected line.
+
+Rescaling the local line frames cancels around the closed loop. Conjugating the representation conjugates every ingredient and leaves that scalar unchanged. Thus these are candidates for functions on the character variety, with any necessary sheet or framing choices retained on a cover.
+
+Their valuations have precisely the desired interpretation **whenever the abelianization respects the harmonic norm**. In a local flat frame \(e\) of the spectral line, write
+\[
+b(y)=N_y(e),\qquad db=\frac12\Re\lambda.
+\]
+Continuation around \(\gamma_i\) changes the frame by \(T_i\), hence changes its additive norm by \(v(T_i)\). Consequently,
+\[
+v(T_i(\rho))
+=\frac12\Re\int_{\gamma_i}\lambda_{\Phi(\rho)}.
+\]
+That is the identity \(P\circ\Phi=(v(T_i))_i\).
+
+The analytic construction I would try uses **uniform projective contraction**. Work on an affinoid parameter domain, initially with a family of representation matrices. Approximate the endpoint lines by long finite transports and approximate the crossing identifications by finite products. On domains where the required denominators are invertible, these approximations involve analytic matrix operations. If the contraction and crossing estimates hold uniformly, for example
+\[
+\|J_s-I\|_{\mathrm{sup}}
+\le p^{-\kappa\,\operatorname{age}(s)+C},
+\qquad \kappa>0,
+\]
+the products converge in the affinoid algebra. The resulting holonomies are analytic; constructing transport along the reversed loop proves that they are invertible. Fenyes’s uniformly hyperbolic construction is the relevant complex model for this approach. [Fenyes, §§5–8](https://arxiv.org/pdf/1510.05757)
+
+There are **two separate assertions still to establish**:
+
+- The fixed network \(\mathcal W\) gives analytic abelianization on a suitable analytic domain.
+- Its holonomy valuations recover the periods of the *varying* harmonic spectral curve, under Gauss–Manin identification with \(\Sigma_0\).
+
+The second does not follow merely from the valuation identity at \(x_0\). Recomputing the network separately from \(\Phi(\rho)\) gives pointwise candidates, but would leave their analytic dependence unproved.
+
+So these holonomies give a definite candidate for every \(T_i\). The next precise lemma is a **fixed-network family theorem**, proving both uniform analytic convergence and compatibility with the varying harmonic spectral data.
+
+
+── USER  12   ·   2026-11-02 16:49 EST ──
+
+OK, try to establish the desired assertions.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 16:49 EST ──
+
+I’ll try to prove the rank-two statement first. The main issue is whether a fixed network continues to recover the periods of the varying harmonic spectral curve; analytic convergence alone would not establish that.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 16:55 EST ──
+
+There is a promising way to handle the varying curve. We can vary the real closed form on the fixed topological spectral cover while keeping its local model unchanged near ramification. An equivariant Moser argument should then identify it with the real part of the nearby Liouville form. That could supply the missing period comparison while letting the network stay fixed.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 16:59 EST ──
+
+The Moser argument works provided we normalize the forms near ramification; anti-invariance then makes the exact primitive vanish at every ramification point. This gives a way to build a uniformly convergent analytic nonabelianization family over a small period domain. I’m checking the last step: that this family is an analytic chart on the character variety.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 17:04 EST ──
+
+The chart argument can avoid proving analytic dependence of the inverse directly. For representations produced by the fixed-network construction, the expanding and contracting lines recover the input spectral character pointwise. If that reconstruction holds over valued extensions, the analytic forward map is injective on geometric points; properness and normality can then turn it into an analytic isomorphism.
+
+
+── ASSISTANT   ·   2026-11-02 17:06 EST ──
+
+**I see a proposed proof of the local statement in rank two, at points covered by the ESBT nonabelianization construction.** The key is to vary a closed real form on a fixed spectral cover, and then use a Moser argument to recover harmonicity. This avoids having to prove analytic dependence of the inverse construction directly.
+
+Here is the precise statement I think the argument gives. Assume \(g(X)\geq2\), and work with \(\mathrm{SL}_2\). Let \(q_0\) have simple zeros, and suppose \(x_0\) is obtained by nonabelianizing an allowable spectral line \(L_0\) at an admissible phase. Then there should be an analytic neighborhood \(U\) of \(x_0\), invertible analytic functions
+\[
+T_1,\ldots,T_d\in\mathcal O(U)^\times,\qquad d=6g-6,
+\]
+and a neighborhood \(V\) of \(q_0\) such that
+\[
+\boxed{\quad
+v(T_i(x))=\frac12\Re\int_{\gamma_i}\lambda_{\Phi(x)}
+\quad(x\in U).
+\quad}
+\]
+Here the cycles are identified by Gauss–Manin transport, with the determinant relations understood.
+
+In fact, the proposed proof constructs \(U\) as an analytic open subset of the spectral character torus. I will use the well-definedness and continuity of \(\Phi\) from our earlier discussion.
+
+**1. Real periods give local coordinates.**
+
+Write \(\Sigma=\Sigma_{q_0}\), let \(\sigma\) be its involution, and let \(R\) be its ramification locus. Near \(q_0\), define
+\[
+P(q)=\left(\frac12\Re\int_{\gamma_i}\lambda_q\right)_i
+\in\mathbb R^d.
+\]
+
+The differential of \(P\) identifies with taking real periods of anti-invariant holomorphic one-forms on \(\Sigma\). The map
+\[
+H^0(\Sigma,K_\Sigma)^-\longrightarrow H^1(\Sigma,\mathbb R)^-,
+\qquad \omega\longmapsto[\Re\omega],
+\]
+is a real-linear isomorphism. Thus \(P\) is a local real-analytic diffeomorphism. Shrink \(V\) so that
+\[
+P:V\xrightarrow{\sim}B
+\]
+for a small open box \(B\subset\mathbb R^d\). This is the usual real-period description of the special Kähler coordinates. [Hitchin](https://arxiv.org/abs/1910.05170)
+
+**2. Replace the varying holomorphic forms by a controlled family of closed forms.**
+
+Choose equivariant smooth identifications
+\[
+\xi_q:\Sigma\longrightarrow\Sigma_q.
+\]
+We can arrange that, on fixed neighborhoods of \(R\),
+\[
+b_q:=\frac12\Re(\xi_q^*\lambda_q)
+\]
+is independent of \(q\). Indeed, near a ramification point the Liouville form has an odd-coordinate normal form \(w^2\,dw\); use these coordinates in choosing \(\xi_q\).
+
+Put \(\beta_0=b_{q_0}\). Choose closed anti-invariant forms \(\eta_1,\ldots,\eta_d\), supported away from \(R\), representing a basis of \(H^1(\Sigma,\mathbb R)^-\). Such representatives exist: near a ramification point an anti-invariant closed form has an anti-invariant primitive, which can be removed using an invariant cutoff.
+
+For \(\ell\in B\), set
+\[
+\beta_\ell
+=\beta_0+\sum_j(\ell_j-\ell_{0,j})\eta_j.
+\]
+Its periods are \(\ell\), and it agrees with \(\beta_0\) near every ramification point.
+
+Now comes the useful Moser argument. If \(\ell=P(q)\), then
+\[
+b_q-\beta_\ell=df_q.
+\]
+Choose \(f_q\) anti-invariant. Since the difference vanishes near \(R\), \(f_q\) is constant there; anti-invariance forces that constant to be **zero at every ramification point**.
+
+After shrinking \(B\), the forms
+\[
+\beta_{\ell,t}=\beta_\ell+t\,df_q
+\]
+have no zeros outside \(R\). Solve
+\[
+\iota_{V_t}\beta_{\ell,t}=-f_q.
+\]
+We can choose \(V_t\) invariant under \(\sigma\) and zero near \(R\). Its flow \(\psi_t\) satisfies
+\[
+\psi_1^*b_q=\beta_\ell.
+\]
+
+Consequently there is an equivariant identification
+\[
+h_q:\Sigma\longrightarrow\Sigma_q,\qquad
+h_q^*\!\left(\frac12\Re\lambda_q\right)=\beta_\ell,
+\]
+whose quotient on \(X\) is isotopic to the identity.
+
+This supplies the varying-period comparison that was missing before.
+
+**3. The fixed network now gives a uniformly convergent analytic forward family.**
+
+Fix the tilted foliation and network for \(q_0\). Let \(\nu\) denote its oriented flow upstairs, parametrized by flat length. Then
+\[
+\beta_0(\nu)=c_0>0.
+\]
+Because the \(\eta_j\) vanish near \(R\) and are bounded elsewhere, shrinking \(B\) gives
+\[
+\beta_\ell(\nu)\geq c_0/2
+\qquad\text{for every }\ell\in B.
+\]
+
+This is exactly the uniform positivity needed in the ESBT gluing estimate. The local branch model is unchanged, and a correction transported for time \(t\) has order at least
+\[
+\kappa t,\qquad \kappa>0,
+\]
+uniformly in \(\ell\).
+
+Let \(\mathscr T\) be the torus of allowable twisted spectral characters, after choosing its fixed unit-valued origin, and put
+\[
+D_B=\operatorname{trop}^{-1}(B)\subset\mathscr T^{\mathrm{an}}.
+\]
+On a compact polytopal domain \(D_C\subset D_B\), perform the construction with the universal spectral character. Finite-cut transports have Laurent-polynomial entries in its holonomies. The preceding estimate gives
+\[
+\|P_{T'}(\gamma)-P_T(\gamma)\|_{D_C}
+\leq C_\gamma p^{-\kappa T}.
+\]
+Thus the transports converge in the affinoid algebra itself. Homotopy identities pass to the limit by the same estimate, producing an analytic map
+\[
+N:D_B\longrightarrow M_B(X,2)^{\mathrm{an}}.
+\]
+
+The point here is that the estimates are uniform in all unit parameters and use real inequalities, so discreteness of the valuation is unnecessary.
+
+**4. Its harmonic spectral data are exactly \(P^{-1}(\ell)\).**
+
+For a spectral character \(L\) with valuation \(\ell\), the construction produces a norm section locally described by primitives of \(\beta_\ell\). It need not initially be harmonic.
+
+Set \(q=P^{-1}(\ell)\). Transport that norm section using the quotient of \(h_q^{-1}\). Its local differentials become
+\[
+\frac12\Re\lambda_q.
+\]
+It is therefore harmonic away from the zeros. Near a zero, the unchanged standard tripod model gives the harmonic extension.
+
+Since the quotient of \(h_q\) is isotopic to the identity, this operation preserves the representation class. Hence
+\[
+\boxed{\qquad \Phi\circ N=P^{-1}\circ\operatorname{trop}.\qquad}
+\]
+
+This proves compatibility throughout the parameter domain, rather than just at the reference point.
+
+**5. Recovering the input proves injectivity on geometric points.**
+
+For a representation produced by \(N\), every complete regular trajectory of the fixed auxiliary flow maps to a bi-infinite geodesic: its speed is bounded below by \(\kappa\). Its two ends recover the two spectral lines.
+
+These lines are intrinsic to the representation and the fixed flow. One can characterize them by exponential growth and decay; different continuous norm sections on the compact surface are uniformly equivalent.
+
+At a critical ray, the recovered three lines determine the original unipotent correction uniquely. Undoing the corrections recovers the original spectral line. Thus
+\[
+N(L_1)\simeq N(L_2)\quad\Longrightarrow\quad L_1\simeq L_2.
+\]
+This argument works after valued field extension.
+
+Notice that this only reconstructs inputs for representations **already produced by \(N\)**. It does not assume the outstanding assertion that every representation in the fiber admits abelianization. The local rank-two matrix identities are the usual spectral-network identities. [Hollands–Neitzke, §§5–8](https://arxiv.org/html/1312.2979)
+
+**6. Properness turns the forward family into an analytic chart.**
+
+This last step avoids proving that the inverse endpoint construction varies analytically.
+
+Regard \(N\) as a map into the analytic open subset
+\[
+Y=\Phi^{-1}(V).
+\]
+For a compact \(K\subset Y\), the set \(P(\Phi(K))\) is compact in \(B\), hence contained in a compact polytope \(C\Subset B\). The compatibility identity implies
+\[
+N^{-1}(K)\subset D_C.
+\]
+It is closed there, and \(D_C\) is compact. Thus \(N\) is topologically proper. Its source has no analytic boundary, so it also has no relative boundary; hence it is proper as an analytic morphism.
+
+Geometric injectivity makes it quasi-finite, so it is finite. Both spaces have dimension \(d\), and \(Y\) is smooth: a reducible semisimple \(\mathrm{SL}_2\)-representation has square Hopf differential, whereas \(V\) consists of differentials with simple zeros. In characteristic zero, a finite geometrically injective map from a reduced space to a normal space, of the same dimension, is an isomorphism onto a union of components. Locally this is the familiar finite-birational-to-normal argument.
+
+Therefore \(N\) identifies \(D_B\) with an analytic open subset \(U\subset Y\) containing \(x_0\). Transporting its torus coordinates to \(U\) gives the desired \(T_i\).
+
+The substantive new ingredient is step 2. It lets the fixed-network construction retain uniform positivity while its output acquires the correct *varying* harmonic differential.
+
+This establishes a proposed analytic upgrade at rank-two points covered by ESBT nonabelianization. Showing that these charts cover **every** point with smooth spectral curve still requires the full pointwise inverse theorem. Higher rank also remains outside this argument.
+
+
+── USER  13   ·   2026-11-02 17:07 EST ──
+
+Is there a precursor to this tropical description of the Hitchin map in the literature?
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 17:07 EST ──
+
+I’ll look for precursors to the specific statement that spectral holonomy valuations give real-period coordinates on the harmonic Hitchin base.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 17:08 EST ──
+
+I found a closer precursor than the general abelianization references: Ott–Swoboda–Wentworth–Wolf relate asymptotic shear coordinates to real spectral periods on closed surfaces. Kontsevich–Soibelman also describe nonarchimedean torus fibrations associated with Hitchin systems. I’m checking how directly their statements match our proposed local formula.
+
+
+── ASSISTANT UPDATE   ·   2026-11-02 17:11 EST ──
+
+Simpson’s 2013 slides also explicitly describe the chain from valuations of the character variety to building actions, harmonic maps, and spectral curves. That gives a direct precursor to the global construction; the Kontsevich–Soibelman and WKB references are closer to the local period-coordinate formula.
+
+
+── ASSISTANT   ·   2026-11-02 17:11 EST ──
+
+Yes. **Kontsevich–Soibelman give a particularly close precursor to the period–valuation formula**, and Simpson explicitly described the valuation-to-spectral-curve construction in 2013.
+
+1. **Kontsevich–Soibelman: the Hitchin base as a nonarchimedean skeleton.** In *Wall-crossing structures in Donaldson–Thomas invariants, integrable systems and Mirror Symmetry* (2013), §6.5, they associate to a point \(b\) of an integrable-system base a valuation on a torus algebra:
+   \[
+   \nu_b\!\left(\sum_\gamma c_\gamma e_\gamma\right)
+   =
+   \min_{c_\gamma\ne0}Y_b(\gamma),
+   \qquad
+   Y_b(\gamma)=\operatorname{Im}\!\left(e^{-i\theta}Z_b(\gamma)\right).
+   \]
+   For Hitchin systems, the central charges \(Z_b(\gamma)\) are spectral periods. After changing phase and normalization, this is precisely the relationship we have been considering between valuations of spectral characters and real periods. [§§4.6, 6.5](https://arxiv.org/pdf/1303.3253)
+
+   They expect this construction to identify the base with the skeleton of the mirror; Conjectures 6.7.5–6.7.6 make that identification explicit, and §8.6 connects the mirror with Betti moduli spaces. **These identifications are conjectural there**, and their nonarchimedean discussion uses \(\mathbb C((t))\). Nevertheless, this is a very direct conceptual antecedent. [Conjectures 6.7.5–6.7.6 and §8.6](https://arxiv.org/pdf/1303.3253#page=60)
+
+2. **Gaiotto–Moore–Neitzke: spectral coordinates have exponential period asymptotics.** In *Wall-crossing, Hitchin Systems, and the WKB Approximation* (2009), §7.4, equation (231), they obtain, in their WKB setup,
+   \[
+   \mathcal X_\gamma(\zeta)
+   \sim c_\gamma\exp\!\left(\pi R\,Z_\gamma/\zeta\right).
+   \]
+   Consequently, along \(\zeta=t e^{i\theta}\),
+   \[
+   t\log|\mathcal X_\gamma(t e^{i\theta})|
+   \longrightarrow
+   \pi R\,\operatorname{Re}\!\left(e^{-i\theta}Z_\gamma\right).
+   \]
+   The second formula follows by taking logarithms of their asymptotic formula. It is the archimedean growth-rate analogue of our proposed valuation identity. [§7.4](https://arxiv.org/html/0907.3987#S7.SS4)
+
+3. **Simpson: valuations → buildings → spectral curves.** His November 2013 slides *Towards the boundary of the character variety*, pages 8–9, explicitly discuss valuations of the Betti coordinate ring, the corresponding building actions, harmonic maps, and the spectral curves obtained from their differentials. He presents the correspondence with directions in the Hitchin base as an expectation. This is a direct precursor to the global construction, formulated at infinity and up to scaling. [Slides](https://math.univ-cotedazur.fr/~carlos/slides/TalkStrasbourg8nov2013.pdf#page=8) The related building/WKB program appears in [Katzarkov–Noll–Pandit–Simpson](https://arxiv.org/abs/1311.7101).
+
+4. **Ott–Swoboda–Wentworth–Wolf: a rigorous closed-surface asymptotic counterpart.** Their *Higgs bundles, harmonic maps, and pleated surfaces* treats rank two on closed surfaces. Their Main Theorem identifies limits of rescaled shearing cocycles with a canonical cocycle determined by the **real periods of the spectral Liouville differential**; see especially §4.2, Example 4.10. This closely matches the geometry behind the tropical description, although their theorem concerns degenerating complex representations. [Paper](https://arxiv.org/pdf/2004.06071)
+
+I would therefore place our proposed statement within the **KS/GMN picture**, with Simpson’s building construction supplying the harmonic-map interpretation. The additional assertion we have been trying to establish is an **exact local identity on mixed-characteristic Berkovich domains**, using actual analytic spectral coordinates. I have not located a reference proving that precise statement; our preceding argument should still be treated as a proposed proof.
+
+
+── USER  14   ·   2026-11-03 12:42 EST ──
+
+Great. Do you think the T_1, \cdots, T_d should extend to global analytic functions?
+
+
+── ASSISTANT UPDATE   ·   2026-11-03 12:43 EST ──
+
+I’ll check what spectral monodromy and the compact-representation locus imply for extending the \(T_i\).
+
+
+── ASSISTANT UPDATE   ·   2026-11-03 12:45 EST ──
+
+Ducros’s algebraicity theorem gives a stronger obstruction than monodromy for invertible extensions. I’ll distinguish that from the case where an extension of a single chart coordinate is allowed to acquire zeros.
+
+
+── ASSISTANT   ·   2026-11-03 12:46 EST ──
+
+I expect the Prym coordinates to stay local. In rank two, **a nonconstant \(T_i\) cannot extend as an invertible analytic function on the full fixed-determinant character variety**. Allowing the extension to acquire zeros makes the question subtler.
+
+Ducros proves that every global analytic unit on the analytification of a reduced algebraic variety is algebraic. For the \(\mathrm{SL}_2\) character variety of a closed surface of genus at least two, the algebraic units are constants. Indeed, a filling measured lamination gives a Marché–Simon degree that is additive on products, nonnegative on nonzero regular functions, and positive on nonconstant ones. Applying it to \(ff^{-1}=1\) forces \(f\) to be constant. For \(\mathrm{GL}_2\), pulling back along the squaring map on the determinant torus splits off the \(\mathrm{SL}_2\) factor. The units on that cover are Laurent monomials on the torus, and descent gives exactly constants times determinant characters. Thus a global tropical formula using finite valuations of analytic units can only see the determinant. [Ducros, Corollary 1.3](https://arxiv.org/abs/2407.20915) · [Marché–Simon, §2](https://www.numdam.org/item/10.5802/ahl.82.pdf)
+
+There is also monodromy already over the smooth spectral locus. The loop \(q_s=e^{2\pi i s}q\) transports \(\lambda\) to \(-\lambda\), acting by \(-1\) on the Prym character lattice. A transported period coordinate returns with the opposite sign. That rules out a single flat choice of the spectral basis over the regular Hitchin base. It leaves open whether a particular function from one chart extends as an ordinary analytic function on the Betti space. [Baraglia–Schaposnik, Proposition 4.6](https://arxiv.org/pdf/1506.00372)
+
+There is a test that can rule out even that weaker extension. Suppose a nonconstant spectral holonomy \(T_\gamma\) is an eigenvalue of \(\rho(c)\) throughout the chart, for instance when the network corrections leave the transport along \(c\) diagonal in the spectral splitting. Any global extension \(F\) on the \(\mathrm{SL}_2\) space would satisfy
+\[
+F^2-\operatorname{tr}(\rho(c))F+1=0
+\]
+by the analytic identity theorem. The equation itself makes \(F\) a unit, so the extension is impossible. If \(T_\gamma\) is a Laurent monomial in the \(T_i\), this also obstructs extending the whole tuple. Global extensions of the \(T_i\) would give a meromorphic root of the same monic equation, and normality makes that root analytic. The remaining question for a specific chart is whether it supplies such a holonomy or another identity forcing invertibility. [Bellamy–Schedler, Theorem 1.1](https://msp.org/gt/2023/27-1/gt-v27-n1-p02-p.pdf)
+
+I also found a reference I missed in the previous answer. Chen–He prove continuity of the rank-two harmonic Hitchin map on their character space over discretely valued fields. [Chen–He, Theorem 1.1](https://arxiv.org/abs/2511.03469)
+
+
+── USER  15   ·   2026-11-03 13:28 EST ──
+
+Could there be *different* global analytic functions whose valuations yield the Hitchin map?
+
+
+── ASSISTANT UPDATE   ·   2026-11-03 13:28 EST ──
+
+I’ll check whether trace valuations recover the harmonic map data, and whether a finite list could suffice.
+
+
+── ASSISTANT UPDATE   ·   2026-11-03 13:30 EST ──
+
+The full trace spectrum does recover the rank-two map. I’m checking how far a fixed finite list of traces can take us, including where the harmonic map folds the tree dual to its quadratic differential.
+
+
+── ASSISTANT UPDATE   ·   2026-11-03 13:33 EST ──
+
+A fixed finite list works wherever the action tree is the dual tree of the Hopf foliation. In that case, the trace valuations give intersection numbers, and Hubbard–Masur reconstructs the quadratic differential from them.
+
+
+── ASSISTANT   ·   2026-11-03 13:33 EST ──
+
+Yes. In rank two, **the valuations of all trace functions recover the Hitchin map on the full Berkovich space**. A fixed finite list suffices wherever the action tree is the dual tree of the Hopf differential.
+
+For \(\gamma\in\pi_1(X)\), take the global regular function
+\[
+F_\gamma=\frac{\operatorname{tr}(\rho(\gamma))^2}{\det\rho(\gamma)}
+\]
+on the \(\mathrm{GL}_2\) character variety. With \(v_x=-\log_p|\cdot|_x\) and the tree metric normalized by eigenvalue ratios, the projective translation length is
+\[
+\ell_x(\gamma)=\max\{0,-v_x(F_\gamma)\}.
+\]
+Indeed, if the two eigenvalues have distinct valuations, the trace has the smaller valuation and the right side is their difference. If they have equal valuations, the right side is zero. Thus trace zeros cause no problem. On the \(\mathrm{SL}_2\) locus this is just \(2\max\{0,-v_x(\operatorname{tr}_\gamma)\}\). [Chen–He, §3.1.1](https://arxiv.org/html/2511.03469v1)
+
+The full, unprojectivized length function determines the Hopf differential. For nonabelian length functions, Culler–Morgan recover the minimal action tree up to equivariant isometry. For an abelian length function \(\ell=|\chi|\), the harmonic differential comes from the harmonic representative of \(\chi\), which \(\ell\) determines up to sign. The zero length function gives the zero differential. For \(\mathrm{GL}_2\), the central part is recovered separately from the valuations of the determinant on a basis of \(H_1(X,\mathbb Z)\). [Culler–Morgan, Theorem 3.7](https://marc-culler.info/static/home/papers/RTrees.pdf) · [Daskalopoulos–Dostoglou–Wentworth, §3](https://arxiv.org/pdf/math/9810034)
+
+For the **finite** statement, suppose the morphism from the dual tree of the Hopf differential \(q\) to the action tree is an isometry. This holds, for example, when \(q\) has simple zeros and its vertical foliation has no saddle connections. Then
+\[
+\ell_x(\gamma)=i(\mathcal F_q,\gamma),
+\]
+where \(\mathcal F_q\) is the measured foliation of \(q\). One can fix \(9g-9\) simple closed curves whose intersection numbers determine every measured foliation on the surface. The valuations of their trace functions therefore recover \(\mathcal F_q\), and Hubbard–Masur recovers \(q\) on \(X\). The same list works throughout this locus and requires no choice of spectral marking. [Ott–Swoboda–Wentworth–Wolf, §1.2.3](https://arxiv.org/pdf/2004.06071) · [Marché–Simon, proof of Lemma 2.8](https://www.numdam.org/item/10.5802/ahl.82.pdf#page=5) · [Hubbard–Masur](https://pi.math.cornell.edu/~hubbard/HubbardMasur.pdf)
+
+Where the tree morphism folds, the intersection numbers give upper bounds on the translation lengths, so that finite decoder breaks down. I don’t know whether a different finite family gives an exact factorization on the entire Berkovich space. Finite generation of the trace algebra alone does not settle it, because cancellation can change the valuation of a polynomial in the generators.
+
+
+── USER  16   ·   2026-11-03 13:35 EST ──
+
+Is there a *formula* for the Hopf differential in terms of the traces?
+
+
+── ASSISTANT UPDATE   ·   2026-11-03 13:35 EST ──
+
+I’ll check whether the traces give a direct formula for the Hopf differential through the energy of the tree action.
+
+
+── ASSISTANT UPDATE   ·   2026-11-03 13:37 EST ──
+
+The candidate formula uses a supremum of squared translation length divided by extremal length. The key step is showing that curves approximating the horizontal foliation still realize their full length in the target tree, even when the tree map folds elsewhere.
+
+
+── ASSISTANT   ·   2026-11-03 13:38 EST ──
+
+Yes. In rank two there is an **extremal length formula for the Hopf differential** that uses only traces of simple closed curves. It also works when the map from the dual tree of the Hopf differential to the action tree folds.
+
+Normalize \(q\) so that \(u=\operatorname{Re}z\) has Hopf differential \(dz^2\). For a weighted multicurve \(C=\sum_j a_j c_j\), set
+\[
+L_x(C)=\sum_j a_j\,2\max\{0,-v_x(\operatorname{tr}_{c_j})\}
+\]
+in the \(\mathrm{SL}_2\) case. For \(\mathrm{GL}_2\), use \(\max\{0,v_x(\det_{c_j})-2v_x(\operatorname{tr}_{c_j})\}\) for the projective tree part. Let \(J_X(C)\) be the Jenkins–Strebel differential on \(X\) with **horizontal** measured foliation \(C\). Then
+\[
+\boxed{\displaystyle
+\int_X |q|=\sup_{C\ne0}\frac{L_x(C)^2}{\operatorname{Ext}_X(C)}.}
+\]
+More precisely, for **any** sequence \(C_n\) approaching this supremum,
+\[
+\boxed{\displaystyle
+q=\lim_{n\to\infty}
+\left(\frac{L_x(C_n)}{\operatorname{Ext}_X(C_n)}\right)^2 J_X(C_n).}
+\]
+The supremum can be taken over integer-weighted multicurves by homogeneity and rational approximation. Thus one can enumerate them and take running maximizers. The differentials \(J_X(C)\) depend only on \(X\) and the curve classes. [Chen–He, §3.1.1](https://arxiv.org/html/2511.03469v1) · [Hubbard–Masur](https://pi.math.cornell.edu/~hubbard/HubbardMasur.pdf)
+
+To see why this works, write \(V_q\) and \(H_q\) for the vertical and horizontal measured foliations, and \(A=\int_X|q|\). The morphism from the dual tree to the action tree gives \(L_x(C)\le i(V_q,C)\). Minsky’s inequality then gives
+\[
+L_x(C)^2\le i(V_q,C)^2\le A\,\operatorname{Ext}_X(C).
+\]
+The point is that the first inequality is an equality whenever each component of \(C\) has a representative everywhere transverse to \(V_q\) and avoiding the zeros. Along the repeated lift of such a curve the harmonic map is locally monotone in a tree segment. Its image is therefore an axis, and its transverse measure is exactly its translation length. [Daskalopoulos–Dostoglou–Wentworth, Proposition 2.4](https://arxiv.org/pdf/math/9810034) · [Minsky’s inequality and its equality case](https://www.numdam.org/item/10.5802/aif.3556.pdf#page=9)
+
+There are multicurves of this kind converging to \(H_q\). To construct them, triangulate the flat surface of \(q\) by saddle connections and perturb the imaginary parts of the edge holonomies to rational values, preserving the linear gluing relations. The nearby flat surfaces have periodic horizontal foliations. The affine identifications of corresponding triangles pull their cylinder cores back to curves transverse to \(V_q\), since the affine maps are close to the identity. Their weighted horizontal multicurves converge to \(H_q\). All extremal lengths in the formula are still taken on the original \(X\). Since \(i(V_q,H_q)=\operatorname{Ext}_X(H_q)=A\), this proves sharpness. [Arana–Herrera, Appendix A](https://arxiv.org/pdf/2104.01694)
+
+Finally, normalize the maximizing sequence by \(\operatorname{Ext}_X(C_n)=1\). If \(A>0\), compactness and the equality case of Minsky’s inequality force every accumulation point to be \(H_q/\sqrt A\). Hubbard–Masur continuity then gives \(J_X(C_n)\to q/A\), while \(L_x(C_n)^2\to A\). This proves the second formula. When \(A=0\), all the lengths vanish and the formula gives \(q=0\).

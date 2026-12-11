@@ -1,0 +1,307 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbf C}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}\newcommand{\R}{\mathbf R}
+\DeclareMathOperator{\Ind}{Ind}
+\title{Divisorial collisions, induction, and fixed-scale Hitchin images}
+\date{}
+\begin{document}\raggedbottom\maketitle
+
+Let $X$ be a smooth connected projective complex variety of dimension
+at least two and $K/\Q_p$ finite. Denote the determinant-one complex
+and full Berkovich Hitchin images by $B_{\C}$ and $B_K$. We also use
+the general-linear maps, including the trace in the base.
+For a spectral multiset $b$ let $p:Y\to X$ be the finite normal
+Galois cover associated to its splitting field. Its group $D$ acts
+on the labels $i$ of the distinct generic sheets, with multiplicities
+$m_i$. Each label $\lambda_i$ extends as a section of $p^*\Omega_X^1$
+on $Y$, by integrality in a cotangent frame.
+
+Join two distinct labels if $\lambda_i=\lambda_j$ over the generic
+point of a prime divisor of $Y$. We test equality in $p^*\Omega_X^1$.
+This definition uses no resolution or derivative of $p$. Call the
+connected components of this finite graph the packets of $b$.
+For a packet $B$ put $d_B=\sum_{i\in B}m_i$.
+
+\begin{theorem}\label{split}
+The action of $D$ on the packets factors through a finite \'etale
+quotient of $Y\to X$. Write $X_B\to X$ for the connected finite
+\'etale cover of a packet stabilizer, and put
+$\Gamma_B=\pi_1X_B\subset\Gamma=\pi_1X$. The packet defines a
+spectral multiset $b_B$ on $X_B$.
+
+Any semisimple complex or valued general-linear representation $V$
+realizing $b$ decomposes, after algebraically closed coefficient
+extension if necessary, as
+\[
+                 V\simeq\bigoplus_{[B]}\Ind_{\Gamma_B}^{\Gamma} W_B,
+         \qquad \dim W_B=d_B,\qquad h(W_B)=b_B .
+\]
+The sum uses one representative of each packet orbit. The assertion
+applies to a representative of a full Berkovich character. Conversely,
+any such sum realizes $b$. Its determinant is
+\[
+ \det V=\prod_{[B]}\varepsilon_{B}^{d_B}\,
+                    ((\det W_B)\circ T_B) ,
+ \qquad T_B:H_1(X,\Z)\longrightarrow H_1(X_B,\Z),
+\]
+where $T_B$ is transfer and $\varepsilon_B$ is the coset sign.
+\end{theorem}
+
+\begin{proof}
+At a divisorial valuation over $X$, an inertia element $g$ fixes the
+residue field. In a frame from $X$ the reductions of $\lambda_i$ and
+$\lambda_{gi}$ agree. Thus $g$ fixes each packet. The normal cover
+for the kernel of the packet action is unramified at all
+codimension-one points, hence \'etale by purity \cite{Purity}. The
+symmetric covector coefficients of the packet polynomial are invariant
+under its stabilizer and regular by integrality, giving $b_B$.
+
+Take a finite \'etale normal cover $X'\to X$ killing the packet
+permutation and the component group of the algebraic monodromy
+of $V$. On $X'$ all packets are ordered. The locus of cross-packet
+collisions has codimension at least two. Indeed it is the image of
+the finite union of cross-label equalities on the splitting cover
+after finite \'etale base change. This union has codimension at least
+two by definition, and finite maps preserve dimension. A general
+smooth complete-intersection curve $C\subset X'$ avoids this locus
+and $\pi_1 C\to\pi_1 X'$ surjects by weak Lefschetz.
+
+Put $J=\pi_1X'$. The restriction of $V$ to $J$ is semisimple.
+The generic sheets of a simple $J$-module $U$ occurring in $V$
+form a submultiset of the sheets on $X'$, by the direct-sum rule.
+At Berkovich points, extend coefficients to obtain representatives,
+take the point of the product of the framed representation varieties
+given by the actual blocks, and use continuity and rigid density for
+the direct-sum morphism. Finite-cover pullback has the same
+compatibility. The generic intersections of the sheets of $U$ with
+the packets define factors on $X'$. Indeed their coefficients are
+invariant and integral on the finite splitting cover of $X'$, hence
+descend and extend. They separate as ambient covectors near $C$.
+
+If $U$ used two packets, the compact separation theorem
+\cite[Thm.~1 and its application to individual constituents]{Sep}
+would exclude absolute irreducibility on the image of $\pi_1 C$
+in the valued case. Its general-linear version subtracts the scalar
+mean. Over $\C$ the separated packet defines a nontrivial Higgs
+projector near $C$. Locally contract with a tangent vector separating
+the groups and take the sum of the corresponding primary spaces.
+Simultaneous primary decomposition makes the projector independent
+of the separating vector. Its restriction to $C$ is a Higgs
+endomorphism and hence flat by full faithfulness \cite{Sim}. Either
+conclusion contradicts the surjection onto $J$. The restrictions of
+different ambient covectors to $\Omega_C^1$ may coincide here.
+
+Group whole $J$-isotypical spaces by their unique packet.
+Conjugation by $\Gamma$ permutes these subspaces as it permutes the
+packets, by naturality of their sheets. The subspace for $B$ is
+therefore an actual $\Gamma_B$-module $W_B$ in $V$. Its spectrum and
+dimension can be checked on $X'$. Transport of the subspaces gives
+the induction. The block-permutation determinant formula gives the
+last identity. Conversely restriction of the indicated induced sum
+to a common normal cover proves its spectral formula. No action of
+the fundamental group of the ramified splitting cover needs to
+descend through a kernel.
+\end{proof}
+
+\begin{corollary}\label{singleton}
+If all packets are singletons, $b$ of trace zero belongs to either
+determinant-one image precisely when
+\[
+       \left.\prod_{[B]}\varepsilon_B^{d_B}\right|_{\ker(\oplus T_B)}=1 .
+\]
+In that case it belongs to both images.
+\end{corollary}
+\begin{proof}
+Necessity follows from the determinant formula for the actual $W_B$.
+For sufficiency realize the scalar sheet on each $X_B$ by $d_B$
+copies of a line. In the harmonic normalization its real periods
+give a positive complex character or a character in monomials over
+a common valued extension of $K$. For the latter take a basis of the
+finitely generated additive subgroup of $\R$ of all periods and
+assign those log-radii to independent Gauss variables. The product
+of transferred scalar determinants is trivial by the trace condition.
+The inverse sign, as a character of the image of $\oplus T_B$ into
+the roots of unity, extends to the target by divisibility. Twist
+one line on each $X_B$ using this extension. This is the phase
+construction of \cite{Coll}. Theorem~\ref{split} makes its obstruction
+necessary for the entire character variety.
+\end{proof}
+
+Write $b_B^0$ for the multiset obtained by subtracting the mean from
+each sheet. Its rank is the dimension of the span of its generic
+covectors over the splitting function field. The following determinant
+variants of the rank-one result will be used. A unit character has
+absolute value one on every word.
+
+\begin{lemma}\label{rankone}
+Let a semisimple general-linear system $W$ on a smooth projective
+$S$ have centered spectrum $a$ of rank at most one. Its unmarked
+general-linear spectrum occurs in the other field. In each of
+the following cases the replacement can have determinant
+$\Phi(\det W)$.
+\begin{enumerate}
+\item Each distinct sheet is a global one-form on $S$.
+\item The degree is even, or the generic centered top coefficient
+is nonzero.
+\item $\det W$ is a $(\dim W)$th power as a character on
+$\pi_1 S$ after coefficient extension.
+\end{enumerate}
+Here $\Phi$ transports roots of unity compatibly and uses a
+multiplicative section of the prescribed real log-moduli. Its choices
+can be made simultaneously for finitely many systems.
+\end{lemma}
+
+\begin{proof}
+Normalize by a scalar character of log-modulus
+$\log|\det W|/\dim W$, using Gauss monomials or positive real
+numbers. Restore it at the end. The normalized determinant $\delta$
+is a unit character. In (1) use scalar lines for the forms and
+correct the remaining unit character on one line. In (3) divide $W$
+by its determinant root, apply the determinant-one rank-one theorem
+\cite[Thm.~1]{Rank}, and twist by the transported root.
+
+We detail the changes to \cite{Rank} for the other assertions.
+The normalized $W$ can be enlarged to $W\oplus\delta^{-1}$ in the
+special linear group, adding one zero sheet. The auxiliary building
+map and orbifold descent in \cite[\S\S1--2]{Rank} therefore apply to
+the same nonzero rank-one foliation and the factor $a$. In the pencil
+case its coefficients descend regularly on the gcd orbifold curve.
+For odd degree, or an even-degree polynomial with an odd-degree
+factor, the odd-degree companion construction and scalar shifts
+in \cite[\S3]{Rank} give the unmarked result. In even degree with
+identically zero centered top coefficient, remove one zero sheet.
+The remainder is a trace-free orbifold polynomial of odd degree,
+so take its determinant-one companion and put the prescribed unit
+character $\Phi(\delta)$ on the zero line. For rank zero take
+repeated scalar lines and correct the determinant on one line.
+
+In any degree with nonzero generic centered top coefficient, use
+the original normalized $W$ in the pencil argument of
+\cite[sections on the complex and arithmetic factors over a pencil]{Rank}.
+Its Clifford blocks on a finite \'etale stabilizer have projective
+factors $A$ of zero spectrum and an orbicurve factor $B$. Their
+marked replacements preserve the special linear central characters.
+On the product of their scalar extensions the original block is
+$\chi(A\otimes B)$, and $\Phi(\chi)(A'\otimes B')$ descends and has
+the transported determinant. The split elliptic exception corrects
+the determinant on a single line. The exceptional negative genus-zero
+case forces a zero sheet of the \emph{total normalized} $W$, excluded
+by hypothesis. This exclusion and the constructions for the individual
+orbicurve ranks are independent of the parity of $\dim W$.
+These computations in \cite{Rank} transport the
+actual determinants of the blocks and fix all induction signs.
+They apply to unit $\delta$ of any order. For the phase map use a
+coefficient embedding into $\C$ on the finitely generated field of
+all needed entries, complex phase, and a retraction of the circle
+onto its divisible subgroup of roots of unity. Make the identifications
+of the roots of unity over all the factors at once. Multiply the
+resulting phase by the positive character of the desired modulus for
+complex output, or by common Gauss monomials for valued output.
+
+For a nonclassical valued input in this pencil case, the bounded-fibre
+approximation in \cite[paragraph on arithmetic nonclassical inputs]{Rank}
+applies to $W$: the fibre group has unit word eigenvalues, since $W$
+is a summand of the enlarged system. In the strict affinoid
+approximation of the framed bounded-fibre representation impose
+also $|\det W(g)|=1$ for finitely many generators, and prescribe
+exact determinants on lifts of generators of $H_1(S,\Z)_{\rm tors}$.
+These are unit inequalities and equations over a finite extension
+containing the specified roots of unity. The given framed point
+belongs to the resulting strict affinoid, where rigid points are
+dense. Nonzero generic top coefficient is open, so approximants
+may be taken with it nonzero. Their complex replacements have the
+prescribed determinant on torsion. The discrepancy on the free
+quotient has a unitary root of order $\dim W$; twist to obtain
+exactly the same prescribed unit determinant at every stage.
+Properness of the complex fixed-determinant Hitchin map then gives
+the assertion at the original point. For valued output the marked
+approximants of \cite{Rank} preserve signs and central characters.
+The rational approximations to scalar log-moduli use one common
+rule for all blocks; their determinants converge to the prescribed
+rule also at the character level. Equivalently assemble the marked
+factors and the scalar characters over a common valued extension.
+
+In the no-pencil case all forms on a splitting resolution are
+constant multiples of a non-pencil one-form. The compact curve of
+\cite[lemma on curves separating the eigenform clusters]{Geo} separates
+the distinct sheets as ambient covectors and has finite-index image
+on fundamental groups. On the pullback of the resolution to a finite
+\'etale normal cover of $S$ with connected algebraic monodromy, a
+component of the lifted curve still has finite-index image, since
+the resolution is generically finite dominant and the base change
+\'etale. Every simple module on this normal cover remains absolutely
+irreducible on the finite-index image. Compact separation, or its
+complex projector proof above, forces its spectrum to be a single
+scalar sheet, equal to its trace divided by its dimension.
+Grouping the actual isotypes and inducing transports their determinants
+by the scalar-line construction of (1), as in \cite[final section]{Rank}.
+This uses the actual input in either field and also proves the
+unmarked assertion in the no-pencil case.
+\end{proof}
+
+\begin{theorem}\label{compare}
+Suppose the centered data $b_B^0$ of all divisorial packets have
+rank at most one. Either of the following conditions gives
+$b\in B_\C\Longleftrightarrow b\in B_K$ in the full original rank.
+\begin{enumerate}
+\item Every packet has individually global sheets on $X_B$, has even
+degree, has nonzero generic centered top coefficient, or satisfies
+$H_1(X_B,\Z)[d_B]=0$.
+\item The map $\bigoplus_{[B]}d_BT_B$ on $H_1(X,\Z)$ is injective.
+In particular it suffices that $H_1(X,\Z)[r]=0$ for the total rank $r$.
+\end{enumerate}
+In (1) no homological condition is needed if each packet has at most
+two distinct generic labels. Their multiplicities, ramification within
+packets, and the total spectral rank are unrestricted.
+\end{theorem}
+\begin{proof}
+Start with a realization in either field. Theorem~\ref{split}
+gives its actual blocks. A character of a finitely generated abelian
+group $A$ over an algebraically closed field of characteristic zero
+has a $d$th root as a character precisely if it is trivial on $A[d]$,
+by decomposition into cyclic groups. In (1) apply Lemma~\ref{rankone}
+using one common $\Phi$. All block determinants and coset signs
+transport together, giving total determinant one. If just two labels
+occur, either both are fixed on $X_B$ or its stabilizer interchanges
+them. In the latter case their multiplicities coincide and the two
+centered labels are opposite nonzero covectors.
+
+In (2) take unmarked general-linear replacements. Finitely many
+valued points and scalar characters can be realized over a common
+valued extension: first extend base scalars to a completed algebraic
+closure of $K$, then amalgamate the valued coefficient fields over it,
+or choose a point over the given tuple in the analytic product.
+The induced sum realizes $b$, with unit determinant character
+$\delta_0$ since $b$ is trace-free. Twisting whole packet modules by
+unit characters $\xi_B$ changes the determinant by
+$\prod_{[B]}\xi_B\circ(d_BT_B)$. Injectivity defines
+$\delta_0^{-1}$ as a character of the image of $\oplus d_BT_B$.
+It extends to its whole target since the unit group of an
+algebraically closed valued field, like the circle, is divisible.
+This corrects the determinant without changing a sheet.
+Finally $\sum_{[B]}d_B (X_B\to X)_*T_B$ is multiplication by
+$\sum_{[B]}d_B\deg(X_B/X)=r$, giving the last torsion criterion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Purity} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0BMB}{Purity of branch locus}.
+\bibitem{Sim} C. Simpson,
+\href{https://www.numdam.org/item/PMIHES_1992__75__5_0/}{Higgs bundles and local systems}.
+\bibitem{Sep} Project note,
+\nolinkurl{compact_spectral_separation_building.tex}.
+\bibitem{Geo} Project note,
+\nolinkurl{spectral_rank_geometric_restriction_and_companions.tex}.
+\bibitem{Coll} Project note,
+\nolinkurl{spectral_collision_divisors_and_picard_one_surfaces.tex}.
+\bibitem{Rank} Project note,
+\nolinkurl{rank_one_locus_fixed_scale_hitchin_images.tex}.
+\end{thebibliography}
+\end{document}

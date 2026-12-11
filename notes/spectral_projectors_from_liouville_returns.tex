@@ -1,0 +1,461 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Spectral projectors from the returns of a Liouville trajectory}
+\hypersetup{pdftitle={Spectral projectors from the returns of a Liouville trajectory}}
+\date{}
+\raggedbottom
+\begin{document}
+\maketitle
+
+Let $Y\to X$ be a smooth connected simply ramified cubic spectral curve.
+Fix the signed network for which abelianization is known. We give a
+test on a vector in the fibre $E_x$ of the given local system. Its
+answer at a marked sheet $a$ is the chamber line of that abelianization.
+It uses the matrices of finitely many closed returns of a Liouville
+trajectory. The geometric input beyond those matrices is the forward
+rule for detours at the chosen network phase. In particular the test
+retains all the coefficients of the return transport, including its
+units. The output is a projector on $E_x$ and extends to a rank-one
+operator for each open spectral path.
+
+\section{The two return measurements}
+Take a complete non-archimedean coefficient field $K$ of characteristic
+zero. For the affinoid argument we first take $K$ algebraically closed.
+Here are the precise comparison hypotheses. After fixing the periods
+and a signed reference, the forward construction gives a convergent
+family on the unit-character torus of the compact curve $Y$, with
+algebra of functions
+\[
+ R=K\langle z_1^{\pm1},\ldots,z_b^{\pm1}\rangle,
+ \qquad b=2g(Y).
+\]
+An element of $H_1(Y,\Z)$ contributes its Laurent monomial. The
+reference accounts for the valuations and for the prescribed signs
+around the deleted ramification points. For the given input $E$,
+assume there is exactly one geometric point in this family with
+nonabelianization isomorphic to $E$. Assume $E$ absolutely irreducible.
+These are the smooth correspondence hypotheses. In the repo they hold
+for the simply ramified local-field construction with admissible real
+periods and its stated $\mathbb C_p$ extension \cite{local,cubic}.
+The local-field version of this argument is also given below. A
+determinant twist is allowed by twisting the spectral reference by its
+pullback. The test only uses an ordinary basepoint at which the network
+identifies the forward fibre with the sum of its three sheet fibres.
+For a completed network choose the basepoint off the walls of all
+finite cutoffs, with the corresponding compatible sheet frames.
+
+Choose a generic Liouville trajectory
+$\lambda(\dot y)=e^{i\theta}$ on $Y$. One can take the network and
+the trajectory at the same phase when it satisfies both genericity
+conditions. Take an admissible transversal interval $I$ of its
+interval-exchange suspension and a basepoint $y_0\in I$ as above,
+with $x=\pi(y_0)$. Each return band is visited by a single dense
+trajectory. Take one such flight in each band, preceding it and
+following it by paths in $I$ to and from $y_0$. Denote the projections
+of these based loops by $h_1,\ldots,h_d$. The short closing paths on
+the transversal are part of the measurements. Density in almost
+every direction follows from \cite{KMS}. The suspension may mark the
+finitely many additional points to be avoided.
+
+\begin{lemma}
+The loops $h_1,\ldots,h_d$ generate $\pi_1(X,x)$.
+\end{lemma}
+\begin{proof}
+Use the usual suspension polygon over one interval. With its vertex
+classes punctured, the surface retracts onto the dual graph, a bouquet
+with one edge for each pair of identified sides. Its loops are the
+return flights closed along the interval. Equivalently each return
+band attaches a strip to the transversal and contributes one generator;
+the complementary vertex disks impose relations on filling. Each flight
+in a given open band gives the same closed homotopy class. These loops
+therefore generate $\pi_1(Y)$ after filling the punctures.
+
+The image of $\pi_1(Y)$ defines a connected unramified covering
+$X'\to X$ through which $Y\to X$ lifts holomorphically. The lift is
+nonconstant, so its image is open and compact and $X'$ is compact.
+The degree of $X'\to X$ divides three. Degree three would make the
+lift an isomorphism and the original cover unramified. Thus $X'=X$.
+\end{proof}
+
+Write $A_g$ for actual transport in $E_x$ around a word $g$ in the
+returns and their inverses. Write $D_g\in M_3(R)$ for the forward
+matrix of the same loop. An entry of $D_g$ is the signed sum over
+its lifts with all allowed detours. Reference frames at the three
+points over $x$ turn these maps into elements of $R$. Two functions
+will be used:
+\[
+          t_g=\tr D_g,\qquad s_{a,g}=(D_g)_{aa}.
+\]
+The first sums the closed paths over all starting sheets. For the
+second keep only paths starting and ending on sheet $a$. Both sums
+are independent of the auxiliary bases of the three lines. Paths can
+be moved rel endpoints to perform a transverse detour calculation.
+For an infinite network these are the convergent action-cutoff sums
+of the forward construction \cite{local,GMN}.
+
+\section{A test in the initial fibre}
+Let $W$ be the words in the returns and inverses of length at most
+eight, including the empty word. Choose $w_1=1,w_2,\ldots,w_9\in W$
+such that $A_j=A_{w_j}$ form a basis of $\End(E_x)$. To see that
+this is possible, take the spans of words of length at most $n$.
+A stationary span contains the algebra generated by the returns.
+This algebra has dimension nine by absolute irreducibility and
+Burnside's theorem. The spans start in dimension one.
+Put $D_j=D_{w_j}$ and let $G_{jk}=\tr(A_jA_k)$. The trace pairing on
+the full matrix algebra is nondegenerate. Define
+\[
+      A_j^\vee=\sum_k(G^{-1})_{jk}A_k,
+      \qquad \tr(A_j^\vee A_k)=\delta_{jk}.
+\]
+Form the following quotient using only unmarked return measurements:
+\[
+  B_E=R/\bigl(t_g-\tr A_g : |g|\le17\bigr).                 \tag{1}
+\]
+One may use the smaller list of pair and generator-inserted triple
+traces from the proof below. The normalized trace of multiplication
+on this finite-dimensional $K$-algebra will be denoted by
+\[
+          \tau_E(f)=
+          \frac{\tr_K(M_f:B_E\to B_E)}{\dim_K B_E}
+          \qquad(f\in R).                                     \tag{2}
+\]
+In particular the evaluation of marked sums uses scalar operations;
+an input spectral character or a conjugating frame is not required.
+
+\begin{theorem}\label{thm:projector}
+The algebra in (1) is nonzero and finite-dimensional over $K$. For
+each sheet $a$ the operator
+\[
+             P_a=\sum_{j=1}^9 \tau_E(s_{a,w_j})\, A_j^\vee          \tag{3}
+\]
+is a rank-one idempotent. Its image is the $a$-th chamber line of
+the existing abelianization, embedded in $E_x$. Thus the desired
+test on a vector $v$ is $P_av=v$. The three projectors are mutually
+orthogonal and sum to the identity.
+\end{theorem}
+\begin{proof}
+We first identify the closed points of (1). At any such point $z$,
+$\tr(D_j(z)D_k(z))=G_{jk}$, so $D_j(z)$ are again a basis.
+Sending $A_j$ to $D_j(z)$ defines a linear isomorphism $T$ of
+matrix algebras taking the identity to the identity. For a return
+generator or its inverse $h$, expand $A_h A_j$ in the chosen basis.
+Its coefficients are determined by the nine pairings
+$\tr(A_hA_jA_k)$. The words $hw_jw_k$ have length at most seventeen.
+The same coefficients therefore expand $D_h(z)D_j(z)$ in the other
+basis. Thus $T(A_h B)=D_h(z)T(B)$ for every matrix $B$. Iteration
+and linearity make $T$ a unital algebra isomorphism. It is conjugation
+by some $Q:E_x\to K^3$, and in particular
+$D_h(z)=QA_hQ^{-1}$ for every return. Conversely a conjugacy for the
+given local systems gives all equations in (1).
+
+By the comparison hypothesis there is exactly one such point, say
+$z_*$. A strict affinoid algebra is Noetherian and Jacobson. Over our
+algebraically closed field the reduced quotient of $B_E$ is therefore
+$K$. Its nilradical is nilpotent, so $B_E$ is finite-dimensional:
+successive powers of the maximal ideal have finite-dimensional
+successive quotients. Multiplication by $f-f(z_*)$ is nilpotent,
+which proves $\tau_E(f)=f(z_*)$. This explains the normalization in
+(2) even if the equations cut out a nonreduced point.
+
+Let $e_a$ denote the diagonal elementary projector in the forward
+sheet frame. Then
+\[
+      \tau_E(s_{a,w_j})=\tr(e_aD_j(z_*))
+                     =\tr\bigl((Q^{-1}e_aQ)A_j\bigr).
+\]
+Trace duality gives $P_a=Q^{-1}e_aQ$. By irreducibility, two
+identifications $Q$ differ by a scalar, which cancels in this
+formula. This proves the assertions and independence of the
+chosen nine words. If one wants a single operator with three
+eigenlines, take $\sum_a c_aP_a$ for any three distinct $c_a\in K$;
+permuting the labels permutes the projectors.
+\end{proof}
+
+Over a finite extension $F/\mathbb Q_p$ the same formula is defined
+over $F$ in the comparison range. Every closed point in the affinoid
+trace fibre has a residue field finite over $F$. Applying the
+correspondence there identifies that point with the scalar extension
+of the signed $F$-line, since $E$ itself is in the $F$-valued image.
+Thus $(B_E)_{\mathrm{red}}=F$, and the trace argument applies verbatim.
+For any other complete coefficient field the same computation works
+where the stated convergent family and single geometric comparison
+point are available.
+
+\subsection*{Testing vectors by cancellation of return paths}
+There is a way to state the line test directly, without computing the
+value of any individual spectral holonomy. Given nine coefficients
+$c_j\in K$, make the same linear combination of return words twice:
+\[
+       B(c)=\sum_j c_j A_j,\qquad U(c)=\sum_j c_jD_j .
+\]
+Keep the combination if all three entries of column $a$ of $U(c)$
+vanish in $(B_E)_{\mathrm{red}}$. This is a linear condition on $c$.
+For example it can be tested by applying (2) entrywise. Then
+\[
+        \im P_a=\bigcap_{c\ \mathrm{kept}}\ker B(c).            \tag{5}
+\]
+In fact the space of kept combinations has dimension exactly six.
+In the comparison frame its image consists of all three-by-three
+matrices with zero $a$-th column. These matrices kill $e_a$, and for
+any vector with another nonzero component some such matrix sends that
+component to a nonzero vector. Six independent combinations therefore
+suffice. The cancellation uses the signed amplitudes of different
+return words, and can distinguish vectors with identical growth along
+the forward ray.
+
+One can test the same cancellation by bounds on forward path sums.
+For $\epsilon\downarrow0$ take the part $T_\epsilon$ of the affinoid
+torus on which $|t_g-\tr A_g|\le\epsilon$ for $|g|\le17$.
+Then keep $c$ exactly when
+\[
+       \lim_{\epsilon\downarrow0}\ 
+       \sup_{z\in T_\epsilon}\|U(c)(z)e_a\|=0 .
+\]
+Here one may use the compact Berkovich torus and the maximum of
+the three coordinate seminorms. The sets are nested compact sets
+with intersection the unique underlying point of (1). Continuity
+proves equivalence with the column test. This version uses a bound
+on marked forward paths and only unmarked observed path traces to
+specify the sets on which that bound is taken.
+
+\subsection*{Evaluation at finite precision}
+There are two ways to compute the marked numbers in (3) over a local
+field. We describe the first to give a terminating version with only
+the return measurements as input. Multiply the finite list of
+functions $t_g,s_{a,w_j}$ individually by known scalar powers of a
+uniformizer to make their restricted Laurent series integral on the
+unit torus. Choose enough extra output digits to undo the scalings and
+the fixed denominators of the trace-dual matrices. For $k$ increasing,
+tabulate the normalized sums on unit tuples modulo $\varpi^k$.
+Integral restricted Laurent series on units are determined at this
+precision by such a tuple. The cutoff bounds of the forward construction
+make each table finite. Retain those rows whose unmarked sums agree
+with the observed normalized traces modulo $\varpi^k$. Stop when the
+retained rows all give the same required digits of the marked sums.
+These digits are correct since the true row is always present.
+Termination follows by compactness: a sequence of retained lifts
+with incorrect fixed digits would have a convergent subsequence.
+Its limit has exactly the prescribed unmarked traces, hence is
+$z_*$ by the proof above, contradicting continuity of the marked
+sums. The table is computable from the forward rule for a prescribed
+network; its size can be large.
+
+Alternatively use the repo's integral comparison module \cite{readout}
+when the aligned norm diagram is supplied. At precision $N$ this is the
+cokernel of a finite linear presentation and is free of rank one over
+$\mathcal O_F/\varpi^N$. A formal unit monomial acts on it by its
+value at the true input. Each integral marked detour sum therefore
+acts by precisely its required scalar to that precision, by linearity
+and the action cutoff. This version does not enumerate unit tuples.
+In both versions the output sought from the computation is nine
+scalar pairings for each marked sheet. One never has to choose
+generators of the unknown embedded lines.
+
+\subsection*{Operators prepared before the input is given}
+Over a finite extension $F/\mathbb Q_p$ one can do the entire network
+comparison in advance. Fix the network, a point on each sheet over $x$,
+the three reference frames, and the return words, independently of the
+input system. A matrix expression of the following form will suffice:
+\[
+  B(A)=\sum_{w\in W}
+       f_w\bigl((\tr A_g)_{|g|\le17}\bigr) A_w ,
+       \qquad f_w\in F[(t_g)_{|g|\le17}].                       \tag{6}
+\]
+All its operations on an input are products, sums and traces of
+observed return matrices.
+
+\begin{theorem}\label{thm:prepare}
+For each $a$ there are expressions $B_{a,n}$ of the form (6), depending
+only on the forward data, such that on the full smooth local-field
+comparison family
+\[
+          P_a(E)=\lim_{n\to\infty}B_{a,n}(A).
+\]
+Consequently a test using only a preassigned bound on each expression
+is
+\[
+ v\in\im P_a(E)\quad\Longleftrightarrow\quad
+ \exists C_v<\infty\ \ \forall B\text{ of the form (6)},\quad
+ \|B(A)v\|\le C_v\sup_{z\in (\mathcal O_F^\times)^b}
+                            \|B(D(z))e^{(a)}\| .                 \tag{7}
+\]
+Here $e^{(a)}$ is the $a$-th standard column vector. The supremum in
+(7) is a number attached to the forward rule and the marked sheet.
+\end{theorem}
+\begin{proof}
+Put $U=(\mathcal O_F^\times)^b$. The map
+$z\mapsto (t_g(z))_{|g|\le17}$ is continuous and injective on $U$
+by the pair and triple trace proof and uniqueness for the smooth
+family. It identifies this compact set homeomorphically with its
+image. At each $z$, absolute irreducibility supplies scalars $c_w$
+with $\sum_{w\in W}c_wD_w(z)=e_a$ in the known forward frame.
+The same scalars give error at most $|\varpi|^n$ on a neighborhood.
+By compactness one may partition the total trace image into finitely
+many residue boxes so that one choice of scalars works throughout
+each occupied box. Normalize the finitely many trace coordinates
+into $\mathcal O_F$ before taking residues.
+
+The indicators of these boxes are uniform limits of scalar
+polynomials. For clarity, let $S_k$ represent
+$\mathcal O_F/\varpi^k$. For $s\in S_k$ put
+\[
+        f_s(T)=\prod_{r\in S_k\setminus\{s\}}\frac{T-r}{s-r}.
+\]
+This is $1$ modulo $\varpi$ on the residue ball of $s$ and $0$ modulo
+$\varpi$ elsewhere. For the latter assertion the valuation of
+$\prod_{r\ne s}(s-r)$ is independent of $s$, by counting residue
+classes at each smaller precision. For $T$ in the ball of $s'\ne s$
+there is an extra gain of at least $k-v_\varpi(s'-s)\ge1$.
+Powers $f_s^{p^l}$ converge uniformly on $\mathcal O_F$ to the ball
+indicator. Multiplying these polynomials over the coordinates deals
+with boxes. Approximate the finitely many indicators sufficiently
+well to absorb the norms of the chosen scalars and the bounded
+$D_w$. This gives an expression $B_{a,n}$ with
+\[
+             \sup_{z\in U}\|B_{a,n}(D(z))-e_a\|\le |\varpi|^n .
+\]
+Only forward sums have been used. If explicit choices are wanted,
+solve the word expansions on finite grids, refine the boxes, and
+verify the displayed accuracy there with enough extra digits to
+absorb all coefficient denominators. Integrality of suitably
+rescaled restricted series propagates each such test to its whole
+residue class. The existence just proved ensures a successful finite
+choice at every prescribed accuracy.
+
+At an actual input, conjugating by its fixed comparison $Q$ multiplies
+the bound by at most $\|Q\|\|Q^{-1}\|$. This proves convergence to
+$P_a(E)$ in the original fibre. If $Qv$ belongs to $Fe^{(a)}$, the
+right hand bound in (7) holds by evaluation at the true forward
+point. For any other $v$, take $B=1-B_{a,n}$. The marked column tends
+uniformly to zero, whereas $B(A)v$ tends to $(1-P_a)v\ne0$. This
+proves (7). In particular the bound tests cancellations between
+different return words, with the same coefficients on actual and
+forward transports.
+\end{proof}
+
+\section{Transport of the recovered line}
+There is an open-path version of (3). For a path $d:a\to b$ upstairs
+away from the ramification points let $x=\pi(a)$ and $x'=\pi(b)$.
+In the forward frames put its \emph{ordinary} signed formal path
+transport into the single $(b,a)$ entry of a matrix $U_d$, setting
+all other entries to zero. Take any downstairs path $h:x'\to x$.
+Then the map between the corresponding fibres of $E$, extended by
+zero on the other two initial lines, is
+\[
+  C_d=A_h^{-1}\sum_{j=1}^9
+              \tau_E\bigl(\tr(D_jD_hU_d)\bigr)A_j^\vee .        \tag{4}
+\]
+Indeed extend the comparison $Q_x$ to the other endpoint by
+intertwining ordinary downstairs transports in the two flat local
+systems $E$ and the nonabelianization. Thus
+$D_h(z_*)Q_{x'}=Q_xA_h$. Applying trace duality as above gives
+$C_d=Q_{x'}^{-1}U_d(z_*)Q_x$, which also proves independence of $h$.
+Formula (4) composes along matching lifted paths and is zero on
+composition at mismatched sheets. It gives the identity $P_a$ for a
+constant lifted path and $-P_a$ for a simple ramification meridian
+based on its sheet, including its transport to the basepoint. The
+projection of that meridian has identity transport in $E$.
+
+In particular one can follow the actual Liouville path, retaining its
+ordinary marked lift in $U_d$, and take for $h$ the reverse of its
+projection. At an elementary wall with receiving line $T$, identify
+both banks by the given downstairs transport and let $q:E_x\to E_x/T$.
+On the source line (4) then equals
+$(q|_{\im P_s^+})^{-1}q|_{\im P_s^-}$.
+The two source representatives have the same quotient image and the
+detour adds its value in $T$. For example, if in a common flat frame
+the source line changes from $Ke_1$ to $K(e_1+c e_2)$ and the other
+two lines stay fixed, its projector changes from $e_{11}$ to
+$e_{11}+c e_{21}$. The restriction of the new projector to the old
+line is precisely the ordinary matching across the wall. This local
+calculation distinguishes sheet transport from the uncorrected
+parallel transport of a fixed vector along the same trajectory.
+
+\subsection*{A nodal cubic and one additional comparison path}
+The construction also applies to the analytic nodal chart of
+\cite{cubic}. There the normalization $p:S\to X$ is a connected
+\'{e}tale cubic, the spectral image is integral nodal, and one works
+near an irreducible induced system $p_*L_0$. Fix the chart's tangential
+markings and signed forward construction. Take a small closed parameter
+polydisc in the domain of its analytic inverse theorem. The forward
+matrices on this disc depend on the handle holonomies and the two
+arrows at each node.
+
+There is a change to the measurement. The returns on $S$ now generate
+only $H=p_*\pi_1(S,y_0)$, of index three in $\pi_1(X,x)$. At a node
+with preimages $p_1,p_2$, choose paths $d_i:y_0\to p_i$ on $S$. Add
+to the measured generators the downstairs path $p(d_1)$ followed by
+$p(d_2)^{-1}$. Its lift from $y_0$ fails to close: the second path
+starts on $p_1$, whereas its lift ending at $y_0$ starts on $p_2$.
+The added loop is outside $H$, and a subgroup of prime index is
+maximal. This single comparison therefore supplies all the missing
+downstairs generators. With a dense trajectory starting at $y_0$ the
+two paths may themselves be taken to be initial trajectory segments
+followed by short arcs to the respective preimages.
+
+Use the algebra of the chosen polydisc for $R$ in (1). In this chart
+the geometrical trace fibre is a single point by \cite{cubic}, and the
+same trace-pairing proof gives (3) on every ordinary sheet. After
+transport along the marked exterior paths, put a nodal arrow in the
+single matrix entry from its source sheet to its target, as for $U_d$
+in (4). The other arrow goes in the opposite entry. Formula (4) then
+recovers the two maps between the actual lines, by exactly the same
+conjugacy calculation for an arbitrary such matrix. In rank one their
+composites give the two meridians $1+ba$ and $(1+ab)^{-1}$ in the
+chart's convention. This uses the prescribed nodal forward chart and
+also applies at the induced point, where both marked entries vanish.
+For other singularities the corresponding input is a forward family
+with the local attaching maps and a unique comparison point.
+
+\section{What can be read from a short arc alone}
+One part of the answer is already visible before consulting the return
+table. On an ordinary apartment chart at $x$ choose a two-sided short
+arc $x_s$, $|s|\le\epsilon$, on which
+$\Re(\lambda_j-\lambda_i)(\dot x_0)\ne0$ for $j\ne i$.
+The marked Liouville trajectory itself meets this condition at a given
+point for all but finitely many phases when $\lambda_i(x)\ne0$.
+Set $H_i(s)=\Re\int_0^s\lambda_i$ and pull back the three norms at
+$s=0,\pm\epsilon$ by actual parallel transport. For $h\in\R$ form
+the image in $\operatorname{gr}_h E_x=\{\nu_x\ge h\}/\{\nu_x>h\}$ of
+\[
+        \{v:N_s(v)\ge h+H_i(s)\quad(s=-\epsilon,0,\epsilon)\}.
+\]
+In an adapted parallel frame a competitor initially of height exactly
+$h$ violates one of the endpoint inequalities, by the sign change of
+$H_j-H_i$. A pure marked vector of height $h$ satisfies all three.
+Thus these images, as $h$ varies, give exactly one graded line over
+$\operatorname{gr}K$. This also works for ties of initial heights and
+dense value group. In the smooth forward comparison this is the
+initial line of $\im P_i$: the chamber norm is the minimum on the
+three summands, and all positive detour terms raise height. In a
+completed network this assertion can already be checked after
+discarding strictly higher-action terms on the local chart.
+The short test gives a residue check on the projector. The principal
+unit information and its continuation across walls in (3)--(4) come
+from the marked return sums.
+
+\begin{thebibliography}{9}
+\bibitem{GMN} D. Gaiotto, G. W. Moore, and A. Neitzke,
+\href{https://arxiv.org/abs/1204.4824}{\emph{Spectral networks}}.
+\bibitem{KMS} S. Kerckhoff, H. Masur and J. Smillie,
+\href{https://annals.math.princeton.edu/1986/124-2/p04}
+{\emph{Ergodicity of billiard flows and quadratic differentials}}.
+\bibitem{local} Project notes, \emph{Abelianization and
+nonabelianization over a non-archimedean local field}, sections on
+decorated inversion and simply ramified harmonic fibres.
+\bibitem{cubic} Project notes, \emph{Relative-phase abelianization
+for cubic spectral curves}, first theorem.
+\bibitem{readout} Project notes, \emph{Reading spectral holonomy from
+the network}, section on the comparison module.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,704 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\cor}{cor}
+\DeclareMathOperator{\Ind}{Ind}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\title{Marked tensor induction for building Hitchin spectra}
+\date{}
+\begin{document}
+\raggedbottom
+\maketitle
+
+Let $X$ be smooth, connected and projective over $\C$, let
+$\Gamma=\pi_1(X)$, and let $K/\Q_p$ be finite. Use compatible
+rank-one log-norm conventions for building and complex Higgs
+spectra. We first give an exact criterion for assembling given
+projective replacements on finite covers. We then apply it to arbitrary
+reductive arithmetic monodromy and to free quotients of curve products.
+
+\section{The group calculation}
+
+Let $G$ be a group and $W:G\to\GL_D(\overline K)$ a representation.
+Suppose its projectivization, after a fixed identification of its space,
+is a tensor product with factors in finite $G$-orbits indexed by $o$.
+An orbit is specified by a subgroup $H_o\subset G$ of finite index,
+the set $I_o=G/H_o$, and a homomorphism
+$a_o:H_o\to\PGL_{d_o}(\overline K)$. The orbit representation is
+projective tensor induction: $G$ permutes copies of a $d_o$-space
+indexed by $I_o$ and transports them by $a_o$. In addition allow a
+factor $b:G\to\PGL_m(\overline K)$ of finite image. Count it as a
+singleton orbit with $H_o=G$, $d_o=m$. Dimension-one factors can be
+omitted. Thus $D=\prod_od_o^{|I_o|}$. Write
+$w_o\in H^2(H_o,\mu_{d_o})$ for the pullback of
+$\SL_{d_o}\to\PGL_{d_o}$. All group cohomology uses trivial
+coefficients and ordinary discrete groups.
+
+Fix a multiplicative scalar map
+$\Phi:\overline K^\times\to\C^\times$ which fixes $-1$ and satisfies
+$\log|\Phi(z)|=c\log|z|_K$, for the convention constant $c$.
+For example, choose an abstract coefficient embedding
+$\sigma:\overline K\hookrightarrow\C$ and put
+\[
+ \Phi(z)=u\big(\sigma(z)/|\sigma(z)|\big)|z|_K^c .
+\]
+We will use either $u=\mathrm{id}$ or a group retraction from the
+circle onto $\mu_{2^\infty}$. The latter exists by divisibility of
+the Pr\"ufer group and projects every root of unity to its $2$-part.
+Write $\iota_o:\mu_{d_o}(\C)\hookrightarrow\mu_D(\C)$ for inclusion.
+
+\begin{theorem}\label{group}
+Given projective replacements $a'_o:H_o\to\PGL_{d_o}(\C)$, including
+a choice for $b$, let $w'_o$ be their marked classes. Their tensor
+product with the prescribed permutations admits a linear lift $W'$
+on $G$ satisfying $\det W'=\Phi(\det W)$ if and only if
+\begin{equation}\label{delta}
+ \sum_o (\iota_o)_*\cor_{H_o}^G(w'_o-\Phi_*w_o)=0
+                    \quad\text{in }H^2(G,\mu_D(\C)).
+\end{equation}
+In particular equality of the individual marked classes under $\Phi$
+suffices. For $u=\mathrm{id}$ one can always use $\sigma b$ for the
+finite projective factor, in its original dimension.
+\end{theorem}
+
+\begin{proof}
+Choose representatives $t_x$ of each coset and put
+$k(g,x)=t_{gx}^{-1}gt_x$. Choose determinant-one matrix lifts $A_o$
+of $a_o$, normalized at the identity. Write their scalar multipliers
+as $c_o(l,h)=A_o(l)A_o(h)A_o(lh)^{-1}$. The tensor matrix $T(g)$
+sends slot $x$ to slot $gx$ by $A_o(k(g,x))$. The multiplier of $T$
+is
+\[
+ C(g,h)=\prod_o\prod_{x\in I_o}c_o(k(g,hx),k(h,x)).
+\]
+This is the inhomogeneous transfer cochain into $\mu_D$. Indeed
+$k(g,hx)k(h,x)=k(gh,x)$ and each scalar multiplies the entire
+tensor once. Its class is the sum of the transferred classes
+under coefficient inclusion. The determinant of $T(g)$ is the sign
+$e(g)$ of its tensor-basis permutation. All matrices applied within
+the individual slots have determinant one. In particular $e$ is a
+character, canonically the same for the primed construction.
+
+Write $W(g)=s(g)T(g)$. Then $\delta s=C^{-1}$ and
+$\det W=s^De$. Form $T'$ from determinant-one lifts of the primed
+factors with multiplier $C'$. Every lift of the prescribed primed
+projective action has the form $W'=v\Phi(s)T'$. The determinant
+condition is $v^D=1$, since $\Phi(e)=e$. Its multiplication law is
+$\delta v=\Phi(C)/C'$. These equations are soluble precisely under
+\eqref{delta}. The determinant-one preimage of a finite projective
+image is finite, which permits the stated coefficient embedding.
+\end{proof}
+
+\section{Spectra and reduction to projectively simple factors}
+
+Take $G\subset\Gamma$ of finite index. For each $o$ assume $a_o$
+and $a'_o$ are reductive and have the same standard trace-free spectrum
+on the smooth projective cover with group $H_o$. For the finite
+factor the required spectrum is zero. It suffices that its replacement
+have zero projective Higgs spectrum, even if it has infinite image.
+
+\begin{proposition}\label{spectra}
+Under \eqref{delta} the lift $W'$ is reductive and has the full
+building spectrum of $W$, with every multiplicity. Ordinary induction
+from $G$ to $\Gamma$ and direct sums preserve this comparison and
+the equality of determinants under a common $\Phi$.
+\end{proposition}
+
+\begin{proof}
+Pass to a finite Galois cover subordinate to the normal cores of all
+the $H_o$. On it all permutations vanish, and the projective
+factors are restrictions of coset conjugates of $a_o$.
+The joint algebraic image of their primed analogues is reductive.
+Its unipotent radical maps into the unipotent radical of each
+projection, all of which are reductive by the finite-index
+condition. The product projections detect the radical. The tensor
+image is again reductive. Lifting it across a central scalar torus
+and taking a finite extension of the resulting identity component
+preserve reductivity here: the unipotent radical maps trivially
+to the projective image and a scalar torus contains no nontrivial
+unipotent elements.
+
+The trace-free sheets on this common cover are all sums of one
+sheet from each translated factor, counted with multiplicities.
+For building maps this follows directly from tensoring
+determinant-normalized norms. Two split norms on each factor admit
+a common splitting frame. In the resulting tensor frame all weight
+distances are sums of the individual weight distances. In their
+squared Euclidean norm the cross terms vanish because each list
+has sum zero. This embeds the product of buildings isometrically
+as a convex subspace after weighting each factor metric squared
+by $D/d_o$ per slot. For classical local-field actions all the
+constituent representations can be defined after finite coefficient
+extension. The product of their pluriharmonic maps is pluriharmonic
+in this subspace and also in the ambient building by convex
+projection. Its invariant differentials give the original ones by
+uniqueness for equivariant harmonic maps \cite[Theorem B]{DM}.
+On the complex side tensor compatibility of harmonic metrics gives
+the identical rule \cite{Sim}. The common scalar sheet has real
+periods proportional to $D^{-1}\log|\det W|_K$. The determinant
+equation and the modulus formula for $\Phi$ restore precisely this
+sheet. Pullback to a finite cover detects equality of all symmetric
+coefficients.
+
+After restriction to a common normal cover ordinary induction
+is the direct sum over coset translates. In a coset basis its
+determinant is the multiplicative transfer of the block determinant
+times the coset permutation sign to the block dimension. Applying
+$\Phi$ commutes with transfer and preserves that sign. Direct sums
+multiply the resulting determinants.
+\end{proof}
+
+\begin{corollary}\label{reduction}
+Every classical semisimple arithmetic representation of $\Gamma$ is
+a direct sum of inductions of blocks as above, with $b$ projectively
+finite and with the identity component of the algebraic monodromy of
+each nontrivial $a_o$ adjoint simple. Consequently marked fixed-scale
+realization for the unbounded projectively simple representations on finite
+\'etale covers suffices for $B_K(X,r)\subset B_{\C}(X,r)$ if the
+realizations use the coefficient embedding on roots of unity.
+It suffices more generally to meet \eqref{delta} block by block.
+\end{corollary}
+
+\begin{proof}
+Treat an absolutely irreducible constituent $V$. After extending
+coefficients let $L$ be its reductive algebraic monodromy, and put
+$N=\rho^{-1}(L^0)$. Choose an isotypic block $W$ for $L^0$.
+Its stabilizer $G$ has finite index and $V=\Ind_G^\Gamma W$.
+Under the central isogeny
+$Z(L^0)^0\times\prod_i S_i\to L^0$, with $S_i$ simply connected
+almost simple, its type is a central character times an exterior
+tensor product of irreducible $S_i$-modules $U_i$.
+Write $M$ for the multiplicity space. Conjugation by $G$ lifts to
+the simply connected derived cover and permutes its simple factors.
+Stabilizing the $L^0$-type identifies the transported irreducibles
+up to isomorphism. Choose one nontrivial $U_i$ per orbit. On its
+factor stabilizer $H_i$ intertwiners implementing the conjugations
+are unique up to scalars, giving $a_i:H_i\to\PGL(U_i)$.
+On $N$ the projective $a_i$ is precisely the action of the $i$th
+connected factor, which has adjoint simple image. Indeed its
+kernel in $S_i$ is central and the preimage of the scalar subgroup
+is the full center. Since the image of $N$ is dense in $L^0$ and
+$H_i/N$ is finite, this is the identity component of its closure.
+
+Use coset transport to identify the other $U_j$ in the orbit.
+Dividing the action on $W$ by the tensor-permutation intertwiners
+leaves an operator on $M$ up to scalars. In fact both operators
+implement the same conjugation on the full matrix algebra of the
+irreducible tensor factor. Its commutant is the matrix algebra
+on $M$. This gives a projective homomorphism $b:G\to\PGL(M)$
+which is trivial on $N$. Its image is finite. The connected
+central character contributes through the scalar cochain $s$.
+Theorem~\ref{group} and Proposition~\ref{spectra} now apply.
+For a bounded projective factor the arithmetic sheets are all zero.
+The coefficient-embedded complex system has the original marked
+class. Scale its Higgs field to zero and use properness of the
+projective Hitchin map. The resulting zero spectral value still
+lies in the original marked sector, which is closed and open
+by lifting a finite set of generator matrices and recording their
+finite central relator values \cite[Section 1]{Bound}.
+For a special-linear input the assembled determinant is
+$\Phi(1)=1$. Density of classical points, continuity of $h_K$
+and closedness of $B_{\C}$ extend an inclusion proved for all
+classical representations to the full Berkovich space.
+\end{proof}
+
+\begin{corollary}\label{rankonegroups}
+In arbitrary rank and on any $X$, a classical special-linear
+representation has its entire building spectrum in $B_{\C}$ if
+every unbounded projectively simple factor in
+Corollary~\ref{reduction} has algebraic identity component of
+type $A_1$. Arbitrarily many
+such factors can be permuted, and the finite multiplicity factor is
+unrestricted.
+\end{corollary}
+\begin{proof}
+A nontrivial irreducible module of the simply connected $A_1$ group
+of dimension $d$ is $R=\operatorname{Sym}^{d-1}$ on its standard
+two-space. Its connected projective image $S$ is $\PGL_2$.
+The normalizer of $S$ in $\PGL_d$ is $S$: every automorphism of
+$\PGL_2$ is inner, and the projective centralizer is trivial by
+Schur's lemma and the absence of characters on $\SL_2$. Thus the
+entire factor $a_o$ is obtained from a dense two-dimensional
+projective representation $a$ via the induced algebraic homomorphism
+$\overline R:\PGL_2\to\PGL_d$, after finite coefficient extension.
+
+The marked rank-two theorem \cite{Two} supplies a complex
+replacement $a'$ with the same quadratic and the same topological
+projective bundle. In particular the $\mu_2$ group lifting class
+is preserved: its pullback is the topological lifting obstruction
+and $H^2(\pi_1Z,\mu_2)\to H^2(Z,\mu_2)$ is injective for the
+stabilizer cover $Z$, by the universal-cover five-term sequence.
+Applying $R$ to determinant-one lifts sends the central sign to
+$(-1)^{d-1}I_d$. Thus $\overline R a'$ has the entire desired
+$\mu_d$ marked class.
+
+On the split-norm building the symmetric-power norm in an adapted
+basis $e_1,e_2$ gives the monomial $e_1^{d-1-j}e_2^j$ weight
+$(d-1-j)x_1+jx_2$. This is independent of the splitting basis,
+as it is the quotient norm of the tensor norm on the symmetric
+quotient: in an adapted tensor basis the monomials are disjoint
+classes of words of identical weight. Simultaneous splitting of
+two norms shows that the resulting map on reduced buildings is
+isometric up to the single constant given by the sum of squared
+weights. Its image is convex. Thus the standard sheets
+$\{\alpha,-\alpha\}$ go to $(d-1-2j)\alpha$ for $0\le j<d$.
+The complex symmetric power gives the identical sheets. These are
+full marked replacements with $u=\mathrm{id}$. Apply
+Corollary~\ref{reduction}, including its bounded-factor case.
+\end{proof}
+
+\begin{proposition}\label{stable}
+For fixed $X,r$ there exists $m_0=m_0(X,r)>0$ with the following
+property in every residue characteristic. If the projectively simple
+factors of a classical special-linear system have complex
+realizations of their trace-free spectra on their stabilizer
+covers, with arbitrary marks, then $m_0$ copies of its full
+spectrum occur in $B_{\C}(X,m_0r)$. If the hypothesis holds for
+every classical system, the conclusion holds on the full Berkovich
+space. The same $m_0$ works for all such systems and primes.
+\end{proposition}
+\begin{proof}
+Only finitely many finite-index subgroups $H\subset\Gamma$ of
+index at most $r^2$ occur, since $\Gamma$ is finitely generated.
+This bound includes all block stabilizers and their factor stabilizers
+in Corollary~\ref{reduction}: the number of summands in an induced
+constituent is at most $r$, and the number of factors of dimension
+at least two is at most $r$. Every such $H$ is finitely presented,
+so $H^2(H,\mu_d)$ is finite for $d\le r$. Indeed a classifying
+space can be made from a finite presentation complex by attaching
+cells of dimension at least three, leaving finite cellular
+$2$-cochains with these coefficients.
+
+Each class realized by a complex projective $d$-dimensional
+representation of $H$ splits on a finite-index subgroup.
+The determinant-one lifting extension $\widehat H$ is finitely
+generated. Reduce its tautological matrix representation over a
+finitely generated coefficient ring with all differences of distinct
+$d$th roots of unity inverted. Reduction at a maximal ideal gives
+a finite quotient in which $\mu_d$ embeds. Its kernel maps
+injectively to $H$ with finite-index image and gives a section
+there. Choose one splitting subgroup for each realized class in
+the finite lists, and let $J$ be the intersection of their normal
+cores in $\Gamma$ and of the cores of all the stabilizers.
+Then $J$ has finite index depending only on $\Gamma$ and $r$.
+
+On the $J$-cover all tensor and summand permutations disappear,
+and the projective replacements and their translates have
+determinant-one lifts there. Use a trivial multiplicity space.
+For each translated original block $V$ of dimension $d$ multiply
+its replacement by the positive scalar character $|\det V|_K^{c/d}$.
+The resulting determinant on the sum of all blocks is one since
+the original determinant is one. Its spectrum is the pullback of
+the original spectrum by the tensor rule in
+Proposition~\ref{spectra}. Induce to $\Gamma$. Every translate
+has the same descended spectral polynomial; hence the induced
+spectrum repeats the original one $[\Gamma:J]$ times, and its
+determinant is a sign. Take two copies. Finally the operation on
+characteristic polynomials $P\mapsto P^{m_0}$ is continuous for
+$m_0=2[\Gamma:J]$, and $B_{\C}(X,m_0r)$ is closed. This proves
+the assertion for Berkovich limits.
+\end{proof}
+
+\begin{proposition}\label{dimensions}
+Consider the tensor blocks above, counting the slots in every
+permutation orbit separately. Suppose each unbounded projective
+factor on its stabilizer cover factors through a surjective map
+on fundamental groups induced by a holomorphic pencil to a compact
+hyperbolic effective orbicurve, possibly after modification.
+Fix the $2$-primary phase $u$ for every block. An absolutely
+irreducible constituent of dimension $n$ has a complex replacement
+with its full spectrum and determinant $\Phi(\det V)$ whenever
+\[
+ n\le11,\qquad n\text{ is odd},\qquad\text{or}\qquad
+ n=2q\text{ for a prime }q .
+\]
+Consequently the same comparison holds for a direct sum whenever
+each constituent has one of these dimensions.
+
+There is also a criterion using the common phase $u=\mathrm{id}$.
+It suffices for every unbounded slot to have dimension in
+$\{2,3,4\}\cup[45,\infty)$. Its finite multiplicity and bounded
+projective factors may have arbitrary dimension.
+\end{proposition}
+\begin{proof}
+Write $n=[\Gamma:G]D$, with $D=m\prod_i d_i$, where $m$ is
+the finite multiplicity dimension and the $d_i>1$ are the slot
+dimensions. If the projective action on the whole block $W$ is
+bounded, all its trace-free sheets are zero. Take $D$ copies of
+$|\det W|_K^{c/D}$ and twist one by the unitary part of
+$\Phi(\det W)$. This also handles an empty list of slots.
+
+For the $2$-primary phase a slot of dimension two or four retains
+its entire marking. For an unbounded slot use the marked orbicurve
+theorems \cite{Mark,Quartic} and pull back. For a bounded slot
+use the zero-spectrum realization of its original class in
+Corollary~\ref{reduction}. Every odd-dimensional slot has projected
+class zero. Use the determinant-one orbicurve companion
+\cite{Odd} in the unbounded case and a trivial representation in
+the bounded case. If $m$ is odd use the trivial multiplicity
+action, and if $m$ is a power of two use the embedded finite
+matrices. These choices give \eqref{delta} whenever all slots are
+of dimension two, four or odd and $m$ is odd or a power of two.
+
+If $n$ is odd then $m$ and all $d_i$ are odd. For $n\le11$
+and a nonempty slot list one has $m\le5$, so the multiplicity
+test always holds. The only slot dimensions in this range outside
+the preceding list are the even $d_i\ge6$. Such a slot is alone
+and $m=1$. For $n=2q$ every proper divisor belongs to $\{1,2,q\}$,
+so again the only other case is a single slot $d_i=n$ with $m=1$.
+For a single unbounded slot with $m=1$ the genuine linear block
+lemma \cite[Section 2]{Sol} applies with $s=1$ on the $G$-cover.
+It realizes the full spectrum with precisely $\Phi(\det W)$ in
+every dimension. A modification preserves fundamental groups and
+detects the symmetric differentials by pullback. Induce from $G$
+and sum by Proposition~\ref{spectra}, with the same phase throughout.
+
+For the last assertion retain the full mark of each unbounded slot
+by \cite{Mark,Quartic,High} in coarse genus zero and
+\cite{Mark,Bound} in positive coarse genus. The bounded slots
+retain their full marks by Corollary~\ref{reduction}; the finite
+multiplicity retains its full mark by coefficient embedding.
+Theorem~\ref{group} and Proposition~\ref{spectra} conclude.
+\end{proof}
+
+The conditions on $n$ concern individual constituents. For example,
+a dimension-six slot and an independent dimension-two slot can
+first occur in dimension twelve. The dimension argument gives no
+unrestricted assertion there or for a larger rank containing such
+a direct summand. The full-mark criterion also applies in infinitely
+many further dimensions: an irreducible constituent whose dimension
+has no divisor in $[5,44]$ has no slot in that interval.
+
+\section{Free quotients of products of curves}
+
+Let $Y=\prod_i C_i$ be a product of connected smooth projective curves
+and let a finite group $A$ act freely by factor automorphisms and
+permutations. Put $X=Y/A$. For a factor $C_i$ let $A_i$ be its
+setwise stabilizer in $A$ and $D_i$ the image of $A_i$ in
+$\operatorname{Aut}(C_i)$.
+
+\begin{theorem}\label{products}
+For arbitrary $A$, $B_K(X,r)=B_{\C}(X,r)$ for $r\le11$.
+The same equality holds in every rank if every $C_i$ of genus at
+least two has quotient $C_i/D_i$ of positive genus.
+\end{theorem}
+
+\begin{proof}
+Put $N=\pi_1(Y)$. Its restriction on any irreducible constituent
+of a classical system is semisimple, since its algebraic closure
+has finite index in a reductive group. Choose an irreducible $N$-type
+$\boxtimes_i U_i$, its isotypic block $W$, and its stabilizer $G$.
+The tensor decomposition follows by taking isotypic subspaces for
+one direct factor at a time, since the other factors commute with it.
+Put $d_i=\dim U_i$ and $m=\dim M$ for the multiplicity. A factor
+with $d_i>1$ has genus at least two. Its stabilizer $H_i\subset G$
+maps onto the effective orbicurve group
+\[
+ \Pi_i=\pi_1^{\rm orb}([C_i/D_i']),\qquad
+ D_i'=\operatorname{im}(H_i/N\to\operatorname{Aut}(C_i)).
+\]
+Indeed an element of $H_i$ acts on the corresponding disk of the
+universal cover of $Y$ by a lift of a factor automorphism, and the
+lifts include the entire disk deck group $\pi_1(C_i)$. The map
+of groups is induced by the holomorphic projection of the
+$H_i$-cover to $[C_i/D_i']$. Its kernel acts trivially on the disk
+and hence centralizes $\pi_1(C_i)$. The Schur intertwiners of $U_i$
+therefore give a projective representation of $\Pi_i$ itself.
+Its restriction to $\pi_1(C_i)$ is projectively irreducible, so
+it is reductive. Its building spectrum pulls back to the standard
+factor spectrum by pluriharmonic pullback and uniqueness. As in
+Corollary~\ref{reduction}, after removing the tensor intertwiners
+the projective multiplicity action is trivial on $N$ and finite.
+The one-dimensional $U_i$ contribute to the common scalar sheet.
+
+If all the indicated coarse quotients have positive genus, so do
+$C_i/D_i'$ by Riemann--Hurwitz. In positive coarse genus the marked
+orbicurve realizations of \cite[Theorem 1 and the coarse-genus
+$\ge2$ argument]{Mark} and \cite[Section 3]{Bound} preserve the
+whole class for every $d_i$. Use $u=\mathrm{id}$ and keep the
+finite multiplicity representation by coefficient embedding.
+Theorem~\ref{group} and Proposition~\ref{spectra} apply without a
+rank bound.
+
+For arbitrary coarse quotients and $r\le11$, apply
+Proposition~\ref{dimensions} to each constituent using the
+factorization through the $\Pi_i$ just established.
+
+In both rank regimes induce and sum by Proposition~\ref{spectra}.
+Density and properness give $B_K\subset B_{\C}$ as above.
+The compactly supported degree comparison \cite[Theorem 1]{Degree}
+applied with the common cone $S=B_{\C}$ gives the reverse inclusion.
+\end{proof}
+
+\section{Varieties dominated by products and by subvarieties of products}
+
+\begin{proposition}\label{descent}
+Let $Z$ be smooth connected projective and let
+$a:\pi_1 Z\to\PGL_d(K)$ be unbounded with algebraic identity
+component adjoint simple and acting irreducibly. Suppose its
+trace-free sheets span at most one cotangent direction at a general
+point. After a smooth projective modification of $Z$, the entire
+projective representation factors through a holomorphic pencil to
+a compact hyperbolic effective orbicurve.
+\end{proposition}
+\begin{proof}
+Take a finite \'etale Galois cover $Z_0\to Z$ on which the algebraic
+closure is connected. The restricted image is still unbounded, and
+its building spectrum is the pullback. The connected adjoint-simple
+factorization theorem \cite[Sections 3--5]{Rank} supplies, on a
+modification of $Z_0$, a pencil $f_0$ with connected general
+fibres such that the projective representation factors through its
+orbicurve group. At a general point its fibre tangent space is the
+common kernel of the trace-free sheets. Indeed all sheets are
+pulled back from this curve, and at least one is nonzero since a
+constant harmonic map would give a bounded projective action.
+The spectral sheets on $Z_0$ are invariant as a multiset under the
+deck group $A$, so this group preserves the general fibre foliation.
+It preserves the function field of the coarse base $C_0$ inside
+$\C(Z_0)$: a rational function constant on general fibres belongs
+to $\C(C_0)$ by connectedness in characteristic zero. We thus have
+an equivariant rational map $Z_0\dashrightarrow C_0$. Resolve its
+indeterminacy equivariantly, for example by resolving the graph
+equivariantly. The deck action remains free because it is free on
+$Z_0$. The quotient gives a smooth modification of $Z$ and a pencil
+to $C_0/A$ with connected general fibres.
+
+A general fibre of the quotient has a finite \'etale cover by a
+general fibre of $f_0$, using the subgroup of $A$ stabilizing that
+fibre. The projective monodromy of the quotient fibre is therefore
+finite. Its image is normal in the total monodromy by the exact
+sequence of the smooth fibration on a dense open and surjection
+of that open fundamental group onto the compact one. A finite
+normal subgroup centralizes the connected algebraic monodromy.
+This monodromy has trivial centralizer in $\PGL_d$: conjugating
+by a linear lift of a projective centralizer gives a scalar
+character on the simply connected semisimple cover, which has no
+nontrivial characters, and Schur's lemma applies. The fibre
+monodromy is therefore trivial. The pencil with the actual gcd
+fibre multiplicities has orbicurve fundamental group the quotient
+by that general fibre image \cite[Section 5]{Rank}. It supplies the
+factorization of $a$. Its group maps onto an unbounded group of
+nonabelian simple identity component, so the orbicurve is
+hyperbolic. In dimension one take the identity pencil.
+\end{proof}
+
+\begin{corollary}\label{dominated}
+For $r\le11$ one has $B_K(X,r)=B_{\C}(X,r)$ if $X$ is dominated
+rationally by a product of smooth projective curves. More generally
+this holds if $X$ is dominated rationally by a smooth projective $W$
+admitting maps to $n\ge2$ smooth projective curves such that every
+pair map is dominant and the joint kernel on $\pi_1W$ is virtually
+solvable. For every $r$ and each such $X$ there is a single
+$m_0(X,r)>0$ such that the $m_0$-fold repetition of every spectrum
+in $B_K(X,r)$ belongs to $B_{\C}(X,m_0r)$ and the $m_0$-fold
+repetition of every spectrum in $B_{\C}(X,r)$ belongs to
+$B_K(X,m_0r)$, for all $K/\Q_p$.
+\end{corollary}
+
+\begin{proof}
+Resolve a rational dominating map. This preserves the source
+fundamental group and pairwise dominance. For any finite \'etale
+cover of $X$ a connected component of the pullback is still dominant
+and finite \'etale over the modified $W$. Such covers of $W$ still
+have virtually solvable joint kernel and pairwise-dominant maps to
+the original curves. A dominant map induces finite-index image on
+fundamental groups, by using a multisection and restriction to dense
+opens. A product with only one source curve can be enlarged by a
+redundant curve and projected back to the original source.
+
+Take any projectively simple factor from
+Corollary~\ref{reduction}. On its stabilizer cover and then a
+finite normal cover killing the component group, pull it back by
+the dominant source just described. The connected projective
+monodromy $S$ remains Zariski dense and unbounded if the original
+was unbounded. The image of the virtually solvable joint kernel
+has virtually solvable Zariski closure normal in $S$. This closure
+is finite since $S$ is simple, and central since $S$ is connected,
+hence trivial. The representation thus descends to the joint image
+$L\subset\prod_i P_i$, where $P_i$ is the $i$th curve group.
+Write $N_i=L\cap P_i$. Pairwise dominance puts the image of $L$ in
+every pair product at finite index. The elementary iterated-commutator
+lemma \cite[Section 1]{Pairs} gives $L/(\prod_iN_i)$ virtually
+nilpotent. Some $N_i$ therefore has nontrivial image, which is dense
+in $S$ by normality. Elements of $L$ with trivial $i$th coordinate
+centralize $N_i$, so have trivial image in $S$. The system descends
+to $\operatorname{pr}_i L$, a finite-index subgroup of $P_i$. The
+source map lifts holomorphically to the corresponding smooth curve
+cover. Pluriharmonic pullback and uniqueness imply that all sheets
+are pulled back from that curve. Dominance detects their generic
+cotangent span, so the original factor on its stabilizer cover has
+spectral rank at most one. Proposition~\ref{descent} now factors each
+unbounded projective system itself through an orbicurve.
+
+The unmarked projective Hitchin section on a hyperbolic orbicurve
+realizes every trace-free coefficient tuple in every rank
+\cite[Theorem 5.8]{ALS}. Pull it back for each unbounded factor and
+use trivial projective systems for the bounded ones.
+Proposition~\ref{stable} proves the building-to-complex assertion
+for repeated spectra.
+
+Proposition~\ref{dimensions} applies to the orbicurve factorizations
+just proved. It gives every classical building spectrum in ranks at
+most eleven and gives the stated constituent comparisons in other
+ranks. Density, closedness of the complex image and the compactly
+supported degree argument give equality of the full images for
+$r\le11$.
+
+For the reverse repetition statement take a semisimple complex
+representation on $X$. Its algebraic decomposition into induced
+tensor blocks is the same as in Corollary~\ref{reduction}. We first
+show that each factor $a$ with nonzero projective Higgs spectrum
+itself factors through an orbicurve on its stabilizer cover $Z$.
+The argument using $L$ and the commuting $N_i$ above uses only
+connected, adjoint-simple algebraic monodromy and applies over
+$\C$. Thus on a dominant smooth projective source $W_0\to Z$,
+obtained after the indicated finite covers, the pulled-back
+representation factors through one of the smooth curves.
+Take a general smooth complete-intersection multisection in $W_0$
+which is generically finite and dominant over $Z$. Normalize $Z$ in
+the Galois closure of its function field extension, and resolve
+equivariantly the cover and the rational maps to the multisection
+and its curve, resolving all conjugate maps at once. The resulting
+smooth $T$ is generically finite Galois over $Z$. The projective
+system pulled back to $T$ factors through a connected-fibre pencil
+$h:T\to D_0$ by Stein factorization. This pencil is nonconstant,
+since holomorphic pullback through a generically finite dominant
+map detects the original nonzero spectrum.
+
+The nonzero pulled-back spectral sheets recover the general fibre
+foliation of $h$ as their common kernel. The field argument in
+Proposition~\ref{descent} gives a rational quotient pencil on $Z$.
+Indeed $\C(D_0)$ is relatively algebraically closed in $\C(T)$
+and deck-invariant, so $\C(D_0)^A$ is relatively algebraically
+closed in $\C(T)^A=\C(Z)$ for the Galois group $A$. Resolve the
+quotient pencil and, by resolving the fibre product, the resulting
+map from the cover. A general fibre upstairs is generically finite
+and dominant over a general fibre downstairs. Its fundamental
+group therefore has finite-index image there. The upstairs fibre
+has trivial projective monodromy, so the image downstairs is finite
+and normal. The centralizer argument in Proposition~\ref{descent}
+kills it. The resulting orbicurve of fibre multiplicities gives
+the asserted factorization. Its group cannot be virtually abelian.
+This argument allows ramification in $T\to Z$. Functoriality of
+nonabelian Hodge theory on a smooth orbifold cover identifies the
+projective Higgs spectrum on $Z$ with a pullback.
+
+Every trace-free Hitchin point of a compact effective hyperbolic
+orbicurve is a limit of spectra of classical $p$-adic projective
+representations in the same dimension. Take the central lifting
+extension of the canonical projective Hitchin section. Its class
+is constant along the connected section. The smooth projective
+model for this extension in \cite[Section 6]{Degree} identifies
+the sector with prescribed faithful central scalar with the
+corresponding projective representations up to choices of lifts.
+Its spectra lie in the full orbicurve coefficient space: on the
+product cover the simply connected factor has trivial monodromy
+and the invariant tensors come from the curve. The complex sector
+maps onto this whole vector space by the orbicurve Hitchin section
+\cite[Theorem 5.8]{ALS}. Apply the degree theorem to this open and
+closed sector, taking that vector space as the common cone.
+Classical points over finite coefficient extensions are dense in
+the sector, yielding the claimed approximation after projectivizing.
+For a zero-spectrum factor use the trivial arithmetic system.
+
+Use the same $J$ as in Proposition~\ref{stable}. The marked classes
+of the classical projective approximants on stabilizer covers split
+on $J$: under a coefficient embedding each is among the complex
+classes used to choose $J$. Determinant-one lifts on $J$ are
+defined over a finite extension at each stage, since $J$ is finitely
+generated. Their tensor and sum spectra converge to the prescribed
+trace-free block data. It remains to match the scalar sheets.
+The real log-modulus characters of the translated blocks, divided
+by their respective ranks, lie in a finite power of
+$\operatorname{Hom}(J,\mathbf R)$. Their rank-weighted sum is zero
+because the input has determinant one. Approximate this tuple by
+characters valued in $c\log|\varpi|_K\,\mathbf Q$ subject to the
+same integral linear equations, using a basis of the free part of
+$J^{\rm ab}$ and a uniformizer $\varpi$ of $K$. At each stage a
+common ramified extension and powers of one uniformizer give scalar
+characters with exactly those log-moduli in the chosen convention
+and rank-weighted product identically one. The harmonic scalar
+differentials converge by linearity of the harmonic representative
+of a period class. The resulting arithmetic systems on the
+$J$-cover have determinant one. Induction to $\Gamma$ and doubling
+give determinant-one approximants to $m_0$ copies of the initial
+spectrum. Closedness of the full building Hitchin image
+\cite[final section]{Zoom} includes their limit.
+\end{proof}
+
+\section{A nonzero transfer on a curve}
+
+Even an orbit of size two can detect the full local obstruction.
+Let $G$ be the group of a closed oriented surface of genus at least
+two, and let $H$ have index two. On $H$ take a projective rank-two
+system $a$ whose first handle generators have determinant-one lifts
+in the quaternion group with commutator $-I$, the other generators
+acting trivially. Its mark generates $H^2(H,\mu_2)$. Take such a
+system $b$ on $G$ as well. Corestriction sends the oriented generator
+to the oriented generator because the homology transfer sends the
+base fundamental class to the fundamental class of its cover.
+In degree eight the product of the projective tensor induction of
+$a$ and the singleton $b$ therefore has zero multiplier class in
+$H^2(G,\mu_8)$. Its tensor permutation has determinant $+1$,
+since the swap on the two rank-two factors is repeated twice.
+It admits an $\SL_8$ lift. Replacing only $a$ by the trivial
+projective action preserves all zero spectra. It leaves a nonzero
+multiplier in $H^2(G,\mu_8)$, detected on the fundamental class
+by $-1$. The chosen replacement no longer assembles. This example
+concerns a specified system of factor choices.
+
+\begin{thebibliography}{9}
+\bibitem{DM} Y. Deng and C. Mese,
+\href{https://arxiv.org/abs/2410.07871}{Existence and unicity of
+pluriharmonic maps to Euclidean buildings and applications}.
+\bibitem{Sim} C. Simpson,
+\href{https://www.numdam.org/item/PMIHES_1992__75__5_0/}{Higgs
+bundles and local systems}.
+\bibitem{Mark} \emph{Orbicurve Hitchin spectra with prescribed
+projective lifting class}, accompanying project note
+\nolinkurl{marked_low_rank_orbicurve_spectral_realization.tex}.
+\bibitem{Quartic} \emph{Reducing the marked rank-four orbicurve
+comparisons}, accompanying project note
+\nolinkurl{marked_quartic_sphere_signature_reduction.tex}.
+\bibitem{High} \emph{Marked orbicurve Hitchin images in the
+presence of a zero sheet},
+accompanying project note
+\nolinkurl{marked_orbicurve_zero_sheet_gluing.tex}, Section 4.
+\bibitem{Bound} \emph{Bounded fibre monodromy and fixed-scale
+orbicurve Hitchin realization}, accompanying project note
+\nolinkurl{bounded_fibre_orbicurve_hitchin_realization.tex}.
+\bibitem{Odd} \emph{Odd-rank spectral realization on every compact
+orbicurve}, accompanying project note
+\nolinkurl{odd_rank_orbicurve_hitchin_section.md}.
+\bibitem{Sol} \emph{Fixed-scale Hitchin images for pencils with
+solvable fibre monodromy}, accompanying project note
+\nolinkurl{solvable_fibre_pencils_fixed_scale_hitchin_images.tex}.
+\bibitem{Degree} \emph{A compactly supported degree argument for
+fixed-scale Hitchin images}, accompanying project note
+\nolinkurl{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}.
+\bibitem{Rank} \emph{Rank-one building differentials and actual
+orbicurve factorization}, accompanying project note
+\nolinkurl{rank_one_building_differential_orbicurve_factorization.md}.
+\bibitem{Pairs} \emph{Pairwise dominant curve maps and ternary
+spectral differences}, accompanying project note
+\nolinkurl{pairwise_dominant_curve_maps_and_ternary_spectral_differences.tex}.
+\bibitem{Two} \emph{Dense $\PGL_2$ spectral realization with the
+topological bundle retained}, accompanying project note
+\nolinkurl{pgl2_spectral_realization_with_topological_type.md}.
+\bibitem{ALS} D. Alessandrini, G.-S. Lee and F. Schaffhauser,
+\href{https://arxiv.org/abs/1811.05366}{Hitchin components for
+orbifolds}.
+\bibitem{Zoom} \emph{Limits of the complex and building Hitchin
+images}, accompanying project note
+\nolinkurl{asymptotic_complex_and_building_hitchin_images.tex}.
+\end{thebibliography}
+\end{document}

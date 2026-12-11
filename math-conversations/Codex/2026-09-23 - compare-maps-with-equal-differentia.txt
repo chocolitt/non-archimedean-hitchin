@@ -1,0 +1,1036 @@
+Compare maps with equal differentia
+===================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-09-23 10:20 EDT ──
+
+Let D be a complex polydisc. A harmonic map from D to the affine building for SL_r(\mathbb{Q}_p) determines a collection of holomorphic symmetric differentials on D (on the regular locus, choose an apartment in which the land maps and take the symmetric polynomials in the derivatives of the corresponding harmonic functions). Suppose two such harmonic maps induce the same holomorphic symmetric differentials. How are they related to one another? Are they "the same" in some sense?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 10:20 EDT ──
+
+I’ll check what the differentials retain and what choices they forget, especially when the maps cross between apartments.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 10:22 EDT ──
+
+The differentials determine the maps locally up to a permutation of apartment coordinates and a translation. They do not determine how those local pieces fit together: already for \(\mathrm{SL}_2\), the same quadratic differential can come from a map whose image is a segment and one whose image is a tripod.
+
+
+── ASSISTANT   ·   2026-09-23 10:23 EDT ──
+
+**They are locally the same up to apartment isometries on the common regular locus, but globally they need not even have isometric images.** There is a folding ambiguity, already for \(\mathrm{SL}_2\).
+
+Write the two maps as \(u,v\). On a sufficiently small connected neighborhood where both land in apartments, choose coordinates
+\[
+u=(u_1,\ldots,u_r),\qquad v=(v_1,\ldots,v_r),
+\qquad \sum u_i=\sum v_i=0.
+\]
+Equality of all the symmetric differentials says that
+\[
+\{\partial u_1,\ldots,\partial u_r\}
+=
+\{\partial v_1,\ldots,\partial v_r\}
+\]
+as multisets of holomorphic one-forms. Thus, after a fixed permutation \(\sigma\),
+\[
+\partial v_i=\partial u_{\sigma(i)}.
+\]
+Since the coordinate functions are real-valued, this implies
+\[
+v_i=u_{\sigma(i)}+c_i.
+\]
+Consequently, **the maps have the same pullback metric and energy density almost everywhere**. If each map’s entire image lies in an apartment, this permutation-and-translation description holds globally. The translation is arbitrary real translation; it need not extend to an automorphism of the building.
+
+Here is an explicit counterexample to stronger uniqueness. Let \(T\) be the Bruhat–Tits tree of \(\mathrm{SL}_2(\mathbb Q_p)\), and choose three geodesic rays \(A,B,C\) starting at a vertex \(o\), with distinct initial edges. On the unit disc put
+\[
+h(z)=\operatorname{Re}(z^2).
+\]
+Define maps taking points to distance \(|h(z)|\) from \(o\) as follows:
+
+- \(u\) uses \(A\) wherever \(h>0\), and \(B\) wherever \(h<0\).
+- \(v\) uses \(A\) wherever \(h>0\), but sends the two components of \(\{h<0\}\) into \(B\) and \(C\), respectively.
+
+Both send \(\{h=0\}\) to \(o\). Locally away from \(0\), their apartment coordinates are \(\pm h\), so both induce the same quadratic differential, proportional to
+\[
+(\partial h)^2=z^2\,dz^2.
+\]
+
+These maps really are harmonic, including at \(0\). To see this, fold the tripod \(A\cup B\cup C\) onto \(\mathbb R\), assigning positive distance on \(A\) and negative distance on both \(B,C\). This is a \(1\)-Lipschitz map \(F\), which extends to \(T\) by nearest-point projection. We have
+\[
+F\circ u=F\circ v=h,\qquad E(u)=E(v)=E(h).
+\]
+For any competitor \(w\) with the appropriate boundary values,
+\[
+E(w)\ge E(F\circ w)\ge E(h),
+\]
+so both maps minimize energy.
+
+Yet \(u(D)\) is an interval and \(v(D)\) is a tripod. More explicitly, assigning the upper negative sector to \(B\) and the lower one to \(C\), for \(0<t<1\),
+\[
+u(it)=u(-it),\qquad d\bigl(v(it),v(-it)\bigr)=2t^2.
+\]
+Thus even their fibers and pairwise image distances differ. They agree at \(0\), and on an open set, without agreeing globally.
+
+In rank one, this ambiguity can be understood through different foldings of the tree associated to the common quadratic differential; the related universal-tree viewpoint is discussed in [Katzarkov–Noll–Pandit–Simpson, §1.4](https://arxiv.org/html/1311.7101#S1.SS4).
+
+One qualification: in complex dimension greater than one, ordinary harmonicity on a polydisc does not by itself ensure the holomorphicity in your premise; the intended setting is pluriharmonicity. The counterexample above also extends to a polydisc by depending only on its first coordinate.
+
+
+── USER  2   ·   2026-09-23 10:28 EDT ──
+
+Can you make a visualization of your example of u, v?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 10:28 EDT ──
+
+I’ll use the visualization skill to show the four sectors of the disc and how \(u\) and \(v\) send them into the tree, with a movable point to compare the two maps.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 10:31 EDT ──
+
+The picture compares \(z\) with its conjugate \(\bar z\). Their images always coincide under \(u\); under \(v\), they separate onto two branches whenever \(\operatorname{Re}(z^2)<0\).
+
+
+── ASSISTANT   ·   2026-09-23 10:34 EDT ──
+
+Drag the filled point \(z\), or use the sliders; the hollow point tracks \(\bar z\). Both maps travel distance \(|h(z)|=|\operatorname{Re}(z^2)|\) from \(o\).
+
+[Visualization: two-harmonic-maps.html]
+
+The difference is the lower sector: \(u\) sends it to branch \(B\), while \(v\) sends it to branch \(C\).
+
+
+── USER  3   ·   2026-09-23 12:57 EDT ──
+
+Cool. Now on the locus where the spectral cover is étale over X, there is a rank 1 F_p-local system obtained as the quotient of the two lattices corresponding to the image in the building (since the spectral cover measures where the lattice jumps). What is the monodromy of this F_p-local system around the ramification point? Is it independent of the harmonic map in this example? In general?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 12:57 EDT ──
+
+I’ll check how the lattice quotients fit together in this example, and whether the spectral data alone determine their monodromy.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 12:59 EDT ──
+
+The calculation gives trivial monodromy for both \(u\) and \(v\). There’s an important distinction here: their spectral curve has a node, and its normalization is unramified. At a genuine simple ramification point, the quotient-line transport instead gives monodromy \(-1\).
+
+
+── ASSISTANT   ·   2026-09-23 13:42 EDT ──
+
+**For the particular \(u,v\) above, the monodromy is trivial for both. At genuine simple ramification, it is instead \(-1\), independently of the map. At more general nonétale spectral points, it can depend on the map.**
+
+Here I’m using the natural transport induced by projections between the lattice quotients, without an additional sign twist.
+
+First, an important distinction: in our example the spectral curve is
+\[
+\eta^2=z^2.
+\]
+It has a **node** at the origin. Its normalization consists of two discs, each mapping isomorphically to the base. Thus we are computing monodromy around the puncture on each normalized sheet, rather than around genuine ramification.
+
+The calculation can be done entirely in
+\[
+W=\Lambda/p\Lambda\simeq\mathbb F_p^2,
+\]
+where \(\Lambda\) represents the central vertex. Initial directions of rays correspond to lines in \(W\). For distinct lines \(L,M\), the quotient projection gives a canonical isomorphism
+\[
+L\xrightarrow{\sim}W/M.
+\]
+These are the transition maps for the spectral local system.
+
+For \(v\), the cyclic sequence of directions is \(A,B,A,C\). On one spectral sheet, transport around the origin is
+\[
+A\longrightarrow W/B\longrightarrow A
+\longrightarrow W/C\longrightarrow A,
+\]
+where each pair of arrows consists of a projection and its inverse. Its monodromy is therefore \(1\). The other sheet also has monodromy \(1\), as do both sheets for \(u\).
+
+**At genuine ramification in rank two, the answer is always \(-1\).** Here is a calculation that includes higher-order zeros. Suppose \(q\) has a zero of order \(m\), giving \(n=m+2\) prongs. Write their cyclic residue directions as
+\[
+L_i=\mathbb F_p a_i\subset W.
+\]
+Adjacent lines are distinct; nonadjacent lines may coincide because of folding. Two successive transitions give
+\[
+L_i\longrightarrow W/L_{i+1}\longrightarrow L_{i+2},
+\qquad
+a_i\longmapsto
+\frac{\det(a_i,a_{i+1})}{\det(a_{i+2},a_{i+1})}\,a_{i+2}.
+\]
+
+Genuine ramification means \(m\), hence \(n\), is odd. One loop **upstairs** makes two turns downstairs, so the product visits every index:
+\[
+M=
+\prod_{i=1}^{n}
+\frac{\det(a_i,a_{i+1})}{\det(a_{i+2},a_{i+1})}
+=(-1)^n=-1.
+\]
+All dependence on the residue directions cancels. This also gives \(-1\) at a simple ramification point for \(\mathrm{SL}_r\), where the calculation takes place in the two-dimensional quotient corresponding to the two colliding sheets.
+
+This is the same “almost-flat” ramification sign appearing in spectral-network abelianization; see [Hollands–Neitzke, §4.2](https://arxiv.org/html/1312.2979#S4.SS2). Their discussion uses complex coefficients, but the determinant calculation above works over \(\mathbb F_p\).
+
+**Independence fails at nodal spectral points**, even with precisely the same \(q=z^2dz^2\). For \(p\geq3\), modify our example by sending the four sectors into four distinct rays, cyclically corresponding to
+\[
+L_1=\langle e_1\rangle,\quad
+L_2=\langle e_2\rangle,\quad
+L_3=\langle e_1+e_2\rangle,\quad
+L_4=\langle e_1+a e_2\rangle,
+\qquad a\neq0,1.
+\]
+Use the same distance \(|\operatorname{Re}(z^2)|\). This map is harmonic by the same signed-distance energy argument used earlier.
+
+Now transport on one sheet is
+\[
+L_1\longrightarrow W/L_2\longrightarrow L_3
+\longrightarrow W/L_4\longrightarrow L_1.
+\]
+Its monodromy is the cross-ratio
+\[
+M_+=
+\frac{\det(a_1,a_2)\det(a_3,a_4)}
+     {\det(a_3,a_2)\det(a_1,a_4)}
+=\frac{a-1}{a},
+\qquad
+M_-=M_+^{-1}.
+\]
+For example, over \(\mathbb F_3\), taking \(a=2\) gives monodromy \(-1\) on both sheets, whereas our original \(u,v\) give \(1\).
+
+Thus the whole residue local system contains information beyond the symmetric differentials. Its local monodromy at simple ramification is universal, but its monodromy around arbitrary spectral singularities need not be. For \(p=2\), every rank-one \(\mathbb F_2\)-local system is automatically trivial.
+
+
+── USER  4   ·   2026-09-23 13:46 EDT ──
+
+What about when the spectral variety is irreducible? Can local monodromy about a singularity still depend on the harmonic map?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 13:47 EDT ──
+
+I’ll distinguish global irreducibility from having a single local branch, and check whether either forces the quotient-line monodromy.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 13:49 EDT ──
+
+There is a determinant constraint: if a small loop permutes all \(r\) sheets in one cycle, the monodromy upstairs must be \((-1)^{r-1}\). This settles the unibranch curve case. A globally irreducible curve can still have a node, where the two local monodromies can vary while their product stays fixed.
+
+
+── ASSISTANT   ·   2026-09-23 13:50 EDT ──
+
+**Global irreducibility does not prevent dependence. But for a locally analytically irreducible spectral curve germ, the monodromy is forced.** The distinction is whether the normalization has one or several local branches.
+
+The reason is a determinant constraint. For the quotient local system \(\mathcal L\), the \(\mathrm{SL}_r\) structure gives
+\[
+\det(\pi_*\mathcal L)\simeq\underline{\mathbb F_p}.
+\]
+Indeed, taking associated graded commutes with taking determinants, and the determinant lattice is fixed. Here one must include the signs from permuting the spectral factors.
+
+Let a small loop downstairs permute the sheets in \(k\) cycles, of lengths \(e_1,\ldots,e_k\). Let \(\mu_j\) be the monodromy of \(\mathcal L\) around the corresponding closed loop upstairs, which makes \(e_j\) turns downstairs. The downstairs transport is a monomial matrix, so
+\[
+1=\det T=(-1)^{r-k}\prod_{j=1}^k\mu_j.
+\]
+Consequently,
+\[
+\boxed{\prod_{j=1}^k\mu_j=(-1)^{r-k}.}
+\]
+
+If the entire degree-\(r\) spectral curve germ is **unibranch**, its normalization is one disc and the local permutation is an \(r\)-cycle. Thus
+\[
+\boxed{\mu=(-1)^{r-1},}
+\]
+independently of the harmonic map. This includes singular unibranch curves: for example, the cusp \(\eta^2=z^3\) still gives monodromy \(-1\).
+
+A globally irreducible curve can nevertheless have a node, with two local branches. There the determinant only constrains the product, leaving room for the cross-ratio dependence we discussed.
+
+Here is a concrete realization of that possibility. On \(D=\{|z|<2\}\), take
+\[
+q=z^2(z-1)\,dz^2.
+\]
+The spectral curve
+\[
+\Sigma:\quad \eta^2=z^2(z-1)
+\]
+is irreducible over \(D\): the simple zero at \(1\) connects the two sheets. But it has a node over \(0\).
+
+To realize varying local monodromy by harmonic maps, use the multivalued primitive
+\[
+F(z)=\frac{2}{15}(z-1)^{3/2}(3z+2),
+\qquad F'(z)=z\sqrt{z-1}.
+\]
+The function \(|\operatorname{Re}F|\) is single-valued. Its zero graph in \(\mathbb C\) has a four-pronged vertex at \(0\), a three-pronged vertex at \(1\), an edge joining them, and five ends. Send its five complementary regions into five distinct rays from a vertex of the Bruhat–Tits tree, using distance \(2|\operatorname{Re}F|\), and send the zero graph to the vertex. These are harmonic collapsing maps with the same \(q\); the standard collapsing-map construction is described in [Gupta–Wolf, §2.3](https://www.math.iisc.ac.in/~subhojoy/public_html/Research_files/GenStrebel-arXiv-revised-Final.pdf).
+
+Work over \(\mathbb Q_5\). Choose the four residue directions encountered cyclically around \(0\) to be
+\[
+\langle e_1\rangle,\quad
+\langle e_2\rangle,\quad
+\langle e_1+e_2\rangle,\quad
+\langle e_1+a e_2\rangle,
+\]
+and assign the fifth ray direction \(\langle e_1+4e_2\rangle\). Both \(a=2\) and \(a=3\) give valid assignments. The two monodromies over the node are
+\[
+(M_+,M_-)=
+\left(\frac{a-1}{a},\frac{a}{a-1}\right).
+\]
+They are \((3,2)\) for \(a=2\), and \((4,4)\) for \(a=3\), in \(\mathbb F_5^\times\). Thus **the same globally irreducible spectral curve admits different local monodromies at its node**.
+
+For higher-dimensional \(X\), the determinant formula applies to any loop in the étale locus. The decisive sufficient condition is that this loop permutes all the sheets in one cycle; irreducibility of the higher-dimensional spectral variety alone does not assert that condition.
+
+
+── USER  5   ·   2026-09-23 13:53 EDT ──
+
+OK, can you work out what happens for higher dimensional polydiscs when the spectral variety is unibranch?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 13:53 EDT ──
+
+I’ll check whether unibranchness forces the local monodromy in higher dimensions, and whether the fact that the spectral one-forms are closed adds constraints beyond the determinant relation.
+
+
+── ASSISTANT   ·   2026-09-23 13:59 EDT ──
+
+Do you mean that the spectral variety is unibranch at the point under study, or at every point of a sufficiently small neighborhood? The distinction affects nearby divisors where sheets collide.
+- Throughout a neighborhood
+- Only at the point under study
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:01 EDT ──
+
+In rank two, I can prove that the entire local character is independent of the map, even if the spectral normalization is singular. Gromov–Schoen’s local factorization reduces the map to a holomorphic function followed by a map from a disc to a tree. For higher rank, I’ve identified a possible obstruction from the topology of the normalization, but I haven’t shown that harmonic maps can realize it.
+
+
+── ASSISTANT   ·   2026-09-23 14:02 EDT ──
+
+**In rank two, unibranchness forces the entire local monodromy character to be independent of the harmonic map, in every complex dimension.** For general \(\mathrm{SL}_r\), I can give a precise reduction, but I have not established that unibranchness alone suffices. In particular, the determinant argument from my previous answer does not settle that general case.
+
+Here is the rank-two argument. Gromov–Schoen prove that a pluriharmonic map to a tree locally factors, including near singular points, as
+\[
+u=u_0\circ f,\qquad
+f:(D,0)\longrightarrow(\Delta,0),
+\]
+where \(f\) is holomorphic with connected local fibers and \(u_0\) is harmonic. The factorization comes from the connected level sets of a primitive of the spectral form. Consequently, two maps with the same quadratic tensor can use the **same \(f\)**. See [Gromov–Schoen, §9, p. 238](https://www.numdam.org/item/10.1007/BF02699433.pdf#page=75).
+
+Write their common tensor as
+\[
+q=f^*\!\left(t^m a(t)\,dt^2\right),
+\qquad a(0)\ne0.
+\]
+If \(m\) were even, \(q\) would be the square of a holomorphic one-form on \(D\), and the spectral germ would split. Thus unibranchness forces \(m\) to be odd.
+
+The normalization \(Y\) of the spectral variety is therefore the normalization of
+\[
+s^2=f.
+\]
+Indeed, after choosing a square root of \(a\), the spectral form is
+\[
+\alpha=s\,f^{(m-1)/2}\sqrt{a(f)}\,df.
+\]
+The quotient local system on \(Y\) is pulled back from the normalized spectral curve of \(u_0\). That curve local system has monodromy \(-1\). Hence, on the spectral étale locus \(E\subset Y\),
+\[
+\boxed{\operatorname{Mon}_{\mathcal L}(\gamma)
+=(-1)^{\operatorname{wind}(s\circ\gamma)}
+\qquad(\gamma\in\pi_1(E)).}
+\]
+This specifies **every loop**, not just generic meridians, and depends only on the common spectral data.
+
+For example, take
+\[
+f(x,y)=xy,\qquad
+q=xy\,(y\,dx+x\,dy)^2.
+\]
+The spectral normalization is the normal, unibranch surface
+\[
+Y=\{s^2=xy\}.
+\]
+Over \(xy\ne0\), a loop downstairs with winding numbers \((a,b)\) lifts to a closed loop exactly when \(a+b\) is even. Its monodromy is
+\[
+\boxed{\chi(a,b)=(-1)^{(a+b)/2}.}
+\]
+Thus a singular normalization creates no additional freedom for these rank-two harmonic maps.
+
+There is a useful subtlety here. Since
+\[
+Y\simeq\mathbb C^2/\{\pm1\},
+\]
+its punctured smooth locus has fundamental group \(\mathbb Z/2\). One can therefore write down another **abstract** rank-one local system with the same divisorial monodromies and determinant constraint. But it cannot come from another tree-valued harmonic map with this \(q\): the factorization above excludes it. So nontrivial topology by itself is not a counterexample.
+
+For higher rank, the rigorous reduction is as follows. Let \(Y\) again be the spectral normalization, \(E\) its étale locus, and compare two quotient systems through
+\[
+\mathcal K=\mathcal L_v\otimes\mathcal L_u^{-1}.
+\]
+Whenever their monodromies agree around every omitted divisor—for example, at generic simple ramification—the meridians of \(\mathcal K\) are trivial. It then extends across those divisors to \(Y_{\mathrm{reg}}\). Any remaining discrepancy is represented by
+\[
+\boxed{[\mathcal K]\in
+H^1(Y_{\mathrm{reg}},\mathbb F_p^\times).}
+\]
+In particular, if the normalization germ is smooth and all divisorial monodromies agree, the two local systems are isomorphic after shrinking.
+
+Unibranchness alone does not make this group vanish, as the surface example above demonstrates. The unresolved step in arbitrary rank is whether the **harmonic-map construction** forces this remaining character to vanish, as it does in rank two. I have not proved that, nor constructed a higher-rank harmonic counterexample realizing a nonzero character.
+
+There is also a distinction between unibranchness only at the distinguished point and throughout a neighborhood: in the former case, nearby divisors may have several local spectral branches, so even agreement of all divisorial monodromies requires an argument.
+
+
+── USER  6   ·   2026-09-23 14:02 EDT ──
+
+Throughout a neighborhood
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:03 EDT ──
+
+That removes the ambiguity from nearby nodal branches. I’ll check what it forces along each divisor and what remains to be proved at singular points of the normalization.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:06 EDT ──
+
+The stronger hypothesis rules out the nodal mechanism in the earlier examples. The remaining issue is whether singularities of the normalization can carry extra monodromy; the rank-two factorization rules this out for tree maps, but the general-rank argument needs more than the determinant calculation.
+
+
+── ASSISTANT   ·   2026-09-23 14:09 EDT ──
+
+With that stronger hypothesis, **the monodromy around every divisorial component is independent of the map**. Full independence in arbitrary rank still requires an additional argument at singularities of the normalization.
+
+Let
+\[
+\pi:Y=\Sigma^\nu\longrightarrow D
+\]
+be the normalized spectral variety, and let \(Y^\circ\) lie over the étale locus. Write \(\mathcal L_u,\mathcal L_v\) for the two residue local systems, using our previous quotient-transport convention.
+
+For a divisor \(R\subset Y\setminus Y^\circ\), let \(e_R\) be its generic ramification index. A small meridian \(\mu_R\) upstairs satisfies
+\[
+\boxed{\operatorname{Mon}_{\mathcal L_u}(\mu_R)
+=\operatorname{Mon}_{\mathcal L_v}(\mu_R)
+=(-1)^{e_R-1}.}
+\]
+
+Here is why the neighborhood hypothesis matters. At a generic point of the discriminant, separate the spectral covectors into clusters according to their values. The local splitting of the building map separates these clusters into blocks: this follows from the Gromov–Schoen local containment theorem applied to the linear tangent flat, whose vanishing roots are precisely the differences of equal covectors. [Gromov–Schoen, Lemma 6.2 and Theorem 6.3](https://www.numdam.org/item/10.1007/BF02699433.pdf#page=58).
+
+Unibranchness makes the transverse monodromy within each block a single \(e_R\)-cycle. Its determinant is
+\[
+(-1)^{e_R-1}\operatorname{Mon}(\mu_R).
+\]
+The determinant quotient line of that block has trivial local monodromy, giving the formula. Applying the determinant argument separately to the blocks is essential; the total determinant alone would only determine a product.
+
+Consequently, the ratio
+\[
+\mathcal K=\mathcal L_u\otimes\mathcal L_v^{-1}
+\]
+has trivial monodromy around every omitted divisor. It therefore extends to a rank-one local system on \(Y_{\mathrm{reg}}\). Any remaining discrepancy defines a class
+\[
+[\mathcal K]\in H^1(Y_{\mathrm{reg}},\mathbb F_p^\times).
+\]
+
+This gives a useful sufficient condition: **if this group vanishes, the two local systems are isomorphic locally**. In particular, this holds when the normalization is smooth, after shrinking around the point.
+
+Unibranchness throughout a neighborhood does **not** itself make that group vanish. For example, the rank-two spectral data
+\[
+q=xy\,\bigl(d(xy)\bigr)^2
+\]
+have an everywhere-unibranch spectral variety whose normalization is
+\[
+Y=\{s^2=xy\}.
+\]
+Its smooth locus has local fundamental group \(\mathbb Z/2\), so for odd \(p\) there is a nontrivial possible residual character.
+
+But this example also illustrates why topology alone cannot establish dependence on the harmonic map. **In rank two, the entire character is nevertheless fixed**: local factorization through a holomorphic map to a disc reduces the question to the curve calculation. In this example it is
+\[
+\operatorname{Mon}_{\mathcal L}(\gamma)
+=(-1)^{\operatorname{wind}(s\circ\gamma)}.
+\]
+The extra abstract character cannot arise by changing the tree map while preserving \(q\). The factorization is in [Gromov–Schoen, §9, p. 238](https://www.numdam.org/item/10.1007/BF02699433.pdf#page=75).
+
+Thus your stronger assumption settles all divisorial monodromy. For higher rank with singular normalization, I have not established whether harmonicity always forces the remaining class \([\mathcal K]\) to vanish, nor constructed an actual counterexample. My earlier suggestion that a nontrivial link character could supply one was insufficient.
+
+
+── USER  7   ·   2026-09-23 14:15 EDT ──
+
+Please continue.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:15 EDT ──
+
+I’ll pursue the remaining question: whether harmonicity forces the residual character at a singularity of the normalization to be trivial, or whether an explicit higher-rank example can realize it.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:16 EDT ──
+
+I found related calculations in your workspace, including proposed constraints on monodromy at a normal spectral surface singularity. I’m checking those arguments against the present question, especially whether the allowed characters can actually arise from harmonic maps.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:21 EDT ──
+
+There is a promising way to construct an example. A finite-field sheaf that gives a filtration by subspaces can be turned directly into a local building map. I found a cutoff result that may supply such a sheaf for the cubic singularity; I’m checking its hypotheses and whether it preserves the two distinct monodromy characters.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:26 EDT ──
+
+I now have a candidate counterexample over \(\mathbb Q_7\). The two characters come from explicit sheaves on the surface \(at=b^3\), rather than from a formal quantization. I’m checking the last passage to harmonic maps: both should have the same normal cubic spectral surface, with their residue local systems differing by a character of order three.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:35 EDT ──
+
+The remaining ambiguity appears to occur already for \(\mathrm{SL}_3(\mathbb Q_7)\), with a normal spectral surface. I’m tightening the realization argument: the key is to produce actual harmonic maps whose quotient local systems differ by a character of order three.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:37 EDT ──
+
+The character comparison now checks out: the ratio of the two local systems sends a generator of the punctured spectral surface’s fundamental group to \(2\in\mathbb F_7^\times\). The same ratio is trivial on divisorial meridians, so the difference is detected at the singular point even though the spectral surface is normal.
+
+
+── ASSISTANT   ·   2026-09-23 14:38 EDT ──
+
+**Unibranchness throughout a neighborhood does not force independence.** The ambiguity can occur already for \(\mathrm{SL}_3(\mathbb Q_7)\), with a spectral surface that is actually **normal**. Here is the construction; I’ve written the detailed realization argument in [this proof note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/unibranch_local_monodromy_counterexample.md).
+
+Take the normal surface
+\[
+Y=\mathbb C^2/\mu_3,
+\qquad
+(u,v)\longmapsto(\omega u,\omega v).
+\]
+Its invariant coordinates are \(u^3,u^2v,uv^2,v^3\), so it is the cone over the twisted cubic. Embed it in \(T^*\mathbb C^2\) by
+\[
+\begin{aligned}
+x&=u^3+v^3,& y&=u^2v-uv^2,\\
+\xi&=\tfrac12(u^3-v^3-u^2v+uv^2),&
+\eta&=\tfrac12(3u^2v+3uv^2-u^3-v^3).
+\end{aligned}
+\]
+This embedding is Lagrangian, and the projection to \((x,y)\) is finite of degree three. Moreover,
+\[
+\xi\,dx+\eta\,dy=dH,\qquad
+H=\frac{x\xi+y\eta}{2},
+\qquad \operatorname{Tr}(H)=0.
+\]
+Thus its three local branches give the apartment coordinates \(\operatorname{Re}H_i\) appropriate for an \(\mathrm{SL}_3\)-building map.
+
+The crucial point is that **two different residue characters on this surface are realizable by harmonic maps**. Here is how to produce them.
+
+Start with
+\[
+Z=\{at=b^3\},\qquad
+g:\mathbb C^2\longrightarrow Z,\quad
+(z,w)\longmapsto(z^3,zw,w^3).
+\]
+Over \(\mathbb F_7\), the finite direct image \(g_*\mathbb F_7[2]\) has two nontrivial eigensummands, corresponding to the characters
+\[
+\mu_3\longrightarrow\mathbb F_7^\times,
+\qquad \omega\longmapsto 2,\quad \omega\longmapsto4.
+\]
+Both have characteristic cycle consisting solely of the conormal closure of \(Z_{\mathrm{reg}}\), with multiplicity one. To check the potentially troublesome component over the origin, pull back a generic linear function:
+\[
+a+t+\kappa b\longmapsto z^3+w^3+\kappa zw.
+\]
+This is a nondegenerate Morse singularity. Its one-dimensional vanishing cohomology has trivial \(\mu_3\)-action, so neither nontrivial eigensummand contributes a point-conormal component.
+
+A contact chart of this conormal is precisely the twisted-cubic cone \(Y\). After changing to the finite projection displayed above, the two sheaves give filtrations of \(\mathbb F_7^3\), with jumps at the three heights \(\operatorname{Re}H_i\). The clean sheaf representatives needed here are supplied by the microlocal cutoff statement in [Casals–Li, Remark 3.6](https://www.math.ucdavis.edu/~casals/CasalsLi24.pdf#page=15).
+
+Pull these filtrations back through
+\[
+\mathbb Z_7^3\longrightarrow\mathbb F_7^3
+\]
+and extend them periodically to obtain lattice filtrations. This produces two building maps, say \(\Phi_2,\Phi_4\). Clean microsupport forces complementary flags at ordinary crossings, so the maps locally have apartment coordinates \(\operatorname{Re}H_i\). They are Lipschitz, and the remaining set has real codimension at least two; removability gives harmonicity. Applying the argument to generic holomorphic discs and taking limits gives pluriharmonicity. Consequently, **both maps have exactly the same spectral differentials**.
+
+Now let \(\mathcal L_2,\mathcal L_4\) be their lattice-quotient local systems on the spectral étale locus. Their ratio
+\[
+\mathcal K=\mathcal L_4\otimes\mathcal L_2^{-1}
+\]
+extends to \(Y_{\mathrm{reg}}\), where
+\[
+\pi_1(Y_{\mathrm{reg}})\cong\mathbb Z/3.
+\]
+It has character \(4/2=2\). Explicitly, the path
+\[
+(u(s),v(s))=(u_0e^{2\pi i s/3},0),\qquad 0\le s\le1,
+\]
+becomes a closed loop \(\gamma\) in \(Y\), stays over the base étale locus, and satisfies
+\[
+\boxed{\operatorname{Mon}_{\mathcal K}(\gamma)=2\ne1.}
+\]
+Using the ratio eliminates any common orientation or microlocal sign convention.
+
+Thus the two local systems have **identical divisorial monodromy**, but different monodromy detected by the link of the singular point. Normality—and hence unibranchness everywhere—does not eliminate this difference.
+
+For a polydisc of any dimension \(n>2\), let both maps be independent of the extra coordinates. Their spectral variety becomes \(Y\times\Delta^{n-2}\), still normal, and the same loop detects the same nontrivial ratio.
+
+
+── USER  8   ·   2026-09-23 14:41 EDT ──
+
+Sorry, what are the harmonic here? You seem not to have written them down, unless I missed it.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 14:42 EDT ──
+
+You’re right: I gave a sheaf construction, but no explicit formulas for the maps or their flags. I’ll check whether I can extract those flags; that’s the missing data needed to make the claimed maps concrete.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 21:20 EDT ──
+
+There is a more concrete description using an explicit polynomial and its relative homology. The two maps use the \(2\)- and \(4\)-eigenspaces of an order-three symmetry; sublevel sets specify the flags, and their critical values specify the norm weights. I’m checking that formula now so it doesn’t leave “choose the flags” as an unspecified step.
+
+
+── ASSISTANT   ·   2026-09-23 21:23 EDT ──
+
+You didn’t miss them. I specified their apartment coordinates but left the **flags determining the apartments** hidden in the sheaf construction. Here is a pointwise definition of the maps, using relative homology of an explicit polynomial.
+
+For \(q=(x,y)\) in a sufficiently small bidisc, put
+\[
+S_q(z,w)=w^3-\frac{(z^3-x)^2}{2}
+-\frac{3(zw-y)^2}{2}
++\frac{x^2+3y^2-2xy}{4}.
+\]
+This is invariant under
+\[
+T(z,w)=(\omega z,\omega^{-1}w),\qquad \omega^3=1.
+\]
+
+Choose a small ball \(B\subset\mathbb C^2_{z,w}\) and a small \(\delta>0\), and write
+\[
+A_q(t)=B\cap\{\operatorname{Re}S_q\le t\}.
+\]
+The choices can be made so all interior critical values lie between the two endpoint levels \(\pm\delta\), and no boundary critical values occur between them.
+
+For \(\chi=2,4\in\mathbb F_7^\times\), take the eigenspace
+\[
+W_{\chi,q}
+=
+H_2\bigl(A_q(\delta),A_q(-\delta);\mathbb F_7\bigr)_{T_*=\chi}.
+\]
+These form a constant local system over the **whole bidisc**, including the discriminant. Each has dimension three. Choose a trivialization
+\[
+W_{\chi,q}\cong W_\chi\cong\mathbb F_7^3.
+\]
+
+Here are the previously omitted flags:
+\[
+F_{\chi,q}(t)=
+\operatorname{im}\!\left(
+H_2\bigl(A_q(t),A_q(-\delta);\mathbb F_7\bigr)_{T_*=\chi}
+\longrightarrow W_\chi
+\right).
+\]
+For \(b\ne0\) in \(W_\chi\), define
+\[
+c_{\chi,q}(b)=\inf\{t:b\in F_{\chi,q}(t)\}.
+\]
+Thus \(c_{\chi,q}(b)\) records when the class \(b\) appears in the sublevel filtration.
+
+**The two maps are the following norms.** Identify
+\(\mathbb Z_7^3/7\mathbb Z_7^3=W_\chi\). For \(v\in\mathbb Q_7^3\setminus\{0\}\), set
+\[
+m(v)=\min_i v_7(v_i),\qquad
+\boxed{\;
+\|v\|_{\chi,q}
+=
+7^{\,c_{\chi,q}(\overline{7^{-m(v)}v})-m(v)},
+\qquad \chi=2,4.
+\;}
+\]
+Set \(\|0\|_{\chi,q}=0\). Then
+\[
+\Phi_\chi:q\longmapsto \|\cdot\|_{\chi,q}
+\]
+is the claimed building map. This formula specifies both the weights and the flags.
+
+To see its familiar apartment form, choose a lifted basis \(e_1,e_2,e_3\) adapted to the filtration, with jump values \(h_1,h_2,h_3\). Then
+\[
+\left\|\sum_i a_i e_i\right\|_{\chi,q}
+=\max_i |a_i|_7\,7^{h_i}.
+\]
+We shrink the bidisc so the jump values lie in an interval of length less than one, which ensures the displayed reduction-mod-\(7\) formula has exactly this form.
+
+Why are these the desired harmonic maps? At a nonzero critical point, putting \(u=z,\ v=w/z\), the critical equations become
+\[
+x=u^3+v^3,\qquad y=u^2v-uv^2.
+\]
+The critical value is precisely the primitive \(H(u,v)\) from the previous construction. For generic \(q\), there are three free \(T\)-orbits of critical points, each contributing one vanishing line to each \(W_\chi\). The fixed critical point contributes only to the trivial character. Consequently, **both filtrations have jump values**
+\[
+h_i=\operatorname{Re}H_i(q),\qquad \sum_i h_i=0.
+\]
+The sum-zero condition puts the norms in the \(\mathrm{SL}_3\) building.
+
+At an ordinary crossing of two jump values, disjoint Morse handles supply complementary vanishing lines, so the adjacent flags lie in a common apartment. Its coordinates are the pluriharmonic functions \(\operatorname{Re}H_i\). Sublevel-set inclusions give Lipschitz continuity; the remaining codimension-two set is removable. The Morse input is the usual middle-index handle description in [complex Morse theory](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/nicolae2.pdf).
+
+The choice \(\chi=2\) or \(4\) changes the flags and gives the two different residue characters. Both maps send the origin to the standard lattice vertex.
+
+I’ve added this pointwise construction, including the continuity and harmonicity checks, to [§7 of the note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/unibranch_local_monodromy_counterexample.md).
+
+
+── USER  9   ·   2026-09-23 21:37 EDT ──
+
+In this case the monodromy seems to be determined up to inversion. Is that a general phenomenon?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 21:37 EDT ──
+
+I’ll check whether the inversion symmetry comes from this particular order-three example or imposes a general restriction on the residue character.
+
+
+── ASSISTANT   ·   2026-09-23 21:42 EDT ──
+
+**No.** In the cubic example, the two nontrivial characters of \(\mathbb Z/3\) are necessarily inverse. A tensor-product construction gives a counterexample to the general statement, even with a **normal, irreducible spectral variety**.
+
+Using the two maps \(\Phi_2,\Phi_4\) above, define on a product of two bidiscs
+\[
+U(q_1,q_2)=\Phi_2(q_1)\otimes\Phi_2(q_2),\qquad
+V(q_1,q_2)=\Phi_2(q_1)\otimes\Phi_4(q_2).
+\]
+These are maps to the building of \(\mathrm{SL}_9(\mathbb Q_7)\): tensoring norms replaces apartment weights \(h_i,k_j\) by \(h_i+k_j\).
+
+They are pluriharmonic. Indeed, tensoring gives a totally geodesic embedding of the product buildings, with
+\[
+d_9^2=3d_{3,1}^2+3d_{3,2}^2.
+\]
+Their common spectral variety is \(Y\times Y\), which is normal and irreducible, and their spectral primitives are \(H_i(q_1)+H_j(q_2)\).
+
+Writing \(A=\mathcal L_2\) and \(B=\mathcal L_4\), their residue local systems are
+\[
+\mathcal L_U=A\boxtimes A,\qquad
+\mathcal L_V=A\boxtimes B.
+\]
+These are neither isomorphic nor dual. For the duality assertion, restriction to the first factor would require \(A\simeq A^{-1}\), while restriction to the second would require \(A\simeq B^{-1}\). Together these imply \(A\simeq B\), a contradiction.
+
+Concretely, with the characters \(2,4\) from the example, the two product characters are
+\[
+(2,2),\qquad (2,4)
+\]
+on \((\mathbb Z/3)^2\). On the diagonal loop \((\gamma,\gamma)\), their monodromies are
+\[
+\boxed{4\quad\text{and}\quad1\quad\text{in }\mathbb F_7^\times.}
+\]
+These even have different orders. Thus local monodromy need not be determined up to inversion.
+
+
+── USER  10   ·   2026-09-23 21:48 EDT ──
+
+Interesting. Maybe the kernel of the character is uniquely determined?
+
+
+── ASSISTANT   ·   2026-09-23 21:48 EDT ──
+
+No—the tensor-product example already distinguishes the kernels.
+
+For the diagonal loop \(\delta=(\gamma,\gamma)\), we computed
+\[
+\chi_U(\delta)=4,\qquad \chi_V(\delta)=1.
+\]
+Thus
+\[
+\delta\in\ker(\chi_V)\setminus\ker(\chi_U).
+\]
+
+So, under the fixed identification of the common spectral étale locus, even the finite cover that trivializes the residue local system can depend on the harmonic map.
+
+
+── USER  11   ·   2026-09-23 21:52 EDT ──
+
+Ah right. Is there any invariant that seems to be uniquely determined? E.g. non-triviality of the character?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 21:52 EDT ──
+
+I’ll separate invariants of the full local character from its value on a particular loop, and check whether the spectral singularity can force the character to be nontrivial.
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 21:56 EDT ──
+
+The full character has a constraint that the examples haven’t varied: its monodromy around a ramification divisor is fixed. In particular, simple ramification forces monodromy \(-1\), so both characters in our examples are necessarily nontrivial. I haven’t found a pair with the same unibranch spectrum where one full character is trivial and the other is not.
+
+
+── ASSISTANT   ·   2026-09-23 21:58 EDT ──
+
+**Divisorial monodromy is determined, and it often forces nontriviality. But I haven’t established that triviality of the full character is always determined under your unibranch hypothesis.** Our examples don’t settle that question.
+
+For a generic ramification divisor with ramification index \(e\), the character on a small meridian in the spectral cover satisfies
+\[
+\boxed{\chi(\mu)=(-1)^{e-1}.}
+\]
+This is the one-variable determinant constraint: the \(e\)-cycle of sheets has sign \((-1)^{e-1}\), which fixes the product of the residue-line transports.
+
+Consequently, for odd \(p\):
+
+- **Any even ramification index forces the full character to be nontrivial**, independently of the harmonic map.
+- If the spectral normalization is smooth locally, the meridians normally generate the complement’s fundamental group, so these values determine the entire local character.
+- With singular normalization, additional characters coming from its smooth locus can remain. Those are the freedoms our examples detect.
+
+I should also clarify my earlier description: the order-three characters describe the variation along the selected link loops. The full residue systems also have the common ramification signs; **only their ratio** extends across the ramification divisors. In the cubic example and its products, simple ramification already forces both full characters to be nontrivial.
+
+Thus the unresolved case in our discussion is:
+\[
+\text{all divisorial monodromies trivial}
+\quad+\quad
+\text{singular normalization}.
+\]
+I currently have neither a proof of invariance of full-character triviality in that case nor a verified counterexample.
+
+
+── USER  12   ·   2026-09-23 22:14 EDT ──
+
+How does the fact that the character of the cone of a twisted cubic is undetermined match with your previous argument comparing the Hitchin image to its p-adic version in the case of a spectral variety with a twisted cubic singularity?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 22:14 EDT ──
+
+I’ll reread that comparison and check exactly where it used the local character—particularly whether it required a unique character or only the existence of an admissible one.
+
+
+── ASSISTANT   ·   2026-09-23 22:16 EDT ──
+
+They are compatible because **the earlier comparison needed the character to be nontrivial, not uniquely determined**. I should have recalled that stronger cubic-specific constraint in my previous answer.
+
+With the fixed spin normalization, the local input to that argument was
+\[
+T^3=1,\qquad 1+T+T^2=0.
+\]
+For \(p>3\), this excludes \(T=1\), but permits both primitive cubic roots. Our two values \(2,4\in\mathbb F_7^\times\) are precisely those alternatives. This is the relation used in the [comparison argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/exposition_comparison_section.tex:277).
+
+The numerical calculation treats those two alternatives identically. Write
+\[
+M_j=\bigoplus_{n\ge0}\mathbb C[u,v]_{3n+j}.
+\]
+The canonical module is \(M_1\), and its reflexive square root is \(S=M_2\). After converting the finite-field character to a complex character **faithfully on its order-three image**, the table is:
+
+| Normalized coefficient character | Reflexive spectral module \((S\otimes L)^{**}\) | Local defect |
+|---|---|---|
+| \(1\) | \(M_2\) | \(1/3\) |
+| \(\zeta\) | \(M_0\) | \(0\) |
+| \(\zeta^2\) | \(M_1\) | \(0\) |
+
+The last two rows can interchange with conventions. These are the [defect and half-canonical calculations](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/exposition_numerical_section.tex:332).
+
+Thus the harmonic map can change **which spectral module** occurs, while the local numerical contribution used in the Hitchin-image comparison remains **zero**. That comparison asks for a suitable complex realization of the spectral datum; it does not require a canonical character or spectral sheaf.
+
+There is also a normalization distinction I blurred: \(T\) above is the normalized coefficient character on the punctured cubic \(Y_{\mathrm{reg}}\). The raw lattice-quotient character lives on the spectral étale locus and also contains the ramification signs.
+
+So the new example does not contradict the cubic local-defect argument. It realizes both of its permitted zero-defect choices. The substantive input remains the exclusion of the trivial **normalized** character through \(1+T+T^2=0\).
+
+
+── USER  13   ·   2026-09-23 22:18 EDT ──
+
+For a general (say unibranch) singularity, is there a simple statement of what one would need to prove about the local character to compare the Hitchin image to its p-adic version?
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 22:18 EDT ──
+
+I’ll extract the criterion from the local-defect calculation and distinguish it from the global steps needed for the Hitchin-image comparison.
+
+
+── ASSISTANT   ·   2026-09-23 22:20 EDT ──
+
+Yes. A useful sufficient statement is:
+
+> **Every local character arising from a \(p\)-adic harmonic map, after the prescribed half-form normalization and conversion to complex coefficients, gives a spectral sheaf with zero local Riemann–Roch defect.**
+
+Thus the character may vary; what must vanish is its **numerical obstruction**.
+
+For a normal spectral surface, this is precise. Let \(U\) be the punctured germ at \(y\), fix the compatible half-form \(S\), and choose one faithful multiplicative character
+\[
+\iota:\mathbb F_p^\times\hookrightarrow\mathbb C^\times.
+\]
+For the normalized arithmetic character \(\rho\), form
+\[
+M_\rho=j_*\bigl(S\otimes\mathcal L_{\iota\circ\rho}\bigr),
+\]
+where \(\mathcal L_{\iota\circ\rho}\) is the associated holomorphic flat line. The local theorem to prove is
+\[
+\boxed{\rho\text{ arises from a harmonic map}
+\quad\Longrightarrow\quad d_y(M_\rho)=0.}
+\]
+
+Equivalently: **compute the “bad characters,” those giving nonzero defect, and prove that the arithmetic microlocal object cannot carry them.** For the twisted cubic, there is exactly one bad normalized character—the trivial one—and \(1+T+T^2=0\) excludes it. Both remaining characters give defect zero.
+
+Why this is the relevant target: once these local lines come from one global spectral line satisfying the half-canonical first-Chern-class condition,
+\[
+c_1(\pi_*M)=0,\qquad
+\int_Xc_2(\pi_*M)=\sum_y d_y(M).
+\]
+For integral normal spectral support, \(\pi_*M\) is locally free and its tautological Higgs bundle is stable. Vanishing of the defects therefore supplies the numerical condition needed for the complex-local-system realization. Strictly speaking, only the **sum** must vanish; pointwise vanishing is the stronger, convenient local statement. This is formulated in the [coherent-realization criterion](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/singular_coherent_realization_target.md:41).
+
+For your **general unibranch** formulation, there are two qualifications:
+
+- **Nonnormal support:** the character alone need not determine the coherent extension. One must also construct an appropriate spectral module across the conductor and include its correction terms. Unibranchness does not remove this issue.
+- **Higher dimensions:** replace the scalar defect by the relevant localized Riemann–Roch correction classes, and require a spectral module whose pushforward is locally free. The general framework is [singular Riemann–Roch](https://www.numdam.org/article/PMIHES_1975__45__101_0.pdf).
+
+So the desired generalization is an **arithmetic admissibility ⇒ zero-defect admissibility** theorem. Neither uniqueness nor nontriviality of the character is the essential requirement. The global construction and gluing remain separate steps; in particular, the same coefficient conversion must be used at every singularity.
+
+
+── USER  14   ·   2026-09-23 22:21 EDT ──
+
+Right, I'm asking if there's a simple way to compute the "bad characters."
+
+
+── ASSISTANT UPDATE   ·   2026-09-23 22:21 EDT ──
+
+I’ll look for a direct test on characters—ideally using a resolution or a finite cover—and check which parts depend only on the link and which need the analytic singularity.
+
+
+── ASSISTANT   ·   2026-09-23 22:24 EDT ──
+
+**For quotient singularities there is a simple character-table calculation. For general singularities, I don’t know an equally simple test.** Here is the concrete calculation available for normal surfaces.
+
+First include the half-form: let \(\sigma\) be the character of the **whole spectral line**, assumed locally of finite order. On a resolution with exceptional curves \(E_i\), compute
+\[
+K_{\mathrm{exc}}\cdot E_i=2g(E_i)-2-E_i^2,
+\qquad
+\sigma(\gamma_i)=e^{-2\pi i\alpha_i},
+\quad 0\leq\alpha_i<1,
+\]
+and put \(D_\sigma=\sum_i\alpha_iE_i\). Then
+\[
+\boxed{
+d_\sigma=
+-\frac18(K_{\mathrm{exc}}+2D_\sigma)^2
++\frac{C_y}{24}
+-p_{g,\sigma}.
+}
+\]
+
+These terms are computable as follows:
+
+- The first term is **linear algebra with the exceptional intersection matrix**.
+- \(C_y\) is computed once from the derivative complex of the resolved Lagrangian embedding; it is independent of the character.
+- \(p_{g,\sigma}\) is the corresponding character eigenspace of the geometric genus of the finite cover trivializing the line.
+
+So the calculation is an intersection-form computation plus an equivariant coherent-cohomology computation. For a fixed finite collection of characters, one common finite abelian cover computes all the eigenspaces simultaneously. The [resolution formula is written out here](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/finite_order_spectral_local_defects.tex:225).
+
+**For cyclic quotient singularities, the character dependence becomes a finite sum.** Suppose
+\[
+Y=\mathbb C^2/\tfrac1n(a,b)
+\]
+with the action free away from the origin, and let \(M_j\) consist of semi-invariant functions of weight \(j\). Writing \(\zeta=e^{2\pi i/n}\), one gets
+\[
+\boxed{
+d(M_j)=d(\mathcal O_Y)
+-\frac1n\sum_{k=1}^{n-1}
+\frac{\zeta^{-jk}-1}
+{(1-\zeta^{ak})(1-\zeta^{bk})}.
+}
+\]
+Thus, after computing the single baseline \(d(\mathcal O_Y)\) from the embedding, evaluating this finite Fourier sum lists every bad character. This uses the usual [quotient Riemann–Roch correction](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C8DEBE679FC8E3378E77EB721CD4C41F/S001309151500022Xa.pdf/nonvanishing_theorem_of_del_pezzo_surfaces.pdf), with the sign appropriate to our defect.
+
+For the twisted cubic, \(n=3\), \(a=b=1\), and \(d(\mathcal O_Y)=0\). The sum gives
+\[
+d(M_0),d(M_1),d(M_2)=0,0,\tfrac13.
+\]
+Shifting by the half-form \(M_2\) makes the trivial **coefficient** character the unique bad one.
+
+The obstacle to a similarly elementary general rule is \(p_{g,\sigma}\): it involves the analytic geometry of the cover, not merely the order or kernel of \(\sigma\). For merely unibranch, nonnormal singularities, conductor and extension data enter as well. So I can give this explicit surface calculation, but not a universal “these characters are bad” rule for arbitrary unibranch singularities.
+
+
+── USER  15   ·   2026-09-27 10:53 EDT ──
+
+For which a, b, j does this invariant vanish? Are there any interesting patterns?
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 10:54 EDT ──
+
+I’ll distinguish zeros of the character-dependent sum from zeros of the full defect, then check the cyclic quotient cases for patterns.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 10:57 EDT ──
+
+The correction always has zeros at the structure-sheaf and canonical-module characters; for prime quotient order, these are the only zeros. Composite orders can have more: for a Wahl singularity of order \(m^2\), exactly the \(m\) characters divisible by \(m\) give zero.
+
+
+── ASSISTANT   ·   2026-09-27 10:59 EDT ──
+
+Yes—there is an exact integer test, and some striking patterns, especially for prime-order quotients and Wahl singularities.
+
+Let me distinguish the **normalized correction**
+\[
+F_{n;a,b}(j):=d(M_j)-d(\mathcal O_Y)
+\]
+from the full defect. The former is determined by \(n,a,b,j\); the latter also requires the baseline \(d(\mathcal O_Y)\). Below I classify zeros of \(F\).
+
+Assume \(a,b\) are units modulo \(n\), and put
+\[
+q=[ba^{-1}]_n,\qquad t=[ja^{-1}]_n,\qquad r=q^{-1}\pmod n,
+\]
+where brackets denote least nonnegative residues. Taking successive differences of our character sum gives
+\[
+F(t)-F(t-1)=\frac{[rt]_n-(n-1)/2}{n}.
+\]
+Consequently,
+\[
+\boxed{\quad
+F_{n;a,b}(j)=0
+\iff
+2\sum_{\ell=1}^{t}[r\ell]_n=t(n-1).
+\quad}
+\]
+This is a complete arithmetic criterion for arbitrary weights, involving only integer operations.
+
+Here are the main patterns.
+
+1. **Canonical duality always gives two zeros.**
+
+   There is a symmetry
+   \[
+   F_{n;a,b}(j)=F_{n;a,b}(-a-b-j).
+   \]
+   Thus \(j=0\) and \(j=-a-b\) always give zero: these correspond to \(\mathcal O_Y\) and \(\omega_Y\).
+
+   Reducing the integer formula modulo \(n\) also gives
+   \[
+   F_{n;a,b}(j)=0\quad\Longrightarrow\quad
+   n\mid j(j+a+b).
+   \]
+   Therefore, **if \(n\) is prime, these are exactly the zeros**:
+   \[
+   \boxed{F_{n;a,b}(j)=0
+   \iff j\equiv0\ \text{or}\ -a-b\pmod n.}
+   \]
+   They coincide when \(a+b\equiv0\).
+
+   More strongly, for prime \(n\), every level set of \(F\) is exactly one orbit of \(j\mapsto-a-b-j\). Thus even with an arbitrary baseline, the full defect can vanish only on one such pair, one fixed point, or nowhere.
+
+2. **Two elementary families have explicit quadratic formulas.**
+
+   In normalized coordinates \(a=1\),
+   \[
+   F_{n;1,1}(j)=\frac{j(j-n+2)}{2n},
+   \qquad
+   F_{n;1,-1}(j)=\frac{j(n-j)}{2n}.
+   \]
+   The scalar quotient has zeros \(0,n-2\); the \(A_{n-1}\) quotient has only the zero character.
+
+   In particular, the twisted cubic gives
+   \[
+   (F(0),F(1),F(2))=(0,0,\tfrac13).
+   \]
+
+3. **Wahl singularities have arbitrarily many zeros, with a geometric interpretation.**
+
+   For
+   \[
+   \frac1{m^2}(1,mh-1),\qquad \gcd(h,m)=1,
+   \]
+   one gets the exact classification
+   \[
+   \boxed{F(j)=0\iff m\mid j.}
+   \]
+   Hence there are exactly \(m\) zero characters.
+
+   The proof is short: the congruence obstruction forces \(m\mid j\), while each consecutive block of \(m\) terms in the residue formula has total correction zero.
+
+   These are precisely the characters that **extend across the Milnor fiber of the \(\mathbb Q\)-Gorenstein smoothing**. Indeed, for a Wahl singularity the map on fundamental groups is
+   \[
+   \pi_1(\mathrm{link})=\mathbb Z/m^2
+   \longrightarrow
+   \pi_1(\mathrm{Milnor\ fiber})=\mathbb Z/m,
+   \]
+   so a character indexed by \(j\) extends exactly when \(m\mid j\). The topology is described in [Hacking, Lemma 2.1](https://paulhacking.github.io/exceptional_bundles.pdf).
+
+   More generally, the same residue calculation gives
+   \[
+   n=dm^2,\quad q=dmh-1,\quad \gcd(h,m)=1
+   \quad\Longrightarrow\quad
+   \boxed{F(j)=0\iff dm\mid j.}
+   \]
+
+For general composite orders, the zero set need not be a subgroup:
+
+| \(n\) | Normalized weight \(q\) | Zero characters |
+|---:|---:|:---|
+| \(9\) | \(2\) | \(0,3,6\) |
+| \(16\) | \(3\) | \(0,4,8,12\) |
+| \(21\) | \(4\) | \(0,7,9,16\) |
+
+Nor is the divisibility condition sufficient: for \(n=9,q=-1,j=3\), we have \(9\mid j(j+q+1)\), but \(F(3)=1\).
+
+For the original full defect, replace the target value \(F(j)=0\) by \(F(j)=-d(\mathcal O_Y)\). Also, these indices label \(M_j\); passing to the half-canonical normalization of the local-system character translates the indices.

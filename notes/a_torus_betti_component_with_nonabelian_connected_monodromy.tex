@@ -1,0 +1,147 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ind}{Ind}
+\title{An irreducible torus Betti component with nonabelian connected monodromy}
+\date{}
+\begin{document}\raggedbottom
+\maketitle
+\begin{proposition}
+There is a smooth projective complex variety $X$ with $b_1(X)=0$
+and an entire connected component $S$ of $M_B(X,\SL_4)$ isomorphic
+to $(\mathbf G_m)^2$. All its representations are irreducible.
+Their connected algebraic monodromy has derived group
+$\SL_2\times\SL_2$. The corresponding normalized Dolbeault
+component is $E\times\mathbb A^1$ for an elliptic curve $E$.
+\end{proposition}
+\begin{proof}
+Start with the triangle group
+\[
+ \Lambda=\langle x,y\mid x^7=y^7=(xy)^7=1\rangle.
+\]
+Choose a two-dimensional representation $U$ with determinant one and
+$\tr x=\tr y=\tr(xy)=t=-2\cos(\pi/7)$. For an explicit construction,
+put $a=\exp(6\pi i/7)$ and set
+\[
+ U(x)=\begin{pmatrix}a&0\\0&a^{-1}\end{pmatrix},\qquad
+ U(y)=\begin{pmatrix}u&1\\u(t-u)-1&t-u\end{pmatrix},\qquad
+ u=\frac{t-a^{-1}t}{a-a^{-1}}.
+\]
+All three matrices have the distinct primitive seventh-root eigenvalues
+$a,a^{-1}$. The trace of the commutator is $3t^2-t^3-2>2$.
+This excludes reducibility and finite image. Any proper infinite
+irreducible algebraic subgroup of $\SL_2$ preserves a pair of lines,
+and odd-order generators would fix both. Thus $U$ is Zariski dense.
+
+Moreover $H^1(\Lambda,\End U)=0$. Along an infinitesimal deformation
+the traces of $x,y,xy$ stay fixed because their seventh powers are
+the identity. Near the displayed irreducible pair, conjugate $x$ to
+the displayed diagonal, then scale the nonzero upper-right entry of
+$y$ to one. Its trace and the trace of $xy$ determine both diagonal
+entries, and its determinant determines the last entry. The same
+argument over dual numbers kills all infinitesimal determinant-one
+deformations modulo conjugacy. Finally $\Lambda$ has finite
+abelianization, which kills the scalar summand as well.
+
+Realize $\Lambda$ as the fundamental group of a smooth projective
+variety $Y$. Its quotient $A=(\Z/7)^2$ sends $x,y$ to the two standard
+generators, and is injective on all local inertia subgroups. Its kernel
+is the surface group of a smooth curve $C$, the degree-seven Fermat
+curve. Take a simply connected smooth projective variety $Z_A$ with
+a free $A$-action. For example, take a large direct sum of regular
+representations and an invariant smooth complete intersection surface
+in its projective space avoiding the nonfree locus: this locus has
+codimension greater than two, large powers of an ample linearization
+descend to a very ample bundle on the finite quotient, and general
+hyperplane sections there avoid that locus. Bertini and Lefschetz
+give smoothness and simple connectivity upstairs. Then
+$Y=(C\times Z_A)/A$ has group $\Lambda$ by the orbifold covering
+description, since $Z_A$ is simply connected.
+
+Let $E$ be an elliptic curve and $Z$ a simply connected projective
+surface with a free involution, for example the K3 cover of an
+Enriques surface. Form
+\[
+ X=(Y\times Y\times E\times Z)/(\Z/2),
+\]
+where the involution exchanges the first two factors and inverts $E$.
+Since the action on $Y^2\times E$ has a fixed point and $Z$ is simply
+connected, the fundamental group is
+$G=(\Lambda^2\times\Z^2)\rtimes\langle s\rangle$, with $s^2=1$ and
+the indicated swap and inversion. This group has finite abelianization.
+
+For a character $\chi$ of $\Z^2$ let
+\[
+ R_\chi=\Ind_{\Lambda^2\times\Z^2}^{G}
+                   \big((U\boxtimes 1)\otimes\chi\big).
+\]
+On the index-two subgroup its two summands are
+$(U\boxtimes1)\chi$ and $(1\boxtimes U)\chi^{-1}$.
+They are nonisomorphic even on $\Lambda^2$, and $s$ exchanges
+them, giving irreducibility. The two scalar determinants cancel
+and the permutation of two two-dimensional blocks has sign $+1$.
+The closure of the image of $\Lambda^2$ is the independent product
+of two standard $\SL_2$ factors. The connected scalar torus when
+present commutes with this product, proving the monodromy assertion.
+
+The map $\chi\mapsto [R_\chi]$ is a closed embedding: choose a
+$\lambda\in\Lambda$ with $\tr U(\lambda)\ne2$, and write $z$ for
+any generator of $\Z^2$ or its inverse. The difference of traces at
+$((\lambda,1),z)$ and $((1,1),z)$ is exactly
+$(\tr U(\lambda)-2)\chi(z)$. Thus the homomorphism of affine
+coordinate rings surjects onto the Laurent polynomial ring.
+
+For completeness, its image is open as well. The restriction of
+$R_\chi$ to $N=\Lambda^2$ is infinitesimally rigid. On each
+diagonal endomorphism block this is the vanishing already proved
+and $H^1(\Lambda,\C)=0$. For either off-diagonal block use the
+degree-one K\"unneth formula for its exterior tensor product.
+Both nontrivial factors have zero invariants, hence its degree-one
+cohomology vanishes. By the infinitesimal rigidity criterion every
+sufficiently nearby representation of $N$ is conjugate to the
+displayed one. Once it is fixed, the $\Z^2$ action consists of two
+scalar characters by Schur's lemma. The involution exchanges the
+blocks and imposes that the two characters are inverse. Its two
+off-diagonal scalar coefficients have product one and are removed
+by block-scalar conjugation. These statements hold over the dual
+numbers as well, so the character scheme at each point, which is
+irreducible as a representation, has tangent dimension two.
+The closed embedded smooth torus of this dimension is the entire
+local scheme there. Thus its image is a connected component.
+
+Write $\mathcal U$ for the Higgs bundle associated to $U$ on $Y$.
+Since its Betti point is isolated, Higgs scaling preserves it; its
+characteristic coefficients of positive degrees vanish. The
+same induction construction on the twofold \'etale cover, applied
+to $(\mathcal U\boxtimes1)\otimes(L,\eta)$ with
+$(L,\eta)\in\operatorname{Pic}^0(E)\times H^0(E,K_E)$, gives an
+algebraic family of Higgs points. Nonabelian Hodge theory and
+its compatibility with tensor products and finite \'etale descent
+identify its closed points bijectively with the chosen component.
+Its characteristic polynomial on the cover is
+$(T^2-\eta^2)^2$. The domain is proper over the affine coordinate
+$\eta^2$, so its quasi-finite morphism to the separated Dolbeault
+component is proper and finite. It is birational in characteristic
+zero, hence identifies its smooth source with the normalization.
+\end{proof}
+
+Only the rank-one characters vary on the twofold cover. Both fixed
+nonabelian factors have integral traces at every finite place:
+for a word in $x,y$, its trace is an integer polynomial in the
+three traces of $x,y,xy$. The latter are the cyclotomic integer
+$t$. Choosing four word matrices spanning $\End(U)$, the trace pairing
+then bounds every matrix coefficient uniformly. Thus the fixed
+factors are bounded at each finite place, and the rank-one formula
+gives the same joint sheets after passage between characteristic-zero
+local fields and $\C$. This example disproves an implication from the
+shape of the two moduli spaces to solvability of the connected
+monodromy. A classification of families with genuinely varying
+connected semisimple factors would require a different argument.
+\end{document}

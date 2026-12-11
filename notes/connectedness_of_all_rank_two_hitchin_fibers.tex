@@ -1,0 +1,448 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Connectedness of all fibers of the rank-two harmonic Hitchin map}
+\date{}
+\begin{document}\maketitle
+Let $X$ be a closed Riemann surface of genus at least two,
+$\Gamma=\pi_1(X)$, $K=\mathbf C_p$, and
+$Y=M_B(X,\mathrm{SL}_2)^{\mathrm{an}}_K$. Write $A$ for its affine
+coordinate algebra and $t_\gamma$ for the trace of a word $\gamma$.
+Let $h:Y\to B=H^0(X,K_X^2)$ be the harmonic Hopf map. We use the
+normalization $|p|=e^{-1}$. The tree translation length of $\gamma$
+at a character $x$ is
+\[
+       \ell_x(\gamma)=\kappa\log^+ |t_\gamma(x)|
+\]
+with a fixed constant $\kappa>0$, taking $\log^+0=0$. Scale the
+transverse metric of a quadratic differential in the corresponding
+Hopf convention. Write $T_q$ for its dual tree, $\ell_q$ for that
+tree's marked length function, and $T_0$ for a point.
+
+\begin{theorem}\label{main}
+Every fiber $F_q=h^{-1}(q)$ is compact and connected. More precisely,
+let $c_q$ be its multicurve Gauss point. For each $q$ one can choose
+a countable set $S_q\subset\Gamma$ with $\ell_q(\gamma)>0$ for
+$\gamma\in S_q$ such that
+\begin{align}
+ F_q=\{x\in Y:\ & |f(x)|\le |f(c_q)| \quad(f\in A),\nonumber\\
+                 & |t_\gamma(x)|=|t_\gamma(c_q)|
+                                     \quad(\gamma\in S_q)\}.\label{hull}
+\end{align}
+Families for $q\ne0$ can be chosen constant along the ray $a^2q$,
+$a>0$. For $q=0$ one takes $S_0=\varnothing$. The preimage of
+every compact connected subset of $B$ is compact and connected.
+\end{theorem}
+
+The Gauss point and the properness of $h$ are inputs from the
+companion notes. In particular, $h(c_q)=q$, $\ell_{c_q}=\ell_q$, and
+for every expansion in the multicurve basis one has
+\begin{equation}\label{gauss}
+ \left|\sum_\mu a_\mu t_\mu(c_q)\right|
+   =\max_\mu |a_\mu|\exp\bigl(\kappa^{-1}i(\lambda_q,\mu)\bigr),
+\end{equation}
+where $\lambda_q$ is the transverse measured foliation in tree units.
+The formula includes $q=0$ by continuity \cite{skein,zero}. Properness
+and surjectivity are recalled in \cite{proper}. We first identify the
+length equalities needed in addition to length domination.
+
+\section*{Tree domination}
+\begin{lemma}\label{domination}
+Suppose a group acts isometrically on an $\R$-tree $T$ and on a
+complete $\R$-tree $T'$, with translation lengths
+$\ell'(\gamma)\le\ell(\gamma)$ for every $\gamma$. Suppose $T'$ is a
+point, an invariant line with its induced action, or a tree with
+two hyperbolic group elements having no common end. There exists an
+equivariant $1$-Lipschitz map $T\to T'$.
+\end{lemma}
+\begin{proof}
+For $v\in T$ let $D_\gamma=d(v,\gamma v)$, let $A_\gamma$ be the
+minset of $\gamma$ in $T'$, and set
+\[
+ C_\gamma=\{w:d(w,\gamma w)\le D_\gamma\}
+          =N_{(D_\gamma-\ell'(\gamma))/2}(A_\gamma).
+\]
+For an elliptic isometry its minset is its fixed subtree, and for a
+hyperbolic isometry it is its axis. The displayed displacement
+formula follows by projection to the minset. Each pair of these
+closed convex sets meets. If the minsets are disjoint the bridge
+formula for tree isometries gives
+\[
+ \ell'(\gamma)+\ell'(\delta)+2d(A_\gamma,A_\delta)
+   =\ell'(\gamma\delta)
+   \le\ell(\gamma\delta)\le D_\gamma+D_\delta .
+\]
+The bridge formula follows by concatenating the bridge, its images
+at each end, and the two translations along the minsets, continuing
+by powers of $\gamma\delta$. For an elliptic endpoint its translate
+of the outgoing bridge separates there, since any common initial
+segment would be fixed beyond the endpoint. The concatenation has
+no backtracking.
+
+Finite pairwise intersecting closed subtrees intersect, by the
+tree Helly property. In a complete tree this gives intersection for
+the whole family if some finite intersection is bounded. Indeed fix
+such a bounded intersection and take projections of a basepoint
+onto all further finite intersections. For two nested
+intersections the projections lie successively on one geodesic
+from the basepoint. Their distances are bounded, and the directed
+net of projections is Cauchy by passage to a common smaller
+intersection. Its limit belongs to every set. In the
+non-elementary case, the tubes of two axes with no common end
+have bounded intersection, since the common segments or bridge
+between their axes are bounded and the tube radii are finite. In
+a line the translations give $C_\gamma=T'$, and each reflection
+has bounded $C_\gamma$. The point case is immediate. This provides
+$w$ and hence the equivariant $1$-Lipschitz map $\gamma v\mapsto\gamma w$
+of one orbit, including consistency at stabilizers.
+
+Given such a map $f$ on a nonempty invariant domain $E\subset T$,
+adjoin the orbit of any $v\notin E$. To the preceding $C_\gamma$
+add all closed balls $B_u=\overline B(f(u),d(u,v))$ for $u\in E$.
+These balls pairwise meet by the Lipschitz inequality. Each $B_u$
+meets $C_\gamma$ since
+\[
+ d(f(u),\gamma f(u))\le d(u,\gamma u)
+                 \le 2d(u,v)+D_\gamma .
+\]
+The displacement formula bounds the distance from $f(u)$ to
+$C_\gamma$ by $d(u,v)$. The family contains a bounded ball, so the
+same Helly argument supplies the extension. Unions over chains and
+Zorn's lemma give a map on all of $T$.
+\end{proof}
+
+For a character in $Y$ one can realize its semisimple representation
+over a sufficiently large algebraically closed, maximally complete
+valued extension with real value group. Equivalently one may work in
+the completed tree and extend scalars further when needed. Translation
+lengths and the harmonic spectrum are invariant under such
+extensions. The complete Bruhat--Tits tree has ends the lines of
+the two-dimensional representation space. A bounded action has a
+fixed point. An action preserving a pair of ends preserves its
+apartment. If the group fixes an end, the representation has an
+invariant line, and semisimplicity supplies an invariant complementary
+line. In all remaining cases there are two hyperbolic elements with
+no common end, by the elementary classification of tree actions.
+Thus the lemma applies, using the point or line as the target in
+the first two cases. These are convex invariant subtrees of the
+actual building.
+
+\section*{Transverse loops}
+Let $p_q:\widetilde X\to T_q$ be the leaf projection for $q\ne0$.
+In a nonsingular natural-coordinate rectangle it factors as the
+real transverse coordinate followed by an isometric interval in
+$T_q$. At a character with spectrum $q$ the harmonic map has the
+same local description into its target tree. It factors
+equivariantly through a $1$-Lipschitz map from $T_q$. We use the
+usual metric scale for the transverse coordinate in both statements
+\cite{wolf,dumas,dw}.
+
+\begin{lemma}\label{loops}
+There is a countable covering of $X\setminus Z(q)$ by flow boxes
+$V_j$ and a conjugacy class $\gamma_j$ for each box. For a lift of
+$V_j$, its image under $p_q$ is contained in the axis of a
+representative of $\gamma_j$ in $T_q$. For every character with
+spectrum $q$ one has $\ell_x(\gamma_j)=\ell_q(\gamma_j)>0$.
+\end{lemma}
+\begin{proof}
+Work on the orientation double cover with its tautological
+one-form $\zeta$, using one sheet if $q$ is a square. Choose a
+regular translation rectangle above the desired point. In this
+rectangle the horizontal flow moves at unit speed in the positive
+real direction. On the compact translation surface it preserves
+finite flat area and is defined for all time off a null set
+(including the separatrices hitting a zero). Poincar\'e recurrence
+therefore gives a bi-infinite regular trajectory with a recurrent
+starting point $u$ in a small subrectangle to the left of the
+chosen point. Choose the subrectangle so that the first passage of
+the trajectory across the large rectangle sweeps a transverse
+interval containing the desired real coordinate in its interior.
+
+Choose a small $\epsilon>0$ so the segment from $u-\epsilon$ to
+$u$ lies in the rectangle to the left of that coordinate. Choose
+an arbitrarily late return time $t$ with the flow point $F_tu$
+sufficiently close to $u$. Follow the trajectory from $u$ to
+$F_{t-\epsilon}u$, then close by the straight segment to $u$.
+Indeed $F_{t-\epsilon}u$ is very close to $u-\epsilon$ in the
+same chart. The closing segment and both joined turns have
+strictly increasing real coordinate in their charts. The first
+pass is unchanged. The projection downstairs of the resulting
+closed piecewise smooth curve lies in $X\setminus Z(q)$.
+
+The periodic lift of this curve projects under $p_q$ to a local
+geodesic, parametrized by transverse length. The real transverse
+coordinate is strictly monotone in a chart through each point,
+including at the joins. The use of the orientation cover ensures
+the same at the periodic join. A locally geodesic path in a tree
+is geodesic, so this is a line and its deck transformation $\gamma$
+translates it by the positive transverse length of the loop.
+In the first-pass rectangle the projection is independent of the
+imaginary coordinate. Thus the image of a smaller box containing
+the originally chosen point lies in this axis. For any realizing
+harmonic map the periodic lifted loop is again locally geodesic
+with the same transverse length, giving the asserted equality
+of translation lengths. Choosing a countable subcover finishes
+the construction.
+\end{proof}
+
+Assume now that $\ell_x(\gamma)\le\ell_q(\gamma)$ for every word
+and that equality holds for the words in Lemma~\ref{loops}. Let
+$f:T_q\to T_x$ be the map of Lemma~\ref{domination}. On the axis
+of each witness it is an isometric embedding. In fact, for a point
+$v$ of that axis,
+\[
+ \ell_x(\gamma)\le d(f(v),\gamma f(v))\le d(v,\gamma v)
+                          =\ell_q(\gamma)=\ell_x(\gamma).
+\]
+The same argument for $\gamma^n$ gives equality on segments
+$[v,\gamma^n v]$, including all their subsegments. These segments
+and their translates cover the axis. In every regular flow box of
+the countable cover the composite $f\circ p_q$ consequently factors
+as its real transverse coordinate into a geodesic interval. It is
+harmonic there with Hopf differential $q$.
+
+The composite is continuous and locally Lipschitz also at the zeros,
+since the flat transverse length density is bounded in each smooth
+disk coordinate. To see removability directly, take the harmonic
+Dirichlet replacement on a small disk around each zero. On the
+punctured disk the squared distance to the replacement is bounded
+and subharmonic by the convex distance inequality for harmonic maps
+into complete $\mathrm{CAT}(0)$ spaces. Its subharmonic extension
+has zero boundary data, so the two maps agree on the disk. This
+argument also works for a line target. We have proved $h(x)=q$.
+The forward implication follows from the harmonic factorization
+and Lemma~\ref{loops}. Multiplying $q$ by $a^2$ multiplies all
+the transverse lengths by $a$ and leaves the same loops available.
+For $q=0$, vanishing of the entire marked length function is
+equivalent to a fixed point. Indeed the finitely many generators
+and their pairwise products are elliptic, so their fixed sets
+have pairwise intersections by the bridge formula and a common
+point by Helly. The constant map realizes the zero spectrum.
+
+\section*{The localized polynomial inequalities}
+Domination $\ell_x\le\ell_q$ is equivalent to
+$|f(x)|\le |f(c_q)|$ for every $f\in A$. In one direction apply
+the inequality to every trace and take its positive logarithm.
+In the other, a simple curve $\alpha$ has
+$|t_\alpha(x)|\le\exp(i(\lambda_q,\alpha)/\kappa)$ by the length
+bound, also when its length vanishes. Multiplication gives the
+multicurve bounds. The ultrametric inequality and
+\eqref{gauss} then give the assertion for any regular function.
+The selected positive length equalities now give \eqref{hull}.
+
+In particular each trace $t_\gamma$ for $\gamma\in S_q$ has
+constant nonzero absolute value on $F_q$. Thus for every element
+$u$ of $A[t_\gamma^{-1}:\gamma\in S_q]$ and every $x\in F_q$,
+\begin{equation}\label{norm}
+                       |u(x)|\le |u(c_q)|.
+\end{equation}
+Indeed a common denominator involves just finitely many such
+traces. We show that this inequality precludes a separation of
+the fiber.
+
+Choose finitely many nonzero algebra generators of $A$ and impose
+their Gauss upper bounds to obtain a compact affinoid domain $D$
+by closed embedding in affine space. The radii may be arbitrary
+positive reals. Inside $D$ impose finite subsets of the polynomial
+upper bounds in \eqref{hull} and the lower bounds
+$|t_\gamma|\ge |t_\gamma(c_q)|$ for finite subsets of $S_q$.
+The resulting compact affinoid domains $D_i$ form a decreasing
+directed family with intersection $F_q$. The regular functions
+with just the indicated trace inverses adjoined are uniformly
+dense in the affinoid algebra of $D_i$. This follows from its
+Weierstrass and Laurent presentation: the upper-bound generators
+are the polynomials themselves, and the lower-bound generators
+are their corresponding trace reciprocals. Truncation of the
+convergent power series gives the asserted uniform approximants.
+
+If $F_q$ were disconnected, disjoint open subsets $U,V$ of the
+compact Hausdorff space $D$ could be chosen to give a nontrivial
+separation of $F_q$. Compactness and directedness give some
+$D_i\subset U\cup V$. The induced clopen partition of this
+affinoid yields an analytic idempotent, equal to zero on the
+part containing $c_q$ and to one on the other part. This follows
+by gluing the constants on the disjoint opens and using the
+global affinoid function theorem. Uniformly approximate it to
+error strictly less than one by one localized regular function
+$u$. Then $|u(c_q)|<1$, but $|u(x)|=1$ at every $x$ in the
+other part of $F_q$. This contradicts \eqref{norm} and proves
+connectedness. Finally, for compact connected $C\subset B$,
+properness makes $h^{-1}(C)$ compact. Any nontrivial clopen
+partition of that preimage would have disjoint nonempty compact
+images covering $C$, since each individual fiber is connected.
+This proves the last assertion of Theorem~\ref{main}.
+
+\section*{The section and the descending group}
+Let $c:B\to Y$ denote the multicurve Gauss section and let $G_h$
+be the group of homeomorphisms of $Y$ permuting the full fibers.
+Write $N_h$ for the subgroup preserving each fiber and $L_h$ for
+the induced group on $B$. Properness and surjectivity ensure that
+the induced maps on $B$ are homeomorphisms. Put $D_a(q)=a^2q$
+for $a>0$ and $R_X=\{a>0:D_a\in L_h\}$.
+
+\begin{corollary}\label{group}
+The locus where $h$ is open at the point is precisely $c(B)$.
+With $r=c\circ h$ one has
+\[
+ G_h=\{H\in\operatorname{Homeo}(Y):Hr=rH\},\qquad
+ N_h=\{H\in G_h:H|_{c(B)}=\mathrm{id}\}.
+\]
+The stabilizer in $L_h$ of any positive ray in a residual,
+full-measure set of smooth rays is exactly $\{D_a:a\in R_X\}$.
+In particular $L_h/R_X$ acts faithfully and freely on this set
+of directions, identifying $R_X$ with its image under $a\mapsto D_a$.
+\end{corollary}
+
+The Gauss formula gives continuity of $c$ on the whole base.
+The values having a singleton fiber are dense by the strict,
+nonresonant period calculation \cite{singleton}. All points of
+those fibers belong to $c(B)$, which is closed as the fixed-point
+set of the continuous retraction $r$. Every neighborhood $U$ of
+$c(q)$ maps onto a neighborhood of $q$, since $h(U)$ contains
+$c^{-1}(U)$. Every point off the section has a neighborhood
+missing the section and hence missing every singleton fiber.
+This proves the openness criterion. Thus $Hc=cb$ for the induced
+base map $b$ of each $H\in G_h$, which gives $Hr=rH$ and the
+kernel formula. Conversely, commuting with $r$ permutes its point
+fibers, exactly the fibers of $h$.
+
+For the stabilizer, work in real Prym period coordinates on the
+smooth spectral locus. Remove all real eigenvectors of nonscalar
+rational invertible matrices in these charts. This is a countable
+union of proper linear subspaces chart by chart, it is invariant
+under rational changes of marking, and it is invariant under
+positive scaling. Its complement on the smooth directions is
+residual and of full measure in angular period charts. Every
+induced base map is locally rational linear in periods, preserves
+the smooth locus, and commutes with $D_a$ for all $a>0$
+\cite{proper}. Thus it preserves the indicated complement as well.
+If $b(q)=D_a q$ on one of the chosen rays, match the source and
+target markings by parallel transport along $s\mapsto D_s q$.
+In these charts a rational matrix $M$ for $b$ satisfies
+$M v=a v$ at the period vector $v$ of $q$. Hence $M=aI$ and
+$a\in\mathbf Q$. In the matched charts $D_a$ has precisely this
+matrix, so $b$ and $D_a$ agree on an open set. Both act locally
+linearly in periods, and uniqueness of continuation on the
+connected smooth locus, then continuity on $B$, give $b=D_a$.
+This proves the stabilizer assertion without assuming that any
+nonidentity homothety lifts.
+
+There is an exact way to state the remaining extension condition
+using only countably many open sets. Let $O_d=\operatorname{int}_Y F_d$
+and $D=\{d:O_d\ne\varnothing\}$. The sets $O_d$ are pairwise
+disjoint, so $D$ is countable by second countability. Their union
+$O$ contains the rigid characters, hence is dense in $Y$
+\cite{plateau}. Also $D$ is dense in $B$ by continuity and
+surjectivity. The open-at-the-point criterion implies
+$c(B)\cap O=\varnothing$. Choose a compatible metric on the
+metrizable one-point compactification $Y^+$. On its dense subset
+\[
+                E=O\ \cup\ c(D)\ \cup\ \{\infty\}
+\]
+form maps by choosing a permutation $\pi$ of $D$ and
+homeomorphisms $u_d:O_d\to O_{\pi(d)}$. Send $c(d)$ to $c(\pi(d))$
+and fix $\infty$. Under composition, $G_h$ is isomorphic by
+restriction to exactly the choices for which this map on $E$ and
+its inverse are uniformly continuous. The subgroup $N_h$ is given
+by $\pi=\mathrm{id}$. For necessity extend a descending
+homeomorphism to the compactification and use the section formula.
+For sufficiency the bi-uniformly continuous map extends uniquely
+to a homeomorphism of $Y^+$ fixing $\infty$. On $E$ it commutes
+with $r^+$, the continuous extension of $r$ fixing $\infty$.
+This extension exists because $h$ and $c$ are proper. Commutation
+extends by density, giving the claimed element of $G_h$. The
+description is independent of the chosen compatible compact metric.
+
+\begin{corollary}\label{finite-lift-test}
+Fix a homeomorphism $b$ of the base and a countable dense subset $P_d$
+of each $O_d$. Give $Y^+$ a compatible metric, and put
+$P=\{\infty\}\cup\bigcup_{d\in D}P_d$. The following condition is
+necessary and sufficient for $b\in L_h$. There are finite partial
+bijections $f_n$ of $P$ and a common nondecreasing function
+$\omega:[0,\infty)\to[0,\infty)$ with $\omega(t)\to0$ as $t\downarrow0$
+and $\omega(0)=0$, such that
+\begin{enumerate}
+\item Each $f_n$ fixes $\infty$, and its domain and range are both
+$2^{-n}$-nets in $Y^+$.
+\item For every finite point $x$ in its domain, $h(f_n(x))=b(h(x))$.
+\item Each $f_n$ and $f_n^{-1}$ satisfies the modulus bound
+$d(f(x),f(x'))\le\omega(d(x,x'))$ on its own domain.
+\end{enumerate}
+The matchings at successive levels need not agree. The same test holds
+for any proper surjection between noncompact locally compact metrizable
+spaces with metrizable one-point compactifications and dense union of
+fiber interiors, in particular for the determinant-one map in higher
+rank under the hypotheses of \cite{higherplateau}.
+\end{corollary}
+\begin{proof}
+Given a lift $H$, extend it by fixing $\infty$. For each $n$, take
+a finite subset of $P$ containing $\infty$ for which both it and its
+$H$-image are $2^{-n-2}$-nets. This is possible by density and
+compactness. Approximate each finite image $H(x)$ within $2^{-n-2}$
+by a point of $P_{b(h(x))}$, since $H$ sends $O_d$ onto $O_{b(d)}$.
+The finitely many approximation neighborhoods may be made disjoint,
+giving a partial bijection. Its forward errors from $H$ tend uniformly
+to zero, and its inverse errors from $H^{-1}$ do so by uniform
+continuity. For any prescribed tolerance, all sufficiently late maps
+therefore satisfy the two continuity estimates with one positive input
+threshold; the finitely many earlier maps do also after shrinking that
+threshold. Taking the supremum of the image distances in both directions
+over pairs of input distance at most $t$ gives the required $\omega$.
+
+Conversely the compact hyperspace of nonempty closed subsets of
+$Y^+\times Y^+$ supplies a convergent subsequence of the finite graphs.
+Both projections of its limit are onto by the net conditions. The common
+modulus forces each projection to be one-to-one: pairs in the same
+limiting projection fiber are limits of pairs of graph points with
+that coordinate distance tending to zero. The limit is thus the graph
+of a homeomorphism fixing $\infty$. Properness gives continuous
+extensions $h^+$ and $b^+$ fixing infinity. All finite graphs lie in
+the closed relation $h^+(y)=b^+(h^+(x))$, hence so does their limit.
+Restriction to $Y$ gives the lift.
+\end{proof}
+
+There is also a consequence for paths starting at a prescribed
+character. Each $F_q$ is path connected. Indeed the compact slice
+admits a deformation onto a real definable subset of a skeleton
+which preserves the finite spectral determining functions
+\cite{types}. This image is connected by Theorem~\ref{main} and
+therefore path connected by definable triangulation. For $x\in F_q$
+one can thus move to $c(q)$ with spectrum constant, then follow
+$s\mapsto c(s^2q)$ as $s$ decreases from $1$ to $0$, and move
+inside $F_0$ to the trivial character. The choices of fiber paths
+are individual. This construction gives no continuous family of
+such choices as $x$ varies.
+
+\begin{thebibliography}{9}
+\bibitem{dumas} D.~Dumas, \href{https://arxiv.org/abs/1105.5102}
+{Holonomy limits of complex projective structures}, Section 6.
+\bibitem{dw} G.~Daskalopoulos and R.~Wentworth,
+\href{https://math.umd.edu/~raw/papers/teich.pdf}
+{Harmonic maps and Teichm\"uller theory}, Section 3.
+\bibitem{wolf} M.~Wolf,
+\href{https://mwolf40.math.gatech.edu/HubMas2.pdf}
+{On realizing measured foliations via quadratic differentials of
+harmonic maps to $\R$-trees}.
+\bibitem{skein} \emph{Graded skein reductions on harmonic Hitchin rays},
+companion note, Theorem 1.
+\bibitem{zero} \emph{Recovering the trace special fiber from the
+harmonic Hitchin map}, companion note, section on affinoid reduction.
+\bibitem{proper} \emph{Rational projective rigidity of descending
+Hitchin homeomorphisms}, companion note, section on period coordinates.
+\bibitem{singleton} \emph{Full radial lifts on maximal-period-rank
+rays}, companion note, section on the density of singleton fibers.
+\bibitem{types} \emph{Finite changes of fiber homotopy type along a
+fixed-prime Hitchin ray}, companion note, proof of the first theorem.
+\bibitem{plateau} \emph{Rational dilations near classical characters
+and homotopy along positive Hitchin rays}, companion note, first lemma.
+\bibitem{higherplateau} \emph{Complex scalars lifting the harmonic
+Hitchin map}, companion note, final proposition.
+\end{thebibliography}
+\end{document}

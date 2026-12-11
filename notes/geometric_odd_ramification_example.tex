@@ -1,0 +1,479 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+
+\title{A smooth geometric spectral cover with odd ramification}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We construct a smooth connected trace-free double spectral
+surface whose ramification class is not divisible by two,
+even modulo integral torsion.
+This is \emph{not} a counterexample to the question about spectra
+arising from $p$-adic representations: no such representation
+is constructed, and the product-quotient theorem of \cite{Prod}
+rules out its realization by a representation over a finite
+extension of $\Q_2$.
+Combined with \cite{Periods}, the example does show that
+integral real Liouville periods alone do not imply parity.
+
+\section{The curves and their free actions}
+
+Let $C$ be the smooth projective curve
+\[
+ y^2=(x^2-1)(x^2-2)(x^2-3).
+\]
+Its genus is two.  The commuting involutions
+\[
+ \iota(x,y)=(x,-y),\qquad
+ \sigma(x,y)=(-x,y)
+\]
+generate $G\simeq(\Z/2)^2$.
+The quotient coordinate is $t=x^2$; the five branch values of
+$C\to C/G\simeq\mathbf P^1$ are $0,1,2,3,\infty$.
+
+Consider the quadratic differential
+\begin{equation}\label{eq:q}
+ q_C=4(x^2-4)\left(\frac{dx}{y}\right)^2\in H^0(C,K_C^2).
+\end{equation}
+It is $G$-invariant and has exactly four simple zeros:
+the points $(x,y)=(\pm2,\pm\sqrt6)$.
+There are no other zeros or poles.
+At a finite branch point of $C\to\mathbf P^1_x$, $dx/y$
+is a nonzero holomorphic differential.
+At either point at infinity, put $a=1/x$, $b=y/x^3$;
+then
+\[
+ q_C=\frac{4(1-4a^2)}{b^2}\,da^2,\qquad b(0)=\pm1,
+\]
+which is nonzero.
+The four zeros form one free $G$-orbit.
+
+Let $\Sigma\subset T^*C$ be the double spectral curve
+$z^2=q_C$, with tautological differential $\lambda_\Sigma$.
+Equivalently its function field is obtained by adjoining
+\[
+ v^2=x^2-4,\qquad
+ \lambda_\Sigma=2v\,\frac{dx}{y}.
+\]
+The four simple zeros show that $\Sigma$ is smooth and
+connected, and Riemann--Hurwitz gives $g(\Sigma)=5$.
+The natural cotangent lifts of the involutions are
+\begin{equation}\label{eq:lifts}
+ \iota_\Sigma(x,y,v)=(x,-y,-v),\qquad
+ \sigma_\Sigma(x,y,v)=(-x,y,-v).
+\end{equation}
+They preserve $\lambda_\Sigma$.
+
+\begin{lemma}\label{lem:free}
+The $G$-action on $\Sigma$ is free, including at infinity.
+Its quotient $T=\Sigma/G$ is the smooth genus-two curve
+\[
+ w^2=t(t-1)(t-2)(t-3)(t-4),\qquad
+ t=x^2,\quad w=xyv.
+\]
+The descended differential is
+\[
+ \lambda_T=(t-4)\frac{dt}{w}.
+\]
+\end{lemma}
+
+\begin{proof}
+In the affine chart, a fixed point of $\iota_\Sigma$ would
+have $y=v=0$, impossible because $x^2$ cannot belong to
+$\{1,2,3\}$ and equal $4$ simultaneously.
+A fixed point of $\sigma_\Sigma$ would have $x=v=0$,
+contrary to $v^2=x^2-4$.
+A fixed point of their product would have $x=y=0$,
+contrary to the equation of $C$.
+
+To check compactification, use
+$a=1/x$, $b=y/x^3$, and $d=v/x$.
+At infinity the equations are
+\[
+ b^2=(1-a^2)(1-2a^2)(1-3a^2),\qquad
+ d^2=1-4a^2.
+\]
+They give four smooth points with $(b,d)=(\pm1,\pm1)$.
+The three nonidentity actions there are
+\[
+ (a,b,d)\mapsto(a,-b,-d),\quad
+ (-a,-b,d),\quad (-a,b,-d),
+\]
+respectively.  Each changes $b$ or $d$, so none has a
+fixed point at infinity.  Also
+$\lambda_\Sigma=-2d\,da/b$ is holomorphic there.
+
+The displayed $t,w$ are invariant and satisfy the equation
+of $T$.  The extension $\C(\Sigma)/\C(t)$ has degree eight,
+whereas $\C(t,w)/\C(t)$ has degree two.  Thus
+$\C(t,w)=\C(\Sigma)^G$.
+The squarefree quintic gives the stated smooth projective
+genus-two model, with one point at infinity.
+Finally
+\[
+ 2v\,\frac{dx}{y}
+   =\frac{v\,dt}{xy}
+   =(t-4)\frac{dt}{w}.
+\]
+\end{proof}
+
+Write $P_4\in T$ for the unique point with $t=4,w=0$.
+The differential $\lambda_T$ has a double zero at $P_4$
+and no other zeros.  The four ramification points of
+$\Sigma\to C$ map to $P_4$ under the etale map $\Sigma\to T$.
+
+\section{The surface and its double spectrum}
+
+Choose the elliptic curve
+\[
+ E:\ \eta^2=\xi(\xi-1)(\xi-2)
+\]
+with origin at infinity.  Its points $A=(0,0)$ and $B=(1,0)$
+form a basis of $E[2]$.
+Let $\iota$ act on $E$ by translation by $A$, and let
+$\sigma$ act by translation by $B$.
+Every nonidentity element is a fixed-point-free translation.
+
+Take the diagonal quotients
+\[
+ X=(C\times E)/G,\qquad S=(\Sigma\times E)/G.
+\]
+They are smooth projective surfaces.  Both quotient maps
+from the products are finite etale, and the equivariant
+map $\Sigma\to C$ induces a finite degree-two map
+$\pi:S\to X$.
+The surface $X$ has $\kappa(X)=1$ and $c_2(X)=0$,
+as follows from its finite etale cover $C\times E$.
+
+The $G$-equivariant splitting
+\[
+ \Omega^1_{C\times E}
+    =\operatorname{pr}_C^*K_C\oplus
+      \operatorname{pr}_E^*K_E
+\]
+descends to
+$\Omega_X^1=L\oplus\OO_X\theta_E$,
+where $\theta_E$ is the descended nowhere-zero elliptic
+one-form and $L$ is an actual line subbundle.
+The differential $q_C$ descends to a section
+$q_X\in H^0(X,L^2)$.
+The surface $S$ is precisely
+\[
+ S=\{z^2=q_X\}\subset\operatorname{Tot}(L)\subset T^*X.
+\]
+This can be checked after the etale cover $C\times E\to X$,
+where the equation is that of $\Sigma\times E$.
+It is therefore a full smooth reduced trace-free double
+spectral surface.  Its Liouville form is the descent of
+$\operatorname{pr}_\Sigma^*\lambda_\Sigma$.
+
+There is also a smooth morphism
+\[
+ p:S\longrightarrow T=\Sigma/G.
+\]
+It is the principal $E$-bundle associated to the etale
+$G$-torsor $\Sigma\to T$ by the translation action on $E$.
+Indeed translation by $E$ on the second factor descends
+to a free transitive action on every fiber; freeness uses
+the freeness of $G$ on $\Sigma$.
+Consequently the Liouville form on $S$ is $p^*\lambda_T$.
+
+\begin{theorem}\label{thm:odd}
+The ramification divisor of $\pi:S\to X$ is the single
+smooth elliptic fiber
+\[
+ R=p^{-1}(P_4).
+\]
+There is an integral two-cycle $\gamma$ on $S$ for which
+\[
+ \langle c_1(\OO_S(R)),\gamma\rangle=1.
+\]
+In particular
+$[R]\notin2(H^2(S,\Z)/\mathrm{tors})$.
+\end{theorem}
+
+\begin{proof}
+Upstairs the ramification of $\Sigma\times E\to C\times E$
+is the union of four copies of $E$, indexed by $v=0$.
+These four points of $\Sigma$ form one free $G$-orbit and
+are exactly the points over $P_4$.
+Etale descent therefore identifies the ramification divisor
+with $p^{-1}(P_4)$, with multiplicity one.
+In particular
+\[
+ \OO_S(R)=p^*\OO_T(P_4).
+\]
+
+The principal $E$-bundle $p$ has transition functions in
+$E[2]$.  Its underlying topological torus-bundle class
+in $H^2(T,H_1(E,\Z))$ is therefore killed by two.
+This group is isomorphic to $\Z^2$, so the class is zero.
+For completeness, principal topological $E$-bundles are
+classified by this group: use the exact sequence of
+continuous-function sheaves
+\[
+ 0\longrightarrow H_1(E,\Z)
+   \longrightarrow\mathcal C^0(\mathbf R^2)
+   \longrightarrow\mathcal C^0(E)\longrightarrow0
+\]
+and the acyclicity of the middle, fine sheaf.
+Thus $p$ is topologically trivial and has a continuous
+section $s:T\to S$.
+Set $\gamma=s_*[T]$.  Then
+\[
+ \langle c_1(\OO_S(R)),\gamma\rangle
+   =\deg\OO_T(P_4)=1.
+\]
+Integral torsion evaluates to zero, so this rules out
+evenness even modulo torsion.
+\end{proof}
+
+\section{A general-type example with nonzero second Chern number}
+
+The elliptic factor is not needed for an odd ramification class.
+Keeping the curves and actions of Section~1, set $D=\Sigma$ with
+the same free $G$-action and form
+\[
+ X'=(C\times D)/G,\qquad
+ S'=(\Sigma\times D)/G.
+\]
+The quotients use the diagonal actions.  Projection on the first
+factor induces both a finite double cover $\pi':S'\to X'$ and a
+smooth morphism
+\[
+ p':S'\longrightarrow T=\Sigma/G.
+\]
+
+\begin{proposition}\label{prop:generaltype}
+The surface $X'$ is smooth projective of general type, with ample
+canonical bundle and $c_2(X')=4$.
+The cover $S'\subset T^*X'$ is a smooth connected full trace-free
+double spectral surface, invariant under fiber negation, and
+$c_2(S')=16$.
+Its ramification divisor is
+\[
+ R'=p'^{-1}(P_4),
+\]
+a smooth genus-five curve.
+There is a holomorphic section $\delta:T\to S'$ whose image
+$\Delta$ satisfies
+\[
+ R'\cdot\Delta=1.
+\]
+In particular $[R']$ is not even modulo integral torsion.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:free} proves that $G$ acts freely on $D=\Sigma$,
+including at infinity.  The diagonal action on $C\times D$ is
+therefore free, as is the action on $\Sigma\times D$.
+Their quotient maps are finite etale of degree four, so $X'$ and
+$S'$ are smooth connected projective surfaces.
+
+The spectral embedding $\Sigma\subset T^*C$ is $G$-equivariant
+for the cotangent lifts \eqref{eq:lifts}.  Its product with the
+zero section of $T^*D$ gives a $G$-equivariant closed Lagrangian
+embedding
+\[
+ \Sigma\times D\ \lhook\joinrel\longrightarrow\
+ T^*(C\times D)
+   =\operatorname{pr}_C^*T^*C\oplus
+     \operatorname{pr}_D^*T^*D.
+\]
+Since $C\times D\to X'$ is etale, this embedding descends to
+$S'\subset T^*X'$.  Equivalently, the first summand
+$\operatorname{pr}_C^*K_C$ of $\Omega^1_{C\times D}$ descends to
+a line subbundle $L'\subset\Omega^1_{X'}$, and $q_C$ descends to
+a section $q_{X'}$ of $(L')^2$.  The descended equation is
+$z^2=q_{X'}$ in $\operatorname{Tot}(L')$.
+This proves the asserted smooth full trace-free spectral
+description and finite degree two.
+
+The spectral involution
+$\tau(x,y,v)=(x,y,-v)$ on $\Sigma$ commutes with both generators
+in \eqref{eq:lifts}.  Hence $\tau\times\operatorname{id}_D$
+descends to $S'$ and is precisely fiber negation in $T^*X'$.
+There are no additional fixed points arising from the quotient:
+if $[\tau s,d]=[s,d]$, the group element identifying these pairs
+must fix $d\in D$, so it is the identity.
+
+Both factors of $C\times D$ have genus at least two, so its
+canonical bundle is ample.  Ampleness descends along the finite
+etale quotient, proving the general-type assertion for $X'$.
+Euler characteristics multiply in products and in finite etale
+covers; since $g(C)=2$ and $g(D)=g(\Sigma)=5$,
+\[
+ c_2(X')=\frac{(2-2\cdot2)(2-2\cdot5)}4=4,\qquad
+ c_2(S')=\frac{(2-2\cdot5)^2}4=16.
+\]
+
+The four ramification points of $\Sigma\to C$ form one free
+$G$-orbit and are exactly the fiber of $\Sigma\to T$ over
+$P_4$.  Thus their product with $D$ descends, with multiplicity
+one, to $R'=p'^{-1}(P_4)$.  The map $p'$ is the $D$-bundle
+associated to the etale $G$-torsor $\Sigma\to T$, so this fiber
+is smooth and isomorphic to $D$.
+
+Finally the diagonal map
+$\Sigma\to\Sigma\times\Sigma$, $s\mapsto(s,s)$, is
+$G$-equivariant.  It descends to a holomorphic map
+$\delta:T\to S'$ with $p'\circ\delta=\operatorname{id}_T$.
+In particular it is a section, and its image $\Delta$ is a
+smooth embedded curve.  Pulling back the ramification line
+bundle gives
+\[
+ \delta^*\OO_{S'}(R')=\OO_T(P_4).
+\]
+Its degree is one, proving the intersection assertion.
+Integral torsion pairs trivially with $[\Delta]$, so the same
+calculation rules out evenness modulo torsion.
+\end{proof}
+
+\begin{remark}
+This is a purely geometric counterexample even with
+$c_2(X')\ne0$, a general-type base, and a negation-invariant
+smooth full spectrum.  No $p$-adic representation is constructed.
+The product-quotient theorem of \cite{Prod} excludes this
+spectral point from arising from a representation over a
+finite extension of $\Q_2$.
+\end{remark}
+
+\section{Integral periods, and what the example disproves}
+
+\begin{corollary}\label{cor:periods}
+On this same projective surface $X$ there are smooth
+connected trace-free double spectral surfaces with integral
+real Liouville periods and ramification class not divisible
+by two modulo torsion.
+\end{corollary}
+
+\begin{proof}
+Apply the trace-free deformation-and-scaling theorem of
+\cite{Periods} to $S\subset T^*X$.
+For every sufficiently large positive integer $m$, it
+produces a small smooth spectral deformation $S_{t_m}$
+whose scaling $mS_{t_m}$ satisfies
+\[
+ \operatorname{Re}[\lambda_{mS_{t_m}}]
+       \in H^1(mS_{t_m},\Z).
+\]
+Both the deformation and scaling preserve the integral
+ramification class under topological marking.
+The cycle in Theorem~\ref{thm:odd} therefore still pairs
+with that class to one.
+\end{proof}
+
+\begin{corollary}\label{cor:allrank}
+For every $r\ge2$, the same $X$ has full smooth reduced
+trace-free degree-$r$ spectra with integral real Liouville
+periods and with odd ramification on one connected component.
+For $r>2$ these examples are disconnected; no connected
+higher-degree example is asserted.
+\end{corollary}
+
+\begin{proof}
+Choose distinct nonzero constants $a_3,\ldots,a_r$.
+The graphs of $a_j\theta_E$ are mutually disjoint and
+are disjoint from $S\subset\operatorname{Tot}(L)$, because
+$\theta_E$ is nowhere zero and complementary to $L$.
+Their union with $S$ is a full smooth reduced degree-$r$
+spectrum.  Translation by its mean one-form makes its
+trace zero without changing the projection or ramification.
+Apply the trace-free version of \cite{Periods} to the
+whole spectrum, which is allowed to be disconnected.
+Its integral marking preserves the odd ramification
+pairing on the degree-two component.
+\end{proof}
+
+\begin{remark}
+Neither a period-deformed spectrum nor a disjoint union in
+these corollaries is claimed to arise from a $p$-adic
+representation.  The obstruction exhibited here shows
+precisely that integral real periods, smooth embeddedness,
+closedness of the spectral forms, and projectivity do not
+supply the missing arithmetic input.
+\end{remark}
+
+\section{The zero-Chern-class Hitchin image}
+
+We record explicitly why the above spectral points do not
+belong to the zero-rational-Chern-class polystable Hitchin
+image.  This also separates the geometric counterexample
+from the still stronger condition of arising from a
+$p$-adic representation.
+
+\begin{lemma}\label{lem:necessary}
+Let a full reduced smooth finite spectral surface be the
+spectrum of a semistable Higgs bundle with vanishing
+rational first and second Chern classes on a projective
+surface.  Then its ramification class is even modulo
+integral torsion on every connected component.
+\end{lemma}
+
+\begin{proof}
+The Higgs bundle is a module over the spectral algebra.
+The ideal of the reduced spectral surface acts by zero:
+it does so generically, and the underlying bundle is
+torsion-free over the base.
+The corresponding coherent spectral sheaf is a line
+bundle $M_i$ on each smooth connected component $S_i$.
+Indeed its pushforward is locally free; a regular system
+of two base parameters is consequently regular on this
+sheaf.  It is maximal Cohen--Macaulay on the regular
+surface $S_i$, hence locally free, and its generic rank
+is one.
+
+Write $V_i$ for the Higgs direct summands obtained from
+the disjoint spectral components, and put
+$a_i=c_1(M_i)-R_i/2\in H^2(S_i,\Q)$.
+The Lagrangian Todd-class identity gives
+\[
+ c_1(V_i)=\pi_{i*}a_i,\qquad
+ \operatorname{ch}_2(V_i)=\frac12\pi_{i*}(a_i^2).
+\]
+Fix the polarization with respect to which the bundle
+is semistable.  Each $V_i$ is a Higgs subbundle of slope
+at most zero.  Their ranks weight an average slope of
+zero, so every one has slope zero.
+It follows that $a_i$ is orthogonal to the ample pullback
+of the polarization.  Hodge index gives $a_i^2\le0$,
+with equality only if $a_i=0$ in rational cohomology.
+The total second Chern character vanishes, so
+$\sum_i a_i^2=0$.  All $a_i$ therefore vanish.
+Thus $c_1(M_i)=R_i/2$ rationally, proving the required
+integral divisibility modulo torsion.
+\end{proof}
+
+Theorem~\ref{thm:odd} and the integral-period corollaries
+violate this necessary condition.
+They are therefore genuine geometric spectral points
+outside that Hitchin image, including examples with
+integral real periods.  They do not answer negatively
+the original representation-to-Hitchin question, because
+the required $p$-adic representation is absent.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Periods}
+\emph{Integral real periods in smooth spectral deformation classes},
+companion note \path{integral_period_deformations.tex}.
+\bibitem{Prod}
+\emph{Smooth spectral surfaces on quotients of products of curves},
+companion note \path{smooth_spectral_product_quotients.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,463 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Bld}{\mathscr B}
+
+\title{A local ordinary cusp in the $\mathrm{SL}_3(\Q_2)$ building}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status and scope.}
+We construct a genuine local pluriharmonic building map, not just a
+formal spectral germ.  Its full reduced spectral surface is smooth,
+and the branch curve has an ordinary cusp.  The associated periodic
+strict-lattice sheaf has clean positive microsupport and normalized
+microstalk $\F_2$, including above the cusp.  This rules out a purely
+local prohibition of this cusp in residue characteristic two.  It
+does \emph{not} construct a representation of a compact projective
+surface having this local germ, or settle global ramification parity.
+
+\section{The statement and generating family}
+
+Use coordinates $(x,y)$ on a small neighborhood $U\subset\C^2$ and set
+\[
+ F(w;x,y)=\frac{w^4}{4}+\frac{xw^2}{2}+yw.
+\]
+The critical equation and its discriminant are
+\[
+ w^3+xw+y=0,\qquad \Delta=\{4x^3+27y^2=0\}.
+\]
+On the critical locus, the critical value is
+\[
+ F_{\rm crit}(w,x)=-\frac{3w^4}{4}-\frac{xw^2}{2}.
+\]
+For the three critical values, counted with multiplicity, Newton's
+identities give $\sum_iF_i=-x^2/2$.  The trace-free critical primitive
+and its spectral covector are therefore
+\begin{align}
+ H(w,x)&=-\frac{3w^4}{4}-\frac{xw^2}{2}+\frac{x^2}{6},\label{eq:H}\\
+ \ell(w,x)&=\left(\frac{w^2}{2}+\frac{x}{3}\right)dx+w\,dy.
+ \label{eq:ell}
+\end{align}
+On $y=-w^3-xw$, the pullback of $\ell$ is $dH$.
+
+\begin{theorem}\label{thm:main}
+After shrinking $U$, there is a locally Lipschitz pluriharmonic map
+\[
+ u:U\longrightarrow\Bld\bigl(\mathrm{SL}_3(\Q_2)\bigr)
+\]
+whose full degree-three spectral surface is
+\[
+ S=\left\{\left(x,-w^3-xw;
+       \frac{w^2}{2}+\frac{x}{3},w\right)\right\}\subset T^*U.
+\]
+Here the last two entries are the coefficients of $dx,dy$.
+The surface $S$ is smooth, embedded and finite over $U$; its branch
+curve is the ordinary cusp $\Delta$.
+
+The determinant-normalized additive norm map underlying $u$ gives a
+strict-lattice sheaf $\cP$ on $U_{\R}\times\R/\Z$ with free rank-three
+$\Z_2$-stalks and flat rationalization.  The circle descent convention
+is $(b,t,v)\sim(b,t+1,2v)$.  If $\theta=\Rea H\bmod\Z$, then
+\begin{equation}\label{eq:ss}
+ \SS(\cP)\setminus0
+ =\left\{(\pi(q),\theta(q);-\tau\Rea\ell(q),\tau):
+               q\in S,\ \tau>0\right\}.
+\end{equation}
+This is a smooth embedded positive conic Lagrangian, and the
+normalized microlocal object of $\cP$ is locally $\F_2$ everywhere on it.
+\end{theorem}
+
+The immersion and embeddedness of $S$ are immediate from its
+coordinates: the coefficient of $dy$ recovers $w$, and the base
+coordinate recovers $x$.  The monic critical equation proves
+finiteness.  Equation~\eqref{eq:H} proves the Lagrangian condition.
+The remainder of the note constructs $u$ and $\cP$.
+
+\section{Closed sublevels and four fixed ends}
+
+Fix a closed disk $D=\{|w|\le R\}$ and four marked boundary points
+\[
+ q_j=R\exp\bigl(i(\pi/4+j\pi/2)\bigr),\qquad 0\le j\le3.
+\]
+Write $h_b(w)=\Rea F(w;b)$.  First choose a sufficiently small
+interval $I=(-a,a)$, with $a<1/2$, and then shrink $U$ so that:
+
+\begin{enumerate}
+\item all three critical points lie in the interior of $D$, and all
+critical heights lie in $(-a/3,a/3)$;
+\item every $q_j$ belongs to $\{h_b<t\}$ for every $b\in U,t\in I$;
+\item the boundary level $\{h_b=t\}\cap\partial D$ is transverse for
+every $b\in U,t\in I$, and $\{h_b\le t\}\cap\partial D$ consists of
+four arcs, each containing its corresponding $q_j$.
+\end{enumerate}
+These properties hold at $b=0$ because
+$h_0(Re^{i\vartheta})=(R^4/4)\cos(4\vartheta)$, and persist for small
+parameters.  The closed sublevel
+\[
+ \Omega_b(t)=D\cap\{h_b\le t\}
+\]
+has four components when $t$ is near $-a$, and one component when
+$t$ is near $a$; proper isotopy at these regular levels proves this
+from the corresponding assertion for $b=0$.
+
+Every component of $\Omega_b(t)$ meets $\partial D$: a component
+contained in the interior would give an interior minimum for the
+nonconstant harmonic function $h_b$.  Hence every component contains
+at least one marked point.  Moreover a Jordan curve in
+$\Omega_b(t)$ bounds a disk contained in $\Omega_b(t)$, by the maximum
+principle.  Consequently the sublevel has no holes.  Its components
+are compact semianalytic planar sets with vanishing higher cohomology;
+the same assertion holds at a critical height, where components may
+meet at saddle points.
+
+Let $p:U\times I\times D\to U\times I$ be projection and put
+\[
+ Q=\{(b,t,w):h_b(w)\le t\},\qquad
+ G=Rp_*\Z_{2,Q}.
+\]
+Here $\Z_{2,Q}$ is the constant sheaf on the \emph{closed} subset $Q$,
+extended by zero, and $p$ is proper.  Proper base change and the
+preceding acyclicity show that $G$ is concentrated in degree zero and
+\[
+ G_{b,t}=H^0(\Omega_b(t),\Z_2).
+\]
+Restriction to the four marked sections embeds $G$ into the constant
+sheaf $\Z_2^4$.  Constants give a diagonal copy of $\Z_2$.  Thus, with
+\[
+ \Lambda=\Z_2^4/\Z_2(1,1,1,1),
+ \qquad \cW=G/\Z_2,
+\]
+we have a subsheaf $\cW\subset\Lambda$.  Its stalk $W_b(t)$ is the
+module of functions on the four ends which are constant on each
+component of $\Omega_b(t)$, modulo constants.  It is saturated in
+$\Lambda$: the quotient is free, as is seen by imposing independent
+equality constraints inside each block of this partition.
+
+\section{The lattice sheaf and the direction of its maps}
+
+Saturation gives an injection $\cW/2\cW\hookrightarrow\Lambda/2\Lambda$.
+Define the subsheaf
+\begin{equation}\label{eq:preimage}
+ \widetilde\cP
+ =\{v\in\Lambda:\bar v\in\cW/2\cW\}\subset\Lambda.
+\end{equation}
+There is an exact sequence of ordinary sheaves
+\begin{equation}\label{eq:extension}
+ 0\longrightarrow 2\Lambda\longrightarrow\widetilde\cP
+       \longrightarrow\cW/2\cW\longrightarrow0.
+\end{equation}
+Every stalk is a free rank-three lattice.  It is $\Lambda$ near the
+bottom of $I$, and $2\Lambda$ near the top.  Extend these constant
+values to the ends of $(-1/2,1/2)$ and then impose
+\[
+ L_b(t+1)=2L_b(t).
+\]
+The overlap regions are constant, so no new front is introduced at
+the endpoints of a period.  We obtain a sheaf on $U\times\R$,
+equivariant under $(b,t,v)\mapsto(b,t+1,2v)$.
+
+\begin{remark}[Why the sublevel is closed]\label{rem:closed}
+At a simple saddle of height $c$, the two components are already
+joined at $t=c$.  The active component of $G$, after removing
+locally constant summands, is therefore $j_!\Z_2$ for
+$j:\{t<c\}\hookrightarrow U\times I$, not a closed-half-space sheaf.
+Its stalk is zero at and above the front.  The active lattice stalk is
+$\Z_2e$ below the front and $2\Z_2e$ at and above it.  At the front the
+generization toward the lower-height chamber is the inclusion
+\[
+ 2\Z_2e\longrightarrow\Z_2e,
+\]
+whereas the generization toward the upper-height chamber is an
+isomorphism.  Thus the diagram has multiplication by $2$ when its
+free stalks are identified with $\Z_2$.  This is the strict convention
+$L_b(t)=\{v:\nu_b(v)>t\}$.  Using an open sublevel would give the
+wrong stalk at the jump.
+
+For the test function $t-c$, the corresponding positive Morse complex
+is
+\[
+ \operatorname{Cone}(2\Z_2\hookrightarrow\Z_2)[-1]
+       \simeq\F_2[-1].
+\]
+The phrase ``normalized microstalk $\F_2$'' removes this local Morse
+shift; it does not assert that the unnormalized complex is in degree
+zero.
+\end{remark}
+
+The resulting lattices are nested, exhaustive and separated, with
+period one under multiplication by $2$.  Each flag in
+$\Lambda/2\Lambda$ admits a lifted basis of $\Lambda$, so this
+filtration defines a split additive norm on $V=\Lambda\otimes\Q_2$:
+\[
+ \nu_b(v)=\sup\{t:v\in L_b(t)\}.
+\]
+It gives a map $\widetilde u$ to the enlarged $\mathrm{GL}_3$ building.
+
+\section{The local Morse forest gives a fixed apartment}
+
+\begin{lemma}\label{lem:forest}
+At every $b_0\in U\setminus\Delta$, there is a neighborhood $V_0$,
+a fixed $\Z_2$-basis $e_1,e_2,e_3$ of $\Lambda$, and holomorphic
+labelings $F_i(b)$ of the critical values, such that
+\begin{equation}\label{eq:apartment}
+ L_b(t)=\bigoplus_{i=1}^3
+ 2^{\lfloor t-\Rea F_i(b)\rfloor+1}\Z_2e_i
+ \qquad(b\in V_0).
+\end{equation}
+This holds even if some critical values have the same real part or
+are equal as complex numbers at $b_0$.
+\end{lemma}
+
+\begin{proof}
+The three critical points are distinct nondegenerate critical points
+of the holomorphic function $F(\cdot;b_0)$.  Each is consequently an
+index-one Morse critical point of $h_{b_0}$.  Group them by equal real
+critical height and choose disjoint height windows for these groups.
+Choose pairwise disjoint Morse neighborhoods of the critical points.
+The parametrized Morse lemma and regular-level isotopy identify the
+complementary cobordisms and the attaching data for all nearby $b$.
+
+For a single equal-height group, take the components at a level below
+the entire window as vertices.  The handles in the group are edges
+between these vertices.  Their negative exits can be chosen below
+all critical heights in the group, so the attachment labels remain
+fixed when those heights change order.  This graph is a forest:
+an edge which closed a cycle would create first cohomology of a
+sublevel, and subsequent index-one handles could not remove it.
+This contradicts planar acyclicity.  Thus at intermediate heights
+the partition is obtained by adjoining exactly those fixed edges
+whose critical heights have been passed.
+
+Process the height windows in increasing order.  In each component
+choose a representative among the original four ends.  Lift the
+edges of the next forest to edges between these representatives.
+Together the three edges form a tree on the four original ends,
+since all four components have merged at the top.  Earlier edges
+already impose equality on their whole components, so the choices
+of representatives do not affect the resulting equality constraints.
+For all nearby $b$ and all $t$, $W_b(t)$ is therefore the intersection
+of the kernels of the edge differences belonging to edges whose
+critical heights are at most $t$.
+
+For a tree on four vertices, its three edge-difference functionals
+are a $\Z$-basis of
+$\{(a_1,a_2,a_3,a_4)\in\Z^4:\sum a_i=0\}$, hence a $\Z_2$-basis of
+$\Lambda^\vee$.  Take the dual basis $e_i$.  Formula
+\eqref{eq:preimage} is diagonal in this basis, giving
+\eqref{eq:apartment} on one period and therefore on all periods.
+\end{proof}
+
+The norm map is thus locally apartment-valued throughout
+$U\setminus\Delta$, not only on chambers where the real critical
+heights are distinct.  Its apartment coordinates are the real parts
+of holomorphic functions and so are pluriharmonic.
+
+\section{Lipschitz continuity and harmonic removability}
+
+On the fixed disk $D$ there is a uniform constant $C$ such that
+\[
+ \sup_D|h_b-h_c|\le C|b-c|.
+\]
+If the left side is at most $\delta$, then
+\[
+ \Omega_b(t-\delta)\subseteq\Omega_c(t)
+                        \subseteq\Omega_b(t+\delta).
+\]
+All marked ends are present at these levels.  Restriction of functions
+on components reverses these inclusions, giving
+\[
+ W_b(t+\delta)\subseteq W_c(t)\subseteq W_b(t-\delta).
+\]
+Taking preimages modulo $2$ gives the same inclusions for lattices.
+They persist across the constant parts of a period and across the
+period seam.  It follows that
+\[
+ \sup_{v\ne0}|\nu_b(v)-\nu_c(v)|\le\delta.
+\]
+Any two norms share an apartment.  Consequently their Euclidean
+building distance is at most $\sqrt3\,\delta$.  This proves local
+Lipschitz continuity across $\Delta$ as well.
+
+The sum of the three apartment coordinates is $-\Rea(x^2)/2$.
+The tree bases above have unit determinant, so this is the globally
+defined determinant coordinate.  Set
+\[
+ \nu_b^0=\nu_b+\Rea(x^2)/6.
+\]
+This gives the determinant-normalized map $u$ in the
+$\mathrm{SL}_3$ building.  Its apartment coordinates are
+$\Rea(F_i+x^2/6)$, so its spectral forms are exactly
+\eqref{eq:ell}.
+
+For completeness, the needed removability argument is as follows.
+A complex analytic divisor in a smooth complex manifold has zero
+local $W^{1,2}$-capacity; logarithmic cutoffs in tubular neighborhoods
+prove this, including at singular points.  On a small ball let $v$
+be the CAT(0) Dirichlet minimizer with the boundary values of $u$.
+The maps $u,v$ are harmonic away from $\Delta$: for $u$ this follows
+from Lemma~\ref{lem:forest}, since an apartment is convex and nearest
+point projection to it cannot increase energy.  Hence $d(u,v)^2$ is
+weakly subharmonic there.  This function is bounded and belongs to
+$W^{1,2}$; capacity-zero cutoffs extend its subharmonicity across
+$\Delta$.  Its zero boundary trace and the maximum principle imply
+$u=v$.  This uses only the usual CAT(0) Dirichlet and distance
+subharmonicity theory, as in \cite[Sections 2 and 4]{GS}.
+
+The same argument on a holomorphic disk not contained in $\Delta$
+removes its discrete intersection with $\Delta$.  A holomorphic disk
+contained in $\Delta$ can be approximated on compact subdisks by
+small translations which are not contained in $\Delta$.  The
+corresponding compositions with $u$ are harmonic, converge locally
+uniformly, and have uniformly bounded local Lipschitz constants.
+Their limit is harmonic; see, for example,
+\cite[Lemma 6.5]{GS}.  Thus $u$ is pluriharmonic also on such disks.
+
+The strict-lattice sheaf for $\nu^0$ is the pullback of
+$\widetilde\cP$ under
+$(b,t)\mapsto(b,t-\Rea(x^2)/6)$.  We denote its circle descent by
+$\cP$.  Continuity of the norms shows that the subsheaf of locally
+constant $V$-sections satisfying $\nu_b^0(v)>t$ has precisely these
+stalks, and hence agrees with this construction.
+
+\section{Microsupport, including the cusp}
+
+Apply the proper-pushforward estimate for microsupport to
+$G=Rp_*\Z_{2,Q}$.  At the interior boundary $t=h_b(w)$ of $Q$, a
+possible nonzero projected covector has the form
+\[
+ (-\tau d_bh_b,\tau),\qquad \tau>0,
+\]
+and its vertical component vanishes only when $d_wh_b=0$, equivalently
+$F_w=0$.  At a corner on $\partial D$, cancellation of the vertical
+covector would require a tangential critical point of
+$h_b|_{\partial D}$ at height $t$.  This was excluded in our choice
+of $I,U$.  A conormal to $\partial D$ alone cannot give a nonzero
+projected covector.  Thus there is no additional boundary
+microsupport in $U\times I$.
+
+It follows that the nonzero microsupport of $G$ lies in the positive
+critical-value conic Lagrangian.  Quotienting by its constant
+subsheaf, reducing modulo $2$, and using
+\eqref{eq:extension} introduce no new nonzero microsupport.
+The constant overlap intervals used for periodization introduce
+none either.  The determinant-normalizing height translation changes
+the critical primitive to $H$ and the covector to $\ell$.
+Consequently the right side of \eqref{eq:ss} contains
+$\SS(\cP)\setminus0$.
+
+At an ordinary labeled front, Remark~\ref{rem:closed} gives the
+nonzero microstalk $\F_2[-1]$.  Such fronts are dense in the stated
+smooth conic Lagrangian, so closedness of microsupport gives equality
+in \eqref{eq:ss}.  Everything in this construction is locally
+subanalytic and constructible with finitely generated $\Z_2$-stalks.
+The standard
+propagation of microlocal objects along a smooth Lagrangian then
+identifies its local normalized microstalk everywhere, including
+above the branch curve and the cusp, with $\F_2$; see \cite{KS}.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{The same local construction in every rank}
+
+\begin{proposition}\label{prop:allrank}
+For every $r\ge2$, replace the generating family by
+\[
+ F^{(r)}(w;x,y)=\frac{w^{r+1}}{r+1}+\frac{xw^2}{2}+yw.
+\]
+On a sufficiently small neighborhood of the origin, there is a
+pluriharmonic map to the building of $\mathrm{SL}_r(\Q_2)$ whose
+spectral surface is the trace translate of
+\[
+ S_r=\{(x,-w^r-xw;w^2/2,w)\}\subset T^*U.
+\]
+This surface is smooth, embedded, finite of degree $r$, and has
+discriminant parametrization
+\[
+ x=-r w^{r-1},\qquad y=(r-1)w^r.
+\]
+For $r\ge3$ this is the plane cusp of type $(r-1,r)$; for $r=2$ the
+branch curve is smooth.  The periodic strict-lattice sheaf again has
+free rank-$r$ stalks, clean positive microsupport, and normalized
+microstalk $\F_2$ along the full smooth spectral Legendrian.
+\end{proposition}
+
+\begin{proof}
+There are now $r+1$ fixed negative ends and $r$ critical points of
+$F^{(r)}$.  Use the lattice
+\[
+ \Lambda_r=\Z_2^{r+1}/\Z_2(1,\ldots,1).
+\]
+Every regular critical point of the real part is an index-one
+saddle, and the same maximum-principle argument gives acyclic
+sublevel components.  Its $r$ mergers form a tree on the $r+1$ ends.
+The $r$ edge differences of a tree form an integral basis of
+$\Lambda_r^\vee$.  Thus the proof of Lemma~\ref{lem:forest} applies
+without change.  Interleaving gives the building Lipschitz estimate
+$\sqrt r\,\delta$, and capacity-zero removability gives
+pluriharmonicity across the discriminant.
+
+The critical value is
+\[
+ F^{(r)}_{\rm crit}=-\frac{r}{r+1}w^{r+1}-\frac{xw^2}{2}.
+\]
+Its mean over the $r$ roots is a single holomorphic function of
+$(x,y)$, since it is symmetric in those roots.  Subtract this mean
+from all the height functions to normalize the determinant and
+translate all spectral covectors by its differential.  No extension
+of $\Q_2$ is involved: these normalizations concern real norm
+coordinates, and all tree bases already lie over $\Z_2$.
+The derivative of the critical equation gives the displayed
+discriminant parametrization.  The coefficient of $dy$ still
+recovers $w$, so the spectral embedding remains smooth.  Finally,
+the proper-pushforward and microlocal arguments are identical, with
+one normalized $\F_2$ microstalk at every ordinary labeled front and
+propagation along the smooth full Legendrian.
+\end{proof}
+
+\section{What the construction does not globalize}
+
+The four marked ends supply a fixed rank-three lattice and only
+forest-incidence flags.  These flags have integral bases; the full
+nonliftable Fano incidence diagram is not present.  Indeed the sheaf
+$\cW=G/\Z_2$ itself has generic microstalk $\Z_2[-1]$ on this local
+Legendrian before reduction modulo $2$.
+
+On the simply connected neighborhood $U$ the ambient flat vector
+space is trivial, while the nonconstant map is a local Dirichlet
+minimizer.  Extending such germs to a compact projective surface
+would require compatible global lattice identifications,
+equivariance for a representation, and global harmonic data.
+None of these global existence assertions follows from this note.
+In particular, the construction is not a counterexample to global
+ramification parity and does not resolve that parity question.
+
+\begin{thebibliography}{9}
+\bibitem{GS}
+M. Gromov and R. Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity
+for lattices in groups of rank one},
+Publ. Math. IHES \textbf{76} (1992), 165--246,
+\url{https://numdam.org/item/PMIHES_1992__76__165_0.pdf}.
+\bibitem{KS}
+M. Kashiwara and P. Schapira,
+\emph{Sheaves on manifolds}, Grundlehren der mathematischen
+Wissenschaften \textbf{292}, Springer, 1990.
+\end{thebibliography}
+\end{document}

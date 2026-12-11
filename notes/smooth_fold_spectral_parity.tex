@@ -1,0 +1,229 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Td}{\operatorname{Td}}
+
+\title{Odd-degree spectral covers with smooth branch support}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This note proves a geometric affirmative Hitchin-image statement
+for odd-degree smooth embedded spectral covers whose reduced
+branch divisor is smooth.  No representation or period-integrality
+hypothesis is required.  The ramification indices need not be two.
+The hypothesis excludes intersections and singularities of branch
+components; it does not address the general smooth-spectral-cover
+question when the branch divisor is singular.
+
+Let $X$ be a connected smooth projective complex surface and let
+\[
+ i:S\hookrightarrow T^*X
+\]
+be a smooth connected reduced closed surface, finite over $X$ of
+degree $r$ under the cotangent projection $\pi$.  The surface $S$
+is projective.  Its tautological holomorphic one-form is closed,
+so $S$ is Lagrangian.  The map $\pi$ is finite flat by miracle
+flatness.  Let $R$ be its ramification divisor, so
+$\omega_{S/X}=\OO_S(R)$, and write the trace splitting as
+\[
+ \pi_*\OO_S=\OO_X\oplus E^\vee,
+ \qquad e=c_1(E).
+\]
+
+\begin{lemma}\label{lem:normal}
+Suppose that the reduced branch divisor is smooth.  Every
+irreducible component $F$ of $R$ is smooth and maps finite etale
+onto a smooth branch component $C$.  If its ramification index
+is $m$, then
+\[
+ N_{F/S}^{\otimes(m+1)}\simeq\OO_F.
+\]
+In particular $F^2=C^2=0$.
+\end{lemma}
+
+\begin{proof}
+Locally near a point of the smooth branch divisor, choose a
+polydisk in which that divisor is $\{x=0\}$.  The fundamental
+group of the complement $\Delta^*\times\Delta$ is $\Z$.
+Each connected finite cover of this complement therefore has
+the form
+\[
+ (u,v)\longmapsto(u^m,v).
+\]
+Its unique normal finite extension across $x=0$ is the same map
+on a polydisk.  Uniqueness follows from normalization in the
+corresponding meromorphic function field; the given source is
+normal because it is smooth.  Thus these are the local models
+for $\pi$, including the unramified case $m=1$.
+They show that $F$ and $C$ are smooth, that
+$f=\pi|_F:F\to C$ is etale, and that the index $m$ is constant
+on each connected $F$.
+
+Along $F$, the differential $d\pi$ has rank one and identifies
+$TF$ with $f^*TC$.  Its kernel $K$ is a line subbundle of
+$TS|_F$, transverse to $TF$, and hence
+\[
+ K\simeq N_{F/S}.
+\]
+The derivative of the cotangent embedding sends $K$ into the
+vertical tangent bundle, intrinsically identified with
+$f^*\Omega_X^1|_C$.  This map is nowhere zero, since $i$ is an
+immersion.  Pairing its image with $TF$ under the symplectic
+form, the Lagrangian condition says that these vertical
+covectors annihilate $f^*TC$.  The resulting nonzero map of
+line bundles is an isomorphism
+\begin{equation}\label{eq:normaldual}
+ N_{F/S}\simeq f^*N_{C/X}^{\vee}.
+\end{equation}
+
+The local model also says that $\pi^*C=mF$ in a neighborhood
+of $F$; any other components of $\pi^{-1}C$ are disjoint from
+$F$.  Restricting its line bundle to $F$ gives
+\begin{equation}\label{eq:normalpower}
+ N_{F/S}^{\otimes m}\simeq f^*N_{C/X}.
+\end{equation}
+Combining \eqref{eq:normaldual} and \eqref{eq:normalpower}
+proves the claimed torsion identity.  Taking degrees first gives
+$F^2=0$, and then $\deg(f)C^2=0$, so $C^2=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:odd}
+Assume that $r$ is odd and that the reduced branch divisor is
+smooth.  Then
+\[
+ [R]\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+The explicit holomorphic line bundle
+\begin{equation}\label{eq:M}
+ M=\pi^*(\det E)\otimes
+       \OO_S\bigl(-\tfrac{r-1}{2}R\bigr)
+\end{equation}
+has $c_1(M)=[R]/2$ in rational cohomology.  Its direct image,
+with the tautological Higgs field, is stable for every
+polarization and has vanishing rational Chern classes.
+\end{theorem}
+
+\begin{proof}
+Let $B=\pi_*R$, with its indicated multiplicities.  The
+determinant of the trace pairing on $\pi_*\OO_S$ is a section
+of $(\det\pi_*\OO_S)^{-2}=(\det E)^2$.  Its divisor is $B$:
+in the local model $u^m=x$ its discriminant is a nonzero
+constant times $x^{m-1}$.  Consequently
+\[
+ [B]=2e.
+\]
+The ramification components are pairwise disjoint, as are the
+branch components.  Lemma~\ref{lem:normal} therefore gives
+\[
+ R^2=B^2=0.
+\]
+
+Consider the algebraic class $u=r[R]-\pi^*[B]$.  The projection
+formula gives
+\[
+ \pi_*u=0,
+ \qquad
+ u^2=r^2R^2-2rB^2+rB^2=0.
+\]
+It is orthogonal to the ample class $\pi^*A$ for any ample
+divisor $A$ on $X$.  Hodge index forces $u=0$ in
+$H^2(S,\Q)$.  Thus
+\begin{equation}\label{eq:relation}
+ r[R]=2\pi^*e\quad\text{in }H^2(S,\Q),
+\end{equation}
+and also in the torsion-free integral lattice.  Since $r$ is
+odd, this proves the asserted evenness.  Formula \eqref{eq:M}
+and \eqref{eq:relation} give $c_1(M)=[R]/2$.
+
+For completeness, the Lagrangian normal-bundle identification
+gives in topological $K$-theory
+\[
+ [TS]+[T^*S]=\pi^*([TX]+[T^*X]).
+\]
+Taking degree-four Chern characters yields
+$p_1(TS_\mathbf R)=\pi^*p_1(TX_\mathbf R)$.  On a complex
+surface the identity
+\[
+ \Td(T)=\exp\bigl(c_1(T)/2\bigr)
+              \bigl(1-p_1(T_\mathbf R)/24\bigr)
+\]
+holds in degrees at most four.  Since
+$c_1(TS)-\pi^*c_1(TX)=-[R]$, it follows that
+\[
+ \frac{\Td(TS)}{\pi^*\Td(TX)}=\exp(-[R]/2).
+\]
+Finite flatness makes $\mathcal H=\pi_*M$ a rank-$r$ vector
+bundle, and Grothendieck--Riemann--Roch gives
+\[
+ \ch(\mathcal H)
+   =\pi_*\exp\bigl(c_1(M)-[R]/2\bigr)=\pi_*1=r.
+\]
+Its rational Chern classes therefore vanish.  The commuting
+cotangent coordinates give the integrable Higgs field and
+realize the prescribed spectral point.  Finally, $S$ is
+integral because it is smooth and connected; at the generic
+point, $\mathcal H$ is one-dimensional over $\C(S)$.  The
+cotangent coordinates generate this field over $\C(X)$,
+so no invariant generic subspace has dimension strictly
+between zero and $r$.  This proves stability for every
+polarization.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{thm:odd}, the primitive
+lattice
+\[
+ \ker\bigl(\pi_*:H^2(S,\Z)/\mathrm{tors}
+                  \longrightarrow H^2(X,\Z)/\mathrm{tors}\bigr)
+\]
+has even intersection form.
+\end{corollary}
+
+\begin{proof}
+For an integral primitive class $a$, the Wu formula gives
+\[
+ a^2\equiv a\cdot K_S
+       =a\cdot(\pi^*K_X+[R])\equiv0\pmod2.
+\]
+Here the first summand vanishes by the projection formula and
+the second is even by Theorem~\ref{thm:odd}.
+\end{proof}
+
+\begin{remark}
+Only the cohomological equality $c_1(M)=[R]/2$ is asserted;
+$M^{\otimes2}$ need not be isomorphic to $\OO_S(R)$.  Also,
+the odd-degree assumption enters exactly when cancelling
+$r$ in \eqref{eq:relation}.  Smoothness of the branch support
+is essential to this proof: crossings or cusps can contribute
+nonzero intersections, even when the spectral surface itself
+is smooth.
+\end{remark}
+
+\begin{remark}
+The companion note \emph{Smooth branch divisors and the
+curve-fibration reduction},
+\path{smooth_branch_fibration.tex}, gives a stronger conclusion
+under the same hypotheses: an actual holomorphic square root of
+$\OO_S(R)$ exists in odd degree.  That argument uses an Albanese
+fibration and an etale intermediate cover.  The direct Hodge-index
+proof above establishes the required numerical half class without
+that additional reduction; its particular bundle $M$ need not be
+the actual square root furnished there.
+\end{remark}
+
+\end{document}

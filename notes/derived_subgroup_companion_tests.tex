@@ -1,0 +1,175 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\title{Commutator restriction tests for companions}
+\date{}
+\begin{document}
+\raggedbottom
+\maketitle
+
+Let $Y$ be smooth, proper and geometrically connected over a finite
+field of characteristic $h$. Write $P=\pi_1(Y_{\overline{\mathbf F}_h})$
+and $P'$ for the closure of its commutator subgroup. For two primes
+$v,w\ne h$, let $A_{i,v},A_{i,w}$, $1\le i\le n$, be pairs of
+pure weight-zero lisse arithmetic companions on $Y$. Thus, with a
+common identification of the algebraic coefficients, the characteristic
+polynomials of Frobenius agree at every closed point. We also allow
+direct sums of such systems.
+
+\begin{theorem}\label{derived}
+For every $i,j$ the integer
+\[
+ \dim\Hom_{P'}(A_{i,v},A_{j,v})
+       =\dim\Hom_{P'}(A_{i,w},A_{j,w})
+\]
+is independent of the coefficient place. The restrictions to $P'$ are
+semisimple. In particular two restrictions at one place are isomorphic
+if and only if the corresponding pair at the other place is isomorphic.
+\end{theorem}
+
+\begin{proof}
+For $u=v,w$ let $H_u$ be the geometric algebraic monodromy of
+$\bigoplus_i A_{i,u}$ over an algebraic closure of the coefficient
+field. Its identity component is semisimple. Indeed purity gives
+geometric semisimplicity by \cite[Th\'eor\`eme~3.4.1(iii)]{Del}, so
+$H_u^\circ$ is reductive. Grothendieck's geometric monodromy
+theorem makes its connected solvable radical unipotent
+\cite[Th\'eor\`eme~1.3.8 and proof of Corollaire~1.3.9]{Del}.
+A connected reductive group has toric radical, so this radical is
+trivial. This argument applies also after pullback to another smooth
+proper variety and after finite extension of constants.
+
+Let $D_u$ be the Zariski closure of the image of $P'$. Commutators
+of a Zariski-dense subgroup have the same generated Zariski closure
+as commutators of the algebraic group, by continuity of the
+commutator morphism on $H_u\times H_u$. Thus $D_u$ is the closed
+derived subgroup of $H_u$. It contains $H_u^\circ$, since a connected
+semisimple algebraic group is perfect. The quotient $H_u/D_u$ is a
+finite abelian group. In particular $D_u^\circ=H_u^\circ$; in
+characteristic zero the representations restricted to $D_u$ are
+semisimple, and so are their restrictions to the dense image of $P'$.
+
+Intersect the kernels of the two continuous finite quotients
+$P\longrightarrow H_u/D_u$, and call their intersection $K$.
+It contains $P'$, with $P/K$ finite abelian. The geometric monodromy
+of $K$ at $u$ is exactly $D_u$, since the image lies in $D_u$ and
+contains the dense image of $P'$. The connected finite \'etale cover
+of $Y_{\overline{\mathbf F}_h}$ defined by $K$ descends, together
+with its map, to a smooth proper geometrically connected $Y'$ over
+a finite extension of the constant field. Thus
+\[
+ \dim\Hom_{P'}(A_{i,u},A_{j,u})
+ =\dim H^0(Y'_{\overline{\mathbf F}_h},A_{i,u}^\vee\otimes A_{j,u}).
+\]
+The sheaves in this last expression are implicitly pulled back to
+$Y'$. They are still companions, since pullback raises each closed
+Frobenius to the appropriate residue-degree power, and duals and
+tensor products preserve the Frobenius compatibility.
+
+The two tensor products have a common $L$-function by their local
+Frobenius polynomials. In the cohomological expression from the
+Grothendieck trace formula, the Frobenius eigenvalues on $H^a$ have
+weight $a$ by smooth properness and \cite[Corollaire~3.3.6]{Del}.
+Consequently the weight-zero factors come
+only from $H^0$ and determine its dimension. This proves the equality.
+For semisimple modules the integer
+\[
+   \dim\Hom(A_i,A_i)+\dim\Hom(A_j,A_j)-2\dim\Hom(A_i,A_j)
+\]
+is the sum of the squares of the differences of their simple
+multiplicities. Its vanishing detects isomorphism.
+\end{proof}
+
+Equivalently one may use $K_m=\ker(P\to P^{\rm ab}/mP^{\rm ab})$
+when $P$ is topologically finitely generated. For $m$ divisible by
+both exponents of the groups $H_u/D_u$, one has $P'\subseteq K_m
+\subseteq K$. On each side its algebraic monodromy is $D_u$.
+These finite abelian covers are taken on the geometric special fibre.
+
+\begin{corollary}\label{test}
+Let $X$ be smooth connected and projective over $\C$, let $p$ be a
+prime, and fix finitely many maps $f_i:Y_i\to X$ from smooth connected
+projective varieties. For each $i$, choose either $N_i=f_{i*}\pi_1Y_i$
+or its commutator $N_i=[f_{i*}\pi_1Y_i,f_{i*}\pi_1Y_i]$. Call a
+tuple of semisimple $\SL_r$-characters \emph{separated} if every
+two of its characters have different traces on some element of
+every $N_i$. For each $m$, the existence of a separated complex
+$m$-tuple implies the existence of a separated $m$-tuple integral
+over a finite extension of $\Q_p$.
+\end{corollary}
+
+\begin{proof}
+For each pair and each test choose a word of $\pi_1Y_i$ witnessing
+the inequality, choosing a product of commutators for a commutator
+test. These finitely many inequalities are Zariski open on the
+tuple. The construction in \cite[Lemma~2]{Tests} through the choice
+of arithmetic lifts uses only these open trace inequalities. We
+recall the steps to indicate where the commutator test enters.
+
+Twist the irreducible summands by rank-one characters on the free
+abelianization while preserving the total determinant of each sum.
+The choices making every constituent determinant torsion are dense
+in the identity component of the twisting torus: the componentwise
+powers by the constituent ranks map it isogenously onto the torus
+of determinant changes with product one. Keep all trace inequalities
+open. With the resulting individual torsion determinants fixed,
+choose a number-field point of the same open set in the smooth
+loci of the reduced irreducible Betti moduli. At a good unramified
+place over an auxiliary prime $\ell\ne p$, $\ell\ge3$, these chosen
+points stay smooth on the reduced models, the summands stay absolutely
+irreducible and the finite trace differences stay nonzero on reduction.
+
+Spread out the maps in one smooth proper diagram and choose a common
+good closed fibre of characteristic $h\ne\ell,p$ prime to the orders
+of the residual matrix groups. Prime-to-$h$ specialization carries
+the residual representations and the chosen words compatibly to the
+special fibre. The construction of \cite[\S2.2, Proposition~2.2,
+Corollary~2.3, and \S5]{dJE} supplies arithmetic $\ell$-adic lifts
+at the chosen residual points after a common finite extension of
+constants. The geometric determinants are the prescribed ones.
+An arithmetic constant twist of each constituent makes its arithmetic
+determinant finite without changing its geometric restriction. The
+geometric word traces still distinguish every pair, including on
+the commutator subgroups, by reduction. Take the $p$-adic companions
+of these irreducible constituents with a common coefficient
+identification \cite[Theorem~1.1 and \S1.2]{Dri}. They are pure of weight zero
+and the rank-one determinant compatibility retains the product-one
+geometric determinants of the direct sums.
+
+On each $Y_{i,\bar s}$ Theorem~\ref{derived} transfers distinctness
+on the geometric commutator group. For an ordinary test use the
+same proof comparing $H^0$ on $Y_i$ itself. Finally specialize back
+to characteristic zero. The topological group of $Y_i$ maps densely
+to the geometric \'etale group of its special fibre, by smooth proper
+specialization and complex comparison. The image of its abstract
+commutator subgroup is therefore dense in the profinite commutator
+subgroup, by continuity of commutator words. The $p$-adic trace
+inequalities on the geometric groups consequently give inequalities on
+the indicated $N_i$. All systems are defined over finite local
+extensions and are integral by compactness of the profinite image.
+\end{proof}
+
+In particular, if a finite maximum separated cardinality exists,
+it is the same over every algebraically closed characteristic-zero
+field, since each finite witness consists of open polynomial
+inequalities defined over $\Q$. An integral tuple achieving the
+maximum has the following property. Every other classical character
+agrees in all traces with one member on at least one $N_i$,
+since otherwise adjoining it would enlarge the tuple.
+
+\begin{thebibliography}{9}
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/articles/10.1007/BF02684780/}{La conjecture de Weil II}, Publ. Math. IHES 52 (1980), 137--252.
+\bibitem{dJE} A.~J. de Jong and H. Esnault, \href{https://page.mi.fu-berlin.de/esnault/preprints/helene/146_dJ_esn_final.pdf}{Integrality of the Betti moduli space}, Trans. Amer. Math. Soc. 377 (2024), 431--448.
+\bibitem{Dri} V. Drinfeld, \href{https://arxiv.org/abs/1007.4004}{On a conjecture of Deligne}, Mosc. Math. J. 12 (2012), 515--542.
+\bibitem{Tests} Project note, \emph{Geometric restriction tests for fixed-scale Hitchin images}, \nolinkurl{finite_restriction_tests_and_fixed_scale_hitchin_images.tex}.
+\end{thebibliography}
+\end{document}

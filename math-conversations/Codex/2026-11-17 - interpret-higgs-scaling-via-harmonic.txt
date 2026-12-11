@@ -1,0 +1,599 @@
+Interpret Higgs scaling via harmonic…
+=====================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-11-17 12:33 EST ──
+
+In this repository we've been studying a p-adic analogue of the Hitchin map. Let X be a compact Kahler manifold and K a non-archimedean local field. The theory of Gromov-Schoen gives rise to a continuous proper map h_K: M_B(X, r)_K^{an}\to B, where B is the Hitchin base of X. We've argued that this map is continuous and proper.
+
+I'd like to understand the analogue of the C^* action on Higgs bundles in this setting. A polystable Higgs bundle with vanishing Chern classes gives rise to an equivariant harmonic map to SL/SU, just as a K-local system gives rise to an equivariant harmonic map to an affine building. Can one interpret the C^* action on the Higgs moduli in terms of the map to SL/SU?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:33 EST ──
+
+I’ll check how the repository defines \(h_K\) and how the classical harmonic-map correspondence expresses Higgs scaling. The distinction between changing the map and changing its monodromy matters here.
+
+
+── ASSISTANT   ·   2026-11-17 12:35 EST ──
+
+Yes. The unit circle in \(\mathbb C^*\) gives the **associated family** of the equivariant pluriharmonic map \(u:\widetilde X\to S=\mathrm{SL}_r(\mathbb C)/\mathrm{SU}(r)\). It rotates the differential of \(u\) using the complex structure \(J\) of the **source**. More precisely, the map \(u_\theta\) corresponding to \((E,e^{i\theta}\Phi)\) satisfies
+\[
+du_\theta(v)=I_\theta\!\left(du\bigl(\cos\theta\,v+\sin\theta\,Jv\bigr)\right),
+\]
+where \(I_\theta:u^*TS\to u_\theta^*TS\) is a parallel bundle isometry. For a map into a geodesic, written \(u=\operatorname{Re}F\) in an affine coordinate with \(F\) holomorphic, this simply reads \(u_\theta=\operatorname{Re}(e^{i\theta}F)\), up to translation. [Eschenburg, §2, equation (4) and Theorem 2.1](https://myweb.rz.uni-augsburg.de/~eschenbu/plhjapan.pdf)
+
+**The monodromy moves with the map.** If \(h\) is the harmonic metric and \(D_h\) its Chern connection, then \(\Phi\) represents \(\partial u\) in the harmonic reduction. The same \(h\) solves the equations for every phase, and the corresponding flat connection is
+\[
+\nabla_\theta=D_h+e^{i\theta}\Phi+e^{-i\theta}\Phi^{*h}.
+\]
+Expressing \(h\) in a \(\nabla_\theta\)-parallel frame on \(\widetilde X\) gives \(u_\theta\). Its equivariance representation is \(\operatorname{Hol}(\nabla_\theta)\), whose conjugacy class can vary with \(\theta\). This explains how the harmonic metric on \(E\) can stay fixed while the map to \(S\) changes. [Simpson, *Higgs bundles and local systems*, §§1, 4](https://www.numdam.org/article/PMIHES_1992__75__5_0.pdf)
+
+**Positive real scaling** generally requires a new harmonic metric. For \(z=t e^{i\theta}\), take the harmonic metric \(h_t\) of \((E,t\Phi)\) and develop the flat connection
+\[
+\nabla_z=D_{h_t}+z\Phi+\bar z\,\Phi^{*h_t}.
+\]
+The reason \(t\) enters differently is that the curvature equation contains \(t^2[\Phi,\Phi^{*h_t}]\). Continuing the fixed-metric formula \(D_h+z\Phi+z^{-1}\Phi^{*h}\) off the circle gives the flat *spectral family*, which generally traces a different path. For curves, the radial action also has a variational description on smooth moduli: with time \(\log t\), it is the gradient flow of harmonic-map energy, up to normalization, since that energy is proportional to \(\|\Phi\|_{L^2}^2\), the circle moment map up to sign and scale. [Simpson, §§1, 4](https://www.numdam.org/article/PMIHES_1992__75__5_0.pdf) · [Hitchin, §§6–7](https://doi.org/10.1112/plms/s3-55.1.59)
+
+For your **building-valued map**, the geodesic formula has a direct local analogue. On a regular apartment chart the sheet forms are \(\lambda_j=2\partial u_j\), so the candidate rotated coordinates are local primitives of \(\operatorname{Re}(e^{i\theta}\lambda_j)\). There is already an obstruction to lifting this rotation continuously to the full fixed-\(K\) character space on the square elliptic curve. Its \(\mathrm{SL}_2\) characters are described by two eigencharacter coordinates \(U,V\) modulo simultaneous inversion, and the sheets are \(\pm(v(U)-i\,v(V))\,dz\). At the point \(x\) represented by \((\varpi,1)\), with \(\varpi\) a uniformizer, both valuations are constant on a Berkovich neighborhood. Thus \(h_K\) is locally constant at \(x\), with \(h_K(x)\ne0\). A continuous circle orbit through \(x\) would stay in that neighborhood for small \(\theta\), while equivariance would require its Hitchin value to be \(e^{2i\theta}h_K(x)\). So even in this apartment example, the local rotation of the differential cannot give a continuous circle action on the whole Betti space. [Repository elliptic-curve calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:237)
+
+
+── USER  2   ·   2026-11-17 12:38 EST ──
+
+Do you think there is some enlargement of the Betti space on which the circle can act?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:38 EST ──
+
+I’ll look for an enlargement that keeps the original Betti points distinguishable and makes the rotated differential meaningful, starting with the elliptic example where the obstruction is explicit.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:41 EST ──
+
+The elliptic example has a concrete enlargement using a Tate curve. It retains every Berkovich character and lets the real periods rotate independently. I’m checking how much of that construction carries over to higher rank.
+
+
+── ASSISTANT   ·   2026-11-17 12:43 EST ──
+
+Yes. In rank one there is a topological enlargement that retains **every Berkovich point**, has a proper Hitchin map, and carries the full \(\mathbb C^*\)-action. It also works for the entire \(\mathrm{SL}_2\) character space in the elliptic example. The idea is to keep the character modulo uniformizer twists and let the periods of its harmonic map vary independently.
+
+Let \(Y=M_B(X,\mathrm{GL}_1)_K^{\mathrm{an}}\), choose a uniformizer \(\varpi\), and normalize \(v(\varpi)=1\). A point \(x\in Y\) has a valuation character
+\[
+\tau(x)\in V=H^1(X,\mathbb R).
+\]
+Write \(\omega_x\) for the unique holomorphic one-form with \([\operatorname{Re}\omega_x]=\tau(x)\). In the sheet convention, \(h_K(x)=\omega_x\).
+
+The lattice \(\Lambda=H^1(X,\mathbb Z)\) acts on \(Y\) by twisting monodromy by \(\gamma\mapsto\varpi^{\ell(\gamma)}\). This adds \(\ell\) to \(\tau(x)\). Form the quotient \(A_\varpi=Y/\varpi^\Lambda\). It is compact, since the inverse image under \(\tau\) of a compact fundamental domain for \(\Lambda\) is compact and maps onto \(A_\varpi\). On the identity character torus, \(A_\varpi\) is the analytification of a power of the Tate elliptic curve \(E_\varpi\). [Baker–Payne–Rabinoff, §6](https://sites.lsa.umich.edu/sdpayne/wp-content/uploads/sites/1450/2025/08/MetricsOnCurves.pdf#page=34)
+
+Now take
+\[
+\widehat Y=A_\varpi\times H^0(X,\Omega_X^1),
+\qquad
+i(x)=([x],\omega_x).
+\]
+There is an exact description of the embedded Betti space. Writing \(\bar\tau:A_\varpi\to V/\Lambda\) for the descended valuation map, one has
+\[
+i(Y)=\bigl\{(a,\omega):[\operatorname{Re}\omega]\bmod\Lambda=\bar\tau(a)\bigr\}.
+\]
+Indeed, the real periods select a unique lift of \(a\) from its lattice orbit, and that lift varies continuously because the lattice is discrete. **The enlargement drops precisely this congruence.** Its Hitchin map is the proper projection \((a,\omega)\mapsto\omega\), and \(z\in\mathbb C^*\) acts by \((a,\omega)\mapsto(a,z\omega)\). The harmonic map of the enlarged object has a concrete meaning: on \(\widetilde X\) it is \(\operatorname{Re}\int z\omega\), equivariant for translations by its real periods.
+
+For the square elliptic curve, this construction commutes with simultaneous inversion, so it descends to \(\mathrm{SL}_2\). Take the character represented by \((\varpi,1)\), with sheet \(dw\). Its quarter-turn has sheet \(i\,dw\) and returns to the original Betti space at \((1,\varpi^{-1})\). At intermediate angles the orbit leaves the embedded Betti space while remaining continuous in \(\widehat Y\). Thus the enlargement connects two actual characters by exactly the rotation that the original topology obstructed. [Repository elliptic-curve calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:237)
+
+**In higher rank, I would try the same construction on the spectral cover.** On the smooth simply ramified locus of a curve, your notes describe a signed spectral line \(L\) by the compatibility
+\[
+v(\operatorname{Hol}_L(\gamma))=\operatorname{Re}\int_\gamma\lambda_b.
+\]
+This suggests taking as an enlarged object a spectral value \(b\) together with a signed spectral character on \(\Sigma_b\) modulo uniformizer twists, and dropping the corresponding period congruence. Fiber dilation \(m_z:(x,\xi)\mapsto(x,z\xi)\) identifies \(\Sigma_b\) with \(\Sigma_{D_zb}\). It transports the spectral character and multiplies the tautological form by \(z\), so **the action on these spectral objects is already defined**. [Repository signed spectral-line construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:84)
+
+What remains open in this proposal is the faithful embedding of the full higher-rank analytification. The first test I would make is whether two nonabelianization charts for the same local system give compatible classes modulo uniformizer twists after rotation. That can be tested on a smooth spectral cover, before addressing singular fibers.
+
+
+── USER  3   ·   2026-11-17 12:45 EST ──
+
+Before we continue, it seems natural to try to try to give \hat Y a moduli description that generalizes to higher rank. Do you see one?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:45 EST ──
+
+I’ll look for an intrinsic description of the rank-one objects and test it against two higher-rank cases: monodromy in a single apartment and a smooth branched spectral cover.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:48 EST ──
+
+There’s a way to encode both coordinates in a single local system: enlarge the multiplicative coefficient group so a uniformizer can translate by any real amount. This also gives a precise condition for an enlarged object to come from an ordinary local system.
+
+
+── ASSISTANT   ·   2026-11-17 12:49 EST ──
+
+Yes. **\(\widehat Y\) parametrizes rank-one local systems obtained by allowing real powers of a chosen uniformizer in their monodromy.** With this description, the original Betti space is the locus where the monodromy reduces to the ordinary coefficient group. The same definition works sheet by sheet in higher rank.
+
+### The rank-one moduli problem
+
+Fix \(v(\varpi)=1\). For a complete valued extension \(F/K\), form the abelian group
+\[
+D_\varpi(F)=
+\frac{F^\times\times\mathbb R}{\langle(\varpi,-1)\rangle}.
+\]
+The relation identifies multiplication by \(\varpi\) with translation by \(1\). The group has a real valuation
+\[
+\widetilde v([c,t])=v(c)+t
+\]
+and contains \(F^\times\) via \(j(c)=[c,0]\). In particular, \(D_\varpi(K)\cong\mathcal O_K^\times\times\mathbb R\).
+
+The reason this gives exactly the proposed enlargement is the isomorphism
+\[
+D_\varpi(F)\ \xrightarrow{\ \sim\ }\ E_\varpi(F)\times\mathbb R,
+\qquad
+[c,t]\longmapsto\bigl([c],v(c)+t\bigr),
+\]
+where \(E_\varpi\) is the Tate curve. Thus a \(D_\varpi(F)\)-local system is a Tate-curve character together with a real translation character \(a:\pi_1X\to\mathbb R\). Compact Kähler Hodge theory gives a unique holomorphic one-form \(\omega\) with \([\operatorname{Re}\omega]=a\). These are precisely the two coordinates of \(\widehat Y\). For the full Berkovich space one uses the analytification of the *joint* Tate-character space. If \(H_1(X,\mathbb Z)\) has torsion, one takes the locus where the Tate character admits a multiplicative lift. This qualification is automatic for compact Riemann surfaces. [Tate uniformization](https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf)
+
+The original Betti locus now has an intrinsic definition. There is an exact sequence
+\[
+1\longrightarrow F^\times\xrightarrow{j}D_\varpi(F)
+\xrightarrow{\ \delta\ }\mathbb R/\mathbb Z\longrightarrow 0,
+\qquad \delta([c,t])=t\bmod\mathbb Z .
+\]
+An enlarged local system \(\rho\) comes from an ordinary \(F\)-local system exactly when \(\delta\circ\rho=0\). The Higgs circle fixes its Tate monodromy and changes its translation character to \([\operatorname{Re}(z\omega)]\). So the circle can move an object away from, and back into, the locus admitting reduction to \(F^\times\).
+
+### What generalizes to higher rank
+
+For monodromy preserving a chosen apartment, there is a direct answer in every rank. Use the group \(D_\varpi(F)^r\rtimes S_r\). A local system for this group amounts to an unramified \(r\)-sheeted cover of \(X\) together with a rank-one \(D_\varpi(F)\)-local system on the cover. Hodge rotation upstairs rotates all the sheets downstairs. By comparison, adjoining real powers only of the central scalar \(\varpi I\) in \(\mathrm{GL}_r(F)\) gives just one real coordinate, controlling the mean of the sheets.
+
+For a curve, I would use the following **higher-rank moduli problem on the smooth, simply ramified spectral locus**. An object is a spectral cover \(\Sigma_b\subset T^*X\), with tautological form \(\lambda_b\), and a flat \(D_\varpi(F)\)-torsor \(\mathcal L\) on the complement of its ramification points satisfying
+\[
+\widetilde v\!\left(\operatorname{Hol}_{\mathcal L}(\gamma)\right)
+   =\operatorname{Re}\int_\gamma\lambda_b,
+\qquad
+\operatorname{Hol}_{\mathcal L}(m)=j(-1)
+\]
+for each small ramification meridian \(m\). In rank one the spectral cover is the graph of \(\omega\), so this recovers \(\widehat Y\). In every rank, imposing \(\delta\circ\operatorname{Hol}_{\mathcal L}=0\) recovers exactly the signed spectral lines in your notes. Fiber dilation \(\xi\mapsto z\xi\) transports the Tate monodromy to the rotated cover, and the displayed period equation specifies the new real monodromy. [Repository definition of signed spectral lines](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:84)
+
+This gives a moduli description and a circle action on the spectral objects themselves. The remaining issue is identifying a chart-independent copy of the higher-rank Betti space inside it. The zero fiber shows what a global definition must remember: distinct bounded irreducible representations can all have spectrum zero. A rank-one torsor on the reduced zero section cannot distinguish them. A global extension therefore needs to retain nonabelian monodromy where sheets coincide.
+
+
+── USER  4   ·   2026-11-17 12:50 EST ──
+
+This seems like it might have issues for singular spectral varieties, right?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:50 EST ──
+
+I’ll check what the smooth spectral construction loses at a node and at a repeated sheet. Those cases test different parts of the proposed moduli description.
+
+
+── ASSISTANT   ·   2026-11-17 12:52 EST ──
+
+Yes. The rank-one construction still works. The higher-rank proposal already fails at a **reduced nodal spectral curve** if one imposes the period equation on every loop of the singular curve. It can exclude a genuine \(K\)-local system.
+
+Take a double cover \(f:C\to \mathbb C/(\mathbb Z+i\mathbb Z)\) branched at \(0\) and at an irrational real number \(\alpha\in(0,1)\). The form \(\omega=f^*dz\) has two simple zeros \(P,Q\). Its real periods on closed loops are integers, so, with \(v(\varpi)=1\), the character
+\[
+\chi(\gamma)=\varpi^{\operatorname{Re}\int_\gamma\omega}
+\]
+is defined over \(K\). The representation \(\chi\oplus\chi^{-1}\) has spectral curve \(\Sigma=\operatorname{graph}(\omega)\cup\operatorname{graph}(-\omega)\), with nodes at \(P,Q\).
+
+Now go from \(P\) to \(Q\) along a lift of the interval \([0,\alpha]\) on the \(+\) sheet and return along the same path on the \(-\) sheet. This is a closed loop in \(\Sigma\), and its real tautological period is \(2\alpha\). No element of \(K^\times\), or of any finite extension, has that valuation. A \(D_\varpi(K)\)-torsor can realize \(2\alpha\), but its holonomy on this loop then has nonzero defect in \(\mathbb R/\mathbb Z\). So the proposed zero-defect criterion on the singular curve would misclassify the explicit diagonal representation above. This is precisely where the repository’s distinction between **absolute periods on the normalization** and **relative periods between zeros** matters. [Repository period calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:214)
+
+For this diagonal representation the repair is simple: keep the two inverse characters on the normalization. Their eigenforms agreeing at a point imposes no identification of their coefficient lines. For a general representation, however, the normalized sheets alone do not specify how the harmonic map passes through a collision. Even locally, for \(q=z^2dz^2\), the harmonic projection to the four-pronged leaf tree and the line-valued map \(\operatorname{Re}(z^2/2)\) have the same \(q\). The latter folds pairs of prongs together. [Katzarkov–Noll–Pandit–Simpson, §2](https://math.nyu.edu/~tschinke/books/maxim14/final/katzarkov/mk.pdf#page=7)
+
+Repeated sheets present a further difficulty. The repository gives an unbounded Zariski-dense \(\mathrm{SL}_3(\mathbb Q_2)\)-representation with sheets \(2\omega,-\omega,-\omega\) that stays irreducible on every finite cover. Thus even a globally visible multiplicity-two sheet need not correspond to an invariant rank-two summand. [Repeated-root example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/repeated_spectral_roots_dense_monodromy.tex:49)
+
+I would therefore restrict the spectral-torsor proposal to the smooth, simply ramified locus. Fiber dilation still gives an isomorphism \(\Sigma_b\simeq\Sigma_{z\cdot b}\) at singular values. The missing construction is a description of the gluing, folding, and nonabelian monodromy over those values that can be transported under dilation and that specializes correctly from smooth fibers.
+
+
+── USER  5   ·   2026-11-17 12:52 EST ──
+
+No, I want you to look for a variant that works for the whole character variety. For example, perhaps one can work over a field with value group R?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:52 EST ──
+
+I’ll test the real-value-group idea at bounded and unbounded characters, and look for a construction that includes the whole Betti space and rotates every Hitchin coefficient.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:58 EST ──
+
+The real-value-group test gives a stronger obstruction than discreteness: over any such field, a continuously rotating elliptic character must follow the Gauss points. I also found a global construction that keeps the full nonabelian character and rotates a separate differential with the same pointwise norm in every tangent direction.
+
+
+── ASSISTANT   ·   2026-11-17 13:00 EST ──
+
+A field with value group \(\mathbb R\) lets you realize arbitrary real translations in an apartment. There is still an obstruction to a continuous circle action on the **whole space of ordinary valued characters**. There is, however, a global variant that retains every character, including those with singular or nonreduced spectrum.
+
+### What changing the field buys
+
+Let \(L/K\) be any complete extension, even algebraically closed and spherically complete with \(v(L^\times)=\mathbb R\). In fact, the repository already computes \(h_K\) by representing each analytic point over such a field. Extension preserves the building differential. [Construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:105) · [Extension invariance](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:124)
+
+The square elliptic curve gives a stronger obstruction than discreteness. Suppose \(x_\theta\in(\mathbb G_m^2)_L^{\mathrm{an}}\) is a continuous path whose valuation vector \(w_\theta\) rotates around a circle of positive radius. For any Laurent polynomial \(f=\sum_m a_mT^m\), the numbers
+\[
+v(a_m)+\langle m,w_\theta\rangle
+\]
+are pairwise distinct except at finitely many angles. At every other angle the ultrametric inequality forces \(v_{x_\theta}(f)\) to be their minimum. Continuity forces the same formula at the exceptional angles. **Thus the only continuous lift of this rotation is the weighted Gauss point at every angle.** A single field with value group \(\mathbb R\) supplies the entire rotating skeleton, but it cannot carry along the other points of a nonzero tropical fiber. The same argument descends through simultaneous inversion to the elliptic \(\mathrm{SL}_2\) example.
+
+### A variant for the whole character variety
+
+Here is the compatibility condition I would use. Work first with \(\mathrm{SL}_r\), and write \(Y=M_B(X,\mathrm{SL}_r)_K^{\mathrm{an}}\). For a holomorphic spectral datum \(b\) with unordered sheets \(\lambda_1,\ldots,\lambda_r\), counted with multiplicity, put
+\[
+Q_b(p,v)=\sum_{i=1}^r|\lambda_i(p)(v)|^2,\qquad v\in T_p^{1,0}X.
+\]
+For a building map this records, up to normalization, the Hermitian part of its pullback metric. It makes sense at coincident sheets, and multiplying all sheets by a phase preserves it.
+
+Define the enlarged objects to be **a valued character and a holomorphic spectral differential with the same Hermitian form**:
+\[
+\widehat Y_r=\{(x,b):x\in Y,\quad Q_b=Q_{h_K(x)}\}.
+\]
+Here \(b\) ranges over the pointwise spectral locus in the Hitchin base. Give this space the subspace topology. Then
+\[
+i(x)=(x,h_K(x)),\qquad
+\widehat h(x,b)=b,\qquad
+z\cdot(x,b)=(x,D_zb),\quad z\in S^1.
+\]
+
+This gives a closed embedding of **all** of \(Y\) and a proper equivariant Hitchin map. Indeed, bounding \(b\) bounds \(Q_b\) on unit tangent vectors. The defining equality then bounds every sheet of \(h_K(x)\), hence all its characteristic coefficients. Properness of \(h_K\) bounds \(x\) in a compact set, and the equality defining \(\widehat Y_r\) is closed. Over zero, the entire original fiber survives as the distinct points \((x,0)\).
+
+For \(\mathrm{GL}_r\), the version that **recovers the earlier Tate model exactly** uses \(x\) modulo central uniformizer twists and applies \(Q\) to the centered sheets \(\lambda_i-\frac1r\sum_j\lambda_j\). The mean sheet of \(b\) is free. On the embedded Betti space the mean selects the unique original lift modulo integral twists. The same properness proof works after choosing a lift whose mean periods lie in a compact fundamental domain. In rank one the centered condition is vacuous, giving precisely \(A_\varpi\times H^0(X,\Omega_X^1)\).
+
+The distinction is what actually moves. In this global model the arithmetic character supplies the full nonabelian monodromy, and the circle moves a second differential on \(X\). **On a curve one can make that second object a genuine rank-\(r\) local system as well.** For genus at least two, replace \(b\) by a complex polystable Higgs bundle with spectrum \(b\), and choose a Hitchin section to embed \(x\) over \(h_K(x)\). The circle then moves the complex monodromy by the classical associated family, over every spectral fiber. Properness follows from the two proper Hitchin maps. This gives an all-rank moduli of pairs of local systems on the same curve. Requiring the moving member itself to be an ordinary nonarchimedean character with continuous evaluation brings back the Gauss-point obstruction. [Hitchin’s section](https://pagine.dm.unipi.it/~a019210/Hitchin_Lie%20group%20and%20Teichmuller%20theory.pdf) · [Nitsure’s properness theorem](https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/plms/s3-62.2.275)
+
+
+── USER  6   ·   2026-11-17 14:00 EST ──
+
+Does this agree with your previous construction over points of the Hitchin base corresponding to smooth simply ramified spectral varieties?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:00 EST ──
+
+I’ll compare the two fibers over the same smooth spectral value. The key question is how much the condition \(Q_b=Q_{h_K(x)}\) determines about \(x\).
+
+
+── ASSISTANT   ·   2026-11-17 14:02 EST ──
+
+No. The two constructions already give different circle actions over a single smooth, simply ramified \(\mathrm{SL}_2\) spectral curve. The element that distinguishes them is the half-turn \(z=-1\).
+
+Let \(X\) be a curve of genus \(g\ge 2\), and let \(q\) be a quadratic differential with simple zeros. In the proposed \(Q\)-construction, \(Q_q(v)=2|q(v,v)|\). Thus \(Q_{q'}=Q_q\) exactly when \(q'/q\) is a constant of absolute value one. The fiber over \(q\) is therefore \(h_K^{-1}(S^1q)\). The circle acts by \((x,q)\mapsto(x,z^2q)\), so **the half-turn fixes every point of this fiber**.
+
+In the earlier spectral construction, the half-turn returns to the same \(q\) but exchanges the two sheets of \(\Sigma_q=\{\eta^2=q\}\). Writing \(\sigma\) for this deck involution, it sends a signed Tate character \(A\) to \(\sigma^*A\). If two determinant-one spectral data differ by a character \(M\) of trivial norm, their transforms differ by \(\sigma^*M=M^{-1}\). There are such \(M\) of infinite order, since the anti-invariant homology of \(\Sigma_q\) has rank \(6g-6\). Hence **the half-turn acts nontrivially on the spectral fiber**. [Spectral double cover and Prym](https://www.cambridge.org/core/journals/moduli/article/algebraic-and-analytic-compactifications-of-the-hitchin-moduli-space/51AE227EB7BDB66E430D9E4E34EE30C9) · [Character norm in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:325)
+
+The constructions do share the ordinary arithmetic fiber wherever the repository’s period hypotheses and choice of abelianization phase apply. But the \(Q\)-construction loses the transport of the spectral character, so it does not extend the earlier circle action. This obstruction is independent of the value group. [Smooth-fiber comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:91)
+
+
+── USER  7   ·   2026-11-17 14:03 EST ──
+
+Can you find a construction that agrees with your previous construction over points of the Hitchin base corresponding to smooth simply ramified spectral varieties?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:03 EST ──
+
+I’ll look for a construction that retains the deck action on smooth fibers and still admits every Betti point over singular spectra. I’ll also check what topology and properness the construction supports.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:06 EST ──
+
+I found a way to extend the signed Tate-character family across the discriminant while preserving its circle action. There’s a separate obstruction to including the Betti space: at a spectral-network wall, the repository’s formulas can give two distinct Tate-character limits for one Betti point, even while the spectral curve stays smooth.
+
+
+── ASSISTANT   ·   2026-11-17 14:08 EST ──
+
+For curves, there is a proper \(S^1\)-space over the whole Hitchin base that recovers the earlier signed Tate-character construction on the smooth simply ramified locus, including its deck action. There is an obstruction to making it an enlargement of the whole Berkovich character variety **with the earlier fixed-phase identification of arithmetic points**. The obstruction already occurs at a smooth spectral curve.
+
+**Extending the spectral moduli.** Let \(U\subset B\) be the smooth simply ramified locus, and write \(\mathcal T_U\to U\) for the earlier family. Once \(b\) is given, the real part of the \(D_\varpi\)-character is prescribed by \(\operatorname{Re}\int\lambda_b\). Its free datum is a signed Tate character on the punctured spectral curve, with the norm condition in fixed determinant. Thus \(\mathcal T_U\) is a flat bundle of compact spaces. Its transition maps come from transport of integral homology, ramification meridians, and the norm map.
+
+Take an equivariant log resolution of \((B,B\setminus U)\), then take the real oriented blow-up of its boundary. Write \(p:B^{\mathrm{or}}\to B\) for the composite. A boundary point records a direction of approach to the discriminant. The inclusion \(U\hookrightarrow B^{\mathrm{or}}\) is a homotopy equivalence, so the monodromy defining \(\mathcal T_U\) extends to a flat bundle \(\mathcal T^{\mathrm{or}}\to B^{\mathrm{or}}\). The composite
+\[
+\mathcal T^{\mathrm{or}}\longrightarrow B^{\mathrm{or}}\xrightarrow{p}B
+\]
+is proper. Covector rotation extends to the bundle by the same transport, retaining the original \(S^1\)-action over \(U\). In rank two the half-turn therefore still acts by the deck involution. Over a transverse one-node degeneration the boundary fiber is the mapping torus of the local monodromy on Tate characters. In particular it retains the holonomy on the vanishing cycle. The boundary model depends on the chosen resolution. [Functorial resolution](https://arxiv.org/abs/math/0702375) · [Achinger–Talpo, Proposition 3.2](https://arpi.unipi.it/retrieve/58bd7441-ba36-4194-9346-5185f97afb5e/article_arpi.pdf)
+
+**The obstruction to embedding Betti space.** The repository’s rank-two wall calculation gives a simple-zero differential \(q_0\) and two sequences approaching it from opposite sides of a spectral-network wall. Their limiting nonabelianizations satisfy
+\[
+N^+(a)=N^-(Ja),\qquad
+(Ja)^\beta=a^\beta R(a^\alpha)^{\pm1}.
+\]
+Here \(R(0)=1\) and \(R'(0)\ne0\). One can take \(a^\beta=p\) exactly and \(a^\alpha\) to be a Gauss variable of positive valuation. Then \(a^\beta-p\) vanishes at \(a\) and has nonzero norm at \(Ja\). Yet \(J\) preserves every coordinate valuation. Hence \(a\) and \(Ja\) remain distinct after passage to Tate characters: a uniformizer-lattice translation preserving every valuation is the identity. [Wall formula and lateral limits](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:226) · [Choice of the distinguishing point](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:414) · [Horn–Möller](https://arxiv.org/abs/2508.07727)
+
+Thus the prescribed arithmetic identifications have **one Betti limit and two distinct limits in the smooth Tate fiber**. The note’s approximation lemma detects this using finite-extension inputs. A continuous embedding agreeing with those identifications would have to give both values to the same point. Changing the fibers over the discriminant cannot resolve a discrepancy at \(q_0\in U\). [Approximation lemma](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:282)
+
+So the spectral family and its circle action do extend. For an enlargement containing the entire Betti space, the part that needs a new construction is the **embedding on the smooth locus itself**. Taking the closure of the arithmetic graph gives a proper correspondence there, with at least two points above the Betti point in this example. A different identification accounting for wall-crossing remains possible.
+
+
+── USER  8   ·   2026-11-17 14:17 EST ──
+
+Can you explain what you mean by a "signed Tate character"?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:17 EST ──
+
+I’ll spell out the coefficient group and what the sign condition means for a loop around a ramification point.
+
+
+── ASSISTANT   ·   2026-11-17 14:17 EST ──
+
+By a **signed Tate character** I mean a character of the punctured spectral curve whose holonomies are recorded modulo powers of a chosen uniformizer, and whose holonomy around each simple ramification point is the class of \(-1\). This was shorthand for the object in my proposal.
+
+Precisely, let \(\pi:\Sigma_b\to X\) be a smooth spectral curve with simple ramification locus \(R\subset\Sigma_b\). Fix a uniformizer \(\varpi\) of \(K\). Over a finite extension \(F/K\), the Tate elliptic curve with parameter \(\varpi\) has group of points \(E_\varpi(F)=F^\times/\varpi^{\mathbb Z}\). A signed Tate character is a homomorphism
+\[
+A:H_1(\Sigma_b\setminus R,\mathbb Z)\longrightarrow E_\varpi(F),
+\qquad A(m_y)=[-1]\quad(y\in R),
+\]
+where \(m_y\) is a small loop going once around \(y\) **upstairs**. In the local model \(z=w^2\), that loop goes twice around the branch value downstairs. The sign is the one used in the repository’s definition of a signed spectral line. [Tate uniformization](https://academic.oup.com/imrn/article/2024/6/4689/7222882) · [Repository definition](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:84)
+
+The point of passing to the Tate curve is easiest to see on a single loop. An ordinary signed spectral line assigns it a scalar \(c\in F^\times\) with prescribed valuation \(v(c)=\operatorname{Re}\int_\gamma\lambda_b\). The Tate character remembers only \([c]\), so \(c\) and \(\varpi^n c\) give the same holonomy. Normalizing \(v(\varpi)=1\), the criterion for recovering an ordinary signed spectral line from \(A\) is exactly
+\[
+v\bigl(A(\gamma)\bigr)\equiv
+\operatorname{Re}\int_\gamma\lambda_b\pmod{\mathbb Z}
+\quad\text{for every }\gamma.
+\]
+When this holds, each class \(A(\gamma)\) has a unique representative of the prescribed valuation. In the enlarged fiber, \(A\) is free of this congruence. That freedom lets the real periods rotate while the Tate character is transported along the spectral cover.
+
+
+── USER  9   ·   2026-11-17 14:19 EST ──
+
+If we naively apply our non-abelianization recipe to a signed Tate character, what kind of object do we get? Maybe this is what we want to parametrize.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:19 EST ──
+
+I’ll check what happens to the path-lifting formula when its input holonomies are known only modulo powers of \(\varpi\). The decisive step is the sum over detours.
+
+
+── ASSISTANT   ·   2026-11-17 14:22 EST ──
+
+On a smooth spectral cover, I think the natural output is a **rank-\(r\) local system over a coefficient algebra with real powers of \(\varpi\)**. For a \(K\)-valued signed Tate character, this algebra is actually a field with value group \(\mathbb R\).
+
+The literal detour formula explains why we need new coefficients. A Tate character supplies multiplicative holonomies in \(F^\times/\varpi^{\mathbb Z}\), but a wall crossing asks us to **add** parallel transports along different detours. In the quotient \([1]=[\varpi]\), whereas \(1-1=0\) and \(\varpi-1\ne0\). The spectral differential supplies the missing information: it prescribes a real weight for each holonomy. [Detour formula in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:249)
+
+**The construction is simplest over \(K\).** Normalize \(v(\varpi)=1\). Every class \(A(\gamma)\in K^\times/\varpi^{\mathbb Z}\) has a unique unit representative \(u_\gamma\). Adjoin multiplicative symbols \(T^s\) for \(s\in\mathbb R\), with \(T^1=\varpi\), and put
+\[
+\widetilde A_b(\gamma)
+   =u_\gamma T^{P_b(\gamma)},\qquad
+P_b(\gamma)=\operatorname{Re}\int_\gamma\lambda_b .
+\]
+This is an honest multiplicative character. Its valuation is \(P_b(\gamma)\), and its holonomy around a ramification point is exactly \(-1\). If \(A\) came from an ordinary signed \(K\)-line with the prescribed periods, the formula recovers its original holonomy exactly.
+
+Concretely, complete the algebra of finite sums in the norm
+\[
+\left\|\sum_{0\le s<1}c_sT^s\right\|
+   =\max_s |c_s|\,|\varpi|^s.
+\]
+The relation \(T^1=\varpi\) gives the indicated normal form. Over \(K\), distinct terms have distinct weights \(v(c_s)+s\), so every nonzero element of the completion has a unique leading monomial and admits a geometric-series inverse. This gives the promised field.
+
+For a finite extension \(F/K\), use the same completed algebra \(R_{F,\varpi}\) with coefficients in \(F\). The formula becomes
+\[
+\widetilde A_b(\gamma)
+   =c_\gamma T^{P_b(\gamma)-v(c_\gamma)},
+   \qquad [c_\gamma]=A(\gamma).
+\]
+Changing \(c_\gamma\) by \(\varpi^n\) leaves the monomial unchanged. This version retains fractional valuation classes over ramified extensions, where \(R_{F,\varpi}\) can have several field factors.
+
+**Now apply nonabelianization.** On a fixed consistent finite network, the usual detour sums and shears applied to \(\widetilde A_b\) give a local system of free rank-\(r\) \(R_{F,\varpi}\)-modules on \(X\). For an infinite network the same evaluation works under the finite-action cutoff hypotheses: a detour of action \(a\) gains weight \(a\cos\theta\), so the tails converge in this completion. [Cutoff and convergence argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:275)
+
+What I would parametrize first is **the resulting local system together with its sheet lines in each network chamber**. Those lines let us undo the shears. On the recovered spectral line, each monomial \(cT^s\) gives back the Tate holonomy \([c]\) and the real period \(v(c)+s\). This gives a downstairs description of the earlier objects in a fixed smooth chart. Every ordinary \(F\)-local system, including one with singular spectrum, also enters the ambient coefficient category by extension of scalars. [Inverse construction with chamber lines](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:274)
+
+The remaining question is whether the chamber lines can be recovered from intrinsic downstairs data that also make sense at singular spectra. The topology is part of that question: already in rank one, \(\lVert T^s-1\rVert=1\) for \(0<s<1\), so continuous rotation of the real periods is invisible to the usual valued-field topology on points.
+
+
+── USER  10   ·   2026-11-17 14:26 EST ──
+
+Can you give a precise definition of the field with value group \mathbb{R} you want to work with? In general make sure you always give precise definitions.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:26 EST ──
+
+I’ll specify the field by its elements, multiplication, and valuation, and show why the completion is a field with value group exactly \(\mathbb R\).
+
+
+── ASSISTANT   ·   2026-11-17 14:27 EST ──
+
+Fix a complete discretely valued field \(K\), a uniformizer \(\varpi\), and the additive valuation \(v:K^\times\to\mathbb Z\) normalized by \(v(\varpi)=1\). The choice of \(\varpi\) is part of the construction.
+
+**Definition.** Let \(A\) be the \(K\)-vector space with basis \(\{e_s:0\le s<1\}\). Give it the \(K\)-bilinear multiplication
+\[
+e_s e_t=\varpi^{\lfloor s+t\rfloor}e_{s+t-\lfloor s+t\rfloor},
+\qquad 1=e_0.
+\]
+For a nonzero finite sum \(f=\sum_s a_s e_s\), set
+\[
+w(f)=\min_{a_s\ne 0}\bigl(v(a_s)+s\bigr),\qquad w(0)=+\infty.
+\]
+Define \(K_{\mathbb R,\varpi}\) to be the completion of \(A\) for the metric \(d(f,g)=|\varpi|^{w(f-g)}\).
+
+Explicitly, an element of \(K_{\mathbb R,\varpi}\) is a unique sum \(\sum_{0\le s<1}a_s e_s\), with \(a_s\in K\), satisfying
+\[
+\#\{s:a_s\ne0,\ v(a_s)+s\le C\}<\infty
+\qquad\text{for every }C\in\mathbb R.
+\]
+Addition is coefficientwise, and multiplication is the continuous extension of the displayed rule. This support condition specifies exactly which infinite sums are allowed.
+
+**Why it is a field.** Distinct nonzero terms have distinct weights, since \(v(a_s)\) is integral and \(s\) is the fractional part of \(v(a_s)+s\). The support condition therefore gives every nonzero \(f\) a unique lowest-weight term \(m\), with a positive gap to the remaining terms. In a product the lowest terms multiply, so \(w(fg)=w(f)+w(g)\). Moreover, \(m\) is invertible and \(f=m(1+h)\) with \(w(h)>0\). Hence
+\[
+f^{-1}=m^{-1}\sum_{n\ge0}(-h)^n.
+\]
+
+**The distinguished real powers.** For every \(a\in\mathbb R\), including negative \(a\), define
+\[
+T^a=\varpi^{\lfloor a\rfloor}e_{a-\lfloor a\rfloor}.
+\]
+Then \(T^{a+b}=T^aT^b\), \(T^1=\varpi\), and \(w(T^a)=a\). Thus the value group is exactly \(\mathbb R\), and \(a\mapsto T^a\) is a specified multiplicative section of the valuation. It is this section that the nonabelianization proposal uses: a unit holonomy \(u\in\mathcal O_K^\times\) and a real period \(a\) give the single scalar \(uT^a\in K_{\mathbb R,\varpi}^\times\).
+
+
+── USER  11   ·   2026-11-17 14:28 EST ──
+
+Given a K-local system on X, can one naturally construct a K_{\mathbb{R},\omega} local system?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:28 EST ──
+
+I’ll check how scalar extension relates to the construction with real spectral periods, especially whether the latter changes the monodromy of an ordinary \(K\)-local system.
+
+
+── ASSISTANT   ·   2026-11-17 14:28 EST ──
+
+Yes. Write \(\omega\) for the chosen uniformizer and \(L=K_{\mathbb R,\omega}\). The inclusion \(K\hookrightarrow L\), \(a\mapsto ae_0\), gives a canonical **extension of scalars**. For a rank-\(r\) \(K\)-local system \(\mathcal V\), define its fiber at \(x\in X\) and its transport along a path \(\gamma:x\to y\) by
+\[
+(\mathcal V_L)_x=\mathcal V_x\otimes_K L,
+\qquad
+\operatorname{PT}_{\mathcal V_L}(\gamma)
+=\operatorname{PT}_{\mathcal V}(\gamma)\otimes_K\mathrm{id}_L.
+\]
+This gives a rank-\(r\) \(L\)-local system functorially for every \(\mathcal V\), including those with singular spectrum. For semisimple \(\mathcal V\), the harmonic Hitchin value is preserved under this isometric coefficient extension. [Coefficient independence in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:124)
+
+On the smooth locus where the spectral correspondence applies, **this is exactly what the real-period construction gives on an ordinary \(K\)-local system**. Indeed, let \(c_\gamma\in K^\times\) be the holonomy of its signed spectral line around a loop upstairs. Its prescribed real period is \(n=v(c_\gamma)\in\mathbb Z\), and its Tate class has unit representative \(u_\gamma=c_\gamma\omega^{-n}\). The lifted holonomy is therefore
+\[
+u_\gamma T^n=c_\gamma\omega^{-n}\omega^n=c_\gamma.
+\]
+The detour formula then gives the original transport matrices viewed over \(L\). Genuinely new exponents enter when we vary the prescribed real periods while retaining the Tate character. [Signed spectral periods](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:84)
+
+
+── USER  12   ·   2026-11-17 14:29 EST ──
+
+Cool. So maybe the right space to look at is the moduli of K_{\mathbb{R},\omega}-local systems on X?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:29 EST ──
+
+I’ll test this on a rank-one local system on an elliptic curve, where both the Hitchin map and the proposed rotation can be written in terms of holonomy.
+
+
+── ASSISTANT   ·   2026-11-17 14:31 EST ──
+
+Yes, as an **ambient moduli space**. Let \(L=K_{\mathbb R,\omega}\), with valuation \(w\) and distinguished section \(s\mapsto T^s\). Every \(K\)-local system gives an \(L\)-local system by scalar extension, and \(L\) also accommodates the real exponents in the spectral construction. Rank one shows exactly what this buys us and why the topology matters.
+
+Let \(H=H_1(X,\mathbb Z)\). Every rank-one \(L\)-local system \(\chi:H\to L^\times\) has a unique expression
+\[
+\chi(\gamma)=u(\gamma)\,T^{\operatorname{Re}\int_\gamma\lambda},
+\qquad
+u:H\to\mathcal O_L^\times,\quad
+\lambda\in H^0(X,\Omega_X^1).
+\]
+Indeed, \(w\circ\chi\) is a real cohomology class. By Hodge decomposition on compact Kähler \(X\), it is the real part of a unique holomorphic one-form \(\lambda\). Dividing \(\chi(\gamma)\) by the indicated monomial gives \(u(\gamma)\).
+
+So **the set of rank-one \(L\)-local systems already carries the desired circle action**:
+\[
+z\cdot(u,\lambda)=(u,z\lambda).
+\]
+It is continuous for the product topology on \(\operatorname{Hom}(H,\mathcal O_L^\times)\times H^0(X,\Omega_X^1)\), using pointwise convergence on unit characters and the usual complex topology on forms. Restricting to \(u:H\to\mathcal O_K^\times\) recovers the earlier rank-one enlargement on \(K\)-valued Tate data, since \(K^\times/\omega^{\mathbb Z}\cong\mathcal O_K^\times\). This restricted model contains every rank-one \(K\)-local system and is proper over the space of forms because its unit-character factor is compact.
+
+The **usual Berkovich character variety** \(M_B(X,1)_L^{\mathrm{an}}\) has a different topology. Take \(X=\mathbb C/(\mathbb Z+i\mathbb Z)\) and the character with holonomies \((\omega,1)\). Its form is \(dz\). In the analytic torus with holonomy coordinates \(U,V\), the open neighborhood
+\[
+|U-\omega|<|\omega|,\qquad |V-1|<1
+\]
+has constant valuation vector \((1,0)\) by the ultrametric inequality. But the form \(e^{i\theta}dz\) has real periods \((\cos\theta,-\sin\theta)\). Thus **no continuous circle action on the full Berkovich space can lift rotation of the Hitchin base**: an orbit through \((\omega,1)\) would have to leave this neighborhood at every sufficiently small nonzero angle. [Elliptic calculation in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:236)
+
+In higher rank, I would therefore look at **\(L\)-local systems equipped with data that recover the unit characters and real spectral periods separately**. On a smooth spectral-network chart, the sheet lines in each chamber supply precisely that data. The concrete difficulty is comparing charts: a wall transition can introduce a factor \(1-x\), which has two distinct monomial degrees when \(x\) has nonintegral degree. A global definition has to say how those data transform across the wall. The larger field supplies the coefficients for that problem, while the rank-one calculation tells us which topology the answer should recover. [Wall transition formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:226)
+
+
+── USER  13   ·   2026-11-17 14:32 EST ──
+
+[Selected passage]
+In higher rank, I would therefore look at \(L\)-local systems equipped with data that recover the unit characters and real spectral periods separately.
+
+OK, please pursue this idea.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:32 EST ──
+
+I’ll look for a higher-rank definition that recovers the signed Tate characters on smooth spectral charts, then test what happens at a wall and for local systems with singular spectrum.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:37 EST ──
+
+I found a case where the extra sheet data can be recovered from ordinary traces. For a dense set of smooth rank-two spectra, distinct spectral cycles occupy distinct exponents modulo \(\mathbb Z\) in \(K_{\mathbb R,\omega}\). I’ll write down the recovery proof and check what information is lost when two exponents coincide.
+
+
+── ASSISTANT   ·   2026-11-17 14:43 EST ──
+
+For a dense set of smooth \(\mathrm{SL}_2\) spectral curves, **the ordinary \(K_{\mathbb R,\omega}\)-valued traces already recover the entire \(K\)-unit character**. Once the spectral curve and network phase are fixed, the chamber lines can be forgotten. At periods where the recovery formula breaks down, it suggests a precise piece of extra data to retain. :codex-annotation{index="1"} [Research note (PDF)](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/recovering_spectral_unit_characters_from_traces.pdf) · [LaTeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/recovering_spectral_unit_characters_from_traces.tex)
+
+**How a trace recovers a unit.** Let \(K/\mathbb Q_p\) be finite, let \(X\) be a compact curve of genus at least two, and fix a smooth simply ramified spectral cover \(\Sigma\to X\). Put
+\[
+H=H_1(\Sigma,\mathbb Z)/\operatorname{transfer}H_1(X,\mathbb Z),
+\qquad P(c)=\operatorname{Re}\int_c\lambda.
+\]
+After choosing reference meridian and determinant signs, the free spectral datum is a character \(u:H\to\mathcal O_K^\times\). For a loop \(g\) on \(X\), the path-lifting formula gives
+\[
+\operatorname{tr}\rho_u(g)=\sum_{c\in H}n_{g,c}\,u(c)T^{P(c)},
+\]
+where \(n_{g,c}\) is the signed count of closed lifts of class \(c\).
+
+Suppose \(P:H\to\mathbb R/\mathbb Z\) is injective. Distinct classes then occupy distinct fractional exponents in \(K_{\mathbb R,\omega}\). Writing \(\mathrm{CT}\) for the coefficient of \(T^0\) in the expansion with exponents in \([0,1)\), we get
+\[
+u(c)=\frac{\mathrm{CT}\!\left(T^{-P(c)}\operatorname{tr}\rho_u(g)\right)}{n_{g,c}}
+\qquad(n_{g,c}\ne0).
+\]
+The substantive point is that enough classes occur. At a rational-period fiber, if the occurring classes generated a proper subgroup of \(H\), a nontrivial finite-order character could twist the spectral line without changing any downstairs trace. That contradicts the repository’s smooth-fiber correspondence after finite coefficient extension. In rank two, finite-mass stability preserves a finite generating collection at nearby regular differentials, and real-period coordinates give the claimed density. Remarkably, at each such spectral value **all these distinct \(L\)-valued characters restrict to the same Berkovich point over \(K\)**, where \(L=K_{\mathbb R,\omega}\). [Recovery and comparison proofs](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/recovering_spectral_unit_characters_from_traces.tex:43)
+
+**What to retain at resonance.** When \(P(c)-P(d)\in\mathbb Z\), evaluation can combine the contributions from \(c\) and \(d\). My candidate is to retain, for each downstairs loop, its trace *before* that evaluation:
+\[
+\Theta_g=\sum_{c\in H}n_{g,c}u(c)X^c,\qquad X^cX^d=X^{c+d}.
+\]
+This is the trace after twisting by the universal character of \(H\). It still recovers the units at rational-period fibers. At a positive wall of charge \(\alpha\), the correction factor \(1-\delta u(\alpha)X^\alpha\), with \(\delta=\pm1\), has constant coefficient \(1\). Thus the continued spectral coordinate retains its full initial unit on both sides. This proves compatibility across an elementary wall. [Formal construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/recovering_spectral_unit_characters_from_traces.tex:80) · [Horn–Möller wall formula](https://arxiv.org/abs/2508.07727)
+
+There is also a singular family where the circle action works explicitly. For a fixed étale double cover \(p:S\to X\), induce the line with holonomy \(u(\gamma)T^{\operatorname{Re}\int_\gamma\eta}\), where \(\eta\) is anti-invariant and \(u\) satisfies the determinant condition. For \(\eta\ne0\) the resulting rank-two system is irreducible, and its quadratic differential satisfies \(p^*q=\eta^2\), so its spectral curve is singular at the zeros. Ordinary traces recover \((u,\eta)\) up to deck exchange, even at integral periods. In the product topology on these parameters, rotation is exactly \((u,\eta)\mapsto(u,z\eta)\). [Singular family and explicit inverse](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/recovering_spectral_unit_characters_from_traces.tex:109)
+
+The remaining gap for the whole character variety is to define the charge labels intrinsically for arbitrary singular systems and prove that their formal traces glue around loops of network changes. The generic recovery theorem alone cannot give a circle action: rotating any nonzero complex period eventually makes its real part zero.
+
+
+── USER  14   ·   2026-11-17 14:44 EST ──
+
+Please continue until you have a complete construction with a circle action.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:44 EST ──
+
+I’ll keep the three requirements in view together: a circle action over Hitchin rotation, the prescribed smooth spectral fibers, and a continuous inclusion of the whole Betti space. The wall calculation matters because it tests whether those requirements are compatible.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:50 EST ──
+
+The wall calculation gives a stronger obstruction than a jump in coordinates. Even if we allow different signed Tate characters to represent the same point, enforcing every finite-extension marking would identify infinitely many distinct Betti points in one smooth fiber. I’m writing out that argument alongside a global circle action that keeps the whole Betti space and the marking for local systems defined over a fixed \(K\).
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 14:51 EST ──
+
+I’ll use the PDF skill to check the typeset note. The note will state both comparison maps explicitly, since the distinction between a spectral character determining a Betti point and a Betti point determining a spectral character matters at the wall.
+
+
+── ASSISTANT   ·   2026-11-17 14:57 EST ──
+
+For a compact curve and a fixed \(p\)-adic field \(K\), there is a proper Hausdorff \(S^1\)-space containing the **whole Berkovich character variety**. On regular local systems defined over \(K\), its circle action keeps the spectral unit character and rotates the real periods. Requiring the same fixed-phase spectral identification over **every finite extension** of \(K\) is impossible. It would identify infinitely many distinct Betti points in one smooth rank-two Hitchin fiber. :codex-annotation{index="1"}
+
+### The circle action
+
+Let \(X\) have genus at least two, let \(Y=M_B(X,\mathrm{SL}_r)^{\mathrm{an}}_K\), and let \(U\subset B\) be the smooth, connected, simply ramified spectral locus. Write \(\mathcal T_U\) for the previous family of signed Tate characters. For a uniformizer \(\omega\), every class in \(K^\times/\omega^{\mathbb Z}\) has a unique unit representative. Thus a \(K\)-valued point of \(\mathcal T_b\) gives a unit character \(u\) on the punctured spectral cover.
+
+For \(z\in S^1\), identify the cover at \(b\) with the one at \(D_zb=(z^ib_i)_i\) by multiplying covectors by \(z\). The rotated spectral line over \(K_{\mathbb R,\omega}\), pulled back to the original cover, has holonomy
+\[
+\gamma\longmapsto
+u(\gamma)\,T^{\operatorname{Re}\left(z\int_\gamma\lambda_b\right)}.
+\]
+Here \(T^a\) is the distinguished monomial of valuation \(a\), with \(T^1=\omega\). At \(z=1\) this recovers the scalar extension of the original signed \(K\)-line whenever its valuations are the prescribed periods. In rank two, \(z=-1\) acts by the deck involution on the spectral fiber.
+
+To extend the action over the whole Betti space, let \(A\subset Y\) consist of the regular characters represented by actual \(K\)-local systems. Choosing a generic network phase on each attained fiber gives the marking
+\[
+j\bigl(\mathrm{NA}_\theta(b,\ell)\bigr)=(b,[\ell]).
+\]
+Extend \(\mathcal T_U\) to a proper space \(P\to B\) by adding one point \(*_b\) over each \(b\notin U\). A neighborhood basis at \(*_b\) consists of inverse images of neighborhoods of \(b\). Then set
+\[
+Z_K=
+\bigl((S^1\times Y)\amalg P\bigr)
+\big/\bigl((z,a)\sim z\,j(a)\ \text{for }a\in A\bigr).
+\]
+The circle multiplies the first coordinate on \(S^1\times Y\) and transports spectral characters on \(P\). The map to \(B\) sends \([z,y]\) to \(D_z h(y)\). The fixed-field spectral fibers in \(A\) are compact, and their base values are locally finite even near the discriminant. These facts make the gluing Hausdorff and proper. The map \(y\mapsto[1,y]\) is a closed embedding.
+
+The smooth fiber of \(Z_K\) contains the previous Tate fiber **and additional points** coming from \(Y\setminus A\). There is a precise smaller space with exactly the previous smooth fibers: the closed subspace \(P\cup\operatorname{image}(S^1\times h^{-1}(B\setminus U))\). It still contains every actual \(K\)-local system and every singular-fiber Berkovich point. The single spectral boundary point per singular value is a choice of compactification.
+
+### Why the full arithmetic identification fails
+
+At a smooth rank-two wall, the two lateral nonabelianization maps satisfy \(N^+=N^-\circ J\). In the repository’s example, \(J\) fixes one spectral coordinate \(x\) and multiplies a transverse coordinate by a nonconstant rational function \(R(x)^{\pm1}\). One can choose a point \(a\) where \(x\) is transcendental and that transverse coordinate is a fixed scalar. Then all \(J^m a\) are distinct. At sufficiently large spectral scale, \(N^-\) has finite fibers. [Horn–Möller’s wall-crossing formula](https://arxiv.org/abs/2508.07727)
+
+Now put \(a_m=J^m a\). From either side of the wall, finite-extension markings approach the **same** Tate point \([a_m]\). Their Betti limits are \(N^-(a_m)\) and \(N^+(a_m)=N^-(a_{m+1})\). Hence in any common Hausdorff target that identifies every prescribed arithmetic pair, the images of
+\[
+N^-(a_0),\quad N^-(a_1),\quad N^-(a_2),\quad\ldots
+\]
+must all agree. Infinitely many of these are distinct, already over \(\mathbb Q_p\). The contradiction occurs before imposing a circle action or choosing any singular fibers.
+
+For **all** finite extensions, the construction that retains the information is a **proper correspondence**. Take the closure of the arithmetic pairs \((\mathrm{NA}_\theta(b,\ell),(b,[\ell]))\) in \(Y\times_B P\), and include the pairs over the discriminant. A point records a Betti character together with a compatible spectral limit. The wall calculation shows that either coordinate can admit more than one choice of the other. An exact smooth-fiber enlargement faithful to the whole \(Y\) would therefore need a different arithmetic marking.
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/circle_enlargement_and_the_spectral_marking.pdf" purpose="output"}
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/circle_enlargement_and_the_spectral_marking.tex" purpose="output"}

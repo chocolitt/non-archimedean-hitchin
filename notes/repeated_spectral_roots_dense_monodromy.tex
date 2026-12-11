@@ -1,0 +1,408 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Bld}{\mathscr B}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Rea}{\operatorname{Re}}
+
+\title{Everywhere repeated spectral roots with Zariski-dense monodromy}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We construct a compact complex curve with an unbounded Zariski-dense
+$\SL_3(\Q_2)$ representation whose harmonic spectrum is everywhere
+of the form $(2\omega,-\omega,-\omega)$.  The final construction
+works in every rank and permits exactly one repeated pair of roots.
+Thus repeated roots, real
+rank one of the harmonic differential, and singular-wall tangent
+directions do not force the monodromy into a proper algebraic
+subgroup.  This is a counterexample to that proposed restriction
+mechanism, not to ramification parity for a smooth full spectral
+surface: the spectral cycle in this note is nonreduced.
+
+\section{Statement and conventions}
+
+Let $\Bld$ be the Euclidean building of $\SL_3(\Q_2)$, described by
+determinant-normalized additive norms.  We normalize $v_2(2)=1$
+and use the action
+\begin{equation}\label{eq:norm-action}
+ (b\nu)(v)=\nu(b^{-1}v).
+\end{equation}
+For a norm split in a basis $e_i$, write $a_i=\nu(e_i)$ and take
+its spectral one-forms to be $\lambda_i=2\partial a_i$.
+
+\begin{theorem}\label{thm:main}
+There exist a smooth projective genus-two curve $C$, a nonzero
+holomorphic one-form $\omega$ with two simple zeros, and an
+unbounded Zariski-dense representation
+\[
+ \rho:\pi_1(C)\longrightarrow\SL_3(\Q_2)
+\]
+with a $\rho$-equivariant harmonic map
+$u:\widetilde C\to\Bld$ whose full spectral cycle is
+\[
+ \operatorname{graph}(2\omega)
+       +2\operatorname{graph}(-\omega).
+\]
+The representation remains absolutely irreducible on every
+finite-index subgroup of $\pi_1(C)$.
+\end{theorem}
+
+\section{Two explicit matrices and their building directions}
+
+Set
+\begin{equation}\label{eq:matrices}
+ g=\diag(4,3/2,1/6),\qquad
+ a=\begin{pmatrix}1&1&1\\1&2&3\\1&3&6\end{pmatrix},
+ \qquad h=aga^{-1}.
+\end{equation}
+Then $g,h\in\SL_3(\Q)$ and
+\[
+ a\in\SL_3(\Z),\qquad
+ a^{-1}=\begin{pmatrix}3&-3&1\\-3&5&-2\\1&-2&1\end{pmatrix}.
+\]
+
+\begin{lemma}\label{lem:dense}
+The subgroup $\langle g,h\rangle$ is Zariski dense in $\SL_3$
+and is unbounded in $\SL_3(\Q_2)$.
+\end{lemma}
+\begin{proof}
+The Zariski closure of $\langle g\rangle$ is the full diagonal
+torus $T$.  Indeed, a character represented by $(m_1,m_2,m_3)$
+has value
+\[
+ 2^{2m_1-m_2-m_3}3^{m_2-m_3}
+\]
+at $g$.  This equals $1$ only when $m_1=m_2=m_3$, which represents
+the trivial character of $T$.
+
+Let $H$ be the Zariski closure of $\langle g,h\rangle$.  Its Lie
+algebra contains the Lie algebras of both $T$ and $aTa^{-1}$.
+In particular, it contains
+\[
+ a\diag(1,2,-3)a^{-1}
+ =\begin{pmatrix}-6&13&-6\\-18&35&-16\\-33&63&-29\end{pmatrix}.
+\]
+Every off-diagonal entry is nonzero.  Since $\operatorname{Lie}H$
+is stable under $T$, its decomposition into $T$-weight spaces
+therefore contains every root space $\Q E_{ij}$, $i\ne j$.
+Consequently $\operatorname{Lie}H=\mathfrak{sl}_3$ and $H=\SL_3$.
+Finally, the valuations of the eigenvalues of $g^n$ are
+$(2n,-n,-n)$, so $\langle g\rangle$ is unbounded.
+\end{proof}
+
+Let $o$ be the vertex represented by the standard lattice $\Z_2^3$,
+or the norm $\nu_o(\sum x_ie_i)=\min_i v_2(x_i)$.  For $s\in\R$,
+the norms
+\begin{equation}\label{eq:axis}
+ \nu_s\Bigl(\sum x_ie_i\Bigr)
+ =\min\{v_2(x_1)-2s,\ v_2(x_2)+s,\ v_2(x_3)+s\}
+\end{equation}
+give a geodesic line, with $g\nu_s=\nu_{s+1}$.
+In particular $[o,go]$ is parametrized by $0\le s\le1$.
+Conjugating by $a$, which fixes $o$, gives an axis for $h$ of the
+same translation length.
+
+The link of $o$ is the spherical building of $\SL_3(\F_2)$.
+Its vertices are points and lines of $\mathbf P^2(\F_2)$;
+a point and a line are opposite exactly when they are nonincident.
+The directions toward $g^{-1}o$ and $go$ are respectively
+\[
+ P_1=\langle(1,0,0)\rangle,
+ \qquad L_1=\{x_1=0\}.
+\]
+The corresponding directions for $h$ are
+\[
+ P_2=\langle(1,1,1)\rangle,
+ \qquad L_2=\{x_1+x_2+x_3=0\}.
+\]
+All four pairs $(P_i,L_j)$, $i,j\in\{1,2\}$, are nonincident.
+Thus every incoming direction, toward $g^{-1}o$ or $h^{-1}o$,
+is opposite every outgoing direction, toward $go$ or $ho$.
+The two incoming directions are distinct, as are the two outgoing
+directions.  In particular two incoming directions have angle
+$2\pi/3$, not $\pi$; the same holds for the two outgoing directions.
+
+\section{A translation surface with two cylinders}
+
+Take two copies $E_1,E_2$ of the flat torus
+\[
+ E=\C/(\Z+2i\Z).
+\]
+In each torus cut along the embedded vertical segment from $0$ to
+$i$.  Glue each bank of the first slit to the opposite bank of the
+second by the identity translation in the flat coordinate.
+This is the usual connected sum along slits.  It gives a connected
+compact translation surface $C$.  Each of the two pairs of slit
+endpoints becomes a cone point of total angle $4\pi$.
+The translation form $\eta=dz$ therefore extends to a holomorphic
+one-form with precisely two simple zeros, and $C$ has genus two.
+Every compact Riemann surface is projective.
+
+Let $K\subset C$ be the image of the two vertical circles
+$\Rea z=0$ in the original tori.  This is a connected graph:
+the slit gluing joins the two circles, and both endpoints belong
+to the joined graph.  Its complement consists of two open cylinders
+\[
+ U_i=\{0<\Rea z<1\}\subset E_i,\qquad i=1,2.
+\]
+Let $\mathcal G$ be the rose with two oriented loops, each parametrized
+by $s\in[0,1]$ with both endpoints at its unique vertex.  There is
+a continuous quotient map
+\begin{equation}\label{eq:q}
+ q:C\longrightarrow\mathcal G
+\end{equation}
+which collapses $K$ to the vertex and sends $(s,y)\in U_i$ to
+parameter $s$ on the $i$th loop.  A path crossing $U_i$ from one
+boundary to the other, closed up inside the connected graph $K$,
+maps to the $i$th generator.  Hence
+\[
+ q_*:\pi_1(C)\twoheadrightarrow\pi_1(\mathcal G)=F_2.
+\]
+At every point of $K$ except the two zeros of $\eta$, a local
+translation coordinate has one side entering the vertex along
+one loop and the other leaving along one loop.  These loop labels
+may agree or differ, but an incoming side is always paired with
+an outgoing side.  This follows directly from the gluing by
+translations, which preserves $d(\Rea z)$.
+
+\section{The equivariant harmonic map}
+
+Write $F_2=\langle b_1,b_2\rangle$ and define
+\[
+ \sigma:F_2\longrightarrow\SL_3(\Q_2),\qquad
+ \sigma(b_1)=g,\quad \sigma(b_2)=h,
+ \qquad \rho=\sigma\circ q_*.
+\]
+Let $\mathcal T\to\mathcal G$ be the universal covering tree.
+There is a $\sigma$-equivariant continuous map
+\[
+ j:\mathcal T\longrightarrow\Bld
+\]
+which sends the vertex labelled by $w\in F_2$ to $\sigma(w)o$
+and sends the edge from $w$ to $wb_i$ at constant speed to the
+geodesic from $\sigma(w)o$ to $\sigma(w)\sigma(b_i)o$.
+Both edge types have the same length.  Lift $q$ to
+$\widetilde q:\widetilde C\to\mathcal T$ and set
+\[
+ u=j\circ\widetilde q.
+\]
+This map is $\rho$-equivariant.
+
+On the inverse image of a cylinder $U_i$, the map $u$ is a
+constant-speed geodesic parametrized by the harmonic real function
+$\Rea z$, so it is harmonic.  At a regular point of the inverse
+image of $K$, the two adjacent rays are an incoming and an outgoing
+ray at a building vertex.  By the opposition calculation above,
+their concatenation is a genuine geodesic.  In a local translation
+coordinate, $u$ is again a constant-speed geodesic parametrized
+by the real part of that coordinate.  Such a map is harmonic into
+the entire building, not just into the geodesic: nearest-point
+projection onto the convex geodesic does not increase energy.
+Therefore $u$ is harmonic away from the lifts of the two zeros.
+
+At either zero, take a smooth local coordinate $\zeta$ in which
+a flat primitive of $\eta$ is a nonzero constant times $\zeta^2$.
+The finitely many sectors adjacent to the zero map into finitely
+many building segments starting at the same vertex $v$.  Thus
+\[
+ d(u(\zeta),v)=O(|\zeta|^2),\qquad
+ |du|=O(|\zeta|)
+\]
+on the sectors.  In particular $u$ is continuous and has finite
+energy across the zero.
+
+For completeness, the isolated point is removable for harmonicity
+as follows.  On a small disk let $u_0$ be the Dirichlet energy
+minimizer with the same boundary values as $u$.  Dirichlet
+existence, local regularity, and subharmonicity of squared distance
+between harmonic maps to an NPC target are standard metric
+harmonic-map facts; see \cite[Sections 2.2 and 2.4]{KS}.
+On the punctured disk, $d(u,u_0)^2$ is subharmonic and bounded.
+It extends subharmonically across the puncture.  Its boundary
+values are zero, so the maximum principle implies $u=u_0$.
+This proves harmonicity at the zero as well.
+
+\section{Spectrum and the absence of a convex-tree conclusion}
+
+By \eqref{eq:axis}, on the first cylinder the norm weights have
+derivatives $(-2,1,1)\,d(\Rea z)$.  On the second cylinder the
+same calculation holds in the $a$-conjugate apartment.  Consequently
+the spectral one-forms on these open cylinders are
+\[
+ (-2\eta,\eta,\eta).
+\]
+The same multiset holds on regular seams, because they are
+geodesics with the indicated incoming/outgoing orientation.
+Their symmetric polynomials extend holomorphically across the
+two zeros and equal those of the displayed global forms.  Set
+$\omega=-\eta$.  The spectral cycle is therefore precisely
+\[
+ \operatorname{graph}(2\omega)+2\operatorname{graph}(-\omega),
+\]
+with the sign matching the norm convention \eqref{eq:norm-action}.
+
+Since $q_*$ is surjective, Lemma~\ref{lem:dense} applies to $\rho$.
+The Zariski closure of every finite-index subgroup of
+$\rho(\pi_1(C))$ is still the connected group $\SL_3$, proving
+the final assertion of Theorem~\ref{thm:main}.
+
+The map $j$ is not an isometric embedding of its covering tree:
+two incoming edges at a vertex have target angle $2\pi/3$, although
+their intrinsic angle in the tree is $\pi$.  Hence lengths and
+Cartan projections of arbitrary monodromy words cannot be recovered
+by adding the singular tangent vectors of the cylinder maps.
+In particular a theorem giving a full-dimensional limit cone for
+Zariski-dense monodromy does not contradict this construction.
+
+\begin{corollary}\label{cor:triple-zeros}
+One may instead require that every zero of $\omega$ have order
+three.  There is such an example in genus four with two triple
+zeros, and in genus $1+3d$ with $2d$ triple zeros for every $d\ge1$.
+\end{corollary}
+\begin{proof}
+Let $p_1,p_2$ be the simple zeros in Theorem~\ref{thm:main}.
+The degree-two line bundle $\mathcal O_C(p_1+p_2)$ has a square
+root: choose any degree-one line bundle and use divisibility of
+$\operatorname{Pic}^0(C)$.  Its canonical section defines a smooth
+connected double cover $f:C'\to C$ branched exactly at $p_1,p_2$.
+Riemann--Hurwitz gives $g(C')=4$.  Pullback changes a simple zero
+at a branch point to order $2(1+1)-1=3$, so $f^*\omega$ has exactly
+two triple zeros.
+
+The image of $\pi_1(C')$ in $\pi_1(C)$ has finite index.  Indeed,
+after deleting the two branch points the map is a degree-two
+cover, and filling the punctures preserves the finite-index
+conclusion.  Thus the pulled-back representation remains
+Zariski dense and unbounded.  The pulled-back map is harmonic
+away from the branch points by conformal invariance, and across
+them by the same removable-point argument.  Finally take a
+connected degree-$d$ unramified cover of $C'$.  Its genus and zero
+divisor have the stated values, and the same monodromy conclusion
+holds.
+\end{proof}
+
+\section{Arbitrary rank and prescribed integral slopes}
+
+\begin{theorem}\label{thm:all-ranks}
+Fix $r\ge3$ and integers $n_1,\ldots,n_r$, not all zero,
+with $\sum_i n_i=0$.  On the same genus-two translation surface
+$(C,\eta)$, there exists an unbounded Zariski-dense representation
+\[
+ \rho:\pi_1(C)\longrightarrow\SL_r(\Q_2)
+\]
+whose harmonic spectral one-forms are
+$(-n_1\eta,\ldots,-n_r\eta)$.
+It remains absolutely irreducible on every finite-index subgroup.
+The same assertion holds after replacing $C$ by the covers in
+Corollary~\ref{cor:triple-zeros}.
+\end{theorem}
+
+\begin{proof}
+Choose distinct odd primes $q_1,\ldots,q_{r-1}$ and put
+\[
+ g=\operatorname{diag}\left(
+  2^{n_1}q_1,\ldots,2^{n_{r-1}}q_{r-1},
+  \frac{2^{n_r}}{q_1\cdots q_{r-1}}\right).
+\]
+Its determinant is one.  A character of the diagonal torus,
+represented by $m=(m_i)$, has value
+\[
+ 2^{\sum_i m_i n_i}\prod_{i<r}q_i^{m_i-m_r}.
+\]
+Unique factorization implies that this equals one only for a
+trivial character.  Thus the Zariski closure of $\langle g\rangle$
+is the full diagonal torus $T$.
+
+There exists $a\in\SL_r(\Z)$, with $a\equiv I\pmod2$, such that
+every off-diagonal entry of $aHa^{-1}$ is nonzero for a fixed
+regular diagonal trace-zero matrix $H$ over $\Q$.
+Indeed, each nonvanishing condition is a nonempty Zariski-open
+condition on $\SL_r$: conjugation by $I+tE_{ij}$ verifies that
+the relevant $(i,j)$ entry is not identically zero.
+Their intersection is nonempty because $\SL_r$ is irreducible.
+The principal congruence subgroup
+\[
+ \Gamma(2)=\ker\bigl(\SL_r(\Z)\to\SL_r(\F_2)\bigr)
+\]
+is Zariski dense: it contains $I+2mE_{ij}$ for every integer $m$,
+so its closure contains every elementary root subgroup, which
+generate $\SL_r$.  Consequently this open intersection meets
+$\Gamma(2)$.
+
+Set $h=aga^{-1}$.  The Lie-algebra argument of
+Lemma~\ref{lem:dense}, using $T$ and $aHa^{-1}$, proves that
+$\langle g,h\rangle$ is Zariski dense in $\SL_r$.
+It is unbounded because some $n_i$ is nonzero.
+
+The axis of $g$ through the standard vertex $o$ is
+\[
+ \nu_s\left(\sum_i x_ie_i\right)
+       =\min_i\{v_2(x_i)-n_i s\},\qquad g\nu_s=\nu_{s+1}.
+\]
+The element $a$ fixes $o$ and acts trivially on its spherical
+link, since $a\equiv I\pmod2$.
+It follows that the incoming directions for the two axes of
+$g$ and $h$ agree, and so do their outgoing directions.
+Every incoming direction is therefore opposite every outgoing
+direction.  The two axes have the same translation length.
+
+Use the two-cylinder quotient $q:C\to\mathcal G$ as before,
+sending its two free generators to $g$ and $h$, and map the
+edges of the covering tree along these axes.
+The preceding proof of harmonicity only used equality of the
+two speeds and opposition of each incoming/outgoing pair.
+It therefore applies verbatim.  The norm weights on each
+cylinder have derivatives $-n_i\,d(\Rea z)$, giving the stated
+spectral forms.  Finite-index irreducibility and passage to
+branched or unramified covers follow exactly as before.
+\end{proof}
+
+For example, in every rank $r\ge3$ one may take
+\[
+ n_1=n_2=1,\qquad n_i=i-1\ (3\le i\le r-1),\qquad
+ n_r=-1-\frac{(r-2)(r-1)}2.
+\]
+Exactly two slopes coincide; every other slope is distinct.
+Thus even a single repeated pair, with no other generic root
+collision, is compatible with full Zariski-dense monodromy.
+The axes can share germs without being the same complete axis:
+geodesic continuation in a building need not be unique.
+No global apartment or algebraic invariant subspace follows
+from their common incoming and outgoing directions at $o$.
+
+\begin{remark}[Conditional relevance to restriction to ramification]
+Suppose a proposed argument for a smooth spectral surface reduces,
+by a fundamental-group theorem for its ramification curve, to an
+unbounded Zariski-dense $\SL_3(\Q_2)$ representation of a compact
+curve with spectrum $(2\omega,-\omega,-\omega)$.  Theorem~\ref{thm:main}
+shows that those conclusions alone are consistent.  Corollary
+\ref{cor:triple-zeros} shows that additionally requiring all zeros
+to have order three does not change this.  No assertion is made
+that any curve or representation constructed here occurs as the
+ramification restriction of a compact spectral surface.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{KS}
+N.~J.~Korevaar and R.~M.~Schoen,
+\emph{Sobolev spaces and harmonic maps for metric space targets},
+Comm. Anal. Geom. \textbf{1} (1993), 561--659.
+\href{https://intlpress.com/site/pub/files/_fulltext/journals/cag/1993/0001/0004/CAG-1993-0001-0004-a004.pdf}{Primary text}.
+\end{thebibliography}
+\end{document}

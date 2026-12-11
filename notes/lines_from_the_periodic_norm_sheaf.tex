@@ -1,0 +1,205 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=1in,top=.74in,bottom=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spectral lines from the periodic norm sheaf}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PT}{\mathrm{PT}}
+\title{Spectral lines from the periodic norm sheaf}
+\date{}
+\begin{document}
+\begin{abstract}
+We recover the endpoint lines of the rank-two phase foliation by taking sections of the integral norm sheaf along paths in the product of the curve with the circle of heights. At finite length these sections recover the line to a prescribed precision. The same construction isolates a sheet in arbitrary rank under a separation condition on the integrated sheet differences along one path. We express the construction as an intersection of scalar multiples of norm lattices, give a criterion in terms of their exterior squares, and compute the intersection at the successive returns of a periodic trajectory.
+\end{abstract}
+\maketitle
+
+\section{Following the height of a sheet}
+Let $X$ be a compact Riemann surface, $K$ a complete non-archimedean field with nontrivial real additive valuation $v$, and $E$ a local system of finite-dimensional $K$-vector spaces on $X$. Write $\nu_x$ for its continuous field of split additive norms, taken to be the harmonic norm in the application. Thus $\nu_x(au)=v(a)+\nu_x(u)$, and the norm of a sum is at least the minimum of the norms of its terms. Choose $\varpi\in K$ with $\delta=v(\varpi)>0$. It may be a uniformizer over a discretely valued field. Over an algebraically closed valued field any element of positive finite valuation suffices.
+
+Following \cite{lattice}, on $X\times\RR$ let $\PP$ be the $\OO_K$-sheaf of locally flat sections $u$ of the pullback of $E$ satisfying $\nu_x(u)>h$ at $(x,h)$. Its stalk there is $P_x(h)=\{u:\nu_x(u)>h\}$ by strictness and continuity. Since $P_x(h+\delta)=\varpi P_x(h)$, the identification $(x,h,u)\sim(x,h+\delta,\varpi u)$ descends $\PP$ to a sheaf $\overline\PP$ on $X\times S_\delta$, where $S_\delta=\RR/\delta\mathbb Z$. On the real cover the sheaf $\PP[1/\varpi]$ is the pullback of $E$.
+
+Let $\gamma:I\to X$ be a parametrized path with $0\in I$ and $x=\gamma(0)$. Over a point where the spectral curve is étale, its sheets specify distinct cotangent vectors to $X$. Continue a sheet $i$ along $\gamma$, and denote the resulting covector by $\lambda_i$. Write
+\[
+ H_i(t)=\int_{\gamma|[0,t]}\operatorname{Re}\lambda_i,\qquad
+ \ell_{i,c}(t)=\bigl(\gamma(t),[c+H_i(t)]\bigr)\in X\times S_\delta ,
+\]
+where $c$ is real and the integral is oriented also for $t<0$. The integral along this path is single valued. A global circle-valued primitive on the spectral curve would require all its real periods to belong to $\delta\mathbb Z$. No such assumption enters here.
+
+Take ordinary sections on the parameter interval,
+\[
+ M_i(I,c)=H^0\bigl(I,\ell_{i,c}^{-1}\overline\PP\bigr),
+ \qquad B_i(I)=M_i(I,c)[1/\varpi]\ \subset E_x .
+\]
+Use the real lift $c+H_i(t)$ and evaluation at $0$ for the indicated embedding. Thus repeated visits to the same point of $X\times S_\delta$ at different times do not impose a periodicity condition on the sections.
+
+\begin{proposition}\label{prop:cut}
+The integral module $M_i(I,c)$ consists precisely of those $u\in E_x$ satisfying
+\[
+       \nu_{\gamma(t)}(\PT_{0,t}u)>c+H_i(t) \qquad (t\in I).
+\]
+Consequently
+\[
+ B_i(I)=\{u\in E_x:\inf_{t\in I}
+             (\nu_{\gamma(t)}(\PT_{0,t}u)-H_i(t))>-\infty\}.
+\]
+This subspace is unchanged by bounded perturbations of the real height function.
+\end{proposition}
+\begin{proof}
+In the chosen real lift, the inverse image of the integral sheaf is a subsheaf of the flat system on the interval. A parallel section belongs to it if and only if every germ belongs to the indicated stalk. The strict inequality gives precisely that stalk condition, including at points where the lifted path is tangent to a height graph. Multiplication by $\varpi^n$ increases all the heights of a vector by $n\delta$. A single power makes all inequalities strict if and only if the displayed infimum is finite from below.
+\end{proof}
+
+On a compact parameter interval the continuity of the norm makes this infimum finite for every nonzero vector. Thus every finite interval gives $E_x$ after inverting $\varpi$. For an infinite trajectory one must keep integral sections on the increasing intervals, take their intersection in the initial stalk, and then invert $\varpi$.
+
+\subsection*{Intersecting scalar multiples of one height cut}
+Fix the height $c$. At time $t$ bring its cut back to the initial fibre by parallel transport. Define
+\[
+  \Lambda_t=\PT_{0,t}^{-1}P_{\gamma(t)}(c),\qquad
+  m_i(t)=\left\lfloor H_i(t)/\delta\right\rfloor,\qquad
+  D_i(I,c)=\bigcap_{t\in I}\varpi^{m_i(t)}\Lambda_t .
+\]
+This uses actual scalar multiples in $E_x$, including when $H_i(t)$ lies outside $v(K^\times)$. A vector belongs to the rescaled cut at $t$ precisely when its transported height exceeds $c+m_i(t)\delta$. Since $H_i(t)-\delta<m_i(t)\delta\le H_i(t)$, we have
+\[
+     M_i(I,c)\ \subseteq\ D_i(I,c)\ \subseteq\ M_i(I,c-\delta).
+\]
+In particular $K D_i(I,c)=B_i(I)$, where $K D$ denotes the $K$-span of a module $D$. The positive sign of the exponent reflects the convention that $\varpi$ raises the additive height. At any time when $H_i(t)=m\delta$, the rescaled lattice is exactly the cut of the lifted path. More generally one can recover that exact cut by using $\varpi^{m_i(t)}\PT_{0,t}^{-1}P_{\gamma(t)}(c+H_i(t)-m_i(t)\delta)$. The latter formula keeps track of the remaining fraction of a turn.
+
+When $B_i(I)$ is a line $L$ on which the transported norm has gain exactly $H_i(t)$, the integral equality is
+\[
+                       D_i(I,c)=L\cap P_x(c).
+\]
+Indeed $D_i(I,c)\subset L$ by the span computation, and the cut at $t=0$ imposes membership in $P_x(c)$. Conversely every vector in $L\cap P_x(c)$ meets the exact cut at every time. Over a densely valued field this integral submodule of $L$ need not be principal.
+
+\section{A complete rank-two phase leaf}
+Off the zeros of the quadratic differential, write the two sheet forms locally as $\alpha+dw,\alpha-dw$, where $dw$ is a choice of square root of the quadratic differential. For the phase $\theta$ with $\cos\theta>0$, a complete regular leaf is parametrized in these coordinates by $dw/dt=e^{i\theta}$. The WKB angle belongs to the complex plane of values of $dw$. The other circle $S_\delta$ records norm thresholds. On the product the lifted velocity is
+\[
+                 \bigl(\dot\gamma,\operatorname{Re}\lambda_i(\dot\gamma)\bigr).
+\]
+For the two lifts of the same leaf the difference of the vertical velocities is $2\cos\theta$. A common trace term $\operatorname{Re}\alpha(\dot\gamma)$ contributes to both velocities.
+
+We use the geometric input of the rank-two foliation construction \cite{phase}. The harmonic norm on the parametrized complete leaf has two parallel endpoint lines $L_+,L_-$ splitting every norm there. For $u_\pm\in L_\pm$ the transported height is $n_\pm(u_\pm)+H_\pm(t)$, where $n_\pm$ is the initial norm on that line and $H_+(t)-H_-(t)=2t\cos\theta$. The existence of the two lines is used to prove the following identification. The definition by sections makes no reference to them.
+
+\begin{proposition}\label{prop:two}
+On the forward half of the leaf $B_+([0,\infty))=L_+$. On the backward half $B_-((-\infty,0])=L_-$. More precisely, for $\kappa=2\cos\theta$,
+\[
+ M_+([0,T],c)=
+     \{u_+\in L_+:n_+(u_+)>c\}
+     \ \oplus\ \{u_-\in L_-:n_-(u_-)>c+\kappa T\}.
+\]
+For any positive integer $N$, length $T\ge N\delta/\kappa$ suffices for the image of this module in $P_x(c)/\varpi^N P_x(c)$ to equal the image of $L_+\cap P_x(c)$. The analogous assertion holds for the reversed half-leaf.
+\end{proposition}
+\begin{proof}
+The two terms of the minimum norm of $u_++u_-$ must separately exceed $c+H_+(t)$. This gives $n_+(u_+)>c$ and $n_-(u_-)>c+\kappa t$. On $[0,T]$ the strongest of the latter inequalities occurs at $T$. The finite-precision statement follows from $\varpi^NP_x(c)=P_x(c+N\delta)$. On the whole half-line the second component must vanish. Inverting $\varpi$ then gives the full first line.
+\end{proof}
+
+For the scalar multiples of the fixed-height cut, this gives the literal intersection $D_+([0,\infty),c)=L_+\cap P_x(c)$. At finite time the cut at $T$ forces $n_-(u_-)>c+\kappa T-\delta$ since rounding loses less than one period. In particular $T\ge (N+1)\delta/\kappa$ suffices for the same reduction modulo $\varpi^N$ using these scalar multiples.
+
+This describes the difference from a local microstalk at a height jump. In the discrete case the jump of an isolated sheet is a residue line. The module in Proposition~\ref{prop:two} instead consists of actual flat vectors that satisfy every cut along a moving path. For a densely valued field the strict cuts need not be finite free lattices and the heights of jumps need not be discrete. Both propositions still apply in terms of the stated submodules and their images.
+
+\subsection*{Return maps and the unit component}
+Suppose a rank-two regular leaf closes, its sheet returns to itself, and its real height gain in one circuit is $m\delta$ with $m\in\mathbb Z$. On the unwrapped trajectory the distinguished line has a return map. In the quotient convention above, parallel transport in the rational ambient system around the path in $X\times S_\delta$ acts by $\varpi^{-m}E(\gamma)$. Indeed the terminal representative at height $c+m\delta$ is identified with $\varpi^{-m}$ times that vector at height $c$. If $E(\gamma)$ acts on the line by $\chi(\gamma)$, the normalized return is the full unit $\varpi^{-m}\chi(\gamma)$. Multiplication by $\varpi^m$ restores the spectral holonomy. Taking sections on the closed circle itself would keep only vectors fixed by this normalized return.
+
+For example, let $X=\mathbb C/(\mathbb Z+i\mathbb Z)$, and give two flat lines horizontal holonomies $\varpi(1+\varpi)$ and $\varpi^{-1}$, with vertical holonomies one. The diagonal harmonic norm has sheet forms $\pm\delta\,dz$. Following the positive sheet along $z=t$ raises the height by $\delta$ per horizontal circuit. The path sections isolate this line, and its normalized return is $1+\varpi$. Even though the normalized return acts trivially on the leading residue of a generator, it is an observable scalar on the recovered line.
+
+\subsection*{Transverse transport and a zero}
+A prong is a half-trajectory issuing from a zero. Suppose the chosen phase has no trajectory segment joining zeros with regular interior. Under the rank-two hypotheses of \cite{phase}, adjoining either adjacent prong as a backward ray gives a complete tree geodesic. Its two ends split the norm on the outgoing prong. Proposition~\ref{prop:two} applied there recovers the common outgoing line in the fibre at the zero. Adding or deleting a compact initial segment changes the boundedness test by at most a finite amount for each nonzero vector.
+
+At a rank-two critical trajectory let $P$ be its common outgoing endpoint line, and let $Q_-,Q_+$ be the two neighbouring complementary endpoint lines in the same flat fibre, obtained as one-sided limits. If $q:E_x\to E_x/P$ denotes the quotient, the jump fixes $P$ and maps $Q_-$ to $Q_+$ by
+\[
+                      (q|_{Q_+})^{-1}q|_{Q_-}.
+\]
+Thus the sections along the lifted trajectories supply all the lines used in the transverse construction. Its ordered products converge under the hypotheses of \cite{phase}, where the jump at distance $t$ from its emitting zero has norm gain at least $\kappa t$. Using those products gives the same rank-one local system, including its transports across critical trajectories. Leafwise sections alone do not provide transverse transport by restriction of sheaves. The distinction matters for a family of infinite trajectories, since taking sections over a noncompact fibre need not commute with taking a transverse stalk.
+
+In the saddle-free rank-two nodal case the four outgoing prongs at a double zero give four lines in the one fibre $E_p$. Adjacent lines are complementary by the rank-two endpoint construction. In cyclic order write the first two as $P,Q$. The third and fourth are the graphs of maps $a:P\to Q$ and $-b:Q\to P$ in $P\oplus Q$, respectively. In this way the lifted prongs also recover the two maps in the nodal chart of \cite{filtered} from the four lines over $K$.
+
+\section{Separating one sheet in higher rank}
+Write $N_t(u)=\nu_{\gamma(t)}(\PT_{0,t}u)$ in the initial fibre $W=E_x$. First suppose parallel lines $L_j$ split the norms along the entire path, with gains $H_j(t)$ from their initial heights. Then Proposition~\ref{prop:cut} gives
+\[
+         B_i(I)=
+          \bigoplus_{j:\ \sup_{t\in I}(H_i(t)-H_j(t))<\infty} L_j.
+\]
+For example, on a two-sided complete leaf with a common scalar height function and distinct constant slopes $s_j$, taking both positive and negative times isolates every $L_i$, including intermediate slopes. One time direction gives the corresponding step of the endpoint flag. This applies on the labelled curve in the proportional-difference construction of \cite{flags}.
+
+There is also a one-sided quotient. On a forward ray let $B_i^{>}$ consist of vectors $u$ for which $N_t(u)-H_i(t)\to+\infty$. This condition is visible in the integral sheaf: for every $m\ge 0$, the same flat vector must give a section on some tail at height $c+H_i(t)+m\delta$, using the real lifts to identify the ambient fibres. It defines a $K$-subspace of $B_i$. In the split case with $H_j(t)=H_*(t)+s_jt$ and distinct $s_j$, one has
+\[
+ B_i=\bigoplus_{s_j\ge s_i}L_j,\qquad B_i^{>}=\bigoplus_{s_j>s_i}L_j.
+\]
+Indeed each component has relative height equal to its initial height plus $(s_j-s_i)t$. Thus a single prong gives a one-dimensional quotient $B_i/B_i^{>}$ even for an intermediate slope. This quotient is defined without choosing a complement to $B_i^{>}$.
+
+We next give a criterion for a line in the original fibre. Exhaust a ray or line $I$ by nested compact intervals $I_T$ containing $0$. Assume the sheets are labelled along the path and that for every $T$ there is a decomposition $W=\bigoplus_j A_j^T$ into lines splitting all $N_t$ for $t\in I_T$, with gain $H_j(t)$ on $A_j^T$. The splitting lines may depend on the interval. For a chosen $i$ put
+\[
+      d_i(T)=\min_{j\ne i}\;\max_{t\in I_T}(H_i(t)-H_j(t)).
+\]
+The times of the different maxima are allowed to differ. We take rank at least two.
+
+\begin{theorem}\label{thm:separation}
+If $d_i(T)\to+\infty$, then $B_i(I)$ is a $K$-line. Its nonzero vectors have $N_t(u)=N_0(u)+H_i(t)$ for all $t\in I$. If $d_i(T)\ge n\delta$ for an integer $n\ge1$, integral sections on $I_T$, evaluated at $0$ modulo $\varpi^nP_x(c)$, already have exactly the image of $B_i(I)\cap P_x(c)$.
+\end{theorem}
+
+\begin{proof}
+Write $\pi_T$ for the projection onto $A_i^T$ in a chosen splitting. Every summand projection is nondecreasing for the additive norm $N_0$. If $T'\ge T$ and $0\ne u\in A_i^{T'}$, expand $u=\sum_j u_j$ in the splitting for $T$. For every $t\in I_T$ one has
+\[
+             N_0(u)+H_i(t)=N_t(u)\le N_0(u_j)+H_j(t).
+\]
+Thus $N_0((1-\pi_T)u)\ge N_0(u)+d_i(T)$. Fix $T_0$ with $d_i(T_0)>0$, and fix $0\ne e\in A_i^{T_0}$. The map $\pi_{T_0}$ takes each later $i$-line isometrically onto $A_i^{T_0}$ by this bound. On each later line choose the unique $u_T$ projecting to $e$. They have $N_0(u_T)=N_0(e)$. Write $\pi_Tu_{T'}=a u_T$. The error $u_{T'}-a u_T$ has height at least $N_0(e)+d_i(T)$. Applying $\pi_{T_0}$ gives $v(1-a)\ge d_i(T)$, whence $N_0(u_{T'}-u_T)\ge N_0(e)+d_i(T)$. Completeness gives a limit $u_\infty$ projecting to $e$. At each fixed $t$, continuity gives $N_t(u_\infty)=N_0(e)+H_i(t)$.
+
+Conversely, if $w\in B_i(I)$, there is $C$ with $N_t(w)\ge H_i(t)-C$ on $I$. Expanding in the splitting for $T$ now gives $N_0((1-\pi_T)w)\ge d_i(T)-C$. Consequently $\pi_Tw\to w$. Writing $\pi_Tw=b_Tu_T$ and projecting to $A_i^{T_0}$ shows $b_T$ converges. Hence $w\in K u_\infty$. This proves the line assertion independently of all chosen splittings.
+
+On $I_T$ the integral section condition on each component is precisely
+\[
+          N_0(w_j)>c+\max_{t\in I_T}(H_i(t)-H_j(t)).
+\]
+When $d_i(T)\ge n\delta$, only $A_i^T\cap P_x(c)$ contributes to the initial reduction. Projection from $K u_\infty$ to $A_i^T$ is an isometry, and its difference from the inclusion gains at least $d_i(T)$, by the same estimate as for $u\in A_i^{T'}$. The two lines therefore have identical images in the indicated quotient.
+\end{proof}
+
+\subsection*{A winding path that keeps two sheets}
+On the square elliptic curve take the diagonal system with sheet forms
+\[
+              \delta\,dz,\qquad \delta(1+i)\,dz,\qquad 0 .
+\]
+These are realized, for example, by giving each sheet character the holonomy $\varpi^{\int\operatorname{Re}\lambda_j/\delta}$ on a loop. The exponents are integral. On the horizontal path $z=t$ the real gains are $\delta t,\delta t,0$. Following the first height around the circle indefinitely therefore retains the first two lines. Any other vertical profile on this same path also treats their membership in the bounded-section test identically, since their gains agree. On the vertical path $z=it$ the gains are $0,-\delta t,0$. On the forward ray the first-sheet test there retains the first and third lines. Intersecting the two tests gives exactly the first line. The horizontal and vertical directions are both selected at phase zero, for the differences $\lambda_1-\lambda_3$ and $\lambda_1-\lambda_2$, respectively. The same intersection argument on an adapted global splitting for pair-difference trajectories appears in \cite{growth}.
+
+For a general harmonic local system, following one sheet around a long path need not give a common apartment even on every finite segment. Intersections from different trajectories also require control of their relative position in $E_x$. A higher-rank construction from $\overline\PP$ would need to produce enough separated paths or compatible flags and identify the transports between the resulting lines on neighbouring trajectories. Only the integral section formula is unconditional in this generality. The extra height coordinate makes this separation a question one can pose entirely in terms of restrictions of the periodic sheaf.
+
+\section{Two tests using only the lattices}
+We give two criteria for the rescaled intersection to span a line. For finitely many specified paths starting in the same fibre, one can intersect their integral modules first and take the $K$-span once at the end. Indeed a single power of $\varpi$ clears the finitely many denominators of a vector lying in all their $K$-spans. The following tests require no simultaneous splitting of the norms along the paths.
+
+\subsection*{Exterior products in the finite intersections}
+Choose a free lattice $\Lambda\simeq\OO_K^r$ containing $P_x(c)$. Such a lattice exists since the initial norm is split. Equip it with the coordinate supremum norm for $|a|=\exp(-v(a))$, and use the coordinate supremum norm on $\bigwedge^2\Lambda$ as well. For one or finitely many specified paths starting at $x$, let $D_n$ be the intersection in $E_x$ of the rescaled cuts through time $n$ on all of them, including time zero. The modules $D_n\subset\Lambda$ are decreasing and closed. Indeed each strict cut is an open additive subgroup of $E_x$, hence also closed. In the next statement a sequence indexed by any exhaustion of the parameter intervals gives the same argument.
+
+\begin{proposition}\label{prop:minors}
+Suppose there is a number $b>0$ such that each $D_n$ contains a vector of norm at least $b$. If
+\[
+        \epsilon_n=\sup_{u,w\in D_n}\|u\wedge w\|\longrightarrow 0,
+\]
+then $\bigcap_nD_n$ spans a line over $K$. In particular this criterion makes sense even when the individual cuts are not finitely generated.
+\end{proposition}
+\begin{proof}
+Choose $a\in K^\times$ with $|a|\le b$. For arbitrarily large $n$ there are vectors in $D_n$ whose same coordinate $k$ has absolute value at least $b$, since there are only $r$ coordinates. Pass to such a subsequence. Multiplying each vector by $a$ divided by its $k$th coordinate gives $w_n\in D_n$ with $(w_n)_k=a$. For $m\ge n$ in this subsequence any coordinate difference of $w_m$ and $w_n$, multiplied by $a$, is up to sign a minor of the pair. Thus $\|w_m-w_n\|\le\epsilon_n/|a|$. By completeness the limit $w$ exists, has $k$th coordinate $a$, and lies in every $D_n$ by closedness. Each $u\in\bigcap_nD_n$ has $u\wedge w=0$, as its norm is bounded by every $\epsilon_n$. This proves the assertion.
+\end{proof}
+
+If each $D_n$ contains a primitive vector of $\Lambda$, one can take $b=|a|=1$. The limit then has $w_k=1$, so $\bigcap_nD_n=\OO_K w$. For every $u\in D_n$, the same minors give $\|u-u_k w\|\le\epsilon_n$. Thus $D_n$ already has the image of $\OO_K w$ in $\Lambda/\varpi^q\Lambda$ whenever $\epsilon_n\le|\varpi|^q$. For general paths the geometric problem is to establish the lower bound and the decay of exterior products.
+
+\subsection*{Repeated circuits of a closed trajectory}
+Suppose a path returns to its starting point and to its initial sheet. Write $A$ for its monodromy and $a=\oint\operatorname{Re}\lambda_i$. At the successive returns, in both time directions, the construction gives
+\[
+ D=\bigcap_{k\in\mathbb Z}\varpi^{\lfloor ka/\delta\rfloor} A^{-k}P_x(c).
+\]
+Over algebraically closed $K$, let $W_\mu$ denote the generalized eigenspace of $A$ of eigenvalue $\mu$. Then
+\[
+                K D=\bigoplus_{v(\mu)=a} W_\mu .
+\]
+Indeed, on $W_\mu$ write $A=\mu(1+J)$ with $J$ nilpotent. The integral binomial expansion of $(1+J)^k$ gives a uniform bound for this operator and its inverse for all $k\in\mathbb Z$. In a fixed norm, a nonzero component in $W_\mu$ therefore has additive height $kv(\mu)+O(1)$ on the $k$th return. The fixed projections to the generalized eigenspaces are bounded. Hence a vector survives in the span precisely when $k(v(\mu)-a)$ is bounded below in both directions for each of its nonzero components. This proves the formula. Testing only positive iterates gives the sum for $v(\mu)\ge a$. In particular a single eigenvalue of algebraic multiplicity one at the specified valuation gives a line from two-sided returns. This calculation does not require the height after a circuit to have made an integral number of turns.
+
+\begin{thebibliography}{9}
+\bibitem{lattice} Project notes, \emph{Abelianization and nonabelianization over a non-archimedean local field}, section on cutting at a height, \path{notes/abelianization_over_a_local_field/main.tex}.
+\bibitem{phase} Project notes, \emph{A spectral line from the two ends of the phase flow}, \path{notes/rank_two_phase_shears.tex}.
+\bibitem{filtered} Project notes, \emph{Characters and filtered gluing on singular spectral covers}, section on the ordinary node, \path{notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex}.
+\bibitem{flags} Project notes, \emph{Abelianization by flags for spectral curves with proportional differences}, \path{notes/flag_abelianization_on_translation_spectral_covers.tex}.
+\bibitem{growth} Project notes, \emph{Positive growth on the leaves of a harmonic spectral curve}, section on sheet-difference flows, \path{notes/positive_growth_on_tautological_leaves.tex}.
+\end{thebibliography}
+\end{document}

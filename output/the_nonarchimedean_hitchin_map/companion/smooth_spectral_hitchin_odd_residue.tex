@@ -1,0 +1,862 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\RR}{\mathbf R}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Gr}{\operatorname{gr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\wt}{\widetilde}
+
+\title[Smooth spectral surfaces and the Hitchin image]{Smooth spectral
+surfaces and the Dolbeault Hitchin image\newline in odd residue
+characteristic}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be a smooth complex projective surface and let
+$\rho\colon\pi_1(X)\to SL_r(K)$ be a representation over a nonarchimedean
+local field with odd residue characteristic.  Assume that its equivariant
+pluriharmonic building map has smooth, connected, reduced spectral surface
+$S\subset T^*X$, finite of degree $r$ over $X$.  We explain an argument
+that the ramification class of $S\to X$ is divisible by two modulo torsion.
+The input from the building is a residue-field-valued microlocal line
+system associated with its lattice filtration; its meridian about a
+ramification component of index $e$ is $(-1)^{e-1}$.  The Gysin sequence,
+the Lefschetz $(1,1)$ theorem, and Grothendieck--Riemann--Roch then produce
+a stable Higgs bundle with the prescribed spectral data and vanishing
+rational Chern classes.  We also record precisely why this argument does
+not treat residue characteristic two or a fixed trivial determinant.
+\end{abstract}
+
+\maketitle
+
+\section{Statement and conventions}
+
+Let $X$ be a smooth connected complex projective surface, let $K$ be a
+finite extension of $\QQ_p$, and write
+\[
+  \OO=\OO_K,\qquad \varpi\in\OO,\qquad
+  \kk=\OO/(\varpi)
+\]
+for its valuation ring, a uniformizer, and its residue field.  Normalize
+the valuation by $v_K(\varpi)=1$.  Fix a representation
+\[
+  \rho\colon\pi_1(X)\longrightarrow SL_r(K)
+\]
+and a $\rho$-equivariant pluriharmonic map
+\[
+  u\colon\wt X\longrightarrow\mathcal B(SL_r,K).
+\]
+We assume its standard-representation spectral cycle is a single smooth,
+connected, reduced, closed spectral surface
+\[
+  j\colon S\hookrightarrow T^*X,
+  \qquad \pi=p\circ j\colon S\longrightarrow X,
+  \qquad \deg\pi=r.
+\]
+In particular, the generic spectral covectors are distinct.  The
+ramification divisor, with its natural multiplicities, is
+\begin{equation}\label{eq:ramification}
+  R=K_S-\pi^*K_X=\sum_a(e_a-1)R_a,
+\end{equation}
+where $R_a$ are its distinct prime components and $e_a$ their generic
+ramification indices.  All Chern-class vanishing below means vanishing in
+rational cohomology.  The Dolbeault space is the rank-$r$ zero-Chern
+$GL_r$-space; no fixed holomorphic determinant is imposed.
+
+\begin{theorem}\label{thm:main}
+If $p\ne2$, then
+\[
+  [R]\in H^2(S,\ZZ)/\mathrm{tors}
+\]
+is divisible by two.  There exists $M\in\operatorname{Pic}(S)$ such that
+\[
+  c_1(M)=\tfrac12[R]\quad\text{in }H^2(S,\QQ).
+\]
+The spectral Higgs bundle
+\[
+  (E,\theta)=\bigl(\pi_*M,\ \text{multiplication by the tautological
+  covector}\bigr)
+\]
+is stable, has $c_1(E)=c_2(E)=0$ in rational cohomology, and has exactly
+the spectral cycle of $u$.  Consequently the building-Hitchin point of
+$\rho$ belongs to the Dolbeault Hitchin image.
+\end{theorem}
+
+The genuinely new input needed for the conclusion is the ramification
+parity.  We first isolate the algebraic-geometric part, which is
+independent of $K$ and of the harmonic map.
+
+\section{The half-ramification criterion}
+
+\begin{lemma}\label{lem:lagrangian}
+Every smooth projective surface $S$ embedded in $T^*X$ and finite over $X$
+is holomorphic Lagrangian.  Moreover, $\pi\colon S\to X$ is finite flat.
+\end{lemma}
+
+\begin{proof}
+If $\alpha$ is the Liouville one-form on $T^*X$, then
+$j^*\alpha\in H^0(S,\Omega_S^1)$.  Holomorphic one-forms on a compact
+K\"ahler manifold are closed, so
+\[
+  j^*\omega_{T^*X}=d(j^*\alpha)=0.
+\]
+Since $\dim S=\dim X$, this is the Lagrangian condition.  Finally, $S$ is
+Cohen--Macaulay, $X$ is regular, and $\pi$ is finite with zero-dimensional
+fibers; miracle flatness gives flatness.
+\end{proof}
+
+\begin{proposition}[Spectral Grothendieck--Riemann--Roch]
+\label{prop:grr}
+For every $M\in\operatorname{Pic}(S)$,
+\begin{equation}\label{eq:grr}
+  \ch(\pi_*M)
+   =\pi_*\exp\!\left(c_1(M)-\frac R2\right).
+\end{equation}
+In particular, with $D=c_1(M)-R/2$,
+\begin{equation}\label{eq:c1ch2}
+  c_1(\pi_*M)=\pi_*D,
+  \qquad
+  \ch_2(\pi_*M)=\frac12\pi_*(D^2).
+\end{equation}
+Among rank-$r$ Higgs bundles whose spectral cycle is this smooth reduced
+surface with multiplicity one, there exists one with vanishing rational
+Chern classes if and only if $[R]$ is divisible by two in
+$\NS(S)/\mathrm{tors}$.
+\end{proposition}
+
+\begin{proof}
+The Lagrangian normal bundle is $N_{S/T^*X}\simeq\Omega_S^1$.  The two
+tangent exact sequences therefore give
+\begin{equation}\label{eq:kclass}
+  [T_S]+[\Omega_S^1]
+   =\pi^*\bigl([T_X]+[\Omega_X^1]\bigr)
+   \quad\text{in }K^0(S).
+\end{equation}
+For every vector bundle $V$,
+\[
+  \td(V^\vee)=e^{-c_1(V)}\td(V).
+\]
+Taking Todd classes in~\eqref{eq:kclass} yields
+\[
+  \td(T_S)^2e^{K_S}
+   =\pi^*\!\left(\td(T_X)^2e^{K_X}\right).
+\]
+The ratio $\td(T_S)/\pi^*\td(T_X)$ has constant term one, and thus has a
+unique formal square root.  Using~\eqref{eq:ramification}, we obtain
+\begin{equation}\label{eq:todd}
+  \frac{\td(T_S)}{\pi^*\td(T_X)}=e^{-R/2}.
+\end{equation}
+Grothendieck--Riemann--Roch and~\eqref{eq:todd} give~\eqref{eq:grr},
+hence~\eqref{eq:c1ch2}.
+
+If $c_1(M)=R/2$ rationally,~\eqref{eq:grr} gives
+$\ch(\pi_*M)=r$.  Conversely, if both expressions
+in~\eqref{eq:c1ch2} vanish, then $D^2=0$ and, for every ample class $H$
+on $X$,
+\[
+  D\cdot\pi^*H=(\pi_*D)\cdot H=0.
+\]
+The Hodge index theorem applied to the ample class $\pi^*H$ forces
+$D=0$ numerically, hence in rational cohomology.
+
+For completeness, a Higgs vector bundle whose scheme-theoretic spectral
+support is this smooth reduced multiplicity-one surface does arise from
+a spectral line bundle.  Its
+spectral module $F$ is generically rank one over $\OO_S$.  The ideal of
+$S$ annihilates the module generically and therefore everywhere, since
+the endomorphism sheaf of the Higgs bundle is torsion-free over $\OO_X$.
+Thus $F$ is an $\OO_S$-module.  Because $\pi_*F$ is locally free over
+the regular surface $X$, a regular system of parameters of $\OO_{X,x}$
+is an $F_s$-regular sequence for every $s\in\pi^{-1}(x)$.  Hence $F_s$
+is maximal Cohen--Macaulay over the regular local ring $\OO_{S,s}$.
+Auslander--Buchsbaum makes $F_s$ free, and generic rank one makes it a
+line.  Finally, the Lefschetz $(1,1)$ theorem identifies integral
+$(1,1)$ classes with first Chern classes of line bundles.  This proves the
+last assertion.
+\end{proof}
+
+\begin{remark}\label{rem:dimension}
+Identities~\eqref{eq:kclass}--\eqref{eq:grr} hold in all dimensions for a
+smooth finite Lagrangian spectral cover.  We keep the surface hypothesis
+to match the question and to state the necessity using the ordinary
+Hodge index theorem.
+\end{remark}
+
+\section{Regularity away from the spectral discriminant}
+
+Let $\Delta\subset X$ denote the spectral discriminant, and put
+\[
+  X^\circ=X\setminus\Delta,
+  \qquad S^\circ=\pi^{-1}(X^\circ).
+\]
+
+\begin{lemma}\label{lem:apartment}
+If the spectral covectors at $x\in X$ are pairwise distinct, there exists
+a neighborhood $U$ of $x$ and one building apartment $\mathcal A$ such
+that $u(\wt U)\subset\mathcal A$ for a local lift $\wt U$ of $U$.
+\end{lemma}
+
+\begin{proof}
+On the regular locus, identify a standard apartment with
+\[
+  \mathfrak a=
+  \left\{(a_1,\dots,a_r)\in\RR^r:
+    \sum_i a_i=0\right\}.
+\]
+Its Weyl-invariant Euclidean metric is a positive constant multiple of
+$\sum_i da_i^2$.  Since the standard spectral covectors are the
+$(1,0)$-parts of these apartment coordinates, up to the chosen uniform
+normalization, it follows that
+\[
+  |du|^2=c\sum_{i=1}^r|\lambda_i|^2
+\]
+for a fixed positive normalization constant $c$.  This is the
+standard-weight version of the Weyl-symmetrized energy identity in
+\cite[Lemma~3.9 and (3.8)]{DengMese}.  The pointwise averaged energy
+density and the holomorphic local roots extend the identity to $x$:
+the identity holds almost everywhere, its right side extends
+continuously, and the pointwise energy density is the shrinking-ball
+average of that almost-everywhere density; see
+\cite[Remark~4.9]{DengMese}.  Since $\sum_i\lambda_i=0$ and the roots
+are distinct, the right side is nonzero.  Thus
+$\operatorname{Ord}_x(u)=1$ by \cite[Lemma~4.11]{DengMese}.
+
+The local product theorem~\cite[Theorem~6.6(2)]{BreinerDeesMese} then
+provides a decomposition $u=(u_1,u_2)$ into the parallel set $P_F$ of
+a flat $F$.  At $x$, $u_1$ has full rank and $u_2$ has vanishing
+first-order differential.  Thus for every root $\alpha_{ij}$ of $SL_r$,
+\[
+  \alpha_{ij}|_F\circ d(u_1)_x
+   =\operatorname{Re}(\lambda_i-\lambda_j)_x.
+\]
+This real covector is nonzero because $\lambda_i-\lambda_j$ is a nonzero
+complex covector.  Consequently $F$ is contained in no root wall.
+Avoiding the finitely many root hyperplanes, choose a strongly regular
+line $\ell\subset F$.
+
+A strongly regular line is contained in a unique apartment; see
+\cite[Definition~2.4]{CapraceCiobotaru}.  Every flat parallel to $F$
+contains a line parallel to $\ell$, with the same pair of opposite ideal
+chambers.  The uniqueness statement therefore places all such flats in
+the same apartment $\mathcal A$.  Conversely, $\mathcal A$ is covered by
+the translates of $F$ inside $\mathcal A$.  Hence
+$P_F=\mathcal A$, proving the claim.
+\end{proof}
+
+\begin{remark}\label{rem:levi}
+At a general point of $\Delta$, partition the sheets by equality of
+their limiting covectors.  If there is more than one block, the energy
+at the point is nonzero.  Apply the order-one product theorem to obtain
+$P_F$, and choose a generic vector $f\in F$.  Its vanishing roots are
+exactly those within the equal-covector blocks.  The inclusion
+$P_F\subset P_f$ places the image in the building of the corresponding
+type-$A$ Levi, together with its Euclidean center.  Thus there is a
+fixed $K$-linear decomposition $V=\bigoplus_bV_b$, and all the norms in
+the neighborhood split as
+\[
+  \nu_x\!\left(\sum_bv_b\right)=\min_b\nu_{x,b}(v_b).
+\]
+Sheets outside a chosen colliding block consequently split off, and the
+front of a passive singleton extends smoothly across the branch
+divisor.  If all limiting covectors coincide, trace zero forces their
+common value to be zero and the point need not have order one.  In that
+case there is just one colliding block, so the order-one product theorem
+and any Levi separation are unnecessary.
+\end{remark}
+
+\section{The intrinsic lattice sheaf and its microlocal lines}
+
+Let $\VV$ be the $K$-local system defined by $\rho$.  The flat
+determinant trivialization $\omega\in\det\VV$ chooses the unique
+representative additive norm $\nu_x$ for $u(x)$ satisfying
+\[
+  \det(\nu_x)(\omega)=0,
+  \qquad
+  \nu_x(\varpi v)=\nu_x(v)+1.
+\]
+The second identity holds for every additive norm; it is the first
+identity, preserved because $\rho$ takes values in $SL_r(K)$, that
+fixes the otherwise ambiguous additive constant.
+On $X_{\RR}\times\RR$, define the subsheaf
+\begin{equation}\label{eq:lattice-sheaf}
+ \LL(U)=
+ \left\{
+ s\in\Gamma(U,\operatorname{pr}_X^{-1}\VV):
+ \nu_x(s_x)\ge t\ \text{for every }(x,t)\in U
+ \right\}.
+\end{equation}
+The inequality is local, so this is indeed a sheaf of $\OO$-modules.
+Because $U$ is open in the $t$-direction, its stalk is
+\begin{equation}\label{eq:lattice-stalk}
+  \LL_{(x,t)}=\Lambda_{x,t}
+   :=\{v\in\VV_x:\nu_x(v)>t\}.
+\end{equation}
+The periodicity relation
+\begin{equation}\label{eq:period}
+  \Lambda_{x,t+1}=\varpi\Lambda_{x,t}
+\end{equation}
+gives an $\OO$-linear descent datum for translation by $1$.  Hence $\LL$
+descends to an $\OO$-module sheaf on
+\[
+  N=X_{\RR}\times(\RR/\ZZ).
+\]
+
+\begin{lemma}\label{lem:microlocal-line}
+There is a canonical rank-one $\kk$-local system
+\begin{equation}\label{eq:epsilon}
+  \epsilon\colon
+  \pi_1\bigl(S\setminus\Supp(R)\bigr)
+   \longrightarrow\kk^\times.
+\end{equation}
+It is obtained by microlocal continuation of the $\OO$-sheaf $\LL$ along
+its positively cooriented spectral fronts.
+\end{lemma}
+
+\begin{proof}
+First work over $X^\circ$.  By Lemma~\ref{lem:apartment}, there is a
+flat apartment frame $e_1,\dots,e_r$ on a sufficiently small simply
+connected open set $U$.  We may choose this frame with determinant one.
+In this frame,
+\begin{equation}\label{eq:apartment-norm}
+  \nu_x\!\left(\sum_i c_ie_i\right)
+   =\min_i\bigl(v_K(c_i)+a_i(x)\bigr),
+  \qquad da_i=\operatorname{Re}\lambda_i,
+\end{equation}
+after fixing the uniform normalization of the spectral one-forms.
+Therefore $\LL|_{U\times\RR}$ is a direct sum of elementary step sheaves,
+with fronts
+\begin{equation}\label{eq:fronts}
+  t=a_i(x)+n,\qquad n\in\ZZ.
+\end{equation}
+Near one such front, put $f=t-a_i(x)-n$ and let
+$j_-\colon\{f<0\}\hookrightarrow U\times\RR$ denote the open inclusion.
+The corresponding summand fits into the exact sequence
+\[
+  0\longrightarrow(\varpi^{n+1}\OO)_{U\times\RR}
+   \longrightarrow\LL_i
+   \longrightarrow(j_-)_!\kk_{\{f<0\}}
+   \longrightarrow0.
+\]
+The normalized positive microstalk is
+\begin{equation}\label{eq:microstalk}
+  \mu^+_{df}(\LL)
+   :=R\Gamma_{\{f\ge0\}}(\LL)[1]
+   \simeq\Cone\!\left(
+    \varpi^{n+1}\OO\longrightarrow\varpi^n\OO
+  \right)
+  \simeq\kk[0].
+\end{equation}
+Here $f=t-a_i(x)-n$, and the local cohomology is taken at the front
+point.  With the standard positive-support convention, the
+\emph{unnormalized} microstalk is $\kk[-1]$.  The displayed shift by one
+is global because every spectral front has the same positive $dt$
+coorientation.  All determinant lines below use the degree-zero
+normalization in~\eqref{eq:microstalk}.
+
+The corresponding positive contact point is
+\begin{equation}\label{eq:contact-lift}
+  \left(x,\ [a_i(x)],\ [dt-da_i(x)]\right)
+  \in S^*N,
+\end{equation}
+where $[a_i(x)]\in\RR/\ZZ$.  Its height is an intrinsic jump phase of
+the normalized lattice function.  If two jump phases coincide, the
+contact covectors remain distinct because
+$\operatorname{Re}\lambda_i\ne\operatorname{Re}\lambda_j$.
+Consequently~\eqref{eq:contact-lift} glues to a smooth positive
+Legendrian canonically identified with $S^\circ$.
+
+The microlocal Morse lemma identifies the microstalks along this smooth
+Legendrian.  The identifications obey the cocycle condition because they
+come from the single globally defined sheaf~\eqref{eq:lattice-sheaf}, not
+from selected diagonal entries of apartment-change matrices.  In
+particular, integral root-unipotents on apartment overlaps cause no
+ambiguity.  The coefficient ring $\OO$ has finite global dimension, so
+the microlocal theory with $\OO$ coefficients applies; compare
+\cite[Theorem~11.5 and Corollary~11.9]{Guillermou}.
+
+For clarity, neither of the twists in the general microlocal-stack
+description occurs here.  Each front is an immersed graph over
+$X_{\RR}$, and the globally defined vector $\partial_t$ is transverse
+to it in the positive coorientation; this supplies a constant Maslov
+potential.  For the conic lift $\widehat\Lambda$, the positive radial
+direction and a metric on $X_{\RR}$ give
+\[
+  T\widehat\Lambda
+   \simeq \pi^*T X_{\RR}\oplus\RR
+   \simeq \pi^*T^*X_{\RR}\oplus\RR,
+\]
+which identifies the tangent and vertical polarization bundles and
+trivializes the relative Stiefel--Whitney twist of
+\cite[Definitions~11.7--11.8 and Corollary~11.9]{Guillermou}.  This
+trivialization is already incorporated in the concrete, positively
+cooriented Morse functor~\eqref{eq:microstalk}; it must not be counted
+again as a separate sign around a branch.  The fixed normalized
+microstalk~\eqref{eq:microstalk} therefore gives an ordinary local
+system with automorphism group
+\[
+  \operatorname{Aut}_{D(\OO)}(\kk[0])
+   =\operatorname{Aut}_{\OO}(\kk)=\kk^\times.
+\]
+One must not replace $\LL$ by $\LL\otimes^{\mathbf L}_{\OO}\kk$:
+$\kk\otimes^{\mathbf L}_{\OO}\kk$ has an additional Tor group and is not
+the microstalk in~\eqref{eq:microstalk}.
+
+Finally, Remark~\ref{rem:levi} extends the local system over the passive
+unramified sheets above general points of each branch curve.  The
+remaining exceptional locus in $X$, including singularities and
+nontransverse intersections of branch curves, is a finite set $Q$.
+Since $\pi$ is finite, its inverse image is finite as well.  Set
+$U=S\setminus\Supp(R)$.  Removing finitely many points from the smooth
+real four-manifold $U$ does not change its fundamental group:
+\[
+  \pi_1\bigl(U\setminus\pi^{-1}(Q)\bigr)
+    \xrightarrow{\sim}\pi_1(U).
+\]
+The already-constructed character therefore extends uniquely across
+those passive points, giving~\eqref{eq:epsilon} on all of $U$.  No
+normal-crossings condition on the ramification divisor is used.
+\end{proof}
+
+\section{The local ramification determinant}
+
+\begin{lemma}\label{lem:threshold}
+Let $\nu_0$ be an additive norm on a finite-dimensional $K$-vector space,
+and let $t$ avoid the discrete set of jump values of its lattice
+filtration.  If $\nu_x\to\nu_0$, then
+\[
+  \Lambda_{x,t}=\Lambda_{0,t}
+\]
+for all $x$ sufficiently close to $0$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta>0$ be the distance from $t$ to the jump set of $\nu_0$.
+The supremum distance between normalized norms satisfies
+\[
+  |\nu_x(v)-\nu_0(v)|\le d_\infty(\nu_x,\nu_0)
+  \qquad(v\ne0).
+\]
+If the right-hand side is less than $\delta$, the inequalities
+$\nu_x(v)>t$ and $\nu_0(v)>t$ are equivalent for every $v$.
+\end{proof}
+
+\begin{proposition}\label{prop:meridian}
+Let $R_a$ be a prime ramification component of generic index $e_a$, and
+let $\mu_a$ be a positive meridian around $R_a$ in
+$S\setminus\Supp(R)$.  The local system of
+Lemma~\ref{lem:microlocal-line} satisfies
+\begin{equation}\label{eq:meridian}
+  \epsilon(\mu_a)=(-1)^{e_a-1}\in\kk^\times.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take a transverse disk $\mathbb D$ to the image branch curve at a smooth
+general point.  On the active connected sheet block, the cover is
+\[
+  z=w^e,\qquad e=e_a.
+\]
+If several limiting spectral covectors occur, split off the other blocks
+using Remark~\ref{rem:levi}.  On the punctured normalized disk, the
+intrinsic jump phase is a function
+\[
+  a\colon\mathbb D_w^*\longrightarrow\RR/\ZZ,
+  \qquad da=\operatorname{Re}(j^*\alpha),
+\]
+where $\alpha$ is the Liouville form.  Since $S$ is smooth,
+$j^*\alpha$ extends holomorphically to $w=0$ and has a holomorphic
+primitive $F$ on the full disk.  Hence
+$a-\operatorname{Re}F$ is constant on the connected punctured disk,
+and $a$ extends continuously over $w=0$.  In particular all $e$ active
+jump phases have the same limit $t_0$ modulo $\ZZ$.
+
+We record also why the active fronts are generically distinct, rather
+than remaining superposed throughout the transverse disk.  Extend
+$w$ to coordinates $(w,y)$ on $S$, choose $(z,y)$ on $X$ with
+$z=w^e$, and write the embedding in cotangent coordinates as
+\[
+  j(w,y)=\bigl(w^e,y,p(w,y),q(w,y)\bigr).
+\]
+Its pulled-back Liouville form is
+\[
+  j^*\alpha=e w^{e-1}p(w,y)\,dw+q(w,y)\,dy.
+\]
+By Lemma~\ref{lem:lagrangian}, this form is closed, so
+\[
+  \partial_wq=e w^{e-1}\partial_yp.
+\]
+In particular $\partial_wq(0,y)=0$.  Because $j$ is an immersion and
+$d\pi(\partial_w)=0$ along $w=0$, it follows that
+$\partial_wp(0,y)\ne0$.  A local primitive therefore has the form
+\begin{equation}\label{eq:primitive}
+  F(w,y)=F_0(y)+p(0,y)w^e
+   +\frac{e}{e+1}\partial_wp(0,y)w^{e+1}
+   +O(w^{e+2}).
+\end{equation}
+For the $e$ branches $w_j=\zeta_e^jw$, the noncommon leading terms
+of their heights are the real projections of the $e$ distinct vertices
+of a regular polygon.  A real affine line meets a circle in at most two
+points, so no three branch heights coincide on a sufficiently small
+punctured circle.  Each pairwise height difference has a nonzero
+sinusoidal leading term, so its crossings on that circle are
+transverse after shrinking.  Simultaneous equalities may involve
+disjoint pairs, but occur at different heights and their corresponding
+rank-two calculations commute.
+
+Choose a real lift of $t_0$ and thresholds
+\[
+  t_-<t_0<t_+,
+  \qquad t_+-t_-<1,
+\]
+containing no other active limiting jump.  By
+Lemma~\ref{lem:threshold}, after shrinking $\mathbb D$ the endpoint
+lattices
+\[
+  A=\Lambda_{x,t_-},\qquad C=\Lambda_{x,t_+}
+\]
+are constant over the whole disk.  In the active block,
+\begin{equation}\label{eq:W}
+  W=A/C\simeq\kk^e.
+\end{equation}
+Over the punctured disk, and away from equality walls between jump
+heights, the intermediate jumps define a full flag
+\[
+  0=W_0\subset W_1\subset\cdots\subset W_e=W.
+\]
+The quotients $W_i/W_{i-1}$ are precisely the $\kk$-lines
+in~\eqref{eq:microstalk}.
+
+At a crossing of adjacent heights, the relevant rank-two subquotient has
+lattices
+\[
+  C'\subset B_1,B_2\subset A',
+  \qquad B_1\cap B_2=C',
+  \qquad B_1+B_2=A'.
+\]
+There is a bicartesian exact sequence
+\begin{equation}\label{eq:bicartesian}
+  0\longrightarrow C'
+   \xrightarrow{v\mapsto(v,-v)} B_1\oplus B_2
+   \xrightarrow{(v_1,v_2)\mapsto v_1+v_2} A'
+   \longrightarrow0.
+\end{equation}
+The continuation maps on normalized microstalks are the literal quotient
+isomorphisms
+\[
+  B_1/C'\xrightarrow{\sim}A'/B_2,
+  \qquad
+  B_2/C'\xrightarrow{\sim}A'/B_1.
+\]
+Compatibility of the determinant functor with
+\eqref{eq:bicartesian} identifies the determinant of the direct image
+of the microstalk local system with the determinant of the constant
+space~\eqref{eq:W}:
+\begin{equation}\label{eq:det-identification}
+  \det\bigl(\pi_*\epsilon\bigr)
+    \simeq\det(W)
+  \quad\text{on }\mathbb D^*.
+\end{equation}
+Indeed, modulo $C'$ choose $A'/C'=\kk v_1\oplus\kk v_2$ with
+$B_i/C'=\kk v_i$.  Keeping the sheet labels in their original order,
+the determinant identifications before and after the crossing are,
+respectively,
+\[
+  v_1\otimes\overline v_2\longmapsto v_1\wedge v_2,
+  \qquad
+  \overline v_1\otimes v_2\longmapsto v_1\wedge v_2.
+\]
+Both quotient continuation maps have positive sign because the
+pushout sequence~\eqref{eq:bicartesian} uses the antidiagonal
+inclusion and the addition map.  Thus the determinant transport
+across the wall is the identity.
+The local analysis of~\eqref{eq:primitive} shows that simultaneous
+crossings are disjoint rank-two blocks, so their determinant
+identifications commute.  Equivalently, the determinant-of-filtration
+isomorphism is independent of how those disjoint blocks are ordered.
+The sign when two ordered one-dimensional graded factors are exchanged
+is the ordinary determinant sign; there is no additional derived sign
+because of the fixed normalization in~\eqref{eq:microstalk}.
+
+Let $\gamma$ be a positive base loop.  Its sheet permutation is
+\[
+  \sigma=(1\,2\,\dots\,e).
+\]
+Writing the monodromy of $\pi_*\epsilon$ as a monomial matrix, its
+determinant is
+\[
+  \det\bigl((\pi_*\epsilon)(\gamma)\bigr)
+   =\sgn(\sigma)\,\epsilon(\mu_a).
+\]
+The product of its nonzero entries is $\epsilon(\mu_a)$ because
+following the entire $e$-cycle amounts to one circuit around the
+ramification component on the normalized cover.  The right side of
+\eqref{eq:det-identification} extends over $0$ as a constant line, so
+its monodromy is $1$.  Therefore
+\[
+  1=(-1)^{e-1}\epsilon(\mu_a),
+\]
+which is~\eqref{eq:meridian}.
+\end{proof}
+
+\begin{remark}[Direct computation at a simple branch]
+\label{rem:tripod}
+For $e=2$, the transverse tree germ has three distinct residual
+directions $\ell_1,\ell_2,\ell_3\subset\kk^2$.  Choose
+$0\ne v_i\in\ell_i$, and put $\Delta_{ij}=\det(v_i,v_j)$.  Projection
+modulo $\ell_h$ identifies $\ell_i$ and $\ell_j$ by
+\[
+  T_{ij}^{(h)}(v_i)
+   =\frac{\Delta_{ih}}{\Delta_{jh}}v_j.
+\]
+The three continuations around the ramified sheet have product
+\[
+  \frac{\Delta_{13}}{\Delta_{23}}
+  \frac{\Delta_{21}}{\Delta_{31}}
+  \frac{\Delta_{32}}{\Delta_{12}}
+  =-1.
+\]
+This computation takes place in the residue field, and its sign
+therefore vanishes when $\operatorname{char}\kk=2$.
+\end{remark}
+
+\section{Gysin parity and completion of the proof}
+
+\begin{lemma}\label{lem:gysin}
+Suppose $p\ne2$ and that a character
+\[
+  \epsilon\colon\pi_1(S\setminus\Supp(R))\to\kk^\times
+\]
+satisfies~\eqref{eq:meridian} for every prime component of $R$.  Then
+$[R]$ is divisible by two in $H^2(S,\ZZ)/\mathrm{tors}$, and there
+exists $M\in\operatorname{Pic}(S)$ with
+\[
+  c_1(M)=R/2\quad\text{in }H^2(S,\QQ).
+\]
+\end{lemma}
+
+\begin{proof}
+The group $\kk^\times$ is finite cyclic.  Choose a group embedding
+\[
+  \iota\colon\kk^\times\hookrightarrow\CC^\times.
+\]
+Because $p$ is odd, $\iota(-1)=-1$.  We emphasize that $\iota$ embeds
+multiplicative groups; no field embedding $\kk\hookrightarrow\CC$ is
+being asserted.
+
+Put $D=\Supp(R)$ and let $P=\operatorname{Sing}(D)$, a finite set;
+enlarge $P$ by finitely many additional points of $D$ if necessary.
+Then
+\[
+  S'=S\setminus P,
+  \qquad D'=D\setminus P=\coprod_a R_a^\circ,
+  \qquad U=S\setminus D=S'\setminus D'.
+\]
+Here the $R_a^\circ$ are smooth, pairwise disjoint, connected curves,
+regardless of how singular or nontransverse $D$ was at $P$.  Excision
+and the Thom isomorphism for their oriented real codimension-two normal
+bundles give
+\[
+  H_2(S',U;\ZZ)
+    \simeq H_0(D';\ZZ)
+    =\bigoplus_a\ZZ[\mu_a].
+\]
+Removing points from a real four-manifold does not change $H_2$, so
+$H_2(S',\ZZ)\simeq H_2(S,\ZZ)$.  The long exact sequence of the pair
+$(S',U)$ therefore gives the meridian part of the Gysin sequence
+\begin{equation}\label{eq:gysin}
+  H_2(S,\ZZ)
+   \longrightarrow\bigoplus_a\ZZ[\mu_a]
+   \longrightarrow H_1(U,\ZZ).
+\end{equation}
+For an integral two-cycle $Z$, the first map is
+\[
+  Z\longmapsto\sum_a(Z\cdot R_a)[\mu_a].
+\]
+In particular, this exact sequence requires neither smooth irreducible
+components nor simple normal crossings on $S$ itself.
+
+Applying $\iota\circ\epsilon$ to the resulting meridian relation gives
+\[
+  1
+   =\prod_a\left((-1)^{e_a-1}\right)^{Z\cdot R_a}
+   =(-1)^{Z\cdot R}.
+\]
+Consequently $[R]$ evaluates evenly on every integral two-cycle.
+Poincar\'e duality makes the intersection pairing on
+$H^2(S,\ZZ)/\mathrm{tors}$ unimodular, so
+\[
+  [R]=2\beta
+  \quad\text{in }H^2(S,\ZZ)/\mathrm{tors}
+\]
+for an integral class $\beta$.  Since $\beta_\CC=[R]_\CC/2$, it has
+Hodge type $(1,1)$.  The integral Lefschetz $(1,1)$ theorem gives a
+line bundle $M$ with $c_1(M)=\beta$ modulo torsion, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:microlocal-line} and~\ref{lem:gysin}, together with
+Proposition~\ref{prop:meridian}, give a line bundle $M$ satisfying
+$c_1(M)=R/2$ rationally.  By Lemma~\ref{lem:lagrangian}, $\pi$ is finite
+flat, so $E=\pi_*M$ is locally free of rank $r$.
+
+The tautological section
+\[
+  \lambda\in H^0(S,\pi^*\Omega_X^1)
+\]
+defines
+\[
+  \theta\colon E\longrightarrow E\otimes\Omega_X^1.
+\]
+Its components are multiplication operators in the commutative algebra
+$\pi_*\OO_S$, so $\theta\wedge\theta=0$.  Its characteristic cycle is
+exactly $S$, with multiplicity one, and therefore its Hitchin
+coordinates agree with those of the original building map.
+
+Equation~\eqref{eq:grr} gives
+\[
+  \ch(E)=\pi_*(1)=r,
+\]
+and hence $c_1(E)=c_2(E)=0$ in rational cohomology.
+
+It remains to verify stability.  Let $\eta$ denote the generic point of
+$X$.  The field $\CC(S)$ is a degree-$r$ extension of $\CC(X)$, and
+\[
+  E_\eta\simeq M_\eta
+\]
+is a one-dimensional $\CC(S)$-vector space.  Since $S$ is embedded in
+$T^*X$, its coordinate algebra is generated over $\OO_X$ by
+fiber-linear functions.  Thus a $\theta$-invariant $\CC(X)$-subspace
+of $E_\eta$ is invariant under all of $\CC(S)$.  There are no nonzero
+proper such subspaces.  Hence there is no Higgs-invariant subsheaf of
+rank strictly between $0$ and $r$, and $(E,\theta)$ is stable for every
+polarization.
+\end{proof}
+
+\section{Scope and the characteristic-two obstruction}
+
+\begin{remark}[Disconnected reduced spectral support]
+If the smooth reduced spectral support is a disjoint union of smooth
+connected components, the single global lattice sheaf produces a
+microlocal line on each component.  The Levi splitting isolates its
+ramification blocks, and the same meridian, Gysin, and
+Grothendieck--Riemann--Roch arguments construct a stable zero-Chern
+Higgs bundle for each component.  Their direct sum is polystable and
+has the prescribed total spectral cycle.  No decomposition of the
+original $p$-adic representation is asserted or required.  Intersecting
+components, nonreduced cycles, and even generic multiplicities require
+additional arguments and are not covered here.
+\end{remark}
+
+\begin{remark}[Characteristic two]
+If $p=2$, Proposition~\ref{prop:meridian} still gives
+\[
+  \epsilon(\mu_a)=(-1)^{e_a-1}=1\in\kk^\times,
+\]
+which imposes no parity constraint on $R$.  Attempting to lift the
+residue-field line system to $K^\times$ by extracting diagonal entries
+from apartment-change matrices does not fix this.
+
+Indeed, for a rank-two apartment norm with weights $(0,s)$,
+$0<s<1$, the three adapted frames
+\[
+  F_0=I,
+  \qquad
+  F_1=\begin{pmatrix}1&\varpi\\0&1\end{pmatrix},
+  \qquad
+  F_2=\begin{pmatrix}1&0\\1&1\end{pmatrix}
+\]
+give the putative sheet-two overlap product
+\[
+  (F_1^{-1}F_0)_{22}
+  (F_2^{-1}F_1)_{22}
+  (F_0^{-1}F_2)_{22}
+  =1-\varpi.
+\]
+Modulo $\varpi$ this is $1$, as required for the genuine
+$\kk$-microstalk local system.  Over $K=\QQ_2$, however, it equals
+$-1\ne1$.  Thus these $K$-valued candidate transitions fail the cocycle
+condition even on a contractible apartment patch.
+
+The characteristic-two case of Theorem~\ref{thm:main} is therefore not
+proved by this argument.  It is affirmative if $R$ is independently
+known to be even; for example, this is automatic if all generic
+ramification indices are odd.
+\end{remark}
+
+\begin{remark}[Fixed determinant]
+The theorem proves vanishing of the rational first Chern class, not
+$\det E\simeq\OO_X$.  A fixed-trivial-determinant version would
+additionally require solving
+\[
+  \operatorname{Nm}_\pi(M)
+   \simeq\det(\pi_*\OO_S)^{-1},
+\]
+which is not implied by the half-ramification calculation.  The moduli
+space in the stated question imposes vanishing Chern classes and does
+not impose this extra condition.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{BreinerDeesMese}
+C.~Breiner, B.~Dees, and C.~Mese,
+\emph{Harmonic maps into Euclidean buildings and non-Archimedean
+superrigidity}, \emph{Geom. Topol.} \textbf{30} (2026), 2251--2296;
+arXiv:2408.02783,
+\url{https://arxiv.org/abs/2408.02783}.
+
+\bibitem{CapraceCiobotaru}
+P.-E.~Caprace and C.~Ciobotaru,
+\emph{Gelfand pairs and strong transitivity for Euclidean buildings},
+\emph{Ergodic Theory Dynam. Systems} \textbf{35} (2015), 1056--1078;
+arXiv:1304.6210,
+\url{https://arxiv.org/abs/1304.6210}.
+
+\bibitem{DengMese}
+Y.~Deng and C.~Mese,
+\emph{Existence and unicity of pluriharmonic maps to Euclidean buildings
+and applications}, arXiv:2410.07871,
+\url{https://arxiv.org/abs/2410.07871}.
+
+\bibitem{Guillermou}
+S.~Guillermou,
+\emph{Quantization of conic Lagrangian submanifolds of cotangent
+bundles}, arXiv:1212.5818,
+\url{https://arxiv.org/abs/1212.5818}.
+
+\end{thebibliography}
+
+\end{document}

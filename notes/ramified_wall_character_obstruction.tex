@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{A wall-character obstruction to common endpoint lifts}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+Over $K=\Q_2(\sqrt3)$, the quadratic Hilbert character admits
+odd valuation and the normalized metaplectic extension splits
+on $\SL_r(\Q_2)$, for $r\ge3$.
+We test an additional compatibility one might impose when
+turning that absolute splitting into a line at an elementary
+uniformizer wall.
+A specific centralizer character cannot extend even to an
+Iwahori stabilizer.
+The compatibility is an explicit hypothesis: it is not
+asserted to follow from the periodic lattice sheaf, from an
+absolute categorical valuation, or from the splitting itself.
+This is not an obstruction to every representation-specific
+microlocal construction.
+
+\section{The arithmetic extension and a torus commutator}
+
+Set
+\[
+ K=\Q_2(\sqrt3),\qquad \varpi=1+\sqrt3,\qquad
+ v_K(\varpi)=1.
+\]
+The equation $\varpi^2-2\varpi-2=0$ is Eisenstein, so
+$v_K(2)=2$ and the residue field is $\F_2$.
+The field $\Q_2(\sqrt{-3})$ is unramified quadratic over $\Q_2$,
+as is seen from $T^2+T+1$ modulo $2$.
+Consequently
+$K(i)=K(\sqrt{-3})$ is unramified quadratic over $K$.
+The norm criterion for the quadratic Hilbert symbol gives
+\begin{equation}\label{eq:hilbert}
+ (-1,a)_K=(-1)^{v_K(a)},\qquad
+ (-1,\varpi)_K=-1.
+\end{equation}
+Here we use that norms from an unramified quadratic extension
+are precisely the elements of even valuation.
+Also $(a,b)_K=1$ whenever $a,b\in\Q_2^\times$:
+restriction multiplies a local Brauer invariant by
+$[K:\Q_2]=2$, killing quaternion classes
+\cite[Corollary 9.1.6 and Proposition 9.1.10]{Sharifi}.
+
+Fix $r\ge3$.
+To discuss a comparison matrix whose determinant is $\varpi$,
+we specify a $\GL_r$ extension, rather than using an
+unspecified extension of $\SL_r$.
+Choose a Brylinski--Deligne extension with Weyl-invariant
+quadratic form on its cocharacter lattice $\Z^r$
+\begin{equation}\label{eq:q}
+ Q(n_1,\ldots,n_r)=\sum_{i<j}n_i n_j.
+\end{equation}
+Such an extension exists by the split classification
+\cite[Theorem 6.2]{BD}; the quotient of the cocharacter
+lattice by the coroot lattice is free.
+This specified general-linear extension is not the extension
+of the full-spectrum graded character in
+\path{ramified_odd_valuation_refinement.tex}.
+Their determinant-pullback difference is calculated in
+\path{ramified_stable_torus_characters.tex}; the special-linear
+wall test below has the same value for both extensions.
+Push its $K$-points out by
+\[
+ K_2(K)\longrightarrow\mu_2,\qquad
+ \{a,b\}\longmapsto(a,b)_K,
+\]
+and denote the resulting central extension by
+$\widehat{\GL_r(K)}$.
+The associated bilinear form is
+\[
+ B_Q(x,y)=\Bigl(\sum_i x_i\Bigr)\Bigl(\sum_i y_i\Bigr)
+                 -\sum_i x_i y_i.
+\]
+On the sum-zero cocharacters, $Q=-\frac12\sum_i n_i^2$;
+it takes value $-1$ on coroots.
+Thus the restriction to $\SL_r(K)$ is the inverse of the
+normalized Matsumoto extension before the Hilbert pushout,
+and is the same $\mu_2$ extension after that pushout
+\cite[Proposition 4.15]{BD}.
+
+This restriction splits on $G_0=\SL_r(\Q_2)$.
+Indeed, the Steinberg-group map for $\Q_2\subset K$ kills
+its kernel $K_2(\Q_2)$ after the Hilbert pushout, by the
+preceding arithmetic calculation.
+It therefore descends to a splitting
+\[
+ s:G_0\longrightarrow\widehat{\GL_r(K)}.
+\]
+No splitting on $\GL_r(\Q_2)$ is needed or asserted here.
+
+For cocharacters $\lambda,\mu$ and scalars $a,b\in K^\times$,
+the torus commutator formula is
+\begin{equation}\label{eq:bd}
+ [\,\widetilde{\lambda(a)},\widetilde{\mu(b)}\,]
+       =(a,b)_K^{B_Q(\lambda,\mu)}
+ \qquad\text{\cite[Section 7.6]{BD}}.
+\end{equation}
+We use the convention $[x,y]=xyx^{-1}y^{-1}$.
+Since the matrices in question commute, this commutator
+is central and independent of the chosen lifts.
+Put
+\[
+ g=\diag(\varpi,1,\ldots,1),\qquad
+ h=\diag(-1,-1,1,\ldots,1).
+\]
+Here $g=e_1(\varpi)$ and $h=(e_1-e_2)(-1)$.
+Since $B_Q(e_1,e_1-e_2)=-1$, equations
+\eqref{eq:hilbert}--\eqref{eq:bd} imply
+\begin{equation}\label{eq:sign}
+ [\widetilde g,s(h)]=(\varpi,-1)_K^{-1}=-1.
+\end{equation}
+
+\section{The sign element is an Iwahori commutator}
+
+Consider the elementary wall of lattices
+\[
+ L_0=\OO_K^r,\qquad
+ L_1=gL_0=\varpi\OO_K e_1\oplus
+                      \bigoplus_{j=2}^r\OO_K e_j.
+\]
+Its common stabilizer in $G_0$ is
+\[
+ I=\{a\in\SL_r(\Z_2):a_{1j}\in2\Z_2
+                         \text{ for all }j>1\}.
+\]
+Indeed, $\OO_K\cap\Q_2=\Z_2$ and
+$\varpi\OO_K\cap\Q_2=2\Z_2$.
+Let the smaller subgroup
+\[
+ J=\{a\in\SL_r(\Z_2):a\bmod2
+                          \text{ is lower triangular}\}
+       \subset I
+\]
+be the lower Iwahori.
+It stabilizes every lattice in the standard periodic full
+lattice chain, with representatives
+\[
+ M_k=\bigoplus_{i\le k}2\Z_2 e_i
+                  \oplus\bigoplus_{i>k}\Z_2 e_i,
+ \qquad 0\le k\le r.
+\]
+Hence $J$ fixes the corresponding closed alcove in the
+original building, its interior norms, and their scalar
+translates.  The obstruction below therefore already occurs
+for an alcove stabilizer, not merely for the larger wall
+stabilizer $I$.
+
+\begin{lemma}\label{lem:commutator}
+One has $h\in[J,J]\subset[I,I]$.
+In particular every one-dimensional complex representation
+of $J$ or $I$ sends $h$ to $1$.
+\end{lemma}
+\begin{proof}
+Write $x_{ij}(t)=1+tE_{ij}$ and take
+\[
+ u=x_{12}(2),\qquad v=x_{21}(-1),\qquad
+ d=\diag(-1,1,-1,1,\ldots,1).
+\]
+These three matrices lie in $J$ and have determinant one.
+Conjugation by $d$ inverts both $u$ and $v$, so
+\[
+ [u,d]=u^2,\qquad [v,d]=v^2.
+\]
+On the first two coordinates,
+\[
+ uv=\begin{pmatrix}-1&2\\-1&1\end{pmatrix},
+ \qquad (uv)^2=-I_2,
+\]
+and therefore $h=(uv)^2$.
+In the additive abelianization $J_{\mathrm{ab}}$ this gives
+$[h]=2[u]+2[v]=0$.
+The final assertion holds for arbitrary abstract characters;
+no continuity assumption is needed.
+\end{proof}
+
+\section{The precise conditional obstruction}
+
+Let $C=J\cap C_{\GL_r(K)}(g)$.
+The commutator defines a character
+\[
+ \epsilon_g:C\longrightarrow\mu_2,\qquad
+ k\longmapsto[\widetilde g,s(k)].
+\]
+It is multiplicative because its values are central.
+Notice that $h\in C$ and $\epsilon_g(h)=-1$.
+
+\begin{proposition}\label{prop:no-go}
+The character $\epsilon_g$ does not extend to a character
+$J\to\C^\times$.
+Consequently there is no $J$-equivariant complex line for
+the wall $L_1\subset L_0$ whose action on $C$ is prescribed
+by $\epsilon_g$.
+The same conclusion holds with $I$ in place of $J$.
+\end{proposition}
+\begin{proof}
+An extension would send $h$ to $-1$ by
+\eqref{eq:sign}, and to $1$ by
+Lemma~\ref{lem:commutator}.
+\end{proof}
+
+Here is the intended, and limited, interpretation.
+Suppose one requires the two endpoint frames to use the
+same original-group lift $s(k)$ whenever $k\in C$, and
+requires the wall-line action to be obtained by commuting
+the comparison lift $\widetilde g$ with this common lift.
+That \emph{common endpoint normalization} prescribes exactly
+$\epsilon_g$ on $C$.
+Proposition~\ref{prop:no-go} rules out an equivariant line
+with this additional requirement.
+Neither the periodic lattice sheaf nor an absolute
+categorical valuation has been shown to impose it.
+
+In fact the absolute splitting supplies different natural
+endpoint data.  In the $g$-frame it induces the conjugate
+splitting on $g^{-1}Ig$,
+\begin{equation}\label{eq:conjugated}
+ s_1(g^{-1}kg)=\widetilde g^{-1}s(k)\widetilde g
+ \qquad(k\in I).
+\end{equation}
+This is not a second splitting over the original subgroup
+$I$.  For example,
+\[
+ g^{-1}x_{12}(2)g=x_{12}(2/\varpi),\qquad
+ 2/\varpi=\sqrt3-1\notin\Q_2,
+\]
+so $g^{-1}Ig$ is not contained in $G_0$.
+At the common element $h$, equation~\eqref{eq:sign} gives
+$s_1(h)=-s(h)$.
+There is no contradiction: these are splittings over
+different subgroups, which need not agree on their
+intersection.
+This is precisely the missing endpoint compatibility,
+not a failure of the absolute splitting.
+
+\begin{remark}
+For a particular representation with image
+$\Gamma\subset\SL_r(\Q_2)$, the relevant stabilizer can
+be only $\Gamma\cap J$.
+It need not contain $u,v,d$, or even $h$.
+Strong absolute irreducibility or Zariski density does
+not imply that $\Gamma$ contains an Iwahori subgroup.
+Thus the proposition does not rule out
+representation-specific choices, derived microlocal
+quotients, or a global trivialization of an appropriate
+pulled-back gerbe.
+It also makes no assertion in rank two: the displayed
+special-linear Iwahori proof uses a third coordinate.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BD}
+J.-L.~Brylinski and P.~Deligne,
+\emph{Central extensions of reductive groups by $K_2$},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{94} (2001), 5--85.
+\href{https://www.numdam.org/item/10.1007/s10240-001-8192-2.pdf}{Primary text}.
+
+\bibitem{Sharifi}
+R.~Sharifi, \emph{Algebraic Number Theory},
+Corollary 9.1.6 and Proposition 9.1.10.
+\href{https://www.math.ucla.edu/~sharifi/algnum.pdf}{Author's text}.
+\end{thebibliography}
+\end{document}

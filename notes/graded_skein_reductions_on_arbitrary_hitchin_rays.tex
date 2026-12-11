@@ -1,0 +1,561 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Cp}{\mathbf C_p}
+\newcommand{\gr}{\operatorname{gr}}
+\title{Graded skein reductions on harmonic Hitchin rays}
+\date{}
+\raggedbottom
+\begin{document}
+\maketitle
+
+Let \(X\) be a closed Riemann surface of genus \(g\ge2\), let
+\(K=\Cp\) with \(v(p)=1\), and let \(k=\overline{\mathbf F}_p\).
+Write \(A_K\) for the coordinate algebra of the \(\mathrm{SL}_2\)
+character variety and \(A_{\Z}\) for its integral skein form.
+It has basis \(T_\mu\) indexed by multicurves, including
+\(T_\varnothing=1\). Its product coefficients in this basis
+are integers by the skein relations \cite[sections 1--2]{MS}.
+Let \(h\) be the harmonic Hopf map on the Berkovich character
+space. Use a fixed \(\kappa>0\) for the tree unit convention
+\(\ell_x(\gamma)=\kappa\max(0,-v(T_\gamma(x)))\).
+Fix \(q\ne0\), write \(\lambda\) for its vertical measured
+foliation, and put \(d(\mu)=\kappa^{-1}i(\lambda,\mu)\).
+Filter \(A_{\Z}\) by the submodules spanned by \(T_\mu\) of
+degree at most \(a\), for \(a\in\R\). The associated graded
+algebra is denoted \(G_\lambda\).
+
+\begin{theorem}\label{main}
+For each \(t>0\) the character \(c_t\) defined by
+\[
+ v_{c_t}\left(\sum_\mu a_\mu T_\mu\right)
+   =\min_{a_\mu\ne0}\{v(a_\mu)-t d(\mu)\}
+ \tag{1}\label{gauss}
+\]
+has harmonic spectrum \(t^2q\) and realizes the whole unfolded
+marked length function. There is an isomorphism of graded rings
+\[
+ \gr_{c_t}A_K\ \simeq\ (\gr K\otimes_{\Z}G_\lambda)^{[t]},
+ \tag{2}\label{graded}
+\]
+where a homogeneous tensor of coefficient degree \(b\) in the
+additive valuation convention and skein degree \(d\) has new
+degree \(b-td\). Products in \(G_\lambda\) are obtained by
+retaining exactly the terms of maximal total transverse degree.
+The ordinary residue field of \(\mathcal H(c_t)\) is the degree-zero
+part of the homogeneous fraction ring of the right side of
+\eqref{graded}.
+
+For \(a\in\Q_{>0}\) there are isomorphisms of ordinary residue
+fields
+\[
+          \widetilde{\mathcal H(c_t)}
+                   \ \simeq\ \widetilde{\mathcal H(c_{at})}.
+ \tag{3}\label{ordinary}
+\]
+They can be made to satisfy composition after choosing a
+multiplicative splitting of the value group of \(K\).
+\end{theorem}
+
+\begin{proof}
+The transverse filtration is multiplicative by the simple
+valuation formula of March\'e--Simon \cite[section 2.1]{MS}.
+The formula \eqref{gauss} gives a multiplicative valuation
+at strict nonresonant differentials, where all the evaluated
+term valuations are distinct and every fiber point realizes
+the full length function \cite[Theorem 1]{shell}. Such
+differentials are dense. To see this, strict measured
+foliations are dense by \cite[section 2.3]{MS}. Strictness and
+the full-rank criterion say that their geodesic lamination
+coordinates have maximal rational rank. On the dense
+simple-zero locus the real period rank is the same
+\cite[section on singleton fibers]{ray}. On each such ray one
+avoids a countable set of scales to make all nontrivial
+multicurve degree differences irrational. The Hubbard--Masur
+homeomorphism transfers this density to \(H^0(X,K_X^2)\).
+
+For a fixed nonzero algebra element, the minimum in
+\eqref{gauss} is over finitely many finite terms and varies
+continuously in the transverse intersection numbers. This
+also holds for products. Hence \eqref{gauss} is multiplicative
+and satisfies the valuation inequalities at every \(q,t\),
+and is finite on nonzero elements. It therefore gives a
+Berkovich point of full algebraic support. Properness and
+continuity of \(h\) put its spectrum at \(t^2q\), and
+continuity of word lengths gives the unfolded marked length
+function, including the zero lengths.
+
+To compute the graded ring, every element has a finite
+expansion in the \(T_\mu\). Formula \eqref{gauss} makes their
+symbols a free \(\gr K\)-basis with the indicated degrees.
+In \(T_\mu T_\nu=\sum_\sigma n_\sigma T_\sigma\), transverse
+filtration gives \(d(\sigma)\le d(\mu)+d(\nu)\) for each
+nonzero coefficient \(n_\sigma\in\Z\). A term contributes
+to the symbol of the product exactly if
+\[
+ d(\sigma)=d(\mu)+d(\nu),\qquad v(n_\sigma)=0.
+\]
+Indeed \(v(n_\sigma)\ge0\) and \(t>0\). Those coefficients
+then reduce to the images of \(n_\sigma\) in \(k\).
+This is exactly the multiplication on the right of
+\eqref{graded}. There can be many multicurves of a given
+transverse degree. The basis formula preserves their full
+span and requires no choice among them.
+
+Passing to the fraction field of \(A_K\) localizes its
+graded algebra at every nonzero homogeneous element.
+This follows by taking symbols of \(f/g\). Completion
+does not change the associated graded field, since one
+can approximate a nonzero completed element by a fraction
+with strictly smaller error. Thus the ordinary residue
+field is the degree-zero part asserted in the theorem.
+
+Choose nonzero elements of \(K\) of valuations in \(\Q\)
+forming a multiplicative splitting, for example by making
+a compatible sequence of roots \(p^{1/n!}\).
+Then \(\gr K\simeq k[\Q]\). Multiplication of its exponent
+by \(a\in\Q_{>0}\) defines an automorphism of that ring
+and fixes \(k\). On the tensor product with \(G_\lambda\)
+use this automorphism on the first factor and the identity
+on the second. It transforms total degree \(b-td\) into
+\(ab-atd=a(b-td)\) for the grading at time \(at\).
+Thus it induces an isomorphism on homogeneous fraction
+rings preserving degree zero. The chosen splitting works
+for all \(a\) with the composition law.
+\end{proof}
+
+\begin{theorem}\label{aff}
+Suppose \(q\) has simple zeros and no vertical saddle
+connection. The whole harmonic fiber \(F_t=h^{-1}(t^2q)\)
+is an affinoid Laurent domain
+\[
+       F_t=\{x:|T_\gamma(x)|=
+             \exp(t\kappa^{-1}i(\lambda,\gamma))
+             \quad(\gamma\in S)\}
+ \tag{4}\label{affdomain}
+\]
+for one finite set \(S\) of nontrivial words independent of
+\(t\) and \(p\). Its spectral norm is evaluation at \(c_t\).
+If \(B_t\) is its affinoid algebra, then
+\[
+ \gr B_t \simeq
+   \bigl(\gr K\otimes_{\Z}
+      G_\lambda[\operatorname{in}_{\lambda}(T_\gamma)^{-1}
+                  :\gamma\in S]\bigr)^{[t]} .
+ \tag{5}\label{loc}
+\]
+In particular the ordinary reductions of \(B_t\) and
+\(B_{at}\) are isomorphic for \(a\in\Q_{>0}\).
+\end{theorem}
+
+\begin{proof}
+The no-saddle hypothesis makes \(\lambda\) filling.
+A simple closed curve of zero intersection with \(\lambda\)
+has a flat geodesic representative of zero transverse
+height \cite[section 4]{Leininger}. Such a representative
+is either made of vertical saddle connections or is a
+regular closed vertical trajectory in a cylinder. A maximal
+cylinder has boundary saddle connections on the compact
+flat surface with zeros. Both cases are excluded.
+Positivity for all nontrivial words follows by the filling
+criterion \cite[section 2.2]{MS}.
+
+The finite orbit-hull test in \cite[section on the finite
+marked length test]{shell} uses nonfolding, positivity, and
+irreducibility of the dual tree action. It does not use
+rational independence of the nonzero lengths. The
+no-folding assertion holds for simple zeros without
+vertical saddle connections \cite[section 1.2.3]{OSWW}.
+The action is irreducible because all nontrivial words are
+hyperbolic. Thus the same test gives \eqref{affdomain}.
+Enlarge \(S\) to include algebra generators. All the
+lengths in the test are positive, so every trace appearing
+is a unit on the affinoid domain. Laurent polynomials in
+these traces are dense in \(B_t\).
+
+For their numerators the exact norms of multicurve traces
+give the upper bound \eqref{gauss} at all points of \(F_t\).
+The bound is attained at \(c_t\). Each denominator has
+fixed norm on the fiber, so evaluation at \(c_t\) is the
+spectral norm, first on the dense algebra and then on
+its completion. It remains to identify the symbols of the
+denominators in \eqref{graded}. By the unitarity theorem,
+\(\operatorname{in}_{\lambda}(T_\gamma)\) has at least one
+coefficient \(\pm1\) in the multicurve basis. In fact perturb
+\(\lambda\) to a sufficiently close strict foliation. Its
+leading multicurve belongs to the finite set of terms of
+maximal degree for \(\lambda\), and its coefficient is
+\(\pm1\) by \cite[section 3.1]{MS}. Therefore the initial
+symbol at \(c_t\) is precisely the image of this transverse
+initial form in \(\gr K\otimes G_\lambda\), including all
+of its terms having unit coefficient. No loss of transverse
+degree occurs even at \(p=2\).
+
+Localizing the dense Laurent algebra gives the right side
+of \eqref{loc} as its graded ring. Every element of
+\(B_t\) has the same symbol as a sufficiently close
+element of that dense algebra, so completion leaves
+this graded ring unchanged. The exponent scaling in
+the proof of Theorem \ref{main} fixes the initial trace
+elements and rescales the total degree uniformly. It
+gives the isomorphism on degree-zero parts.
+\end{proof}
+
+\section*{Torus domains without a maximal period-rank assumption}
+
+\begin{theorem}\label{torus}
+Assume again that \(q\) has simple zeros and no vertical saddle
+connections. Choose a common train-track coordinate chart at
+\(\lambda\), and let \(L_\lambda\) be the integral span of the
+linear germs of the functions \(\kappa^{-1}i(-,\mu)\) in that
+chart. This is a free abelian group of rank \(d_0=6g-6\).
+For any integral basis \(\alpha_i\) of \(L_\lambda\), there
+are rational functions \(f_i\) that are ratios of products
+of simple traces such that for every \(t>0\)
+\[
+ (f_i):F_t\xrightarrow{\sim}
+       \{z\in(\mathbb G_{m,K}^{d_0})^{\mathrm{an}}:
+                       v(z_i)=-t\alpha_i(\lambda)
+                       \text{ for all }i\}
+ \tag{6}\label{torusiso}
+\]
+is an analytic isomorphism. The same functions give a
+homeomorphism of the full inverse image of the positive
+ray with the preimage of its tropical ray in the torus.
+In particular every \(F_t\) under these hypotheses is
+contractible.
+\end{theorem}
+
+\begin{proof}
+A simple-zero foliation with no saddle connections gives a
+free trivalent dual tree. The criterion in
+\cite[Proposition 6]{MS} says its simple valuation is acute.
+For a taut multiloop at a crossing, the two smoothings
+have distinct lengths by \cite[Lemma 2]{MS}. The
+maximizing smoothing is the unique summand of maximal
+degree at this step. Induction on the number of crossings
+as in \cite[Theorem 5]{MS} shows that every product of
+word traces has exactly one highest transverse multicurve
+and that its coefficient is \(\pm1\). This applies to
+each product \(T_\mu T_\nu\). Write \(\mu\oplus\nu\) for
+its highest multicurve. The proof does not require all
+multicurve lengths to be distinct.
+
+By \cite[Proposition 3]{Paplinear}, for each multicurve
+\(\mu\) there is a maximal train-track chart about
+\(\lambda\) on which \(i(-,\mu)\) is homogeneous linear.
+All of its nonempty components have positive intersection,
+as required there. Fix a maximal train-track chart with
+\(\lambda\) interior. Any transition to another chart
+there is linear as a germ because there are no compact
+leaves joining singular points
+\cite[proof and remark of Proposition 4.3]{Paptracks}.
+Thus the germs for all the multicurves are homogeneous
+linear in this one fixed chart. Let \(\alpha_\mu\) be
+the linear form for \(\kappa^{-1}i(-,\mu)\).
+
+Each of these forms belongs to \(\kappa^{-1}\) times the
+integral dual of the branch weight lattice of the fixed
+track. To see this, take an integral weight vector in the
+interior of its conical linearity neighborhood. For any
+integral weight vector \(m\), a large positive multiple
+of the interior one and that multiple plus \(m\) both
+lie in the conical neighborhood. Both represent integral
+multicurves. The difference of their intersections with
+\(\mu\) is an integer, and equals \(\kappa\alpha_\mu(m)\).
+The integral span \(L_\lambda\) is therefore finite free
+of rank \(e\le d_0\).
+
+The labels \(\alpha_\mu\) are pairwise distinct. Otherwise
+two distinct multicurves would have equal length on a
+full neighborhood, contradicting density of the strict
+foliations. The highest multicurve of a fixed product
+remains the unique highest one near \(\lambda\), since
+the expansion is finite and the inequalities are strict.
+Multiplicativity of the transverse degree on that
+neighborhood then gives the identity of linear forms
+\[
+         \alpha_{\mu\oplus\nu}=\alpha_\mu+\alpha_\nu.
+\]
+The slopes thus identify the multicurves with a submonoid
+of the free lattice \(L_\lambda\).
+
+Choose an integral basis \(\alpha_1,\ldots,\alpha_e\) of
+this lattice. Express each as an integral combination
+of the \(\alpha_\mu\) and use the corresponding ratios
+of products of multicurve traces to form \(f_i\).
+Enlarge the finite trace list in Theorem \ref{aff} by
+the simple trace factors in these ratios. If
+\(\alpha_\mu=\sum_i m_i\alpha_i\), then the leading
+symbol of \(T_\mu\) is the symbol of \(f^m\), up to sign.
+Clear the common denominator to compare two products
+of traces. Their highest multicurves have the same
+slope by additivity and are therefore equal. Their
+leading coefficients are units \(\pm1\), and choosing
+the sign cancels the highest term. Every lower term
+has strictly smaller norm at \(c_t\) because its
+coefficient is integral.
+
+All word traces likewise have a single highest
+multicurve with unit coefficient. It follows from
+\eqref{loc} that the symbols of the \(f_i^{\pm1}\)
+generate \(\gr B_t\) over \(\gr K\). There are no
+relations. Indeed, clear a common denominator in a
+sum of distinct Laurent monomials in the \(f_i\).
+Their highest transverse multicurves are distinct
+by their distinct basis slopes. After allowing
+coefficients from \(K\), each term's lower transverse
+terms are strictly smaller in norm than its highest
+one. If several monomials achieve the same maximal
+norm, their distinct highest multicurves cannot
+cancel. This proves the exact Gauss norm and the
+graded Laurent algebra description with \(e\)
+variables, including when different lattice elements
+have equal value at \(\lambda\).
+
+Map the affinoid algebra of the \(e\)-torus shell
+at the indicated weights to \(B_t\) via the \(f_i\).
+It is isometric with isomorphic graded reductions.
+Both graded algebras remain reduced after scalar
+extension since they are graded Laurent polynomial
+algebras. The graded base-change and lifting
+argument of \cite[Lemmas 2.6--2.7]{Schmidt} applies
+to the Laurent algebra as in \cite[section on graded
+reduction]{shell}. It yields an analytic isomorphism.
+The source character variety is smooth of dimension
+\(d_0\) on this fiber. The analytic domain \(F_t\)
+there has dimension \(d_0\), since analytic domains
+in a smooth pure dimensional space are pure of the
+same dimension. The \(e\)-torus shell has dimension
+\(e\). Thus \(e=d_0\).
+
+The same functions work for all \(t>0\), and are
+continuous on one open set containing the ray inverse
+image, so \eqref{torusiso} gives the asserted bijection
+over the ray. It is a homeomorphism by compactness of
+the inverse images of closed compact positive time
+intervals and the Hausdorff property of the torus.
+
+For contractibility, if \(z\) is a shell point, take independent
+Gauss variables \(W_i\) of common radius \(s\) over
+\(\mathcal H(z)\). Evaluate the torus coordinates at
+\(Z_i(z)(1+W_i)\) for \(0\le s\le1\). All coordinate norms
+stay fixed. For a polynomial, the Gauss norm of its expanded
+value is the maximum of finitely many terms, each depending
+continuously on \(s\) and on the evaluation of a regular
+function at \(z\). Laurent generators reduce to this case
+after clearing a monomial. At \(s=1\) the Gauss norm agrees
+with that of \(Z_i(z)W_i\), since translation by one and its
+inverse both preserve the unit Gauss norm. Thus the endpoint
+is the same shell Gauss point for all \(z\). This gives a
+continuous contraction.
+\end{proof}
+
+\section*{One tuple for neighboring saddle-free rays}
+
+Let \(B_{\mathrm{sf}}\) be the set of simple-zero quadratic
+differentials without vertical saddle connections, with the
+subspace topology. It is invariant under positive dilation.
+
+\begin{theorem}\label{sfchart}
+Each ray of \(B_{\mathrm{sf}}\) has a relatively open conical
+neighborhood \(O\) in \(B_{\mathrm{sf}}\) on which one tuple
+\(f\) from Theorem \ref{torus} works simultaneously. In a
+real period chart its prescribed valuation tuple \(w\) is
+an invertible homogeneous rational-linear coordinate map.
+There is a homeomorphism of total spaces
+\[
+ f:h^{-1}(O)\xrightarrow{\sim}\operatorname{trop}^{-1}(w(O)),
+ \qquad \operatorname{trop}f=wh .
+\]
+Its restriction to every full fiber is the analytic
+isomorphism of Theorem \ref{torus}.
+\end{theorem}
+
+\begin{proof}
+Fix \(q\) and choose its tuple \(f\) as in Theorem \ref{torus}.
+On the shell at \(q\), \(f\) is an analytic isomorphism. Its
+source and target shells are analytic domains in smooth
+spaces of dimension \(d_0\). Thus the ambient analytic
+differential is invertible there, and the completed residue
+fields at corresponding points agree. The analytic Jacobian
+criterion and the classification of \'etale germs by
+completed residue fields \cite[Theorem 3.4.1]{Ber} make
+\(f\) a local analytic isomorphism in a neighborhood of
+each point of the shell. We only need one such neighborhood,
+about the canonical point \(c(q)\).
+
+Choose the initial real period chart sufficiently small that
+all simple factors of the finitely many \(f_i\) have the
+same fixed linear intersection forms there. This is possible
+by the germ computation in Theorem \ref{torus} and the
+adapted train-track chart with branch weights given by signed
+real periods \cite[Lemma 5.7 and proof of Theorem 5.8]{Skin}.
+Their ratios define \(d_0\) independent forms \(\alpha_i\)
+on the common period chart. Also, \(c(q')\) belongs to
+the chosen neighborhood of \(c(q)\) whenever \(q'\) is
+sufficiently close, by the basis formula \eqref{gauss}.
+
+Suppose that such a \(q'\) belongs to \(B_{\mathrm{sf}}\).
+Write \(L'=L_{\lambda_{q'}}\) using the common chart.
+The \(\alpha_i\) belong to \(L'\). The proof of
+Theorem \ref{torus} identifies the graded fraction
+field of \(c(q')\) with that of the group algebra
+\(\gr K[L']\). In this description the symbol of each
+\(f_i\) is a Laurent monomial with exponent \(\alpha_i\)
+and coefficient a unit sign. Distinct Laurent monomials
+in the \(f_i\) have distinct exponents in \(L'\). Their
+higher norm terms cannot cancel even when their evaluations
+at \(q'\) have equal weights. This shows that \(f(c(q'))\)
+is the Gauss point at the prescribed weights.
+
+Let \(L''\subset L'\) be the sublattice generated by the
+\(\alpha_i\). Under \(f\) the completed residue field at
+that Gauss point has graded fraction field identified
+with the homogeneous fraction field of \(\gr K[L'']\).
+The fields are equal because \(f\) is a local analytic
+isomorphism at \(c(q')\). Thus \(L''=L'\). Indeed if
+\(\beta\in L'\setminus L''\), then multiplying the
+Laurent monomial of exponent \(\beta\) by a nonzero
+polynomial with exponents in \(L''\) produces a polynomial
+supported in the disjoint coset \(\beta+L''\), so that
+monomial cannot be a homogeneous fraction over
+\(\gr K[L'']\). Thus \(f_i\) already provide an integral
+basis for \(L'\) and work at every positive scale of \(q'\)
+by Theorem \ref{torus}.
+
+Expand the sufficiently small angular neighborhood by
+positive dilation. The period chart and its invertible
+homogeneous linear change \(w\) extend along that cone
+after choosing a small angular section. The preceding
+argument gives a bijection on complete fibers throughout.
+It is a homeomorphism in the relative topologies. For
+example, for a sequence of image points tending to a
+point over \(b\in O\), their base values converge to \(b\)
+by injectivity and continuity of \(w^{-1}\). The convergent
+sequence of base values and its endpoint form a compact
+subset of the full base, so properness of \(h\) makes all
+candidate preimages lie in a compact set. Each cluster
+point belongs to the fiber over \(b\) and is the unique
+inverse image there. This proves continuity of the inverse
+in the metrizable spaces at issue.
+\end{proof}
+
+\begin{theorem}\label{homotopy}
+On \(Y_{\mathrm{sf}}=h^{-1}(B_{\mathrm{sf}})\), there is a
+strong deformation retraction to the section \(c\) that
+preserves \(h\) throughout. Consequently, in the homotopy
+category over base automorphisms there is an action of
+\(\R_{>0}\) lifting positive base dilation on
+\(B_{\mathrm{sf}}\). Its representatives can be chosen as
+the jointly continuous maps
+\[
+                 S_a(x)=c(a^2h(x)),\qquad a>0 .
+\]
+They satisfy \(S_aS_b=S_{ab}\) exactly and \(S_1\) is
+fiberwise homotopic to the identity. Each \(S_a\) is a
+homotopy equivalence over the prescribed base map, with
+homotopy inverse \(S_{1/a}\).
+\end{theorem}
+
+\begin{proof}
+The torus contraction in Theorem \ref{torus} fixes
+each Gauss point throughout. For a polynomial
+\(P\), expand \(P(Z(1+W))=\sum_{\nu}P_\nu(Z)W^\nu\).
+At a Gauss point the binomial coefficients are integral,
+so \(\lvert P_\nu\rvert\le\lvert P\rvert\), and
+\(P_0=P\). The same fixed-point assertion holds for
+Laurent polynomials after clearing a monomial. The
+contraction is continuous jointly on any torus
+tropicalization preimage, by the maximum formula.
+Therefore every relatively open set in the base
+covered by Theorem \ref{sfchart} supports a jointly
+continuous strong deformation retraction to the section
+on its whole preimage, preserving \(h\).
+
+The metrizable subspace \(B_{\mathrm{sf}}\) is
+paracompact. Take a countable locally finite refinement
+of the chart cover with a subordinate continuous partition
+of unity \(\varphi_i\) whose supports lie in the respective
+chart domains. Let \(m(b)=\max_i\varphi_i(b)\); this is
+positive and continuous by local finiteness. Put
+\(r_i(b)=\varphi_i(b)/m(b)\). For \(0\le s\le1\) let
+the \(i\)-th operation apply its chart contraction for
+time \(s\,r_i(h(x))\), and use the identity away from
+the support of \(\varphi_i\). Each operation is continuous
+because that support is closed and contained in the
+chart domain, and the chart contraction starts with the
+identity. Compose the operations in their countable order,
+using only the locally finitely many that are active.
+They preserve the base coordinate, so no new operations
+become active within an orbit. The composition is a
+continuous homotopy and fixes the section. At \(s=1\)
+some index has \(r_i=1\), so its operation sends the point
+to the section and every later operation fixes it. This
+gives the claimed global relative deformation. The
+formulas for \(S_a\) and their inverse up to homotopy follow
+from \(h\circ c=\mathrm{id}\).
+\end{proof}
+
+\section*{Scope of the reduction calculation}
+
+For arbitrary \(q\), the set of characters realizing all its
+unfolded marked lengths is a compact intersection of trace
+conditions. A positive prescribed length is one exact norm
+condition, and a prescribed zero length is the upper bound
+\(|T_\gamma|\le1\). Compactness follows using those same
+conditions for a finite set of algebra generators, and
+nonemptiness follows from Theorem \ref{main}. At every such
+character the same triangle bound for a multicurve expansion
+applies, regardless of whether one of its simple factors
+has zero length. Thus \(c_t\) maximizes all regular norms
+there. The calculation at \(c_t\) uses no finite presentation
+of that closed set by trace conditions.
+
+The residue field in Theorem \ref{main} is an analytic
+invariant of a distinguished point. The topology of an
+entire fiber also depends on what lifts its residual
+points and on what can attach at a folded realization.
+The analytic torus description uses the no-saddle hypothesis.
+The calculation leaves possible changes of homotopy type
+among spectra with saddle connections open.
+
+\begin{thebibliography}{9}
+\bibitem{Ber} V. Berkovich,
+\href{https://doi.org/10.1007/BF02712916}
+{\'Etale cohomology for non-Archimedean analytic spaces}.
+\bibitem{Leininger} C. J. Leininger,
+\href{https://arxiv.org/abs/math/0302280}
+{Equivalent curves in surfaces}.
+\bibitem{MS} J. March\'e and C.-L. Simon,
+\href{https://arxiv.org/abs/2104.04340}
+{Valuations on the character variety: Newton polytopes and residual
+Poisson bracket}.
+\bibitem{OSWW} A. Ott, J. Swoboda, R. Wentworth, and M. Wolf,
+\href{https://math.umd.edu/~raw/papers/OSWW.pdf}
+{Higgs bundles, harmonic maps, and pleated surfaces}.
+\bibitem{Paplinear} A. Papadopoulos,
+\href{https://doi.org/10.2140/pjm.1986.124.375}
+{Geometric intersection functions and Hamiltonian flows on the
+space of measured foliations on a surface}.
+\bibitem{Paptracks} A. Papadopoulos,
+\href{https://www.academia.edu/21079653/Measured_foliations_and_mapping_class_groups_of_surfaces}
+{Measured foliations and mapping class groups of surfaces},
+Balkan J.\ Geom.\ Appl.\ 13 (2008), 93--106.
+\bibitem{Schmidt} T. Schmidt,
+\href{https://doi.org/10.5802/aif.2957}
+{Forms of an affinoid disc and ramification}.
+\bibitem{Skin} D. Dumas, \href{https://arxiv.org/abs/1203.0273}
+{Skinning maps are finite-to-one}.
+\bibitem{ray} \emph{Homeomorphisms of the full preimage of a
+maximal-period-rank Hitchin ray}, project note.
+\bibitem{shell} \emph{Torus shells for strict harmonic Hitchin
+fibers}, project note.
+\end{thebibliography}
+\end{document}

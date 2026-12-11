@@ -1,0 +1,267 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbf C}\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\title{Infinitesimal descent for spectral data and cup powers on character varieties}
+\date{}
+\begin{document}\maketitle\raggedbottom
+
+Let $X$ be smooth connected projective of positive dimension $n$.
+A pointwise spectrum of degree $r$ is an algebraic section of the relative
+symmetric product of $r$ cotangent covectors. Let $S\subset T^*X$ be its
+reduced support, $f_i:Z_i\to X$ smooth projective models of its irreducible
+sheets, and $m_i$ their generic multiplicities. Put
+\[
+ W_S=\operatorname{im}\big(H^1(S,\Q)\longrightarrow
+                         \textstyle\bigoplus_i H^1(Z_i,\Q)\big),
+ \quad
+ W_S^0=\ker\big(\textstyle\sum_i m_i f_{i*}:W_S\to H^1(X,\Q)\big).
+\]
+These are pure Hodge structures. Pullback from $X$ splits off the
+trace after division by $r$. Write $d(S)=\dim_\C (W_S^0)^{1,0}$.
+All cohomology below is ordinary singular cohomology.
+
+\begin{theorem}\label{inf}
+Let $B$ be a smooth irreducible complex parameter variety carrying an
+algebraic family of pointwise trace-free spectra. At a general $b\in B$,
+each tangent vector to $B$ gives a canonical element of $(W_{S_b}^0)^{1,0}$.
+On an open set of $X$ with ordinary, distinct sheet labels of constant
+multiplicities this is the derivative of the covectors at fixed $x\in X$.
+The resulting map has kernel precisely the kernel of the differential
+of the map from $B$ to the Hitchin coefficient space. In particular
+$d(S_b)$ bounds its rank from above.
+\end{theorem}
+\begin{proof}
+Take the reduced total spectral support, dropping components not
+dominating $B$ after shrinking. Resolve it by a proper map
+$Z\to\mathcal S$ from a disjoint union of smooth varieties. Shrinking
+again gives smooth proper $Z\to B$ with fibres resolving the reduced
+supports. This follows from generic smoothness and spreading out the
+open set where the resolution is an isomorphism. One can make a
+generically finite \'{e}tale change of base to label geometric components
+and their generic multiplicities. Do the same for a proper resolution
+$R\to (Z\times_{\mathcal S}Z)_{\rm red}$, retaining all components above
+the resulting open base. At a general fibre $R_b$ gives a proper
+smooth cover of the sheet correspondence. Its components may have
+different dimensions.
+
+The ambient tautological one-form pulls back to a holomorphic one-form
+$\Lambda$ on $Z$. Each $\Lambda_b$ is closed since $Z_b$ is smooth
+projective. Thus $d\Lambda$ vanishes on two vertical tangent vectors.
+For $v\in T_b B$ contract $d\Lambda$ with any local lift $\widetilde v$
+and restrict to $Z_b$. The result $\eta_v$ is independent of the lift
+and gives a global holomorphic one-form on that fibre. The two pullbacks
+of $\Lambda$ to $R$ agree even as absolute forms, since both come from
+the map to the cotangent bundle of $X$. Lifting $v$ on the smooth family
+$R\to B$ shows that the two pullbacks of $\eta_v$ to $R_b$ agree as well.
+Proper cohomological descent in weight one identifies this equalizer on
+$H^1(Z_b,\C)$ with the image of $H^1(S_b,\C)$ \cite{Del}. In detail, in a
+proper smooth hypercover the $q=1$ row starts with the two arrows just
+used. Higher differentials out of its $(0,1)$ term vanish by purity of
+the rows, so this is the image of the edge map.
+
+On an ordinary sheet use $x$ as coordinates and lift $v$ keeping $x$
+fixed. Then $\Lambda=\sum\lambda_\nu(x,b)\,dx_\nu$ and
+$\eta_v=\sum\partial_v\lambda_\nu\,dx_\nu$. The weighted sum of these
+derivatives vanishes by the trace condition. Moreover the coefficients
+of a pointwise spectrum differentiate to zero exactly when the ordinary
+sheet derivatives do. For instance apply a general tangent evaluation:
+the logarithmic variation of the scalar characteristic polynomial is
+$-\sum_j m_j\dot\lambda_j/(T-\lambda_j)$. At distinct evaluated sheets
+the residues detect all evaluated derivatives. Vary the evaluation to
+recover the covectors. Holomorphic one-forms on a smooth projective
+variety inject into cohomology. This proves the kernel assertion.
+\end{proof}
+
+\begin{theorem}\label{cup}
+There is a degree-two class $\kappa_C$ on the entire complex
+$\mathrm{SL}_r$ character variety, for any smooth complete-intersection
+curve $C$ of very ample divisors of the same class on $X$ (use $C=X$
+when $n=1$). If $b$ is complexly realized and $d=d(S_b)>0$, then
+$\kappa_C^d$ pairs nontrivially with the image of a real $2d$-torus in
+the connected Betti component containing a realization. This includes
+polystable realizations and all generic multiplicities.
+\end{theorem}
+\begin{proof}
+On the stack of degree-zero semistable Higgs bundles on $C$ take the
+determinant of cohomology of $\operatorname{End}(E)\otimes L$, where
+$L$ is any fixed line of degree $g(C)-1$. It descends to a line bundle
+on the coarse moduli space by the GIT descent lemma applied to the
+usual semistable presentation \cite{Sim}. Indeed at a closed orbit
+write the bundle with Higgs field as $\bigoplus_j E_j\otimes V_j$ for
+pairwise distinct degree-zero stable Higgs factors. Each
+$E_i^\vee\otimes E_j\otimes L$ has Euler characteristic zero.
+The stabilizer acts on this summand of the determinant through the
+determinant of its action on $\operatorname{Hom}(V_i,V_j)$ to the
+power zero. The same check covers fixed determinant. Transport its
+first Chern class by nonabelian Hodge theory to the curve character
+variety and pull back along restriction from $X$ to $C$.
+Restriction sends semisimple characters to semisimple characters for
+this curve by Lefschetz, and nonabelian Hodge pullback is functorial.
+This defines $\kappa_C$ over all Betti strata.
+
+Put $P=H^1(S_b,\R)/H^1(S_b,\mathbb Z)$. Twist the spectral sheaf by
+the corresponding unitary characters. As in \cite{Torus},
+the twists preserve stability of each stable direct summand, and
+preserve its Hilbert polynomial and Chern classes. Their direct sum
+stays polystable. Precompose by multiplication by $r$ on $P$ and use
+a continuous scalar twist to fix the determinant. This gives a map
+$g:P\to M_B(X,r)(\C)$ through the original realization. Scalar
+correction preserves the endomorphism bundle. Riemann--Roch on the
+curve identifies $g^*\kappa_C$ with the slant over $[C]$ of
+$\operatorname{ch}_2(\operatorname{End} E)$ for the resulting family:
+the degree-two contribution from $L$ and $\operatorname{Td}(C)$
+cancels, and the endomorphism bundle has first Chern class zero.
+For the parameter family before applying the isogeny, the computation
+of \cite{Torus} used only its spectral module, and applies to direct
+sums as well. It gives, for $u,v\in H_1(P,\Q)=H^1(S_b,\Q)$,
+\[
+ (g^*\kappa_C)(u,v)=
+ -2r^3\left\langle\sum_i m_i f_{i*}(u_i\smile v_i)
+             -r^{-1}\tau u\smile\tau v,\ [C]\right\rangle ,
+ \qquad \tau u=\sum_i m_i f_{i*}u_i .
+\]
+The sign uses the determinant of cohomology convention
+$\det H^0\otimes(\det H^1)^{-1}$. On a rational lift of $W_{S_b}^0$
+this is nondegenerate. Indeed up to a common positive factor the
+Hermitian form on holomorphic parts is
+\[
+   \sum_i m_i\int_{Z_i} i\alpha_i\wedge\overline{\alpha_i}
+                                  \wedge f_i^*h^{n-1},
+\]
+where $h$ is a positive smooth representative of the very ample
+class. It is positive definite since each $f_i$ is generically finite
+and each nonzero $\alpha_i$ is nonzero on a dense open. A rational
+lift defines a $2d$-dimensional subtorus, on which the indicated power
+is nonzero. Its fundamental class gives the asserted pairing.
+\end{proof}
+
+\begin{corollary}
+Write $m$ for the complex dimension of the entire complex Hitchin
+image. Using the component dimension identity of \cite{Rank},
+$\kappa_C^m$ is detected by a map from a real $2m$-torus and
+$\kappa_C^{m+1}=0$. In particular the vanishing criterion below for
+the full space has an equivalent dimension formulation. The
+directional cup-transfer test of \cite{Torus} retains more information.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{inf} to a dense open in a component of the complex
+image of dimension $m$. Each of its points has a complex realization,
+so Theorem~\ref{cup} yields the asserted torus pairing (for $m=0$
+use a point). For the upper bound the component dimension identity is
+$\dim_{\C}M_B(X,r)=2m$. A complex affine variety of dimension $2m$
+has the homotopy type of a CW complex of real dimension at most $2m$
+by the Andreotti--Frankel--Hamm theorem \cite{AFH}. Thus all ordinary
+cohomology above $2m$ vanishes.
+\end{proof}
+
+\begin{corollary}\label{pencil}
+Suppose $b_z$ is an actual affine building pencil over a fixed finite
+sheet cover, whose ordered covectors on its smooth models are
+$z\alpha+\beta$, of fixed generic multiplicities and trace zero.
+Suppose $\alpha$ and $\beta$ are linearly independent as tuples of
+forms and an ordinary sheet of the pencil determines its pair of
+coefficients for general $z$. If $\kappa_C^2=0$ on the complex rank-$r$
+character variety, then all but finitely many $b_z$ are absent from the
+full complex image. The same conclusion follows if its rational
+$H^4$ vanishes. More generally the torus pairing in Theorem~\ref{cup}
+suffices to exclude a spectrum even when its ordinary cohomology group
+does not vanish.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{inf} to the two-parameter algebraic family of
+pointwise spectra with ordered covectors $w\alpha+u\beta$.
+They are sections of pulled-back ambient cotangent bundles on the
+normalized finite cover, and their unordered coefficients descend
+by the sheet permutation symmetry. The two derivatives are linearly
+independent on the fixed sheet models. Thus $d(S_{w,u})\ge2$ at a
+general parameter. This holds on a nonempty Zariski open, and
+simultaneous nonzero scalar multiplication gives isomorphic embedded
+supports via fibre dilation, preserving $W_S^0$. The union of the
+dilations of this open is open and meets $u=1$ in a cofinite set.
+Theorem~\ref{cup} gives the claim. The argument extends to a linear
+space of dimension $e$ with independent ordered derivatives by using
+$\kappa_C^e$. Only the original pencil is required to consist of
+actual building values in the two-parameter argument.
+\end{proof}
+
+One can also see the descent for a pencil directly. On a component
+of its total sheet correspondence write $s,t$ for the differences of
+the two pullbacks of $\alpha,\beta$. Equality of ambient covectors
+gives $zs+t=0$ there as an absolute form. Differentiation gives
+$dz\wedge s=0$ since both differences are closed. On a smooth model
+of a component dominating the parameter curve this forces $s$, and
+then $t$, to vanish tangentially on a general fibre. The components
+over isolated parameters can be excluded. This proves descent of
+both cohomology classes across the conductor of the general support
+without any condition on the contact between its branches.
+
+In fact a horizontal component contributes no mismatch even at a
+special parameter. Compactify its smooth model over the parameter
+line and take its Stein factor curve $T$. The difference $s$ is a
+global holomorphic one-form pulled back from the two fixed smooth
+sheet models. In the function field of this component write $s=a\,dz$.
+Closedness gives $da\wedge dz=0$, so $a$ is algebraic over $\C(z)$
+and belongs to $\C(T)$. The resulting rational differential on $T$
+is holomorphic: a pole of order $k\ge1$ pulls back over a point of
+multiplicity $m$ to a pole of order $m(k-1)+1$. Thus $s$ vanishes
+tangentially on every subvariety in every fibre, and the same reasoning
+applies to $t$. A multisection on a resolution of the inverse image
+of such a subvariety detects tangential vanishing downstairs. Any
+failure of descent at a special parameter therefore comes from purely
+vertical components of the sheet correspondence. This also applies
+at infinity after reversing the slope and intercept in the reciprocal
+coordinate. The criterion does not construct a nonproportional
+arithmetic pencil.
+
+There is a directional test on the same pencil which still applies
+in large Betti dimension. Suppose its general reduced support is
+integral of degree $r$ and generic multiplicity one. On ordinary
+sheets put
+\[
+            \sigma=\sum_{j=1}^r\alpha_j\wedge\beta_j .
+\]
+It is the trace of a holomorphic two-form from a smooth sheet model,
+so it extends to a holomorphic two-form on $X$. Equivalently its
+cohomology class is the Gysin trace, of type $(2,0)$, represented by
+the displayed trace off the branch. For every general parameter,
+the two forms on the sheet model descend in cohomology and are
+trace-free. Consequently \cite{Torus} gives, for any complex
+realization in a connected component $M$ of the irreducible
+fixed-determinant Betti locus,
+\[
+ [\sigma],\quad [\overline{\sigma}],\quad
+       \left[i\sum_j\alpha_j\wedge\overline{\alpha_j}\right]
+               \ \in D(M)\otimes_\Q\C .
+\]
+The last expression denotes the trace class. These classes are
+independent if $\sigma\ne0$: their types are distinct and the last
+has positive pairing with the ample complete-intersection curve.
+Thus when $\sigma\ne0$ and all such components have $b_2(M)\le2$,
+all but finitely many pencil values are absent from the full complex
+image, even when the dimensions of the components are large. More
+generally the same conclusion follows if $[\sigma]$ is outside the
+image of group cohomology. These conditions concern a holomorphic
+two-form on the original $X$.
+
+\begin{thebibliography}{5}
+\bibitem{AFH} M. Goresky and R. MacPherson,
+\href{https://www.math.ias.edu/~goresky/pdf/SMT.pdf}{Stratified Morse
+Theory}, Part II, \S5, Springer (1988).
+\bibitem{Del} P. Deligne,
+\href{https://www.numdam.org/articles/10.1007/BF02685881/}{Th\'eorie de
+Hodge III}, Publ. Math. IH\'ES 44 (1974).
+\bibitem{Sim} C. Simpson,
+\href{https://www.numdam.org/articles/10.1007/BF02698895/}{Moduli of
+representations of the fundamental group of a smooth projective variety
+II}, Publ. Math. IH\'ES 80 (1994).
+\bibitem{Torus} Project proof,
+\href{torus_cycles_in_betti_moduli_and_spectral_cup_products.pdf}{Torus
+cycles in Betti moduli and the cup products of a spectral cover}.
+\bibitem{Rank} Project proof,
+\href{../../notes/period_rank_and_the_dimension_of_arithmetic_hitchin_rays.tex}{Period
+rank and the dimension of arithmetic Hitchin rays}, component dimension lemma.
+\end{thebibliography}
+\end{document}

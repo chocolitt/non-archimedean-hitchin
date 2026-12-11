@@ -1,0 +1,395 @@
+Analyze Maslov gerbe on singular Y
+==================================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-09-14 09:20 EDT ──
+
+Let X be a smooth projective complex variety and Y a smooth Lagrangian subvariety of its cotangent bundle. Then Y carries a natural \mu_2-gerbe (the Kashiwara-Schapira or Maslov gerbe). What is the behavior of this gerbe if Y is singular? Does it extend from the smooth locus to the singular locus as a \mu_2-gerbe? As a G_m-gerbe?
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 09:20 EDT ──
+
+I’ll check the precise extension statements and look for examples that distinguish the \(\mu_2\) and \(\mathbf G_m\) cases.
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 09:21 EDT ──
+
+The distinction is the meaning of \(\mathbf G_m\): invertible regular or holomorphic functions behave differently from the constant sheaf \(\mathbf C^\times\) used for flat gerbes. I’ve found a Lagrangian cone whose Maslov class does not extend across its vertex; I’m checking the example and the conventions.
+
+
+── ASSISTANT   ·   2026-09-14 09:23 EDT ──
+
+**There need not be an extension as a \(\mu _2\)-gerbe, even across an isolated singularity.** For \(\mathbf G_m\), the answer depends on whether you mean invertible functions or the constant sheaf \(\mathbf C^\times\): the former always extends; the latter need not.
+
+Write \(U=Y_{\mathrm{reg}}\). In the half-form normalization, the Maslov gerbe is the square-root gerbe of \(K_U\), with class
+\[
+\alpha=\delta(K_U)=c_1(K_U)\bmod 2\in H^2(U,\mu _2).
+\]
+See [Weinstein, Propositions 2.1 and 3.1](https://arxiv.org/pdf/math/0312274). In the cotangent-polarized KS convention, one instead uses \(K_U\otimes p^*K_X^{-1}\). This changes the class by something already defined on all of \(Y\), so it does not affect extendability; compare [Côté–Kuo–Nadler–Shende, Proposition 3.10 and Lemma 3.13](https://arxiv.org/pdf/2209.12998).
+
+Here is an explicit counterexample. Take
+\[
+X=\mathbf P^5,\qquad
+Z=\{x_1^2+\cdots+x_5^2=0\}\subset\mathbf P^5,
+\qquad
+Y=\overline{T^*_{Z_{\mathrm{reg}}}X}.
+\]
+In the affine chart around the vertex of \(Z\), identify covectors with vectors using the quadratic form \(q\). Then the corresponding open subset of \(Y\) is
+\[
+C=\{(av,bv):v\in\mathbf C^5,\ q(v)=0,\ (a,b)\in\mathbf C^2\}.
+\]
+This is the affine cone over
+\[
+S=\mathbf P^1\times Q^3
+\]
+embedded by \(\mathcal O_S(1,1)\). It is Lagrangian, being a conormal closure, and smooth away from its vertex.
+
+The punctured cone \(U_0=C\setminus\{0\}\) is the \(\mathbf C^\times\)-bundle
+\[
+r:\mathcal O_S(-1,-1)^\times\longrightarrow S,
+\]
+and
+\[
+K_{U_0}\simeq r^*K_S=r^*\mathcal O_S(-2,-3).
+\]
+Writing \(a,b\) for the two hyperplane classes, the Gysin sequence gives
+\[
+H^2(U_0,\mathbf Z)
+ \simeq\frac{\mathbf Za\oplus\mathbf Zb}{\mathbf Z(a+b)}
+ \simeq\mathbf Z.
+\]
+The canonical class \(-2a-3b\) becomes a generator of this quotient. Its reduction modulo \(2\) is therefore nonzero.
+
+But \(C\) is contractible, so \(H^2(C,\mu _2)=0\). Consequently, the Maslov gerbe on \(U_0\) **cannot extend to \(C\)**. The same argument works in arbitrarily small conical neighborhoods of the vertex. Finite-coefficient comparison also rules out an algebraic étale extension.
+
+For the two meanings of \(\mathbf G_m\):
+
+- **Algebraic or holomorphic \(\mathbf G_m=\mathcal O^\times\): yes.** The Kummer sequence gives
+  \[
+  \operatorname{Pic}(U)\xrightarrow{\delta}H^2(U,\mu _2)
+  \longrightarrow H^2(U,\mathbf G_m).
+  \]
+  Since \(\alpha=\delta(K_U)\), its image in \(H^2(U,\mathbf G_m)\) is zero. Thus the gerbe obtained by extending the band is already neutral on \(U\), and extends as the trivial \(\mathbf G_m\)-gerbe on \(Y\). This follows directly from [Kummer exactness](https://stacks.math.columbia.edu/tag/03PK).
+
+- **Constant \(\underline{\mathbf C^\times}\), as for a flat gerbe: no in general.** In the example, \(U_0\) is simply connected and \(H_2(U_0,\mathbf Z)\simeq\mathbf Z\). The Maslov class evaluates as \(-1\) on its generator, so its image in \(H^2(U_0,\underline{\mathbf C^\times})\) remains nonzero. Contractibility of \(C\) again prevents extension.
+
+There are useful positive cases for \(\mu _2\): if \(K_U\) extends to a line bundle \(L\) on \(Y\), then \(\sqrt L\) supplies an extension. In particular, **Gorenstein \(Y\)** suffices, using its dualizing line bundle. In general, the precise condition is that \(\alpha\) lie in the image of \(H^2(Y,\mu _2)\to H^2(U,\mu _2)\); extending \(K_U\) itself is sufficient but not necessary.
+
+
+── USER  2   ·   2026-09-14 09:32 EDT ──
+
+What if Y is finite over X?
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 09:32 EDT ──
+
+I’ll check whether finiteness removes the local obstruction, and whether it gives a preferred extension.
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 09:34 EDT ──
+
+A finite projection is not enough locally: a generic symplectic change of coordinates makes the same cone finite over affine space. The remaining issue is projectivity of \(X\); simply compactifying that example does not preserve finiteness inside the cotangent bundle.
+
+
+── ASSISTANT   ·   2026-09-14 09:37 EDT ──
+
+**Keeping \(X\) projective, I don’t have a proof or a counterexample for the general \(\mu _2\)-extension statement.** My previous counterexample does not settle this stronger question.
+
+There are three definite points:
+
+- **For \(\mathbf G_m=\mathcal O^\times\), the answer is still yes:** the square-root gerbe becomes neutral after extending its band, by [Kummer exactness](https://stacks.math.columbia.edu/tag/03PK). Finiteness is irrelevant here.
+- **If \(Y\) is Gorenstein**, the \(\mu _2\)-gerbe extends as \(\sqrt{\omega_Y}\), with the appropriate pullback of \(K_X^{-1}\) in the relative convention. This includes lci \(Y\), and always applies when \(\dim X=1\).
+- **Finiteness does not remove the obstruction locally**, even if the finite map is flat. Here is an explicit verification using the previous cone.
+
+Write that cone as
+\[
+C=\{(av,bv):q(v)=0\}\subset\mathbf C_x^5\oplus\mathbf C_y^5,
+\qquad q(v)=\sum v_i^2.
+\]
+Choose a diagonal matrix \(M\) with distinct eigenvalues and change symplectic coordinates to
+\[
+Q=y-Mx,\qquad P=x.
+\]
+The projection \(C\to\mathbf A_Q^5\) is finite: its kernel \(\{y=Mx\}\) meets \(C\) only at the origin, since a nonzero intersection would give an isotropic eigenvector of \(M\), whereas its eigenvectors are the coordinate axes. Homogeneity then gives finiteness. The cone is Cohen–Macaulay, so this finite projection is also flat.
+
+Its smooth locus still has the same nonextendable Maslov class. Thus **finite flat Lagrangian covers of smooth affine varieties can fail extension**, both for \(\mu _2\) and for the constant band \(\underline{\mathbf C^\times}\).
+
+The missing step is global: compactifying this finite affine example need not produce a subvariety of \(T^*X\) finite over a smooth **projective** \(X\). I cannot currently justify that step or a theorem ruling it out, so I would leave the general projective finite case undecided rather than infer a negative answer from the local example.
+
+
+── USER  3   ·   2026-09-14 09:59 EDT ──
+
+In general microsheaves supported on Y live in the stack of sheaves twisted by *something*, right? What is that thing?
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 09:59 EDT ──
+
+I’ll check what replaces the gerbe at singular points, and distinguish it from the twist coming from the ambient symplectic manifold.
+
+
+── ASSISTANT   ·   2026-09-14 10:02 EDT ──
+
+**The general object is the Kashiwara–Schapira sheaf of categories \(\mu\mathrm{Sh}_Y\).** Its description as *twisted local systems* applies on the smooth locus; at singular points, additional categorical data appear.
+
+Once the ambient microlocal data are fixed,
+\[
+\text{microsheaves supported on }Y
+=\Gamma(Y,\mu\mathrm{Sh}_Y).
+\]
+In a conic cotangent chart, this stack is obtained by sheafifying microlocal Verdier quotients:
+\[
+\Omega\longmapsto
+\frac{\mathrm{Sh}_{\,Y\cup(T^*X\setminus\Omega)}(X)}
+     {\mathrm{Sh}_{\,T^*X\setminus\Omega}(X)}.
+\]
+For nonconic Lagrangians, one uses the corresponding contactification formulation. See [Côté–Kuo–Nadler–Shende, introduction and §3.1](https://arxiv.org/html/2406.16222v2).
+
+On \(U=Y_{\mathrm{reg}}\), the local category is equivalent to \(\operatorname{Mod}_k\). Consequently, its gluing is encoded by a map
+\[
+m_U:U\longrightarrow B\operatorname{Pic}(k),
+\qquad
+\mu\mathrm{Sh}_Y|_U\simeq\mathrm{Loc}^{m_U}_U.
+\]
+Here \(\operatorname{Pic}(k)\) means the space of invertible complexes of \(k\)-modules. For a field, this twisting records shifts and a locally constant \(k^\times\)-gerbe. In the complex setting, the canonical grading removes the shift ambiguity, leaving the familiar Maslov twisting induced from \(\mu _2\). The relation with the stable Gauss map is established in [Jin, *Microlocal sheaf categories and the \(J\)-homomorphism*](https://arxiv.org/abs/2004.14270).
+
+**At singularities, the local category need no longer be \(\operatorname{Mod}_k\).** Thus the full stack cannot generally be specified merely by extending \(m_U\), or by choosing a larger scalar band.
+
+For example, consider
+\[
+Y=\{xp=0\}\subset T^*\mathbf C.
+\]
+Near the crossing, its perverse microlocal category is the category of perverse sheaves on a disk with a possible singularity at the origin. An object involves nearby- and vanishing-cycle spaces
+\[
+\Psi\;\underset{v}{\stackrel{u}{\rightleftarrows}}\;\Phi,
+\]
+with the usual condition that \(1-vu\) be invertible. These maps and their extension data are essential. More geometrically, microsheaves on a nodal Lagrangian curve can be described using perverse sheaves on its normalization, glued at the nodes by **Fourier–Sato transforms**. This is the explicit construction in [Bezrukavnikov–Kapranov, Definition 1.4 and Proposition 2.7](https://www.numdam.org/item/10.5802/afst.1502.pdf).
+
+There is also a separate **ambient** twisting: Maslov data trivialize a classifying map to \(B^2\operatorname{Pic}(k)\). The cotangent polarization supplies such data. This makes the ambient microlocal stack available; it does not supply a gerbe extension on singular \(Y\). [Côté–Kuo–Nadler–Shende, Definition 3.1](https://arxiv.org/html/2406.16222v2#S3.SS1).
+
+So the stack \(\mu\mathrm{Sh}_Y\) exists across singularities even when the gerbe describing its smooth restriction does not extend. Also, for microsheaves the scalar band is **locally constant** \(\mathbf C^\times\): the \(\mathcal O^\times\)-neutralization discussed earlier forgets precisely the flat structure needed here.
+
+
+── USER  4   ·   2026-09-14 10:03 EDT ──
+
+Hmm. Could it be a twist of the category of perverse sheaves by something?
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 10:03 EDT ──
+
+I’ll check that more carefully—the comparison with perverse sheaves is subtler than the comparison with local systems.
+
+
+── ASSISTANT   ·   2026-09-14 10:05 EDT ──
+
+**If you mean a locally trivial twist of the intrinsic stack \(\mathrm{Perv}_Y\), generally no.** My previous argument about local systems did not establish this; there is a stronger obstruction involving supports.
+
+Consider the node
+\[
+Y=\{xp=0\}\subset T^*\mathbf C,\qquad U=Y\setminus\{0\}.
+\]
+
+- In \(\mathrm{Perv}(Y)\), the skyscraper sheaf \(\delta_0\) is nonzero but restricts to zero on \(U\).
+- In \(\mu\mathrm{Perv}_Y\), there is **no nonzero object supported only at the node**. Its local model is nearby/vanishing-cycle data
+  \[
+  \Psi\;\underset{v}{\stackrel{u}{\rightleftarrows}}\;\Phi.
+  \]
+  The restrictions to the two smooth branches have fibers \(\Psi\) and \(\Phi\). If both restrictions vanish, the entire object vanishes. See [Bezrukavnikov–Kapranov, Propositions 1.6 and 2.7](https://www.numdam.org/item/10.5802/afst.1502.pdf).
+
+Thus the restriction functor to \(U\) has a nonzero kernel for ordinary perverse sheaves, and zero kernel for perverse microsheaves. **A locally trivial twist of stacks over \(Y\) cannot change this local property.** This rules out twists by gerbes, and even locally trivial forms obtained using more general autoequivalences of \(\mathrm{Perv}_Y\).
+
+There is, however, a precise formulation close to your suggestion: **perverse-sheaf categories on local polarizations, glued by quantized contact transformations.** These local categories involve microsupport conditions and microlocal localization. The transition functors are integral transforms, with coherent composition isomorphisms. This is described in [Côté–Kuo–Nadler–Shende, introduction and Theorem 5.6](https://arxiv.org/html/2406.16222v2).
+
+For nodal Lagrangian curves this becomes especially concrete: take perverse sheaves on the normalization and impose **Fourier–Sato identifications between the branches at each node**. That is [Bezrukavnikov–Kapranov’s Definition 1.4](https://www.numdam.org/item/10.5802/afst.1502.pdf).
+
+So a description using perverse sheaves and Fourier-transform gluing does exist. The gluing changes the local behavior at singularities; it is more than a twisting of the ordinary perverse-sheaf stack on \(Y\).
+
+
+── USER  5   ·   2026-09-14 22:04 EDT ──
+
+Can you explain the Cote-Kuo-Nadler-Shende gluing in more detail?
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 22:05 EDT ──
+
+I’ll work through their gluing theorem, including the local categories, the kernels on overlaps, and the coherence data on triple overlaps.
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 22:06 EDT ──
+
+Their construction separates two pieces: a half-canonical twist in each cotangent chart, and integral-transform kernels that identify categories on overlaps. The key result is that Maslov data also supplies the composition isomorphisms, so these identifications satisfy descent.
+
+
+── ASSISTANT   ·   2026-09-14 22:08 EDT ──
+
+Yes. Their construction is **descent by integral-transform kernels**. The data have three levels:
+\[
+\boxed{\text{local categories }\mathcal C_i,\quad
+\text{transition kernels }K_{ji},\quad
+\text{composition isomorphisms }c_{kji}.}
+\]
+The kernels implement changes of polarization; Maslov data controls their normalization and coherence.
+
+I’ll describe the complex contact version. For a Lagrangian in a symplectic manifold, one uses local contactifications; a conic Lagrangian can instead be projectivized.
+
+Choose complex Darboux charts
+\[
+f_i:V_i\hookrightarrow \mathbf P(T^*M_i)
+\]
+covering a complex contact manifold \(V\). Here the \(M_i\) are smooth manifolds serving as local polarization bases. The local category is a microlocalization of sheaves on \(M_i\), equipped with its perverse \(t\)-structure. Sheafification is essential: objects need only admit sheaf representatives locally in cotangent space. This local theory predates the gluing theorem; see [Waschkies, §§5–7](https://www.numdam.org/item/10.24033/bsmf.2469.pdf).
+
+There is a normalization to keep track of. In the canonical complex convention, the local model is
+\[
+\mathcal C_i=
+f_i^*\bigl(\mu\mathrm{Sh}_{\mathbf P(T^*M_i)}^{\,\epsilon_i}\bigr),
+\qquad
+\epsilon_i=w_2(M_i).
+\]
+The twist is pulled back from the base. Over \(\mathbf C\), it is the flat twisting induced by the square-root gerbe of \(K_{M_i}\). It measures the difference between the chart’s cotangent polarization and the canonical complex Maslov data. Thus this is an **ambient chart twist**, defined independently of the chosen support. The comparison of these normalizations is explained in [CKNS, *Perverse Microsheaves*, Proposition 3.10 and §5](https://arxiv.org/pdf/2209.12998).
+
+On an overlap, the coordinate change is a contact transformation
+\[
+\chi_{ji}=f_jf_i^{-1}.
+\]
+Its quantization is a microkernel \(K_{ji}\), supported on its graph with the source covector sign reversed. It acts by convolution:
+\[
+T_{ji}(F)=K_{ji}\circ F.
+\]
+For ordinary sheaf representatives, this has the familiar form
+\[
+K_{ji}\circ F
+=
+Rp_{j!}\bigl(K_{ji}\otimes p_i^{-1}F\bigr),
+\]
+interpreted microlocally where the kernel is defined. This is why changing polarization can act by a Fourier transform rather than by an ordinary pullback. Quantized contact transformations give equivalences between the corresponding microlocal categories; see [Waschkies, §6.1](https://www.numdam.org/item/10.24033/bsmf.2469.pdf).
+
+The kernel has the source-to-target coefficient twist
+\[
+-\epsilon_i\boxplus\epsilon_j
+=\epsilon_i\boxplus\epsilon_j,
+\]
+where the equality uses \(2\epsilon_i=0\). Tensoring with an \(\epsilon_i\)-twisted input cancels the source twist and produces an \(\epsilon_j\)-twisted output.
+
+**The difficult part is choosing these equivalences coherently.** An arbitrary choice of simple kernel for each overlap does not supply compatible composition isomorphisms.
+
+CKNS construct a homotopy-coherent “Maslov-to-kernel” operation. A comparison \(h\) of Maslov data identifies the category supported on the transformation’s graph with local systems; the unit local system determines \(K(h)\). A homotopy between comparisons determines an isomorphism between kernels. Compatibility with concatenation gives
+\[
+K(h_2*h_1)\simeq K(h_2)\circ K(h_1).
+\]
+This is their [Theorem 3.17 and Corollary 3.18](https://arxiv.org/html/2406.16222v2#S3.SS4).
+
+The proof uses stabilization and contact isotopies. The underlying quantization theorem says that a homogeneous Hamiltonian isotopy has a uniquely normalized sheaf kernel starting from the constant sheaf on the diagonal. The normalization is over the **whole isotopy**, not merely its endpoint. This provides the mechanism for controlling compositions and families. See [Guillermou–Kashiwara–Schapira](https://arxiv.org/abs/1005.1517).
+
+Consequently, on triple overlaps CKNS obtain
+\[
+c_{kji}:K_{kj}\circ K_{ji}\xrightarrow{\sim}K_{ki}.
+\]
+On quadruple overlaps, these satisfy
+\[
+c_{\ell ki}\circ(1*c_{kji})
+=
+c_{\ell ji}\circ(c_{\ell kj}*1),
+\]
+with the convolution associator understood. Their [Theorem 5.6](https://arxiv.org/html/2406.16222v2#S5) identifies the resulting glued stack with their canonical microlocal stack. The canonical perverse \(t\)-structures are compatible, so the perverse hearts glue too.
+
+Here is what that descent means for an individual object. It consists of local objects \(F_i\in\mathcal C_i\) and identifications
+\[
+g_{ji}:K_{ji}\circ F_i\xrightarrow{\sim}F_j,
+\]
+satisfying
+\[
+g_{kj}\circ(1*g_{ji})
+=
+g_{ki}\circ(c_{kji}*1).
+\]
+Both sides take \(K_{kj}\circ K_{ji}\circ F_i\) to \(F_k\). This is the categorical replacement for the usual transition-function equation.
+
+To impose support on your \(Y\), restrict each \(\mathcal C_i\) to objects supported on its local image \(Y_i\). Since \(\chi_{ji}(Y_i)=Y_j\), the same kernels and coherence maps restrict to these subcategories. **Nothing in this step requires tangent spaces to \(Y\) at its singular points.**
+
+On smooth support, local simple generators identify these categories with vector spaces, and the remaining transition data reduce to lines and scalar coherence—the Maslov gerbe. At singular support, the local categories retain nearby-cycle, vanishing-cycle, and extension data. For a nodal curve, changing between its two branch polarizations gives the Fourier–Sato gluing of [Bezrukavnikov–Kapranov, Definition 1.4](https://www.numdam.org/item/10.5802/afst.1502.pdf).
+
+
+── USER  6   ·   2026-09-14 22:14 EDT ──
+
+OK, but what's K_{ij}
+
+
+── ASSISTANT UPDATE   ·   2026-09-14 22:14 EDT ──
+
+I’ll check the precise definition of \(K_{ij}\), including what selects it among the kernels supported on the graph.
+
+
+── ASSISTANT   ·   2026-09-14 22:16 EDT ──
+
+**\(K_{ij}\) is a simple sheaf quantizing the graph of the change of contact coordinates.** Here is what that means concretely.
+
+Write \(\chi_{ij}\) for the change from chart \(j\) to chart \(i\), with bases \(M_j,M_i\). Its homogeneous symplectic lift determines a smooth Lagrangian
+\[
+\Lambda_{ij}
+=
+\left\{
+(x_i,x_j;\xi_i,-\xi_j):
+(x_i,\xi_i)=\widetilde\chi_{ij}(x_j,\xi_j)
+\right\}
+\subset T^*(M_i\times M_j).
+\]
+Locally, after trivializing the coefficient twists, \(K_{ij}\) is represented by a constructible complex **on \(M_i\times M_j\)** whose microsupport near this graph is \(\Lambda_{ij}\), and whose microlocal stalk along it is one-dimensional. Only its microlocalization matters. Such an object is called *simple along \(\Lambda_{ij}\)*. [Waschkies, §4](https://www.numdam.org/item/10.24033/bsmf.2469.pdf).
+
+There is an explicit local model. Suppose
+\[
+\Lambda_{ij}=T^*_S(M_i\times M_j)
+\]
+on the neighborhood under consideration, where \(S\) is a smooth complex submanifold of dimension \(d\). If \(\dim_{\mathbb C}M_i=\dim_{\mathbb C}M_j=n\), then locally the CKNS-normalized kernel is
+\[
+\boxed{K_{ij}\simeq \mathbb C_S[d-n],}
+\]
+with \(\mathbb C_S\) extended by zero. Thus:
+
+- For the identity transformation, \(S=\Delta\), and \(K_{ii}=\mathbb C_\Delta\).
+- For a transformation described by a smooth incidence hypersurface \(H\subset M_i\times M_j\), \(K_{ij}=\mathbb C_H[n-1]\).
+
+The shift follows from CKNS’s normalization that \(K_{ij}[n]\) is Verdier self-dual: \(\mathbb C_S[d]\) is self-dual. General transformations can locally be factored into ones admitting such hypersurface descriptions, and their kernels composed by convolution. [Waschkies, proof of Theorem 4.1.2](https://www.numdam.org/item/10.24033/bsmf.2469.pdf); [CKNS, Lemma 5.4](https://arxiv.org/html/2406.16222v2#S5).
+
+**What selects the particular simple sheaf?** Microsupport and rank alone leave shifts and rank-one local systems undetermined. CKNS’s complex Maslov data provide an equivalence
+\[
+\operatorname{Loc}(\Lambda_{ij})
+\simeq
+\mu\operatorname{Sh}^{\,w_2(M_i\times M_j)}_{\Lambda_{ij}},
+\]
+and \(K_{ij}\) is the image of the **trivial rank-one local system**, in the normalization above. Their construction also supplies the coherent composition identifications. [CKNS, Theorem 3.17 and Example 5.3](https://arxiv.org/html/2406.16222v2).
+
+These kernels depend on the **ambient chart changes**. The singular Lagrangian \(Y\) enters when one restricts the resulting transforms to objects microsupported on \(Y\).
+
+
+── USER  7   ·   2026-09-16 10:03 EDT ──
+
+Did I misunderstand? CKNS seems not to allow singular objects.
+
+
+── ASSISTANT UPDATE   ·   2026-09-16 10:03 EDT ──
+
+I’ll check exactly where CKNS require smoothness, and whether it applies to the support or the ambient space.
+
+
+── ASSISTANT   ·   2026-09-16 10:04 EDT ──
+
+**CKNS allow singular Lagrangian supports. Their identification with twisted local systems, however, requires a smooth Lagrangian.** I should have distinguished those statements more clearly.
+
+In *Perverse Microsheaves*, there are explicit references to singular supports:
+
+- Definition 5.2 starts with a **singular complex Legendrian** \(\Lambda\subset\mathbb P^*M\); Theorem 5.3 describes the corresponding microlocal category.
+- Definition 6.12 explicitly includes “objects supported in some fixed (singular) Lagrangian,” immediately before the theorem constructing the perverse \(t\)-structure. [CKNS, pp. 22 and 31](https://arxiv.org/pdf/2209.12998).
+
+The smoothness assumptions enter in different places:
+
+1. **The ambient contact manifold is smooth.** Darboux charts and their transition contactomorphisms are defined there.
+2. **The graph of each transition is smooth.** This allows the simple kernel \(K_{ij}\) to be constructed.
+3. **The support of an object being transformed may be singular.** Convolution with \(K_{ij}\) transports that support by the contactomorphism. The smoothness of the graph imposes no smoothness condition on the support. [CKNS, §3 and Theorem 5.6](https://arxiv.org/html/2406.16222v2).
+
+Thus, for an allowed singular support \(Y\), one has a sheaf of categories \(\mu\mathrm{Sh}_Y\). On \(U=Y_{\mathrm{reg}}\), it becomes twisted local systems:
+\[
+\mu\mathrm{Sh}_Y|_U\simeq \operatorname{Loc}^{\,m_U}_U.
+\]
+The left side exists across singularities; this **does not assert that the twisting gerbe \(m_U\) extends**, or that the category remains twisted local systems there.
+
+There is also a separate qualification to my earlier answers: your original \(Y\subset T^*X\), finite over \(X\), need not be conic. Applying the contact/conic theory to that situation requires specifying an additional contactification or quantization framework. My discussion of CKNS gluing did not, by itself, justify that step.

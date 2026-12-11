@@ -1,0 +1,246 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+
+\title{Linking duality does not annihilate the microlocal square}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We test a specific proposed implication: that a self-dual
+characteristic-two microlocal object, a compatible self-dual first
+ramified extension, and perfect Verdier/Poincare linking duality
+force the sign class to vanish on integral two-cycles.
+This implication is false, even on a compact projective surface
+and when the sign class is the reduction of an integral algebraic
+$(1,1)$ class.  The example is in an explicitly specified twisted
+sheaf category.  It is \emph{not} an ambient free-stalk periodic
+lattice sheaf, not a harmonic-building example, and not a
+counterexample to spectral ramification parity.
+
+\section{The compact projective example}
+
+Put
+\[
+ O=\Z_2[\sqrt3],\qquad \varpi=1+\sqrt3,\qquad
+ F=\operatorname{Frac}(O),\qquad k=O/(\varpi)=\F_2.
+\]
+Then $\varpi^2=2\varpi+2$, so $v_O(2)=2$.  Write
+$A_j=O/(\varpi^j)$.  In particular $A_2=O/(2)$ has
+characteristic two, whereas
+\begin{equation}\label{eq:sign}
+ -1=1+\varpi^2\quad\text{in }A_3.
+\end{equation}
+
+Let $E$ be a complex elliptic curve and set
+\[
+ S=E\times\mathbf P^1.
+\]
+Choose generators $a,b\in H^1(E;k)$ with
+$\langle ab,[E]\rangle=1$, and denote their pullbacks to
+$S$ by the same letters.  Put
+\[
+ \alpha=ab\in H^2(S;k),\qquad
+ c=\operatorname{pr}_{\mathbf P^1}^*[\mathrm{point}]
+       \in H^2(S;k).
+\]
+The class $\alpha$ is the reduction of
+$c_1(\operatorname{pr}_E^*\mathcal O_E(p))$ for a point $p\in E$.
+It is therefore integral and of Hodge type $(1,1)$, but
+\begin{equation}\label{eq:odd}
+ \langle\alpha,[E\times\{\mathrm{point}\}]\rangle=1.
+\end{equation}
+
+Fix a good cover and a Cech cocycle $a_{ijk}$ representing
+$\alpha$.  Work with sheaves of modules over the \emph{constant}
+ring $O$ with transition maps satisfying
+\[
+ g_{ij}g_{jk}=(-1)^{a_{ijk}}g_{ik}.
+\]
+Denote this sign-twisted category by $\mathscr A_\alpha$ and
+take Ext in its derived category.  Because $-1=1$ on $k$ and
+$A_2$, identity transitions define global objects
+$M=k$ and $E_2=A_2$.  There is a distinguished extension
+\begin{equation}\label{eq:extension}
+ 0\longrightarrow M\xrightarrow{\;\varpi\;}E_2
+       \xrightarrow{\;\mathrm{red}\;}M\longrightarrow0,
+ \qquad\epsilon\in\Ext^1(M,M).
+\end{equation}
+This is the coefficient-compatible first extension, not an
+extension chosen by twisting with an additional local system.
+
+\section{Perfect self-duality of both layers}
+
+For finite-length $O$-modules the linking duality is
+\[
+ D_{\mathrm{link}}(N)=\Hom_O(N,F/O)
+       \simeq\RHom_O(N,O)[1].
+\]
+It is exact and exchanges the sign twist with its inverse,
+which is the same sign twist.  On an oriented real $d$-manifold,
+this is Verdier duality on locally constant finite-length
+objects, normalized by the shift $1-d$.
+
+\begin{proposition}\label{prop:self-dual}
+The objects $M$ and $E_2$ have global perfect symmetric
+linking pairings.  Under these pairings the two arrows in
+\eqref{eq:extension} are adjoint.  Thus the distinguished
+extension is self-dual.
+\end{proposition}
+\begin{proof}
+For $j=1,2$, use
+\begin{equation}\label{eq:pairings}
+ b_j:A_j\times A_j\longrightarrow F/O,
+ \qquad b_j(\bar x,\bar y)=\frac{xy}{\varpi^j}\bmod O.
+\end{equation}
+Changing either lift changes this value by an element of $O$.
+The pairing is perfect: its adjoint identifies $A_j$ with
+the $\varpi^j$-torsion in $F/O$.  It is symmetric.
+It glues globally, since the two sign twists cancel in the
+pairing and the chosen transitions on $A_j$ are identities.
+Finally
+\[
+ b_2(\varpi u,x)=b_1(u,x\bmod\varpi).
+\]
+This says precisely that inclusion and reduction in
+\eqref{eq:extension} are adjoint.
+\end{proof}
+
+These pairings are also compatible with coefficient conjugation
+$\sigma(\sqrt3)=-\sqrt3$.  Indeed $\sigma$ acts as the identity
+on $A_1,A_2$, and
+\[
+ \sigma(\varpi^{-j})-\varpi^{-j}\in O\qquad(j=1,2).
+\]
+Thus retaining this symmetry of the first two ramified layers
+does not change the example.  We do not assert a stronger
+quadratic or alternating refinement of the displayed linking
+pairings.
+
+\section{The nonzero square and the global linking pairing}
+
+The local derived endomorphism complex of $M$ has $k$ in
+degrees zero and one.  The global extension $\epsilon$ lifts
+the local degree-one generator, so the two-row local-to-global
+Ext spectral sequence degenerates.  The square calculation
+of \cite[Sections 2--3]{Square} gives
+\begin{equation}\label{eq:square}
+ \epsilon^2=\iota(\alpha),\qquad
+ \iota:H^2(S;k)\hookrightarrow\Ext^2(M,M).
+\end{equation}
+One can see its obstruction cocycle directly: a third layer
+would locally be $A_3$, whose comparisons reducing to the
+identity on both adjacent $A_2$ layers have the form
+$1+\varpi^2c_{ij}$.  Equation \eqref{eq:sign} makes their
+descent equation $\delta c=a$.  This is the Cech representative
+of the Yoneda square, not merely a numerical analogy.
+Equation \eqref{eq:odd} shows that its free-cycle value is
+nonzero despite Proposition~\ref{prop:self-dual}.
+
+For clarity, the entire Ext algebra and its perfect global
+pairing can be exhibited.  On $E$, the calculation is
+\[
+ \Ext^*(M,M)
+ =k[a,b,\epsilon]/(a^2,b^2,\epsilon^2-ab),
+ \qquad |a|=|b|=|\epsilon|=1;
+\]
+see the quantum-torus computation in \cite[Section 6]{Square}.
+The degree dimensions are $1,3,3,1$.  On $E\times\mathbf P^1$
+the twist is pulled back from $E$, and the free cohomology of
+$\mathbf P^1$ supplies the extra generator $c$ in degree two.
+The product formula therefore gives
+\begin{equation}\label{eq:algebra}
+ \Ext^*_{\mathscr A_\alpha}(M,M)
+ =k[a,b,c,\epsilon]/(a^2,b^2,c^2,\epsilon^2-ab),
+ \qquad |c|=2.
+\end{equation}
+Here the polynomial notation is appropriate because the
+coefficient field has characteristic two.  In particular,
+\begin{equation}\label{eq:cube}
+ \epsilon^3=ab\epsilon\ne0,\qquad
+ \epsilon^3c=ab\epsilon c\ne0.
+\end{equation}
+
+The orientation of $S$ and the local DVR extension generator
+identify the top Ext group with $k$.  Let
+\[
+ \Theta:\Ext^5(M,M)\longrightarrow k,
+ \qquad\Theta(ab\epsilon c)=1.
+\]
+Composition followed by $\Theta$ gives perfect pairings
+\begin{equation}\label{eq:global-pairing}
+ \Ext^i(M,M)\times\Ext^{5-i}(M,M)\longrightarrow k.
+\end{equation}
+For example, on $E$ the bases
+$(a,b,\epsilon)$ and $(ab,a\epsilon,b\epsilon)$ have
+pairing matrix
+\[
+ \begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},
+\]
+and the additional factor $k[c]/(c^2)$ is itself a perfect
+degree-two Poincare algebra.  This proves perfection of
+\eqref{eq:global-pairing} in every degree.
+
+The extra degree in \eqref{eq:global-pairing} is essential.
+For finite-length coefficients,
+$\RHom_O(k,O)=k[-1]$.  Ordinary Poincare duality on the
+real four-manifold $S$, combined with this local torsion
+duality, consequently pairs Ext degrees summing to five.
+Equivalently, local perfect-complex trace duality for
+$\RHom_O(M,M)$ and global Verdier duality give its
+$O$-linear dual as its shift by four; passing from
+$O$-duality of finite-length cohomology to $k$-duality adds
+one more degree.  The top residue normalization is unique
+since $k^\times=\{1\}$ and agrees with $\Theta$.
+This linking normalization is not the ordinary
+$O$-valued supertrace on cohomology.
+
+In particular the natural top pairing satisfies
+\[
+ \Theta(\epsilon^3c)=1.
+\]
+On the integral surface $E\times\{\mathrm{point}\}$ the
+corresponding degree-three residue trace is already
+$\Theta_E(\epsilon^3)=1$.  A degree-one alternating cup-product
+argument is inapplicable: $\epsilon$ is the local-DVR Ext
+generator, not a class in ordinary $H^1(S;k)$.
+
+\section{The precise limitation}
+
+The example simultaneously has a compact projective base, an
+integral algebraic sign class, a globally defined rank-one
+characteristic-two object, a distinguished first ramified
+extension, compatible perfect self-dual linking forms, and
+perfect global Poincare/linking pairings.  Its square still
+has value one on an integral two-cycle.
+
+Thus these duality properties by themselves do not provide
+the missing vanishing theorem for the canonical extension
+of an actual harmonic lattice sheaf.  This statement leaves
+open additional consequences of its ambient free-stalk
+realization, its unlocalized continuation geometry, or the
+representation and harmonic map.  No ambient sheaf $P$ with
+the required clean spectral microsupport is constructed here,
+and $\alpha$ is not claimed to be the ramification class of
+an embedded spectral cover in this example.
+
+\begin{thebibliography}{9}
+\bibitem{Square}
+Companion note, \emph{A ramified Yoneda square and numerical
+ramification parity},
+\path{ramified_yoneda_square_parity.tex}.
+\end{thebibliography}
+\end{document}

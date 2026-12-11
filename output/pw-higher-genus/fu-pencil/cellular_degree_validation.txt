@@ -1,0 +1,71 @@
+Fu elliptic quotient: integral lattice and degree certificate
+=============================================================
+
+Run with Python's standard library only:
+    python3 cellular_degree.py
+
+This calculation assumes the previously established result that the full
+finite-orbit part of H^1(X,Q) for Fu's degree-81 cover has dimension two and
+is a Hodge substructure. The calculation independently determines its
+saturated integral lattice and polarization; it does not assume a Shapiro
+normalization factor.
+
+Let e=ell z:H -> Z[zeta], and write e=s+zeta t. Both s and t are integral
+cohomology classes. The trace classes are
+    beta=Tr(e)=2s-t,
+    beta'=Tr(zeta e)=-s-t.
+They generate an INDEX-THREE sublattice of Zs+Zt.
+
+The cover is represented by the 81 left cosets K\G. Choose representatives
+zeta^c A_1^r1 A_2^r2 A_3^r3, with c,r_i in Z/3. Right multiplication by a_i
+adds 1 to r_i; right multiplication by b_i adds r_i to c. Thus the cover has
+81 vertices, 6*81 oriented positive edges, and 81 lifts of the surface
+relator [a1,b1][a2,b2][a3,b3]. Its genus is 163.
+
+On the positive g-edge starting at (c,r), the cochain e has value
+    zeta^c * z(g)_{-r}.
+For a negative edge its value is minus the value on the corresponding
+positive edge with reversed orientation. Integrating around any lift of the
+surface relator gives zero; the script checks all 81 faces.
+
+On a face with consecutive edge periods (ds_j,dt_j) and prefix sums (S_j,T_j),
+the integral of s wedge t is
+    (1/2) sum_j (S_j dt_j - T_j ds_j).
+This is the signed area formula obtained by triangulating the polygon from
+its initial vertex. Summing over all 81 faces gives
+    <s,t> = -24.
+The same independent sum applied to beta,beta' gives
+    <beta,beta'> = 72 = -3<s,t>.
+Orientation reversal changes both signs and leaves the map degree unchanged.
+
+SATURATION
+
+For h0=[a1,a2] and c0=[a1,b1], direct integration on the cover gives
+    e(h0)=zeta,
+    e(c0 h0 c0^{-1})=zeta^2.
+Both words are loops at the chosen base vertex. Their coordinate columns in
+the basis 1,zeta are (0,1) and (-1,-1), with determinant 1. Therefore e(H)
+is ALL of Z[zeta], and the joint period map (s,t):H_1(X,Z)->Z^2 is surjective.
+Consequently Zs+Zt is saturated in H^1(X,Z). Since the rational fixed part
+has rank two, this is its full integral lattice. This avoids the erroneous
+factor of three that would result from treating beta,beta' as a primitive
+basis.
+
+DEGREE
+
+The eigendifferential e or its conjugate is holomorphic, and its full period
+lattice is Z[zeta]. Integration gives the optimal elliptic quotient map
+X -> C/Z[zeta], with connected Jacobian kernel. Its degree is the absolute
+value of the cup product of the saturated integral basis:
+    deg(X -> E0)=24.
+This agrees with the separate twisted-cohomology computation
+    integral_X e wedge conjugate(e)=24(zeta-zeta^2).
+
+Let Y=X/<zeta I> (genus 55). Translating the elliptic map makes it equivariant
+for the order-three automorphism of E0. The descended pencil
+    psi:Y -> E0/<zeta> = P^1
+has degree 24. Since X->Y is etale, each of the three fibers above the branch
+values of E0->P^1 is 3D_i, and
+    deg(D_i)=8.
+This statement concerns effective divisors with multiplicities; their
+reducedness is not asserted.

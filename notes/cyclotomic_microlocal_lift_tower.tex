@@ -1,0 +1,327 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\red}{\operatorname{red}_2}
+
+\title{A cyclotomic microlocal lift tower and the exact finite parity test}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+In every rank, a totally ramified cyclotomic coefficient extension
+gives an actual tower of free-stalk ambient sheaves whose microstalks
+have lengths $1,\ldots,e$, where $e$ is the ramification degree.
+These lengths still annihilate two.  The next length, $e+1$, is the
+first that retains the sign $-1$.
+For a sufficiently large explicitly specified $e$, existence of
+a microlocal line of that next length is \emph{equivalent} to
+ramification being even modulo integral torsion.
+The tower does not construct that last layer.  In particular this
+is not a proof of the general mixed-characteristic $(0,2)$ theorem.
+
+\section{The cyclotomic coefficient rings}
+
+Fix $N\geq1$ and put
+\[
+ e=2^N,\qquad \zeta=\zeta_{2^{N+1}},\qquad
+ K=\Q_2(\zeta),\qquad O=\Z_2[\zeta],\qquad
+ \lambda=\zeta-1.
+\]
+The polynomial
+\[
+ f(x)=(1+x)^e+1
+\]
+is Eisenstein at two: its constant coefficient is two, and all
+intermediate binomial coefficients are even.
+Consequently $O$ is a discrete valuation ring with uniformizer
+$\lambda$, residue field $k=\F_2$, and $v_O(2)=e$.
+Write
+\[
+ A_0=O/(2)=O/(\lambda^e),\qquad
+ A_+=O/(\lambda^{e+1}),\qquad
+ B_0=A_0^\times,\quad B_+=A_+^\times.
+\]
+The quotients by $(2)$ and $(\lambda^e)$ are canonically the same
+quotient, since these ideals agree.  Two is nonzero in $A_+$, and
+the image of $\zeta$ in $B_+$ has exact order $2^{N+1}$.
+In particular
+\begin{equation}\label{eq:roots}
+ -1\ne1\text{ in }B_+,\qquad -1=\zeta^{2^N}.
+\end{equation}
+There is an exact sequence of finite abelian groups
+\begin{equation}\label{eq:units}
+ 1\longrightarrow\{\pm1\}\longrightarrow B_+
+       \longrightarrow B_0\longrightarrow1.
+\end{equation}
+Indeed units lift through a nilpotent ideal, and the kernel is
+$1+\lambda^e k$, which has two elements.  Its nonidentity element
+is $-1$, because $(2)=(\lambda^e)$.
+All these groups will be used as \emph{constant} sheaves.
+
+\section{An actual ambient tower in every rank}
+
+Let $P$ be a sheaf of $O$-modules with free rank-$r$ stalks, supplied
+with its coefficient-semilinear action of
+$G=\operatorname{Gal}(K/\Q_2)$.
+The refined harmonic lattice sheaf $P_K$ is an example:
+coefficient conjugation fixes the original $\Q_2$-local system,
+preserves its extended norms, and respects the scalar-two
+time-period identification.
+Suppose that on a chosen smooth microlocal component its
+normalized local object is $k$.
+
+Order the conjugates of $\lambda$ as
+$\lambda_1=\lambda,\lambda_2,\ldots,\lambda_e$, and set
+\[
+ q_j(x)=\prod_{i=1}^j(x-\lambda_i),\qquad
+ D_j=O[x]/(q_j(x))\quad(1\leq j\leq e).
+\]
+These are $(O,O)$-bimodules: the left action is the coefficient
+action and the right action sends $\lambda$ to $x$.
+The latter is defined because $q_j$ divides $f$.
+Define actual sheaves
+\begin{equation}\label{eq:tower}
+ F_j=D_j\otimes_{O,\mathrm{right}}P.
+\end{equation}
+The ordering is a choice; the construction makes no claim to be
+invariant under permutations of that ordering.
+
+\begin{theorem}\label{thm:tower}
+The bimodule $D_j$ is finite free of rank $j$ on both sides.
+There are objectwise exact sequences
+\begin{equation}\label{eq:sequences}
+ 0\longrightarrow P\longrightarrow F_{j+1}
+       \longrightarrow F_j\longrightarrow0
+       \qquad(1\leq j<e),
+\end{equation}
+after identifying conjugate copies of $P$ using the given
+semilinear action.  Also
+\[
+ F_1=P,\qquad
+ F_e=O\otimes_{\Z_2}\operatorname{Res}_{\Z_2}P.
+\]
+The stalks of $F_j$ are free $O$-modules of rank $jr$.
+On the chosen smooth microlocal component one has, locally,
+\begin{equation}\label{eq:micro}
+ \mu F_j\simeq O/(q_j(0))\simeq O/(\lambda^j)
+\end{equation}
+in the same normalized degree as $\mu P$.
+Thus the tower exists through folds and other caustics whenever
+the clean smooth-microsupport statement for $P$ holds there.
+\end{theorem}
+
+\begin{proof}
+Left freeness follows from the monic polynomial $q_j$.
+The underlying $\Z_2$-module has rank $ej$.
+Right multiplication by $\lambda$ is multiplication by $x$,
+which has nonzero determinant $(-1)^j q_j(0)$ on the left free
+module.  It is therefore injective.  A nonzero right scalar is
+a unit times a power of $\lambda$, so the right module is
+torsion-free.  It is finitely generated over the right $O$,
+because it is already finite over the common copy of $\Z_2$.
+The structure theorem over a discrete valuation ring makes it
+free; comparison of $\Z_2$-ranks gives right rank $j$.
+
+The quotient map $D_{j+1}\to D_j$ has kernel generated by
+$q_j(x)$.  This kernel is left free of rank one and has right
+$\lambda$-action equal to $\lambda_{j+1}$, because
+$(x-\lambda_{j+1})q_j(x)=0$.
+If $\sigma(\lambda)=\lambda_{j+1}$, it is the bimodule
+$O_\sigma$ with right action $a\cdot b=a\sigma(b)$.
+Tensoring the kernel with $P$ identifies it with $P$ by
+\[
+ O_\sigma\otimes_O P\longrightarrow P,
+       \qquad a\otimes p\longmapsto aT_\sigma(p),
+\]
+where $T_\sigma$ is the given semilinear automorphism.
+All bimodules in this exact sequence are right free, so
+tensoring gives \eqref{eq:sequences}.
+The statements for $F_1$ and $F_e$ follow respectively from
+$q_1=x-\lambda$ and $q_e=f$.
+The stalk-rank assertion follows by tensoring a free stalk of $P$.
+
+Finite free coefficient operations commute with the local Morse
+complexes defining microlocalization.
+The microstalk of \eqref{eq:tower} is consequently
+\[
+ D_j\otimes_{O,\mathrm{right}}k
+       =D_j/xD_j=O/(q_j(0)).
+\]
+Every conjugate $\lambda_i$ is a uniformizer, so $v_O(q_j(0))=j$.
+This proves \eqref{eq:micro}.
+Alternatively \eqref{eq:sequences} shows that no additional
+microsupport can be created.  Thus the computation does not
+rely on remaining away from the spectral ramification locus.
+\end{proof}
+
+For the actual harmonic sheaf, use normalized time
+$T\in\R/e\Z$ and scalar-two descent.  In an original norm basis
+the extended weights are $e a_i$, and the individual jumps
+are at $T=e a_i+m$, $m\in\Z$.
+The resulting $e$ translated microlocal components are each
+isomorphic to the original spectral surface; no even-degree
+cover of that surface is used in Theorem~\ref{thm:tower}.
+
+There is also an explicit underlying-$\Z_2$ description.
+Write $P^{(i)}$ for the original lattice sheaf evaluated at
+time $T/e-i/e$.
+The Eisenstein basis $1,\lambda,\ldots,\lambda^{e-1}$ gives
+\begin{equation}\label{eq:translated}
+ \operatorname{Res}_{\Z_2}P_K
+       \simeq\bigoplus_{i=0}^{e-1} P^{(i)}.
+\end{equation}
+In fact, in every original norm basis,
+\[
+ \nu_K\left(\sum_{i=0}^{e-1}\lambda^i v_i\right)
+       =\min_i\{i+e\nu(v_i)\}.
+\]
+Within a fixed basis coordinate the summands have distinct
+valuation residues modulo $e$, so they cannot cancel; then
+take the minimum over the basis coordinates.
+The strict lattice inequalities give \eqref{eq:translated}.
+This also shows directly that induction at the top of the
+tower is a sum of extended-coefficient translates of the
+original sheaf.
+
+\section{The finite-ring test detects precisely evenness modulo torsion}
+
+Let $S$ now be a compact smooth manifold, and let
+$c\in H^2(S;\Z)$ with $\alpha=\red c$.
+Choose $N\geq1$ such that $2^N$ annihilates the two-primary
+torsion in $H_1(S;\Z)$, and use the preceding coefficient rings.
+For a good cover, represent $\alpha$ by $a_{ijk}\in\F_2$.
+An $\alpha$-twisted rank-one $A_+$-local system means locally
+free rank-one constant-coefficient modules with transition
+units satisfying
+\begin{equation}\label{eq:sign-descent}
+ g_{ij}g_{jk}=(-1)^{a_{ijk}}g_{ik}.
+\end{equation}
+
+\begin{theorem}\label{thm:finite}
+The following conditions are equivalent:
+\begin{enumerate}
+ \item The image of $c$ in $H^2(S;\Z)/\tors$ is divisible by two.
+ \item The image of $\alpha$ in $H^2(S;B_+)$ under
+       $1\mapsto-1$ is zero.
+ \item There is an $\alpha$-twisted rank-one $A_+$-local system.
+ \item Some rank-one $A_0$-local system admits an
+       $\alpha$-twisted lift to a rank-one $A_+$-local system.
+\end{enumerate}
+The untwisted, identity-glued $A_0$ object is always available.
+Requiring that particular object, with its fixed identification,
+to lift is instead equivalent to $\alpha=0$ in $H^2(S;k)$.
+\end{theorem}
+
+\begin{proof}
+Use the natural universal-coefficient sequences
+\[
+ 0\longrightarrow\Ext^1_\Z(H_1(S;\Z),C)
+   \longrightarrow H^2(S;C)
+   \longrightarrow\Hom(H_2(S;\Z),C)\longrightarrow0
+\]
+for the abelian coefficient groups $C=k$ and $C=B_+$.
+We write multiplicative coefficient groups additively only
+inside this displayed sequence.
+The inclusion $k\to B_+$ is injective by \eqref{eq:roots}.
+Thus if the image of $\alpha$ vanishes, its evaluations on
+all integral two-cycles vanish.
+Since $\alpha$ is the reduction of $c$, this says that all
+integral pairings of $c$ are even, equivalently condition (1).
+
+Conversely assume (1).  Then $\alpha$ evaluates trivially on
+$H_2(S;\Z)$, including its torsion subgroup, so it comes from
+$\Ext^1_\Z(H_1(S;\Z),k)$.
+The map from this Ext group to the corresponding group with
+coefficients $B_+$ is zero.
+Indeed free summands of $H_1$ contribute no Ext, and odd-order
+summands contribute no Ext with coefficients $k$.
+For a cyclic summand of order $2^a$, where $a\leq N$, the map
+sends the nonzero class to $-1$ modulo $(B_+)^{2^a}$.
+This is zero because
+\[
+ -1=\left(\zeta^{2^{N-a}}\right)^{2^a}.
+\]
+Naturality of the universal-coefficient sequence proves (2).
+
+Equation \eqref{eq:sign-descent} says exactly that the sign
+cocycle becomes a coboundary with coefficients in $B_+$.
+This proves (2)$\Leftrightarrow$(3).
+Reducing any such object modulo $(2)$ gives an ordinary
+rank-one $A_0$-local system, since $-1=1$ in $A_0$;
+this proves (3)$\Leftrightarrow$(4).
+Equivalently, the long exact sequence of \eqref{eq:units}
+says that $\alpha$ must be the connecting class of some
+$B_0$-local system.
+
+If that reduced local system is specified to be the identity
+object, its lifted transition functions must lie in the
+kernel $\{\pm1\}$ after using the specified trivialization.
+Equation \eqref{eq:sign-descent} can then hold exactly when
+$\alpha$ itself is a coboundary in $k$.
+\end{proof}
+
+\begin{remark}[The global geometric input is still missing]
+For a smooth full spectral surface, the microlocal sign class
+is $\alpha=\red[R]$.
+In coefficient-compatible sign charts the actual $\mu F_e$
+of Theorem~\ref{thm:tower} is the identity-glued object
+$A_0$: restriction to $\Z_2$ gives the unique simple object
+$k$, and finite free induction gives $O\otimes_{\Z_2}k=A_0$.
+Thus Theorem~\ref{thm:finite} identifies the precise final
+problem: allow a rank-one $A_0$-local-system twist of that
+already constructed object, and lift it one further step.
+The twist is essential to remove the torsion ambiguity.
+The theorem does not produce either the twist or the lift.
+It also makes no assertion that an arbitrary microlocal twist
+extends to an ambient twist of $F_e$.
+\end{remark}
+
+\section{Why coefficient induction stops before the needed step}
+
+\begin{proposition}\label{prop:stop}
+No additive $\Z_2$-linear functor on the local coefficient
+category can send $k$ to $A_+$ concentrated in one degree.
+In particular such an additive coefficient operation commuting with
+microlocalization cannot, on its own, extend the preceding
+tower to a microstalk $O/(\lambda^{e+1})$.
+\end{proposition}
+\begin{proof}
+One has $2\operatorname{id}_k=0$.
+Additivity and $\Z_2$-linearity preserve this equation.
+But $2\operatorname{id}_{A_+}\ne0$, since $v_O(2)=e<e+1$.
+This contradiction also applies to functors between the
+corresponding derived coefficient categories.
+\end{proof}
+
+For $j\leq e$, the modules in \eqref{eq:micro} do annihilate
+two, so the actual tower does not contradict this obstruction.
+Allowing larger ramification gives longer towers over
+\emph{different} coefficient rings, not a compatible lift
+over one fixed ring past the first sign-sensitive layer.
+The cyclotomic fields here are not the field $\Q_2(\sqrt3)$
+used in the separate absolute Hilbert-symbol refinement.
+No graded determinant refinement over these new fields
+is asserted or used.
+New ambient extension data, or a genuinely global geometric
+argument about the harmonic sheaf, is still required.
+The finite Fano lattice example in
+\path{ramified_descent_self_extension.tex} shows why freeness
+of the ambient stalks and Galois descent cannot themselves
+supply a universal ambient next-layer construction.
+
+\end{document}

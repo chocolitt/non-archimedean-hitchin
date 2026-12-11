@@ -1,0 +1,396 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\HH}{\mathcal H}
+\title{Finite trace bounds for multicylinder Hitchin fibers}
+\date{}
+\begin{document}\raggedbottom\maketitle
+Let $X$ be a closed genus-$g$ Riemann surface, $g\ge2$, and let
+$h:Y=M_B(X,\mathrm{SL}_2)^{\rm an}_{\mathbf C_p}\to H^0(X,K_X^2)$
+be the harmonic Hopf map. Write $|b|=\exp(-v(b))$, $v(p)=1$.
+Let $q$ be a nonzero Jenkins--Strebel differential for the vertical
+foliation. List its distinct cylinder core classes as $C_1,\ldots,C_k$
+and put $\lambda_q=\sum_j w_j C_j$, with $w_j>0$ in the transverse
+metric. Write $n_j(\mu)=i(C_j,\mu)$, and let $\kappa$ convert
+$\log^+|T_\gamma|$ to tree length for a word trace $T_\gamma$.
+For a multicurve, $T_\mu$ is the product of its component traces.
+
+\begin{theorem}\label{finite}
+There is a finite collection of multicurve trace products $P_i$
+and vectors $b_i\in\Z_{\ge0}^k$, depending only on the core
+multicurve. There is also a finite set of words $S$ depending on
+the regular seam pairs of the critical graph. For every $t>0$
+and every prime, the full fiber $F_t=h^{-1}(t^2q)$ is given by
+\[
+  |P_i|\le\exp(t w\cdot b_i/\kappa)\quad(\text{all }i),\qquad
+  |T_\gamma|=\exp(t w\cdot n(\gamma)/\kappa)
+                                      \quad(\gamma\in S).
+\]
+Here $n_j(\gamma)=i(C_j,\gamma)$, allowing nonsimple words, and
+each calibrated word has positive total length. The functions $P_i$
+generate the characteristic-zero coordinate algebra integrally in
+the sense of the filtered generation statement below. In particular
+$F_t$ is a compact affinoid domain with its multicurve Gauss point
+as its unique Shilov boundary point. This includes all singular
+spectral curves, folds and reducible actions realizing this $q$.
+\end{theorem}
+
+\section*{Simultaneous generation for disjoint intersection bounds}
+Let $A_\Z$ be the integral multicurve trace algebra. For a vector
+$N\in\Z_{\ge0}^k$ let $A_{\le N}$ be the span of multicurves with
+$n_j(\mu)\le N_j$ for every $j$. Smoothing crossings of taut diagrams
+does not increase their total intersections with any selected core,
+so these submodules form a multiplicative multifiltration.
+
+Choose one marked point on each $C_j$ and puncture the underlying
+surface there. Each $C_j$ now gives an ideal arc $e_j$ from its
+puncture to itself. These disjoint essential arcs form a partial
+ideal triangulation: none cuts off an unpunctured monogon and
+distinct ones have distinct ends. Extend to an ideal triangulation
+$\Delta$ of the punctured surface. For a normal multicurve $D$
+let $N_\Delta(D)$ be its vector of geometric intersections with all
+ideal edges. Its possible vectors form the finitely generated
+monoid of integral admissible colorings, by the triangle inequalities,
+parity and Gordan's lemma. Include peripheral curves on this
+punctured surface. Let $D_i$ be the diagrams of a finite generating
+set of that monoid. Take $b_i$ to be the restriction of
+$N_\Delta(D_i)$ to the selected edges and $P_i$ the filled diagram
+trace, with the consistent signs converting the bracket at $-1$ to
+traces. A peripheral component becomes a scalar of absolute value
+at most one.
+
+\begin{lemma}\label{filtered}
+Every multicurve trace $T_\mu$ on the closed surface is an integral
+linear combination of monomials $\prod_i P_i^{m_i}$ with
+$\sum_i m_i b_i\le n(\mu)$ componentwise.
+\end{lemma}
+\begin{proof}
+Represent $\mu$ simultaneously minimally with the disjoint
+$C_j$, moving parallel components off the cores and avoiding the
+chosen punctures. Its punctured diagram $D$ has precisely
+$n_j(\mu)$ intersections in minimal position with $e_j$. A smaller
+number in the punctured surface would yield a smaller count after
+filling and smoothing the core through its puncture. No component
+of $D$ is contractible after filling.
+
+On a punctured surface the leading diagram of a product of
+two normal diagrams has normal coordinates equal to the sum,
+with coefficient a power of the bracket parameter. This is
+Abdiel--Frohman, Theorem 3.4 \cite{AF}. Every contributing diagram
+has coordinates bounded componentwise by this sum: put both
+inputs in simultaneous normal position and resolve crossings
+away from the ideal edges, then tighten. Consequently every other
+diagram has strictly smaller sum of coordinates, since normal
+coordinates determine a diagram. These properties persist for
+any product by induction; at bracket parameter $-1$ its leading
+coefficient is a unit $\pm1$ over $\Z$.
+
+Decompose $N_\Delta(D)$ as a sum of generating colorings.
+Subtract the corresponding product, with its leading sign, from
+$D$. Induct on the sum of all normal coordinates in the
+remainder. Every intermediate exponent vector stays below
+$N_\Delta(D)$ componentwise. Filling the punctures and sending
+bracket diagrams to signed traces now gives the asserted
+expression. The possible scalar factors from contractible
+components cause no denominators.
+\end{proof}
+
+This also proves finite generation of the actual multivariate
+Rees algebra $\bigoplus_{N\in\Z_{\ge0}^k} A_{\le N} z^N$ over
+$\Z[z_1,\ldots,z_k]$, using the generators $z^{b_i}P_i$.
+Indeed $P_i$ has geometric intersection vector at most $b_i$
+after filling. Conversely the lemma supplies a monomial of
+degree at most $N$ for each term in an expression for an
+element of $A_{\le N}$; complete its degree with powers of
+the $z_j$. In particular the same initial list works with any
+positive real weights on these cores, including incommensurable
+widths.
+
+\section*{Finite calibration and the affinoid}
+The Gauss formula and Lemma~\ref{filtered} show that the first
+finite family in Theorem~\ref{finite} is equivalent to domination
+by the multicurve Gauss norm at $t^2q$ on all regular functions.
+For the forward direction apply the filtered expression and then
+expand an arbitrary regular function in multicurves. For the
+reverse direction use $n(P_i)\le b_i$ termwise after filling.
+By the length-domination lemma of \cite{conn}, domination gives an
+equivariant $1$-Lipschitz map from the dual tree to a complete
+target tree of the semisimple character. For bounded or lineal
+actions use a fixed point or invariant line as there.
+
+In the simplicial dual tree, the cylinder edges and the regular
+turns across the saddle connections each have finitely many
+orbits. At an interior point of each saddle connection choose
+a positively transverse recurrent loop on the orientation cover
+by the return-and-closing construction of \cite{conn}. Its first
+pass crosses the saddle connection in a regular rectangle, and
+the resulting periodic lift is a geodesic in transverse length.
+Its axis thus contains a nonempty segment of both incident
+edges. These segments extend to both complete edges on that
+axis since there is no branch in an edge interior. Every edge
+occurs: each cylinder has boundary and at least one saddle
+connection there on a closed genus-$g\ge2$ surface. Choose $S$
+to consist of these finitely many words. A realizing harmonic
+map is straight along the periodic regular loop, so its word
+attains the indicated translation length. Conversely equality
+of lengths forces the $1$-Lipschitz map to be isometric on its
+entire axis, by applying the displacement inequality to positive
+and negative powers. All edges are then mapped isometrically
+and every ordinary seam is unfolded. Composing with the leaf
+projection gives the desired harmonic map on the regular
+locus, and the finite-energy removable-singularity argument of
+\cite{conn} applies at the zeros. This proves the finite test.
+
+The $P_i$ give a closed affine embedding by Lemma~\ref{filtered}.
+Intersect its analytification with the closed polydisc of the
+displayed radii. The remaining trace conditions define a
+Laurent domain there, with arbitrary real radii allowed.
+Localized polynomials with the finitely many calibrated traces
+inverted are dense in its algebra. Their absolute values attain
+their maxima at the multicurve Gauss point, by domination and
+the constant denominator norms. This proves the Shilov assertion.
+At widths $tw_j/\kappa\in\Q$ for every $j$ this is a strict
+affinoid domain over $\mathbf C_p$. In particular its canonical
+reduction map onto its affine reduction is surjective.
+
+\section*{Actual affinoid neighborhoods over polytopes}
+Take a chamber of cylinder widths on the fixed Riemann surface as in
+\cite{poly}, with common marked ribbon graph, and absorb $\kappa$
+in the widths in this paragraph. Let $L$ be the real linear span of
+the chamber. The result on calibrated words of \cite{poly} gives a
+finite list of additional word traces $U_1,\ldots,U_m$ whose log
+norms are the entries of $Nw$, where $N$ is an integral matrix
+injective on $L$. Include the seam tests of Theorem~\ref{finite}
+among these words. Write $F_w$ for the fiber at width vector $w$.
+
+\begin{corollary}\label{polyfinite}
+Suppose $P$ is a compact convex polytope inside this chamber and
+that the affine span $L_P$ of $P$ has rational direction. Assume
+that the facets of $P$ have rational normal forms within that
+span, with arbitrary real constant terms. Then
+$\bigcup_{w\in P} F_w$ is an affinoid domain of $Y$. Its Shilov
+boundary consists exactly of the Gauss points at the vertices.
+It is strictly affinoid over $\mathbf C_p$ if $P$ has rational
+vertices. In particular every compact positive slab over a
+commensurable multicylinder ray is affinoid, with just the two
+endpoint Gauss points when the endpoints differ.
+\end{corollary}
+\begin{proof}
+The map $N$ is injective on $L_P$ and the inverse on its image
+is rational linear on differences, since the direction of $L_P$
+is rational. Consequently $NP$ is given by finitely many rational
+linear inequalities and real constants, including its affine-span
+equalities. On $U_j\ne0$ impose these on
+$u=(\log|U_1|,\ldots,\log|U_m|)$ by taking Laurent monomials
+and clearing integer denominators. They force $u=Nw$ for one
+$w\in P$. For each $i$, there exist $M_i>0$, $a_i\in\Z^m$ and
+$c_i\in\R$ such that on $L_P$ one has
+$M_i w\cdot b_i=a_i\cdot Nw+c_i$. Impose the additional upper
+bounds $|P_i^{M_i}U^{-a_i}|\le\exp(c_i)$. These tests include
+exactly the core and seam conditions at the recovered $w$, so the
+resulting domain is the claimed union.
+
+For an affinoid presentation, first bound the generating $P_i$
+by their maximum allowed values over $P$. Bound each $U_j$ and
+its inverse by its coordinate extrema on $NP$, then apply the
+finitely many monomial bounds just given. All constants can be
+taken in the coefficient value group when the vertices are
+rational. The norm of each element of the dense localized
+coordinate algebra is its maximum at the Gauss points of the
+vertices by the convex multicurve norm formula of \cite{poly}.
+Each vertex can be exposed by a Laurent monomial in the $U_j$:
+an integral linear functional attains a unique maximum there
+on $NP$. The finitely many section norms thus compute the full
+spectral norm by approximation, and no vertex can be omitted.
+This proves the Shilov assertion. For a fixed commensurable
+ray use its rational direction and the seam witnesses from
+Theorem~\ref{finite}; any one of their nonzero log-norm slopes
+recovers the scalar parameter.
+\end{proof}
+
+\section*{The full dimension at incommensurable widths}
+Write $K=\mathbf C_p$.
+For the original fixed Jenkins--Strebel differential, let $V$ be the
+rational span of the real absolute periods of the tautological
+one-form on the normalized orienting cover, in the log-trace metric
+units. For a square take either component. For $t>0$ set
+\[
+ s(t)=\dim_{\Q}\bigl((\Q+tV)/\Q\bigr).
+\]
+\begin{corollary}\label{dimension}
+Write $r(t)=\dim_{\Q}((\Q+\sum_i\Q tw_i/\kappa)/\Q)$.
+Every nonempty relatively open subset $O$ of $F_t$ satisfies
+\[
+             6g-6-r(t)\ \le\ \dim_{\rm top}O\ \le\ 6g-6-s(t).
+\]
+If the real absolute periods span the cylinder widths over
+$\Q$ in the same metric units, equality holds throughout.
+This includes every width vector in a chamber of fixed marked
+ribbon type open in the full space of its cylinder widths,
+and every commensurable multicylinder ray. The two bounds and
+the exact dimension in these cases are invariant under rational
+positive rescaling.
+\end{corollary}
+\begin{proof}
+Add finitely many more positive transverse loops to $S$ so their
+periods span $V$. The positive-loop spanning argument in
+\cite{poly} applies to the one given flat surface. Write
+$U_j=T_{\gamma_j}$ for the enlarged list, clearing the common
+metric convention so their log norms $t d_j$ span $tV$
+over $\Q$. All $d_j$ are log-trace lengths in the original
+normalization. Choose $s=s(t)$ of them independent modulo
+$\Q$. Their joint torus shell is the single Gauss point $\eta$,
+since Laurent monomials of distinct exponents have distinct
+weights. Write $E=\HH(\eta)$, and put $E=K$ for $s=0$.
+It has value group $\Q+\sum_{j=1}^s\Z t d_j$. All the
+remaining calibrated weights are in its divisible hull.
+
+Consider the algebraic map $U=(U_1,\ldots,U_s)$ on the affine
+open where these functions are invertible. It is dominant onto
+the $s$-torus: the Gauss section point above $t^2q$ maps to
+$\eta$, which has zero polynomial kernel. The $E$-fiber over the
+constant tuple $U(\eta)$ is the scalar extension of the
+algebraic generic fiber. The source is integral of dimension
+$6g-6$. The generic fiber is integral, and, being of finite
+type over a field, remains pure of dimension $6g-6-s$ after
+field extension (by Noether normalization, or the dimension
+formula). In this $E$-variety impose all the fixed absolute
+values of the remaining calibrated words. These make a strict
+affinoid domain locally in the $E$-variety: take powers of the
+units to put each specified radius in $|E^\times|$.
+More precisely these are strict analytic domains, defined on
+strict affinoid neighborhoods in the ambient variety; no
+global boundedness is claimed before adding the upper bounds.
+The analytic-fiber theorem identifies the resulting space with
+the same locus in $Y$ equipped with all the calibrated
+equalities. This uses that the entire first $s$-coordinate
+shell is one point with completed field $E$.
+
+The finitely many core-generator bounds cut out $F_t$ as an
+analytic domain of this pure $(6g-6-s)$-dimensional variety,
+giving the upper bound on the dimension of the underlying
+topological space by the Berkovich dimension theorem \cite{Ber}.
+For the other bound let $k=r(t)-s$. Choose $k$ of the normalized
+widths $tw_i/\kappa$ whose images form a basis of the quotient
+of the width span by the previously obtained divisible value
+group (all word lengths are integral combinations of widths).
+Adjoin $k$ independent Gauss variables of those weights to $E$,
+and complete the resulting rational function field, obtaining
+$E'$. Every radius defining $F_t$ belongs to the divisible hull
+of $|E'^\times|$, hence this domain after extension is strict,
+by taking powers of the bounded functions. It is nonempty and
+pure of dimension $6g-6-s$. Scalar extension is surjective on
+Berkovich points; equivalently complete valued extensions have
+a common valued overfield. For any $x\in F_t$, the fiber of the
+proper scalar-extension projection is a subset of a $k$-torus
+over $\HH(x)$. More explicitly it is its shell at the chosen
+$k$ Gauss weights: the torus shell over $E$ is a singleton by
+independence of these weights modulo the divisible value group
+of $E$, and its affinoid algebra is precisely $E'$. Thus its
+base change to $\HH(x)$ has covering dimension at most $k$.
+
+All the fields used for the projections have countable dense
+subsets, by the Gauss construction and finite-type affinoid
+presentations, so the spaces here are metrizable. The restriction
+of the proper projection over $O$ is closed, with fibers of
+covering dimension at most $k$. The Hurewicz dimension-lowering
+inequality for closed maps of separable metric spaces gives
+$\dim\pi^{-1}(O)\le\dim O+k$ \cite{HW}. The nonempty open
+$\pi^{-1}(O)$ in the pure strictly analytic space has covering
+dimension $6g-6-s$ by \cite[Proposition 1.2.18]{Ber}. This gives
+the claimed lower bound. If the real absolute periods span the
+widths, $r(t)=s(t)$. This occurs in a full-dimensional marked
+chamber by the calibrated word spanning theorem of \cite{poly}.
+For commensurable widths, every word period is in their
+one-dimensional rational span, and a positive calibrated word
+supplies a nonzero member. The rescaling statement follows
+because rational multiplication preserves the two rational
+spans together with the constants.
+\end{proof}
+
+\section*{What the finite presentation detects}
+\begin{corollary}\label{inc}
+Fix a ray on which all cylinder widths are commensurable. At two
+scales $t,at$ with $a\in\Q_{>0}$ and $tw_j/\kappa\in\Q$ for
+every $j$, the entire canonical affine reductions of the two
+full fibers are isomorphic over $\overline{\mathbf F}_p$. The
+induced correspondence of closed residual points identifies the
+components of the closed-point tubes and their closure incidence
+with all reduction primes. In particular these incidence data
+can be simultaneously identified under all positive rational
+rescalings of such widths.
+\end{corollary}
+For the algebra assertion apply the localized graded skein
+calculation of \cite{slabs} to the finite $S$ above. More
+explicitly the initial algebra is obtained from the transverse
+graded skein algebra by adjoining $\operatorname{gr} K$ and
+inverting the top transverse symbols of these words. Each top
+symbol comes from the same integral sum at every positive
+scale, by the Gauss formula and calibration. Choose a
+multiplicative section of the rational coefficient value group.
+Sending a coefficient symbol of degree $r$ to one of degree
+$ar$ with the same scalar residue carries every term of total
+degree zero to one of total degree zero at $at$. This gives an
+isomorphism of the ordinary reductions, compatible with
+composition. In the strict case these rings are the canonical
+affinoid reductions of the actual analytic fibers.
+
+Each closed-point tube is connected by Bosch's theorem
+\cite{tube}. For an analytic point $x$ over a prime $\xi$,
+the closure of the tube of a closed point $z$ contains $x$
+exactly when $z\in\overline{\{\xi\}}$. To check this here,
+use finite integral trace-polynomial generators and normalized
+trace reciprocals from the strict presentation, allowing their
+integral polynomial combinations to approximate canonical
+reduction generators within norm $<1$. Equivalently use
+approximants in the dense localized algebra directly: an
+analytic function of norm at most one admits a localized regular
+approximant with the same reduction and norm at most one.
+If $z$ lies in the residual closure, refine the valuation at
+$x$ by a valuation centered at $z$ on the function field of its
+carrier. This keeps strict neighborhood inequalities and makes
+the lifted maximal ideal of $z$ strictly positive. Include the
+finite defining bounds of the affinoid and its reciprocal
+equalities in these tests. For upper bounds attained at $x$,
+normalize their functions by constants to integral elements of
+the affinoid algebra; their residual functions are regular at
+$z$ and therefore stay integral in the refinement. The same
+applies to the lower bounds written using reciprocals.
+Existential closedness gives a classical point in the specified
+neighborhood and tube. A separating residual polynomial proves
+the converse, as in \cite{red}. The affine reduction is
+surjective, so every prime in the incidence description occurs.
+This comparison supplies no pointwise lift on the original
+analytic fibers.
+
+\begin{thebibliography}{9}
+\bibitem{AF} N.~Abdiel and C.~Frohman,
+\href{https://msp.org/agt/2017/17-6/agt-v17-n6-p03-p.pdf}
+{The localized skein algebra is Frobenius}, Algebr. Geom. Topol.
+17 (2017), Theorems 3.4 and 3.7.
+\bibitem{conn} \emph{Connectedness of all fibers of the rank-two
+harmonic Hitchin map}, companion note, tree domination and
+transverse loop lemmas.
+\bibitem{slabs} \emph{Localized skein norms on full Hitchin
+slabs}, companion note, section on graded reductions.
+\bibitem{poly} \emph{Polytopes in marked Jenkins--Strebel
+chambers}, companion note, calibrated word and vertex norm theorem.
+\bibitem{red} \emph{Recovering the trace special fiber from the
+topological Hitchin map}, companion note, tube incidence proof.
+\bibitem{tube} S.~Bosch,
+\href{https://doi.org/10.1007/BF01420535}{Eine bemerkenswerte
+Eigenschaft der formellen Fasern affinoider R\"aume}.
+\bibitem{Ber} V.~Berkovich,
+\href{https://doi.org/10.1007/BF02712916}{\'Etale cohomology for
+non-Archimedean analytic spaces}, Proposition 1.2.18.
+\bibitem{HW} W.~Hurewicz and H.~Wallman, \emph{Dimension theory},
+Princeton, 1941, chapter on dimension and mappings.
+\end{thebibliography}
+\end{document}

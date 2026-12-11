@@ -1,0 +1,998 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\raggedbottom
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\title{Characters and filtered gluing on singular spectral covers}
+\date{}
+\begin{document}
+\begin{abstract}
+A generically reduced building spectrum has a leading-term character on its
+distinct-sheet locus. After lifting that character, a sheaf of groups of
+strictly filtration-increasing corrections describes the remaining gluing
+of the harmonic norm. We exhibit irreducible spectral curves for which a
+continuous assignment of a single line character to a downstairs character
+cannot admit an inverse on the full Berkovich fibre. One example has just
+two ordinary nodes. For rank two on a compact curve a saddle-free phase
+gives an actual valued line on the exterior spectral cover and a cyclic
+diagram at each zero. Ordered products of shears recover the original
+flat transport. At a node this diagram is the two-arrow chart for a
+microlocal sheaf, with arrows preserving the branch filtrations.
+\end{abstract}
+\maketitle
+
+\section{A line on the distinct-sheet locus}
+Let $X$ be a connected smooth projective complex variety, $F$ a complete
+algebraically closed non-archimedean field with real additive valuation
+$v$, and $E$ a semisimple local system of $F$-vector spaces of rank $r$
+on $X$. All local systems are taken in the classical topology. At a
+Berkovich point we work over a complete algebraically closed valued
+extension of its completed residue field realizing the representation
+and the local frames below. Fix a harmonic norm $\nu$ on $E$, in
+additive notation, with $\nu_x(0)=v(0)=+\infty$. Suppose its spectral
+cover $Y\subset T^*X$ is generically reduced of degree $r$. Let $U$
+be the locus of pairwise distinct spectral covectors. Then
+$\pi:Y^\circ=Y\times_X U\to U$ is a finite \'etale cover. Denote by
+$\lambda$ the restriction of the tautological one-form of $T^*X$.
+
+We make explicit the local apartment input used in the construction.
+Take a cover of $U$ by simply connected ordinary charts. On such a
+chart $W$ the covering splits, its sheets give one-forms
+$\lambda_1,\ldots,\lambda_r$ on $W$, and there is a parallel
+$F$-basis $e_1,\ldots,e_r$ of $E|_W$ such that, for $a_i(x)=\nu_x(e_i)$,
+\[
+ \nu_x\Big(\sum t_i e_i\Big)=\min_i(v(t_i)+a_i(x)),\qquad
+ da_i=\operatorname{Re}\lambda_i.
+\]
+We call such a basis adapted. For the ordinary-apartment criterion see
+\cite[Proposition 3.23]{knps} in dimension one and the
+ordinary-chart argument in \cite{charts}. The descent statements below
+use precisely the displayed local description.
+
+Write $\mathfrak m_F=\{c\in F:v(c)>0\}$,
+$R_F=F^\times/(1+\mathfrak m_F)$, and let
+$\operatorname{rv}:F^\times\to R_F$ be the quotient. The valuation
+descends to $R_F$.
+
+\begin{proposition}\label{prop:leading-frames}
+The pair $(E,\nu)$ defines a local system $\mathcal R$ of $R_F$-torsors
+on $Y^\circ$. Its fibres carry functions $h_y:\mathcal R_y\to\mathbb R$
+such that $h_y(su)=h_y(s)+v(u)$ for $u\in R_F$ and
+$d h(s)=\operatorname{Re}\lambda$ for every local parallel section $s$.
+There exists a rank-one $F$-local system $L$ with an identification
+$\iota:L^\times/(1+\mathfrak m_F)\simeq\mathcal R$, where $L^\times$
+is its torsor of nonzero vectors. Each such marked lift carries the
+additive norm $n_y(\ell)=h_y(\iota[\ell])$ for $\ell\ne0$.
+\end{proposition}
+\begin{proof}
+For a second adapted basis write $f_j=\sum_i e_i C_{ij}$, after
+matching the sheet labels on a connected overlap. The entries of $C$
+are constant there. Write $b_j(x)=\nu_x(f_j)$. Then
+$b_j=\min_i(v(C_{ij})+a_i)$. If $i\ne j$ and $C_{ij}\ne0$, the
+nonnegative function $v(C_{ij})+a_i-b_j$ has differential
+$\operatorname{Re}(\lambda_i-\lambda_j)$, which is nonzero at each
+point of the overlap. It cannot have an interior zero. In particular
+$C_{jj}\ne0$ and $b_j=v(C_{jj})+a_j$. For a third adapted basis
+with transition matrix $B$ into the $f$-basis, applying these
+inequalities twice gives
+\[
+ v(C_{ji}B_{ij})>v(C_{jj}B_{jj})\quad(i\ne j),\qquad
+ \operatorname{rv}((CB)_{jj})
+   =\operatorname{rv}(C_{jj})\operatorname{rv}(B_{jj}).
+\]
+Thus we can take a local generator $[e_i]$ of $\mathcal R$ on the
+$i$th sheet and identify $[f_i]=[e_i]\operatorname{rv}(C_{ii})$.
+The product formula is the cocycle identity, including on a common
+refinement of two choices of charts. The equality of the diagonal
+heights shows that $h_y([e_i]u)=a_i(\pi(y))+v(u)$ is well defined.
+In particular, for forward parallel transport around a loop $\gamma$
+on $Y^\circ$, the holonomy $\bar\chi$ of $\mathcal R$ satisfies
+\[
+ v(\bar\chi(\gamma))=\int_\gamma\operatorname{Re}\lambda .
+\]
+The period identity follows by comparing the height of a vector and
+its parallel continuation at the base point. See also \cite{pivots}
+for the frame product on curves.
+
+The group $1+\mathfrak m_F$ is divisible. Indeed, for
+$u\in1+\mathfrak m_F$ and $n\ge1$, write $T^n-u=\prod_i(T-z_i)$
+in $F[T]$. Every $z_i$ is a unit. Since
+$\prod_i(1-z_i)=1-u\in\mathfrak m_F$, some $z_i$ lies in
+$1+\mathfrak m_F$. Divisible abelian groups are injective, so
+$\operatorname{rv}$ admits an abstract group section. Extending the
+structure group of $\mathcal R$ by such a section gives a marked lift.
+The possible lifted holonomy characters form a torsor under
+$\operatorname{Hom}(H_1(Y^\circ,\mathbb Z),1+\mathfrak m_F)$,
+componentwise. Pulling back the height along $\iota$ gives the
+asserted norm, with $n_y(0)=+\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:finite-precision-contact}
+Fix $x\in U$ and a simply connected neighborhood $W$ of $x$ relatively
+compact in an adapted chart. On each sheet put
+$H_j(z)=\operatorname{Re}\int_x^z\lambda_j$.
+Write $E_{x,\ge t}=\{w:\nu_x(w)\ge t\}$ and define $E_{x,>t}$ similarly.
+For a chosen sheet $i$ and $t\in\mathbb R$, consider the submodule
+\[
+ C_i(W,t)=
+ \{w\in E_x:\nu_z(\operatorname{PT}_{xz}w)\ge t+H_i(z)
+                       \text{ for all }z\in W\}
+ \ \subset\ E_{x,\ge t}.
+\]
+Put $d_{ij}=\sup_{z\in W}(H_i(z)-H_j(z))$. Then $d_{ii}=0$ and
+$d_{ij}>0$ for $i\ne j$. For any $\epsilon>0$ with
+$\epsilon\le d_{ij}$ for all $j\ne i$, the image of $C_i(W,t)$ in
+$E_{x,\ge t}/E_{x,\ge t+\epsilon}$ equals the image of
+$Fe_i\cap E_{x,\ge t}$ for every adapted frame on the testing chart.
+When $t\in a_i(x)+v(F^\times)$, this image is a free line over
+$\mathcal O_F/I_\epsilon$, where
+$I_\epsilon=\{c\in\mathcal O_F:v(c)\ge\epsilon\}$.
+
+The image in $\operatorname{gr}^t_\nu E_x=E_{x,\ge t}/E_{x,>t}$ is
+independent of the testing neighborhood. It is a line over
+$\mathcal O_F/\mathfrak m_F$ when $t\in a_i(x)+v(F^\times)$ and zero
+otherwise.
+\end{proposition}
+\begin{proof}
+In an adapted frame $a_j(z)=a_j(x)+H_j(z)$. For $w=\sum c_j e_j$ the
+defining inequalities for $C_i(W,t)$ are therefore equivalent to
+\[
+                 v(c_j)+a_j(x)\ge t+d_{ij}\qquad(1\le j\le r).
+\]
+The function $H_i-H_j$ vanishes at $x$ and has nonzero differential
+there for $i\ne j$, so it takes positive values in $W$. All components
+with $j\ne i$ consequently vanish in the indicated finite quotient,
+and every $i$-component of height at least $t$ passes the test.
+A generator $u$ of $Fe_i$ with $\nu_x(u)=t$ identifies this image with
+$\mathcal O_F/I_\epsilon$ via $c\mapsto cu$.
+For the associated graded the same argument gives the initial forms
+of $Fe_i$ in degree $t$. Two testing neighborhoods have a common
+smaller neighborhood. Restriction enlarges the testing submodule,
+and the computation in either frame gives the same dimension and
+the same set of nonzero degrees by Proposition~\ref{prop:leading-frames}.
+Thus the graded images agree. The positive precision $\epsilon$ in
+the first assertion is relative to the fixed neighborhood $W$.
+\end{proof}
+
+\section{Exact descent with the correction cocycle}
+Fix a marked lift $(L,\iota)$ as in
+Proposition~\ref{prop:leading-frames}, and let $n$ be its norm.
+The flat system $V=\pi_*L$ on $U$ has fibre and norm
+\[
+ V_x=\bigoplus_{y\in\pi^{-1}(x)}L_y,\qquad
+ N_x((w_y)_y)=\min_{y\in\pi^{-1}(x)} n_y(w_y).
+\]
+Its parallel transport along a path is the direct sum of the line
+transports along all lifts of that path.
+
+For an open $W\subset U$ define a group of flat automorphisms
+\[
+ \mathcal G_N(W)=\{g\in\operatorname{Aut}_{\rm flat}(V|_W):
+    N_x((g-1)w)>N_x(w)\ \text{for every }x\in W,\ w\ne0\}.
+\]
+Take $N_x(0)=+\infty$. Such an automorphism preserves $N$ and acts
+as the identity on each associated graded space of each norm.
+Here $\operatorname{gr}^t_N V_x=V_{x,\ge t}/V_{x,>t}$, where
+$V_{x,\ge t}=\{w:N_x(w)\ge t\}$ and $V_{x,>t}$ is defined with
+strict inequality. Conversely, a norm isometry inducing the identity
+on each of these quotients satisfies the displayed strict inequality.
+This characterization shows that $\mathcal G_N$ is a sheaf of
+groups. In a parallel sheet frame with heights $a_i$ its defining
+condition amounts to
+\[
+ v(g_{ii}-1)>0,\qquad v(g_{ij})+a_i(x)-a_j(x)>0\quad(i\ne j)
+ \qquad(x\in W).
+\]
+This definition uses only the upstairs line and its norm. In particular
+it makes sense before a downstairs representation has been specified.
+
+\begin{proposition}\label{prop:marked-descent}
+Right $\mathcal G_N$-torsors on $U$ are equivalent to triples
+$(E',\nu',\eta)$ consisting of a flat $F$-system, a field of additive
+norms and a marking
+$\eta_x:\operatorname{gr}_N V_x\simeq\operatorname{gr}_{\nu'}E'_x$
+which locally on $U$ is induced by a parallel isometry. Morphisms
+are parallel isometries preserving the marking. The marked lift
+$(L,\iota)$ gives such a marking for $(E,\nu)|_U$. In particular
+its resulting torsor, together with $(L,n)$, recovers $(E,\nu)|_U$.
+\end{proposition}
+\begin{proof}
+On an ordinary chart choose an adapted basis $e_i$ of $E$ and parallel
+generators $\ell_i$ of the sheet lines satisfying
+$\iota[\ell_i]=[e_i]$. Then $\phi(\ell_i)=e_i$ defines a parallel
+isometry $V\to E$ by the definition of $h$. For two such isometries
+on overlapping charts the line transitions have the same leading
+terms as the diagonal entries of the change of adapted basis.
+Proposition~\ref{prop:leading-frames} gives strict gain for every
+off-diagonal entry after dividing by the corresponding line
+transition. Thus $\phi_a^{-1}\phi_b$ belongs to $\mathcal G_N$,
+and $\operatorname{gr}(\phi_a)$ gives the claimed marking independently
+of the choices.
+
+In matrices, write $D_{ab}$ for the monomial transition of $V$ from
+chart $b$ to chart $a$, and $G_{ab}$ for that of $E$ in the chosen
+identifications. Then $J_{ab}=G_{ab}D_{ab}^{-1}$ is the correction in
+chart $a$. The gluing equations and reconstruction formula are
+\[
+ J_{ab}(D_{ab}J_{bc}D_{ab}^{-1})=J_{ac},\qquad
+ G_{ab}=J_{ab}D_{ab}.
+\]
+
+For any marked triple the sheaf of parallel isometries inducing
+$\eta$ is locally nonempty, and precomposition makes it a right
+$\mathcal G_N$-torsor. In the other direction glue copies of $(V,N)$
+by a torsor cocycle. The transition maps are parallel isometries
+acting trivially on the graded spaces, so the norms and the markings
+descend. A local section of the torsor is exactly a local marked
+trivialization of the descended object. These identifications give
+inverse functors, including on morphisms. In particular the marked
+isomorphism classes are parametrized by the pointed set
+$H^1(U,\mathcal G_N)$. Each resulting norm is harmonic on
+$U$: locally its image is in an apartment with harmonic coordinates,
+and nearest-point projection to the apartment cannot increase energy.
+\end{proof}
+
+For example, on a chart where $a_i-a_j$ is bounded, small constants
+$u,v$ give allowable changes $I+uE_{ij}$ and $I+vE_{ji}$. Their
+product has $ii$ entry $1+uv$. Discarding off-diagonal entries thus
+loses a principal unit even before reaching a singularity. A spectral
+network would give a smaller presentation of these torsors by
+elementary shears and rules for composing them. For a finite network
+equipped with compatible chamber lines, the actual shear can be
+recovered by projection along its receiving line \cite{network}.
+
+\begin{proposition}
+The corrected flat transport extends from $U$ to $X$ if and only if
+the monodromy of a small meridian at a general smooth point of each
+divisorial component of $X\setminus U$ is trivial. When it extends,
+the glued norm extends as a harmonic norm in a complete realizing
+building, with the prescribed spectral datum. For the semisimple
+moduli problem retain the extensions with semisimple monodromy.
+\end{proposition}
+\begin{proof}
+A loop in $X$ can be moved into $U$. A disk homotopy between loops
+can be moved off the strata of real codimension at least four and
+transverse to the smooth divisorial strata. Removing little disks
+about its intersections gives the normal-generation assertion for
+the kernel of $\pi_1 U\to\pi_1 X$.
+
+Trivialize the extended flat bundle on a coordinate ball. All local
+sheet covectors are bounded on a smaller ball, since the spectral
+support is finite over $X$. This gives a uniform bound on the metric
+derivative of the norm there. In a convex coordinate ball the
+complement of a proper complex analytic set has the same path-distance
+infimum as the ball in the Euclidean metric: perturb a broken segment
+slightly to miss a Whitney stratification, relative to its endpoints.
+Thus the norm extends locally Lipschitz to the ball in the complete
+building. The analytic subset has locally zero $W^{1,2}$-capacity:
+the smooth real codimension-two strata admit logarithmic radial
+cutoffs of arbitrarily small Dirichlet energy on compact patches,
+as do the higher-codimension strata, and countably many such patches
+suffice. The distance to a harmonic Dirichlet replacement is bounded
+and subharmonic off this polar set, hence subharmonic across it.
+It vanishes on the boundary in the trace sense, so comparison
+identifies the extension with its replacement. The spectral
+coefficients agree over $U$ and extend holomorphically, proving the
+claim.
+\end{proof}
+
+\begin{proposition}
+Let $E$ be the extended flat system and $\nu$ its continuous norm.
+For $j:U_{\mathbb R}\times\mathbb R\hookrightarrow
+X_{\mathbb R}\times\mathbb R$, form the sheaf $\mathcal P_U$ by
+gluing the strict cuts of the sheet norms with the corrected
+transitions $J_{ab}D_{ab}$. The ordinary direct image $j_*\mathcal P_U$
+is the sheaf of strict cuts of $(E,\nu)$ on all of
+$X_{\mathbb R}\times\mathbb R$. This holds in every rank and for
+any real value group.
+\end{proposition}
+\begin{proof}
+Take a small coordinate ball $B$ trivializing $E$ and an open
+height interval $I$. The complement of a proper complex analytic
+subset in $B$ is connected, so a section over $(B\cap U)\times I$
+is a single parallel vector $w$ with $\nu_y(w)>s$ for all
+$y\in B\cap U$, $s\in I$. For $x\in B$ and $t\in I$, choose
+$s\in I$ with $s>t$. Density and continuity give
+$\nu_x(w)\ge s>t$. Thus $w$ extends uniquely as a section of the
+strict cuts on $B\times I$. These products form a basis, and the
+identifications commute with restriction, inclusion of cuts, and
+translation of height by scalar multiplication. For a nontrivially
+valued field, tensoring the resulting sheaf with $F$ recovers the
+pullback of $E$, as every local flat vector has a nonzero scalar
+multiple in any prescribed stalk cut. This gives filtered descent on
+the base with its height coordinate. An intrinsic microlocal
+description on the singular spectral space requires a further
+comparison.
+\end{proof}
+
+\subsection*{A finite presentation by sheet maps in every rank}
+\label{subsec:finite-sheet-maps}
+Choose a based map $f:\Gamma\to U$ from a finite connected graph
+such that $\pi_1(\Gamma)\to\pi_1(X)$ is surjective. Such a graph
+exists since $\pi_1(X)$ is finitely generated and every loop in $X$
+can be moved into $U$. Subdivide $\Gamma$ so the image of each closed
+edge lies in an ordinary chart. Fix such a chart at each edge and
+vertex, and choose marked parallel isometries $\phi_e,\phi_v:V\to E$
+on these charts. We suppress $f$ from the notation for fibres and
+parallel transport.
+
+\begin{proposition}\label{prop:finite-sheet-maps}
+For each incidence of an edge $e$ with an endpoint $v$ put
+$C_{ve}=\phi_v(v)^{-1}\phi_e(v)$. Fix an ordering of the sheets
+over each vertex. Each $C_{ve}$ is a product of diagonal principal
+units on individual sheet lines and elementary maps $I+h_{ij}$, where
+$h_{ij}:L_{y_j}\to L_{y_i}$ has strictly positive norm gain and
+is extended by zero on the other summands. The line $L$ and these
+finitely many factors determine the original representation of
+$\pi_1(X)$ up to conjugacy.
+\end{proposition}
+\begin{proof}
+The matrix $C_{ve}$ is the identity plus a strictly filtration-increasing
+matrix. Gaussian elimination in the chosen order has diagonal
+pivots in $1+\mathfrak m_F$. To check this inductively, each update
+to entry $(i,j)$ subtracts the product of entries $(i,k),(k,j)$
+divided by a pivot of valuation zero. The two strict gain bounds
+add under composition. For $i=j$ the update has positive valuation.
+This proves the pivot assertion and the strict gain of all the
+off-diagonal factors, also for the inverse elementary operations.
+
+Write $P_V(e)$ for parallel transport in $V=\pi_*L$. For an
+oriented edge $e:v\to w$, parallelism of $\phi_e$ gives
+\[
+ \phi_w(w)^{-1}\,P_E(e)\,\phi_v(v)=C_{we}\,P_V(e)\,C_{ve}^{-1}.
+\]
+On multiplying along an edge path the interior vertex
+identifications cancel. The holonomy on each based loop is therefore
+the original holonomy in the single frame $\phi_{v_0}(v_0)$ at the
+base vertex. Surjectivity onto $\pi_1(X)$ proves the assertion.
+\end{proof}
+
+For independently prescribed factors the same formula gives a
+representation of the graph group, taking reverse edges to inverses.
+It descends to a flat system on $X$ precisely when its restriction
+to $\ker(\pi_1(\Gamma)\to\pi_1(X))$ is trivial. Realization with
+the specified local norm and spectral datum is the stronger
+descent problem of Proposition~\ref{prop:marked-descent} and the
+meridian criterion above. The graph places its elementary maps at
+chosen points of $U$. Giving corresponding data intrinsic to the
+singular spectral cover is a further problem, treated for rank two
+on a curve in Section~\ref{sec:phase-inverse}.
+
+\section{A singular fibre too large for line characters}\label{sec:singular-line-dimension}
+
+Over \(K=\mathbb C_p\), there is a genus-three curve \(C\) and a
+generically reduced, irreducible rank-two spectral curve \(Y\) for which
+the determinant-one Hitchin fibre contains a twelve-dimensional
+Berkovich polydisc. The entire rank-one character torus of the
+relative smooth locus \(Y^\circ\) has dimension eleven. In particular,
+even locally about the character constructed below, there is no
+continuous abelianization into that torus from which one can recover
+the original Berkovich character.
+
+\smallskip\noindent\textit{The curve.}
+Let \(E=\mathbb C/(\mathbb Z+i\mathbb Z)\). The differential \(dz^2\)
+descends to a quadratic differential on \(E/\{\pm1\}=\mathbb P^1\)
+with four simple poles. Take the degree-ten cover of \(\mathbb P^1\)
+whose four branch permutations are \(A,B,J,(ABJ)^{-1}\), where
+\[
+\begin{aligned}
+ A&=(1\,2)(3\,10)(4\,9)(5\,8)(6\,7),\\
+ B&=(1\,6)(2\,4)(3\,5)(7\,9)(8\,10),\\
+ J&=(1\,6)(2\,8)(3\,7)(4\,10)(5\,9).
+\end{aligned}
+\]
+In right-to-left composition \(ABJ=(1\,2\,3\,4\,5\,6\,7\,8\,9\,10)\).
+The action is transitive, so the compactified cover \(C\) is connected.
+The ramification contributions are \(5,5,5,9\), giving \(2g(C)-2=4\).
+The pulled-back quadratic differential \(q\) has order \(e-2\) over
+a pole at a point of index \(e\), hence exactly one zero \(P\), of
+order eight.
+
+The orientation character of the punctured pillowcase sends every
+pole meridian to \(-1\). Were its pullback trivial, the ten sheets
+would admit a two-coloring reversed by every meridian permutation:
+the color of a sheet reached by a word would be the sign of that word.
+The ten-cycle forces the coloring to alternate around the displayed
+cycle, while \(B\) interchanges \(2\) and \(4\). Thus \(q\) is
+nonsquare. The normalization \(f:S\to C\) of \(Y=(\xi^2=q)\) is a
+connected unramified double cover since the zero has even order.
+In particular \(g(S)=5\). The two local branches at \(P\) have contact
+order four. Removing them from the normalization gives \(Y^\circ\),
+a twice-punctured genus-five surface. Its integral first homology has
+rank eleven.
+
+\smallskip\noindent\textit{An irreducible realization and its neighborhood.}
+The normalized pullback of \(E\) to \(C\) is \(S\). The form
+\(\eta\) pulled back from \(dz\) has integral real periods and obeys
+\(\iota^*\eta=-\eta\) for the deck involution \(\iota\). Take \(v(p)=1\)
+and \(\chi(\gamma)=p^{\operatorname{Re}\int_\gamma\eta}\).
+The characters \(\chi,\iota^*\chi=\chi^{-1}\) are distinct since
+a nonzero holomorphic form on a compact curve has a nonzero real
+period. Their induced rank-two system \(f_*\chi\) is irreducible.
+Its harmonic map is given on the diagonal apartment by the real
+primitives of \(\eta,-\eta\), with the deck involution exchanging
+the two coordinates. Its differential therefore gives \(q\).
+The determinant is trivial on \(\pi_1(S)\), hence of order at most
+two on \(\pi_1(C)\). Twist by a unit character whose square is its
+inverse, choosing fourth roots of unity on a basis of the free
+abelian group \(H_1(C,\mathbb Z)\). Denote the resulting
+\(\mathrm{SL}_2(K)\) representation by \(\rho\); its spectrum is \(q\).
+
+The local persistence argument of \cite{persistence} applies uniformly in the coefficient extension here. Trivialize the harmonic
+norm on finitely many relatively compact, evenly covered coordinate
+patches whose overlap components have finitely many transition
+words. Their local maps have bounded images. All sufficiently small
+congruence matrices fix each of these images pointwise, also after
+extension of the valued field: the norms there are uniformly
+equivalent to one fixed coordinate norm, so the operator norm of
+\(g-I\) is everywhere less than one if the entries are small enough.
+Impose the corresponding strict inequalities on the differences
+\(\rho(w)^{-1}\rho'(w)-I\) for the finitely many overlap words \(w\).
+The same local norm maps now glue with the transitions of \(\rho'\).
+They are still harmonic on each patch, with the same local
+differentials. Under extension of coefficients the original
+apartments embed convexly, so local energy minimization is preserved.
+This proves constancy of \(q\) on an analytic neighborhood of the
+framed representation, including points over completed residue
+fields.
+
+At an irreducible surface character the \(\mathrm{SL}_2\) character
+variety is smooth of dimension \(6g(C)-6=12\): the trace-free adjoint
+system has vanishing \(H^0,H^2\) by irreducibility and duality.
+The framed-to-character map is smooth there with fibre
+\(\mathrm{PGL}_2\), hence has an analytic local section at the
+\(K\)-point through the chosen frame by the inverse function theorem.
+A sufficiently small coordinate polydisc on this section lies in
+the fibre over \(q\).
+
+\smallskip\noindent\textit{The obstruction.}
+Inside every such polydisc the Gauss seminorms with twelve independently
+varying polyradii in small closed intervals form a compact copy of
+\([0,1]^{12}\). A continuous abelianization with a left inverse on
+this set would embed the cube as a closed subset of
+\((\mathbb G_{m,K}^{11})^{\mathrm{an}}\). The latter is metrizable and
+has covering dimension eleven by Berkovich \cite[\S2, item (7)]{ber}.
+The cube has covering dimension twelve. On classical points alone,
+a pair of locally \(K\)-analytic inverse constructions is also
+impossible, by the differential rank bound \(11<12\).
+The topological assertion concerns the full Berkovich fibre. The
+differential argument concerns locally analytic maps on classical points.
+
+\subsection*{The parameter deficit for determinant-preserving networks}
+Let $q$ be any nonsquare holomorphic quadratic differential on a curve
+of genus $g\ge2$. Write $P_1,\ldots,P_n$ for its distinct zeros and
+$m_j$ for their orders. Suppose $q$ has an $\mathrm{SL}_2$ realization
+over a finite extension of $\mathbb Q_p$. It is absolutely irreducible,
+since a semisimple reducible rank-two system has square differential.
+After extension to $\mathbb C_p$, the neighbourhood argument above
+gives a polydisc of dimension $6g-6$ in the fibre. In this argument
+the complete local-field building embeds as a closed convex subbuilding
+after coefficient extension; projection preserves the local minimizing
+property of the original maps.
+
+The connected cover $Y^\circ\to U$ is unramified of degree two, and
+$U$ is the genus-$g$ surface with $n$ punctures. Euler characteristic
+gives first Betti numbers $4g+2n-3$ and $2g+n-1$, respectively.
+In any nonabelianization by unipotent wall factors, the determinant
+of the corrected transport equals the determinant of $\pi_*L$, hence
+the permutation sign times $\operatorname{Nm}(L)$ on $U$.
+The determinant condition therefore fixes the norm character.
+Transfer on first homology is injective over $\mathbb Q$, since
+projection composed with transfer is multiplication by two.
+Thus even allowing every puncture holonomy consistent with the norm,
+the space of possible lines has dimension $2g+n-2$. Its deficit is
+\[
+ (6g-6)-(2g+n-2)=4g-4-n=\sum_{j=1}^n(m_j-1).
+\]
+Each summand is the Milnor number of the plane spectral germ
+$\xi^2=z^{m_j}$, as one also sees from the length of its Jacobian
+algebra. Hence this class of inverse constructions needs at least
+the total Milnor number in additional analytic parameter dimensions
+whenever the cover is singular. The dimension calculation determines
+a lower bound; an identification of parameters realizing it would
+require a reconstruction theorem.
+
+
+\subsection*{An irreducible spectral curve with two ordinary nodes}
+
+Let $E=\mathbb C/(\mathbb Z+i\mathbb Z)$, and let
+$e:E\to\mathbb P^1$ be the quotient by $[-1]$, with branch set $B$ of
+cardinality four. Choose two distinct points $a,b$ outside $B$, and let
+$c:C\to\mathbb P^1$ be the double cover branched over $B\cup\{a,b\}$.
+Thus $g(C)=2$. Let $N$ be the normalization of $C\times_{\mathbb P^1}E$,
+with projections $\pi:N\to C$ and $j:N\to E$. The two quadratic function
+fields are distinct, since their branch sets differ, so $N$ is connected.
+The map $\pi$ is an \emph{unramified} double cover. Indeed, over $B$ the
+local fibre product has equation $s^2=t^2$, whose two normalized branches
+map isomorphically to the $C$-disk. Away from $B$ this follows by base
+change from $e$. In particular $g(N)=3$.
+
+The form $\eta=j^*dz$ is anti-invariant under the deck involution
+$\sigma$ of $\pi$. The map $j$ is simply ramified at the four points of $N$
+lying over $e^{-1}(\{a,b\})$, and is unramified elsewhere. Thus $\eta$
+has four simple zeros. Let $q$ be the quadratic differential on $C$
+with $\pi^*q=\eta^2$. Its two zeros are double. The spectral curve
+$Y=\{\xi^2=q\}\subset T^*C$ is irreducible with normalization $N$:
+the form $\eta$, viewed using $\pi^*\Omega_C^1=\Omega_N^1$, defines a
+finite map from $N$ onto $Y$ which separates the two sheets away from
+the zeros. Each double zero gives an ordinary node. Hence the distinct-sheet
+locus $Y^\circ$ is $N$ minus four points.
+
+Fix $K=\mathbb C_p$, with valuation $v(p)=1$. The character
+$w(\gamma)=\operatorname{Re}\int_\gamma\eta$ has values in $\mathbb Z$
+because it is pulled back from the square torus. It is nonzero: a
+holomorphic form with exact real part on a compact Riemann surface
+vanishes. Put $\chi(\gamma)=p^{w(\gamma)}$. The restriction to $\pi_1(N)$ of
+$\rho=\operatorname{Ind}_{\pi_1(N)}^{\pi_1(C)}\chi$ is
+$\chi\oplus\sigma^*\chi=\chi\oplus\chi^{-1}$. These characters
+are distinct and the other coset interchanges their lines. Thus $\rho$
+is absolutely irreducible. In apartment units set by $v$, its unordered
+spectral forms on $N$ are $\{\eta,-\eta\}$, independently of the
+choice of sign for the rank-one convention. Its spectral curve is $Y$.
+
+By the local constancy argument above, this fixed harmonic fibre contains
+a neighborhood of $[\rho]$ in the smooth $\mathrm{GL}_2$ character
+variety, of dimension $4(2g(C)-2)+2=10$. In contrast,
+$H_1(Y^\circ,\mathbb Z)$ is free of rank $2g(N)+4-1=9$, so even the
+unrestricted rank-one character torus upstairs has dimension nine.
+A small closed polydisc in the downstairs neighborhood contains a compact
+ten-cube of Gauss points by varying the ten polyradii. A continuous
+injection would embed this cube as a closed subset of the nine-dimensional
+Berkovich torus, contradicting its covering dimension bound. In particular
+a continuous assignment of a single upstairs line character cannot admit
+a left inverse on this fibre.
+
+The topology of a smoothing suggests additional scalar data in this
+example. Remove small disks about the four preimages of the two nodes
+from $N$. Gluing an annulus at either pair requires the two boundary
+holonomies, in their boundary orientations, to multiply to one.
+Of the two conditions only one is independent since the four boundary
+classes already sum to zero. Once they hold, there is one
+$K^\times$ choice of transport through each neck, with endpoint
+frames fixed. Thus the character dimension on the compact smoothing
+is $9-1+2=10$. Showing that these choices can serve as coordinates
+on the singular harmonic fibre would require identifying their
+corrected transports there.
+
+\subsection*{Naturality in the coefficient field}
+\begin{corollary}
+In the genus-three example, there is no injective assignment from
+characters of spectrum \(q\) to rank-one characters on \(Y^\circ\)
+which is natural for isometric \(K\)-embeddings of complete
+algebraically closed valued fields, where \(K=\mathbf C_p\).
+Here the curve, the spectral cover and any fixed geometric choices
+are held constant under coefficient extension.
+\end{corollary}
+\begin{proof}
+Take the Gauss point \(x\) of a closed twelve-dimensional polydisc
+of radii in \(\lvert K^\times\rvert\) contained in the fibre.
+Realize its semisimple character \(\rho\) over a complete algebraically
+closed extension \(L\) of its completed residue field \(\mathcal H(x)\).
+Let \(D\subset L\) be the field generated over \(K\) by its affine
+character coordinates. By the definition of analytification,
+\(\mathcal H(x)\) is the completion of \(D\). Thus
+\(\widetilde D=\widetilde{\mathcal H(x)}\) has transcendence degree
+twelve over \(\widetilde K\), by the Gauss norm on the polydisc.
+
+Fix an integral homology basis for \(Y^\circ\). The assigned line has
+eleven holonomies \(c_1,\ldots,c_{11}\). The valued subfield
+\(E=K(c_1,\ldots,c_{11})\) has residue transcendence degree at most
+eleven over \(\widetilde K\): lifts of algebraically independent
+residues are algebraically independent over \(K\), by reducing a
+polynomial relation after dividing by a coefficient of largest norm.
+Consequently some \(a\in D\) of norm one has residue transcendental
+over \(\widetilde E\) inside \(\widetilde L\).
+
+Give \(E(T_1,T_2)\) the unit Gauss norm. The two \(E\)-embeddings
+of \(E(a)\) sending \(a\) to \(T_1,T_2\), respectively, are
+isometric by residue transcendence. Amalgamate \(E(T_1,T_2)\)
+with a copy of \(L\) over the first embedding of \(E(a)\), then
+amalgamate the resulting field with a second copy of \(L\) over the
+second embedding. The valued-field amalgamation lemma preserves the
+real absolute values (\href{https://arxiv.org/abs/1108.6126}{W.~Gubler,
+\emph{A guide to tropicalizations}}, Lemma~5.2). Completing an
+algebraic closure gives a common complete algebraically closed field
+\(M\) and two isometric embeddings \(L\rightrightarrows M\) agreeing
+on \(E\) and taking different values on \(a\). The transported
+characters of \(\pi_1(C)\) are distinct since \(a\) is a rational
+function of their character coordinates. Both still have spectrum
+\(q\) by invariance under isometric scalar extension. Naturality
+assigns them the same line on \(Y^\circ\), as the embeddings agree
+on all eleven holonomies. This contradicts injectivity over \(M\).
+\end{proof}
+
+
+\section{A microlocal candidate and its nodal data}\label{sec:microlocal-candidate}
+
+For a fixed harmonic norm $\nu$ the integral object available on all of
+$X$ is the sheaf $\mathcal P_\nu$ of $\mathcal O_F$-modules on
+$X_{\mathbb R}\times\mathbb R$. Its sections are locally parallel
+sections of the pulled-back system that satisfy the indicated strict
+inequality at each point. Its stalks obey
+\[
+  (\mathcal P_\nu)_{(x,t)}=\{w\in E_x:\nu_x(w)>t\},\qquad
+  c(\mathcal P_\nu)_{(x,t)}=(\mathcal P_\nu)_{(x,t+v(c))}
+  \quad(c\in F^\times).
+\]
+Retain the inclusions as $t$ decreases and the scalar translations.
+Their union at $x$ recovers $E_x$ and the supremum of the heights
+containing $w$ recovers $\nu_x(w)$. With nontrivial valuation,
+localizing the sheaf to $F$ recovers the pullback of $E$: multiplication
+by a sufficiently small nonzero scalar puts any vector in a given
+cut, locally. The integral filtration records where this happens.
+
+In an ordinary apartment each front is locally
+$t=c_i+\operatorname{Re}\int\lambda_i$, with a choice of the local
+primitive and an offset supplied by the norm. In complex dimensions
+one and two, for a characteristic-zero local coefficient field with
+discrete valuation and finite residue field $k$, the local calculation
+in \cite{clean} identifies the positive microsupport with the conic
+lift of these fronts, including the singular spectral support. At a
+multiplicity-one ordinary sheet the corresponding microstalk is a
+$k$-line. For a dense value group even the heights of a single sheet
+include a dense family of translates. The real-indexed filtration and
+its reconstruction still make sense in this case.
+
+This suggests seeking a microlocal sheaf of generic microlocal rank
+one on the singular spectral Lagrangian, with the valuation filtration
+and the signed meridians at smooth simple ramification. Its local data
+would specify the ordinary spectral line and the maps attaching it
+through singularities. Identifying an intrinsic category of such data
+with the harmonic filtrations above is the proposed comparison.
+
+\subsection*{Extracting lines at the ends of phase trajectories}
+Let $X$ be a compact Riemann surface, $q$ the nonzero trace-free
+rank-two quadratic differential, and $u$ the equivariant map to the
+split projective norm tree over the complete realizing field $F$.
+Choose a phase $\theta$ with $\cos\theta\ne0$ and no saddle
+connections. Work with the lifted flat system so that ends of the
+tree are identified with lines in its two-dimensional flat fibre.
+
+\begin{proposition}
+At a zero of order $m$, the outgoing phase trajectories determine a
+cyclic collection of $m+2$ lines over $F$, with adjacent lines
+distinct. The construction is equivariant in the lift of the zero
+and, with the phase fixed, independent of the harmonic minimizer in
+the same tree.
+\end{proposition}
+\begin{proof}
+In a flat coordinate $w=\int\sqrt q$, a nonsingular trajectory has
+$dw/ds=\pm e^{i\theta}$ in flat arclength. Locally the harmonic
+tree coordinate is $\operatorname{Re}w$, up to orientation, translation
+and a fixed metric factor. This is the ordinary-apartment description;
+see also \cite[Proposition 2.4]{ddw}. Each outgoing trajectory
+continues for infinite arclength: a finite terminal time would give
+an ordinary point at which it continues or a saddle connection.
+Its image in the tree is locally geodesic at constant positive speed,
+hence is a geodesic ray, and gives a line by its endpoint at infinity.
+For a complete valued field a ray of infinite length in the split
+norm tree has an $F$-rational end: in a finite affine boundary chart
+its nested balls have radii tending to zero.
+
+Between two adjacent outgoing rays at the zero, $w$ identifies a
+small sector with a half disk bounded along $e^{i\theta}\mathbb R$.
+The level intervals of $\operatorname{Re}w$ inside it are connected,
+so $u$ factors there through $\operatorname{Re}w$. The induced
+map of the real interval is locally a geodesic, also at zero
+since the interior of the half disk meets $\operatorname{Re}w=0$.
+By continuity the two bounding rays start in opposite directions
+on this local geodesic. They have distinct ends. This is the local
+no-adjacent-folding property of \cite[Lemma 3.2]{ddw}.
+Two equivariant minimizers in the same tree have uniformly bounded
+pointwise distance, since that distance descends to the compact base.
+Their rays along a given lifted trajectory therefore have the same
+endpoint. Deck transformations transport the entire construction.
+\end{proof}
+
+\subsection*{The ordinary node}
+At a double zero select a starting ray in the cyclic order and denote
+the lines by $\ell_0,\ell_1,\ell_2,\ell_3$. Take $P=\ell_0$ and
+$Q=\ell_1$. In $P\oplus Q$ the two other lines determine unique maps
+\[
+ a:P\longrightarrow Q,\qquad b:Q\longrightarrow P,\qquad
+ \ell_2=\{p+ap:p\in P\},\quad
+ \ell_3=\{-bq'+q':q'\in Q\}.
+\]
+The remaining adjacency condition is precisely invertibility of
+$1+ba$ on $P$. To compute ordinary strand transport in the gallery,
+pass from each sector line to the quotient by its neighbour, and
+use the inverse projection for the other strand. A vector $p$ is
+carried first to $p+ap$ by matching its class modulo $Q$. Its class
+modulo $\ell_3$ is then represented in $P$ by $p+bap$. The two
+resulting boundary operators are $1+ba$ and $(1+ab)^{-1}$, with
+this starting ray and orientation. Changing the branch frames acts
+on the arrows by the ordinary changes of bases in $P,Q$.
+
+The central norm gives these arrows an integral structure. Choose any
+additive representative $N$ of the projective norm at the zero. For
+two ends in distinct initial directions their joining apartment
+contains this point, so their lines split $N$. In particular each
+projection in the decompositions $P\oplus Q$ and $\ell_2\oplus Q$
+preserves the norm filtration. Projecting $p$ first to $p+ap$ along
+$Q$, then to $ap$ along $P$, gives $N(ap)\ge N(p)$. Using
+$P\oplus\ell_3$ in the same fashion gives $N(bq')\ge N(q')$.
+Projection along $\ell_3$ takes $p+ap$ to $(1+ba)p$; its inverse
+between these lines is projection onto $\ell_2$ along $\ell_3$.
+Both preserve the filtration since $P,\ell_3$ and $\ell_2,\ell_3$
+are adjacent pairs. The identification $p\mapsto p+ap$ is itself
+an isometry by the two projections along $Q$. Thus $1+ba$ is an
+isometry of $P$, and the reciprocal meridian is an isometry of $Q$.
+These conditions are independent of the additive normalization of $N$.
+
+Over the field, the graph calculation identifies the chart of four
+cyclically adjacent complementary
+lines with the two-arrow local model for microlocal sheaves at the
+coordinate cross in Bezrukavnikov--Kapranov
+\cite[Propositions 4.4--4.5 and Example 6.4]{bk}. Their category uses
+perverse sheaves on the normalization with Fourier matching between
+the branches; the cotangent symplectic form supplies the branch
+duality at a transverse node. When both meridians equal one there
+are still three possibilities up to branchwise choice of bases:
+both arrows zero, only $a$ nonzero, or only $b$ nonzero. These
+correspond to three incidence patterns among the four end lines.
+Ends that differ can still have the same initial direction at the
+central tree point.
+
+For the genus-two example above, the nodal model also gives the
+generic count $9-1+2=10$ directly at the singular curve.
+Reciprocity at the two nodes imposes one independent constraint on
+the nine exterior holonomies. With exterior fibres identified, a
+factorization $ba=T-1$ for a prescribed generic meridian $T\ne1$
+contributes one parameter per node. A global scalar automorphism
+of the exterior line acts trivially on both pairs. We next construct
+the exterior line and its attachments from the harmonic system.
+
+\section{A phase construction and inverse on compact curves}
+\label{sec:phase-inverse}
+Let $X$ be a compact connected Riemann surface with a rank-two flat
+system $E$ over its complete realizing field $F$ and a split harmonic
+norm. Write the spectral forms as $\alpha\pm\sqrt q$, with $\alpha$
+a holomorphic one-form and $q$ a nonzero holomorphic quadratic
+differential. Put $Z=\{q=0\}$, $U=X\setminus Z$ and let
+$Y^\circ\to U$ be the two-sheeted spectral cover, possibly disconnected.
+Fix a phase with $\cos\theta>0$ and no saddle connections. Such phases
+exist: a saddle connection has a nonzero period in one of countably
+many relative homotopy classes on the orienting double cover. At a zero
+choose a starting sector and use the surface orientation to order its
+prongs. We use tangential fibres, obtained by flat continuation in a
+sector approaching a puncture. They make sense for arbitrary boundary
+monodromy.
+
+\begin{theorem}\label{thm:phase-inverse}
+The harmonic system determines a normed $F$-line local system $L$ on
+$Y^\circ$ with $dn=\operatorname{Re}\lambda$ in parallel frames.
+At each zero $z$ of order $m$ it determines a cyclic diagram of $m+2$
+lines in a normed plane $W_z$ and identifications with the tangential
+fibres of $L$ described below. The line, its attachments and the fixed
+phase reconstruct $E$ and its given norm up to isomorphism. For double
+zeros these attachments are the nodal microlocal-sheaf data of
+\cite{bk}; simple zeros have the signed ramification meridian.
+For other zero orders the cyclic diagram itself is the local model
+in this assertion.
+\end{theorem}
+
+The proof uses transverse products of jumps, as in the compact-surface
+abelianization of Fenyes \cite{fenyes}. Here the tree metric and
+the non-archimedean norm provide the estimate for every zero order.
+
+\IfFileExists{notes/rank_two_phase_shears.tex}
+  {\input{notes/rank_two_phase_shears.tex}}
+  {\input{rank_two_phase_shears.tex}}
+
+\subsection*{Attaching the exterior line}
+Write $A=\pi_*L$. On a sector between consecutive outgoing prongs
+$i$ and $i+1$ at $z$, identify its tangential $A$-fibre
+$A_i$ with $W_z=E_z$ by taking a limit of the comparison with the
+original flat system in a disk trivialization. We spell out why the
+limit exists even if every sector contains returning prongs.
+
+Fix a precision $R>0$ and the norm $N_z$. In a sufficiently small disk
+the norms of $E$ transported to $E_z$ differ from $N_z$ by less than one
+in the supremum metric. A bound on travel time leaves only finitely
+many compact initial prong segments. Apart from the initial arcs from
+$z$, those segments avoid a sufficiently small disk about $z$:
+there are no saddle connections, and the portions after a first exit
+are compact. By the gain estimate for a shear, taking the time bound
+large enough makes every other jump in the disk congruent to the
+identity to gain $R$ for $N_z$ (changing the norm by at most one loses
+at most two in gain). Two points on complete leaves in a single open
+sector can be joined there by finitely many transverse and flow arcs
+in ordinary boxes. Along such a path all crossing factors are
+congruent to the identity to this precision. This holds for their
+ordered product, independently of their number.
+
+Trivialize $A$ by its flat transport in this simply connected sector.
+The comparison maps to $E_z$ on complete leaves thus differ on a
+shrinking sector by left factors tending uniformly to the identity.
+They converge to an isomorphism $f_i:A_i\to W_z$: after fixing one
+precision greater than zero, both the maps and their inverses stay
+bounded, and the field is complete. The limiting norm agrees under
+$f_i$ with $N_z$. Following leaves for any fixed positive length on
+both sides of closest approach to $z$ shows that their two ends tend
+to the ends $\ell_i,\ell_{i+1}$ of the bounding prongs. Indeed the
+two finite trajectories converge to those prong segments by the
+half-disk flat coordinate, and the segments can be taken arbitrarily
+long since the outgoing prongs never hit another zero. Thus $f_i$
+identifies the individual spectral lines with these two lines.
+
+Across prong $i$, let $\tau_i:A_{i-1}\to A_i$ be exterior flat
+continuation across the intervening ray inside a punctured disk.
+Let $J_i$ be the unique shear of $W_z$ fixing $\ell_i$ pointwise,
+inducing the identity modulo $\ell_i$, and sending $\ell_{i-1}$
+to $\ell_{i+1}$. Then
+\[
+                  f_i\tau_i=J_i f_{i-1}.                 \tag{*}
+\]
+To see this, cross the primary prong in a shrinking disk.
+Every other factor tends uniformly to the identity by the preceding
+estimate, and the primary jump is the one-sided change of endpoint
+lines. Formula $(*)$ follows on taking limits. In particular the
+attachment consists just of a cyclic line diagram and its
+identifications with the exterior line. One sector identification
+and the gallery determine the rest by $(*)$, with the boundary
+monodromy condition on closing the circuit.
+
+At a double zero the graph formulas of the preceding section convert
+this datum into two filtration-preserving maps $a,b$ between
+the two nearby branch fibres. Conversely $a,b$ and the identification
+of these fibres recover $W_z=P\oplus Q$ with its minimum norm and
+all four lines. The branch meridians are $1+ba$ and $(1+ab)^{-1}$.
+If $m$ is odd, the product of the $J_i$ interchanges the two lines
+and has determinant one. Its square is $-I$, so the meridian on the
+single normalized branch is $-1$. For even $m$ the two eigenvalues
+are reciprocal.
+
+\subsection*{Reconstruction by parallel transport}
+Everything in the inverse is read on the punctured spectral curve
+and its finite collection of attachments. In particular the flat
+system to be recovered is unnecessary for defining the crossing
+operators. With the orientation used in $(*)$, form on the receiving
+tangential fibre of $A$ the operator
+\[
+         B_i=f_i^{-1}J_i^{-1} f_i.
+\]
+Its difference from the identity maps the other sheet to the sheet
+corresponding to the common prong and kills that common sheet.
+Continue $B_i$ by the flat transport of $A$ along the entire
+separatrix from $z$. This is transport from its tangential fibre;
+at a crossing in the opposite transverse direction use $B_i^{-1}$.
+The choices of local branch labels and frames simply conjugate
+these formulas.
+
+Start with the ordinary $A$-transport along a path in $U$ and insert
+these operators in path order each time the path crosses a prong.
+Equivalently one first carries the factors to a common fibre by
+$A$-transport. Use flow boxes and take limits in their flat frames as
+in the forward construction. These products converge: if $s$ is
+flat distance from the emitting zero, the receiving sheet gains
+$2s\cos\theta$ relative to the other sheet. At $s=0$ the shear
+preserves the norm by $(*)$ and the adjacent splittings. Thus $B_i-I$
+has gain at least $2s\cos\theta$ for the sheet norm. This intrinsic
+estimate involves only $L$, the central filtration and the phase.
+
+For data extracted from $E$, verify the inverse on a flow box.
+Let $G_-,G_+$ denote the one-sided comparisons from the abelianized
+flat fibre to the original one at a crossing. They satisfy
+$G_+=JG_-$, where $J$ is the forward jump. In these flat frames the
+operator returning to ordinary continuation is
+\[
+                  G_+^{-1}G_-=G_-^{-1}J^{-1}G_- .
+\]
+It is parallel in $A$ along the prong: on a flow box both banks and
+the jump are constant under translation along the flow in their flat
+trivializations. Such boxes cover every compact subarc away from its
+emitter, and $(*)$ identifies its initial value with $B_i$. Hence the
+operators propagated from the singular data are exactly the inverse
+crossings throughout $U$.
+
+For clarity, the telescoping argument also applies to dense crossings.
+On a transversal with fixed projective norm, reduce modulo operators of
+gain at least $R>0$. Only finitely many crossings remain. The comparisons
+are constant modulo that subgroup between the remaining jumps, by their
+ordered-product definition. The finite product of the returning
+operators is therefore the comparison at its end inverted times
+the comparison at its start. Completeness gives the same identity
+in $\mathrm{GL}_2(F)$. Along flow segments the comparison is already
+constant. Thus the reconstructed transport on $U$ intertwines with
+the given $E|_U$ and preserves the identified norm as a norm field.
+Its meridians about $Z$ are trivial, so it extends uniquely as a flat
+system on $X$. The continuous norm is recovered at the missing
+points by its limit. This proves Theorem~\ref{thm:phase-inverse}.
+The theorem gives a left inverse on the image. It does not require
+a characterization of all filtered microlocal sheaves that occur.
+For higher zero orders the identification of the polygon with an
+independently defined microlocal category remains open.
+
+\subsection*{Which systems can have zero arrows?}
+Suppose every zero is double. The normalization
+$\widetilde Y\to X$ of the spectral curve is an unramified double
+cover. If both arrows vanish at every node, the four lines at each
+node alternate between two fixed lines. Every $J_i$ and every $B_i$
+is then the identity. Both upstairs meridians are one, so $L$ extends
+across the punctures of $\widetilde Y$, and the inverse gives
+$E=\pi_*L$ on $X$. For the explicitly induced system in the
+genus-two example, its apartment is the one joining its two
+imprimitivity lines. Every phase ray ends in one of these two lines,
+so all its node arrows vanish and the inverse recovers its
+inducing character up to the deck involution.
+
+The same spectral fibre also contains systems with nonzero arrows.
+Indeed $g(\widetilde Y)=3$ in that example, so the algebraic map
+inducing characters from this fixed cover has source the
+six-dimensional character torus of $\widetilde Y$. Its image
+closure has dimension at most six. The fixed harmonic fibre
+contains an open set of the ten-dimensional smooth downstairs
+character variety. A proper algebraic closed subset of dimension
+at most six cannot contain that open set. Every system in its
+complement in the open set therefore has a nonzero arrow at some
+node. This checks that the inverse genuinely uses the singular data
+even near the induced example.
+
+\subsection*{Reconstruction on a projective variety from a curve section}
+Let $X$ now be smooth projective of arbitrary positive dimension,
+with rank two and generically distinct sheets. For a smooth sufficiently
+ample complete-intersection curve $C\hookrightarrow X$ on which the
+two restricted forms are generically distinct, the preceding data on
+the projected spectral curve in $T^*C$ recover $E$ on $X$. One can
+arrange distinctness by choosing the curve through an ordinary point
+with tangent outside the kernel of the difference of the two covectors,
+using sufficiently ample linear systems and Bertini. The pluriharmonic
+norm restricts to a harmonic norm, with spectral forms given by
+restriction. Theorem~\ref{thm:phase-inverse} therefore recovers the
+representation of $\pi_1(C)$. The Lefschetz hyperplane theorem
+\cite[Theorem~7.4]{milnor},
+applied along a smooth flag, gives a surjection
+$\pi_1(C)\twoheadrightarrow\pi_1(X)$, so there is a unique descended
+representation up to conjugacy. This construction depends on $C$;
+restriction to its tangent may introduce extra zeros where the two
+covectors on $X$ are distinct. An intrinsic polygon or microlocal
+object on all of a higher-dimensional $Y$ requires a further construction.
+
+\begin{thebibliography}{99}
+\bibitem{fenyes} A. Fenyes,
+\href{https://arxiv.org/abs/1510.05757}
+{\emph{A dynamical perspective on shear-bend coordinates}},
+arXiv:1510.05757.
+\bibitem{milnor} J. Milnor,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/milnmors.pdf}
+{\emph{Morse Theory}}, Annals of Mathematics Studies 51,
+Princeton University Press, 1963.
+\bibitem{bk} R. Bezrukavnikov and M. Kapranov,
+\href{https://www.numdam.org/articles/10.5802/afst.1502/}
+{\emph{Microlocal sheaves and quiver varieties}},
+Ann. Fac. Sci. Toulouse Math. 25 (2016), 473--516.
+\bibitem{ddw} G. Daskalopoulos, S. Dostoglou and R. Wentworth,
+\href{https://www.math.umd.edu/~raw/papers/MorganShalen.pdf}
+{\emph{On the Morgan--Shalen compactification of the
+$\mathrm{SL}(2,\mathbb C)$ character varieties of surface groups}},
+Duke Math. J. 101 (2000), 189--207.
+\bibitem{clean} Project note, \emph{Clean arithmetic norm
+microsupport for arbitrary spectral cycles}, local theorem and
+ordinary-sheet microstalk calculation,\allowbreak\
+\nolinkurl{notes/clean_harmonic_norm_microsupport_arbitrary_spectra.md}.
+\bibitem{ber} V. Berkovich,
+\href{https://www.wisdom.weizmann.ac.il/~vova/ICM98_1998.pdf}
+{\emph{$p$-Adic analytic spaces}}, ICM 1998, Vol.~II, 141--151.
+\bibitem{knps} L. Katzarkov, A. Noll, P. Pandit and C. Simpson,
+\href{https://arxiv.org/abs/1311.7101}{\emph{Harmonic maps to buildings
+and singular perturbation theory}}, Comm. Math. Phys. 336 (2015).
+\bibitem{pivots} Project note, \emph{Analytic units and balancing for
+persistent periods of building spectra}, section on pivot products,
+\nolinkurl{notes/analytic_units_for_periods_of_reduced_building_spectra.tex}.
+\bibitem{network} Project note, \emph{Abelianization and nonabelianization
+over a non-archimedean local field}, section on undoing crossings,
+\nolinkurl{notes/abelianization_over_a_local_field/main.tex}.
+\bibitem{charts} Project note, \emph{Smooth spectral surfaces and the
+Dolbeault Hitchin image in odd residue characteristic}, section on
+regularity away from the spectral discriminant,\allowbreak\
+\nolinkurl{output/the_nonarchimedean_hitchin_map/companion/}\allowbreak
+\nolinkurl{smooth_spectral_hitchin_odd_residue.tex}.
+\bibitem{persistence} Project note, \emph{Discreteness and arithmetic
+reduction of nonarchimedean spectral data}, section on exact
+persistence on local charts,
+\nolinkurl{notes/nonarchimedean_spectral_discreteness.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,606 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ext}{\operatorname{Ext}}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{Ramified descent gives a microlocally nontrivial self-extension}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The actual refined norm-lattice sheaf over
+$\Q_2(\sqrt3)$ has a canonical ambient self-extension.
+On both half-period components its microstalk is
+$\OO_K/(\varpi^2)$.
+Thus it realizes the nonzero local self-extension
+of $\F_2$.
+We construct a third extension layer at a regular wall
+and at the ordinary rank-two harmonic fold.
+However, the square of this same canonical extension
+is nonzero on a finite diagram of free, Galois-stable
+lattices: a third layer there would lift the Fano
+incidence diagram to $\OO_K/(\varpi^3)$.
+This finite diagram is not a clean smooth-spectral
+harmonic example.
+Thus the note supplies an actual first extension and
+isolates a genuine remaining global obstruction; it
+does not establish ramification parity.
+
+\section{The ambient extension}
+
+Write
+\[
+ A=\Z_2,\qquad O=\OO_K=A[\varpi],\qquad
+ K=\Q_2(\sqrt3),\qquad \varpi=1+\sqrt3.
+\]
+Then
+\begin{equation}\label{eq:quadratic}
+ \varpi^2-2\varpi-2=0,\qquad v_K(2)=2.
+\end{equation}
+Let $\sigma$ be the nontrivial automorphism of $K/\Q_2$;
+thus $\sigma(\varpi)=2-\varpi$.
+
+Let $P$ be a sheaf of $O$-modules, or a diagram of
+$O$-modules, equipped with a $\sigma$-semilinear
+involution $T$:
+\[
+ T^2=1,\qquad T(ap)=\sigma(a)T(p).
+\]
+All constructions below are in the corresponding
+abelian category.
+The refined lattice sheaf $P_K$ has this structure:
+coefficient conjugation fixes the original
+$\Q_2$-vector space, preserves the extended norm,
+and commutes with the original representation and
+the scalar-$2$ time-period descent.
+
+More explicitly, write $P_0$ for the original
+$A$-lattice sheaf at time $t=T/2$, and $P_1$
+for its translate evaluated at $t-\frac12$.
+The coefficient decomposition
+$V_K=V\oplus\varpi V$ gives
+\begin{equation}\label{eq:two-lattices}
+ \Res_A P_K=P_0\oplus P_1,\qquad
+ (v,w)\longmapsto v+\varpi w.
+\end{equation}
+Indeed, in any original norm basis,
+\[
+ \nu_K(v+\varpi w)=
+       \min\{2\nu(v),\,1+2\nu(w)\}.
+\]
+The two contributions to each coefficient have
+different valuation parity and cannot cancel.
+Thus the strict inequality $\nu_K>T$ is
+equivalent to the two lattice conditions in
+\eqref{eq:two-lattices}.
+Let $a:P_0\to P_1$ be inclusion and
+$b:P_1\to P_0$ multiplication by $2$.
+Then $ab=ba=2$, and on \eqref{eq:two-lattices}
+the coefficient actions are
+\[
+ \varpi=\begin{pmatrix}0&b\\a&2\end{pmatrix},
+ \qquad
+ T=\begin{pmatrix}1&b\\0&-1\end{pmatrix}.
+\]
+These identities also verify the semilinear
+structure without a choice of norm basis.
+
+\begin{proposition}\label{prop:extension}
+There is a natural objectwise exact sequence
+\begin{equation}\label{eq:extension}
+ 0\longrightarrow P\xrightarrow{j}
+ E_2:=O\otimes_A\Res_A P
+ \xrightarrow{m}P\longrightarrow0,
+\end{equation}
+where
+\[
+ m(a\otimes p)=ap,\qquad
+ j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p).
+\]
+Its class $\epsilon_P\in\Ext^1_O(P,P)$ becomes
+zero after restriction to $A$, and
+$2\epsilon_P=0$.
+If $P$ has free $O$-stalks of rank $r$, then $E_2$
+has free $O$-stalks of rank $2r$.
+\end{proposition}
+
+\begin{proof}
+Using the $A$-basis $(1,\varpi)$ of $O$, write
+$E_2=\Res_A P\oplus\Res_A P$.
+The maps in \eqref{eq:extension} become
+\[
+ m(p,q)=p+\varpi q,\qquad
+ j(p)=(-\varpi T(p),T(p)).
+\]
+These formulas give injectivity, surjectivity, and
+exactness directly.
+The relation \eqref{eq:quadratic}, together with
+$T\varpi=(2-\varpi)T$, shows that $j$ is $O$-linear.
+Equivalently, before identifying the kernel using
+$T$, the kernel is the conjugate $O$-module $P^\sigma$.
+The $A$-linear section $p\mapsto1\otimes p$ proves
+the assertion about restriction.
+
+There is also an $O$-linear map
+\[
+ s_d:P\longrightarrow E_2,\qquad
+ s_d(p)=\varpi\otimes p+1\otimes\varpi p-2\otimes p.
+\]
+To check linearity, apply \eqref{eq:quadratic} to
+the two occurrences of $\varpi$; their difference
+annihilates their sum minus $2$.
+One has
+$ms_d=(2\varpi-2)\operatorname{id}_P$.
+Thus $(2\varpi-2)\epsilon_P=0$.
+Since $\varpi-1=\sqrt3$ is a unit, this is equivalent
+to $2\epsilon_P=0$.
+Finally, a free rank-$r$ $O$-module is free of
+rank $2r$ over $A$, proving the stalk-rank assertion.
+\end{proof}
+
+For the actual norm sheaf, the middle object
+has the transparent decomposition
+\[
+ E_2=(O\otimes_A P_0)\oplus(O\otimes_A P_1).
+\]
+It is the direct sum of the two scalar-extended
+original lattice sheaves, with the nontrivial
+extension maps supplied by ramified descent.
+
+\begin{proposition}\label{prop:micro}
+Suppose that the normalized microstalk of $P$ at
+a smooth point of its microlocal support is
+$k=O/(\varpi)=\F_2$.
+Then \eqref{eq:extension} microlocalizes to
+\begin{equation}\label{eq:micro}
+ 0\longrightarrow k\xrightarrow{\;\varpi\;}
+ O/(2)\longrightarrow k\longrightarrow0.
+\end{equation}
+In particular its class is the nonzero element
+of $\Ext^1_O(k,k)$, and its middle module is
+$O/(\varpi^2)$.
+For the clean refined norm sheaf this conclusion
+holds on both half-period components, including
+at their smooth spectral points above folds.
+\end{proposition}
+
+\begin{proof}
+Restriction of coefficients and tensoring by the
+finite free $A$-module $O$ commute with the local
+Morse complexes defining microlocalization.
+Thus the middle microstalk is
+$O\otimes_A k=O/(2)$.
+On the microstalk $T$ induces the identity, since
+the only automorphism of the one-dimensional
+$\F_2$-space is the identity; multiplication by
+$\varpi$ on the last tensor factor is zero.
+The formula for $j$ therefore gives exactly
+\eqref{eq:micro}.
+Its middle module has length two and is not
+killed by $\varpi$, so the extension is nontrivial.
+The last assertion uses the clean-microsupport
+statement for $P_K$, not a restriction to the
+unramified locus of the spectral projection.
+\end{proof}
+
+\section{What a vanishing square would provide}
+
+\begin{lemma}\label{lem:third}
+If $\epsilon_P^2=0$ in $\Ext^2_O(P,P)$, there is
+an objectwise exact sequence
+\[
+ 0\longrightarrow E_2\longrightarrow E_3
+                 \longrightarrow P\longrightarrow0
+\]
+whose pushout by $m:E_2\to P$ is
+\eqref{eq:extension}.
+At each point covered by Proposition~\ref{prop:micro},
+the normalized microstalk of $E_3$ is
+$O/(\varpi^3)$.
+If $P$ has free $O$-stalks, so does $E_3$.
+\end{lemma}
+
+\begin{proof}
+The long exact Ext sequence for
+\eqref{eq:extension} contains
+\[
+ \Ext^1_O(P,E_2)\longrightarrow\Ext^1_O(P,P)
+       \xrightarrow{\;\epsilon_P\circ-\;}
+          \Ext^2_O(P,P).
+\]
+Hence $\epsilon_P^2=0$ lifts $\epsilon_P$ to an
+extension class in $\Ext^1_O(P,E_2)$.
+Microlocalization gives an extension of $k$ by
+$O/(\varpi^2)$, with pushout the nonzero
+extension of $k$ by $k$.
+For any $O$-module $N$ one has
+$\Ext^1_O(k,N)=N/\varpi N$.
+Consequently
+\[
+ \Ext^1_O(k,O/(\varpi^2))
+       \longrightarrow\Ext^1_O(k,k)
+\]
+is an isomorphism.
+The resulting nonzero extension has middle
+module $O/(\varpi^3)$.
+Exactness of the microstalk triangle shows that
+there are no other cohomology groups.
+At ordinary stalks, extensions of free
+$O$-modules are free.
+\end{proof}
+
+The lemma has a rank-$d$ version: if the local
+extension class is the identity matrix in
+$\Ext^1_O(k^d,k^d)$, the middle microstalk in
+the third layer is $(O/(\varpi^3))^d$.
+Neither $2\epsilon_P=0$ nor rational splitting
+proves the vanishing of its square.
+Section~\ref{sec:fano} gives a concrete nonzero
+square with both of those properties.
+
+\section{A regular wall and the full ordinary fold}
+
+At a regular wall, after removing inactive
+summands and choosing bases, the generization
+is $O\xrightarrow{\varpi}O$.
+For the first extension its matrix is
+\[
+ J_2(\varpi)=
+ \begin{pmatrix}\varpi&-1\\0&\varpi\end{pmatrix}.
+\]
+The corresponding third-layer candidate is
+$J_3(\varpi)=\varpi I_3-N_3$, where $N_3$ has
+ones immediately above the diagonal and zero
+elsewhere.
+Its cokernel is $O/(\varpi^3)$.
+We now check that these matrices extend
+through the actual ordinary harmonic fold,
+and that the first layer is the canonical
+extension of Proposition~\ref{prop:extension}.
+
+In a small disk transverse to the ramification,
+the order-$3/2$ harmonic fold has three sectors.
+On sector $i$, write $a>0$ for its flat height
+distance, with $a=0$ on the sector boundaries.
+At one refined time phase the lattice stalks
+are
+\begin{equation}\label{eq:fold}
+ P=
+ \begin{cases}
+ C=O^2,&t<-a,\\
+ N_i,&-a\le t<a,\\
+ A_0=\varpi O^2,&t\ge a.
+ \end{cases}
+\end{equation}
+Here $N_i$ is the inverse image of the $i$th
+line in $k^2$.
+The symbols $A_0,C$ in this section denote
+lattices, not coefficient rings.
+The maps are inclusions, so the three composites
+$A_0\to N_i\to C$ agree.
+At the vertex the stalk is $A_0$.
+
+Use the bases $(\varpi e_1,\varpi e_2)$ of
+$A_0$, $(e_1,e_2)$ of $C$, and respectively
+\[
+ (e_1,\varpi e_2),\quad
+ (\varpi e_1,e_2),\quad
+ (e_1+e_2,\varpi e_2)
+\]
+of the three middle lattices.
+The matrices for $N_i\to C$ and $A_0\to N_i$
+are evaluations at $z=\varpi$ of
+\begin{align*}
+ A_1(z)&=\diag(1,z),&
+ B_1(z)&=\diag(z,1),\\
+ A_2(z)&=\diag(z,1),&
+ B_2(z)&=\diag(1,z),\\
+ A_3(z)&=\begin{pmatrix}1&0\\1&z\end{pmatrix},&
+ B_3(z)&=\begin{pmatrix}z&0\\-1&1\end{pmatrix}.
+\end{align*}
+They satisfy the polynomial identities
+\begin{equation}\label{eq:fold-identities}
+ A_i(z)B_i(z)=zI_2,\qquad A_i'(z)B_i'(z)=0.
+\end{equation}
+
+\begin{lemma}\label{lem:derivative}
+In the displayed bases, stalkwise $O$-linear
+splittings of \eqref{eq:extension} identify its
+off-diagonal matrices on the fold arrows with
+$-A_i'(\varpi)$ and $-B_i'(\varpi)$.
+\end{lemma}
+
+\begin{proof}
+If $V\to W$ is an arrow with matrix
+$F=F_0+\varpi F_1$ in bases defined over $A$
+except for the indicated factors of $\varpi$,
+let $C_W$ be the matrix of the semilinear
+involution on the target basis.
+Writing the induced module in the basis
+$1\otimes e_j,1\otimes\varpi e_j$, its matrix is
+\[
+ \begin{pmatrix}F_0&2F_1\\F_1&F_0+2F_1\end{pmatrix}.
+\]
+The induced map on the source section differs
+from the section of its image by
+$(-\varpi F_1p,F_1p)$.
+In this left-$O$ basis, the kernel embedding
+$j$ has matrix
+$\bigl(\varpi\sigma(C_W),-\sigma(C_W)\bigr)$.
+Indeed, with $x$ denoting the right-hand
+uniformizer in $O\otimes_A O$, one has
+$(\varpi-x)x=\sigma(\varpi)(\varpi-x)$.
+Thus the extension matrix is
+$-\sigma(C_W)^{-1}F_1=-C_WF_1$;
+the last equality follows from
+$C_W\sigma(C_W)=I$.
+
+Put $c=\sigma(\varpi)/\varpi\in O^\times$.
+For the targets $C,N_1,N_2,N_3$ the matrices
+$C_W$ are respectively
+\[
+ I_2,\qquad \diag(1,c),\qquad
+ \diag(c,1),\qquad \diag(1,c).
+\]
+For each $B_i$, its derivative has image in
+the coordinate on which the corresponding
+$C_W$ equals $1$.
+For each $A_i$ the target is $C$.
+Therefore $C_WF_1=F_1$ for all six arrows,
+giving the asserted negative derivatives.
+\end{proof}
+
+\begin{proposition}\label{prop:fold-third}
+The ordinary fold admits an ambient third
+extension layer realizing $\epsilon_P$ twice,
+with normalized microstalk $O/(\varpi^3)$
+and with no additional microsupport.
+In particular the canonical square vanishes
+on this local fold model.
+\end{proposition}
+
+\begin{proof}
+Replace $z$ in all six matrices by $J_3(\varpi)$.
+Equation~\eqref{eq:fold-identities} makes all
+three bottom-to-top composites equal.
+This defines an actual sheaf on the fold
+stratification, not just matrices on separate
+walls.
+One explicit construction is to use the
+sublattice sheaf \eqref{eq:fold} over
+$A[z]$, with $zA[z]^2$ and
+$\operatorname{im}A_i(z)$ as its stalks, and
+tensor with the $A[z]$-module $O^3$ on which
+$z$ acts by $J_3(\varpi)$.
+All its stratum stalks are free over $A[z]$.
+The resulting inclusion matrices are injective,
+since $J_3(\varpi)$ is invertible over $K$.
+
+The Jordan filtration yields three successive
+copies of $P$.
+Lemma~\ref{lem:derivative} identifies both
+adjacent two-layer quotients with the
+canonical $E_2$.
+It follows that the sheaf realizes the third
+layer of Lemma~\ref{lem:third}, locally.
+At a regular front its microstalk is
+$\operatorname{coker}J_3(\varpi)=O/(\varpi^3)$.
+As an iterated extension of $P$, it has
+microsupport contained in $\SS(P)$.
+The local constancy of microlocal data along
+the smooth spectral Lagrangian therefore
+gives the same normalized microstalk at the fold.
+
+For a direct fold check, let $H=O^3$ and
+$J=J_3(\varpi)$.
+The three middle submodules of $H^2$ are
+\[
+ H\oplus JH,\qquad JH\oplus H,\qquad
+ \{(v,v+Jw):v,w\in H\}.
+\]
+Their pairwise sums are $H^2$ and their
+pairwise intersections are $(JH)^2$.
+The cokernel of the diagonal map
+\[
+ H^2\longrightarrow\bigoplus_{i=1}^3 H^2/N_i
+\]
+is $H/JH$, since on the quotients the map is
+$(a,b)\mapsto(b,a,b-a)$.
+The negative-side Morse complex has this
+cokernel and intersection $(JH)^2$; the
+vertex stalk maps isomorphically to that
+intersection.
+Only $H/JH=O/(\varpi^3)$ remains, with the
+same fold normalization as for $P$.
+\end{proof}
+
+This is a local result near either of the
+two translated fold components.
+Transport to the other phase by multiplication
+by $\varpi$ changes $T$ to $cT$, where
+$c=\sigma(\varpi)/\varpi$ is a unit.
+The corresponding extension class is a unit
+multiple of the first one; hence vanishing
+of its square transfers.
+Its normalized microstalk class is unchanged,
+since $c\equiv1\pmod{\varpi}$.
+It does not give compatible third layers
+on all patches of a global spectral surface.
+
+\section{A finite lattice diagram with nonzero square}
+\label{sec:fano}
+
+Let $\Lambda=O^3$, $W=\Lambda/\varpi\Lambda=k^3$,
+and let $\mathcal I$ be the poset of all
+linear subspaces of $W$, including $0$ and $W$.
+Define
+\[
+ D(U)=L_U=\{v\in\Lambda:\bar v\in U\},
+ \qquad D(U\subseteq U'):\ L_U\hookrightarrow L_{U'}.
+\]
+This diagram has free rank-three stalks and
+constant rationalization $K^3$.
+Coefficient conjugation preserves every
+$L_U$, so Proposition~\ref{prop:extension}
+defines a canonical class
+$\epsilon_D\in\Ext^1_{\mathcal I,O}(D,D)$.
+
+\begin{proposition}\label{prop:fano}
+One has
+\[
+ \epsilon_D^2\ne0\quad\text{in}\quad
+ \Ext^2_{\mathcal I,O}(D,D).
+\]
+Thus free stalks, constant rationalization,
+Galois descent, and rational vanishing do
+not suffice to force the square to vanish.
+\end{proposition}
+
+\begin{proof}
+For a diagram $F$, the derived cofiber
+of its bottom-to-top arrow
+$F(0)\to F(W)$ is an exact functor.
+On $D$ this cofiber is $k^3$ in degree zero.
+On its canonical first extension it is
+$(O/(\varpi^2))^3$, and the local extension
+class is the identity in
+$\Ext^1_O(k^3,k^3)=\operatorname{Mat}_3(k)$.
+This follows either from the proof of
+Proposition~\ref{prop:micro} or directly by
+using $\varpi e_1,\varpi e_2,\varpi e_3$
+as the bottom basis.
+
+Suppose $\epsilon_D^2=0$.
+Lemma~\ref{lem:third}, applied in the abelian
+category of diagrams, provides
+\[
+ 0\longrightarrow E_2\longrightarrow E_3
+                           \longrightarrow D\longrightarrow0
+\]
+lifting the first extension.
+All $E_3(U)$ are free of rank nine, and
+all structure maps are injective, as follows
+successively from injectivity in the
+subdiagram and quotient diagram.
+We may therefore identify them with
+submodules of $E_3(W)$.
+The rank-three version of
+Lemma~\ref{lem:third} gives
+\[
+ E_3(W)/E_3(0)\simeq R^3,\qquad
+ R=O/(\varpi^3).
+\]
+For completeness, the class of the extension
+of $k^3$ by $(O/(\varpi^2))^3$ maps to the
+identity under reduction of its Ext matrix
+modulo $\varpi$.
+That reduction is an isomorphism on Ext,
+so its middle module is indeed $R^3$,
+not merely a module of the same length.
+Its projection to the last quotient $k^3$
+has kernel $\varpi R^3$.
+
+Set $N_U=E_3(U)/E_3(0)\subset R^3$.
+Objectwise exactness, followed by the
+snake lemma for $0\subset U$, gives a
+three-step filtration of $N_U$ with
+successive quotients $U,U,U$.
+Consequently
+\begin{equation}\label{eq:length}
+ \operatorname{length}_O N_U=3\dim_k U.
+\end{equation}
+Its image under $R^3\to k^3$ is exactly $U$.
+If $d=\dim_k U$, choose $d$ elements of
+$N_U$ lifting a basis of $U$.
+Their columns have a unit $d\times d$ minor,
+so they span a free rank-$d$ direct summand
+of $R^3$.
+That summand already has length $3d$;
+\eqref{eq:length} shows that it is all of
+$N_U$.
+The $N_U$ would therefore be an
+inclusion-preserving lift of every subspace
+of $k^3$ to a free direct summand of $R^3$
+of the same rank.
+
+We recall the elementary contradiction.
+Normalize the coordinate point lifts to
+$Re_1$, $Re_2$, and $Re_3$.
+The point lifting $k(e_1+e_2+e_3)$ has
+three unit coordinates; diagonal rescaling
+makes it $R(e_1+e_2+e_3)$.
+A plane containing two of these independent
+points must be their $R$-span, since that
+span is already a rank-two direct summand
+of the required length.
+Intersecting the appropriate such planes
+forces the other three point lifts to be
+\[
+ R(e_1+e_2),\qquad
+ R(e_1+e_3),\qquad
+ R(e_2+e_3).
+\]
+For example the first is the intersection
+of $Re_1+Re_2$ with
+$Re_3+R(e_1+e_2+e_3)$.
+In the Fano plane the three displayed
+points lie in one common plane.
+Their lifts would thus lie in a free
+rank-two summand, forcing
+\[
+ \det\begin{pmatrix}
+ 1&1&0\\1&0&1\\0&1&1
+ \end{pmatrix}=-2
+\]
+to be zero in $R$.
+But $v_K(2)=2<3$, so $2\ne0$ in $R$.
+This contradiction proves the proposition.
+\end{proof}
+
+\begin{remark}[Limit of the obstruction]
+The finite diagram in Proposition~\ref{prop:fano}
+is built from genuine refined lattices and
+has the same semilinear descent used for $P_K$.
+It is not exhibited as the stalk diagram
+of a harmonic norm map with clean smooth
+spectral support.
+No counterexample to the desired
+ramification-parity theorem follows.
+Conversely, the local fold construction
+does not supply a global nullhomotopy of
+$\epsilon_{P_K}^2$.
+An affirmative global argument must use
+information beyond the coefficient
+extension and free-stalk properties
+tested here.
+\end{remark}
+
+Finally, merely changing the $O$-action on
+a fixed underlying $A$-microlocal complex
+whose cohomology is killed by $2$ cannot
+produce $O/(\varpi^3)$.
+The latter has nonzero multiplication by
+$2$, because $v_K(2)=2<3$.
+A successful third layer must therefore
+contain a genuinely new underlying
+$A$-extension; it is not just a
+rearrangement of the two characteristic-two
+layers of $E_2$.
+This observation does not constrain arbitrary
+ambient positive-Ext constructions.
+
+\end{document}

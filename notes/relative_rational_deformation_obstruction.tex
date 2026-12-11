@@ -1,0 +1,396 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathscr A}
+\newcommand{\cB}{\mathscr B}
+\newcommand{\cF}{\mathscr F}
+
+\title{Relative rational deformations of periodic lattice sheaves}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+A specified deformation of the rational local system imposes a
+\emph{relative} third-layer obstruction, in addition to the absolute
+Yoneda square of the first extension.  We separate these two
+obstructions and compute the relative one on an actual two-wall
+circle.  A compact rank-one harmonic example then shows that changing
+only the rational time period, while keeping the spatial representation
+fixed, need not produce a global lift, even when ramification is zero.
+The monomial construction succeeds by deforming the spatial monodromy
+as well.  These statements neither prove numerical ramification parity
+nor exclude lifts with an appropriately varying spatial representation.
+
+\section{The first extension and its rational splitting}
+
+Throughout let
+\[
+ A=\Z_2,\quad O=A[\varpi],\quad K=\Q_2(\sqrt3),\quad
+ \varpi=1+\sqrt3,\quad \varpi^2=2\varpi+2.
+\]
+Put
+\[
+ q=2/\varpi=\varpi-2,\qquad
+ c=2/\varpi^2=q/\varpi\in O^\times,
+ \qquad B_n=O[\eta]/(\eta^n),\quad D_n=K[\eta]/(\eta^n).
+\]
+Let $M$ be the ambient real manifold, and let $P$ be an ordinary
+constructible $O$-sheaf with finite free stalks and rationalization
+$V=P\otimes_O K$ an ordinary local system.  Suppose $P$ carries
+the coefficient-conjugation involution $T$, semilinear for
+$\sigma(\varpi)=2-\varpi$.  The actual refined harmonic lattice
+sheaf has these properties.
+
+The canonical extension of \cite[Proposition 1]{Descent} is
+\begin{equation}\label{eq:e2}
+ 0\longrightarrow P\xrightarrow{j}
+ E_2=O\otimes_A\Res_A P\xrightarrow{m}P\longrightarrow0,
+ \qquad
+ j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p),\quad
+ m(a\otimes p)=ap.
+\end{equation}
+Write $\epsilon\in\Ext^1_O(P,P)$ for its class.  Its rational
+splitting is natural, not merely a choice of splittings on charts.
+Indeed the $O$-linear map
+\[
+ s_d(p)=\varpi\otimes p+1\otimes\varpi p-2\otimes p
+\]
+satisfies $ms_d=d\operatorname{id}$ for $d=2\varpi-2$.
+The relation
+$(\varpi\otimes1-1\otimes\varpi)
+ (\varpi\otimes1+1\otimes\varpi-2)=0$
+checks its $O$-linearity.  Hence
+\begin{equation}\label{eq:split}
+ s=d^{-1}s_d:V\longrightarrow E_2\otimes_O K
+ \quad\text{satisfies}\quad ms=\operatorname{id}_V.
+\end{equation}
+The endomorphism $\eta=jm$ makes $E_2$ a $B_2$-sheaf with free
+$B_2$-stalks.  The identifications in \eqref{eq:e2} specify its
+two associated graded pieces.
+
+A \emph{strict third lift} below means an ordinary constructible
+$B_3$-sheaf $E_3$ with free $B_3$-stalks, an identification
+$E_3/\eta^2E_3=E_2$, and the indicated identifications of its
+associated graded pieces with $P$.  Its $O$-stalk rank is three
+times that of $P$.  Its two adjacent extensions are
+\eqref{eq:e2}, so it is a blended extension and necessarily
+$\epsilon^2=0$.  Conversely an unrestricted blended extension
+has such a $B_3$-structure: use the identification of its quotient
+by the bottom $P$ with its subobject $E_2$ to define $\eta$.
+Freeness follows at stalks by lifting a basis of $P$ and applying
+$1,\eta,\eta^2$.
+These are statements about ordinary free-stalk lifts with the
+specified nilpotent structure, not about arbitrary complexes.
+
+\section{Absolute and relative obstruction classes}
+
+Use derived global Hom, and set
+\begin{equation}\label{eq:fiber}
+ \cA=\RHom_O(P,P),\qquad
+ \cB=\RHom_K(V,V),\qquad
+ \cF=\operatorname{fib}(\cA\longrightarrow\cB).
+\end{equation}
+Rationalization gives the displayed map.  No assertion that a
+pointwise lattice diagram is a classifying map of isomorphisms
+is involved.  Since $V$ is locally free as a $K$-local system,
+$H^j(\cB)=H^j(M,\End_K V)$.
+In particular the fiber sequence gives
+\begin{equation}\label{eq:les}
+ H^1(\cA)\longrightarrow H^1(\cB)
+ \xrightarrow{\partial}H^2(\cF)
+ \longrightarrow H^2(\cA)\longrightarrow H^2(\cB).
+\end{equation}
+
+\begin{proposition}\label{prop:relative}
+Fix the first extension \eqref{eq:e2}, its rational splitting
+\eqref{eq:split}, and a rational third lift with its specified
+reduction to $E_2\otimes K$.
+At the square-zero third-layer lifting stage its relative
+obstruction is a class in $H^2(\cF)$ whose image in $H^2(\cA)$
+is $\epsilon^2$.  Every strict lift realizing the prescribed
+rational third lift makes this relative class zero.
+
+Changing the prescribed rational third lift by
+$\kappa\in H^1(\cB)$ changes the relative obstruction by
+$-\partial\kappa$, with the fiber-complex convention below.
+In particular it does not change $\epsilon^2$ or its image
+under microlocalization.
+\end{proposition}
+
+\begin{proof}
+Here is the usual square-zero lifting calculation, also fixing
+the sign and the meaning of the relative class.  Use a dg or
+\v Cech-resolution model for the derived endomorphism complexes
+and write $\phi:\cA\to\cB$ for rationalization.  Represent the
+first extension by a closed degree-one element $e$.  The equation
+for a second-order correction $z\in\cA^1$ is
+\begin{equation}\label{eq:mc}
+ dz=-e^2.
+\end{equation}
+For a diagram of free modules this is simply the multiplication
+law for matrices $F+\eta D+\eta^2H$: the third block of a
+composite contains the product of the two first blocks.  The
+same calculation on a resolution gives \eqref{eq:mc} for sheaves;
+its cohomology obstruction is Yoneda composition.  No division
+by two in a Lie-bracket formula is being used.
+
+Write $b\in\cB^1$ for the correction in the prescribed rational
+lift, so $db=-\phi(e)^2$.  Such corrections exist since the
+first extension splits rationally.  For example, if
+$dr=\phi(e)$, then $b=-r\phi(e)$ is one correction.
+Use the explicit fiber complex
+\[
+ \cF^j=\cA^j\oplus\cB^{j-1},\qquad
+ d(a,b')=(da,\phi(a)-db').
+\]
+The relative obstruction is represented by
+\begin{equation}\label{eq:ob}
+ (e^2,-b)\in\cF^2.
+\end{equation}
+It is closed.  If an integral correction $z$ realizes the
+rational one up to the prescribed second-order comparison,
+then $dz=-e^2$ and $\phi(z)-b=dv$ for some $v\in\cB^0$.
+Consequently \eqref{eq:ob} is $d(-z,-v)$.
+The construction is unchanged in cohomology by changes of
+resolution, first-order representatives, or comparison gauges;
+equivalently it is the connecting obstruction for the blended
+extension together with its rational identification.
+We only need its necessity for strict ordinary lifts, not a
+claim that every derived nullhomotopy preserves additional
+geometric constraints on a sheaf.
+
+With the fixed first-order rational trivialization, rational
+third corrections differ by a closed degree-one cochain,
+modulo exact cochains.  Replacing $b$ by $b+z_K$ changes
+\eqref{eq:ob} by $(0,-z_K)$.  In the convention above
+$\partial[z_K]$ is represented by $(0,z_K)$, proving the
+asserted variation.  Projection to $\cA$ kills this change
+already at the cochain level.
+\end{proof}
+
+For the actual clean harmonic lattice sheaf, the
+coefficient-compatible sign model of \cite{Square} identifies
+the microlocal square with
+\[
+ \mu(\epsilon^2)=\iota(\alpha),\qquad
+ \alpha=[R]\bmod2.
+\]
+Thus $\partial\kappa$ changes neither this class nor any of its
+pairings with integral two-cycles.  This does not say that a
+rational deformation cannot participate in a successful
+\emph{construction} of a global lift.  It says that choosing
+its monodromy does not itself alter the absolute obstruction
+which such a construction must kill.
+
+\section{An exact computation on the two-wall circle}
+
+Let $P$ now be the refined rank-one constant-norm sheaf on a
+circle, with period deck operator $2$.  On the time cover its
+successive plateaus are $O,\varpi O,2O$.  At a jump the stalk
+is the smaller, future-side lattice.  Thus the two nonidentity
+generizations have matrices
+\[
+ F_1=\varpi,\qquad F_2=q,
+\]
+and their cyclic product is $2$.  All period calculations here
+use deck operators; positive parallel-transport holonomy with
+endpoint identification is their inverse.
+
+\begin{lemma}\label{lem:circle}
+For this sheaf a complex computing $\RHom_O(P,P)$ is
+\begin{equation}\label{eq:circle-complex}
+ C^0=O^2\xrightarrow{d}C^1=O^2,\qquad
+ d(a_0,a_1)=
+ \bigl(\varpi(a_1-a_0),q(a_0-a_1)\bigr).
+\end{equation}
+In particular $H^2(\cA)=0$.  Under the normalized deck-period
+coordinate $H^1(\cB)=K$, rationalization is
+\begin{equation}\label{eq:circle-map}
+ [(d_1,d_2)]\longmapsto d_1/\varpi+d_2/q,
+ \qquad \operatorname{im}H^1(\cA)=\varpi^{-1}O.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:circle-relative}
+ H^2(\cF)=K/\varpi^{-1}O.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The circle stratified by the two fronts has two interval
+stalks and two front stalks.  Its ordinary constructible
+sheaves are the diagrams with arrows from each front to
+its adjacent intervals.  The stalks of $P$ are free, so
+the standard vertex--arrow resolution computes derived Hom.
+Contracting the two identity-generization terms leaves
+\eqref{eq:circle-complex}.  This is also the two-vertex
+description with arrows $1\to0$ and $0\to1$ of respective
+matrices $\varpi$ and $q$.
+
+For a first-order variation of the two arrows, their product
+is $2+\eta(qd_1+\varpi d_2)$.  Dividing its variation by
+$2$ proves \eqref{eq:circle-map}.  Since $q=c\varpi$ with
+$c$ a unit, its image is exactly $\varpi^{-1}O$.
+Equation \eqref{eq:circle-relative} follows from
+\eqref{eq:les} and $H^2(\cA)=0$.
+\end{proof}
+
+The canonical first extension has arrow matrices
+$\varpi-\eta$ and $q+c\eta$ over $B_2$, by the explicit
+calculation in \cite{Periodic}.  It is represented in
+\eqref{eq:circle-complex} by $(-1,c)$.  This is a nonzero
+torsion class, with zero rational image, and its absolute
+square is zero.
+
+A strict rank-one third lift with these fixed first-order
+matrices has arrows
+\[
+ \varpi-\eta+a\eta^2,\qquad q+c\eta+b\eta^2,
+ \qquad a,b\in O.
+\]
+The normalized second-order deck-period coefficient is
+\begin{equation}\label{eq:period-coset}
+ \kappa=\frac{qa+\varpi b-c}{2}
+ \ \in\ -\varpi^{-2}+\varpi^{-1}O,
+\end{equation}
+and every element of this coset occurs.  The choice $a=b=0$
+is the actual polynomial lift with period
+\[
+ h=(\varpi-\eta)(q+c\eta)=2-c\eta^2.
+\]
+Keeping period exactly $2$ would require $\kappa=0$, which
+is not in \eqref{eq:period-coset}.  Equivalently the difference
+between these two prescribed rational lifting problems is
+the nonzero boundary class of $\varpi^{-2}$ in
+\eqref{eq:circle-relative}.  Thus the relative obstruction
+can be nonzero while the absolute square is zero.  This
+circle is the vertical restriction of an actual harmonic
+lattice sheaf, not an abstract sign-gerbe example.
+
+\section{A compact obstruction to changing only the time period}
+
+Let $X=E\times E'$ be an abelian surface and let
+$\chi:\pi_1(X)\to\Z$ be a primitive integral character,
+nonzero on the first elliptic factor.  Represent it by a
+harmonic real one-form and write its primitive on the universal
+cover as $a$, so
+\[
+ a(\gamma x)=a(x)+\chi(\gamma),\qquad
+ \rho(\gamma)=2^{-\chi(\gamma)}.
+\]
+The norm $\nu_x(v)=v_2(v)+a(x)$ satisfies
+$\nu_{\gamma x}(\rho(\gamma)v)=\nu_x(v)$.
+This is an actual apartment-valued pluriharmonic map.
+Its full spectrum is the graph of $2\partial a$, so $R=0$.
+The refined $O$-lattice sheaf on $M=X\times S^1$ is pulled
+back from the two-wall circle by
+\[
+ f(x,t)=t-a(x)\pmod\Z.
+\]
+Its rational descent action is
+\begin{equation}\label{eq:original-deck}
+ (\gamma,n):(x,t,v)\longmapsto
+ (\gamma x,t+n,2^{\,n-\chi(\gamma)}v).
+\end{equation}
+
+\begin{proposition}\label{prop:compact}
+There is no strict third lift of its canonical $E_2$ whose
+prescribed rational $D_3$-local system has descent operators
+\begin{equation}\label{eq:central-only}
+ (\gamma,n)\longmapsto 2^{-\chi(\gamma)}h^n,
+ \qquad h=2-c\eta^2.
+\end{equation}
+Thus allowing this central time-period deformation while
+keeping the spatial representation fixed is insufficient,
+even for an actual compact harmonic example with $R=0$.
+\end{proposition}
+\begin{proof}
+Choose $\gamma$ with $\chi(\gamma)=1$ and follow the closed
+loop in $M$ given by $t=a(x)+s_0$ modulo $\Z$, where
+$0<s_0<1/2$ is fixed.  It has deck class $(\gamma,1)$ and
+stays in the open plateau between the two fronts.  On it
+the original rational operator \eqref{eq:original-deck}
+is $1$; the ordinary sheaf and its canonical first extension
+are constant free modules.
+
+Any strict third lift is locally constant on this open
+stratum: it is a successive extension of copies of $P$,
+so it has no new microsupport there.  Its restriction to
+the loop is therefore a free rank-one $B_3$-local system.
+Its deck operator must lie in $B_3^\times$.
+But \eqref{eq:central-only} prescribes
+\[
+ 2^{-1}h=1-\eta^2/\varpi^2\notin B_3^\times.
+\]
+Changing a rational rank-one $D_3$-basis cannot change this
+scalar operator, since $D_3$ is commutative.  Equivalently
+no free rank-one $B_3$-lattice in $D_3$ is preserved by
+that operator.  This is the required contradiction.
+\end{proof}
+
+The corrected monomial spatial deformation is
+\begin{equation}\label{eq:corrected}
+ \rho_3(\gamma)=h^{-\chi(\gamma)},\qquad
+ (\gamma,n)\longmapsto h^{n-\chi(\gamma)}.
+\end{equation}
+It does produce a strict global lift.  Explicitly put
+$f_3=\varpi-\eta$ and define, for $m\in\Z$,
+\[
+ L_3(s)=
+ \begin{cases}
+ h^mB_3,&m-\tfrac12\le s<m,\\
+ h^mf_3B_3,&m\le s<m+\tfrac12.
+ \end{cases}
+\]
+The sheaf with stalk $L_3(t-a(x))$ descends under
+\eqref{eq:corrected}, since $L_3(s+1)=hL_3(s)$.
+It has free $B_3$-stalks and canonical reduction to $E_2$;
+the latter identification, including the period seam and
+the two end objects, is proved in \cite{Periodic,Monomial}.
+Its two regular microstalks are $O/(\varpi^3)$.
+On the loop used above its deformed operator is now $1$.
+
+In normalized second-order coordinates,
+\eqref{eq:central-only} contributes $-n/\varpi^2$, whereas
+\eqref{eq:corrected} contributes
+$-(n-\chi(\gamma))/\varpi^2$.
+The missing spatial term is therefore explicit.  We do not
+assert an unrestricted classification of global Ext images
+or that such spatial corrections exist for a nonmonomial
+representation.  In particular this counterexample to a
+specified rationalization is not a counterexample to
+absolute lifting or to ramification parity.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Descent}
+\emph{Ramified descent gives a microlocally nontrivial
+self-extension}, companion note
+\path{ramified_descent_self_extension.tex}.
+\bibitem{Square}
+\emph{A ramified Yoneda square and numerical ramification parity},
+companion note \path{ramified_yoneda_square_parity.tex}.
+\bibitem{Periodic}
+\emph{Periodic polynomial lattice lifts with deformed rational
+monodromy}, companion note
+\path{periodic_polynomial_lattice_lifts.tex}.
+\bibitem{Monomial}
+\emph{Global periodic microlocal lifts for monomial representations},
+companion note \path{monomial_periodic_microlocal_lifts.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,537 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\title{Nefness of ramification relations with arbitrary multiplicities}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For a smooth finite embedded spectral surface whose projection has
+rank one everywhere on its reduced ramification divisor, we prove
+nefness of the dual of the algebra restricted to every normalized
+ramification component.  There is no restriction on generic
+ramification indices or on the number of simultaneous ramified
+points.  The proof orders saturated annihilator quotients by
+rational numbers and uses intrinsic conormal maps, including all
+collision divisors.  A tensor-factor corollary removes the
+uniqueness condition on high-index ramified blocks.  Its stated
+high-index corank condition is now supplied for every full smooth
+tensor product over a minimal surface of general type by the
+independent signed corank argument of \cite{General}.
+The nefness theorem itself still assumes corank one for arbitrary
+spectral surfaces; it does not settle simple-monodromy parity.
+
+\section{Kernel lines and the Jacobian jets}
+
+Let $X$ be a connected smooth projective complex surface and let
+\[
+ i:T\hookrightarrow T^*X,\qquad p:T\longrightarrow X
+\]
+be a full smooth reduced finite spectral surface.  The surface
+$T$ need not be connected.  Finite flatness follows from miracle
+flatness.  Its tautological holomorphic one-form is closed by
+projectivity, so the embedding is Lagrangian.  Put
+\[
+ R=\operatorname{Ram}(p)=\sum_h(m_h-1)R_h,\qquad m_h\ge2.
+\]
+Assume throughout the nefness theorem that $dp$ has rank one at
+every point of $R_{\mathrm{red}}$.
+
+The kernel and image of $dp$ are then line bundles $K_R,I_R$
+on the possibly singular reduced divisor.  The vertical
+derivative and the Lagrangian condition give
+\begin{equation}\label{eq:kernel}
+ K_R=\Ann(I_R)\subset p^*\Omega_X^1|_{R_{\mathrm{red}}},
+ \qquad K_R^{\otimes2}=\OO_T(-R)|_{R_{\mathrm{red}}}.
+\end{equation}
+For the second identity, take determinants in the rank-one
+tangent sequence and use
+$\omega_T=p^*\omega_X\otimes\OO_T(R)$.
+All divisors in \eqref{eq:kernel} are the full weighted
+ramification divisor.
+
+Write $\nu_h:C_h\to R_h$ for the normalization and put
+$K_h=\nu_h^*K_R$.  The Jacobian section
+$s_R\in H^0(T,\OO_T(R))$ lies in the $(m_h-1)$st power of
+the ideal of $R_h$.  Consequently its differential of order
+$m_h-1$, restricted to $K_h^{m_h-1}$, is intrinsically defined:
+all lower derivatives vanish on $R_h$, so changes of source
+coordinates and of line-bundle frames contribute no extra term.
+It gives a generically nonzero section
+\begin{equation}\label{eq:jacobian-jet}
+ q_{m_h}\in H^0\!\left(C_h,
+ K_h^{-(m_h-1)}\otimes\nu_h^*\OO_T(R)\right)
+       =H^0(C_h,K_h^{-(m_h+1)}).
+\end{equation}
+Generic nonvanishing follows from the generic local model
+$(x,z)\mapsto(x,z^{m_h})$.  This construction also works when
+$R_h$ is singular.  In particular
+\begin{equation}\label{eq:kdegree}
+ k_h:=\deg K_h=-\tfrac12 R\cdot R_h\le0.
+\end{equation}
+Locally choose corank-one coordinates
+\begin{equation}\label{eq:coordinates}
+ p(x,z)=(x,G(x,z)).
+\end{equation}
+The coefficient of \eqref{eq:jacobian-jet} is
+$\partial_z^{m_h}G$, up to a nowhere-zero factor.
+We have not assumed that an unrestricted higher derivative
+of $p$ is intrinsically defined at a rank-zero point.
+
+\section{Restricted algebras and their generic block lengths}
+
+Fix a normalized ramification component $C=C_h$ and put
+\[
+ f=p\nu_h,\qquad A=f^*(p_*\OO_T),\qquad J=\sqrt0\subset A.
+\]
+Thus $\Spec_C A=C\times_XT$.  Let $v:C\times_XT\to T$ be
+the second projection, and set
+\[
+ \mathcal L=v^*\OO_T(R).
+\]
+Finite Gorenstein base change identifies
+$\omega_{A/C}=\mathcal L$.
+
+\begin{theorem}\label{thm:nef}
+For every normalized ramification component $C_h$, both
+$J^\vee$ and $\bigl(f^*(p_*\OO_T)\bigr)^\vee$ are nef vector
+bundles on $C_h$.  The trace-free dual summand is nef as well.
+\end{theorem}
+
+All nilradicals below are nilradicals of the curve algebras,
+not of their individual fibers.  They are saturated as
+$\OO_C$-submodules: if a nonzero base parameter times an
+element is nilpotent, torsion-freeness of the algebra makes
+the element nilpotent.  Annihilators are likewise saturated.
+
+At the generic point of $C$, the algebra $A$ is a product of
+curvilinear Artin algebras.  Their lengths $m$ are the generic
+ramification indices at their second projections; unramified
+blocks have length one.  In each local block of $C\times_XT$,
+the coordinates \eqref{eq:coordinates}, or an etale chart at
+an unramified point, give a monic equation
+\begin{equation}\label{eq:P}
+ P=\prod_{m\ge1}Q_m^m.
+\end{equation}
+Here $Q_m$ collects all generic roots of multiplicity $m$.
+The factors are monic, generically square-free and pairwise
+coprime; some may equal $1$.  Their coefficients are
+holomorphic, since their roots are integral over the normal
+base curve and each group of roots is invariant under generic
+monodromy.  We apply these descriptions blockwise if the
+finite fiber has several points.
+
+For integers $0\le e_m\le m-1$, with $e_1=0$, define $B_e$
+intrinsically as follows.  At the generic point retain the
+canonical quotient of length $e_m$ of every length-$m$
+primary block, and take the saturated closure of its kernel
+in $A$.  A length-zero quotient discards the block.  In the
+local description \eqref{eq:P}, this quotient is
+\begin{equation}\label{eq:Be}
+ B_e=\OO_C[z]\Big/\left(\prod_mQ_m^{e_m}\right).
+\end{equation}
+It is finite flat and Gorenstein wherever nonzero.  Formula
+\eqref{eq:Be} also proves that the generic construction glues:
+the monic quotient is torsion-free over the base and has
+exactly the specified generic kernel.
+
+Let $D_m$ be the reduced relation retaining once every generic
+length-$m$ block.  It has local equation $Q_m$ and is a
+reduced finite flat Gorenstein curve over $C$.  It may be
+singular or disconnected.  For $m\ge2$, every normalized
+component of $D_m$ maps finitely, by the second projection,
+to the normalization of a ramification component of generic
+index $m$.  This remains true at special collisions, since
+it is true generically and the relation is reduced.
+
+\section{The fraction-ordered annihilator filtration}
+
+Put
+\[
+ F_e=\Hom_A(B_e,A)\subset A.
+\]
+This is the annihilator of the kernel of $A\to B_e$.
+It is saturated, and in a monic chart is the ideal
+\begin{equation}\label{eq:Fe}
+ F_e=\left(P\Big/\prod_mQ_m^{e_m}\right)/(P).
+\end{equation}
+Finite adjunction identifies its line on $\Spec_C B_e$ as
+\begin{equation}\label{eq:duality}
+ \mathcal F_e=\omega_{B_e/C}\otimes\mathcal L^{-1}|_{B_e}.
+\end{equation}
+Here $F_e$ is the finite pushforward of $\mathcal F_e$.
+
+For every occurring $m\ge2$ introduce the events
+\[
+ (m,l),\qquad 1\le l\le m-1.
+\]
+Order them by increasing $l/m$, resolving ties in any fixed
+way.  Start with all $e_m=0$, and at event $(m,l)$ increase
+$e_m$ from $l-1$ to $l$.  This produces an increasing
+filtration of saturated submodules $F_e$.  Its initial term
+is zero, and its final term is $J$: the final ideal in
+\eqref{eq:Fe} is $(\prod_mQ_m)/(P)$, and its quotient is
+flat and generically reduced, hence reduced.
+
+At an event write $B=B_{e_{\mathrm{new}}}$.  Its exponent
+of $Q_m$ is $l$.  Locally the old ideal is $Q_m$ times the
+new ideal.  Thus the successive quotient is the pushforward
+of the line
+\begin{equation}\label{eq:G}
+ \mathcal G_{m,l}
+   =\omega_{B/C}|_{D_m}\otimes\mathcal L^{-1}|_{D_m}
+\end{equation}
+on the reduced relation $D_m$.  This is an exact quotient,
+including at collisions of different root groups; no
+replacement by the disjoint generic primary blocks is made.
+
+The order of events ensures, at every such step, that
+\begin{equation}\label{eq:order}
+ \frac{e_n}{n}\le\frac lm\quad(n\ne m).
+\end{equation}
+Indeed the last completed event for type $n$ has fraction
+$e_n/n$ no greater than that of the current event.
+
+\section{Intrinsic conormal maps and collision degrees}
+
+There are intrinsic effective collision divisors
+$Z_{n|m}$ on $D_m$ for $n\ne m$.  To define them, take the
+reduced pair relation with local equation $Q_nQ_m$.
+The annihilator of the ideal $(Q_m)$ is the line $(Q_n)$
+on $D_m$.  Its evaluation in $\OO_{D_m}$ is generically
+nonzero and has zero divisor $Z_{n|m}$.  This definition
+glues using the saturated pair quotient of $A$ and its
+intrinsic annihilator.  It includes $n=1$.
+Collisions within $Q_m$ itself will instead be measured
+by the trace section of $\omega_{D_m/C}$.
+
+Fix a normalized component $\widetilde D$ of $D_m$, for
+$m\ge2$, and pull all line bundles and divisors below to
+it.  Write
+\[
+ \ell=\deg\mathcal L,\qquad k=\deg v^*K_R=-\ell/2,\qquad
+ \tau=\deg\omega_{D_m/C},\qquad b_{nm}=\deg Z_{n|m}.
+\]
+We have $\ell,\tau,b_{nm}\ge0$.  For $\ell$ this follows
+from \eqref{eq:kdegree} and the finite second projection
+to a component normalization.  The canonical trace
+section of $\omega_{D_m/C}$ is generically nonzero and
+has coefficient $Q_{m,z}$ in a monic chart; its effective
+divisor has degree $\tau$.
+
+At event $(m,l)$ let
+\[
+ \mathcal I=\ker(\OO_B\to\OO_{D_m}),\qquad
+ \mathcal N=\Ann_{\OO_B}(\mathcal I).
+\]
+These have local descriptions
+\[
+ \mathcal I=(Q_m),\qquad
+ \mathcal N=
+ \left(Q_m^{l-1}\prod_{n\ne m}Q_n^{e_n}\right)
+ \quad\text{in }B.
+\]
+The module $\mathcal N$ is a line on $D_m$, and finite
+adjunction gives
+\begin{equation}\label{eq:N}
+ \mathcal N
+   =\omega_{D_m/C}\otimes(\omega_{B/C}|_{D_m})^{-1}.
+\end{equation}
+
+If $l=1$, use its evaluation map
+$\mathcal N\to\OO_{D_m}$.  If $l\ge2$, there is a
+canonical composition
+\begin{equation}\label{eq:conormal}
+ \mathcal N\longrightarrow
+ \mathcal I^{l-1}/\mathcal I^l
+ \simeq\Sym^{l-1}(\mathcal I/\mathcal I^2)
+ \longrightarrow
+ \Sym^{l-1}(\Omega_{B/C}^1|_{D_m})
+ \simeq (v^*K_R)^{-(l-1)}.
+\end{equation}
+For the first map, $\mathcal N\subset\mathcal I^{l-1}$.
+The middle map is the conormal differential.  The
+multiplication isomorphism holds because the equation
+of $B$ has order $l$ in $Q_m$, so it imposes no relation
+in these ideal powers below order $l$.
+Finally both $\Omega_{A/C}^1|_{D_m}$ and
+$\Omega_{B/C}^1|_{D_m}$ are the free line generated by
+$dz$: their polynomial derivatives vanish on $D_m$.
+Base change and corank one identify that line with
+$v^*\Omega_{T/X}^1|_{D_m}=v^*K_R^\vee$.
+
+The coefficient of \eqref{eq:conormal}, and of evaluation
+when $l=1$, is
+\[
+ Q_{m,z}^{\,l-1}\prod_{n\ne m}Q_n^{e_n}.
+\]
+Its divisor on $\widetilde D$ is therefore the sum of
+$(l-1)$ trace divisors and $\sum_{n\ne m}e_nZ_{n|m}$.
+No connection or choice of higher coordinate derivative
+is used in this construction.  Taking degrees gives
+\[
+ \deg\mathcal N
+   =-(l-1)k-(l-1)\tau-\sum_{n\ne m}e_nb_{nm}.
+\]
+Together with \eqref{eq:N} this proves
+\begin{equation}\label{eq:omega-degree}
+ \deg(\omega_{B/C}|_{\widetilde D})
+   =l\tau+(l-1)k+\sum_{n\ne m}e_nb_{nm}.
+\end{equation}
+Consequently the line \eqref{eq:G} has degree
+\begin{equation}\label{eq:G-degree}
+ \deg(\mathcal G_{m,l}|_{\widetilde D})
+    =l\tau-\frac{l+1}{2}\ell+\sum_{n\ne m}e_nb_{nm}.
+\end{equation}
+
+\section{The Jacobian bound and nefness}
+
+The pullback to $\widetilde D$ of the section
+\eqref{eq:jacobian-jet} has degree $(m+1)\ell/2$.
+In the local polynomial \eqref{eq:P}, its coefficient
+is, up to a unit,
+\[
+ \partial_z^mP\big|_{Q_m=0}
+     =m!\,Q_{m,z}^m\prod_{n\ne m}Q_n^n.
+\]
+Indeed $P$ and its derivatives of order less than $m$
+vanish on $D_m$, so replacing $P$ by its Weierstrass
+unit times $P$ contributes only the displayed unit.
+This is the $(m-1)$st Jacobian jet of
+\eqref{eq:coordinates}, not an assumed higher jet at
+a rank-zero point.  Its zero divisor contains the
+specified trace and collision divisors.  Hence
+\begin{equation}\label{eq:bound}
+ m\tau+\sum_{n\ne m}n b_{nm}\le\frac{m+1}{2}\ell.
+\end{equation}
+In particular all simple residual sheets are included
+as the $n=1$ term.
+
+Using \eqref{eq:order}, the nonnegativity of all
+$b_{nm}$, and \eqref{eq:bound}, we obtain
+\[
+ l\tau+\sum_{n\ne m}e_nb_{nm}
+   \le\frac lm\left(m\tau+\sum_{n\ne m}n b_{nm}\right)
+   \le\frac{l(m+1)}{2m}\ell.
+\]
+Substitution in \eqref{eq:G-degree} gives the uniform
+strict estimate
+\begin{equation}\label{eq:strict}
+ \boxed{\quad
+ \deg(\mathcal G_{m,l}|_{\widetilde D})
+     \le-\frac{m-l}{2m}\ell\le0 .
+ \quad}
+\end{equation}
+It is strict when $\ell>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nef}]
+We use the following finite-curve criterion.
+If $q:D\to C$ is reduced finite flat and a line bundle
+$H$ on $D$ has nonpositive degree on every normalized
+component, then $(q_*H)^\vee$ is nef.  To check this,
+make any finite smooth curve base change and suppose
+a positive line bundle injects into the pullback of
+$q_*H$.  Adjunction gives a generically nonzero map
+from its pullback to $H$ on some normalized component.
+That is impossible by degrees.  The base-changed
+curve is reduced, since it is flat and generically
+reduced in characteristic zero.  This proves the
+criterion, including singular and disconnected $D$.
+In particular the dual of a reduced finite flat
+curve algebra is nef.
+
+Every successive quotient in the fraction-ordered
+filtration is the finite pushforward of
+$\mathcal G_{m,l}$ on $D_m$.  Estimate
+\eqref{eq:strict} and the criterion make the dual
+of each quotient nef.  Extensions of nef bundles
+on a smooth projective curve are nef, so $J^\vee$
+is nef.  The algebra $A/J$ is finite flat and reduced.
+Dualizing
+$0\to J\to A\to A/J\to0$ therefore proves $A^\vee$
+nef.  The normalized trace splits off the scalar
+summand; its trace-free dual complement is a direct
+summand of a nef bundle, and is nef as well.
+\end{proof}
+
+\section{A conditional tensor-factor consequence in every degree}
+
+\begin{corollary}\label{cor:tensor}
+Let $X$ be a connected smooth projective minimal
+surface of general type.  Suppose the full tensor
+sum of spectral factors $T_1,T_2$, finite over $X$ of degrees $a,b>1$,
+has distinct generic sum covectors and is smooth
+and embedded in $T^*X$.
+Assume every ramification component of $T_1\to X$
+of generic index at least four contains no point
+where its differential has rank zero.
+There is no restriction on how many generic
+ramified points share a branch component.
+
+Then both centered factor spectra are collinear,
+the full reduced branch divisor has simple normal
+crossings, and $X$ has a finite etale cover by a
+product of curves of genus at least two.
+\end{corollary}
+\begin{proof}
+The tensor-algebra theorem \cite{Tensor} makes the
+factors smooth and identifies their actual fiber
+product with the smooth sum spectrum.
+They are connected since $c_2(X)>0$.
+Write $p:T=T_1\to X$ and
+$R=\sum_h w_hR_h$, where $w_h=m_h-1$.
+Before excluding rank-zero points, the normalized
+kernel and saturated image lines satisfy
+\[
+ K_h^2=\nu_h^*\OO_T(-R)(A_h),
+\]
+with $A_h$ effective and supported precisely at
+the rank-zero points.
+For generic indices two and three, the intrinsic
+second and third differentials in \cite[Lemma 2]{Low}
+give $\deg K_h\le0$, even at such points.
+For the other components the hypothesis gives
+$A_h=0$, so the Jacobian jet
+\eqref{eq:jacobian-jet} gives the same inequality.
+The arbitrary-weight kernel criterion
+\cite[Lemma 4]{Five} now removes every rank-zero
+point.  Its hypotheses require only
+$\deg K_h\le0$, not a degree bound or a restriction
+on the weights.
+Theorem~\ref{thm:nef} applies.
+
+Put $t_h=R\cdot R_h=-2\deg K_h\ge0$.
+If $t_h=0$, its nonzero Jacobian-jet section has
+degree zero and is nowhere zero.  In corank-one
+coordinates write $G_z=Ug^{w_h}H$, with $U$ a
+unit, $g$ a reduced equation of $R_h$, and $H$
+the other weighted ramification factors.
+The jet coefficient on $g=0$ is
+$w_h!Ug_z^{w_h}H$.
+Nonvanishing makes $R_h$ smooth, disjoint from
+all the other components and transverse to the
+kernel.  Its square is zero and integration
+gives the cyclic local model
+$(x,z)\mapsto(x,z^{m_h})$.
+
+We show that $R^2>0$ is impossible.
+If it were positive, Hodge index and the preceding
+zero-degree conclusion would give every $t_h>0$,
+hence every $\deg K_h<0$.
+Set
+\[
+ \Gamma_h=p_*R_h,\quad B=p_*R,\quad
+ B_2=(p_2)_*\operatorname{Ram}(p_2),\quad
+ W_h=f_h^*\Omega_X^1,\quad M_h=I_h^\vee.
+\]
+Then $0\to K_h\to W_h\to M_h\to0$.
+The factors have no common branch component,
+by the tangent-space test for a smooth fiber
+product.  On a finite smooth splitting cover of
+$C_h$, distinct second-factor covectors therefore
+have distinct projections to $M_h$: otherwise
+their nonzero difference would be a section of
+the negative line $K_h$.
+
+Their projected covector powers give a generically
+invertible map
+\[
+ \bigoplus_{j=0}^{b-1}M_h^{-j}
+       \longrightarrow f_h^*(p_{2*}\OO_{T_2}).
+\]
+Its determinant has nonnegative degree
+\[
+ d_h=\frac{-\Gamma_hB_2+b(b-1)\deg M_h}{2}.
+\]
+The tensor Chern identities \cite{Tensor} give
+\[
+ BB_2=ab(a-1)(b-1)c_2(X),\qquad
+ \sum_h w_h\deg M_h=a(a-1)c_2(X).
+\]
+Thus $\sum_h w_hd_h=0$, and each powers map is
+an isomorphism.  The coefficient of its
+degree-one generator in the full second covector
+splits $W_h=K_h\oplus M_h$.
+
+The centered first tautological one-form $\lambda$
+is nonzero.  Its nonzero isotropic class
+$[\sqrt{-1}\lambda\wedge\overline\lambda]$
+cannot be orthogonal to the positive-square
+class $R$.  Hence it restricts nontrivially to
+some $C_h$.  At a general point of that component,
+its first nilpotent coefficient spans $K_h$ by
+smooth embeddedness, and its value has nonzero
+projection to $M_h$.
+The trace-free dual of the first restricted
+algebra therefore generically surjects onto $W_h$.
+It is nef by Theorem~\ref{thm:nef}, so $W_h$ is
+nef: any line quotient of $W_h$, after any finite
+curve base change, receives a generically nonzero
+map from a nef bundle.
+This contradicts the negative quotient $K_h$ of
+its splitting.
+
+Consequently $R^2=0$.  All $t_h=0$, and the
+ramified source germs are cyclic in arbitrary
+indices.  The cyclic-source theorem \cite{Cyclic}
+makes the first centered factor collinear.
+The collinear tensor-factor theorem
+\cite{ColTensor} gives all the remaining conclusions.
+\end{proof}
+
+\begin{remark}
+The corollary requires no unique high-index
+ramified block: the fraction-ordered filtration
+is precisely what handles simultaneous blocks of
+arbitrary lengths.  The stated condition concerns
+rank-zero points on high-index components.
+The independent signed intersection argument of
+\cite[Proposition 4]{General} now proves that every
+full smooth tensor product over a base with nef
+canonical class has no rank-zero points at all.
+That argument does not use this corollary or the
+nefness theorem, so the combination is not circular.
+For actual mixed-characteristic representations,
+the product-quotient theorem can then be applied
+on the original base, as in \cite{Five}; this
+note supplies the geometric input, not a parity
+descent through an even-degree cover.
+\end{remark}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{General} Companion note,
+\emph{Arbitrary-rank tensor spectra and mixed-characteristic parity},
+\path{general_tensor_spectral_parity.tex}.
+\bibitem{Tensor} Companion note,
+\emph{Tensor factors of smooth embedded spectral surfaces},
+\path{smooth_tensor_factor_bound.tex}.
+\bibitem{Low} Companion note,
+\emph{Low-index ramification in a smooth spectral tensor product},
+\path{reduced_ramification_tensor_reduction.tex}.
+\bibitem{Five} Companion note,
+\emph{A degree-five tensor factor and spectral ramification parity},
+\path{rank_five_tensor_factor_parity.tex}.
+\bibitem{Cyclic} Companion note,
+\emph{Cyclic source ramification forces collinear spectral covectors},
+\path{cyclic_source_ramification_fibration.tex}.
+\bibitem{ColTensor} Companion note,
+\emph{A collinear tensor factor forces product geometry},
+\path{smooth_tensor_collinear_factor.tex}.
+\end{thebibliography}
+\end{document}

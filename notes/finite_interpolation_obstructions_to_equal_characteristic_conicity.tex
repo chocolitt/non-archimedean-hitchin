@@ -1,0 +1,256 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\title{Finite interpolation obstructions to Hitchin conicity}
+\date{}
+\begin{document}\maketitle\raggedbottom
+Let $J\subset H$ be the full Berkovich $\mathrm{SL}_r$ Hitchin
+image for a smooth projective complex variety and a local coefficient
+field of positive characteristic. Write $D_z(b)_j=z^j b_j$. Define
+\[
+ J[d]=\{a\in J:\dim_{\R,a}J=d\},\qquad
+ Z_d=\overline{J[d]}^{\,\mathrm{Zar},\C}.
+\]
+Empty strata are omitted. Use the ordinary real local dimension and
+the ordinary affine complex Zariski closure in coefficient space.
+
+\begin{theorem}\label{rank}
+The image is invariant under every $D_z$, $z\in\C^\times$, if and
+only if
+\[
+                   2\dim_\C Z_d\le d\qquad\text{for every }d.
+\]
+If $J$ is pure of real dimension $D$, there is just the one test
+$2\dim_\C\overline J^{\,\mathrm{Zar},\C}\le D$.
+\end{theorem}
+\begin{proof}
+Write $J$ as the finite union of the closed images $J_V$ of the
+geometric Betti components. Each $J_V$ has pure local real dimension
+$\dim V$ \cite{Local}. Thus the local dimension at a point is the
+largest dimension of a component attaining it. At any $a\in J[d]$
+there is a neighborhood avoiding all the higher-dimensional carriers.
+A $d$-dimensional $J_V$ attaining $a$ lies in $J[d]$ on this
+neighborhood. In particular $J[d]$ has pure local real dimension
+$d$, and classical values are dense in it by classical approximation
+on these components.
+
+If $J$ is complex conical it is complex algebraic \cite[Theorem 1]{Alg}.
+Its local dimension at a point is twice the largest complex dimension
+of an irreducible algebraic component containing the point. Thus $d$
+is even and $Z_d$ is precisely the union of its $d/2$-dimensional
+components. Conversely put $Z=\bigcup_d Z_d$. Any irreducible component
+$W$ of $Z$ is an irreducible component of some $Z_d$. A smooth dense
+normalization stratum $W^\circ$ disjoint from the other components
+meets $J[d]$ by Zariski density in $Z_d$. At such an attained point
+$a$ the germ of $J$ lies in $W^\circ$, so $d\le2\dim W$. The
+hypothesis gives $2\dim W\le 2\dim Z_d\le d$. This gives the required
+full local dimension on every $W$. The dimension criterion in
+\cite[Theorem 1]{Alg} gives $J=Z$, hence complex conicity.
+\end{proof}
+
+\begin{theorem}\label{interpolation}
+For each $d$ put $k=\lfloor d/2\rfloor$. Let $\Delta_d\ge1$ be
+any uniform upper bound for the cardinalities of the \emph{finite}
+intersections of $J[d]$ with complex affine linear subspaces of
+codimension $k$ in $H$. Such an integer always exists.
+Put $n_d=\binom{\Delta_d+k+1}{k+1}$. The following are equivalent:
+\begin{enumerate}
+\item $J$ fails complex conicity.
+\item For some $d$, there are a complex linear map $L:H\to\C^{k+1}$
+and $n_d$ classical values $a_i\in J[d]$ for which
+\[
+           \det\big[(L a_i)^\alpha\big]_
+                 {1\le i\le n_d,\ |\alpha|\le\Delta_d}\ne0.
+\]
+\end{enumerate}
+At failure a Zariski general $L$ works for the offending $d$. For
+each such $L$ the witnesses can be taken in relative neighborhoods
+of classical values on which the determinant stays nonzero.
+\end{theorem}
+\begin{proof}
+The incidence of a point of $J[d]$ with a complex affine subspace
+is definable, since $J$ and real local dimension are definable
+\cite{Local}. O-minimal uniform finiteness gives the claimed bound.
+If $J$ is conical, Theorem~\ref{rank} identifies $Z_d$ as the
+union of the $k$-dimensional complex components of $J$. In
+particular a general affine slice of codimension $k$ meets $Z_d$
+in $\deg Z_d$ distinct points, all lying in $J[d]$: the intersection
+with the higher-dimensional components \emph{inside $Z_d$} is a
+proper algebraic subset. Projective points at infinity are also
+avoided by a general complementary slice. Hence $\deg Z_d\le\Delta_d$.
+For any $L$ the closure of $L(Z_d)$ lies in the zero set of a
+nonzero polynomial of degree at most $\deg Z_d$ in $k+1$ variables.
+Indeed for each irreducible component of its image of dimension $e$
+use a general further projection to $\C^{e+1}$ to get a hypersurface
+of degree at most that of the original component, and pull back its
+equation. These degree bounds for linear images follow by cutting
+the image by general hyperplanes, lifting them and slicing positive
+dimensional fibres with additional general hyperplanes; B\'ezout
+bounds the number of points by the source degree. Multiply the
+resulting equations over the components. Consequently every displayed
+matrix has a nontrivial kernel.
+
+If $J$ fails conicity, Theorem~\ref{rank} supplies $d$ with
+$\dim_\C Z_d\ge k+1$. A general $L$ is dominant on a component of
+that dimension or larger. Classical points of $J[d]$ are Zariski
+dense in $Z_d$ by the first proof, so their images under $L$ are
+Zariski dense in $\C^{k+1}$. Their degree-$\Delta_d$ evaluation
+functionals span the dual of the polynomial space: a polynomial
+annihilated by all of them would vanish identically. Extract a basis.
+Continuity of its nonzero determinant gives the neighborhood statement.
+\end{proof}
+
+Thus the witnesses themselves require only attained spectra, with their
+local dimensions, and a polynomial determinant. The choice of
+$\Delta_d$ uses information about the whole slice family. The proof
+gives no numerical estimate for it from a presentation of the group.
+For any definable family of these images in a fixed coefficient
+space the same proof gives one $\Delta_d$ over the whole family by
+including the parameters in the incidence. If the geometric Betti
+space is equidimensional, all the entries may be taken at the
+single known dimension $d$ of that space.
+
+\section*{Testing real conicity at a mixed-characteristic prime}
+Now let $J$ be the full image over a finite extension of $\mathbb Q_p$,
+and $B$ the complex Dolbeault image. Keep the same definition of $J[d]$.
+Use the weighted \emph{saturation} before taking the closure:
+\[
+      Y_d=\overline{\{D_n a:a\in J[d],\ n=1,2,\ldots\}}^{\,\mathrm{Zar},\C}.
+\]
+The one-variable polynomial identity principle makes this the same
+as using all complex scalars. In particular each $Y_d$ and each
+irreducible component of their union is a weighted algebraic cone.
+
+\begin{theorem}\label{mixed}
+Weighted real conicity of $J$ is equivalent to $2\dim_\C Y_d\le d$
+for every $d$. Let $\Delta\ge1$ bound the sum of the ordinary degrees
+of the irreducible components of $B$. This bound uses only complex
+geometry and works simultaneously for every residue prime. For any
+$d$ set $k=\lfloor d/2\rfloor$ and $n_d=\binom{\Delta+k+1}{k+1}$.
+Real conicity fails exactly when the determinant in
+Theorem~\ref{interpolation}, with $\Delta_d=\Delta$, is nonzero
+on some $n_d$ inputs of the form
+\[
+                D_{n_i}a_i,\qquad a_i\in J[d]\ \text{classical},
+                \qquad 1\le n_i\le r\Delta+1.
+\]
+The inputs to the determinant are calculated tensors; only the
+undilated $a_i$ need to be realized by representations.
+\end{theorem}
+\begin{proof}
+Real conicity is equivalent to $J=B$ by the closed-set limit of
+$D_{1/T}J$ as $T\to\infty$ \cite{Zoom}. If it holds then each $Y_d$
+is the union of the $d/2$-dimensional components of $B$, by the
+local dimension argument above. The dimensions and degree bounds
+follow, so all the corresponding determinants vanish.
+
+Conversely let $Y=\bigcup_d Y_d$ and assume the dimension inequalities.
+For each irreducible component $W$ of $Y$ choose $d$ for which $W$
+is a component of $Y_d$. Take a smooth connected dense Zariski open
+$W^\circ$ in $W$, disjoint from the other components of $Y$, on
+which the reduced spectra on a detecting curve have simultaneous
+smooth normalizations locally after labeling. It can be chosen
+invariant under $\C^\times$: away from zero restrict to a fixed
+nonzero scalar coordinate, normalize it to one on a finite root
+cover, stratify the slice and intersect the finitely many translates
+of its generic stratum by the root choices. Scale the resulting
+open back. The zero component is immediate. This open meets $J[d]$,
+since the integer dilates of $J[d]$ are dense in $Y_d$. At such a
+point the germ of $J$ is contained in $W^\circ$, so
+$d\le2\dim W\le 2\dim Y_d\le d$. Pick a Betti component of dimension
+$d$ attaining this point. Its image is closed and has pure real
+dimension $d$. The intersection of its image with $W^\circ$ is open
+there by local period immersion and the equal-dimension openness
+theorem \cite[Theorem 1]{MixedLocal}, since its germ at every point
+of the intersection lies in $W^\circ$. This intersection is closed
+in $W^\circ$, so contains all of $W^\circ$. Thus $W\subset J$.
+Doing this on every component gives $J=Y$, a weighted algebraic cone.
+
+At failure take $d$ with $\dim Y_d\ge k+1$ and choose a general
+linear $L:H\to\C^{k+1}$ dominant on a component of this dimension
+or larger. The classical points are dense in $J[d]$ by the same
+finite-component argument as before, using \cite{MixedLocal}.
+If a polynomial $P$ of degree at most $\Delta$ vanishes at all the
+specified $L(D_n a)$, the polynomial in $t$ given by $P(L(D_t a))$
+has degree at most $r\Delta$ and has $r\Delta+1$ distinct roots for
+each classical $a\in J[d]$. Thus $P$ vanishes on $L(Y_d)$ and is
+identically zero. The evaluation functionals span and one can extract
+the desired basis. This proves the equivalence.
+\end{proof}
+
+\section*{Deforming a counterexample}
+\begin{corollary}\label{numberfield}
+In a smooth projective family over a smooth complex algebraic base
+the locus of fibres whose full equal-characteristic image is
+weighted complex conical is closed in the ordinary topology.
+If there is any counterexample, there is a smooth projective surface
+with ample canonical bundle over a number field giving a counterexample
+for the same rank and residue characteristic. Moreover a
+single classical representation of the locally marked group and
+a single phase witness failure on an ordinary open set of fibres.
+\end{corollary}
+\begin{proof}
+At a counterexample choose $z\in S^1$ and a classical representation
+$x$ with $D_z h(x)$ missing. This is possible by closedness and
+classical density. Use a smooth relative detecting curve after
+shrinking a marked neighborhood, with surjection of fundamental
+groups and injectivity on coefficient tensors at the central fibre
+\cite{Family}. The family of inclusions of the marked curve groups'
+character spaces coming from the fixed quotient is constant and
+closed: the closed invariant framed locus cut out by the kernel
+relators has closed image in geometric invariant theory, with the
+same geometric points as the character space of the quotient.
+Equivalently impose these relators on semisimple representatives
+after valued extension. On the relative curve the marked
+character-to-spectrum map is continuous and proper locally over
+the base \cite[uniform estimate and relative properness]{Energy}.
+The proof by the Cartan velocity estimate there uses only norms,
+Euclidean buildings, and classical approximation, so applies in
+equal characteristic as well. The image of the closed locus is
+therefore relatively closed. The section $D_z h_s(x)$ is continuous
+and is outside that image at the central parameter, so is outside
+throughout a neighborhood. Functoriality of restriction proves the
+claim there on the original fibres. Finally spread $X$ out over a
+smooth finite-type base over $\overline{\mathbb Q}$ by taking a
+smooth open model of a finitely generated field of definition.
+Its algebraic points are dense in its complex points in the
+ordinary topology, for example by local \'etale coordinates.
+Specialize inside the open set just constructed and descend the
+resulting variety and its polarization to a number field.
+For the surface assertion first take a product with a projective
+space so that the dimension is at least three, which induces an
+isomorphism on fundamental groups and simply pulls back every
+spectrum. Embed the product using a sufficiently large power of
+an ample line bundle and take a general smooth complete-intersection
+surface. Weak Lefschetz gives an isomorphism on fundamental groups.
+Restriction can be chosen injective on the finite list of coefficient
+spaces by the detecting flag argument of \cite{Family} (or the
+conormal sequence and Serre vanishing at each successive cut).
+All spectra on the surface are then exactly the restrictions of
+spectra from the product, by functoriality and the group isomorphism.
+Weighted scaling commutes with this injection. The cuts can be
+chosen sufficiently positive for adjunction to give an ample
+canonical bundle and can all be chosen over a finite number-field
+extension.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Local} \emph{Local period polyhedra for equal-characteristic
+Hitchin images}, \nolinkurl{local_period_polyhedra_in_equal_characteristic.tex}.
+\bibitem{Alg} \emph{Algebraicity of conical equal-characteristic Hitchin
+images}, \nolinkurl{algebraicity_of_conical_equal_characteristic_hitchin_images.tex}.
+\bibitem{Family} \emph{Specialization of fixed-scale Hitchin image equality},
+\nolinkurl{specialization_of_fixed_scale_hitchin_image_equality.tex}.
+\bibitem{Energy} \emph{Uniform Cartan energy and relative Hitchin images},
+\nolinkurl{uniform_cartan_energy_and_relative_hitchin_images.tex}.
+\bibitem{Zoom} \emph{Limits of the complex and building Hitchin images},
+\nolinkurl{asymptotic_complex_and_building_hitchin_images.tex}.
+\bibitem{MixedLocal} \emph{Local dimension and an exact fixed-scale
+period-rank criterion},
+\nolinkurl{local_dimension_and_exact_fixed_scale_period_rank_criterion.tex}.
+\end{thebibliography}
+\end{document}

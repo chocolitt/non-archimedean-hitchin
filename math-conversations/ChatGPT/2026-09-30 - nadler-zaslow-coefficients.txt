@@ -1,0 +1,420 @@
+Nadler Zaslow Coefficients
+==========================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-09-30 18:14 EDT ──
+
+Nadler-Zaslow give an equivalence between a Fukaya category of T*X and a category of constructible sheaves on X (over a field). Is there a similar correspondence with more general coefficients, say Z or Z_p?
+
+
+── ASSISTANT ──
+
+Yes. **There is an integral correspondence, and the modern formulation works over any commutative coefficient ring—including \(\mathbb Z_p\).**
+
+The reference is **Ganatra–Pardon–Shende, *Microlocal Morse theory of wrapped Fukaya categories*, Annals of Mathematics 199 (2024), 943–1042**, arXiv:1809.08807. Their convention at the end of §1.3 explicitly allows coefficients “over \(\mathbb Z\) (or more generally any commutative ring).” :chatgpt-content-reference{index="0"}
+
+### The precise correspondence
+
+For a real analytic manifold \(X\), a closed subanalytic isotropic subset \(\Lambda\subset S^*X\), and a commutative ring \(R\), their Theorem 1.1 gives
+\[
+\boxed{
+\bigl(\operatorname{Perf}\mathcal W(T^*X,\Lambda;R)\bigr)^{\mathrm{op}}
+\simeq
+\operatorname{Sh}_{\Lambda}(X;R)^c .
+}
+\]
+Here \(\operatorname{Perf}\) denotes the split-closed triangulated envelope, while \(\operatorname{Sh}_{\Lambda}(X;R)^c\) denotes the categorically compact objects among unbounded \(R\)-module sheaves with microsupport at infinity contained in \(\Lambda\). The opposite category reflects conventions. :chatgpt-content-reference{index="1"}
+
+**Categorical compactness is not the same as having perfect stalks.** The ordinary constructible, perfect-stalk category corresponds instead to proper/pseudoperfect Fukaya modules; see Corollary 4.24 and §6.3. In particular, for compact \(X\) and a Whitney triangulation \(\mathcal S\), taking \(\Lambda=N^*_\infty\mathcal S\) makes the displayed right-hand side precisely the category of \(\mathcal S\)-constructible sheaves with perfect \(R\)-stalks. :chatgpt-content-reference{index="2"}
+
+### What changes when the coefficients are not a field?
+
+**Perfection replaces finite-dimensionality.** Over a general ring, the appropriate finite coefficient objects are bounded complexes of finitely generated projective modules. For \(R=\mathbb Z\) or \(\mathbb Z_p\), this is equivalent to having bounded, finitely generated cohomology: these rings have global dimension one. Thus, for your two examples, this includes the usual bounded constructible complexes with finitely generated stalk cohomology. In particular, torsion is not excluded: the complex
+\[
+[R\xrightarrow{p}R],
+\qquad\text{in degrees }-1,0,
+\]
+is a perfect complex representing \(R/p\). :chatgpt-content-reference{index="3"}
+
+**Signs require brane data.** One uses graded exact Lagrangians with the appropriate relative Pin structures and cotangent-bundle background conventions; GPS discuss this in §5.3. These data make the Floer operations integrally defined. In the oriented formulation, the familiar background class is \(\pi^*w_2(X)\), and relative spin structures supply coherent orientations. This issue is already present over fields of characteristic different from two; it is not an obstruction peculiar to integral coefficients. :chatgpt-content-reference{index="4"}
+
+### Ordinary \(\mathbb Z_p\)-coefficients versus completion
+
+Taking \(R=\mathbb Z_p\) in the theorem means **using \(\mathbb Z_p\) as the coefficient ring**. It does not automatically mean completing every infinite-rank wrapped Floer complex \(p\)-adically.
+
+For a perfect \(\mathbb Z_p\)-complex \(P\), however, completion is automatic:
+\[
+P \simeq
+R\!\varprojlim_n
+\left(P\otimes_{\mathbb Z_p}^{L}\mathbb Z/p^n\right).
+\]
+Indeed, represent \(P\) by a bounded complex of finite free \(\mathbb Z_p\)-modules and take the inverse limit termwise. So in the fixed finite-triangulation, perfect-stalk setting, ordinary coefficients already have the expected derived \(p\)-adic completeness. In larger, infinite-rank categories, completeness is an additional condition and should be imposed explicitly. :chatgpt-content-reference{index="5"}
+
+Thus **GPS Theorem 1.1, together with their coefficient convention and §6.3, provides the integral and \(\mathbb Z_p\)-coefficient analogue you are asking for**.
+
+
+── USER  2   ·   2026-09-30 18:33 EDT ──
+
+Can you explain the objects of W(T*X, \Lambda; R)?
+
+
+── ASSISTANT ──
+
+The basic objects are **smooth exact Lagrangian branes, conical at infinity, whose boundary at infinity avoids \(\Lambda\)**. The coefficient ring \(R\) enters into the Floer complexes; it does not impose a new geometric condition on the Lagrangian. One must then distinguish these geometric objects from the formal objects added in \(\operatorname{Perf}\mathcal W\). :chatgpt-content-reference{index="0"}
+
+Here is what each part of this means.
+
+## 1. The underlying Lagrangian
+
+For simplicity, suppose \(X\) is compact. Write
+\[
+\pi:T^*X\longrightarrow X,\qquad
+\theta=\sum_i p_i\,dq_i
+\]
+for the projection and tautological one-form. Choose a metric to identify the boundary at infinity with \(S^*X\).
+
+The geometric input is a smooth, properly embedded Lagrangian
+\[
+L\subset T^*X,
+\qquad \dim_{\mathbb R}L=\dim_{\mathbb R}X,
+\]
+satisfying two conditions:
+
+**Exactness.** There is a function \(f_L:L\to\mathbb R\) such that
+\[
+\theta|_L=df_L.
+\]
+
+**Conical behavior at infinity.** Outside a compact set, \(L\) is invariant under positive scaling of the cotangent coordinates. Equivalently, for sufficiently large \(r_0\),
+\[
+L\cap\{|p|\ge r_0\}
+=
+\{(x,r\eta):(x,\eta)\in\ell,\ r\ge r_0\},
+\]
+where \(\ell\subset S^*X\) is a compact Legendrian submanifold. We write \(\partial_\infty L=\ell\). Thus \(L\) is the completion of a compact Lagrangian with Legendrian boundary. Its primitive \(f_L\) is constant on each connected component of its conical end. :chatgpt-content-reference{index="1"}
+
+Exactness is important for a very concrete reason: a holomorphic disk \(u\) with boundary entirely on \(L\) would have
+\[
+\operatorname{Area}(u)
+=\int_Du^*d\theta
+=\int_{\partial D}u^*\theta
+=\int_{\partial D}d(f_L\circ u)
+=0,
+\]
+so it must be constant. This eliminates the disk-bubbling obstruction that complicates nonexact Fukaya categories. In this embedded exact setting, one does not need to supply a bounding cochain.
+
+## 2. What the stop does
+
+The condition involving \(\Lambda\) is
+\[
+\boxed{\partial_\infty L\cap\Lambda=\varnothing.}
+\]
+It is **not** \(\partial_\infty L\subseteq\Lambda\).
+
+Moreover, when computing morphisms, one positively wraps the ends of the Lagrangians, but only through the complement \(S^*X\setminus\Lambda\). Thus the stop controls both which Lagrangians are admissible and which wrappings are permitted. At the cohomology level,
+\[
+HW^*(L_0,L_1)_{\,\Lambda}
+=
+\varinjlim_{L_0\leadsto L_0^+}
+HF^*(L_0^+,L_1),
+\]
+where the limit runs over positive wrappings avoiding \(\Lambda\). :chatgpt-content-reference{index="2"}
+
+For example, the zero section is admissible for every stop: it is compact and has no boundary at infinity. The cotangent fiber \(T_x^*X\) is admissible precisely when
+\[
+S_x^*X\cap\Lambda=\varnothing.
+\]
+More generally, the conormal \(N^*Y\) of a closed smooth submanifold \(Y\subset X\) satisfies exactness and conicality: \(\theta|_{N^*Y}=0\). It satisfies the stop condition when \(S^*_YX\) avoids \(\Lambda\).
+
+For noncompact \(X\), GPS formulate the construction using an exhaustion by cotangent Liouville sectors over compact submanifolds-with-boundary; objects are taken in these sectors. This avoids implicitly allowing arbitrary behavior at infinity in the base. :chatgpt-content-reference{index="3"}
+
+## 3. The brane structures: grading and relative Pin data
+
+A bare Lagrangian is not yet all the input for the \(\mathbb Z\)-graded, integrally defined category. One equips it with a **grading** and **orientation data**, using the ambient conventions supplied by the vertical polarization
+\[
+\ker(d\pi)\subset T(T^*X).
+\]
+GPS explain these conventions in §5.3. :chatgpt-content-reference{index="4"}
+
+### Grading
+
+Relative to the ambient grading convention, the tangent spaces of \(L\) determine a phase map
+\[
+\alpha_L:L\longrightarrow S^1.
+\]
+A grading is a lift
+\[
+\widetilde\alpha_L:L\longrightarrow\mathbb R,
+\qquad
+e^{2\pi i\widetilde\alpha_L}=\alpha_L.
+\]
+Its obstruction is the Maslov class
+\[
+\mu_L\in H^1(L,\mathbb Z).
+\]
+A choice of lift gives integer degrees to Floer generators; changing the lift by an integer changes the grading shift of the brane. :chatgpt-content-reference{index="5"}
+
+### Relative Pin structure
+
+One also needs coherent signs for the holomorphic-disk counts. These are supplied by relative Pin data—or relative spin data in the oriented formulation.
+
+The cotangent-bundle background class is
+\[
+b=\pi^*w_2(TX).
+\]
+For oriented \(X\) and \(L\), the obstruction to a relative spin structure is
+\[
+w_2(TL)+(\pi|_L)^*w_2(TX)
+\in H^2(L,\mathbb Z/2).
+\]
+Vanishing of this class permits a choice of relative spin structure; the choice is part of the brane data. In particular, requiring \(L\) itself to be spin would be unnecessarily restrictive. :chatgpt-content-reference{index="6"}
+
+The relative Pin formulation handles nonorientable cases as well. These structures are not automatically supplied just by changing coefficients from a field to \(\mathbb Z\) or \(\mathbb Z_p\). :chatgpt-content-reference{index="7"}
+
+## 4. Where \(R\), and local systems, enter
+
+There are two related conventions worth separating.
+
+**In the basic GPS construction**, an object is the geometric brane just described. One can regard it as carrying the constant rank-one coefficient system \(R_L\). For transverse Lagrangians, the Floer complex has the form
+\[
+CF^*(L_0,L_1;R)
+=
+\bigoplus_{z\in L_0\cap L_1}
+\mathfrak o_z\otimes_{\mathbb Z}R,
+\]
+where \(\mathfrak o_z\) is the integral orientation line placed in the appropriate degree. The differential and higher compositions are signed counts of holomorphic strips and polygons. Wrapping is then incorporated through continuation and localization. Thus the ring \(R\) is used algebraically in the morphism complexes and operations. :chatgpt-content-reference{index="8"}
+
+**A customary local-system-enriched version** also permits a local system \(E\) on \(L\), giving an object
+\[
+(L,\text{grading},\text{relative Pin structure},E).
+\]
+For ordinary finite-rank labels, one takes \(E\) to have finite-projective \(R\)-module fibers. A Floer generator then contributes
+\[
+\mathfrak o_z\otimes_{\mathbb Z}
+\operatorname{Hom}_R(E_{0,z},E_{1,z}),
+\]
+and polygon counts incorporate parallel transport in the coefficient systems. One can also use complexes of local systems. :chatgpt-content-reference{index="9"}
+
+The notation “\(;R\)” by itself means the **ground ring**, not that every possible local-system label has been included.
+
+For instance, a free rank-one label is specified by
+\[
+\rho_E:\pi_1(L)\longrightarrow R^\times.
+\]
+Consequently, for \(R=\mathbb Z\) its monodromy lies in \(\{\pm1\}\), whereas for \(R=\mathbb Z_p\) it can lie anywhere in \(\mathbb Z_p^\times\). The sign information supplied by a Pin structure should not be confused with an independently chosen local system: **\(\mathbb Z_p\)-local-system monodromy is not forced to be \(\pm1\)**.
+
+## 5. Objects of \(\mathcal W\) versus objects of \(\operatorname{Perf}\mathcal W\)
+
+This distinction matters especially over nonfield coefficients.
+
+The geometric branes are the basic objects of \(\mathcal W\). A finite twisted complex is a formal expression
+\[
+\left(\bigoplus_{i=1}^m L_i[n_i],\,\delta\right),
+\]
+where \(\delta\) is a strictly triangular degree-one matrix of Floer morphisms satisfying the \(A_\infty\) Maurer–Cartan equation
+\[
+\sum_{k\ge1}\mu^k(\delta,\ldots,\delta)=0.
+\]
+These are the \(A_\infty\) analogue of bounded complexes. Passing to \(\operatorname{Perf}\mathcal W\) also adds direct summands. One should not assume that every such formal object comes with a realization as a single smooth embedded Lagrangian. :chatgpt-content-reference{index="10"}
+
+For a concrete coefficient example, let \(R=\mathbb Z\) or \(\mathbb Z_p\). Then
+\[
+\operatorname{Cone}\bigl(p\operatorname{id}_L:L\longrightarrow L\bigr)
+\]
+is an object of \(\operatorname{Perf}\mathcal W\). It is the formal object
+\[
+L\otimes_R^L R/p.
+\]
+So torsion does not require a new kind of geometric Lagrangian: it appears through the homological algebra.
+
+The extreme example is \(X=\mathrm{pt}\). The basic nonempty brane is a point with endomorphism ring \(R\); its perfect completion is \(\operatorname{Perf}(R)\). In particular, the two-term complex
+\[
+[R\xrightarrow{p}R]
+\]
+is present in the completion, although it is not another bare point.
+
+Finally, a geometric object can already have a very large wrapped endomorphism algebra. With no stop, a cotangent fiber \(F_x\) satisfies
+\[
+CW^*(F_x,F_x;R)\simeq C_{-*}(\Omega_xX;R).
+\]
+For \(X=S^1\), this is \(R[t,t^{-1}]\). Thus a rank-one geometric brane need not have finite-rank wrapped morphisms. :chatgpt-content-reference{index="11"}
+
+**The practical description is therefore:** start with exact, graded, relatively Pin, eventually conical Lagrangians avoiding \(\Lambda\); form their \(R\)-linear partially wrapped Floer category; then add finite cones and summands to obtain the category appearing in the GPS equivalence.
+
+
+── USER  3   ·   2026-10-01 17:58 EDT ──
+
+Great. Let V be an object of Sh_{\Lambda}(X; R)^c. Is there a good description of the object it corresponds to on the left side of the equivalence? Is it related to its singular support?
+
+
+── ASSISTANT ──
+
+Yes. **The most precise description is in terms of the Floer complexes of the corresponding object against certain test branes.** Those complexes recover the stalks and microstalks of \(V\). There is also a construction using a twisted complex of conormal branes.
+
+But an important distinction is:
+\[
+\boxed{\text{The Fukaya object corresponding to }V
+\text{ is not, in general, the subset }\operatorname{SS}(V).}
+\]
+In particular, the equivalence does not automatically produce a smooth Lagrangian obtained by smoothing \(\operatorname{SS}(V)\).
+
+Let me explain both the precise correspondence and the geometric intuition.
+
+## 1. Microstalks are Floer complexes with linking disks
+
+Write
+\[
+\mathcal C=\operatorname{Perf}\mathcal W(T^*X,\Lambda;R),
+\qquad
+\Phi:\mathcal C^{\mathrm{op}}\xrightarrow{\sim}
+\operatorname{Sh}_{\Lambda}(X;R)^c,
+\]
+and let \(A_V\) denote the object with \(\Phi(A_V)=V\).
+
+For a smooth Legendrian point \(q\in\Lambda\), let \(D_q\) be its small Lagrangian linking disk. GPS Theorem 1.1 says that \(\Phi(D_q)\) **corepresents the microstalk functor** at \(q\). Consequently, with compatible grading conventions,
+\[
+\boxed{
+CW^*(A_V,D_q)\simeq \mu_q(V).
+}
+\]
+Likewise, if \(x\notin\pi(\Lambda)\), the cotangent fiber \(F_x=T_x^*X\) satisfies
+\[
+\boxed{
+CW^*(A_V,F_x)\simeq V_x.
+}
+\]
+These are part of the characterization of their equivalence. :chatgpt-content-reference{index="0"}
+
+The direction of the morphism is important. Indeed,
+\[
+\begin{aligned}
+CW^*(A_V,D_q)
+&\simeq
+R\operatorname{Hom}\bigl(\Phi(D_q),V\bigr)\\
+&\simeq \mu_q(V).
+\end{aligned}
+\]
+The opposite category is why \(A_V\) appears in the **first** Floer argument.
+
+Thus, at a smooth Legendrian point of the stop,
+\[
+q\notin\operatorname{SS}^{\infty}(V)
+\quad\Longleftrightarrow\quad
+CW^*(A_V,D_q)\simeq0.
+\]
+Here \(\operatorname{SS}^{\infty}\) denotes the projectivized nonzero singular support. Microlocal vanishing at smooth points, together with involutivity, detects the microsupport condition; see GPS Proposition 4.10. :chatgpt-content-reference{index="1"}
+
+So singular support has an exact symplectic interpretation: **it records where the object has nonzero Floer interaction with microlocal test disks.** It does not record the location of a chosen geometric representative.
+
+## 2. A construction from the cellular description of \(V\)
+
+Suppose for simplicity that \(X\) is compact. Choose a Whitney triangulation \(\mathcal S\) with
+\[
+\Lambda\subseteq\Lambda_{\mathcal S}
+:=N^*_\infty\mathcal S.
+\]
+For a simplex \(\sigma\), write \(U_\sigma=\operatorname{star}(\sigma)\). At the larger stop, the sheaves
+\[
+P_\sigma=j_{\sigma!}R_{U_\sigma}
+\]
+are the cellular projective generators. Sheaves constructible for \(\mathcal S\) are described by their section complexes on these stars and the restriction maps between them. :chatgpt-content-reference{index="2"}
+
+GPS match \(P_\sigma\) with an explicit brane \(L_\sigma\): the rounded outward-conormal brane of a slightly inward-shrunken star. The shrinking makes its boundary at infinity avoid the stop. These branes split-generate. :chatgpt-content-reference{index="3"}
+
+For the original, smaller stop, let
+\[
+q_\Lambda:\operatorname{Sh}_{\Lambda_{\mathcal S}}(X;R)
+\longrightarrow\operatorname{Sh}_{\Lambda}(X;R)
+\]
+be the left adjoint to inclusion, and put
+\[
+P_\sigma^\Lambda=q_\Lambda(P_\sigma).
+\]
+This is sheaf-theoretic stop removal; Kuo describes the left adjoint geometrically as a positive infinite-wrapping functor. The \(P_\sigma^\Lambda\) remain compact generators. :chatgpt-content-reference{index="4"}
+
+Let \(L_\sigma^\Lambda\) be the same brane viewed in the smaller-stop category. By adjunction,
+\[
+\begin{aligned}
+CW^*(A_V,L_\sigma^\Lambda)
+&\simeq R\operatorname{Hom}(P_\sigma^\Lambda,V)\\
+&\simeq R\operatorname{Hom}(j_{\sigma!}R_{U_\sigma},V)\\
+&\simeq R\Gamma(U_\sigma,V).
+\end{aligned}
+\]
+
+This gives a concrete description of \(A_V\):
+
+> Its covariant Yoneda module on the generating conormal branes is the cellular section diagram of \(V\), with the morphism actions encoding restriction maps and their coherences.
+
+The **entire module**, not merely the individual section complexes, determines the object. A finite construction of that module from corepresentable modules translates into a finite twisted complex of the \(L_\sigma^\Lambda\), possibly followed by taking a direct summand. Arrows and shifts must be transported using the anti-equivalence.
+
+One subtlety matters here: a compact object of \(\operatorname{Sh}_{\Lambda}\) need not remain compact after inclusion into \(\operatorname{Sh}_{\Lambda_{\mathcal S}}\). Thus the finite construction is in the **localized category**; one should not assume that all the stalks of \(V\) admit finite-projective \(R\)-resolutions.
+
+## 3. Why singular support cannot be the underlying Lagrangian
+
+There is a particularly instructive example with
+\[
+X=S^1,\qquad \Lambda=\varnothing.
+\]
+
+Set
+\[
+B=R[t,t^{-1}].
+\]
+The wrapped category of \(T^*S^1\) is generated by a cotangent fiber, whose wrapped endomorphism algebra is \(B\): this is the \(S^1\) case of Abouzaid’s description using chains on the based loop space. :chatgpt-content-reference{index="5"}
+
+On the sheaf side, consider the locally constant sheaf \(V_{\mathrm{reg}}\) whose stalk is \(B\), with monodromy multiplication by \(t\). Under
+\[
+\operatorname{Loc}(S^1;R)\simeq\operatorname{Mod}(B),
+\]
+it is the free rank-one \(B\)-module. In particular, it is categorically compact, and
+\[
+R\operatorname{Hom}_B(B,M)\simeq M
+\]
+shows that it corepresents the stalk functor.
+
+Therefore the characterization in §1 gives
+\[
+A_{V_{\mathrm{reg}}}=T_x^*S^1.
+\]
+But
+\[
+\operatorname{SS}(V_{\mathrm{reg}})=0_{S^1}.
+\]
+
+Thus **a sheaf microsupported entirely on the zero section corresponds to a cotangent fiber**, not to the zero section as a geometric subset.
+
+There is an additional useful calculation in this example. For \(a\in R^\times\), let \(V_a\) be the rank-one local system with monodromy \(a\). It has the \(B\)-module resolution
+\[
+0\longrightarrow B\xrightarrow{t-a}B
+\longrightarrow B/(t-a)\longrightarrow0.
+\]
+Let \(T\in HW^0(F_x,F_x)\) correspond under \(\Phi\) to multiplication by \(t\). Applying the anti-equivalence to this resolution gives
+\[
+\boxed{
+A_{V_a}\simeq
+\operatorname{Fib}\bigl(T-a:F_x\longrightarrow F_x\bigr).
+}
+\]
+Equivalently, it is the cone shifted by \(-1\).
+
+This is a very explicit twisted-complex description. All these local systems have the same singular support, but their monodromy appears in the **differential of the twisted complex**.
+
+## 4. Where the “Lagrangian with coefficients” picture is valid
+
+The picture is especially direct for elementary sheaves. In the original Nadler–Zaslow conventions, for a closed smooth submanifold \(i:Y\hookrightarrow X\), the standard sheaf \(i_*R_Y\) corresponds to the conormal \(N^*Y\), equipped with the appropriate grading and orientation local system. More generally, standard sheaves on locally closed submanifolds correspond to modified conormals
+\[
+N^*Y+\Gamma_{d\log m},
+\]
+where \(m\) vanishes at the boundary. These are the basic geometric building blocks, rather than a prescription for every sheaf. :chatgpt-content-reference{index="6"}
+
+There is also an intrinsic coefficient system on the smooth part of singular support. If \(\Gamma\) is a smooth Lagrangian portion of \(\operatorname{SS}(V)\), its microstalks
+\[
+q\longmapsto\mu_q(V)
+\]
+form a local system **twisted by the microlocal brane data**. After suitable grading and orientation trivializations, one can regard it as an ordinary local system of \(R\)-complexes. If its fibers are \(R\) up to shift, then \(V\) is microlocally rank one there. Jin–Treumann’s *Brane structures in microlocal sheaf theory*, especially §1.6, explains this twisting. :chatgpt-content-reference{index="7"}
+
+This is the precise sense in which a sheaf supplies “a Lagrangian support with coefficients.” But the smooth-locus coefficient system does not, by itself, include all the gluing information at singularities or all the zero-section data.
+
+**In summary:** singular support tells you where the microlocal Floer tests are nonzero; microstalks and their gluing describe what those tests see. The full sheaf determines a perfect Fukaya object, concretely constructible from conormal branes, but not automatically a single smooth Lagrangian realizing its singular support.

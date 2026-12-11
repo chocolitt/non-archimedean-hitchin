@@ -1,0 +1,469 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Tot}{\operatorname{Tot}}
+
+\title{Ample primitive ramification of a smooth geometric spectrum}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We construct a connected smooth trace-free degree-six spectral
+surface whose actual ramification divisor is ample, reduced,
+has simple normal crossings, and is primitive modulo integral
+torsion.  Its dual spectral algebra is nef on the whole base.
+The ramification carries the whole fundamental group, and the
+ramification line has a square root on the ramification curve,
+but not even a rational-Chern-class half on the spectral surface.
+There is no $2$-adic representation or harmonic lattice sheaf
+behind this example: the product-quotient representation theorem
+excludes one.  It tests geometric and restriction arguments,
+not the representation-to-Hitchin assertion.
+
+\section{The starting double cover and its free action}
+
+We use the explicitly checked curves of \cite[Section 1]{Odd}.
+Let
+\[
+ C:\quad y^2=(x^2-1)(x^2-2)(x^2-3),
+ \qquad
+ q_C=4(x^2-4)\left(\frac{dx}{y}\right)^2.
+\]
+The curve $C$ has genus two.  Its double spectral curve
+$\varphi:\Sigma\to C$ is
+\[
+ v^2=x^2-4,\qquad
+ \lambda_\Sigma=2v\,\frac{dx}{y},
+\]
+with smooth projective completion and genus five.
+The four simple ramification points form the divisor
+$A_\varphi=\operatorname{Ram}(\varphi)$.
+
+The group $G\simeq(\Z/2)^2$ acts on $C$ by the commuting
+involutions $(x,y)\mapsto(x,-y)$ and $(x,y)\mapsto(-x,y)$.
+Their cotangent lifts to $\Sigma$ are
+\[
+ (x,y,v)\longmapsto(x,-y,-v),\qquad
+ (x,y,v)\longmapsto(-x,y,-v).
+\]
+They preserve $\lambda_\Sigma$.  This action on $\Sigma$
+is free, including at the points at infinity; the
+compactification check is given in \cite{Odd}.
+The four points of $A_\varphi$ form one free $G$-orbit.
+
+The quotient $\theta:\Sigma\to T=\Sigma/G$ is etale of
+degree four, and
+\[
+ T:\quad w^2=t(t-1)(t-2)(t-3)(t-4),\qquad
+ t=x^2,\quad w=xyv
+\]
+is a smooth genus-two curve.  Let $P_4\in T$ be its point
+with $t=4,w=0$.  The starting construction gives the exact
+divisor identity
+\begin{equation}\label{eq:starting-ram}
+ A_\varphi=\theta^*P_4.
+\end{equation}
+In particular the points of $A_\varphi$ project to four
+distinct points of $C$, also forming a free $G$-orbit.
+
+\section{A simply branched cubic spectral curve}
+
+Choose $s\in H^0(T,K_T^3)$ with six simple zeros and with
+$s(P_4)\ne0$.  Such a section exists since $K_T^3$ is
+very ample.  Choose $a\in H^0(T,K_T^2)$ nonzero at all
+six zeros of $s$; this is possible since $K_T$ is
+base-point-free.  For a sufficiently small nonzero complex
+number $\epsilon$, take the cubic spectral curve
+\begin{equation}\label{eq:cubic}
+ \tau:T_3\longrightarrow T,\qquad
+ T_3=\{\eta^3+\epsilon a\eta-s=0\}\subset\Tot(K_T).
+\end{equation}
+
+\begin{lemma}\label{lem:cubic}
+The number $\epsilon$ can be chosen so that $T_3$ is
+smooth and connected of genus ten, and $\tau$ has
+twelve distinct simple branch points, none equal to
+$P_4$.  Its ramification divisor consists of twelve
+distinct points $q_1,\ldots,q_{12}$.
+\end{lemma}
+\begin{proof}
+At $\epsilon=0$ the equation is $\eta^3=s$.  Simple
+zeros of $s$ make this curve smooth.  They also
+prevent $s$ from being a cube in the meromorphic
+function field after any trivialization of $K_T$,
+so the degree-three cover is connected.
+The family is finite flat over $T$ times the
+parameter disk and is proper over the disk.
+Smoothness and connectedness therefore persist
+for sufficiently small parameters.
+
+The discriminant is
+\[
+ -4\epsilon^3a^3-27s^2\in H^0(T,K_T^6).
+\]
+Near each simple zero of $s$, the section $a$ is
+nonzero.  Choose a local square root of $a^3$.
+Then $s/a^{3/2}$ is a local coordinate, and the
+discriminant is a unit times its square plus
+$4\epsilon^3/27$.  It has two distinct simple
+zeros nearby for small $\epsilon\ne0$.
+These account for all twelve zeros, since
+$\deg K_T^6=12$.  They avoid $P_4$ after shrinking
+the parameter disk.  Simple discriminant zeros
+give ordinary ramification of index two.
+Riemann--Hurwitz gives
+$2g(T_3)-2=3(2g(T)-2)+12=18$.
+\end{proof}
+
+Form the cartesian square
+\[
+\begin{array}{ccc}
+ \Pi=\Sigma\times_TT_3 &\xrightarrow{\ \vartheta\ }& T_3\\
+ {\scriptstyle\psi}\downarrow&&\downarrow{\scriptstyle\tau}\\
+ \Sigma&\xrightarrow{\ \theta\ }&T .
+\end{array}
+\]
+Because $\theta$ is etale, $\vartheta$ is an etale
+$G$-torsor.  It is connected: the degree-four Galois
+extension $\C(\Sigma)/\C(T)$ and the degree-three
+extension $\C(T_3)/\C(T)$ are linearly disjoint.
+Thus $\Pi$ is smooth connected of genus
+$1+4(10-1)=37$.
+The map $\psi$ is the cubic spectral cover in
+$\Tot(K_\Sigma)$ obtained by pulling back
+\eqref{eq:cubic}, since $K_\Sigma=\theta^*K_T$.
+It has forty-eight simple ramification points, with
+\begin{equation}\label{eq:second-ram}
+ A_\psi:=\operatorname{Ram}(\psi)
+       =\vartheta^*\operatorname{Ram}(\tau).
+\end{equation}
+The $G$-action on $\Pi$ is free and preserves its
+tautological differential.
+
+\section{The surface and its full spectral embedding}
+
+Take the diagonal quotients
+\[
+ X=(C\times\Sigma)/G,\qquad
+ S=(\Sigma\times\Pi)/G.
+\]
+The actions are free, since $G$ acts freely on
+$\Sigma$ and on $\Pi$.  Thus the quotient maps
+from the products are finite etale of degree four.
+Both surfaces are smooth connected and projective,
+with ample canonical bundles.
+The equivariant product map $\varphi\times\psi$
+induces a finite flat degree-six map
+\[
+ \pi:S\longrightarrow X.
+\]
+Euler characteristics give
+\begin{equation}\label{eq:c2}
+ c_2(X)=\frac{(-2)(-8)}4=4,\qquad
+ c_2(S)=\frac{(-8)(-72)}4=144.
+\end{equation}
+
+Here is the actual cotangent embedding.
+The two equivariant summands of
+$\Omega_{C\times\Sigma}^1$ descend to line bundles
+$L_1,L_2$ on $X$, and
+\begin{equation}\label{eq:split}
+ \Omega_X^1=L_1\oplus L_2.
+\end{equation}
+If $f_2:X\to T$ is induced by the second factor,
+then $L_2=f_2^*K_T$.
+The quadratic differential $q_C$ descends to
+$q_X\in H^0(X,L_1^2)$; put
+$a_X=f_2^*a$ and $s_X=f_2^*s$.
+Inside $\Tot(L_1\oplus L_2)=T^*X$ the surface is
+defined by
+\begin{equation}\label{eq:spectrum}
+ z_1^2=q_X,\qquad z_2^3+\epsilon a_Xz_2-s_X=0.
+\end{equation}
+After the etale cover $C\times\Sigma\to X$ these
+equations give exactly $\Sigma\times\Pi$.
+They therefore define the asserted closed
+embedding $S\hookrightarrow T^*X$.
+The two cotangent components distinguish all
+six generic root pairs.  Both factor equations
+have zero trace, so the full degree-six cycle
+is trace-free, smooth, and reduced.
+Its Liouville form is the descent of the sum
+of the two factor tautological forms.
+
+\section{The actual ramification is ample and primitive}
+
+Write
+\[
+ R=\operatorname{Ram}(\pi).
+\]
+By etale descent of the product Jacobian,
+\begin{equation}\label{eq:R-upstairs}
+ q^*R=\operatorname{pr}_1^*A_\varphi
+             +\operatorname{pr}_2^*A_\psi,
+ \qquad q:\Sigma\times\Pi\longrightarrow S.
+\end{equation}
+There is one vertical component
+$V=(A_\varphi\times\Pi)/G\simeq\Pi$.
+For each $q_i\in\operatorname{Ram}(\tau)$ the orbit
+$\vartheta^{-1}(q_i)$ has four points and gives a
+horizontal component
+\[
+ H_i=(\Sigma\times\vartheta^{-1}(q_i))/G\simeq\Sigma.
+\]
+Thus
+\begin{equation}\label{eq:R}
+ R=V+H_1+\cdots+H_{12}.
+\end{equation}
+All these multiplicities are one.
+The horizontal curves are mutually disjoint;
+each meets $V$ transversely in four points.
+Each component has square zero.
+In particular
+\begin{equation}\label{eq:intersections}
+ R\cdot V=48,\qquad R\cdot H_i=4,\qquad R^2=96.
+\end{equation}
+The divisor in \eqref{eq:R-upstairs} is ample:
+it is the external sum of point divisors of
+positive degrees four and forty-eight on the
+two curves.  Ampleness descends under the
+finite etale map $q$, so $R$ itself is ample.
+
+The graph of $\psi$, namely
+$\zeta\mapsto(\psi(\zeta),\zeta)$, is a
+$G$-equivariant closed embedding
+$\Pi\hookrightarrow\Sigma\times\Pi$.
+Its quotient is a smooth embedded curve
+\[
+ \delta:T_3\hookrightarrow S,\qquad \Delta=\delta(T_3).
+\]
+Using the cartesian square and
+\eqref{eq:starting-ram}--\eqref{eq:second-ram}
+on the graph gives the exact divisor-line identity
+\begin{equation}\label{eq:delta}
+ \delta^*\OO_S(R)
+    =\tau^*\OO_T(P_4)\otimes\OO_{T_3}(\operatorname{Ram}(\tau)).
+\end{equation}
+These are descents of actual invariant divisors,
+so no torsion ambiguity is present.
+Consequently
+\begin{equation}\label{eq:odd}
+ R\cdot\Delta=3+12=15.
+\end{equation}
+More strongly, the integral cycle
+$4[H_1]-[\Delta]$ pairs with $[R]$ to $16-15=1$.
+
+\begin{theorem}\label{thm:primitive}
+The smooth connected full trace-free spectral
+surface \eqref{eq:spectrum} has reduced
+simple-normal-crossing ramification $R$ which
+is ample and primitive in
+$H^2(S,\Z)/\mathrm{tors}$.
+In particular its ramification class is not
+divisible by two modulo integral torsion.
+\end{theorem}
+
+The preceding calculation proves the theorem.
+It also gives a stronger failure of restriction
+than just even componentwise intersection numbers.
+The line $\OO_S(R)|_R$ has a holomorphic square root
+on the whole nodal curve $R$.
+Indeed its degrees on the normalization components
+are the even numbers in \eqref{eq:intersections}.
+Each component line has a square root, by
+divisibility of its complex Jacobian.
+Choose gluing scalars at the nodes whose squares
+are the gluing scalars of $\OO_S(R)|_R$.
+They descend the component roots to a line on
+$R$ with the required square.
+Thus restriction to the actual ample
+ramification curve does not detect the odd class.
+
+\section{The descended spectral algebra is globally nef-dual}
+
+Let $\mathcal A=\pi_*\OO_S$.
+The monic equations \eqref{eq:spectrum} give an
+isomorphism of vector bundles on the original
+surface $X$:
+\begin{equation}\label{eq:algebra}
+ \mathcal A
+   =(\OO_X\oplus L_1^{-1})
+         \otimes(\OO_X\oplus L_2^{-1}\oplus L_2^{-2}).
+\end{equation}
+This is not merely a decomposition after the
+product cover: the monic powers are intrinsic
+line-bundle summands of each descended algebra.
+The line bundles $L_1,L_2$ are nef, since their
+pullbacks to $C\times\Sigma$ are pullbacks of
+the ample canonical bundles of the two curves.
+Therefore
+\[
+ \mathcal A^\vee
+   =\bigoplus_{\substack{0\le i\le1\\0\le j\le2}}
+        L_1^i\otimes L_2^j
+\]
+is nef on $X$.  The normalized trace gives a
+direct summand
+$\mathcal E=(\mathcal A/\OO_X)^\vee$ of
+$\mathcal A^\vee$, so $\mathcal E$ is nef too.
+
+For clarity, the restrictions to the descended
+ramification components can be identified
+without any monodromy or character ambiguity.
+Choose $s_0\in A_\varphi$ and identify $V$ with
+$\Pi$ by $\zeta\mapsto[s_0,\zeta]$.
+Its map to $X$ has the global lift
+$\zeta\mapsto(\varphi(s_0),\psi(\zeta))$
+to $C\times\Sigma$.
+Thus $L_1|_V$ is a constant line and
+$L_2|_V=\psi^*K_\Sigma$.
+For $H_i$ choose a point
+$\zeta_i\in\vartheta^{-1}(q_i)$.
+The identification $s\mapsto[s,\zeta_i]$
+with $\Sigma$ lifts its map to $X$ by
+$s\mapsto(\varphi(s),\psi(\zeta_i))$.
+Thus $L_1|_{H_i}=\varphi^*K_C$ and $L_2|_{H_i}$
+is a constant line.  Consequently
+\begin{equation}\label{eq:restricted}
+ \begin{split}
+ (\pi|_V)^*\mathcal A
+    &\simeq
+      (\OO_\Pi\oplus\psi^*K_\Sigma^{-1}
+                    \oplus\psi^*K_\Sigma^{-2})^{\oplus2},\\
+ (\pi|_{H_i})^*\mathcal A
+    &\simeq(\OO_\Sigma\oplus\varphi^*K_C^{-1})^{\oplus3}.
+ \end{split}
+\end{equation}
+Here the notation on the left denotes pullback
+of the algebra bundle from $X$.
+All their duals are nef, as already follows
+from the global statement.
+
+The normalized kernel lines of $d\pi$ on these
+ramification components are trivial.
+In the product cover they are the constant
+tangent line in the other curve direction.
+There is no stabilizer of the chosen point
+$s_0$ or $\zeta_i$, so this trivialization
+descends to the indicated component.
+The rank-zero points are precisely the
+forty-eight crossings, with local model
+$(u,v)\mapsto(u^2,v^2)$.
+The defect divisor of the saturated image has
+degree forty-eight on $V$ and four on each
+$H_i$.  In fact, on each component it is
+exactly its intersection divisor with the
+other components.
+Thus the identity
+$K_j^2=\OO_S(-R)|_{R_j}(A_j)$ and the leading
+Jacobian-jet relations hold exactly here.
+They do not force divisibility of the global
+ramification class.
+
+\section{Both fundamental-group maps are surjective}
+
+\begin{lemma}\label{lem:pi1}
+The maps
+\[
+ \pi_1(R)\longrightarrow\pi_1(S)
+        \longrightarrow\pi_1(X)
+\]
+are surjective.
+\end{lemma}
+\begin{proof}
+A connected branched cover of smooth projective
+curves of prime degree induces a surjection of
+fundamental groups.  Indeed its image has finite
+index at most that degree, by deleting the branch
+points.  The map lifts to the associated finite
+etale cover of the target, so that index divides
+the prime degree.  If it equalled the prime,
+the lift would be a degree-one isomorphism,
+making the original map etale, a contradiction.
+
+Apply this to the double cover $\varphi$ and
+the cubic cover $\psi$.  The product map
+$\Sigma\times\Pi\to C\times\Sigma$ is therefore
+surjective on fundamental groups.
+The exact sequences of the two connected
+etale $G$-covers have this product map on their
+kernels and the identity on $G$.
+It follows that $\pi_1(S)\to\pi_1(X)$ is
+surjective.
+
+For the first map, take a base point at
+$V\cap H_1$ and a lift $(s_0,\zeta_1)$.
+The vertical curve $\{s_0\}\times\Pi$ maps
+isomorphically onto $V$, and
+$\Sigma\times\{\zeta_1\}$ maps isomorphically
+onto $H_1$.  Their fundamental groups generate
+the whole product subgroup
+$\pi_1(\Sigma\times\Pi)\subset\pi_1(S)$.
+Thus this subgroup is in the image of
+$\pi_1(R)$.
+Moreover $q^{-1}(R)$ is a connected grid of
+four vertical and forty-eight horizontal
+fibers: every vertical meets every horizontal.
+The restriction of the etale $G$-cover to
+$R$ is therefore connected, so
+$\pi_1(R)\to G$ is surjective.
+Its image in $\pi_1(S)$ contains the kernel
+and surjects to the quotient, proving the claim.
+\end{proof}
+
+\section{What is and is not ruled out}
+
+The example has genuine ample spectral
+ramification, not a positive curve chosen
+independently of the spectrum.  It satisfies
+the new universal ramification-nef and
+Jacobian-jet relations, global nefness of
+the dual trace-free spectral algebra,
+square-root existence after restriction to
+the whole ramification curve, and both
+fundamental-group surjections.
+These conditions alone cannot imply evenness
+modulo torsion.
+
+There are two essential limitations.
+First, $R$ is reducible and its crossings
+are corank-two points of the spectral
+projection.  This does not refute a result
+specific to a smooth irreducible cuspidal
+ramification curve with corank one everywhere.
+Second, no $2$-adic representation and no
+actual harmonic lattice sheaf is supplied.
+Since $X$ is a free product quotient, the
+representation theorem \cite{Product}
+excludes this spectral point from arising
+from any semisimple representation over a
+finite extension of $\Q_2$.
+The necessary-parity lemma of \cite{Odd}
+also excludes it from the Hitchin image of
+semistable Higgs bundles with vanishing
+rational Chern classes.
+The missing arithmetic input is therefore
+not contradicted or replaced by this example.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Odd} Companion note,
+\emph{A smooth geometric spectral cover with odd ramification},
+\path{geometric_odd_ramification_example.tex}.
+\bibitem{Product} Companion note,
+\emph{Smooth spectral surfaces on quotients of products of curves},
+\path{smooth_spectral_product_quotients.tex}.
+\end{thebibliography}
+\end{document}

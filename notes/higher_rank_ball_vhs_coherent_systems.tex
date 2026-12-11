@@ -1,0 +1,374 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\End}{\mathcal E nd}
+\newcommand{\Hom}{\mathcal H om}
+\newcommand{\Ext}{\mathcal E xt}
+\newcommand{\eext}{\operatorname{Ext}}
+\newcommand{\hhom}{\operatorname{Hom}}
+\newcommand{\Quot}{\operatorname{Quot}}
+
+\title{Ball-type variations in higher rank: coherent systems, not a single Quot scheme}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We extend the deformation calculation of
+\path{rank_three_weight_one_quot_rigidity.tex} to a complex VHS
+of type $(1,n)$, $n\ge2$, on a complex surface.
+The complex period differential is explicitly assumed to have
+generic rank two.  This is an independent hypothesis: no comparison
+with the rank of a nonarchimedean harmonic map is asserted.
+The resulting rigidity statements concern fixed-determinant
+rank-$(n+1)$ local systems.  They do not automatically concern
+deformations inside a proper algebraic monodromy subgroup.
+
+The quadraticity and rigidity equivalences survive for the
+moduli of normalized coherent systems.  For $n>2$, the
+identification with a single Quot scheme of $\Omega_X^1$
+does not survive: it loses a normal bundle and extension
+data, and the dual cokernel need not even be flat in a
+deformation.  A new rank-dependent term occurs in the
+numerical tangent-obstruction Euler characteristic.
+No spectral ramification-parity conclusion follows.
+
+\section{Normalization and the deformation complex}
+
+Let $(X,H)$ be a connected polarized smooth projective complex
+surface, and let $(E,\theta)$ be stable with
+\[
+ E=L\oplus V,\qquad \operatorname{rk}L=1,\quad
+ \operatorname{rk}V=n\ge2,\qquad \det E\simeq\OO_X,
+ \qquad c_2(E)=0\text{ in }H^4(X,\Q).
+\]
+Assume that $\theta:L\to V\otimes\Omega_X^1$ and
+$\theta|_V=0$.  Let $\sigma$ be the corresponding irreducible
+complex local system.  This system of Hodge bundles gives a
+polarizable complex VHS of type $(1,n)$.
+Put $L$ in Hodge grade one and $V$ in grade zero; the
+total weight of a deformation-complex term is its
+endomorphism grade plus its holomorphic-form degree.
+Put
+\[
+ W=V\otimes L^{-1},\qquad \ell=c_1(L),
+ \qquad \psi:T_X\longrightarrow W.
+\]
+Assume $\psi$ has generic rank two.  It is then injective as
+a sheaf map, and we have
+\begin{equation}\label{eq:Q}
+ 0\longrightarrow T_X\xrightarrow{\psi}W
+       \longrightarrow Q\longrightarrow0.
+\end{equation}
+Here $Q$ has rank $n-2$ and homological dimension at most one.
+For $n>2$ it is not, in general, a torsion sheaf.
+
+Fixed-determinant graded deformations are normalized by the
+data $(W,\psi)$: to recover $L$ and $V$, take the chosen local root
+\[
+ L^{n+1}\simeq(\det W)^{-1},\qquad V=W\otimes L.
+\]
+The $(n+1)$-power map on the complex Picard scheme is formally
+etale.  This is a characteristic-zero formal statement, including
+when $n+1$ is even; it is not an integral dyadic lifting assertion.
+
+\begin{proposition}\label{prop:complex}
+The weight-zero Higgs deformation complex is
+\begin{equation}\label{eq:complex}
+ \mathcal K^\bullet
+  =\bigl[\End(W)\xrightarrow{a\mapsto a\psi}
+                   W\otimes\Omega_X^1\bigr]
+  \simeq R\Hom(Q,W),
+\end{equation}
+in degrees zero and one.  Consequently its tangent and
+obstruction spaces are
+\[
+ A=\eext_X^1(Q,W),\qquad O=\eext_X^2(Q,W).
+\]
+Its degree-zero hypercohomology is zero, and its hypercohomology
+vanishes in degrees greater than two.
+\end{proposition}
+
+\begin{proof}
+The trace-free diagonal endomorphisms of $L\oplus V$ are
+$(-\operatorname{tr}a,a)$.  Their action on $\theta$ is
+$(a+(\operatorname{tr}a)I_V)\theta$, up to sign.
+The map $a\mapsto a+(\operatorname{tr}a)I_V$ is a Lie algebra
+isomorphism: it multiplies the center by $n+1$ and fixes the
+trace-free part.  Normalizing by $L^{-1}$ gives
+\eqref{eq:complex}.  Applying derived sheaf Hom to
+\eqref{eq:Q} proves the displayed quasi-isomorphism.
+
+Stability says that the only Higgs endomorphisms are scalars.
+Thus the trace-free weight-zero global endomorphisms vanish,
+and $\hhom_X(Q,W)=0$.  The vanishing above degree two also
+follows from the local-to-global calculation below, or from
+Serre duality on the smooth projective surface.
+\end{proof}
+
+The rank-three simplification has now disappeared.  Define
+\[
+ K=Q^*,\qquad C=\Ext^1(Q,\OO_X),\qquad
+ \mathcal H=\Hom(Q,W)=W\otimes K,
+ \qquad \mathcal T=\Ext^1(Q,W)=W\otimes C.
+\]
+Dualizing \eqref{eq:Q} gives the four-term exact sequence
+\begin{equation}\label{eq:dual}
+ 0\longrightarrow K\longrightarrow W^*
+       \longrightarrow\Omega_X^1\longrightarrow C\longrightarrow0.
+\end{equation}
+The sheaf $K$ is locally free of rank $n-2$.
+Indeed, if $I$ is the image in $\Omega_X^1$, then $I$ is
+torsion-free; the depth lemma in
+$0\to K\to W^*\to I\to0$ makes $K$ reflexive, hence locally
+free on a smooth surface.  The sheaf $C$ is torsion and may
+have both divisorial and zero-dimensional support.
+Thus $\mathcal H$ is a vector bundle of rank $n(n-2)$,
+whereas $\mathcal T$ is supported in dimension at most one.
+
+The local-to-global Ext sequence is
+\begin{equation}\label{eq:localglobal}
+\begin{split}
+ 0\longrightarrow H^1(\mathcal H)\longrightarrow A
+  \longrightarrow H^0(\mathcal T)\xrightarrow{d_2}H^2(\mathcal H)
+  \longrightarrow O\longrightarrow H^1(\mathcal T)
+  \longrightarrow0.
+\end{split}
+\end{equation}
+When $n=2$, $K=0$ and this reduces to
+$A=H^0(\mathcal T)$ and $O=H^1(\mathcal T)$.
+When $n>2$, the vector-bundle contribution and the map $d_2$
+must be retained.  If $\psi$ is an injection of vector bundles
+everywhere, then $Q$ is locally free and $\mathcal T=0$,
+but the remaining spaces are
+\[
+ A=H^1(Q^*\otimes W),\qquad O=H^2(Q^*\otimes W).
+\]
+The rank-three argument deducing cohomological rigidity from
+absence of a degeneracy divisor therefore no longer applies.
+
+\section{The moduli chart and the failure of dual flatness}
+
+The appropriate local moduli problem consists of a varying
+rank-$n$ vector bundle $W$ and a map $\psi:T_X\to W$ with
+generic rank two, with the chosen determinant root and the
+open stability condition on $E$ as above.  We call this the
+normalized coherent-system germ and denote its point by $m$.
+It is locally of finite type: one may frame a sufficiently
+positive twist of $W$, use the usual bundle chart inside a
+Quot scheme, add the map from the fixed bundle $T_X$, and
+then remove the framing.  A normalized stable pair has no
+automorphisms.  Indeed, an automorphism of $(W,\psi)$ lifts,
+after choosing a constant $(n+1)$st root of its determinant,
+to a graded Higgs automorphism of $E$, and stability makes
+its action on $W=V\otimes L^{-1}$ the identity.
+
+On a stratum where $C$ in \eqref{eq:dual} is flat, the data can
+also be described by a quotient $\Omega_X^1\to C$, its kernel
+$I$, a rank-$(n-2)$ bundle $K$, and an extension
+\[
+ 0\longrightarrow K\longrightarrow W^*\longrightarrow I
+    \longrightarrow0
+\]
+with locally free middle term.  Both $K$ and the extension
+are additional data.  Moreover, passing to a flattening
+stratum for $C$ restricts the deformation problem.
+
+\begin{proposition}\label{prop:flatfailure}
+Already locally for $n\ge3$, a flat deformation of the pair and
+its cokernel $Q$ need not have flat dual cokernel $C$.
+Thus a Quot description via the dual cokernel would require
+an additional dual-flatness theorem, even before accounting
+for the kernel and extension data.
+\end{proposition}
+
+\begin{proof}
+This is already a local calculation with $n=3$.
+On an affine surface with coordinates $x,y$, let $t$ be
+the parameter and put
+\[
+ \psi_t=\begin{pmatrix}x&0\\0&1\\t&0\end{pmatrix}:
+ \OO^{\oplus2}\longrightarrow\OO^{\oplus3}.
+\]
+For every parameter value this map is injective as a sheaf
+map and has generic rank two.  Its cokernel is flat over
+the parameter: fiberwise injectivity between parameter-flat
+bundles gives this by the local flatness criterion.
+But the cokernel of its dual is
+\[
+ C=\OO/(x,t).
+\]
+It equals $\OO/(x)$ at $t=0$ and is zero at $t\ne0$, so it
+is not flat.  The failure is already infinitesimal: over
+$\C[\varepsilon]/(\varepsilon^2)$, replacing $t$ by
+$\varepsilon$ gives $C=\OO/(x,\varepsilon)$.
+Appending zero rows gives the same example for every $n>3$.
+\end{proof}
+
+This proposition is a local sheaf-theoretic obstruction to
+the proposed moduli identification.  It is not asserted
+that the displayed perturbation globalizes to a stable VHS.
+Even on the open locus where $\psi$ has rank two everywhere,
+the dual quotient is always the zero quotient of $\Omega_X^1$;
+the bundles $K$ and extensions in \eqref{eq:dual} still belong
+to the coherent-system problem.
+
+For $n>2$ there is also no determinant formula defining a
+single degeneracy divisor by $K_X-(n+1)\ell$.
+Instead
+\[
+ c_1(Q)=K_X-(n+1)\ell
+\]
+is the first Chern class of a positive-rank coherent sheaf.
+The rank-drop locus is cut out by the $2\times2$ minors of
+$\psi$, and may have codimension two or be empty.
+None of these loci is identified here with nonarchimedean
+spectral ramification.
+
+\section{The rigidity equivalences that survive}
+
+\begin{theorem}\label{thm:survives}
+Under the hypotheses above:
+\begin{enumerate}
+\item The adjoint first cohomology has only total Hodge
+weights zero and one, and
+\[
+ H^1(X,\End^0\sigma)=A\oplus\overline A,
+ \qquad h^1(X,\End^0\sigma)=2\dim A.
+\]
+\item The germ at $m$ is quadratic.  Its tangent space is $A$,
+and its relations are dual to
+\[
+ \kappa_0:\operatorname{Sym}^2A\longrightarrow O=\eext_X^2(Q,W),
+ \qquad a^2\longmapsto\tfrac12[a,a].
+\]
+\item The local system $\sigma$ is rigid in the fixed-determinant
+rank-$(n+1)$ character space if and only if $m$ is isolated.
+It is cohomologically rigid if and only if $m$ is isolated
+and reduced.
+\end{enumerate}
+These are coherent-system statements for $n>2$, not statements
+about isolation or reducedness in a single Quot scheme of
+$\Omega_X^1$.
+\end{theorem}
+
+\begin{proof}
+The Hodge grades of $E$ are still one and zero, irrespective
+of $n$.  The possible degree-one tangent weights are
+$-1,0,1,2$.  The weight-two complex begins in degree one
+with the map
+\[
+ W^*\otimes\Omega_X^1\longrightarrow\End(W)\otimes\omega_X.
+\]
+Where $\psi$ has rank two choose a basis in which
+$\theta=e_1\,dx+e_2\,dy$.  Write
+$\eta=\sum_{j=1}^n e_j^*(a_j\,dx+b_j\,dy)$.
+The first two rows of the $V$-diagonal coefficient of
+$[\theta,\eta]$ are $(b_j)_j$ and $(-a_j)_j$;
+the other rows vanish.  Thus this sheaf map is injective,
+and tangent weight two vanishes.
+The real structure on the adjoint VHS exchanges weight
+$w$ with $1-w$ in degree one, so weight $-1$ also vanishes
+and the remaining two pieces are conjugate.
+Proposition~\ref{prop:complex} identifies weight zero with $A$.
+
+Hodge-graded formality restricts to the weight-zero deformation
+DGLA.  The argument is the same as in \cite[Theorem 4]{RankThree}:
+the quasi-isomorphisms through $(\ker D',D'')$ preserve the
+total Hodge grading, and taking weight zero preserves their
+quasi-isomorphism property.  The grading compatibility is
+explicit in \cite[proof of Theorem 3.24]{ES}.
+Degree-zero cohomology is zero by stability.
+The coherent-system formal germ is therefore the indicated
+quadratic cone with no infinitesimal automorphism quotient.
+
+In the full adjoint quadratic cone, a vector $a+b$ of
+weights zero and one has square-zero conditions
+$[a,a]=[a,b]=[b,b]=0$, in distinct weights.
+A nonzero solution therefore gives a nonzero weight-zero
+square-zero vector, either $a$ or the conjugate of $b$.
+Conversely, any weight-zero solution is a solution of the
+full equation.  Thus one cone is supported only at its
+vertex if and only if the other is.  This proves the
+rigidity equivalence.  The equality
+$h^1=2\dim A$ and the tangent-space criterion for an
+isolated reduced point prove the final assertion.
+\end{proof}
+
+\section{The rank-dependent numerical term}
+
+\begin{proposition}\label{prop:numerical}
+The tangent-obstruction Euler characteristic of the coherent
+system is
+\begin{equation}\label{eq:expected}
+ \dim A-\dim O
+ =2(n+1)\ell^2-nc_2(X)-n(n-2)\chi(\OO_X).
+\end{equation}
+If the right side is positive, the coherent-system point
+lies on an actual positive-dimensional family and $\sigma$
+is not rigid.  An isolated point must satisfy
+\[
+ 2(n+1)\ell^2\le nc_2(X)+n(n-2)\chi(\OO_X).
+\]
+\end{proposition}
+
+\begin{proof}
+The Chern conditions on $E$ give
+\[
+ c_1(W)=-(n+1)\ell,\qquad
+ c_2(W)=\frac{n(n+1)}2\ell^2,
+ \qquad \operatorname{ch}_2(W)=\frac{n+1}2\ell^2.
+\]
+Hence $\operatorname{ch}_2(\End W)=-(n+1)\ell^2$.
+Writing $K=c_1(\omega_X)$ and $c=c_2(X)$, the virtual
+bundle $W\otimes\Omega_X^1-\End W$ has rank $-n(n-2)$,
+first Chern character $nK-2(n+1)\ell$, and second Chern
+character
+\[
+ \frac n2K^2-nc+2(n+1)\ell^2-(n+1)K\ell.
+\]
+Riemann--Roch cancels the $K^2$ and $K\ell$ terms and
+gives \eqref{eq:expected}.  Here
+$\hhom_X(Q,W)=0$ and there is no cohomology above degree
+two, so the Euler characteristic of this virtual bundle
+is exactly $\dim A-\dim O$.
+The quadratic presentation has $\dim A$ variables and at
+most $\dim O$ equations; its local dimension is at least
+their difference.  Positive local dimension in this
+finite-type moduli chart gives an actual family.
+\end{proof}
+
+For $n=2$ the extra term disappears, recovering
+$\chi(\mathcal T)=2(3\ell^2-c_2(X))$.
+For $n>2$, neither the tangent space nor the obstruction
+space is generally confined to the rank-drop locus.
+Stability and the zero rational Chern classes are already
+part of the coherent-system chart.  Its stable closed points
+give the usual negatively curved ball period maps.
+These calculations do not show that an isolated point is
+reduced: by Theorem~\ref{thm:survives}, that would be exactly
+the additional rigidity-implies-cohomological-rigidity
+theorem for this class.
+
+\begin{thebibliography}{9}
+\bibitem{RankThree}
+\emph{A Quot description of rigidity for full-rank weight-one rank-three VHSs}.
+Companion note \path{rank_three_weight_one_quot_rigidity.tex}.
+\bibitem{ES}
+P.~Eyssidieux and C.~Simpson,
+\emph{Variations of mixed Hodge structure attached to the deformation
+theory of a complex variation of Hodge structures}.
+\href{https://arxiv.org/abs/0902.2626}{arXiv:0902.2626},
+Theorem 3.24 and its proof.
+\end{thebibliography}
+\end{document}

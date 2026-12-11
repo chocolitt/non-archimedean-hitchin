@@ -1,0 +1,412 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.93in,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The non-archimedean Hitchin map},pdfsubject={Harmonic spectra, real periods, and local systems on spectral covers}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\NA}{\mathsf N}
+\newcommand{\AB}{\mathsf A}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\mb}{M_{\mathrm B}}
+\newcommand{\Bcl}{B_{\C}}
+\newcommand{\BK}{B_{K}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{The non-archimedean Hitchin map}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $X$ be a compact Kähler manifold. A non-archimedean representation of $\pi_1(X)$ determines a collection of holomorphic symmetric differentials on $X$ by the theory of harmonic maps to buildings. We study the resulting continuous proper map on the Berkovich character variety. For a smooth projective $X$ and fixed rank, its image agrees with the complex nonabelian Hodge image at all but finitely many residue primes in mixed characteristic. For curves the equality holds at every such prime. A quadratic differential on a curve arises over a finite extension of $\Q_p$ precisely when the tautological form on its normalized spectral double cover has rational real periods. For a smooth simply ramified spectral curve we give the correspondence, over a fixed local field, between determinant-one representations and signed spectral lines, and explain how to recover a line from the harmonic norm.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $X$ be a connected compact Kähler manifold and let $r\ge 2$. A semisimple complex representation of $\pi_1(X)$ gives a Higgs bundle $(E,\Phi)$ on $X$. The characteristic coefficients of $\Phi$ are holomorphic symmetric differentials. There is a second way to obtain differentials of the same degrees. A representation over a non-archimedean local field acts on a Euclidean building. Where the equivariant harmonic map takes a neighborhood into a single apartment, it has real coordinates $h_1,\ldots,h_r$. The forms $2\partial h_i$ are locally holomorphic. Changing the flat permutes these forms wherever both sets of coordinates apply. What can one recover about the representation from their characteristic coefficients? Which collections of coefficients can occur?
+
+Write $\mb(X,r)$ for the affine $\SL_r$ character variety. Over each field we use the affine GIT quotient of its representation variety in that characteristic. Put
+\[
+ H(X,r)=\bigoplus_{j=2}^r H^0(X,\Sym^j\Omega_X^1).
+\]
+For a complete field $K$ with a real-valued non-archimedean absolute value, the construction gives a map of topological spaces
+\begin{equation}\label{eq:map}
+ h_K:\mb(X,r)_K^{\an}\longrightarrow H(X,r).
+\end{equation}
+The target has its usual complex topology. A point of the source is a multiplicative seminorm on the coordinate ring extending the absolute value on $K$. Its completed residue field can be much larger than $K$. The use of these points already matters for representations into a diagonal torus (Example~\ref{ex:elliptic}).
+
+\begin{mainthm}\label{th:top}
+The map \eqref{eq:map} is continuous and proper.
+\end{mainthm}
+
+Suppose now that $X$ is smooth projective over $\C$. Let $\Bcl(X,r)$ be the image of the usual Hitchin map on polystable Higgs bundles with trivial determinant, trace zero and vanishing rational Chern classes. Nonabelian Hodge theory identifies this Dolbeault moduli space with the complex Betti moduli space \cite{Sim}. Write $\BK(X,r)$ for the image of \eqref{eq:map}.
+
+\begin{mainthm}\label{th:image}
+There is a finite set of primes $S(X,r)$ such that $\BK(X,r)=\Bcl(X,r)$ for every $p\notin S(X,r)$ and every finite extension $K/\Q_p$. If $X$ is a curve, or if $r=2$, one may take $S(X,r)=\varnothing$.
+\end{mainthm}
+
+There is also a local form of the comparison which applies in all ranks at every mixed-characteristic prime. If $b$ is a \emph{complex Hitchin value} whose reduced spectral support is smooth, embedded and finite of full degree $r$, the two images agree on a Zariski neighborhood of $b$. In fact normality suffices. Starting instead with a smooth \emph{building spectral value}, the construction of a complex Higgs bundle works in every rank at odd residue primes. We give the precise all-prime criterion in Theorem~\ref{th:local}. The difference between the two directions matters at $p=2$. In equal characteristic two, even a smooth connected étale double cover can occur on just one side of the comparison (Example~\ref{ex:involution}).
+
+We next fix a prime $p$ and normalize valuations by $v(p)=1$. A \emph{classical point} over a finite extension $K/\Q_p$ is a closed point with residue field finite over $K$. After a further finite extension its character has a semisimple matrix representative. Thus the classical image permits all finite coefficient extensions. On a curve $C$ write $\omega_C=\Omega_C^1$. In rank two it is convenient to use $q=-b_2$, so the two roots of the characteristic polynomial satisfy $\xi^2=q$.
+
+\begin{mainthm}\label{th:period}
+Let $C$ be a compact Riemann surface of genus at least two. A nonzero $q\in H^0(C,\omega_C^2)$ lies in the classical image at $p$ if and only if
+\begin{equation}\label{eq:rational}
+       \re\int_\gamma\lambda\in\Q
+       \qquad\text{for all }\gamma\in H_1(Y,\Z),
+\end{equation}
+where $Y$ is the normalization of $\xi^2=q$ and $\lambda$ is the pullback of the tautological one-form. The zero differential also lies in the classical image.
+\end{mainthm}
+
+For an individual coefficient field there is an integral version of the period condition. It enters the description of the fiber in any rank. Let $F/\Q_p$ be finite, write $A=\OO_F$, and let $v(F^\times)=\delta\Z$. For $b=(b_2,\ldots,b_r)$ the spectral curve $\pi:Y\to C$ is given in $T^*C$ by $\xi^r+b_2\xi^{r-2}+\cdots+b_r=0$. Suppose $Y$ is smooth and connected, and that over each branch value there is just one ramification point, of index two. Let $R\subset Y$ be its ramification locus. A \emph{signed spectral line} is an $F$-line local system $L$ on $Y\setminus R$ for which
+\begin{equation}\label{eq:signed}
+ v(\Hol_L(\gamma))=\re\int_\gamma\lambda,\qquad
+ \Hol_L(m_y)=-1\quad (y\in R).
+\end{equation}
+Here $m_y$ goes once around $y$ upstairs. Write $U_Z(F)=\Hom(H_1(Z,\Z),A^\times)$. The norm of such a character evaluates it on the sum of the lifts of a loop downstairs.
+
+\begin{mainthm}\label{th:fiber}
+Let $g(C)\ge2$ and assume all the real periods of $\lambda$ lie in $\delta\Z$. Fix a generic phase $e^{i\theta}$ with $\cos\theta>0$ and the signs at a simple branch as in \S\ref{sec:wall}. Nonabelianization identifies the signed spectral lines on $Y\setminus R$ with the isomorphism classes of semisimple rank-$r$ $F$-local systems on $C$ with spectrum $b$. The local systems with trivial determinant form a torsor under
+\begin{equation}\label{eq:prym}
+         \ker\bigl(\Nm:U_Y(F)\longrightarrow U_C(F)\bigr).
+\end{equation}
+\end{mainthm}
+
+The distinction between this fiber and an analytic fiber already follows from Theorems~\ref{th:image} and~\ref{th:period}. A quadratic differential with simple zeros and an irrational real spectral period has a nonempty analytic fiber and no classical point in it. For example, starting with a simple-zero differential one can scale a nonzero real period to an irrational value.
+
+The representations in Theorem~\ref{th:fiber} are actual $F$-local systems up to $F$-linear isomorphism. A trivial determinant character is the condition on the local system. Choosing a volume form and requiring isomorphisms to preserve it gives a different equivalence relation over $F$. Sections~\ref{sec:wall} and~\ref{sec:micro} explain the two constructions in the theorem. The phase chooses the paths used in nonabelianization. The harmonic map \eqref{eq:map} itself has no phase parameter.
+
+\section{The harmonic map and its topology}\label{sec:top}
+
+\subsection{The construction}
+Set $\Gamma=\pi_1(X)$. Given an analytic character $x$, pass from its completed residue field $\HH(x)$ to an algebraically closed, spherically complete valued extension $L$ with value group $\R$. One can first adjoin Gauss variables with the desired values, then take an algebraic closure and a maximal immediate extension. Choose a semisimple representative $\rho:\Gamma\to\SL_r(L)$ of the geometric character. In the norm model of the building, an apartment consists of the norms split by a fixed frame $e=(e_i)$. In additive notation these have the form
+\[
+ \nu\Bigl(\sum_i c_i e_i\Bigr)=\min_i\bigl(v(c_i)+h_i\bigr).
+\]
+We take $v=-\log|\cdot|$, up to the stated choice of units. Passing to the reduced building divides out common translations of the $h_i$. We use the representative normalized by a fixed determinant norm. In a volume-one frame $\sum_i h_i=0$.
+
+On an irreducible block the action on the reduced building has no fixed point at infinity, since such a point would give an invariant flag. Equivariant existence for finite-rank complete buildings gives an energy minimizer. The central coordinate in the enlarged building is the real harmonic primitive of the determinant character, with the corresponding normalization. Taking the orthogonal direct sum of the block norms gives a minimizer for $\rho$ by convexity of the Levi subbuilding and nearest-point projection. Pluriharmonicity and apartment regularity follow from Gromov--Schoen and Breiner--Dees--Mese \cite{GS,BDM}. The latter results allow buildings which are not locally compact.
+
+On an apartment neighborhood the $r$ forms $\lambda_i=2\partial h_i$ satisfy $dh_i=\re\lambda_i$. The $j$th coefficient $b_j$ is $(-1)^j e_j(\lambda_1,\ldots,\lambda_r)$, with products taken in the symmetric algebra. The coefficients are bounded on relatively compact sets by the local Lipschitz bound. In real dimension $n$ the singular set of the map has zero $(n-1)$-dimensional Hausdorff measure. Cutoffs around it with $L^1$ gradient tending to zero show that the bounded coefficients satisfy $\bar\partial b_j=0$ distributionally, so they extend holomorphically. Their ordered roots need only exist locally. The resulting multiset of covectors with its generic multiplicities is the \emph{spectral datum}. On a curve its support is cut out in $T^*C$ by the monic characteristic polynomial. In all dimensions the tautological form at $(x,\xi)$ evaluates a tangent vector $w$ as $\xi(d\pi(w))$.
+
+\subsection{Spectral uniqueness and convergence}
+We include the analytic argument for Theorem~\ref{th:top}. For properness we use the fact that bounded spectral roots bound the displacement of each generator, and hence its matrix entries in a suitable frame. For continuity we must also go in the other direction. We first rule out energy escaping to infinity along convergent characters, then identify the limiting spectrum by uniqueness. The comparison on a curve is developed in \cite[\S\S3--4]{Zoom}. The directional energy estimate of \cite{Cartan} gives the argument on a Kähler source.
+
+For two determinant-normalized norms let $d_\Delta$ denote their vector distance, the decreasing list of logarithmic elementary divisors. Normalize the metric so its distance is $|d_\Delta|$. For a locally Lipschitz map $u$ let $a_u(z,v)$ be its ordered directional velocity at a regular point $z$ in a unit tangent direction $v$. Its entries in an apartment are the decreasing rearrangement of $dh_i(v)$. Use the normalization of Dirichlet energy obtained by integrating $|a_u|^2$ over unit directions and base points. If $u$ is a minimizer and $w$ has the same boundary values on a ball $D$, then
+\begin{equation}\label{eq:gap}
+  \int_{T^1D}|a_u-a_w|^2 \ \leq\ 2\bigl(E(w;D)-E(u;D)\bigr)
+\end{equation}
+when both directional vectors are defined almost everywhere. One can restrict the left side to any open subset where both maps are apartment-regular, allowing an arbitrary Lipschitz comparison on the complement. The same estimate holds globally for two equivariant maps for the same action.
+
+Indeed, along pairs of geodesics each partial sum of the vector distance is convex. It is the logarithmic operator norm on an exterior power, a maximum of affine functions of the geodesic parameter in frames splitting the respective endpoints. The midpoint vector distance is therefore bounded in dominance order by the average of the endpoint vectors. Squaring its norm gives an upper bound equal to the average squared norms minus one quarter of the squared difference. Apply this to a short source segment and integrate its directional speeds. The midpoint map is an admissible competitor. On a subset where only metric speeds are available use ordinary CAT(0) convexity there. This proves \eqref{eq:gap}. In particular two minimizing maps have identical ordered directional velocities almost everywhere. For a complex tangent line, rotating the real vector $v$ through angle $\theta$ replaces the evaluations $\lambda_i(v)$ by $e^{i\theta}\lambda_i(v)$. The top Fourier coefficient of $e_j(\re(e^{i\theta}\lambda_i(v)))$ is $2^{-j}e_j(\lambda_i(v))$. Thus the ordered velocities determine the holomorphic symmetric tensors. Take a common real-valued extension over $\HH(x)$ \cite[Lemma 5.2]{Gub}, then an algebraically closed spherically complete enlargement. This preserves the tensors because the complete norm buildings embed convexly, and semisimple representatives of the same geometric GIT point become conjugate. This also gives independence of all choices in \eqref{eq:map}.
+
+We record two further details about limits. In the following discussion the metric on the $i$th building may be divided by $T_i>0$. A form of degree $j$ is then divided by $T_i^j$.
+\begin{lemma}\label{lem:limit}
+Fix a free ultrafilter on $\mathbb N$. Suppose a sequence of equivariant minimizing maps for determinant-one actions on complete norm buildings over algebraically closed fields of value group $\R$ has locally uniformly bounded Lipschitz constants in the indicated metrics. Point each building at the image of a fixed source point. Along the ultrafilter the spectral coefficients converge to those of the limiting harmonic map. Passing to the semisimplification of the limiting action preserves them.
+\end{lemma}
+\begin{proof}
+The pointed limit is again a norm building. In frames centered at the base points its field is the quotient of the ring of sequences with bounded $|a_i|^{1/T_i}$ along the ultrafilter by the ideal where these numbers tend to zero. This ring, taken inside the field ultrapower, is a valuation ring. Its residue field is algebraically closed, has the indicated ultralimit absolute value and has value group $\R$ (prescribe $v_i(a_i)=T_i c$ for any $c\in\R$). Simultaneous splitting and the formula for exterior-power distances identify points of the metric limit with split norms over this field. Indeed bounded frames and their inverses pass to the quotient, and a frame there lifts to such frames after restriction to a set in the ultrafilter. The same calculation identifies their vector distances. In the centered frames the entries of the generator matrices and their inverses have bounded $1/T_i$-powers of their absolute values. These matrices therefore define the limiting action. Harmonic compactness gives a harmonic map $u$ in the closed convex hull of its image and hence in the whole building \cite[Proposition 3.7 and Theorem 3.11]{KS}. To apply subsequential compactness to the specified ultrafilter, take the countable set of iterated rational geodesic interpolations of a countable dense set of map values. A diagonal subsequence realizes their limiting distances. The completion of its pullback limit is precisely this closed convex hull. See also \cite[Proposition 8.8]{SS} for the surface case.
+
+Take a ball with closure in a regular apartment chart of $u$. Its bounded image is contained in a frame apartment. For the latter assertion one can bracket the image in all root directions between two distant points in opposite open Weyl chambers and simultaneously split the two endpoint norms. The intersection of the two apartments contains the enclosure of the endpoints. Lift the frame to the approximating fields and copy the real harmonic coordinates of $u$ to get flat maps $v_i$ there. On the ball $d(u_i,v_i)$ tends uniformly to zero along the ultrafilter by equicontinuity. Retraction to the chosen flat is 1-Lipschitz, so weak lower semicontinuity for the retracted maps gives $\liminf E(u_i)\ge E(u)$ on the ball. Use $v_i$ on the interior and interpolate by geodesics to $u_i$ in a boundary collar of width $\varepsilon$. For fixed $\varepsilon$ its Lipschitz bound in the collar is $O(1)+O(\sup d(u_i,v_i)/\varepsilon)$. Its energy exceeds $E(u_i)$ by at most $O(\varepsilon)$ in the limit. Equation~\eqref{eq:gap} on the interior, followed by $\varepsilon\downarrow0$, gives $L^2$ convergence of the ordered velocities to those of $u$ on smaller balls. Boundedness of the velocities and the Fourier calculation give convergence of each characteristic coefficient there. The holomorphic coefficients are uniformly bounded on compact sets, so their limits are determined on one regular ball.
+
+For the last assertion take an invariant subspace $W$ of the limiting representation. The height of a generator of $\det W$ is the minimum of finitely many harmonic functions on a regular chart, by its Plücker coordinates. Its additive periods come from the determinant on $W$. Subtract a harmonic primitive with those periods. The difference is superharmonic on $X$, by the same cutoff argument as above applied to its bounded gradient, and hence constant. A minimizing Plücker coordinate at an interior point therefore stays minimizing on the chart. Projection onto those coordinate indices is an isometry on $W$ by Cramer's rule. Restriction and quotient have complementary lists of the original weights there. These norm maps are locally Lipschitz everywhere. To check harmonicity across the exceptional set, take the distance to a harmonic Dirichlet replacement. It is subharmonic on the regular locus, extends by the cutoff argument and has zero boundary values. The maximum principle identifies the maps. Taking successive invariant subspaces and the orthogonal sum of the resulting factors gives a harmonic map for the semisimplification with the stated coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:top}]
+It suffices to test continuity on sequences, by Poineau's theorem for Berkovich spaces \cite{Poi}. Suppose $x_i\to x$ and put $N_i=\max_j\|h_K(x_i)_j\|^{1/j}$ for fixed norms on the spaces of tensors. If $N_i\to\infty$ along a subsequence, divide the building metrics by $N_i$. The roots on unit tangent vectors are bounded by the scalar monic polynomial root bound. On regular charts this bounds the rescaled differentials and hence the Lipschitz constants on compact sets, using the local Lipschitz regularity and the almost-everywhere differential bound. Lemma~\ref{lem:limit} gives a limiting spectrum of size one.
+
+On the other hand, every characteristic coefficient of each fixed group word is a regular function of the character, bounded on the sequence. Thus in this rescaled limit each word and its inverse have integral characteristic coefficients. All their eigenvalues have absolute value one. On each simple summand of the semisimplification all word traces are integral. The words span the full matrix algebra on that summand by Burnside's theorem. Take a basis of words and its dual for the trace pairing. The coordinates of every word are bounded in this fixed basis, since its pairings with the basis words are bounded. The same holds for its inverse. The orbit of a norm is bounded and has a CAT(0) fixed point. The semisimplification consequently has zero spectral differential, contradicting size one. This proves boundedness of the $N_i$.
+
+Now take an ultralimit at scale one. For every function on the affine character variety the absolute value on the limiting character is its value at $x$, by convergence of the seminorms. The limiting character consequently induces an isometric embedding of the fraction field of the coordinate ring modulo $\ker x$, and hence of its completion into a complete extension of the limit field. After a common valued extension the semisimplification has precisely the geometric character defining $h_K(x)$. Lemma~\ref{lem:limit} and spectral uniqueness identify every subsequential limit with $h_K(x)$. This proves continuity.
+
+For properness let $D\subset H(X,r)$ be compact. The same root bound controls $du$ for every $x\in h_K^{-1}(D)$. Fix finitely many based paths representing generators of $\Gamma$. Their lengths bound the generator displacements of $u$ at the source base point uniformly. In a frame splitting that norm, with all weights made zero over the extension field, the entries of the generators and their inverses are uniformly bounded. The intersection of the representation variety with a closed Berkovich polydisk of this fixed radius is compact. Its image in the character variety contains $h_K^{-1}(D)$, since each of the framed valued points restricts to the original seminorm. By continuity the inverse image is closed, so it is compact.
+\end{proof}
+
+\section{Comparison of the two images}\label{sec:comparison}
+
+Let $X$ be smooth, connected and projective. There is a natural intermediate space between a Hitchin image and the entire vector space $H(X,r)$. Denote by $\Sigma(X,r)$ the reduced locus of tuples which at every point of $X$ are the characteristic coefficients of an unordered collection of $r$ cotangent vectors. This locus is closed because the coefficient map from the symmetric product of a cotangent space is finite onto its image, as one sees by evaluating on a basis of tangent vectors. Both Hitchin maps land in $\Sigma(X,r)$.
+
+\subsection{A finite exceptional set}
+The issue in Theorem~\ref{th:image} is the order of the quantifiers. We need a single exceptional set for \emph{every} coefficient tuple. We recall the argument of \cite{Frames,Uniform}, which also explains where projectivity is used.
+
+The assertion is immediate when $X$ is a point. For $\dim X=1$ take $C=X$. In higher dimension choose a smooth complete-intersection curve $C\hookrightarrow X$ so that $\pi_1(C)\to\Gamma$ is surjective and $H(X,r)\to H(C,r)$ is injective. For the latter condition, finitely many evaluations on tangent vectors at distinct points separate the elements of each space of sections. Sufficiently ample hypersurfaces through these points with prescribed tangent directions give the curve by Bertini. The surjection on fundamental groups is Lefschetz's theorem. Pluriharmonic restriction computes the spectrum on $C$ of the restricted character. Thus one can do the harmonic analysis on $C$, retaining the equations for a representation of $\Gamma$ throughout.
+
+For $s>0$, let $D_s(b)_j=s^j b_j$. The large-scale comparison identifies the complex image with the spectra of the associated limiting building actions in equicharacteristic zero, with the constants $\Q^\times$ of value zero \cite[\S\S2--6]{Zoom}. In one direction, scale a Higgs field by $T$, let $T\to\infty$, and divide apartment distances by $T$. The normalized coefficients are the original tuple $b$. The high-energy estimates for the Higgs field and harmonic compactness identify $b$ with the spectrum in the limit building \cite{SS,Zoom}. Conversely, one approximates the field of definition of a limiting action and its frames by complex matrices, with the relations exact and finitely many rescaled logarithmic norms prescribed to increasing precision. One obtains $b$ as a limit of rescaled complex Hitchin values. The Dolbeault image is closed and invariant under $D_s$. At a fixed $p$ there is a parallel description of $\BK$ using an ultralimit of algebraic extensions of $K$ at \emph{scale one}. Here $p$ retains its positive valuation.
+
+The bridge between the two fields is a uniform bound on the number of frames one needs. Fix a relatively compact patch in $\widetilde C$ containing lifts of a finite cover of $C$. There is an integer $m$, depending only on the patch, $C$ and $r$, such that the image of the patch in each of the relevant buildings is contained in $m$ apartments \cite[Theorem 2]{Uniform}. To see the role of compactness in this assertion, on an ordinary split disk take the real primitives of the roots. Their differences have a uniformly definable decomposition into cells on which one can order the increments along paths. On each such cell the vector distances are the ordered increments of the primitives. The convex hull of its image is flat. The uniform bound comes from cell decomposition with \emph{all} coefficient tuples as parameters. Covering a single chosen map by finitely many apartments would give an exceptional set depending on that map.
+
+Record the representation matrices, frames for these apartments and translates by the finitely many overlap words. For a pair of frames $P,Q$ record the minors of $Q^{-1}P$, including which vanish. Their valuations determine all vector distances between points of the two apartments, by the exterior-power norm formula. The frame data and group relations form finitely many algebraic varieties over $\Q$. On each zero pattern the retained minors are units. On a normal-crossings compactification of a smooth stratum they are locally monomials in boundary parameters times units. Spreading out finitely many compactifications and strata preserves the orders and intersections away from finitely many primes. Conversely, positive valuations of local boundary parameters are realized by lifting at a smooth point of the stratum, with a limit for arbitrary real values. Hence exactly the same lists of valuations occur on the two sides outside this one finite set \cite[\S2]{Frames}. Reproducing the frames and gluing matrices reproduces the map on the patch, its equivariance there, and its harmonic coordinates on regular disks. The local maps extend across the omitted locus by harmonic removability. This transfers a spectrum in either direction at scale one and proves the first assertion of Theorem~\ref{th:image}.
+
+\subsection{Curves, rank two, and smooth spectra}
+At small residue primes a comparison using compactly supported cohomology gives a different criterion. If an irreducible component of $\Bcl$ is a component of a closed algebraic weighted cone containing both images, then that component lies in $\BK$ for every finite $K/\Q_p$ \cite[Theorem 1]{Degree}. Briefly, at a general smooth point of the complex component a local orientation class pulls back nontrivially under the proper complex Hitchin map. The large-scale comparison identifies this pullback, after passage to étale cohomology, with the pullback from the same cone at the finite place. A point omitted by the proper building map would have a neighborhood disjoint from its image and give zero pullback. This proves the criterion. On a curve the complex Hitchin section realizes the whole base for $g\ge2$. For $g=1$ constant diagonal Higgs fields do the same, and for $g=0$ the base is zero. Taking the cone to be $H(C,r)$ gives the curve assertion.
+
+For rank two in higher dimension the additional input is factorization through orbicurves \cite{CS,RankTwo}. A Zariski-dense complex character with nonzero quadratic differential is nonrigid by Higgs scaling, and an unbounded Zariski-dense local-field character also factors projectively through an orbicurve. The lifting class to $\SL_2$ matters. One fixes the central involution and the eigenvalues of the inertia generators in a central extension of the orbicurve group. Parabolic Higgs bundles realize the allowed quadratic differentials on the complex side. On the building side one bends representations along a separating simple closed curve, preserving the central and local inertia data. This realizes one-cylinder differentials, whose appropriate mapping-class translates and positive multiples are dense in the required space of quadratic differentials. For virtually diagonal systems one uses the two character lines on the ordering cover, retaining their descent sign. Classical approximation and properness finish the proof \cite{RankTwo}.
+
+\begin{theorem}[Comparison at normal spectra {\cite{Normal}}]\label{th:local}
+Let $Z\subset T^*X$ be the reduced support of a spectral value $b$. Assume $Z$ is normal, finite of degree $r$ over $X$, with generic multiplicity one on every component. Put $q(Z)=h^1(Z,\OO_Z)$, summing over the components.
+\begin{enumerate}
+\item If $b\in\Bcl$, there is a Zariski neighborhood $U$ of $b$ in $H(X,r)$ such that, for every prime $p$ and finite $K/\Q_p$,
+\[
+ U\cap\BK=U\cap\Bcl=U\cap\Sigma(X,r).
+\]
+The germ of $\Sigma(X,r)$ at $b$ is smooth of dimension $q(Z)-q(X)$.
+\item For any finite $K/\Q_p$, if $b\in\BK$, then $b\in\Bcl$ if and only if
+\[
+                     \dim_{\R,b}\BK=2\bigl(q(Z)-q(X)\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+The normality hypothesis enters the dimension count. Intersect $Z$ with the inverse image of a general detecting curve. Periods on that curve coming from $Z$ vary in a space of real dimension $2q(Z)$, and the trace removes $2q(X)$ dimensions. Differentiating a period contracts a deformation of the sheets with the cotangent symplectic form. Vanishing of all real period derivatives forces the resulting holomorphic form on the curve to vanish, and detection forces the deformation of the coefficients to vanish. At a complex realization, twisting the spectral module by $\operatorname{Pic}^0(Z)$ supplies the reverse dimension bound on the complex moduli space. The isotropic-fiber estimate on the detecting curve gives equality in the bound on the image. The component criterion then gives the first assertion. For the second, the local openness theorem for persistent periods applies to an attaining component of full real dimension. It makes the arithmetic image relatively open in the local period coordinates. Applied along the positive scaling ray, this and properness extend the ray to arbitrarily large scale, where the complex comparison applies. See \cite{Normal} for the dimension estimates and the converse.
+
+When $Z$ is smooth, odd residue characteristic also gives the implication from an arithmetic value to a complex value without a dimension test \cite{Odd,OddDet}. Here one sees the determinant in the proof. At an ordinary point the norm filtration gives a residue-field line on each sheet. Its monodromy around a ramification divisor of index $e$ is $(-1)^{e-1}$. A faithful character of the finite residue-field multiplicative group sends this element to the same complex sign. The resulting finite-monodromy line on the étale locus admits a logarithmic extension with residues $-(e-1)/2$. Its underlying spectral line has first Chern class half the ramification class rationally. Grothendieck--Riemann--Roch for a smooth Lagrangian spectral surface gives zero rational Chern classes for the direct image. On the étale locus the product of the residue-line transitions, including the sign of the sheet permutation, is the reduction of the determinant in a volume-one frame. The residues of the determinant connection sum to zero across the branch. This gives an actual trivialization of the determinant. Surface restriction and approximation by classical characters give the result for the full Berkovich image in all dimensions \cite{OddDet}. In residue characteristic two the residue line loses the sign. The proposed general dyadic half-canonical argument requires an additional sheaf-localization assertion \cite[Theorem A and Appendix B]{Dyadic}. Theorem~\ref{th:local} and the rank-two comparison apply independently of it.
+
+\begin{example}[An étale spectrum in characteristic two {\cite{CharTwo}}]\label{ex:involution}
+Let $E=\C/(\Z+i\Z)$ and let $S$ be a K3 surface with a fixed-point-free Enriques involution $\iota$. Set $X=(E\times S)/\langle(-1,\iota)\rangle$. Its universal cover gives
+\[
+ \pi_1(X)=(\Z a\oplus\Z b)\rtimes\langle u\rangle,\qquad
+ u^2=1,\quad uau^{-1}=a^{-1},\quad ubu^{-1}=b^{-1}.
+\]
+In $\SL_2$ over an algebraically closed field of characteristic zero every involution is scalar. It follows first that $\rho(u)$ is scalar and then that $\rho(a)^2=\rho(b)^2=1$. All three images are scalar. Thus both the complex image and every mixed-characteristic image are $\{0\}$.
+
+Now take $K=\mathbf F_2((t))$, $v(t)=1$. There is an absolutely irreducible representation
+\[
+ a\longmapsto\begin{pmatrix}t&0\\0&t^{-1}\end{pmatrix},
+ \qquad b\longmapsto I,\qquad
+ u\longmapsto\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The last matrix has determinant one. On the diagonal apartment the generators act by translation, identity, and reflection, respectively. The real coordinate $\re z$ on $\C$ gives the equivariant harmonic map up to orientation of the apartment. Its two sheets on $E\times S$ are $\pm dz$. They are everywhere distinct, and the involution interchanges them. Their graphs descend to a smooth connected étale double cover of $X$, isomorphic to $E\times S$, with nonzero quadratic coefficient. The real periods of its tautological form are integral. This same complex geometric datum is therefore an example, in mixed characteristic, of a smooth spectral variety with integral real periods absent even from the full image.
+\end{example}
+
+There are also counterexamples in every odd equal characteristic. In the rank-eight construction of \cite{CharOdd}, the reduced spectral cover has degree four and occurs with multiplicity two. The double cover in Example~\ref{ex:involution} has multiplicity one.
+
+\section{Classical characters and absolute periods}\label{sec:periods}
+
+\subsection{The necessary condition}
+Suppose $X$ is smooth projective and $v(p)=1$. Let $b$ be the value of an actual representation over $F/\Q_p$ finite. For a reduced component of the spectral support let $Y\to Z$ be a smooth projective resolution, $m$ the generic multiplicity, and $\lambda$ the pullback of the Liouville form. On an ordinary apartment chart for an additive norm, the multiset of numbers $h_i\bmod\delta\Z$ is intrinsic, since these numbers record the heights where the norm filtration jumps. Where the phases of different sheets are distinct, each jump is assigned to its sheet, and across an equality of heights one continues the assignment by the differential. The $m$ phases of a repeated sheet vary together. Their sum defines a circle-valued primitive of $m\re\lambda$ along its ordinary locus. A loop on the resolution can be moved off the excluded complex subvarieties and, on the étale locus, off the harmonic singular set of real Hausdorff codimension at least two. It follows that
+\begin{equation}\label{eq:valuegroup}
+       m\re\int_\gamma\lambda\ \in\ \delta\Z
+               \qquad(\gamma\in H_1(Y,\Z)).
+\end{equation}
+In particular the real periods on every resolved reduced component are rational \cite[\S5]{Density}. A common resolution shows this condition is independent of resolution. It concerns absolute cycles on each component. For example, if $q=\omega^2$, a closed path on the singular double cover can go from one zero to another on one sheet and return on the other. Its integral involves a relative period of $\omega$, which \eqref{eq:valuegroup} does not constrain. With the absolute value $|p|=p^{-1}$ and unscaled log-norm coordinates, one divides real periods by $\log p$ in \eqref{eq:rational}.
+
+\subsection{The converse for quadratic differentials}
+We give the argument of \cite{Ribbon} for Theorem~\ref{th:period}. This also explains the use of absolute periods at a singular spectral curve. If $q=\omega^2$, choose a character $\chi$ with $v\circ\chi=[\re\omega]$ on $H_1(C,\Z)$ after clearing denominators in a finite extension. The system $\chi\oplus\chi^{-1}$ has the required roots. Suppose $q$ is nonsquare. The oriented double cover $Y$ is connected. The finitely generated group of absolute real periods is contained in $d\Z$ for some positive rational $d$. Integration gives $Y\to\R/d\Z$. Its regular levels are disjoint unions of circles, and the complement of the critical graph downstairs is a finite union of flat cylinders foliated by closed leaves of $\ker\re\sqrt q$. This is the Jenkins--Strebel condition in this choice of vertical direction. Chen and He obtained this necessary foliation condition for local-field characters \cite{CH}.
+
+The following two features of the converse are important for arithmetic. First, the critical graph must carry monodromy compatible with the cyclic order of sectors at each zero. In the construction of \cite[\S2]{Ribbon}, one labels adjacent sectors by distinct residue lines and transports a pair of flags along each edge by a determinant-one matrix depending on a unit $x_e$. For a boundary circle $b$ the distinguished eigenvalue is $a_b=\epsilon_b\prod_e x_e^{B_{be}}$, where $B_{be}$ counts the sides of $e$ on $b$ and $\epsilon_b\in\{1,-1\}$. The two boundary eigenvalues of each cylinder must agree. The exponent matrix of these equations has full row rank. Indeed a dependence would give opposite weights on opposite sides of each cylinder and edge, hence an alternating labeling at every zero. A nonzero labeling gives a global transverse orientation, contrary to $q$ being nonsquare. Smith normal form thus solves the sign equations in roots of unity. The positive vector of critical-edge lengths lies in the kernel of this matrix, since the two circumferences of a cylinder are equal. A positive integral kernel vector then lets one vary the units, making all boundary eigenvalues distinct from their inverses in a finite residue extension. This works also at $p=2$.
+
+Second, the widths of the individual cylinders need not lie in $\Q$. Collapse each lifted critical component on $Y$ to a vertex and each lifted cylinder to an edge. The signed widths form a real cochain $w$ on this graph. A graph cycle closes up on $Y$ by arcs of zero transverse measure. Its $w$-integral is therefore rational. It follows that
+\[
+                         w=c+ds
+\]
+with $c$ rational on the edges and $s$ a real function on the vertices. Both can be taken anti-invariant under the deck involution by averaging with sign. Place an orientable critical component at offset $s$ in the apartment fixed by its diagonal boundary data. At a component with connected orientation cover the offset vanishes. Now the required cylinder translations, in the boundary eigenframes, are the rational entries of $c$ up to sign. After finite ramification they are translations by determinant-one diagonal matrices. Composing with a Weyl reflection glues the opposite boundary eigenlines. This produces a representation and an equivariant map which collapses the critical leaves and is the prescribed real primitive transversally. The distinct adjacent residue directions give harmonicity away from the zeros. Boundedness of the differential and harmonic replacement give removability there. An invariant end would give a harmonic Busemann function with additive periods whose holomorphic differential globally squares to the prescribed quadratic differential, contradicting nonsquareness. Thus one obtains a semisimple representative. The construction in \cite{Ribbon} uses the apartment \emph{difference} $h_1-h_2$ as tree coordinate. Its Hopf differential is $4q$ in our convention. We apply the construction to $4q$, whose real spectral periods are twice those of $q$.
+
+\subsection{Smooth spectra in higher rank}
+For smooth spectral curves the classical criterion also follows from local period coordinates, independently of the simple-branch hypothesis of Theorem~\ref{th:fiber}. We record the precise local input. Restrict to a detecting curve. A period is called persistent near a value if one can follow a separated cluster of sheets around a fixed projected loop and integrate the real part of their sum throughout that neighborhood. A separated single sheet returning along the loop is the simplest case.
+
+\begin{proposition}[Classical lifts in period coordinates {\cite{PeriodChart}}]\label{prop:periodchart}
+Let $b\in\BK(X,r)$ for $X$ smooth projective and $K/\Q_p$ finite. Suppose the arithmetic image near $b$ lies in a smooth real-analytic manifold on which persistent real periods give local coordinates. Then $b$ has a classical representative if and only if its period coordinates are rational. In particular, on a compact curve, a smooth full spectral curve is a classical value precisely when its absolute real periods are rational.
+\end{proposition}
+
+Here is the reason for the locality hypothesis. In a sufficiently small such chart the periods are piecewise rational affine functions on finitely many rational polyhedra of character valuations. At a rational period vector the linear feasibility problem on one of these pieces has a rational solution. A rational tropical point of the algebraic graph lifts over a finite extension, and injectivity of the period chart recovers exactly the desired coefficients \cite{PeriodChart}. To see that the required local coordinates exist for a smooth spectral curve, contract a sheet deformation with the cotangent symplectic form. This gives a holomorphic differential on the cover. If its real periods vanish, so does the differential. Thus all sheet derivatives, and hence all coefficient derivatives, vanish. A finite choice of periods gives coordinates, and Theorem~\ref{th:image} puts every curve datum in $\BK$. Example~\ref{ex:involution} explains why in higher dimensions one cannot replace the attained locus in Proposition~\ref{prop:periodchart} by all pointwise spectra.
+
+\begin{example}[An apartment on an elliptic curve]\label{ex:elliptic}
+On $C=\C/(\Z+i\Z)$ let $a,b$ be the real and imaginary generators and let $\rho=\chi\oplus\chi^{-1}$. Write $s=v(\chi(a))$, $t=v(\chi(b))$. An apartment coordinate is $s\re z+t\operatorname{Im}z$, up to reversing the two sheets. The two roots are $\pm(s-it)\,dz$. Over a fixed finite field extension $F/\Q_p$ one has $(s,t)\in(\delta\Z)^2$. Conversely, on the analytic character torus the Gauss norms
+\[
+ \left|\sum c_{ij}U^i V^j\right|_{s,t}
+   =\max_{i,j}|c_{ij}|\,\exp(-is-jt)
+\]
+give every real pair (using $|c|=\exp(-v(c))$). For $s=\delta$, $t=0$, the honest $F$-valued characters on the sheet of positive horizontal period have $\chi(a)=\varpi u$, $\chi(b)=w$, with $(u,w)\in(A^\times)^2$. The Gauss point of these same radii has transcendental residue coordinates. It gives a nonclassical point even after the finite quotient by simultaneous inversion. This accounts for the extra points of the analytic fiber already in a case with no ramification.
+\end{example}
+
+\section{Nonabelianization on a simply ramified cover}\label{sec:wall}
+
+Retain the hypotheses of Theorem~\ref{th:fiber}. Write $B=\pi(R)$ and fix a uniformizer $\varpi$ of $F$. A first attempt at constructing the desired local system on $C$ is to push a signed line $L$ forward from the complement of $B$. A small loop around $B$ exchanges two lines in this direct image. Its transport must be corrected if the system is to extend across the puncture. We explain the correction, following the spectral-network construction of Gaiotto--Moore--Neitzke \cite{GMN} and its integral local-field form \cite[\S\S2,8]{Abel}.
+
+A detour $d$ is a path in $Y\setminus R$ from one point $s$ to another point $t$ above the same ordinary point of $C$. Set $Z_d=\int_d\lambda$. Moving the endpoints in an ordinary disk gives $dZ_d=\lambda_t-\lambda_s$. Choose $\theta$ with $\cos\theta>0$ so that its ray avoids nonzero absolute periods and nonzero charges between points lying above any one branch value, including its unramified preimages. It can also be chosen transverse at intersections of noncommuting walls \cite[\S8]{Abel}. A wall carrying $d$ lies on $Z_d=e^{i\theta}a$ for $a>0$. Its orientation is the direction of increasing $a$. At a primary wall the detour goes to a ramification point and back on its other sheet, bypassing the missing point. A transverse crossing inserts into ordinary direct-image transport a factor
+\begin{equation}\label{eq:shear}
+     I+\iota_t\left(\sum_d n_d\,\mathrm{PT}_{L}(d)\right)p_s .
+\end{equation}
+Here $p_s$ projects to the source summand, $\iota_t$ includes the target summand, and $n_d$ is a signed integer. In the opposite direction use the inverse. The off-diagonal term squares to zero, so inversion just changes its sign.
+
+\subsection{Two local calculations}
+Near a simple ramification point write $z=w^2$. The two covectors are $b(w)\,dz$ and $b(-w)\,dz$ with $b'(0)\ne0$, by embeddedness. The difference of their primitives on the cover has a zero of order three. This gives three primary rays in the base. Ordinary transport $J$ once around the downstairs puncture satisfies $J^2=-I$ on the two-sheet block. In a signed basis the branch relation is
+\[
+ \underbrace{\begin{pmatrix}1&1\\0&1\end{pmatrix}
+             \begin{pmatrix}1&0\\-1&1\end{pmatrix}
+             \begin{pmatrix}1&1\\0&1\end{pmatrix}}_{\text{three primary crossings}}
+       =\begin{pmatrix}0&1\\-1&0\end{pmatrix}=J^{-1}.
+\]
+After identifying all three crossings with one fiber, this identity fixes the primary signs. The corrected meridian acts as the identity. At an intersection involving three distinct sheets, let $V$ and then $U$ be composable detours. The elementary factorization
+\[
+                (I+U)(I+V)=(I+V)(I+UV)(I+U)
+\]
+forces an outgoing detour with coefficient $UV$. More generally one solves the ordered meridian identity in increasing order of action. Products contributing to an entry are compositions of smaller positive actions.
+
+There is an elementary inverse to a crossing if one also remembers the chamber lines. Identify the two ambient fibers by the corrected transport and write $D_s^-,D_s^+$ for the source lines on opposite sides. The receiving line $D_t$ is common, and the two source lines have the same image under the projection $p:E_x\to E_x/D_t$. The ordinary line transport through this crossing is
+\[
+                    (p|_{D_s^+})^{-1}\,p|_{D_s^-}.
+\]
+The difference between a vector and its image is the detour term in $D_t$. The inverse in \S\ref{sec:micro} starts with an undecorated representation, for which these chamber lines are not given.
+
+\subsection{Convergence and the prescribed norm}
+Give $L$ a varying additive norm by starting with any norm at $y_0$ and putting
+\[
+ \nu_y(w)=\nu_{y_0}\bigl(\mathrm{PT}_L(d)^{-1}w\bigr)+\re\int_d\lambda
+\]
+for a path from $y_0$ to $y$. Equation~\eqref{eq:signed} makes this independent of the path. The minimum of the line norms defines a split norm on the direct image. The added term of a detour of action $a$ raises height by $a\cos\theta>0$. Hence both directions of every crossing preserve the minimum norm. Contributions of large action tend to zero in the local field.
+
+There can be infinitely many walls. To justify taking their ordered products one needs finiteness at bounded action as well as decay. Weight the length element on $C$ by the minimum distance between distinct roots, measured in the dual metric. Its pullback is a length metric on $Y$ with isolated cone points. A detour assembled by successive joints has a representative on the filled surface of length at most twice its action, since an edge contributes the traversals on its two lifts and actions add at a joint. Properness of the lifted length metric bounds the possible relative homotopy classes on compact endpoint charts at each cutoff. The zero-charge meridians about the deleted points retain their prescribed sign. The resulting finitely many analytic charge germs give a finite system of walls at each precision. Solving its meridian identities in increasing action gives compatible corrections. The integral construction in \cite[\S8]{Abel} performs this calculation with a formal variable $T$ for one height period and coefficients in $\Z[H_1(Y,\Z)]$ for changes of unit holonomy. After specialization $T=\varpi$, the cutoffs stabilize modulo $\varpi^n$ on the norm lattices for every $n$. The compatible trivializations on disks give an actual local system, denoted $\NA_\theta(L)$.
+
+Its norm has the prescribed harmonic coordinates on ordinary disks. The strict increase in height makes the gluing shear preserve the norm on a collar of each effective wall. Near a simple branch the three sectors in the base map to the three arms of a tripod in the tree of the two-sheet block. It is continuous, harmonic off the branch value and has bounded derivative, so harmonic replacement extends harmonicity through the point. The remaining sheets give ordinary apartment factors. A proper invariant subspace would, by the minimizing Plücker-coordinate argument in Lemma~\ref{lem:limit}, select a nonempty proper union of sheets invariant under continuation. Connectedness of $Y$ excludes this. Thus the construction gives an irreducible $F$-system with the stated spectrum.
+
+\section{Microlocal abelianization and the determinant}\label{sec:micro}
+
+Given just a representation $E$, one has neither preferred sheet lines in $E$ nor their transports across a wall. The harmonic norm supplies a filtration in their place. We describe how to read one residue digit from that filtration and how to recover each succeeding digit. This is the inverse to the construction in \S\ref{sec:wall}. The use of microlocalization is especially transparent at a two-sheet branch.
+
+\subsection{Reading a residue line}
+Integrate $\re\lambda$ to obtain $f:Y\to\R/\delta\Z$ and choose its additive constant. The height phases of a harmonic norm agree with $f$ after one common translation, since their derivatives agree and $Y$ is connected. For every $x\in C$ put
+\[
+ P_x(s)=\{w\in E_x:\nu_x(w)>s\},\qquad
+ P_x(s+\delta)=\varpi P_x(s).
+\]
+Locally flat sections satisfying the strict inequality form a sheaf $P$ on $C\times\R$, made periodic by the displayed identification. It keeps track of all the inclusions between cut lattices. Write $k=A/\varpi A$. At a separated jump of a sheet line its contribution changes from $A$ to $\varpi A$, and its quotient is a copy of $k$. Several jumps can have the same height at the same base point. To distinguish them take the half-period quotient
+\[
+        B_P(x,s)=P_x(s)/P_x(s+\delta/2)
+\]
+and take a local Morse test at $(x,f(y))$ in the positive conormal direction
+\begin{equation}\label{eq:legend}
+                (-\re\xi,1),\qquad y=(x,\xi)\in Y.
+\end{equation}
+Choose the test function so that the graph of its differential meets the conic lift transversely in an isolated point. The local relative cohomology of this test, in the degree fixed by the elementary one-sheet jump, is the microstalk. Distinct sheets through one height have distinct conormals. The half-period translate also has disjoint lifted conormals, since $x$ and $\xi$ specify $y$ and thus its height modulo $\delta$. The rays \eqref{eq:legend} form a smooth Legendrian identified with $Y$ in the cosphere bundle.
+
+In rank two the local model can be read directly. After removing the mean height, the difference of heights is the real part of a primitive with a cubic leading term on the $w$-disk. In the three sectors of the $z$-disk, the three high lines in the residue plane can be written $ke$, $kf$, $k(e+f)$. Adjacent sectors have different directions because away from the center the two roots are distinct. At the branch itself the two root derivatives tend to their common value. In the mean-subtracted block the slope of the heights on a disk of radius $\epsilon$ is $O(\epsilon^{1/2})$. The possible nonzero conormals of the strict cuts satisfy $|\zeta|\le O(\epsilon^{1/2})\tau$, $\tau\ge0$, so only the limiting time direction remains. Microlocal continuation along the smooth Legendrian therefore extends the one-dimensional jump through the ramification point. In any rank the other sheets split from this local two-dimensional block \cite[\S9]{Abel}. With a common orientation and grading convention the resulting object is a residue line $m(P)$. Dividing by the line of a reference system gives an ordinary $k^\times$-character on $Y$.
+
+\subsection{Recovering unit holonomy to all orders}
+A residue line cannot distinguish unit holonomies $1$ and $1+\varpi$. The inverse uses the maps between the cut lattices as well as their individual jumps. We spell out the comparison and the induction.
+
+The residual comparison of \cite[\S9]{Abel} says that the ordinary reduction $Q=P/\varpi P$ is determined by $m(P)$, and maps of reductions are exactly maps of the corresponding lines. Moreover, a free-stalk deformation of $Q$ over a square-zero ring $k\oplus I$, equipped with the identification of its reduction and with full-period continuation zero, is detected up to marked isomorphism by its deformed line. These statements concern the actual norm-lattice diagrams.
+
+To see the role of zero period, the two successive half-turn maps on $P$ have composite $\varpi$. At residue precision their composite vanishes, and the half-turn quotient has jump $m(P)$. The positive-translation comparison and the Sato--Sabloff triangle identify $Q$ with the microlocal right adjoint applied to this line \cite[Propositions 3.10--3.11 and Theorem 3.15]{KL}, \cite[\S9]{Abel}. At square-zero precision, complementary images and kernels of the half-turn maps lift by eliminating an invertible minor. Their quotient again has a free line as its directional jump. Adjunction and reduction identify the marked diagram from that line. For the remaining identification we use the walls. A unit twist changes the ratio of residue lines by its reduction in $k^\times$. For a diagram constructed in \S\ref{sec:wall}, twisting the input by $1+\eta$ with $\eta\in H^1(Y,I)$ twists this line by exactly $1+\eta$. Indeed the off-diagonal wall terms strictly raise the height and vanish in the directional jump. Keeping $T$ independent of the unit parameters makes this calculation available at $T=0$ with square-zero coefficients.
+
+To choose a signed reference line $L_*$, prescribe the powers of $\varpi$ dictated by the periods on lifts of a homology basis of $Y$, and the sign $-1$ on the meridians. The meridian signs have product one since the number of simple ramification points is even by Riemann--Hurwitz. Form the ratio of $m(P)$ to the reference residue line. Lift this unit character on a free homology basis of $Y$ to obtain a trial signed line whose downstairs diagram matches $P$ modulo $\varpi$. Suppose a trial has been matched through order $n$. Write $D=A/\varpi^{n+1}A$ and $I=\varpi^n A/\varpi^{n+1}A$. Choose any lift of the unit part of the trial character to order $n+1$. The matched bases of the two diagrams can be lifted to that order. Apply entrywise to their paired matrices (actual entry first, trial entry second) the ring homomorphism
+\[
+  D\times_{A/\varpi^n A} D\longrightarrow k\oplus I,
+                    \qquad (a,b)\longmapsto(\bar b,a-b).
+\]
+It sends the common period $(\varpi,\varpi)$ to zero. The line of this difference diagram, divided by the constant lift of the common residue line, is $1+\eta$ for a unique $\eta\in H^1(Y,I)$. Multiply the trial holonomy by $1+\eta$. The twisting computation cancels the difference, and the marked matching lifts. A different provisional lift changes the error by exactly its own character. The choice of the earlier matching is harmless as well. Since $Y$ is connected, the endomorphisms of $Q$ are scalars. Inductively, subtracting a scalar lift from an endomorphism and dividing the difference by $\varpi$ shows that endomorphisms at each finite precision are again scalar. Scalar automorphisms of a matching lift. Thus the corrected character is unique at each step. Completeness gives a signed $F$-line $\AB_\theta(E)$ and an isomorphism of integral diagrams. Inverting $\varpi$ recovers $E$. Starting with a signed line returns the original line by the same uniqueness.
+
+There is no residual ambiguity from the choice of aligned norm. For two such lattices in isomorphic systems take the least integer $j$ for which $\varpi^jP\subset P'$ everywhere, using compactness and periodicity. The induced map of reductions is nonzero, hence an isomorphism of their lines on connected $Y$. Nakayama's lemma makes it an isomorphism at every lattice stalk. This proves the two inverse identities for the chosen phase. How the recovered line changes when the phase crosses a wall is a further question.
+
+\subsection{The group acting on the fiber}
+The ratio of any two signed lines is unit-valued and has trivial meridians, hence extends to $Y$. Conversely every such unit character acts freely by tensor product. For a loop $\gamma$ avoiding the branch values, denote its sheet permutation by $\sigma_\gamma$ and the closed cycles of lifted paths, concatenated around each permutation orbit, by $\tilde\gamma_j$. Since each shear has determinant one,
+\[
+ \det\NA_\theta(L)(\gamma)
+       =\operatorname{sgn}(\sigma_\gamma)\prod_j\Hol_L(\tilde\gamma_j).
+\]
+At a simple branch the sign is $-1$ and the double lift has holonomy $-1$. The formula therefore descends to $C$. Trace zero makes the valuation of the product vanish. For $M\in U_Y(F)$ it gives
+\begin{equation}\label{eq:det}
+   \det\NA_\theta(L\otimes M)
+       =\det\NA_\theta(L)\,\Nm(M),\qquad
+   \Nm(M)(\gamma)=M\!\left(\sum_j[\tilde\gamma_j]\right).
+\end{equation}
+Finally $\Nm$ is surjective here. For any connected finite étale $C'\to C$ the monic spectral equation gives
+\[
+  \pi'_*\OO_{Y\times_C C'}=
+        \bigoplus_{j=0}^{r-1}\omega_{C'}^{-j}
+        \qquad\text{as }\OO_{C'}\text{-modules}.
+\]
+Since $g(C')\ge2$, its global sections are just $\C$, so the pullback cover is connected. The image of $H_1(Y,\Z)\to H_1(C,\Z)$ contains $rH_1(C,\Z)$ by transfer. A proper image would be annihilated by a nontrivial cyclic quotient and disconnect the corresponding pullback cover. Hence the map is onto. Its adjoint under integral Poincaré duality, the transfer, is a split injection. Characters of its image extend to $H_1(Y,\Z)$, proving surjectivity of $\Nm$. Thus an initial determinant can be canceled. Equation~\eqref{eq:det} identifies the simply transitive action on the determinant-one fiber as
+\[
+              M\cdot[E]=[\NA_\theta(\AB_\theta(E)\otimes M)],
+                   \qquad M\in\ker\Nm .
+\]
+This proves Theorem~\ref{th:fiber}. With the local-field topology it is also a topological torsor on the locus of represented characters. Each finite-precision transport is continuous in the unit holonomies by the wall construction. Two semisimple $F$-representatives of the same geometric character are $F$-isomorphic because their space of intertwiners contains an invertible matrix after scalar extension, hence over the infinite field $F$. The continuous bijection from the compact unit torsor to this Hausdorff subspace is therefore a homeomorphism.
+
+\begin{question}
+Let $X$ be smooth projective and fix $r$. Does $B_K(X,r)=B_{\C}(X,r)$ for every finite extension $K/\Q_p$? In particular, given a dyadic building value $b$ with smooth full-degree multiplicity-one support $Z$, must $\dim_{\R,b}B_K=2(q(Z)-q(X))$?
+\end{question}
+
+\begin{thebibliography}{BDM}
+\bibitem[BDM]{BDM} C. Breiner, B. K. Dees and C. Mese,
+\href{https://doi.org/10.2140/gt.2026.30.2251}{\emph{Harmonic maps into Euclidean buildings and non-Archimedean superrigidity}}, Geom. Topol. \textbf{30} (2026), 2251--2296.
+\bibitem[CH]{CH} J. Chen and S. He,
+\href{https://arxiv.org/abs/2511.03469}{\emph{On the non-Archimedean Hitchin map for $\mathrm{SL}_2(F)$}}, arXiv:2511.03469.
+\bibitem[CS]{CS} K. Corlette and C. Simpson,
+\href{https://arxiv.org/abs/math/0702287}{\emph{On the classification of rank two representations of quasiprojective fundamental groups}}, Compos. Math. \textbf{144} (2008), 1271--1331.
+\bibitem[GMN]{GMN} D. Gaiotto, G. W. Moore and A. Neitzke,
+\href{https://arxiv.org/abs/1204.4824}{\emph{Spectral networks}}, Ann. Henri Poincaré \textbf{14} (2013), 1643--1731.
+\bibitem[GS]{GS} M. Gromov and R. Schoen,
+\href{https://www.numdam.org/articles/10.1007/BF02699433/}{\emph{Harmonic maps into singular spaces and $p$-adic superrigidity for lattices in groups of rank one}}, Publ. Math. IHÉS \textbf{76} (1992), 165--246.
+\bibitem[Gub]{Gub} W. Gubler,
+\href{https://arxiv.org/abs/1108.6126}{\emph{A guide to tropicalizations}}, in \emph{Algebraic and Combinatorial Aspects of Tropical Geometry}, Contemp. Math. \textbf{589} (2013), 125--189.
+\bibitem[KL]{KL} C. Kuo and W. Li,
+\href{https://arxiv.org/html/2408.04085v1}{\emph{Relative Calabi--Yau structure on microlocalization}}, arXiv:2408.04085, v1, \S3.
+\bibitem[KS]{KS} N. Korevaar and R. Schoen,
+\href{https://intlpress.com/site/pub/files/_fulltext/journals/cag/1997/0005/0002/CAG-1997-0005-0002-a004.pdf}{\emph{Global existence theorems for harmonic maps to non-locally compact spaces}}, Comm. Anal. Geom. \textbf{5} (1997), 333--387.
+\bibitem[Poi]{Poi} J. Poineau,
+\href{https://www.numdam.org/articles/10.24033/bsmf.2648/}{\emph{Les espaces de Berkovich sont angéliques}}, Bull. Soc. Math. France \textbf{141} (2013), 267--297.
+\bibitem[Sim]{Sim} C. Simpson,
+\href{https://www.numdam.org/articles/10.1007/BF02698895/}{\emph{Moduli of representations of the fundamental group of a smooth projective variety II}}, Publ. Math. IHÉS \textbf{80} (1994), 5--79.
+\bibitem[SS]{SS} N. Sagman and P. Smillie,
+\href{https://arxiv.org/abs/2502.01395}{\emph{Local asymptotics for Hitchin's equations and high energy harmonic maps}}, arXiv:2502.01395.
+
+\medskip
+\item[]\hspace{-\leftmargin}\textsc{Project manuscripts.}
+\bibitem[P1]{Zoom} \emph{Limits of the complex and building Hitchin images}, \S\S1--6.
+% notes/asymptotic_complex_and_building_hitchin_images.tex
+\bibitem[P2]{Cartan} \emph{Uniform Cartan energy estimates and relative Hitchin images}, first section, inequality (2).
+% notes/uniform_cartan_energy_and_relative_hitchin_images.tex
+\bibitem[P3]{Frames} \emph{Finite apartment covers and transfer of individual Hitchin rays}, \S\S2--3.
+% notes/finite_apartment_covers_and_fixed_prime_hitchin_rays.tex
+\bibitem[P4]{Uniform} \emph{Uniform apartment covers and the Hitchin images at large residue primes}, Theorems 1 and 2.
+% notes/uniform_apartment_covers_and_large_prime_hitchin_images.tex
+\bibitem[P5]{Degree} \emph{A compactly supported degree argument for fixed-scale Hitchin images}, Theorem 1 and the corollaries on curves and smooth spectra.
+% notes/fixed_scale_hitchin_image_by_compactly_supported_degree.tex
+\bibitem[P6]{Normal} \emph{Local equality of the two Hitchin images at a normal spectral support}, first theorem and the section on arithmetic values.
+% notes/local_equality_at_normal_hitchin_spectra.tex
+\bibitem[P7]{RankTwo} \emph{The rank-two complex and mixed-characteristic Hitchin images}.
+% notes/rank_two_mixed_characteristic_image_equality.tex
+\bibitem[P8]{Odd} \emph{Smooth spectral surfaces and the Dolbeault Hitchin image in odd residue characteristic}, project manuscript of August 23, 2026, Lemma 4.1 and Proposition 5.2.
+% Companion manuscript: Documents/Codex/2026-08-22/let-x-be-a-smooth-projective/outputs/smooth_spectral_hitchin_odd_residue.tex
+\bibitem[P9]{OddDet} \emph{The determinant of the odd-residue microlocal spectral line}.
+% notes/odd_residue_smooth_spectral_fixed_determinant.tex
+\bibitem[P10]{Dyadic} \emph{Smooth spectral surfaces in residue characteristic two}, Theorem A and Appendix B.
+% notes/smooth_dyadic_spectral_surfaces.tex
+\bibitem[P11]{CharTwo} \emph{A characteristic-two counterexample for fixed and rescaled Hitchin images}.
+% notes/equal_characteristic_two_hitchin_counterexample.tex
+\bibitem[P12]{Density} \emph{Density of rational absolute periods in the complex Hitchin image}, \S5.
+% notes/dense_rational_absolute_spectral_periods.tex
+\bibitem[P13]{Ribbon} \emph{Two constructions of tree-valued harmonic maps}, Theorem 1.
+% numerics/rational_period_converse/main.tex
+\bibitem[P14]{PeriodChart} \emph{Local period polyhedra and classical representatives of building spectra}, first theorem.
+% notes/period_polyhedra_and_classical_lifts_at_a_fixed_prime.tex
+\bibitem[P15]{Abel} \emph{Abelianization and nonabelianization over a non-archimedean local field}, Theorem 9.3 and \S\S2--6, 8--9.
+% notes/abelianization_over_a_local_field/main.tex
+\bibitem[P16]{CharOdd} \emph{Counterexamples to equality of Hitchin images in every odd positive characteristic}, main theorem.
+% notes/equal_characteristic_odd_hitchin_counterexamples.tex
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2819 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,booktabs,longtable,array,tikz-cd}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Normal spectral surfaces and local Riemann--Roch defects}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{thma}{Theorem}
+\renewcommand{\thethma}{\Alph{thma}}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\exc}{\mathrm{exc}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\CE}{\operatorname{CE}}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\numberwithin{equation}{section}
+\setlength{\parskip}{.35ex}
+\setcounter{tocdepth}{1}
+\title{Normal spectral surfaces and local Riemann--Roch defects}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $X$ be a smooth complex surface and let $Y\subset T^*X$ be a
+normal spectral surface arising from a harmonic map to an affine
+building. We explain a local criterion for the vanishing of the second
+Chern number of a spectral sheaf. The argument has three parts: a
+classification of normal Lagrangian surface germs, a monodromy relation
+for the arithmetic microsheaf at the singular germ, and a local
+Riemann--Roch calculation. With the half-canonical normalization and
+a faithful complex character of the residue field, every singular
+point contributes zero. We also describe precisely how the answer
+changes for a nonfaithful character.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+Let $X$ be a smooth projective complex surface. Write $\lambda$ for the
+tautological one-form on $T^*X$, and take the convention $\Omega=d\lambda$
+for its symplectic form. A semisimple local system
+over a $p$-adic field gives, through its equivariant harmonic map to an
+affine building, a collection of holomorphic one-forms which may be
+multivalued on $X$. Their graphs define a spectral surface in $T^*X$.
+Our goal is to explain the local obstruction to realizing this spectral
+data by a complex local system when the spectral surface is normal.
+
+We first recall why a local obstruction occurs. Let
+$\pi:Y\to X$ be the spectral projection, of degree $r$, and let $M$ be
+a rank-one reflexive sheaf on $Y$. Here reflexive means that the natural
+map $M\to M^{**}$ is an isomorphism, where
+$M^*=\mathcal Hom_{\cO_Y}(M,\cO_Y)$. Such a sheaf is determined by its
+restriction to the smooth locus $U=Y_{\reg}$. Its finite pushforward
+$\mathcal E=\pi_*M$ is a vector bundle on $X$; multiplication by the
+tautological one-form gives it a Higgs field, that is, an
+$\cO_X$-linear map $\theta:\mathcal E\to\mathcal E\otimes\Omega_X^1$
+satisfying $\theta\wedge\theta=0$. If
+\begin{equation}\label{intro:half}
+ c_1(M|_U)=\tfrac12c_1(\omega_U\otimes\pi^*\omega_X^{-1})
+ \quad\text{in }H^2(U,\Q),
+\end{equation}
+then the first Chern class of $\mathcal E$ vanishes rationally, and
+surface Riemann--Roch gives
+\[
+ \int_Xc_2(\mathcal E)=r\chi(\cO_X)-\chi(Y,M).
+\]
+The right side is a sum of rational numbers $d_y(M)$ indexed by the
+singular points of $Y$. We define these numbers in \S\ref{sec:defect}.
+They measure the failure of the smooth Lagrangian Riemann--Roch identity
+at an individual singular point.
+
+\subsection{The local statement}
+
+Let $K$ be a finite extension of $\Q_p$, let $\cO_K$ be its valuation
+ring, and let $k$ be its residue field. Assume $p>3$. Let $V$ be a
+semisimple $K$-local system on $X$, and use its pluriharmonic norm map
+to form the spectral surface. We assume that this surface is embedded,
+normal and reduced, and that the component under consideration has
+generic multiplicity one. The last condition means that its arithmetic
+microlocal coefficient has rank one. The norm filtration which supplies
+this coefficient is explained in \S\ref{arith:section}.
+
+Fix a singular point $y\in Y$. In a local assertion, $Y$ will mean a
+sufficiently small representative of this germ, and $U=Y\setminus\{y\}$.
+The arithmetic coefficient is a rank-one $k$-local system $L_k$ on $U$.
+Its monodromy is a homomorphism
+\[
+ \rho:\pi_1(U)\longrightarrow k^\times.
+\]
+There is a normalization in this assertion. We use the ordinary integral
+spin normalization of microlocal coefficients, equivalently the one
+compatible with a square root of the canonical bundle (as opposed to
+its inverse canonical bundle).
+Its meaning and uniqueness in the present germ are explained in
+\S\ref{comp:section}. In particular, we do not change this normalization
+by an arbitrary $k^\times$-valued local system.
+
+Choose a multiplicative character $\chi:k^\times\to\C^\times$, and let
+$L_\chi$ be the complex local system with monodromy $\chi\circ\rho$.
+The coherent spectral line includes a half-canonical factor: if
+$S^{\otimes2}\simeq\omega_U$, we put
+\begin{equation}\label{intro:module}
+ M_\chi=j_*\bigl(S\otimes_{\cO_U}
+             (L_\chi\otimes_\C\cO_U)\bigr),
+ \qquad j:U\hookrightarrow Y.
+\end{equation}
+We will prove that $S$ exists and is unique here. Locally the canonical
+bundle of $X$ is trivial, so using the relative canonical bundle in
+\eqref{intro:module} gives the same local isomorphism class.
+
+\begin{thma}\label{main}
+Under these assumptions, $\pi_1(U)$ is cyclic of order three and $\rho$
+has order three. If $\gamma$ is a generator and $T=\rho(\gamma)$, then
+\[
+ d_y(M_\chi)=
+ \begin{cases}
+  0,&\chi(T)\ne1,\\[2pt]
+  1/3,&\chi(T)=1.
+ \end{cases}
+\]
+In particular, a faithful character $\chi$ gives $d_y(M_\chi)=0$ at
+every singular point. If $k=\mathbf F_p$, a singular point can occur
+under these assumptions only if $p\equiv1\pmod3$.
+\end{thma}
+
+A faithful character always exists because $k^\times$ is finite cyclic.
+The restriction on $\chi$ matters. Applying a multiplicative character
+does not extend scalars from $k$ to $\C$: there is no field homomorphism
+between these fields. A faithful character preserves the order of $T$;
+the trivial character loses precisely the information used in the proof.
+The theorem gives a conditional local calculation at any singular point
+which occurs. It does not construct a global projective example with
+singular spectral surface.
+
+\subsection{Outline of the argument}
+
+The proof consists of three steps.
+
+\emph{Step 1 (geometry).} A singular normal Lagrangian surface germ in a
+holomorphic symplectic fourfold is symplectomorphic to
+\begin{equation}\label{intro:cubic}
+ Y_0=\{(a,b,c,d)=(u^3,u^2v,uv^2,v^3)\},
+ \qquad \Omega_0=da\wedge dd-3\,db\wedge dc.
+\end{equation}
+Thus its punctured germ has fundamental group $\Z/3$. We prove this
+geometric statement in \S\ref{sec:geometry}; the finite calculations
+in its rational-singularity step are given in Appendix~\ref{app:jets}.
+This is a statement about the embedded germ, independent of the degree
+of the given projection to $X$.
+
+\emph{Step 2 (the singular microlocal object).} The norm filtration
+defines an object supported on the entire singular Lagrangian germ.
+For the germ \eqref{intro:cubic}, extension across the vertex imposes
+\begin{equation}\label{intro:norm}
+ 1+T+T^2=0
+\end{equation}
+on its rank-one coefficient. The relation comes from three holomorphic
+disks with boundary on the link of the cone. Their boundary classes are
+$1,\gamma,\gamma^2$, and their integral signs agree. We explain the
+construction, the disk count, and the sheaf comparison in
+\S\ref{arith:section}--\S\ref{comp:section}.
+
+\emph{Step 3 (Riemann--Roch).} The germ $Y_0$ is $\C^2/\mu_3$, where
+$\mu_3$ acts by scalar multiplication. Its three rank-one reflexive
+classes have defects $0,0,1/3$. The half-canonical class is the third
+one. Tensoring it by either nontrivial character gives one of the first
+two classes. Since $p>3$, \eqref{intro:norm} forces $T$ to be nontrivial;
+a faithful $\chi$ then selects one of the classes with defect zero.
+We give the numerical calculation first, in \S\ref{sec:cubic}.
+
+The geometric and microlocal arguments are both needed. The square-root gerbe is the stack of local square roots of the
+relative canonical line and their square-compatible isomorphisms.
+Trivializing it means choosing a global such root. This supplies
+the half-canonical factor in
+\eqref{intro:module}; it does not by itself give the local vanishing.
+Likewise, a rank-one local system on $U$ need not extend to an object
+with support exactly $Y$ at the vertex. It is this extension condition,
+and not merely the generic Lagrangian cycle, that yields
+\eqref{intro:norm}.
+
+\begin{remark}
+Everything here concerns surfaces. We do not define or establish an
+analogous pointwise criterion in higher dimension. Even for surfaces,
+the local theorem does not replace the global construction of $M$, the
+condition \eqref{intro:half}, or the stability hypotheses needed to
+apply non-abelian Hodge theory.
+\end{remark}
+
+
+\section{The local defect and its global meaning}\label{sec:defect}
+
+Work over $\C$. Let $X$ be a smooth surface and
+$i:Y\hookrightarrow T^*X$ an integral normal Lagrangian surface, finite
+of degree $r$ over $X$ via $\pi$. Put $U=Y_{\reg}$ and let $j:U\hookrightarrow Y$.
+Fix a rank-one reflexive coherent sheaf $M$ on $Y$, so
+$L_U=M|_U$ is a line bundle and $M=j_*L_U$. Local statements below also
+apply to analytic germs; projectivity is needed only for the global
+Chern-number identity.
+
+Choose a resolution $\mu:Z\to Y$, an isomorphism over $U$, whose exceptional
+divisor has simple normal crossings. After refinement, choose a line
+bundle $\cL$ on $Z$ extending $L_U$. Write $f=\pi\mu$ and $g=i\mu$.
+For a singular point $y$, denote the exceptional curves over $y$ by $E_i$.
+A rational exceptional divisor is a rational linear combination of these
+curves. Their negative definite intersection matrix determines a unique
+such divisor $A_y$ by
+\begin{equation}\label{eq:A}
+ A_y\cdot E_i=\deg(\cL|_{E_i})-\frac12K_Z\cdot E_i.
+\end{equation}
+Here $K_Z$ denotes the canonical class. The term $f^*K_X$ has zero
+intersection with every $E_i$.
+
+The symplectic form $\omega$ on $T^*X$ gives the derivative complex
+\begin{equation}\label{eq:complex}
+ T_Z\xrightarrow{dg}g^*T(T^*X)
+       \xrightarrow{(dg)^t\omega}\Omega_Z^1.
+\end{equation}
+The composite is zero since $g^*\omega=0$. The complex is exact off the
+exceptional set, and its first map is injective as a sheaf map. Let
+$\cH^1,\cH^2$ be its middle and final cohomology sheaves, and use a
+subscript $y$ for their summands supported over $y$. Set
+\[
+ C_y=\chi(\cH^2_y)-\chi(\cH^1_y),\qquad
+ \epsilon_y(\cL)=\len_y(M/\mu_*\cL)+\len_yR^1\mu_*\cL.
+\]
+Here $\len_y$ denotes length over $\cO_{Y,y}$, and the Euler
+characteristic of a sheaf on the exceptional fiber is the alternating
+sum of the dimensions of its coherent cohomology. These dimensions
+are finite because its support is proper.
+The inclusion $\mu_*\cL\subset M$ comes from restriction to $U$; its
+quotient has finite length. Define
+\begin{equation}\label{eq:defect}
+ \boxed{\displaystyle
+ d_y(M;i)=-\frac12A_y^2+\frac{C_y}{24}-\epsilon_y(\cL).}
+\end{equation}
+One may resolve until the pullback of $M$, after removing torsion, is
+a line bundle; for this extension $\mu_*\cL=M$. Allowing other
+extensions will also let us use the canonical extension of a flat
+connection across the exceptional divisor, discussed in
+\S\ref{sec:finite}.
+
+\begin{proposition}\label{prop:localglobal}
+The number \eqref{eq:defect} depends only on the embedded germ $(Y,y)$
+and the module germ $M_y$, not on $\mu$ or $\cL$. If $X$ is projective and
+\begin{equation}\label{eq:half}
+ c_1(L_U)=\frac12c_1(\omega_U\otimes\pi^*\omega_X^{-1})
+ \quad\text{in }H^2(U,\Q),
+\end{equation}
+then $\mathcal E=\pi_*M$ is a vector bundle, $c_1(\mathcal E)=0$ rationally, and
+\begin{equation}\label{eq:global}
+ \boxed{\displaystyle
+ \int_Xc_2(\mathcal E)=r\chi(\cO_X)-\chi(Y,M)
+             =\sum_{y\in Y\setminus U}d_y(M;i).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First replace $\cL$ by $\cL(F)$ for an integral exceptional divisor $F$
+over $y$. Riemann--Roch on the exceptional divisor gives
+\[
+ A'_y=A_y+F,\qquad
+ \epsilon_y(\cL(F))-\epsilon_y(\cL)
+       =-A_y\cdot F-\frac12F^2.
+\]
+Indeed, the relative Euler characteristic changes by the negative of
+$\chi(\cL(F))-\chi(\cL)
+=c_1(\cL)\cdot F+(F^2-K_Z\cdot F)/2$; this difference is supported on $F$
+and is meaningful also locally. The two changes in \eqref{eq:defect}
+cancel. Any two extensions differ by such a divisor.
+
+For a point blowup $\beta:Z'\to Z$ over $y$, with exceptional curve $B$,
+take $\cL'=\beta^*\cL$. Then
+\[
+ A'_y=\beta^*A_y-\tfrac12B,\qquad
+ (A'_y)^2=A_y^2-\tfrac14,\qquad
+ \epsilon'_y=\epsilon_y,\qquad C'_y=C_y-3.
+\]
+For the last equality, the cotangent sequence of a blowup gives
+\[
+ 0\longrightarrow\beta^*\Omega_Z^1\longrightarrow\Omega_{Z'}^1
+   \longrightarrow\cO_B(-2)\longrightarrow0.
+\]
+Dualizing gives the tangent contribution $-[\cO_B(1)]$ in $K$-theory.
+Thus the difference between the derivative complex on $Z'$ and the
+derived pullback of \eqref{eq:complex} is
+$[\cO_B(-2)]-[\cO_B(1)]$, of Euler characteristic $-3$;
+derived pullback preserves the old Euler characteristic since
+$R\beta_*\cO_{Z'}=\cO_Z$.
+Thus the change in $d_y$ is $1/8-3/24=0$.
+A common resolution proves independence.
+
+For the global assertion, reflexive sheaves on normal surfaces are
+Cohen--Macaulay, so the finite pushforward $\mathcal E$ is locally free over the
+regular surface $X$. Put
+\[
+ a=c_1(\cL)-\tfrac12(K_Z-f^*K_X),\qquad
+ \Delta=p_1(TZ)-f^*p_1(TX),\quad p_1=c_1^2-2c_2.
+\]
+Condition \eqref{eq:half} implies $a=\sum_yA_y$ in $H^2(Z,\Q)$.
+The identity of coherent $K$-classes
+\[
+ [\cH^2]-[\cH^1]=[TZ]+[\Omega_Z^1]-g^*[T(T^*X)]
+\]
+shows that $\ch_2(\cH^2-\cH^1)=\Delta$.
+Their codimension-one classes cancel componentwise: at a generic point
+of an exceptional curve, work over its discrete valuation ring with
+uniformizer $t$. The saturated derivative image is a Lagrangian direct
+summand; suitable bases put $dg$ in diagonal form $t^a,t^b$ inside
+that summand. Its symplectic transpose has the same elementary
+divisors. Both cohomology modules consequently have length $a+b$.
+Consequently $\int_Z\Delta=\sum_y C_y$.
+Through degree four, the Todd-class ratio is
+\[
+ \frac{\td(TZ)}{f^*\td(TX)}
+   =e^{-(K_Z-f^*K_X)/2}(1-\Delta/24).
+\]
+Grothendieck--Riemann--Roch, with
+$[Rf_*\cL]=[\mathcal E]-[\pi_*(M/\mu_*\cL)]-[\pi_*R^1\mu_*\cL]$,
+therefore gives $c_1(\mathcal E)=f_*a=0$ and
+\[
+ \int_Xc_2(\mathcal E)=-\tfrac12\int_Za^2
+             +\tfrac1{24}\int_Z\Delta-\sum_y\epsilon_y(\cL).
+\]
+Distinct exceptional fibers are disjoint, giving the last equality in
+\eqref{eq:global}; surface Riemann--Roch gives the first.
+\end{proof}
+
+Thus $d_y=0$ is a local sufficient condition for the desired global
+index identity. The global condition only requires $\sum_y d_y=0$;
+no positivity assertion is implicit here. These are localized
+Riemann--Roch corrections, not Chern numbers of bundles on small balls.
+
+\section{Finite monodromy and the character geometric genus}\label{sec:finite}
+
+We temporarily consider a general finite-order coherent spectral line.
+In the application it is the whole tensor product in
+\eqref{intro:module}, including its half-canonical factor. We will
+verify this local finite-order property on the cubic in
+\S\ref{sec:cubic}. The deck character $\eta$ below is a character
+of the covering group, distinct from the residue-field character
+$\chi$ of Theorem~\ref{main}.
+
+For this section, replace $Y$ by a small neighborhood of a fixed
+singular point $y$, and write $U=Y\setminus\{y\}$. Assume that the
+\emph{entire line} $L_U$ has a specified flat structure with finite
+monodromy $\sigma:\pi_1(U)\to\mu_m\subset\C^\times$.
+Its kernel defines a cyclic cover of $U$ trivializing it.
+Normalize $Y$ in this cover to
+obtain $q:W\to Y$, with deck group $G$; we may take the connected cover
+corresponding to the image of the character. Choose the deck character
+$\eta$ so that
+\[
+ M=(q_*\cO_W)_\eta.
+\]
+Subscript $\eta$ always means this eigenspace convention, fixing the
+possible inversion between deck characters and monodromy.
+
+Let $Z_W$ be the normalization of the dominant component of
+$Z\times_YW$, equivalently the normalization of $Z$ in the function
+field of $W$. There is a commutative diagram
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ Z_W\arrow[r,"\nu"]\arrow[d,"p"'] & W\arrow[d,"q"]\\
+ Z\arrow[r,"\mu"'] & Y.
+\end{tikzcd}
+\]
+Here $p$ is finite, $\nu$ is proper and birational, and $p$ is branched
+only along the exceptional divisor. Since $Z_W$ is normal, hence
+Cohen--Macaulay, $p_*\cO_{Z_W}$ is locally free on the smooth surface $Z$.
+Its eigensheaf $\cD_\eta=(p_*\cO_{Z_W})_\eta$ is therefore a line bundle.
+The flat connection extends to a logarithmic connection on $\cD_\eta$,
+meaning one whose connection form has at most terms $\alpha_i\,dt_i/t_i$
+along local equations $t_i=0$ of the exceptional divisor. The constants
+$\alpha_i$ are its residues. Deligne's canonical extension is specified
+by requiring these residues to lie in $[0,1)$.
+For a positively oriented meridian $\gamma_i$ about $E_i$, write
+\begin{equation}\label{eq:residue}
+ \sigma(\gamma_i)=e^{-2\pi\sqrt{-1}\alpha_i},\qquad
+ 0\leq\alpha_i<1,\qquad D_{\alpha,y}=\sum_i\alpha_iE_i.
+\end{equation}
+A local cyclic-cover calculation identifies $\cD_\eta$ with the
+Deligne extension with these residues. Its $m$-th power satisfies
+\begin{equation}\label{eq:chernDeligne}
+ \cD_\eta^{\otimes m}\simeq\cO_Z(-mD_{\alpha,y}),\qquad
+ c_1(\cD_\eta)=-[D_{\alpha,y}]\quad\text{in }H^2(Z,\Q).
+\end{equation}
+At the generic point of $E_i$, let $e$ be the ramification index,
+which divides $m$. The local model $s^e=t$ has eigenframe
+$s^{e\alpha_i}$ and connection $d+\alpha_i\,dt/t$. Its $m$-th
+power is $t^{m\alpha_i}$. Checking these orders along every
+exceptional component proves
+\eqref{eq:chernDeligne}; see also \cite[\S3]{EV}.
+
+Choose a $G$-equivariant resolution $h:\widehat W\to W$. Define
+the \emph{character geometric genus over $y$} by
+\begin{equation}\label{eq:pg}
+ p_{g,\eta}(W/y)=
+ \dim_\C\left(
+   \bigoplus_{w\in q^{-1}(y)}(R^1h_*\cO_{\widehat W})_w
+ \right)_\eta.
+\end{equation}
+This is independent of the resolution. The direct sum is necessary
+when $G$ permutes several points over $y$.
+
+\begin{theorem}\label{thm:cover}
+For the Deligne extension $\cD_\eta$,
+\begin{equation}\label{eq:directimage}
+ \mu_*\cD_\eta=M,\qquad
+ \len_yR^1\mu_*\cD_\eta=p_{g,\eta}(W/y).
+\end{equation}
+Define the numerical exceptional canonical cycle by
+\[
+ K_y^{\exc}\cdot E_i=K_Z\cdot E_i
+                    =2g(E_i)-2-E_i^2.
+\]
+Then the local defect is
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ d_y(M;i)=-\frac18(K_y^{\exc}+2D_{\alpha,y})^2
+                    +\frac{C_y}{24}-p_{g,\eta}(W/y).}
+\end{equation}
+In particular, $d_y=0$ if and only if the character geometric genus
+equals the first two terms on the right.
+\end{theorem}
+
+\begin{proof}
+Normality of $W$ gives $\nu_*\cO_{Z_W}=\cO_W$, hence the first
+equality of \eqref{eq:directimage}. A normal cyclic cover of a smooth
+surface branched along a simple normal crossing divisor has quotient
+singularities, which are rational \cite[Lemma 3.24]{EV}. Thus, for a
+$G$-equivariant resolution $r:\widehat W\to Z_W$, one has
+$Rr_*\cO_{\widehat W}=\cO_{Z_W}$. Taking $h=\nu r$ and using finite
+pushforward and the exactness of character eigenspaces in characteristic
+zero gives
+\[
+ R\mu_*\cD_\eta
+       \simeq\bigl(q_*Rh_*\cO_{\widehat W}\bigr)_\eta.
+\]
+This proves the second equality of \eqref{eq:directimage}. Finally,
+\eqref{eq:A} and \eqref{eq:chernDeligne} give
+$A_y=-D_{\alpha,y}-K_y^{\exc}/2$; substitute in \eqref{eq:defect}.
+\end{proof}
+
+Neither the definition of $K_y^{\exc}$ nor the theorem requires a
+$\Q$-Gorenstein assumption or a rational homology sphere link.
+The interpretation is concrete: the exceptional intersection matrix
+and the residues determine the quadratic term; the derivative complex
+determines $C_y$; and the chosen character of the finite cover determines
+the remaining integer $p_{g,\eta}$. In particular, even if $W$ has
+rational singularities, so that every $p_{g,\eta}$ vanishes, the two
+geometric terms still have to cancel. Related eigenspace formulas in
+the rational homology sphere case appear in \cite[\S\S3,5.6]{Nem}.
+
+
+\begin{remark}[An intrinsic description of the character geometric genus]
+There is also a description which does not retain a chosen resolution.
+Let $\omega_W$ be the dualizing sheaf of the normal surface $W$,
+equivalently the reflexive extension of holomorphic two-forms from its
+smooth locus, and
+let $\omega_W^{\mathrm{GR}}\subset\omega_W$ be the subsheaf of canonical
+forms whose pullback is holomorphic on a resolution. This subsheaf is
+independent of the resolution: two resolutions admit a common refinement,
+and a meromorphic top form with a pole cannot become holomorphic after
+further blowups. Equivalently, one can test the absence of poles along
+all divisorial valuations centered above the singular points. Thus
+$\omega_W^{\mathrm{GR}}$ is defined by the analytic germ itself.
+
+Put $Q=R^1h_*\cO_{\widehat W}$. Dualizing the triangle
+$\cO_W\to Rh_*\cO_{\widehat W}\to Q[-1]$ and using
+Grauert--Riemenschneider vanishing gives the equivariant exact sequence
+\[
+ 0\longrightarrow h_*\omega_{\widehat W}\longrightarrow\omega_W
+ \longrightarrow Q^\vee\longrightarrow0.
+\]
+Here $Q^\vee$ is its finite-length dual from local duality; on its
+complex representation it is the contragredient dual
+\cite[proof of Lemma~54.8.8]{StacksDuality}. Thus the quotient measures
+forms holomorphic off the singularity which acquire a pole on a
+resolution. Taking character components gives
+\[
+ p_{g,\eta}(W/y)=
+ \dim_\C\left(
+ \bigoplus_{w\in q^{-1}(y)}
+ (\omega_W/\omega_W^{\mathrm{GR}})_w
+ \right)_{\eta^{-1}}.
+\]
+The inverse character appears because this is a duality. This description
+makes clear that the integer is an invariant of the finite analytic
+cover and its character, rather than of a chosen exceptional divisor.
+It is not in general determined by the topological monodromy alone.
+\end{remark}
+
+\section{The calculation on the cubic cone}\label{sec:cubic}
+
+Let $\mu_3\subset\C^\times$ act on $\C^2$ by
+$\zeta\cdot(u,v)=(\zeta u,\zeta v)$. Its invariant ring is the third
+Veronese ring, generated by $u^3,u^2v,uv^2,v^3$. Thus
+\[
+ Y_0=\Spec\C[u,v]^{\mu_3}
+   =\{ac=b^2,\ bd=c^2,\ ad=bc\}\subset\C^4.
+\]
+The form $\Omega_0=da\wedge dd-3\,db\wedge dc$ pulls back to zero on
+$\C^2$, so $Y_0$ is Lagrangian. It is normal, and its only singular
+point is the vertex $0$.
+
+Put $U_0=Y_0\setminus\{0\}$. Since $\C^2\setminus\{0\}$ is simply
+connected, its quotient map to $U_0$ is the universal cover; hence
+$\pi_1(U_0)=\mu_3$. For $j=0,1,2$, let
+\[
+ M_j=\bigoplus_{n\geq0}\C[u,v]_{3n+j},
+\]
+where the subscript denotes homogeneous polynomial degree. We use the
+same notation for the associated sheaf and its analytic germ. These are
+rank-one reflexive modules over the invariant ring. Their restrictions
+to $U_0$ are the three finite-order flat lines. They also represent all
+classes in the local divisor class group $\Cl(Y_0,0)=\Z/3$.
+For example, this follows by pulling a divisor to the factorial cover
+$\C^2$ and recording the character of an equation; the cover is unramified
+in codimension one. Reflexive tensor product adds subscripts modulo three.
+
+\begin{proposition}\label{num:cubic}
+For the embedded cubic cone,
+\[
+ d_0(M_0)=d_0(M_1)=0,\qquad d_0(M_2)=\frac13.
+\]
+\end{proposition}
+
+\begin{proof}
+The minimal resolution is
+$\mu:Z=\Tot\cO_{\mathbf P^1}(-3)\to Y_0$. Denote its zero section by
+$D$ and its projection by $q:Z\to\mathbf P^1$. Then
+$D^2=-3$ and adjunction gives $K_Z\cdot D=1$.
+The line bundle $\cL_j=q^*\cO_{\mathbf P^1}(j)$ extends $M_j|_{U_0}$.
+Indeed,
+\[
+ H^i(Z,\cL_j)=
+ \bigoplus_{n\geq0}H^i(\mathbf P^1,\cO_{\mathbf P^1}(3n+j)).
+\]
+It follows that $\mu_*\cL_j=M_j$ and $R^1\mu_*\cL_j=0$; the same
+statements hold on the germ by proper direct image. Thus
+$\epsilon_0(\cL_j)=0$.
+
+We compute the remaining geometric term in \eqref{eq:complex}.
+In an affine chart the resolved embedding is
+\[
+ g(s,t)=s\,v(t),\qquad v(t)=(1,t,t^2,t^3).
+\]
+Its derivative image is spanned by $v(t)$ and $s v'(t)$, while the
+saturated image is spanned by $v(t)$ and $v'(t)$. Here saturation means
+the largest subsheaf with the same generic fibers and torsion-free
+quotient in the ambient bundle. Because the saturated image is
+Lagrangian, it is the kernel of the second arrow of
+\eqref{eq:complex}. The middle cohomology is therefore a line on $D$.
+Tracking the fiber coordinate of $\cO(-3)$ and the tangent coordinate
+on $\mathbf P^1$ identifies it with
+$T_{\mathbf P^1}\otimes\cO_{\mathbf P^1}(-3)=\cO_D(-1)$.
+The image of the last arrow is generated locally by $ds,s\,dt$.
+Its cokernel is $\Omega_D^1=\cO_D(-2)$. Hence
+\[
+ \cH^1=\cO_D(-1),\qquad \cH^2=\cO_D(-2),\qquad C_0=-1.
+\]
+
+By definition, $A_0\cdot D=j-\tfrac12$, so
+$A_0=-(j-\tfrac12)D/3$. Substitution in \eqref{eq:defect} gives
+\[
+ d_0(M_j)=\frac{(j-\tfrac12)^2}{6}-\frac1{24}
+        =\frac{j(j-1)}6,
+\]
+which proves the proposition.
+\end{proof}
+
+\begin{lemma}\label{num:half}
+The canonical module of $Y_0$ is $M_1$. Its unique reflexive square
+root is $M_2$. Thus a trivial normalized coefficient in
+\eqref{intro:module} gives $M_2$, and either nontrivial coefficient gives
+$M_0$ or $M_1$.
+\end{lemma}
+
+\begin{proof}
+The form $du\wedge dv$ transforms by $\zeta^2$. An invariant canonical
+form consequently has a coefficient transforming by $\zeta$, which
+identifies the canonical module with $M_1$. Squaring a reflexive class
+multiplies its index by two, and $2j\equiv1\pmod3$ has the unique solution
+$j=2$. This proves the assertion. A possible inversion between deck
+characters and monodromy interchanges $M_1$ and $M_2$ as coefficient
+lines, but tensoring either nontrivial coefficient by $M_2$ still gives
+exactly the two classes $M_0,M_1$.
+\end{proof}
+
+\begin{remark}
+The finite-order formula of \S\ref{sec:finite} applies to the whole line $M_j|_{U_0}$.
+For $j=1,2$ the connected trivializing cover is $\C^2$; for $j=0$
+it is $Y_0$ itself, a rational singularity. Thus every character
+geometric genus appearing here is zero. The Deligne extension has residue $j/3$ along $D$ and
+is $\cL_j$. Nevertheless $d_0(M_2)=1/3$: finite monodromy and a smooth
+trivializing cover do not force the quadratic and derivative terms
+to cancel. Locally the half-canonical factor itself is torsion, so
+including it still gives a finite-order flat line. This local assertion
+does not assert that the entire spectral line on a projective $Y_{\reg}$
+is globally flat.
+\end{remark}
+
+\begin{example}[The projection degree is not fixed]\label{num:degree}
+The multiplicity of $Y_0$ is three, but a finite Lagrangian projection
+of its embedded germ need not have degree three. Set
+\[
+ x=a+d^2,\qquad y=b,\qquad \xi=-d,\qquad \eta=3c.
+\]
+These are Darboux coordinates, since
+$\Omega_0=d\xi\wedge dx+d\eta\wedge dy$.
+The fiber of $(x,y)$ at zero pulls back to
+$(u^3+v^6,u^2v)$ on $\C^2$ and has length fifteen. One can compute this
+length by intersecting $u^3+v^6$ with $u^2v$: the components $u=0$ and
+$v=0$ contribute $2\cdot6$ and $3$, respectively. The quotient
+$\C^2\to Y_0$ has generic degree three, so the projection $Y_0\to\C^2$
+has degree five. Thus the cubic normal form is a classification of
+singularities, not a restriction to local systems of rank three.
+\end{example}
+
+
+\section{Normal Lagrangian surface germs}\label{sec:geometry}
+
+We now prove the geometric statement used in the introduction. This
+section is independent of the local system and of its coefficient field.
+A holomorphic symplectic form is a closed, everywhere nondegenerate
+holomorphic two-form. A reduced surface in a symplectic fourfold is
+Lagrangian if that form restricts to zero on its smooth locus.
+
+\begin{theorem}\label{geom:classification}
+Let $(Y,0)$ be a singular normal Lagrangian surface germ in a smooth
+holomorphic symplectic fourfold. There is an ambient holomorphic
+symplectomorphism identifying it with the cubic cone
+\eqref{intro:cubic}.
+\end{theorem}
+
+The proof first produces positive weights on the local ring, then
+uses the symplectic form to prove rationality. The classification of
+rational triple points reduces the remaining problem to germs with
+reduced tangent cone. A Liouville vector field then identifies the germ
+with that cone. The finite linear algebra in the classification step is
+included in Appendix~\ref{app:jets}.
+
+\subsection{A primitive and a conformal vector field}
+
+Work in holomorphic Darboux coordinates $z_1,\ldots,z_4$ at the origin,
+so the ambient form $\Omega$ is constant. Put
+\[
+ E_0=\tfrac12\sum_{i=1}^4z_i\partial_{z_i},\qquad
+ \lambda=\iota_{E_0}\Omega.
+\]
+Here $\iota$ denotes contraction; the normalization gives
+$d\lambda=\Omega$. For a function $F$, we use the Hamiltonian convention
+$\iota_{X_F}\Omega=dF$.
+
+\begin{lemma}\label{geom:primitive}
+There is a holomorphic function $F_Y$ on $(Y,0)$ such that
+$F_Y(0)=0$ and $dF_Y=\lambda|_{Y_{\reg}}$.
+\end{lemma}
+
+\begin{proof}
+Choose a resolution $\mu:Z\to Y$ whose exceptional divisor $D$ has
+simple normal crossings: its components are smooth curves meeting
+transversely, with at most two through any point. The pullback $\beta$ of $\lambda$ is a holomorphic closed
+one-form on $Z$: its exterior derivative vanishes off $D$, hence
+identically. Its restriction to every component of $D$ is zero, since
+that component maps to the origin.
+
+A small regular neighborhood of $D$ retracts onto $D$. Every one-cycle
+of $D$ can be represented by paths in its components, including cycles
+passing through several components. All integrals of $\beta$ on these
+paths vanish. Thus $\beta$ has zero periods on the neighborhood, and
+path integration gives a single-valued holomorphic primitive. Shrink
+$Y$ so its inverse image lies in that neighborhood. Normality gives
+$\mu_*\cO_Z=\cO_Y$, so the primitive descends. Subtract its value at
+zero. Notice that no assumption on the first cohomology of the link was
+needed.
+\end{proof}
+
+An ambient lift $F$ of $F_Y$ gives a vector field
+$D_0=E_0-X_F$ tangent to $Y$, with $\mathcal L_{D_0}\Omega=\Omega$.
+Indeed, $\Omega(D_0,-)$ vanishes on the tangent spaces of the smooth
+Lagrangian locus. Tangency there preserves the radical ideal of $Y$,
+and therefore the local flow preserves $Y$. After shrinking, the singular locus of the normal surface germ is
+just the origin. Thus this flow fixes the origin.
+
+Recall that the embedding dimension of a local ring $R$ is
+$\dim_\C(\m_R/\m_R^2)$; a minimal embedding has exactly this many
+ambient coordinates. For a Cohen--Macaulay normal surface, Gorenstein
+means that its canonical module is free of rank one.
+
+\begin{lemma}\label{geom:ci}
+A normal Lagrangian surface germ which is a complete intersection is
+smooth. In particular, a singular germ as above has embedding dimension
+four and is not Gorenstein.
+\end{lemma}
+
+\begin{proof}
+Write $R=\cO_{Y,0}$ and suppose its ideal in the ambient regular local
+ring is generated by a regular sequence $f_1,f_2$. The conormal sequence
+is
+\[
+ 0\longrightarrow R^2\xrightarrow{(df_1,df_2)}R^4
+   \longrightarrow\Omega_R^1\longrightarrow0.
+\]
+The first map is injective because it is generically injective and its
+source is torsion-free. Normality makes $R$ Cohen--Macaulay of dimension
+two. The depth lemma gives $\operatorname{depth}\Omega_R^1\geq1$.
+Any torsion in this module is supported at the isolated singular point,
+so has finite length; the depth inequality excludes it.
+
+Consequently $dF_Y=\lambda$ in the actual K\"ahler module
+$\Omega_R^1$, not just on the smooth locus. The conormal sequence lets
+us change the ambient lift $F$ by an expression $a_1f_1+a_2f_2$ so that
+all coefficients of $dF-\lambda$ vanish along $Y$. Now $D_0=E_0-X_F$
+vanishes along $Y$. If $B=d(D_0)_0$ is its linear part, then
+$T_0Y\subset\ker B$. The conformal identity gives
+\[
+ \Omega(v,w)=\Omega(Bv,w)+\Omega(v,Bw).
+\]
+Thus $\ker B$ is isotropic and has dimension at most two. Hence
+$\dim T_0Y=2$, which proves smoothness.
+
+Embedding dimension at most three would make a normal surface a
+hypersurface in its minimal embedding, hence a complete intersection
+in the given fourfold. Finally, a codimension-two Cohen--Macaulay
+Gorenstein ideal is a complete intersection by Hilbert--Burch. This
+proves both consequences.
+\end{proof}
+
+\begin{proposition}\label{geom:positive}
+The local ring of $Y$ admits a positive grading: the germ is analytically
+isomorphic to a variety defined by weighted homogeneous polynomials
+with strictly positive coordinate weights.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{geom:ci}, the ambient embedding is minimal. The conformal
+vector field $D_0$ acts on the intrinsic cotangent space
+$\m_R/\m_R^2$, identified with the ambient cotangent space. Its linear
+part satisfies $B^t\Omega+\Omega B=\Omega$, so $\operatorname{tr}B=2$.
+In particular the induced derivation is not nilpotent. The
+Scheja--Wiebe theorem for normal surface singularities says that the
+existence of such a derivation implies a positive grading. We use its
+analytic form as recalled in \cite[\S3.16 and p.~272]{Wahl}. The theorem
+here does not require that $R$ be Gorenstein.
+\end{proof}
+
+\subsection{Making the weights symplectic}
+
+The positive grading just obtained is initially a property of the
+abstract germ. We must arrange that it is compatible with the ambient
+symplectic form. The following elementary normality argument is useful.
+
+\begin{lemma}\label{geom:rankone}
+Let $f,g\in\m_R$ for a normal analytic surface local ring $R$. If
+$df\wedge dg=0$ on its smooth locus, then the classes of $f,g$ in
+$\m_R/\m_R^2$ are linearly dependent.
+\end{lemma}
+
+\begin{proof}
+We may suppose $f$ is nonconstant. Choose $h$ so that $(f,h)$ is a
+system of parameters. Then $R$ is finite free over $\C\{f,h\}$.
+The characteristic polynomial of multiplication by $g$ has coefficients
+in this ring. On the unramified sheets of the finite map $(f,h)$,
+the identity $df\wedge dg=0$ says that each sheet value of $g$ is
+independent of $h$. Its elementary symmetric functions are therefore
+independent of $h$ as well. By analytic continuation the characteristic
+polynomial has coefficients in $\C\{f\}$.
+
+Thus $(f,g)$ factors through an irreducible analytic curve germ. The
+normalization of its local ring is $\C\{t\}$ and embeds in
+$\operatorname{Frac}R$. The element $t$ is integral over $R$, hence
+belongs to $R$ by normality. It vanishes at the origin, and
+$f=F(t),g=G(t)$ for convergent one-variable series. Modulo $\m_R^2$,
+these classes are $F'(0)[t]$ and $G'(0)[t]$.
+\end{proof}
+
+\begin{lemma}\label{geom:ranktwo}
+If $Y$ is minimally embedded in $\C^4$, no closed ambient two-form
+$\alpha$ can satisfy all three conditions
+\[
+ \alpha^2=0,\qquad\rk\alpha(0)=2,\qquad
+ \alpha|_{Y_{\reg}}=0.
+\]
+\end{lemma}
+
+\begin{proof}
+The first two conditions make $\alpha$ have constant rank two nearby.
+Its kernel is integrable by closedness. Holomorphic Frobenius and
+Darboux coordinates on the two-dimensional quotient give
+$\alpha=df\wedge dg$ with $df(0),dg(0)$ independent. Subtract constants.
+Lemma~\ref{geom:rankone} makes their restrictions dependent in the
+cotangent space of $Y$, contradicting minimality of the embedding.
+\end{proof}
+
+Choose homogeneous lifts of a basis of $\m_R/\m_R^2$. These are
+obtained, for example, by averaging arbitrary lifts over the compact
+circle in the grading action. They give ambient coordinates with
+positive integer weights $w_1,\ldots,w_4$ and a homogeneous ideal for
+$Y$. Put $W=\sum_iw_i$, let $E_w=\sum_iw_iz_i\partial_{z_i}$, and
+write the convergent weight decomposition
+$\Omega=\sum_{j>0}\Omega_j$. Each $\Omega_j$ is closed and vanishes
+on $Y_{\reg}$.
+
+If $2j<W$, the coefficient of $\Omega_j^2$ has negative weight, so it
+is zero. Lemma~\ref{geom:ranktwo} then forces $\Omega_j(0)=0$.
+A nonzero wedge between two constant terms has weights adding to $W$.
+The Pfaffian is, up to a nonzero constant, the coefficient of the
+coordinate volume form in $\Omega(0)\wedge\Omega(0)$. The vanishing
+of lower-weight constant terms shows that this coefficient comes entirely
+from $\Omega_k(0)$, where $k=W/2$. In particular $W$ is even and
+$\Omega_k$ is symplectic.
+
+For clarity, this replacement of the form can be made by a coordinate
+change preserving $Y$. Set
+\[
+ \beta=\Omega-\Omega_k,\qquad
+ \eta=\sum_{j\ne k}\frac1j\iota_{E_w}\Omega_j.
+\]
+The series converges, $d\eta=\beta$, and $\eta$ vanishes on the tangent
+spaces of $Y_{\reg}$. The forms $\Omega_k+s\beta$, $0\leq s\leq1$,
+are all nondegenerate at the origin by the same weight argument.
+The Moser vector field defined by
+$\iota_{V_s}(\Omega_k+s\beta)=-\eta$ fixes the origin and is tangent
+to $Y$. Its time-one flow identifies the original form with
+$\Omega_k$ while preserving $Y$. A second, equivariant Moser argument
+makes $\Omega_k$ constant: use the primitive
+$k^{-1}\iota_{E_w}(\Omega_k-\Omega_k(0))$. The resulting vector field
+has weight zero and commutes with the grading action. This second
+coordinate change may move $Y$, but its image remains weighted
+homogeneous because the change commutes with the action. We have proved:
+
+\begin{proposition}\label{geom:homogeneous}
+After an ambient holomorphic symplectic change of coordinates, $Y$ is
+a positively weighted homogeneous cone for a constant symplectic form
+of positive weight $k$. Its coordinate weights satisfy
+\[
+ \sum_iw_i=2k,\qquad w_{\min}+w_{\max}=k.
+\]
+\end{proposition}
+
+\subsection{The Hilbert--Burch argument for rationality}
+
+Recall that a normal surface singularity is rational if
+$R^1\mu_*\cO_Z=0$ for a resolution. For a normal positively graded
+surface smooth away from the vertex, the Flenner--Watanabe criterion
+reduces rationality to the negativity of its $a$-invariant. If $\omega_R$
+is the graded canonical module, our convention is
+\[
+ a(R)=-\min\{n:(\omega_R)_n\ne0\}.
+\]
+We use the criterion in the form stated in \cite[Theorem~5.1]{KSSW}.
+
+\begin{proposition}\label{geom:rational}
+The weighted cone in Proposition~\ref{geom:homogeneous} is rational.
+\end{proposition}
+
+\begin{proof}
+Write $S=\C[z_1,z_2,z_3,z_4]$ and $R=S/I$. By
+Lemma~\ref{geom:ci}, $R$ is not Gorenstein. In particular the minimal
+number $q$ of generators of $I$ is at least three. Its graded
+Hilbert--Burch resolution has the form
+\[
+ 0\longrightarrow\bigoplus_{j=1}^{q-1}S(-b_j)
+ \xrightarrow{B}\bigoplus_{i=1}^qS(-d_i)
+ \longrightarrow S\longrightarrow R\longrightarrow0.
+\]
+A nonzero entry $B_{ij}$ has positive weight $b_j-d_i$; the generators
+are the maximal minors. Their degrees give
+$\sum_i d_i=\sum_j b_j$. Define
+\[
+ s=\min_i d_i,\quad b=\max_j b_j,\quad
+ u=\#\{i:d_i=s\},\quad v=\#\{j:b_j=b\},\quad a=b-2k.
+\]
+Dualizing this resolution against $S(-2k)$ shows
+$a=a(R)$, $\dim I_s=u$ and $\dim(\omega_R)_{-a}=v$.
+Indeed, generators of the least ideal degree, and of the least canonical
+degree, have no relations in those degrees: every entry of a minimal
+graded resolution has positive degree.
+
+For $0\ne F\in I_s$, the weighted Euler field $E_w$ and its
+Hamiltonian field $X_F$ are generically independent on $Y$. Otherwise
+$X_F=hE_w$ on the punctured cone. The coefficient $h$ is regular there,
+since $E_w$ is nowhere zero, and extends to $R$ by normality. Its
+weight is $s-k$. Choose a homogeneous ambient lift $\widetilde h$.
+Each coefficient of $X_F-\widetilde hE_w$ has weight
+$s-k+w_i<s$. It vanishes on $Y$, so minimality of $s$ makes it zero
+in $S$. But then
+$sF=dF(E_w)=\Omega(X_F,E_w)=0$, a contradiction.
+
+Contracting a canonical form with these two fields now gives a bilinear
+map with no zero divisors:
+\begin{equation}\label{geom:bilinear}
+ I_s\times(\omega_R)_{-a}\longrightarrow R_e,
+ \qquad(F,\kappa)\longmapsto\kappa(E_w,X_F),
+ \qquad e=s-k-a.
+\end{equation}
+Here a canonical form means a regular top form on the punctured smooth
+surface; normality extends the resulting function across the vertex.
+A negative $e$ is impossible because the contraction is nonzero and
+the grading is positive. The integer $e$ cannot be zero either: a nonzero contraction
+would be a nonzero constant, making $\kappa$ nowhere vanishing and the
+reflexive canonical module free, contrary to the non-Gorenstein assertion.
+Thus $e\geq w_{\min}$.
+
+Every matrix entry has weight at most $b-s=k-e$. If
+$w_{\max}>k-e$, all entries vanish on a maximal-weight coordinate axis.
+As $q\geq3$, all maximal minors and their derivatives vanish there,
+contradicting the isolated singularity. Hence $e\leq w_{\min}$, and
+\begin{equation}\label{geom:e}
+ e=w_{\min},\qquad a=s-k-w_{\min}.
+\end{equation}
+
+Let $m$ be the number of minimal-weight coordinates. It is also the
+number of maximal-weight coordinates by symplectic duality. The
+bilinear map \eqref{geom:bilinear} gives
+\begin{equation}\label{geom:hopf}
+ u+v-1\leq\dim R_e=m.
+\end{equation}
+To recall the elementary dimension bound, the projective kernel of a
+bilinear map without zero divisors misses the Segre variety
+$\mathbf P^{u-1}\times\mathbf P^{v-1}$. The projective dimension
+inequality makes its rank at least $u+v-1$.
+
+A polynomial of positive weight at most $w_{\max}$ can restrict
+nontrivially to the maximal-weight coordinate subspace only when its
+weight is $w_{\max}$, in which case the restriction is linear.
+Thus on that subspace $H$, only the $u$ by $v$
+corner with $d_i=s,b_j=b$ can be nonzero; its entries are linear forms
+on $H$. Matrix rank at most $q-3$ would force all maximal minors and
+their derivatives to vanish. Isolatedness therefore implies
+$u,v\geq q-2$.
+
+If all four weights equal $w$, then $k=2w$ and every nonzero entry is
+linear. All maximal minors have degree $(q-1)w$, all syzygies degree
+$q w$, and $u=q,v=q-1$. Inequality \eqref{geom:hopf} gives
+$2q-2\leq4$, hence $q=3$ and $a=-w<0$.
+
+Suppose the weights are unequal. Then $m\leq2$, and
+$2q-5\leq m$ forces $q=3$. The linear map from $H$ to its $u$ by $v$
+corner is injective, for a nonzero point in its kernel would be
+singular. Thus $m\leq uv$. If $m=2$, the inequalities force
+$(u,v)=(1,2)$ or $(2,1)$. In either case that corner has rank at most
+one, so every maximal minor vanishes on $H$. The irreducible surface
+$Y$ contains the two-dimensional plane $H$, hence equals it, contradicting
+minimal embedding dimension four. We conclude $m=1$ and $u=v=1$.
+
+Order rows and columns so that $d_1=s<d_2,d_3$ and $b_1<b_2=b$.
+Put $\delta=b-b_1>0$ and $\alpha_i=b_1-d_i$. The entries in row $i$
+have weights $\alpha_i,\alpha_i+\delta$, and
+$\alpha_1+\delta=w_{\max}$. Only the top-right entry can contain the
+unique maximal-weight coordinate $z$, with a nonzero linear coefficient.
+At a nonzero point of the $z$-axis, the conormal space of $Y$ is spanned
+by the linear parts of the lower two entries in the first column.
+These must be independent. Let $x$ be the unique minimal-weight
+coordinate, of weight $w=w_{\min}$. Since the symplectic form pairs
+$x$ with $z$ and the $z$-axis lies in $Y$, the Lagrangian condition says
+that $dx$ belongs to this conormal space. Homogeneity forces one of
+$\alpha_2,\alpha_3$ to equal $w$, say $\alpha_2=w$.
+
+The shift identity and symplectic weights give
+\[
+ b=\alpha_1+\alpha_2+\alpha_3+2\delta,
+ \qquad k=w+\alpha_1+\delta.
+\]
+Thus $a=b-2k=\alpha_3-\alpha_1-w<0$. This proves rationality in the
+last case and completes the proof.
+\end{proof}
+
+\subsection{Rational triple points and the ordinary tangent cone}
+
+The multiplicity of a rational surface singularity is one less than
+its embedding dimension. Thus our singularity is a rational triple
+point. We use Tyurina's classification, reproduced in
+\cite[Proposition~2.3]{ST}. Appendix~\ref{app:jets} writes its equations
+and proves that none of its non-$A$ families admits an ambient
+holomorphic symplectic form vanishing on the surface. The calculation
+allows variable coefficients in that form. This is essential: an
+analytic isomorphism to a normal form need not preserve a constant form.
+
+The remaining family has equations
+\[
+ x(y+w^k)-yw^m,\qquad yz-(y+w^k)w^l,\qquad xz-w^{l+m},
+ \qquad k\geq l\geq m\geq1.
+\]
+Its quadratic terms generate the following ideals $J$:
+\[
+\begin{array}{c|l}
+ m\geq2 &(xy,yz,xz),\\
+ m=1,\ l\geq2 &(y(x-w),yz,xz),\\
+ m=l=1,\ k\geq2 &(y(x-w),y(z-w),xz-w^2).
+\end{array}
+\]
+Each ideal is reduced, pure of dimension two, and has multiplicity three. The first is a union of three coordinate planes.
+After the linear change $w'=x-w$, the second is the squarefree monomial
+ideal $(yw',yz,xz)$, the ideal of a connected path of three coordinate
+planes. The third is
+\[
+ (y,xz-w^2)\cap(x-w,z-w),
+\]
+namely a quadratic cone and a plane. A Hilbert--Burch matrix for it is
+\[
+ \begin{pmatrix}z-w&z\\-(x-w)&w\\0&-y\end{pmatrix}.
+\]
+These descriptions also verify the stated dimension and multiplicity.
+
+The quadratic terms give a surjection
+$\C[x,y,z,w]/J\to\gr_\m\cO_{Y,0}$. Both rings have dimension two
+and multiplicity three. A nonzero ideal in a reduced pure ring is
+nonzero at some minimal prime; quotienting by it removes a top-dimensional
+component and strictly lowers multiplicity. Thus this surjection is
+an isomorphism. When $k=l=m=1$ the original equations themselves are
+homogeneous and define a normal cone. In every case the ordinary
+tangent-cone scheme is reduced.
+
+\begin{lemma}\label{geom:linearization}
+A normal Lagrangian surface germ with reduced ordinary tangent-cone
+scheme is holomorphically symplectomorphic to that cone.
+\end{lemma}
+
+\begin{proof}
+Use the primitive from Lemma~\ref{geom:primitive}. The field
+$D_0=E_0-X_F$ fixes the origin, so $F$ has order at least two. Let $F_2$
+be its quadratic term. In the deformation to the tangent cone, the
+fibers away from zero are $Y_t=t^{-1}Y$. The functions
+$t^{-2}F(tz)$ extend to $F_2$ on the central fiber. Their differentials
+restrict to $\lambda$ on the smooth parts of $Y_t$. Near a smooth
+point of the reduced central fiber the flat family is smooth, so this
+identity specializes to $dF_2=\lambda$ on its smooth locus. Contracting
+with the radial field gives
+$F_2=E_0(F_2)=\lambda(E_0)=0$.
+Reducedness implies that $F_2$ belongs to the initial ideal. Subtracting
+an equation of $Y$ with that quadratic term, we may assume $F$ has
+order at least three. Now $D_0=E_0+O(|z|^2)$.
+
+Let $\Phi_t$ be the local flow of $D_0$. On a sufficiently small ball,
+its negative real flow contracts at rate $e^{-t/2}$, and
+\[
+ \frac{d}{dt}\bigl(e^{t/2}\Phi_{-t}(z)\bigr)
+       =O(|z|^2e^{-t/2}).
+\]
+The rescaled flows therefore converge uniformly, with their derivatives
+on a smaller ball, to a holomorphic local isomorphism $\phi$ tangent to
+the identity. Since $\Phi_{-t}^*\Omega=e^{-t}\Omega$, each rescaled flow
+is symplectic. Thus $\phi$ is symplectic and $\phi_*D_0=E_0$.
+Its image of $Y$ is an ordinary cone. A map tangent to the identity
+preserves the tangent cone, so this image is the original tangent cone.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{geom:classification}]
+The preceding results identify $Y$ with a normal ordinary cone of
+multiplicity three and embedding dimension four. Its projectivization is a curve $C\subset\mathbf P^3$ of degree
+three. Normality of the standard graded coordinate ring gives projective
+normality. The cone is smooth off its vertex, so $C$ is smooth. It has genus zero. For instance, the resolution of this cone
+is $\Tot\cO_C(-1)$, whose first structure-sheaf cohomology contains
+$H^1(C,\cO_C)$ as a direct summand; rationality forces this summand
+to vanish. Thus the embedding is the complete linear series
+$|\cO_{\mathbf P^1}(3)|$, the twisted cubic.
+
+In its standard coordinates, a constant alternating form vanishes on
+the cone precisely when
+$\Omega(v(t),v'(t))=0$, with $v(t)=(1,t,t^2,t^3)$.
+Comparing coefficients shows that it is a scalar multiple of
+$da\wedge dd-3db\wedge dc$. The scalar is nonzero by nondegeneracy,
+and a scalar dilation of the coordinates adjusts it while preserving
+the cone. This makes the resulting equivalence symplectic.
+\end{proof}
+
+
+\section{The arithmetic microlocal object}\label{arith:section}
+
+We explain what information the harmonic map supplies at a singular
+point of the spectral surface. The point is to construct a sheaf whose
+singularities are controlled by the entire spectral germ. A local system
+on the smooth locus alone would not give this information.
+
+There are three steps. First, the local geometry of the building
+separates the relevant norm directions. Second, reduction between
+adjacent lattices produces a finite-field sheaf, and a Lipschitz
+estimate controls its singularities. Finally, we compare the result
+with the cubic in symplectic coordinates. We give the definitions
+needed for these steps before stating the construction precisely.
+
+\subsection{Norms and spectral forms}\label{arith:norms}
+
+Let $K$ be a non-Archimedean local field, with valuation
+$v:K^\times\to\mathbb Z$, valuation ring $\mathcal O$, uniformizer
+$\varpi$, and finite residue field $k$. An \emph{additive norm} on a
+finite-dimensional $K$-vector space $V$ is a function
+$\nu:V\to\mathbb R\cup\{+\infty\}$ such that
+\[
+ \nu(0)=+\infty,\qquad \nu(cv)=v(c)+\nu(v),\qquad
+ \nu(v+w)\geq\min\{\nu(v),\nu(w)\}.
+\]
+We use norms admitting a \emph{norm basis}: a basis $e_1,\ldots,e_r$
+and real numbers $a_1,\ldots,a_r$ for which
+\begin{equation}\label{arith:norm-basis}
+ \nu\left(\sum_i c_i e_i\right)=\min_i\{v(c_i)+a_i\}.
+\end{equation}
+These norms form the enlarged Bruhat--Tits building of $\mathrm{GL}(V)$.
+For our purposes its important features are its nonpositively curved piecewise Euclidean
+metric and its \emph{apartments}: the Euclidean spaces
+obtained by fixing a basis in \eqref{arith:norm-basis} and varying its
+heights $a_i$. The enlarged building retains their common additive
+constant. On bounded-rank norm spaces its metric is comparable with
+\[
+ d_\infty(\nu,\nu')=\sup_{v\ne0}|\nu(v)-\nu'(v)|.
+\]
+
+Let $B$ be a small ball in a smooth complex surface. We start with the
+restriction to $B$ of an actual pluriharmonic norm map associated with
+a $K$-local system, and trivialize that local system on $B$. Write the
+map as $x\mapsto\nu_x$. Here harmonic means locally energy minimizing
+for the building metric. On a neighborhood mapped into an apartment,
+pluriharmonicity means that the functions $a_i(x)$ are locally real
+parts of holomorphic functions. In particular,
+\[
+ \lambda_i=2\partial a_i,\qquad
+ da_i=\operatorname{Re}\lambda_i.
+\]
+The unordered collection of these forms gives the spectral cycle.
+
+We assume that the support of the spectral cycle is an embedded
+normal surface $Y\subset T^*B$, finite over $B$. The component we
+retain has generic spectral multiplicity one. This is substantive:
+normality of the reduced support would not exclude a repeated weight.
+Other components may be discarded after the block separation below;
+all assertions about rank-one microstalks concern the retained component. Let $y_0\in Y$ lie over $x_0\in B$, and restrict to
+the irreducible germ $Y_0=(Y,y_0)$. Write $\ell(y)$ for its covector in
+$T^*_{\pi(y)}B$ and $\lambda$ for the tautological one-form on $T^*B$.
+
+For the local construction we also assume that there is a holomorphic
+function $H$ on $Y_0$ with
+\begin{equation}\label{arith:primitive}
+ dH=\lambda|_{Y_0^{\mathrm{reg}}}.
+\end{equation}
+This assumption holds for the cubic germ occurring in the geometric
+argument. Indeed, on the cubic cone $C\subset\mathbb C^4$ put
+$\lambda_C=\iota_{E/2}\Omega_C$, where $E$ is the radial vector field.
+Since $E$ is tangent to $C$ and $C$ is Lagrangian,
+$\lambda_C|_{C^{\mathrm{reg}}}=0$. For a symplectic identification
+$\Phi:(Y_0,y_0)\simeq(C,0)$, an ambient primitive
+$\Phi^*\lambda_C-\lambda=dG$ gives $H=-G|_{Y_0}$.
+
+\subsection{The sheaf associated with a norm filtration}
+\label{arith:sheaf}
+
+On $B_{\mathbb R}\times\mathbb R$ consider the sheaf $\mathcal P$
+of locally constant $V$-valued sections satisfying
+\begin{equation}\label{arith:strict-sheaf}
+ \nu_x(v)>t.
+\end{equation}
+The strict inequality matters: by continuity, a vector satisfying it at
+one point satisfies it on a neighborhood. Thus its stalk is exactly the
+lattice $\{v:\nu_x(v)>t\}$. In an apartment, the jumps occur on the
+graphs $t=a_i(x)+n$, for $n\in\mathbb Z$. Crossing one generic graph
+changes the lattice by a one-dimensional $k$-quotient on a component
+of spectral multiplicity one.
+
+For example, take $V=K$ and $\nu_x(1)=a(x)$. Near the jump
+$t=a(x)$ the adjacent lattices are $\varpi\mathcal O\subset\mathcal O$.
+Their varying quotient is $k$ on $\{t<a(x)\}$ and zero on its
+complement, with extension by zero at the boundary. The conormal
+direction of this jump is $dt-da$. The general construction keeps
+track of many such jumps even where their fronts meet.
+
+We recall the sheaf-theoretic language used to keep track of these
+jumps. For a sheaf complex $F$ on a real manifold $N$, its
+\emph{microsupport} $\operatorname{SS}(F)\subset T^*N$ records the
+directions in which local sections fail to propagate. More precisely,
+$(z,\zeta)$ is outside this closed conic set if, uniformly for nearby
+test functions $f$ with differential near $\zeta$, the local cohomology
+\[
+ \bigl(R\Gamma_{\{f\geq f(z)\}}F\bigr)_z
+\]
+vanishes. Conic means invariant under positive scaling in cotangent
+fibers. At a smooth point of the microsupport, a transverse Morse test
+of this kind defines its \emph{microstalk}, a complex of coefficient
+spaces, up to a degree convention. A \emph{microsheaf germ} retains this
+information in a cotangent neighborhood: one inverts maps whose cones
+have no microsupport in that neighborhood. The Kashiwara--Schapira
+stack is obtained by sheafifying these local categories.
+We use these constructions over $k$; see \cite[Chapters~V--VIII]{KS}.
+
+Three properties will be used. Microsupport is unchanged away from the
+zero section by adding or removing a constant sheaf. It is controlled
+under exact triangles by the union of the other two microsupports.
+Finally, a bounded sheaf with finite stalks and subanalytic isotropic
+microsupport is real constructible. Here real constructible means
+locally constant with finite-dimensional stalks on the strata of a
+locally finite subanalytic stratification. Subanalytic sets are locally
+projections of relatively compact sets defined by real analytic
+equalities. Isotropic means that the
+symplectic form vanishes on the smooth strata in question.
+
+The following elementary estimate is what permits us to treat singular
+points, without presupposing that the harmonic map is subanalytic.
+
+\begin{lemma}\label{arith:cone-estimate}
+Suppose a norm family is $L$-Lipschitz for $d_\infty$. Locally choose
+constant lattices $L_+\subset\mathcal P\subset L_-$ with
+$\varpi L_-\subset L_+$, and put $F=\mathcal P/L_+$. Then $F$ is an
+ordinary sheaf of finite-dimensional $k$-spaces, and
+\begin{equation}\label{arith:cone-bound}
+ \operatorname{SS}(F)\subset
+ \{(x,t;\xi,\tau):\tau\geq0,\ |\xi|\leq L\tau\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The quotient embeds in the constant space $W=L_-/L_+$. For each
+$k$-subspace $S\subset W$, let $U_S$ be the locus where
+$S\subset F_{(x,t)}$. Choosing lifts $v_1,\ldots,v_m$ of a basis gives
+\[
+ U_S=\{(x,t):t<h_S(x)\},\qquad h_S(x)=\min_j\nu_x(v_j).
+\]
+For $S=0$ we set $h_0=+\infty$ and $U_0$ equal to the whole
+neighborhood; its coefficient summands below are zero, so it needs no
+Lipschitz estimate. Membership is independent of the lifts because $L_+$ is contained in
+every stalk. The function $h_S$ is $L$-Lipschitz. Extension by zero
+from its strict subgraph has the bound \eqref{arith:cone-bound}: the
+subgraph is invariant under sufficiently small translations in the
+downward cone $s<-L|v|$, and the microsupport cone criterion gives its
+opposite polar. In particular the conormal at a constant boundary
+$t=0$ points in the positive $dt$ direction.
+
+To pass this estimate to $F$, use the augmented complex with terms
+\[
+ C_q=\bigoplus_{S_0\subsetneq\cdots\subsetneq S_q\subseteq W}
+       (k_{U_{S_q},!}\otimes_k S_0),\qquad q\geq0.
+\]
+Its differential is the alternating sum of the face maps. Deleting
+the first subspace uses $S_0\hookrightarrow S_1$; deleting the last
+uses extension by zero for $U_{S_q}\subset U_{S_{q-1}}$. At a stalk,
+this is the augmented bar complex of the diagram of subspaces of that
+stalk, with its inclusion maps. The diagram has the stalk itself as
+terminal object, so this complex resolves $F$. The field $k$ is finite,
+hence there are finitely many subspaces and the complex is bounded.
+Every term satisfies the estimate, which therefore passes to $F$.
+\end{proof}
+
+\begin{remark}\label{arith:ordinary-quotient}
+This is an ordinary quotient between adjacent lattices. It is not
+$\mathcal P\otimes^{\mathbf L}_{\mathcal O}k$: that derived reduction
+can have an additional cohomology group. Finiteness of $k$ is used for
+the finite resolution, but no uniform bound as $k$ varies is needed.
+\end{remark}
+
+\subsection{The local building decomposition}\label{arith:blocks}
+
+We state the precise analytic input. Gromov--Schoen show that, at a
+point where the first-order derivative is nonzero, the entire nearby
+image is contained in a local totally geodesic product
+$F_0\times Q$, where $F_0$ is its derivative flat, the Euclidean
+factor carrying the first-order part of the map. The flat projection
+is smooth harmonic, while the residual projection has order greater
+than one at the point \cite[Lemma~6.2 and Theorem~6.3(ii)]{GS}.
+Order greater than one means that its displacement decays faster than
+linearly under rescaling. Their local gradient estimate then shows
+that its Lipschitz constants on shrinking balls tend to zero
+\cite[Theorem~2.4]{GS}. At a point with zero first-order derivative the
+same assertion applies to the whole map. The apartment-regular locus
+is dense \cite[Theorem~6.4]{GS}.
+
+This theorem concerns metric products. Its consequence for the fixed
+vector space underlying the norms requires the following argument.
+
+\begin{lemma}\label{arith:fixed-blocks}
+Call a norm block active at $(x_0,t_0)$ if its lattice filtration
+jumps at height $t_0$. Near this point, the lattice sheaf splits as a
+direct sum of constant pieces and active norm blocks. Each active block has a smooth flat
+height $a_\beta(x)$. After replacing $t$ by $t-a_\beta(x)$, its norm
+map has Lipschitz constants tending to zero as the base neighborhood
+shrinks. The covectors $da_\beta(x_0)$ are its first-order weight
+functionals, labeled also by their central jump phases.
+\end{lemma}
+
+\begin{proof}
+First suppose the central norm is a lattice vertex, represented by
+$\Lambda$. Nearby norms are weighted filtrations of
+$W=\Lambda/\varpi\Lambda$. Order the distinct weights of a generic direction in $F_0$ to obtain
+a partial flag, a nested sequence of residue subspaces. The opposite
+direction gives the reverse flag. Their intersections give a fixed
+decomposition $W=\bigoplus_\beta W_\beta$, indexed by the distinct
+coordinate weight functionals restricted to $F_0$. Every tangent
+apartment containing $F_0$ respects both flags, hence this
+decomposition. Thus all filtrations in the local product containing
+the map split under it.
+
+Choose compatible lifts
+$\Lambda=\bigoplus_\beta\Lambda_\beta$. They split the norms
+themselves in a $d_\infty$-ball of radius less than $1/2$. Indeed a
+vector's norm is determined by its leading valuation layer and the
+filtration on its nonzero residue. Higher valuation layers cannot
+change that value; different residue summands cannot cancel. It follows
+that the norm of a sum of block components is their minimum.
+
+At a nonvertex, use its periodic chain of lattices. The distinct
+central jump phases have a positive minimum cyclic gap. In a ball of
+radius less than half that gap, different central layers remain
+ordered. Apply the preceding residue argument in each graded piece and
+lift compatibly with the chain. Only the graded piece belonging to
+$t_0$ can jump near the specified height.
+
+These fixed vector-space decompositions realize a local product of
+norm buildings. Its block projections are energy minimizing, since
+energy is the sum of the factor energies and a variation in one factor
+is an allowed local variation. The derivative-flat contribution in
+each block is scalar, giving $a_\beta$. Removing it leaves a projection
+of the residual factor, with bounded metric distortion. The quoted
+gradient estimate proves the final assertion.
+\end{proof}
+
+\subsection{The singular spectral lift}\label{arith:clean-lift}
+
+On the etale locus of $Y\to B$, the spectral covectors are distinct.
+Comparing limits from the dense apartment-regular locus with the
+blocks of Lemma~\ref{arith:fixed-blocks} shows that every block on
+the retained multiplicity-one component has dimension one. Consequently the norm heights define an intrinsic
+labeled phase $\theta$ modulo $\mathbb Z$---the real norm height
+modulo its valuation period one---with
+$d\theta=\operatorname{Re}\lambda$. The etale part of a sufficiently
+small irreducible normal germ is connected: removing a proper complex
+analytic subset does not disconnect it. Thus
+\begin{equation}\label{arith:phase}
+ \theta=\operatorname{Re}H+c\pmod{\mathbb Z}
+\end{equation}
+for one constant $c$. This extends the phase across the singularity.
+Choose a real lift $\Theta=\operatorname{Re}H+c$ in a small height
+interval, and put $t_0=\Theta(y_0)$.
+
+Recall that a contact form $\alpha$ on a real $(2n+1)$-manifold
+satisfies $\alpha\wedge(d\alpha)^n\ne0$ everywhere. A Legendrian
+has dimension $n$ and is tangent to its kernel. The
+\emph{contactification} of $T^*B_{\mathbb R}$ is
+$T^*B_{\mathbb R}\times\mathbb R_t$ with contact form
+$dt-\operatorname{Re}\lambda$. The graph of $\Theta$ over $Y_0$ is
+Legendrian: its tangent spaces lie in the kernel of this contact form
+and have the maximal possible dimension. Equivalently, its positive
+conic lift to $T^*(B_{\mathbb R}\times\mathbb R)$ is
+\begin{equation}\label{arith:legendrian-lift}
+ \Lambda_{Y_0}^+=
+ \{(\pi(y),\Theta(y);-\tau\operatorname{Re}\ell(y),\tau):
+          y\in Y_0,\ \tau>0\}.
+\end{equation}
+The real-part map identifies a complex covector with a real covector
+on $B_{\mathbb R}$, so this notation loses no cotangent information.
+The region $\tau>0$ modulo positive cotangent dilation is exactly
+this contactification: set $\tau=1$ and identify
+$(x,t;\xi,1)$ with $(x,-\xi,t)$. Thus viewing our microsheaf on
+the positive cone is the same as viewing it near the Legendrian
+graph in the contact manifold.
+
+\begin{proposition}\label{arith:clean-germ}
+Under the hypotheses above, the norm filtration supplies a finite
+constructible $k$-microsheaf germ with support exactly
+$\Lambda_{Y_0}^+$. Its microstalk on the smooth locus has dimension one
+in a single degree. There are no additional microsupport directions
+at $y_0$. The construction works in any original rank and local
+projection degree.
+\end{proposition}
+
+\begin{proof}
+First isolate the chosen germ. At $x_0$, a block in
+Lemma~\ref{arith:fixed-blocks} has one limiting covector and one
+limiting phase. These limits may be taken on the same labeled sheets:
+the residual gradient estimate controls their derivatives, and norm
+continuity controls their heights. Continuity of the finite spectral
+cycle identifies the covector limits with its fiber. Embeddedness
+distinguishes its different points, while \eqref{arith:phase} puts
+all sheets of $Y_0$ in the same phase. Hence the block labeled by
+$(y_0,t_0)$ consists exactly of the sheets of this germ. Its rank is
+the degree of the original finite projection of $Y_0$.
+
+For this block, adjacent constant lattices near its central jump give
+the sheaf $F=\mathcal P/L_+$ of Lemma~\ref{arith:cone-estimate}.
+At any base point, apply Lemma~\ref{arith:fixed-blocks} again.
+Subtract a block's flat height. At the central point, on shrinking
+neighborhoods the estimate reads
+\[
+ |\xi+\tau\,da_\beta(x)|\leq L_\epsilon\tau,
+ \qquad L_\epsilon\longrightarrow0.
+\]
+Intersecting these cones leaves only the positive vertical ray in the
+shifted coordinates. In the original coordinates it is
+\[
+ \tau\bigl(dt-da_\beta(x)\bigr),\qquad \tau>0.
+\]
+An inactive height contributes nothing, since the lattice sheaf is
+locally constant there. Taking phase and derivative limits on the
+same sheets, as above, puts every remaining ray on
+\eqref{arith:legendrian-lift}. In particular, at the chosen vertex
+there is just its one covector, not a family of extra conormals.
+
+At every etale labeled front the lattice changes by one copy of $k$,
+so its microstalk is nonzero and one-dimensional. These fronts are
+dense. Closedness of microsupport therefore gives the reverse
+inclusion, proving equality away from the zero section. The finite holomorphic spectral parametrization and its holomorphic
+primitive make the lift subanalytic, and \eqref{arith:primitive}
+makes it Lagrangian. Finite stalks
+and the constructibility criterion recalled above show that $F$ is
+real constructible. Local microlocal propagation along a smooth
+Lagrangian carries the generic rank-one microstalk to its entire
+smooth locus.
+\end{proof}
+
+\subsection{Changing the symplectic coordinates}\label{arith:transport}
+
+For the cubic normal form, retain
+$\Phi^*\lambda_C-\lambda=dG$. The map
+\[
+ (z,t)\longmapsto\bigl(\Phi(z),t+\operatorname{Re}G(z)\bigr)
+\]
+is a local contact transformation: direct differentiation shows that
+it preserves $dt-\operatorname{Re}\lambda$. It takes the spectral
+lift to the cubic at constant height. A further translation makes
+that height zero. The quantized-contact-transformation theorem gives
+an equivalence of the local microlocal categories and transports the
+object of Proposition~\ref{arith:clean-germ}
+\cite[Corollary~7.2.2]{KS}, \cite[Theorem~4.10]{CKNS}.
+
+We specify the normalization when identifying its smooth-locus
+microstalks with a local system. In general their degree and sign
+identifications depend on \emph{Maslov data}, which trivialize the
+degree and orientation twists of the microlocal category. A complex
+symplectic ambient manifold has canonical such data; on a smooth
+complex Lagrangian, a spin structure gives the remaining identification
+with ordinary local systems \cite[Theorem~1.1 and Corollary~1.2]{CKNS}.
+Here a spin structure means a lift of the oriented real tangent bundle
+to its spin double cover. Its obstruction is $w_2$, and its choices,
+when they exist, form a torsor under $H^1(-,\mathbb Z/2)$.
+
+The punctured cubic retracts onto $S^3/\mu_3$ and has
+$H^1(-,\mathbb Z/2)=H^2(-,\mathbb Z/2)=0$. Its integral spin
+structure therefore exists and is unique. Transport this choice;
+the complex symplectic differential $d\Phi$ respects the ambient
+canonical data. A contact kernel on a sufficiently small contractible
+ambient graph can change the identification only by a constant line
+and a common degree shift. It cannot supply an order-three local
+system on the punctured cubic. Thus the normalized coefficient
+character is preserved, up to the automorphism of its fundamental
+group induced by $\Phi$.
+
+\begin{remark}\label{arith:scope}
+The conclusion is a microsheaf germ, with its rank-one $k$-local
+system on the punctured smooth support. Passing from this germ to a
+global conical microlocal category, or extracting a monodromy relation
+from a disk calculation, requires a further comparison. Neither is
+part of Gromov--Schoen's theorem. Also, an arbitrary
+coefficient-dependent spin trivialization can tensor the local system
+by a $k^\times$ character; throughout we fix the integral spin
+normalization before extending coefficients.
+\end{remark}
+
+
+\section{The cubic cone and its three disk contributions}\label{disk:section}
+
+We explain the local calculation which distinguishes the trivial line on
+the punctured cubic cone from its two nontrivial cubic characters.  The
+calculation takes place in real symplectic geometry, and its coefficients
+can have positive characteristic.  The comparison which makes it act on
+the arithmetic microstalk is a separate part of the argument.
+
+Throughout this section, let
+\[
+ C=\{(u^3,u^2v,uv^2,v^3):(u,v)\in\mathbb C^2\}\subset\mathbb C^4,
+ \qquad \Omega=da\wedge dd-3db\wedge dc.
+\]
+We regard \(\mathbb C^4\) as a real symplectic manifold with symplectic
+form \(\operatorname{Re}\Omega\).  Thus \(C\setminus\{0\}\) is a
+real Lagrangian submanifold of dimension four.  Write \(\Lambda\) for
+its intersection with the unit sphere for the norm
+\[
+ |a|^2+3|b|^2+3|c|^2+|d|^2.
+\]
+Radial projection is a deformation retraction of the punctured cone onto
+\(\Lambda\).
+
+\subsection{The algebra in which the calculation takes place}
+
+We recall the terminology needed below.  A \emph{contact form} on a
+\((2n-1)\)-manifold is a one-form \(\alpha\) for which
+\(\alpha\wedge(d\alpha)^{n-1}\) is nowhere zero.  Its kernel is the
+contact distribution.  A submanifold of dimension \(n-1\) tangent to
+this distribution is called \emph{Legendrian}.  The \emph{Reeb vector
+field} is the unique vector field \(R_\alpha\) satisfying
+\[
+ \alpha(R_\alpha)=1,\qquad d\alpha(R_\alpha,-)=0.
+\]
+A Reeb chord of a Legendrian is a segment of a positive-time Reeb
+trajectory whose two endpoints lie on the Legendrian.  Its
+\emph{action} is \(\int_c\alpha\), or equivalently its Reeb time.
+
+The radial primitive of \(\operatorname{Re}\Omega\), restricted to
+the sphere, is a contact form and makes \(\Lambda\) Legendrian.  We
+rescale it so that the simple closed Reeb trajectories have period one.
+The symplectization is the exact symplectic manifold
+\[
+ \bigl(\mathbb R\times S^7,d(e^s\alpha)\bigr).
+\]
+It identifies, after a change of radial coordinate and a constant
+rescaling, with \(\mathbb C^4\setminus\{0\}\).  The cylinder
+\(\mathbb R\times\Lambda\) is Lagrangian, and the primitive
+\(e^s\alpha\) restricts to zero on it.
+
+Fix a basepoint of \(\Lambda\) and a field \(k\).  The based loop
+space \(\Omega\Lambda\) consists of loops starting and ending at that
+point.  One may allow variable-length parametrizations, so that
+concatenation is associative.  Singular chains on this space form a
+differential graded algebra \(C_*(\Omega\Lambda;k)\).  We use
+homological grading, so that the differential lowers degree by one.
+In degree-zero homology this algebra is simply
+\[
+ H_0(C_*(\Omega\Lambda;k))=k[\pi_1(\Lambda)].
+\]
+
+The based-loop Chekanov--Eliashberg algebra
+\(\mathrm{CE}_k(\Lambda)\) is obtained by adjoining generators for
+Reeb chords to these chains.  Its construction, including the version
+on the boundary of a symplectic ball, is recalled in
+\cite{ELDuality}.  We specify the part of that construction that
+we will use.  After making the chords nondegenerate, the differential
+of a chord \(c\) counts holomorphic disks in the symplectization with
+boundary on \(\mathbb R\times\Lambda\).  Such a disk has one positive
+boundary puncture asymptotic to \(c\), and may have negative punctures
+asymptotic to other chords.  The word of negative chords is part of its
+contribution.  The arcs between punctures, closed using fixed paths,
+supply its based-loop coefficients.  The dimension of the moduli space
+determines the dimension of the coefficient chain.
+
+We recall four analytic terms used in this count. The linearization
+of the holomorphic disk equation is a Cauchy--Riemann operator with
+the prescribed boundary and asymptotic conditions. It is Fredholm
+when its range is closed and its kernel and cokernel are finite-dimensional; its index is
+their dimension difference. A disk is regular if this operator is
+surjective, and rigid if its moduli point is isolated after quotienting
+by the prescribed reparametrizations. Its sign is determined by an
+orientation of the determinant line
+$\det(\ker)\otimes\det(\operatorname{coker})^{-1}$.
+
+In particular, a rigid disk with one positive puncture and no negative
+punctures contributes a signed point of the based loop space.  Its
+class in degree-zero homology is the homotopy class of its closed
+boundary path.  This is the only kind of disk which will contribute
+to our calculation.  For a contact sphere one must in general also
+allow disks with negative interior punctures completed by holomorphic
+planes in the ball; these are usually called \emph{anchored disks}.
+We will exclude them by an action estimate.
+
+Orientations of the moduli spaces require a spin structure on
+\(\Lambda\).  A grading requires a lift of its Lagrangian phase.  We
+use the phase and spin conventions induced by the complex Lagrangian
+cone.  The uniqueness statements below ensure that no character of
+order three is hidden in these choices.
+
+\begin{proposition}\label{disk:norm-relation}
+Let \(k\) be a field of characteristic different from two.  Under the
+coefficient homomorphism
+\[
+ k[\pi_1(\Lambda)]\longrightarrow H_0(\mathrm{CE}_k(\Lambda)),
+\]
+the element \(1+r+r^2\) maps to zero, where
+\(\pi_1(\Lambda)=\langle r\mid r^3=1\rangle\).  The calculation
+giving this relation has integral coefficients \(\pm1\), independent
+of \(k\).
+\end{proposition}
+
+The assertion does not give a presentation of the entire algebra.  It
+gives one relation, which acts trivially on the cohomology of every
+module over that algebra.
+
+The proof has three steps.  We identify the Legendrian with a finite
+cover of the Chiang Lagrangian, for which the smallest holomorphic
+disks have been classified.  We keep track of their three boundary
+classes on the cover.  Finally, we perturb a family of shortest Reeb
+chords and show that these three disks compute the differential of
+its minimum generator.
+
+\subsection{The Legendrian covering of the Chiang Lagrangian}
+
+Let \(I\) denote the original complex structure on \(\mathbb C^4\).
+The formula
+\[
+ J(a,b,c,d)=(-\overline d,\overline c,-\overline b,\overline a)
+\]
+defines another complex structure.  If \(g\) is the real part of the
+Hermitian form defining our norm, direct substitution gives
+\[
+ g(Jv,w)=\operatorname{Re}\Omega(v,w),\qquad IJ=-JI.
+\]
+Consequently our real symplectic space is ordinary complex Euclidean
+four-space when equipped with \(J\).  Its Reeb trajectories on the
+sphere are the circles generated by multiplication by \(e^{\theta J}\).
+
+The action of \(SU(2)\) on binary cubics preserves \(I,J,g\).  Its
+orbit through \(e_0=(1,0,0,0)\) is exactly \(\Lambda\).  The
+stabilizer is
+\[
+ H=\left\langle
+ r=\begin{pmatrix}\zeta&0\\0&\zeta^{-1}\end{pmatrix}
+ \right\rangle,\qquad \zeta^3=1.
+\]
+It follows that \(\Lambda=SU(2)/H\), and, since \(SU(2)\) is
+simply connected, \(\pi_1(\Lambda)=H\).
+
+The circle through \(e_0\) is
+\(\cos(\theta)e_0+\sin(\theta)Je_0\).  Its intersection with
+\(\Lambda\) consists of \(\pm e_0,\pm Je_0\).  Indeed, both middle
+coordinates of such a point vanish, and a pure cube with this property
+has either \(u=0\) or \(v=0\).  The Hopf projection therefore gives
+a covering of degree four onto a Lagrangian in \(\mathbb P^3_J\).
+Its stabilizer is the binary dihedral group
+\[
+ \Gamma=\langle r,q\mid r^3=1,\ q^4=1,\ qrq^{-1}=r^{-1}\rangle,
+ \qquad q^2=-\mathrm{Id},
+\]
+and the covering is \(SU(2)/H\to SU(2)/\Gamma\).
+
+To identify this projective Lagrangian, consider the real linear isometry
+\(Q=(1-IJ)/\sqrt2\).  It commutes with \(SU(2)\), satisfies
+\(QJQ^{-1}=I\), and takes \(e_0\) to
+\((e_0-i e_3)/\sqrt2\).  The latter binary cubic has three equally
+spaced roots on a great circle of \(\mathbb P^1\).  Its projective
+\(SU(2)\)-orbit is the \emph{Chiang Lagrangian}, denoted
+\(L_\Delta\); see \cite[\S5.1]{ELChiang}.  Thus our covering is
+\[
+ \Lambda\longrightarrow L_\Delta.
+\]
+Notice that the projectivization here uses \(J\), not \(I\).
+Projectivizing with \(I\) would instead give the complex twisted cubic.
+
+\subsection{The three disks and their labels}
+
+For a disk with boundary on a Lagrangian, its Maslov index is the
+winding number of the squared determinant of the loop of tangent
+Lagrangian planes along its boundary, in a symplectic trivialization
+over the disk.  It is an even integer when the
+Lagrangian is oriented.  Normalize the Fubini--Study form so that a
+projective line has area one.  The Chiang Lagrangian is monotone with
+\[
+ \operatorname{area}(D)=\frac{\mu(D)}8,
+\]
+and its minimal positive Maslov index is two.  In particular, its
+smallest nonconstant disks have area \(1/4\).
+
+\begin{lemma}\label{disk:three-lifts}
+For the standard complex structure on \(\mathbb P^3_J\), exactly
+three Maslov-two disks with boundary on \(L_\Delta\) pass through a
+given point.  After choosing a shortest Reeb chord above that point,
+each disk has a unique lift to a once-punctured disk with boundary on
+\(\mathbb R\times\Lambda\), modulo translation in the
+symplectization.  The three fixed-chord disks are regular and have the
+same integral sign.
+\end{lemma}
+
+\begin{proof}
+The base disk count is \cite[Example~6.1.1 and Lemma~6.1.2]{ELChiang}.
+The disks are simple axial disks, obtained by rotating the equilateral
+triple about an axis through each of its three vertices.  They are
+regular, and their signed count is \(\pm3\).
+
+A lift is a nonzero holomorphic section of the pullback of the Hopf
+line bundle, with boundary in the real rays specified by
+\(\Lambda\).  Its boundary punctures account for the monodromy of
+these rays.  Stokes' theorem gives the angle identity
+\[
+ \sum \text{positive chord actions}
+ -\sum \text{negative chord actions}
+ =\operatorname{area}(D).
+\]
+Here a single chord of action \(1/4\) accounts for all the area.
+The lifting theorem \cite[Theorem~2.9]{BCSW} applies to this finite
+cover of an embedded Lagrangian.  It gives existence and uniqueness
+up to the scalar symmetries preserving \(\Lambda\).  Specifying the
+actual chord removes the finite phase ambiguity; the remaining
+positive real scalar is translation in the symplectization.
+
+There is a useful description of the linearization.  Divide a vertical
+variation by the nonzero lift.  The result is a holomorphic scalar
+with real boundary values and a bounded limit at the puncture.  The
+puncture is removable.  The resulting disk operator has kernel the
+real constants and zero cokernel.  Its kernel is the positive scaling
+direction.  Removing that direction identifies the determinant line
+of the lifted problem with that of the base problem.  This proves
+regularity and the orientation comparison; compare
+\cite[Proposition~2.11 and Lemma~2.13]{BCSW}.
+\end{proof}
+
+We next retain the homotopy classes which are lost by the ordinary
+abelian disk potential of \(L_\Delta\).  Fix one lifted disk boundary
+and lift its path in \(\Lambda\) to a path from \(1\) to \(q\) in
+\(SU(2)\).  The isotropy group \(H\) fixes its asymptotic chord and
+cyclically permutes the three disks.  Since \(rqr^{-1}=qr\), their
+paths in \(SU(2)\) end at
+\[
+ q,\quad qr,\quad qr^2.
+\]
+Close each path by the reverse of the first one.  The lift of that
+reverse path starting at \(qr^i\) is obtained by right multiplication
+by \(r^i\); it ends at \(r^i\).  The three closed paths thus represent
+\[
+ 1,\quad r,\quad r^2\quad\text{in }\pi_1(\Lambda).
+\]
+Depending on the convention for positive punctures, the actual boundary
+paths may be the reversals of these paths.  This inverts all three
+classes and leaves their sum unchanged.  Changing the common closing
+path multiplies the sum by a unit in the group ring, which does not
+affect its vanishing.
+
+One can also see equality of the signs from the order-three isotropy.
+The link has a unique spin structure because
+\(H^1(\Lambda;\mathbb Z/2)=0\).  The isotropy preserves this structure
+and the chord orientation line; a group of odd order has no nontrivial
+action by signs on a real line.  The three disk signs therefore agree.
+This argument also rules out a relative minus sign arising when the
+three boundary classes are closed by the chosen paths.
+
+\subsection{From a family of chords to a single generator}
+
+The shortest chords form a smooth family parametrized by
+\(N=\Lambda\).  This is a \emph{clean}, or Morse--Bott, family: the
+kernel of the linearized chord equation is exactly the tangent space
+of \(N\).  Before perturbing, the moduli space of the disks in
+Lemma~\ref{disk:three-lifts}, with variable asymptotic chord and modulo
+translation, is a smooth three-manifold.  Its evaluation map to \(N\)
+is locally a diffeomorphism, with three points in each fiber.  Thus
+fixing the chord makes the linearized disk problem surjective of
+index zero, after removing the domain automorphisms and translation.
+
+We give the analytic reason this count computes an ordinary
+nondegenerate CE differential.  This step is slightly stronger than
+the statement that the three clean disks are regular.  Perturbing a
+degenerate asymptotic condition can introduce modes with very slow
+decay, so an unqualified application of the implicit-function theorem
+would not suffice.
+
+Choose a Morse function \(F:N\to\mathbb R\) with a unique global
+minimum \(x_0\), and arrange \(F(x_0)=0\).  The map
+\[
+ N\times(0,1/4)\longrightarrow S^7,\qquad
+ (x,t)\longmapsto\operatorname{Fl}_{R_\alpha}^{t}(x)
+\]
+is an embedding.  A small rescaling
+\(\alpha_\epsilon=(1+\epsilon h)\alpha\), supported near the
+interior of its image, can therefore prescribe \(F\) as the
+first-order action function of the chord family: take the integral
+of \(h\) along each swept segment to be \(F(x)\), and extend the
+function in normal directions with a cutoff. Choose \(h\)
+and its first derivatives to vanish on the chord over \(x_0\).
+That chord, denoted \(c_\epsilon\), persists with action \(1/4\),
+and is nondegenerate and of least action for small
+\(\epsilon>0\).  Chords away from this family cannot enter this
+action range under a sufficiently small perturbation.
+
+\begin{lemma}\label{disk:minimum-perturbation}
+For a sufficiently small such perturbation, the rigid disks with
+positive puncture \(c_\epsilon\) and no negative punctures are the
+three deformations of the disks in
+Lemma~\ref{disk:three-lifts}.  Their signs and based-loop classes are
+unchanged.
+\end{lemma}
+
+\begin{proof}
+We describe separately the local deformation and the assertion that
+it accounts for every disk.  On the positive strip-like end write
+the coordinates as \((s,t)\in[S,\infty)\times[0,1]\).  The
+linearized equation has an asymptotic operator whose zero eigenspace
+is the tangent space of the clean chord family.  All its other
+eigenvalues are separated from zero.  Choose \(\delta>0\) smaller
+than the first positive nonzero eigenvalue and use sections for which
+\(e^{\delta s}\) times the section has finite Sobolev norm.  This
+exponential weight excludes motion of the asymptotic point.  The
+fixed-chord operator is invertible on these spaces after taking
+slices for the translation and domain automorphism groups, by the
+fixed-point regularity just established.
+
+We must check what happens to the excluded zero modes.  In local
+contact coordinates \(\alpha=dz-p\,dq\), the return map of the
+rescaled contact form moves the zero section to
+\(p=-\epsilon\,dF+O(\epsilon^2)\).  The linearized equation along
+a chord is written in a frame transported by the Reeb flow.
+Consequently its endpoint boundary condition is pulled back by the
+\emph{inverse} return map.  The two boundary planes in that frame
+are therefore
+\[
+ \mathbb R^3,\qquad
+ \operatorname{graph}
+ \bigl(+\epsilon\operatorname{Hess}_{x_0}F+O(\epsilon^2)\bigr).
+\]
+For a positive end, a decaying linear mode has the form
+\(e^{-\lambda s}e^{-\lambda Jt}v\).  The displayed boundary condition
+gives
+\[
+ \tan\lambda=-\epsilon a+O(\epsilon^2),
+\]
+up to a common positive factor, where \(a>0\) is an eigenvalue of
+\(\operatorname{Hess}_{x_0}F\).  All three eigenvalues splitting
+from zero are thus negative.  None is an allowed decaying mode at
+the positive end.  In particular there is no new decay rate between
+zero and \(\delta\).
+
+Identify the perturbed asymptotic chord and its exponential rate
+with the reference model before comparing operators.  This removes
+the otherwise unbounded error in the radial coordinate.  On the
+fixed weighted spaces the perturbed operator is then a small
+operator-norm perturbation of an invertible operator.  Its inverse
+is uniformly bounded, and the nonlinear implicit-function theorem
+produces a unique disk near each clean disk.  The natural asymptotic
+condition agrees with this weighted condition because, as just
+checked, there are no additional slowly decaying modes.  Continuous
+deformation preserves both its determinant orientation and the
+homotopy class of its boundary path.
+
+To prove exhaustion, take a sequence of disks as \(\epsilon\to0\).
+The action of the positive chord bounds their energy.  A negative
+chord would have at least the action of \(c_\epsilon\), and a
+nonconstant disk has positive energy, so there is no negative
+chord.  A closed Reeb orbit has action close to at least one, so no
+interior puncture with an anchoring plane can occur.  In the
+unperturbed projective projection, a nonconstant sphere has area
+at least one and a nonconstant disk has area at least \(1/4\).
+There is therefore room for only one nonconstant disk component.
+Unpunctured bubbles in the symplectization are constant because
+the cylinder is exact.
+
+The only remaining degeneration could be a long end moving in the
+clean chord family.  The local equation on this end splits into
+the zero modes and their complement.  The latter have the uniform
+spectral gap used above.  Projection to the zero modes gives, after
+rescaling \(s\) by \(\epsilon\), the gradient equation for \(F\).
+With our positive-end convention it is the ascending gradient
+equation.  A trajectory ending at the global minimum must be
+constant.  Equivalently, the split center modes at this point grow
+toward the positive end and are excluded by the asymptotic
+condition.  Their components forced by the complementary modes
+have the same fixed exponential decay.  Thus there is no moving
+asymptotic point or additional slow trajectory in the limit.
+
+Compactness for punctured holomorphic disks now gives, after the
+chosen slices, one of the three fixed-chord clean disks as the
+limit.  The local uniqueness on the weighted spaces accounts for
+every sufficiently nearby disk.  This proves the assertion.
+\end{proof}
+
+The analysis in the last proof is confined to a simple disk at the
+least-action chord.  It uses the ordinary compactness and local
+Fredholm theory entering CE; it does not require a comparison of the
+entire completed treed-disk algebra of \cite{BCSW} with the ordinary
+based-loop algebra.  In particular, no exponential series or
+factorial denominator from the abelianized disk potential enters
+this calculation.
+
+\subsection{The relation and its consequence for monodromy}
+
+\begin{proof}[Proof of Proposition~\ref{disk:norm-relation}]
+The constant Lagrangian phase of the rotated complex Lagrangian cone
+gives the grading of the chord families.  A quarter Hopf rotation
+changes the grading of a real four-plane by two; the CE chord shift
+subtracts one.  Consequently the minimum in the shortest family has
+homological degree one.  More generally the family of action
+\(m/4\), at a Morse critical point of index \(j\), has degree
+\(2m-1+j\).  This agrees with
+\cite[Definition~3.8 and Example~3.10]{BCSW}.
+
+The differential of \(c_\epsilon\) therefore has degree zero.
+The least-action property excludes all words containing negative
+chords, and the preceding energy bound excludes anchors.  It is
+exactly the chain obtained from the three rigid disks in
+Lemma~\ref{disk:minimum-perturbation}.  Their coefficients have one
+common sign and their loop classes are \(1,r,r^2\).  Thus, on
+passing from zero-chains on the loop space to their homotopy
+components, the differential gives
+\[
+ \pm(1+r+r^2).
+\]
+Changing representatives in the loop space changes this expression
+by a boundary of loop chains.  The invariant conclusion is that
+\(1+r+r^2\) maps to zero in \(H_0(\mathrm{CE}_k(\Lambda))\).
+Each of the three rigid disks is simple and regular and contributes
+\(\pm1\).  The same integral count therefore computes the
+relation over every coefficient field under consideration.
+\end{proof}
+
+\begin{corollary}\label{disk:module-monodromy}
+Suppose a module over \(\mathrm{CE}_k(\Lambda)\) has
+one-dimensional cohomology, and let \(T\in k^\times\) be the
+action of \(r\) on that cohomology.  Then
+\[
+ T^3=1,\qquad 1+T+T^2=0.
+\]
+If \(\operatorname{char}k>3\), the scalar \(T\) has order three.
+\end{corollary}
+
+\begin{proof}
+The first identity comes from the group relation in the coefficient
+algebra.  A boundary in a differential graded algebra acts
+nullhomotopically on any module, so
+Proposition~\ref{disk:norm-relation} gives the second identity.
+When \(T=1\) that identity would give \(3=0\), which is
+impossible in the stated characteristic.
+\end{proof}
+
+\begin{remark}\label{disk:scope}
+The corollary does not require replacing a module by a strict
+one-dimensional augmentation: it concerns its cohomology.  To apply
+it to a microsheaf one must identify the based-loop action with the
+parallel transport of its normalized microstalk.  To apply it to the
+arithmetic spectral line one must in addition construct that
+microsheaf and check its normalization.  These are separate
+comparisons, not consequences of the disk count alone.  A line on
+\(C\setminus\{0\}\), without such an extension across the
+singularity, need not satisfy the relation.
+\end{remark}
+
+
+\section{From a singular microsheaf to a monodromy relation}
+\label{comp:section}
+
+The construction from a harmonic map gives a sheaf near the singular
+spectral variety, whereas the disk calculation concerns the link of a
+homogeneous cone. We explain the passage between these two settings.
+The point is to retain the action of paths on microstalks: an abstract
+identification of two algebras would not be sufficient.
+We first extend the germ along radial dilation, then identify the
+algebra acting on its microstalk, and finally compare the orientation
+normalization with the half-canonical line.
+
+Continue the notation of \S\ref{disk:section}: $C\subset W=\mathbb C^4$
+is the cubic cone, $U=C\setminus\{0\}$, and $\Lambda$ is its
+Legendrian link. The real symplectic form is $\operatorname{Re}\Omega$.
+Put
+\[
+ E=a\partial_a+b\partial_b+c\partial_c+d\partial_d,
+ \qquad \lambda=\iota_{E/2}\Omega.
+\]
+Then $d\lambda=\Omega$ and $\lambda|_U=0$. Consequently
+$C\times\{0\}$ is a singular Legendrian subset of the real
+contactification
+\[
+ \bigl(W\times\mathbb R_t,\ dt-\operatorname{Re}\lambda\bigr).
+\]
+Let $k$ be a field of characteristic different from two. We use the
+microsheaves and microstalks defined in \S\ref{arith:sheaf}. A rank-one
+microstalk means one copy of $k$ in a single degree; it makes no
+assertion about the dimensions of ordinary sheaf stalks.
+
+\subsection{Extending a germ along the cone}
+\label{comp:radial-subsection}
+
+The Liouville vector field of $\operatorname{Re}\lambda$ is $E/2$.
+Its flow is radial dilation. On the contactification it lifts to
+\[
+ \varphi_s(z,t)=(e^{s/2}z,e^st).
+\]
+This flow preserves $C\times\{0\}$, including its vertex.
+
+\begin{lemma}\label{comp:radial}
+Let $\mathcal F$ be a microsheaf germ near $(0,0)$ with support
+contained in $C\times\{0\}$. It extends to a microsheaf supported
+on the entire cone in the radial contactification. The extension
+identifies its microstalk local system on a small link with that on
+any larger link.
+\end{lemma}
+
+\begin{proof}
+We use the conicity argument of \cite[Remark~9.23]{NS}. Quantization
+of the contact isotopy $\varphi_s$ transports microsheaves and gives
+a family depending on $s$. The generating contact vector field is
+$E/2+t\partial_t$, and its contact Hamiltonian is
+\[
+ (dt-\operatorname{Re}\lambda)(E/2+t\partial_t)=t.
+\]
+This vanishes on $C\times\{0\}$. The cotangent coordinate in the
+isotopy-parameter direction is the negative of this Hamiltonian,
+so it is zero on the transported support.
+A sheaf with this property is locally constant in that direction.
+Thus the transported object is identified with the original one
+wherever both are defined. This argument concerns conic microsupport,
+and does not require it to be smooth.
+
+Represent $\mathcal F$ on a sufficiently small radial neighborhood
+$B$ of the vertex. Transport it to $\varphi_s(B)$ for $s\geq0$.
+For $s\leq s'$, the preceding argument gives an identification on
+$\varphi_s(B)$ of the two transported objects. These identifications
+are coherent under composition, since they come from quantization of
+the same isotopy. Descent on the increasing cover
+$\{\varphi_s(B)\}_{s\geq0}$ gives the extension.
+
+All comparisons use a finite interval of flow parameters. Equivalently,
+one may work on $B$ with the contracting flow, which stays in $B$.
+In particular, the proof retains the given object near the vertex;
+it does not extend by zero across a boundary sphere. The parameter
+space is contractible, so transport introduces no new monodromy.
+\end{proof}
+
+\subsection{The algebra of the link}
+\label{comp:algebra-subsection}
+
+Fix $x\in\Lambda$. Write
+\[
+ A=CE_*(\Lambda;W;k)
+\]
+for the ordinary based-loop Chekanov--Eliashberg algebra of
+\S\ref{disk:section}. Thus $A$ includes the chains on the based loop
+space and there is a unital homomorphism
+\begin{equation}\label{comp:coefficient-map}
+ k[\pi_1(\Lambda,x)]\longrightarrow H_0(A).
+\end{equation}
+We do not assume this map is injective. The disk calculation is
+precisely what supplies a relation in its kernel.
+We keep the homological grading used there; putting $A^i=A_{-i}$
+gives the cohomological convention used for derived categories.
+
+\begin{proposition}\label{comp:action}
+Let $\mathcal F$ be a microsheaf on the radial contactification
+supported on $C\times\{0\}$. Its microstalk at $x$ carries a
+derived action of $A$. Under this action, the image of a loop in
+\eqref{comp:coefficient-map} acts on microstalk cohomology by
+microlocal transport around that loop, up to replacing every loop by
+its inverse according to opposite-category conventions.
+\end{proposition}
+
+We recall the comparison theorems used in the proof. A
+\emph{stopped wrapped Fukaya category} of $(W,\Lambda)$ is a category
+of exact Lagrangian submanifolds: the Liouville one-form restricts to
+an exact one-form on each such submanifold. The \emph{stop} is the
+Legendrian $\Lambda$ at infinity, which the wrapping used to define
+morphisms is forbidden to cross. Its morphisms
+are Floer complexes; holomorphic polygons supply their compositions
+and higher associativity homotopies. Such a category is called an
+$A_\infty$ category. Near $x\in\Lambda$ there is a small exact
+Lagrangian disk linking the stop; denote its object by $D_x^{\rm Fuk}$.
+Only this object and its endomorphism algebra are needed here.
+A Weinstein manifold is an exact symplectic manifold whose Liouville
+flow is adapted to an exhausting Morse function. In our example the
+flow is radial and the function is the squared norm, with its sole
+critical point at zero.
+A \emph{compact object} of a sheaf category is one for which
+$\operatorname{RHom}$ out of that object commutes with arbitrary
+direct sums, or equivalently here with filtered colimits. This is
+categorical compactness, rather than a condition on ordinary support.
+
+\begin{proof}[Proof of Proposition~\ref{comp:action}]
+The relative core of the stopped pair $(W,\Lambda)$ is $C$: it is
+the union of the ordinary core $\{0\}$ and the inward radial
+trajectories from the stop. The ambient manifold is Weinstein and its
+core is subanalytic. A \emph{stable polarization} is a Lagrangian
+subbundle of the tangent bundle after adding trivial symplectic
+directions. Here a constant real Lagrangian plane in each tangent
+space gives such a choice without adding directions. The comparison
+theorem \cite[Theorem~1.4, Corollary~7.22]{GPS} gives a fully faithful
+functor from the stopped wrapped Fukaya category, with an opposite
+category as appropriate, to compact microsheaves on the relative
+core. It sends $D_x^{\rm Fuk}$ to an object $D_x$ which
+\emph{corepresents the microstalk}: there is an identification
+\[
+ \operatorname{RHom}(D_x,\mathcal F)\simeq \mathcal F_x^{\rm micro}.
+\]
+The surgery comparison \cite[Theorems~1.1--1.2]{AE} identifies the
+endomorphism algebra of $D_x^{\rm Fuk}$ with $A$. Hence the displayed
+complex has the required algebra action. This applies whether or not
+$\mathcal F$ is compact: the compact corepresentative $D_x$ defines
+the same $\operatorname{RHom}$ functor on the entire microsheaf category.
+
+We must still identify the coefficient action. In the AE construction,
+thicken $\Lambda$ to a small cotangent disk bundle and choose a handle
+decomposition with one top handle. The coefficient algebra comes
+from a cotangent fiber in this thickening. In
+\cite[Lemma~4.2]{AE}, the comparison on that algebra satisfies
+$\alpha=\psi\circ\beta$, where $\alpha$ is the usual
+cotangent-fiber-to-based-loop comparison and $\beta$ is the surgery
+map. Thus this is a comparison retaining the specified loop map.
+It is valid for the lens space $\Lambda$; simple connectedness of
+$\Lambda$ is not a hypothesis.
+
+Compatibility with paths whose endpoints vary is given by
+\cite[Theorem~86 and equations~(41)--(42)]{ELDuality}. Those equations
+compare distinct cotangent fibers and identify composition, on
+cohomology, with concatenation of the resulting paths. Under the
+sheaf comparison, short cotangent-fiber continuation is ordinary
+microstalk continuation. This follows from its construction by local
+Morse tests: see \cite[Theorems~3.6, 4.28, 5.36]{GPS}, together with
+the continuation maps of Proposition~5.14 and Corollary~5.30 there.
+The compatibility with the ambient microlocal embedding is
+\cite[Proposition~7.24]{GPS}.
+
+Concretely, subdivide a loop into paths in small charts on the smooth
+support. In each chart a linking disk is a cotangent fiber times a
+fixed normal factor, and its continuation is the local integral
+generator. Both comparisons carry that generator to continuation of
+the microstalk. Composing the paths proves the assertion. This is
+the extra compatibility that would be absent from an abstract
+algebra isomorphism.
+\end{proof}
+
+\begin{remark}\label{comp:coefficients}
+The comparison in Proposition~\ref{comp:action} works over $k$ in
+positive characteristic. This merits explanation: it must not be
+deduced by reducing an unspecified complex equivalence modulo $p$.
+EL use an arbitrary coefficient field and oriented chains in their
+based-loop construction. A potential source of denominators is
+multiple covering of the holomorphic planes used to compactify disk
+moduli spaces. The analytic input \cite[Theorem~1.1 and
+\S2.1]{EkholmSurgery} uses asymptotic markers to remove these
+symmetries; it explicitly produces integer counts. Relative spin
+structures give coherent orientations for the disk counts
+\cite[Appendix~A]{ELDuality}.
+
+The surgery quasi-isomorphism is triangular for an action filtration,
+with diagonal counts $\pm1$; see
+\cite[Theorem~1.3(1)]{EkholmSurgery} and \cite[Remark~3.3]{AE}.
+The proof of \cite[Theorem~1.2]{AE} has the same property after its
+coefficient comparison. These units stay invertible in every field,
+and tensor products of coefficient quasi-isomorphisms remain
+quasi-isomorphisms over a field. Thus the positive-characteristic
+statement is extracted from the oriented chain constructions and their
+proofs; no semisimplicity or division by a group order is used.
+All algebras here are ordinary based-loop algebras. A relation proved
+only in a completed algebra would require a separate comparison.
+\end{remark}
+
+\subsection{The normalization of the coefficient line}
+\label{comp:normalization-subsection}
+
+Recall the grading and orientation data of \S\ref{arith:transport},
+often called \emph{brane data}. The grading fixes the degree of a
+microstalk; the orientation data fix the signs in its continuation
+and in disk counts. A complex symplectic manifold has canonical
+ambient data, and an ordinary spin structure on a smooth complex
+Lagrangian supplies the remaining choices
+\cite[Theorem~1.1 and Corollary~1.2]{CKNS}.
+
+In the present case $U$ retracts onto $S^3/\mu_3$. Hence
+\[
+ H^1(U,\mathbb Z/2)=H^2(U,\mathbb Z/2)=0.
+\]
+The spin structure exists and is unique. Fix this \emph{integral}
+choice and extend coefficients to $k$. This specifies the ordinary
+local system on $U$ associated to a microsheaf with rank-one
+microstalks. We call it the \emph{normalized coefficient line}.
+
+\begin{remark}\label{comp:kspin}
+The terminology ``$k$-spin structure'' in \cite{CKNS} allows more
+choices: its trivializations form a torsor for $H^1(U,k^\times)$.
+An arbitrary such choice could multiply the normalized monodromy by
+a cubic character. We always use the image of the unique ordinary
+spin structure, rather than choose a new coefficient-dependent
+trivialization.
+\end{remark}
+
+This convention is also the one needed for the coherent spectral
+line. Recall the quotient-character modules $M_0,M_1,M_2$ of
+\S\ref{sec:cubic}. By Lemma~\ref{num:half}, one has
+$\omega_U\simeq M_1|_U$, and its square root is $S=M_2|_U$.
+Square roots with their square identifications form a
+torsor for $H^1(U,\mu_2)$, so this root is unique. A \emph{symbol} here
+means the leading coherent line of a filtered quantization of a
+simple microlocal generator. Its transition functions include the
+square root of the canonical Jacobian
+\cite[Theorem~6.1, equation~(6.1), Theorem~9.1]{DS}. Thus, if
+$\ell$ is a normalized complex coefficient line, the corresponding
+coherent line is
+\begin{equation}\label{comp:half-form}
+ S\otimes_{\mathcal O_U}(\ell\otimes_{\mathbb C}\mathcal O_U).
+\end{equation}
+Locally, replacing $\omega_U$ by a relative canonical bundle makes
+no difference after trivializing the canonical bundle of the base.
+
+These data are preserved under the holomorphic symplectic germ
+isomorphism used to put a spectral singularity in cubic form.
+Indeed, an exact change of Liouville primitive lifts it to a real
+contact transformation; quantization of that transformation transports
+microsheaves \cite[Theorem~4.10]{CKNS}. Its differential on the
+contact distribution is complex symplectic and preserves the
+canonical ambient data. The spin structure transports to the unique
+one on $U$. A quantizing kernel is defined along its graph on a
+contractible ambient neighborhood containing the vertex, so its
+rank-one ambiguity is constant there. It cannot introduce a cubic
+character solely on the punctured support.
+
+\subsection{Applying a relation in the algebra}
+\label{comp:consequence-subsection}
+
+Identify $\pi_1(U)=\pi_1(\Lambda)=\mu_3$, and let $r$ be a
+generator. Proposition~\ref{disk:norm-relation} gives
+\begin{equation}\label{comp:norm-boundary}
+ [1+r+r^2]=0\qquad\text{in }H_0(CE_*(\Lambda;W;k)).
+\end{equation}
+Here the three terms are images under the coefficient map
+\eqref{comp:coefficient-map}.
+
+\begin{corollary}\label{comp:monodromy}
+Let $\mathcal F$ be a microsheaf
+germ at the cubic vertex supported on the full cubic lift, with a
+rank-one microstalk. If $T\in k^\times$ is the monodromy of its
+normalized coefficient line around $r$, then
+\[
+ T^3=1,\qquad 1+T+T^2=0.
+\]
+If $\operatorname{char}k>3$, then $T$ has order exactly three.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{comp:radial} extends the germ to the cone, and
+Proposition~\ref{comp:action} identifies the coefficient action with
+microstalk transport. Apply Corollary~\ref{disk:module-monodromy}
+to this module. In particular, the unit of the algebra acts as the
+identity of the microstalk, so the boundary relation gives precisely
+the asserted polynomial in $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{geom:classification} identifies the embedded spectral
+germ at $y$ with the cubic. The arithmetic construction in
+\S\ref{arith:section} supplies a microsheaf germ with full cubic
+support and rank-one microstalk; the preceding normalization discussion
+identifies its coefficient with $L_k$. Hence
+Corollary~\ref{comp:monodromy} shows that $T$ has order three.
+
+For any multiplicative character $\chi:k^\times\to\mathbb C^\times$,
+the element $\chi(T)$ is either a nontrivial cubic root or one. In the
+first case \eqref{comp:half-form} has class $M_0|_U$ or $M_1|_U$;
+in the second it has class $M_2|_U$. Proposition~\ref{num:cubic}
+gives respectively $0$ or $1/3$. A faithful character
+preserves the order of $T$, proving its stated vanishing. Finally,
+if $k=\mathbb F_p$, the existence of an element of order three in
+$k^\times$ implies $3\mid(p-1)$.
+\end{proof}
+
+\begin{remark}
+Applying $\chi$ in this proof is an operation on the rank-one local
+system on $U$. It is not extension of scalars of the singular
+microsheaf from $k$ to $\mathbb C$.
+\end{remark}
+
+
+\appendix
+
+\section{Two-form obstructions for rational triple points}
+\label{app:jets}
+
+This appendix gives the exclusions used in the rational-surface step.
+The issue is that a change to analytic normal-form coordinates also
+changes the ambient symplectic form. We must therefore exclude arbitrary
+closed holomorphic two-forms, with variable coefficients, rather than
+merely constant symplectic forms.
+
+\begin{proposition}\label{app:nonA}
+Among Tyurina's normal forms for rational triple points in
+$\mathbb C^4$, only the $A$ family can be Lagrangian for a holomorphic
+symplectic form defined near the origin.
+\end{proposition}
+
+We first record all the normal forms. We then give a finite linear
+test that excludes twenty-nine truncation patterns, accounting for
+most of the list. Three remaining parameter ranges are excluded by
+weighted calculations. In those calculations even closedness is
+unnecessary, except for the preliminary first-jet test in the even
+$B$ family.
+
+\subsection{The normal forms}\label{app:normal-forms}
+
+Put $S=\mathbb C\{x,y,z,w\}$ and $\mathfrak m=(x,y,z,w)$. For a
+polynomial $f=f(y,w)$ and an integer $n\geq0$, set
+\[
+ J(n,f)=(xz-y^{n+1}f,\;wf-z^2,\;xw-y^{n+1}z).
+\]
+Tyurina's list, in the form reproduced in
+\cite[Proposition~2.3]{ST}, is as follows. Every displayed triple
+generates the defining ideal; its order is the order used below in
+the finite test.
+\begin{align*}
+ A_{k-1,l-1,m-1}:\quad&
+ \bigl(x(y+w^k)-yw^m,\;yz-(y+w^k)w^l,\;xz-w^{l+m}\bigr),
+ &&k\geq l\geq m\geq1;\\
+ C_{m,n}:\quad&J(n,y^2+w^{m-1}),
+ &&m\geq3,\ n\geq0;\\
+ B_{n,2k-1}:\quad&J(n,y^k+yw),
+ &&n\geq0,\ k\geq2;\\
+ F_n:\quad&J(n,y^3+w^3),&&n\geq0.
+\end{align*}
+The remaining equations are
+\begin{align*}
+ B_{n,2k}:\quad&
+ \bigl(x(z+y^k)-y^{n+2}w,\;yw^2-z(z+y^k),\;
+ xw-y^{n+1}z\bigr),\\[-2pt]
+ &\hspace{11cm}n\geq0,\ k\geq2;\\
+ D_n:\quad&
+ \bigl(x(y^2+z)-y^{n+1}w^2,\;w^3-z(y^2+z),\;
+ xw-y^{n+1}z\bigr),\quad n\geq0;\\
+ E_{6,0}:\quad&
+ \bigl(x^2z-(y+w^2)y,\;yw-z^2,\;x^2w-(y+w^2)z\bigr);\\
+ E_{0,7}:\quad&
+ \bigl((x^2+w^3)z-y^2,\;yw-z^2,\;(x^2+w^3)w-yz\bigr);\\
+ E_{7,0}:\quad&
+ \bigl(w^2z-(y+x^2)y,\;yw-z^2,\;w^3-(y+x^2)z\bigr);\\
+ H_{3k-1}:\quad&
+ \bigl((xw+x^k)z-y^2,\;yw-z^2,\;(xw+x^k)w-yz\bigr);\\
+ H_{3k}:\quad&
+ \bigl(xwz-(y+x^k)y,\;yw-z^2,\;xw^2-(y+x^k)z\bigr);\\
+ H_{3k+1}:\quad&
+ \bigl(xw(z+x^k)-y^2,\;yw-(z+x^k)z,\;xw^2-yz\bigr),
+ \qquad k\geq2.
+\end{align*}
+The condition $k\geq2$ applies to all three $H$ families. We use
+$n$ for the first parameter of both $B$ families to avoid confusing
+it with the exponent $k$.
+
+\subsection{A finite linear test}\label{app:jet-test}
+
+Write $(z_1,z_2,z_3,z_4)=(x,y,z,w)$ and
+$\mathrm{vol}=dx\wedge dy\wedge dz\wedge dw$. Suppose
+$I=(f_1,f_2,f_3)$ is one of the preceding prime ideals and
+\[
+ \Omega=\sum_{i<j}a_{ij}(z)\,dz_i\wedge dz_j
+\]
+is closed and vanishes on the smooth locus of $\operatorname{Spec}S/I$.
+At such a smooth point the covectors $df_1,df_2$ are conormal; hence
+the coefficient of $\Omega\wedge df_1\wedge df_2$ vanishes there.
+Since $I$ is radical, that coefficient belongs to $I$. We only need
+this necessary condition, not a converse involving this chosen pair
+of equations.
+
+Let $D=1$ or $2$, set $N=D+2$, and let $\Omega_{\leq D}$ retain
+the coefficient terms of ordinary degree at most $D$. All three
+equations have order two. Consequently
+\begin{equation}\label{app:finite-conditions}
+ d\Omega_{\leq D}=0,\qquad
+ \Omega_{\leq D}\wedge df_1\wedge df_2
+       \in (I+\mathfrak m^{N+1})\,\mathrm{vol}.
+\end{equation}
+Indeed, omitted coefficients of the two-form contribute only in
+degree at least $D+3$ to the second expression. In the first expression
+we take the entire derivative of the polynomial two-form, whose
+coefficient degree is at most $D-1$; higher terms of $\Omega$ cannot
+cancel it.
+
+Here is a complete linear-algebra procedure for
+\eqref{app:finite-conditions}. It avoids any choices of representatives
+in a quotient ring. Let $P_e$ be the space of polynomials of ordinary
+degree at most $e$ in four variables, with its monomial basis, and let
+$\operatorname{tr}_N$ discard terms of degree greater than $N$.
+Write
+\[
+ \Omega_D=\sum_{i<j}\sum_{|\alpha|\leq D}
+       u_{ij,\alpha}z^\alpha dz_i\wedge dz_j,
+ \qquad b_s=\sum_{|\alpha|\leq D}v_{s,\alpha}z^\alpha.
+\]
+Take as the matrix equations all coefficients of
+\begin{equation}\label{app:full-matrix}
+ d\Omega_D=0,\qquad
+ \operatorname{tr}_N\left(
+ \frac{\Omega_D\wedge df_1\wedge df_2}{\mathrm{vol}}
+                -\sum_{s=1}^3 b_sf_s\right)=0.
+\end{equation}
+Degree-$D$ multipliers suffice because $\operatorname{ord}(f_s)=2$.
+The matrix has rational entries. With zero rows retained, its sizes
+are $39\times45$ for $D=1$ and $90\times135$ for $D=2$.
+
+One can construct it using only differentiation and multiplication of
+polynomials. For each $i<j<k$, the coefficient of
+$dz_i\wedge dz_j\wedge dz_k$ in the first equation is
+\[
+ \partial_i a_{jk}-\partial_j a_{ik}+\partial_k a_{ij}.
+\]
+For the second equation put
+$h_{ij}=(\partial_i f_1)(\partial_j f_2)
+       -(\partial_j f_1)(\partial_i f_2)$. Its polynomial before
+subtracting the ideal multipliers is
+\begin{equation}\label{app:scalar-wedge}
+ a_{12}h_{34}-a_{13}h_{24}+a_{14}h_{23}
+       +a_{23}h_{14}-a_{24}h_{13}+a_{34}h_{12}.
+\end{equation}
+For example, the variable multiplying $x\,dy\wedge dz$ contributes
+$x h_{14}$ to this polynomial and $1$ to the constant coefficient of
+$dx\wedge dy\wedge dz$ in the closedness equations. These formulas
+specify all matrix entries and their signs.
+
+For reproducibility, the following is pseudocode for the entire test.
+All arithmetic, including row reduction, is exact over $\mathbb Q$.
+The monomials can be ordered first by degree and then lexicographically.
+\begin{quote}\small
+\begin{enumerate}
+\item Input the ordered triple $(f_1,f_2,f_3)$ and $D$; put $N=D+2$.
+  List all monomials of degree at most $D$ and the six pairs
+  \[ (12,13,14,23,24,34). \]
+\item For each pair $ij$ and monomial $m$, form the column consisting
+  of the coefficients of
+  $\operatorname{tr}_N(m\,dz_i\wedge dz_j\wedge df_1\wedge df_2)
+  /\mathrm{vol}$ and $d(m\,dz_i\wedge dz_j)$.
+\item For each $s=1,2,3$ and monomial $m$ of degree at most $D$,
+  append the column
+  \[ (-\operatorname{tr}_N(mf_s),0). \]
+\item Compute a rational basis of the kernel of the resulting full
+  matrix by Gaussian elimination.
+\item Project each kernel vector onto the six coordinates
+  $u_{ij,0}$. Discard zero vectors and extract a basis of their span,
+  denoted $W_D\subset\mathbb Q^6$.
+\item For every pair $a,b$ of this basis, compute
+\[
+ a_1b_6+b_1a_6-a_2b_5-b_2a_5+a_3b_4+b_3a_4.
+\]
+  If all these numbers vanish, return ``excluded.''
+\end{enumerate}
+\end{quote}
+This is a test on the whole projected subspace, not just on its
+individual basis vectors. The reason is the Pfaffian identity
+\begin{equation}\label{app:pfaffian}
+ q(a)=a_1a_6-a_2a_5+a_3a_4,
+ \qquad \Omega(0)^2=2q(a)\,\mathrm{vol},
+\end{equation}
+in the coordinate order $(xy,xz,xw,yz,yw,zw)$. Step~6 says exactly
+that $q$ vanishes identically on $W_D\otimes_{\mathbb Q}\mathbb C$.
+
+For completeness, the kernel operation in Step~4 has the following
+elementary implementation. Starting with the first column, find the
+first nonzero entry among the unused rows, interchange it with the
+next pivot row, divide that row by the pivot, and eliminate the
+column in every other row. If there is no such entry, move to the
+next column. After the last column, each nonpivot column $j$ gives
+one kernel vector: set its $j$th coordinate to $1$, its other
+nonpivot coordinates to $0$, and its coordinate in pivot column $p$
+to minus the entry in column $j$ of the row with pivot $p$. All
+pivot columns must be processed. This full-matrix procedure includes
+the ideal multipliers and the nonconstant coefficients as variables;
+it does not drop them before imposing closedness.
+
+\subsection{The twenty-nine truncations}\label{app:jet-table}
+
+To give the outputs compactly, write
+\[
+ e_1=dx\wedge dy,\ e_2=dx\wedge dz,\ e_3=dx\wedge dw,
+ \quad e_4=dy\wedge dz,\ e_5=dy\wedge dw,\ e_6=dz\wedge dw,
+\]
+and set
+\[
+ U_1=\langle e_2\rangle,\quad
+ U_2=\langle e_2,e_3\rangle,\quad
+ U_3=\langle e_1,e_2,e_3\rangle,\quad
+ V_1=\langle e_4\rangle,\quad V_2=\langle e_4,e_5\rangle.
+\]
+Angle brackets here denote complex linear span. Table~\ref{app:outputs}
+lists the projected constant subspaces computed by
+\eqref{app:full-matrix}. Every displayed space has identically zero
+Pfaffian.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rllcl}
+\hline
+No.&Family&Representative parameters&$D$&$W_D\otimes\mathbb C$\\
+\hline
+1 &$C_{m,n}$&$(m,n)=(3,1)$&1&$U_2$\\
+2 &$C_{m,n}$&$(3,2)$&1&$U_2$\\
+3 &$C_{m,n}$&$(4,1)$&1&$U_2$\\
+4 &$C_{m,n}$&$(4,2)$&1&$U_2$\\
+5 &$B_{n,2k-1}$&$(n,k)=(1,2)$&1&$U_2$\\
+6 &$B_{n,2k-1}$&$(2,2)$&1&$U_2$\\
+7 &$B_{n,2k-1}$&$(1,3)$&1&$U_3$\\
+8 &$B_{n,2k-1}$&$(2,3)$&1&$U_3$\\
+9 &$F_n$&$n=0$&2&$U_1$\\
+10&$F_n$&$n=1$&2&$U_2$\\
+11&$F_n$&$n=2$&2&$U_2$\\
+12&$F_n$&$n=3$&2&$U_2$\\
+13&$B_{n,2k}$&$(n,k)=(1,2)$&1&$U_3$\\
+14&$B_{n,2k}$&$(1,3)$&1&$U_3$\\
+15&$B_{n,2k}$&$(2,2)$&1&$U_3$\\
+16&$B_{n,2k}$&$(2,3)$&1&$U_3$\\
+17&$D_n$&$n=0$&2&$U_1$\\
+18&$D_n$&$n=1$&2&$U_2$\\
+19&$D_n$&$n=2$&2&$U_3$\\
+20&$D_n$&$n=3$&2&$U_3$\\
+21&$E_{6,0}$&---&1&$V_1$\\
+22&$E_{0,7}$&---&1&$V_1$\\
+23&$E_{7,0}$&---&1&$V_2$\\
+24&$H_{3k-1}$&$k=2$&1&$V_1$\\
+25&$H_{3k-1}$&$k=3$&1&$V_1$\\
+26&$H_{3k}$&$k=2$&1&$V_1$\\
+27&$H_{3k}$&$k=3$&1&$V_1$\\
+28&$H_{3k+1}$&$k=2$&1&$V_1$\\
+29&$H_{3k+1}$&$k=3$&1&$V_1$\\
+\hline
+\end{tabular}
+\caption{All finite obstruction patterns. The parameter thresholds
+are explained in the text.}\label{app:outputs}
+\end{table}
+
+We explain why this finite list treats infinite families. When $D=1$
+only the equations modulo $\mathfrak m^4$ matter, and when $D=2$
+only their images modulo $\mathfrak m^5$ matter. In the $C$ rows,
+$m=4$ represents every $m\geq4$, and $n=2$ every $n\geq2$.
+In both sets of $B$ rows, $k=3$ represents every $k\geq3$, and
+$n=2$ every $n\geq2$. In the $F,D$ rows, $n=3$ represents every
+$n\geq3$. In each $H$ family, $k=3$ represents every $k\geq3$.
+These statements follow by inspecting the total degrees of the
+parameter-dependent monomials. For example $y^{n+1}z$ in $D_n$
+has degree $n+2$, hence disappears modulo $\mathfrak m^5$ exactly
+when $n\geq3$; the other parameter-dependent term disappears earlier.
+Similarly the $x^k$ terms in the $H$ equations have degree at least
+$k+1$ and disappear modulo $\mathfrak m^4$ for $k\geq3$.
+
+Thus the table excludes every non-$A$ member except
+$C_{m,0}$ and $B_{0,2k-1},B_{0,2k}$. It excludes $D_0$ at
+\emph{second} order. Two useful checks on the calculation are
+\[
+ W_1(B_{0,4})=
+ \langle e_1,e_2,-\tfrac23e_3+e_4\rangle,
+ \qquad
+ W_1(D_0)=\langle e_2,-\tfrac32e_3+e_4,e_6\rangle.
+\]
+Both contain nondegenerate constant values; neither is a first-order
+exclusion. For the cubic equations
+$(xz-y^2,yw-z^2,xw-yz)$, the same test gives
+$W_1=\langle e_3-3e_4\rangle$, retaining its symplectic form.
+
+\subsection{A common weighted calculation}\label{app:weighted-common}
+
+It remains to exclude the three parameter ranges just mentioned.
+For a surface defined by weighted homogeneous equations, each weighted
+component of a holomorphic form vanishing on the surface also vanishes
+there. To see this, pull back by the weighted dilation and compare
+powers of its parameter. All weights below are positive, so each
+component is a polynomial form. We may therefore isolate the component
+containing a specified constant coefficient.
+
+The first two ranges have the common presentation
+\begin{equation}\label{app:common-equations}
+ xz=yf(y,w),\qquad z^2=wf(y,w),\qquad xw=yz.
+\end{equation}
+In its function field, use $x=yz/w$ and differentiate $z^2=wf$.
+The functions $y,w$ are algebraically independent, and adjoining $z$
+gives the quadratic equation $z^2=wf(y,w)$.
+The following table expresses each coordinate two-form as a multiple
+of $dy\wedge dw$, after multiplying its coefficient by $2zw$:
+\begin{equation}\label{app:restriction-table}
+\begin{array}{c|l}
+ dx\wedge dy&y(f-wf_w)\\
+ dx\wedge dz&z(f+wf_w+yf_y)\\
+ dx\wedge dw&w(2f+yf_y)\\
+ dy\wedge dz&w(f+wf_w)\\
+ dy\wedge dw&2zw\\
+ dz\wedge dw&w^2f_y.
+\end{array}
+\end{equation}
+For example $2z\,dz=wf_y\,dy+(f+wf_w)\,dw$ gives the last
+three entries, and differentiating $x=yz/w$ gives the first three.
+Calculations in this function field test vanishing on the dense smooth
+locus, which is all that is required.
+
+There is also a useful constant-coefficient observation. In both
+families below, the nonzero points of the $x$-axis are smooth and
+their tangent plane is spanned by $\partial_x,\partial_y$. Indeed,
+for $x\ne0$ the equation $w=y^2f(y,w)/x^2$ solves for $w$, and
+then $z=yf/x$; their first $y$-derivatives vanish on the axis.
+Consequently a form vanishing on the surface has
+\begin{equation}\label{app:axis-coefficient}
+ a_{xy}(0)=0.
+\end{equation}
+
+\subsection{The range $C_{m,0}$}\label{app:weighted-C}
+
+Here $f=y^2+w^{m-1}$ and the weights of $(x,y,z,w)$ are
+$(2m-3,m-1,m,2)$, with $m\geq3$. The weight-$m+1$ part can
+only be a constant multiple of $dy\wedge dw$. Its restriction is
+nonzero, so $a_{yw}(0)=0$. By \eqref{app:axis-coefficient} and
+the Pfaffian, nondegeneracy could now only come from the pair
+\[
+ A\,dx\wedge dw+B\,dy\wedge dz.
+\]
+Both terms have weight $2m-1$.
+
+For $m>3$, the other terms of this weight are exactly
+$Cw^{(m-2)/2}dy\wedge dw$ when $m$ is even, or
+$Dw^{(m-3)/2}dz\wedge dw$ when $m$ is odd. There are no others:
+the required coefficient weights are smaller than the weights of
+$x,y,z$, and the remaining coordinate two-forms already have too
+large a weight. By \eqref{app:restriction-table}, vanishing becomes
+\begin{equation}\label{app:C-identity}
+ (4A+B)y^2+(2A+mB)w^{m-1}
+ +2Cz w^{(m-2)/2}+2Dyw^{(m-1)/2}=0,
+\end{equation}
+with only the term of the appropriate parity present. If $m$ is even,
+$1,z$ are independent over $\mathbb C(y,w)$: the valuation of
+$w(y^2+w^{m-1})$ along $w=0$ is one, so it is not a square.
+Thus $C=0$. If $m$ is odd, the three monomials in $y,w$ are
+distinct, so $D=0$. The remaining equations
+$4A+B=2A+mB=0$ give $A=B=0$.
+
+For $m=3$ the weight-five component is instead
+\[
+ A\,dx\wedge dw+B\,dy\wedge dz
+       +C\,dx\wedge dy+D\,dz\wedge dw.
+\]
+Its restriction, multiplied by $2zw$, is
+\[
+ Cy^3+(4A+B)y^2w+(-C+2D)yw^2+(2A+3B)w^3.
+\]
+The four independent monomials force $C=D=A=B=0$. This excludes
+every $C_{m,0}$.
+
+\subsection{The range $B_{0,2k-1}$}\label{app:weighted-Bodd}
+
+Now $f=y^k+yw$ and the weights are $(3,2,2k-1,2k-2)$, with
+$k\geq2$. Suppose first $k\geq3$. The weight-$2k$ component has
+the form
+\[
+ C\,dy\wedge dw+P(x,y)\,dx\wedge dy,
+ \qquad \operatorname{wt}P=2k-5.
+\]
+Use the rational chart with independent coordinates $x,y$:
+\begin{equation}\label{app:Bodd-chart}
+ \Delta=x^2-y^3,\qquad
+ w=\frac{y^{k+2}}{\Delta},\qquad
+ z=\frac{xy^{k+1}}{\Delta}.
+\end{equation}
+Its restriction vanishes only if
+$P\Delta^2+2Cxy^{k+2}=0$. As $\Delta$ is relatively prime to
+$xy$, this forces $C=P=0$. In particular $a_{yw}(0)=0$.
+Together with \eqref{app:axis-coefficient}, nondegeneracy again
+requires the constant pair $A\,dx\wedge dw+B\,dy\wedge dz$.
+
+Its weight-$2k+1$ component is exactly
+\[
+ A\,dx\wedge dw+B\,dy\wedge dz
+       +P(x,y)\,dx\wedge dy,
+ \qquad \operatorname{wt}P=2k-4.
+\]
+Differentiating \eqref{app:Bodd-chart}, and clearing the denominator,
+gives
+\[
+ y^{k+1}\bigl(((k+2)A+B)x^2+((1-k)A+B)y^3\bigr)
+       +P\Delta^2=0.
+\]
+Relative primeness implies that $\Delta^2$ divides the expression
+in parentheses. That expression has weight six, whereas $\Delta^2$
+has weight twelve, so it is zero. Its two coefficients give
+$(2k+1)A=0$ and then $B=0$.
+
+For $k=2$, weight four first excludes the constant coefficient of
+$dy\wedge dw$. The weight-five component is
+$A\,dx\wedge dw+B\,dy\wedge dz+C\,dx\wedge dy+D\,dz\wedge dw$.
+The table \eqref{app:restriction-table} gives
+\[
+ Cy^3+(4A+B)y^2w+(3A+2B+2D)yw^2+Dw^3=0.
+\]
+Thus $C=D=0$, $4A+B=3A+2B=0$, and $A=B=0$. The odd $B$
+range is excluded.
+
+\subsection{The range $B_{0,2k}$}\label{app:weighted-Beven}
+
+Its equations are
+\[
+ x(z+y^k)-y^2w=0,\qquad yw^2-z(z+y^k)=0,\qquad xw-yz=0,
+\]
+with weights $(3,2,2k,2k-1)$ and $k\geq2$. The first-order
+procedure above, for $k=2$ and for the common truncation $k\geq3$,
+gives
+\begin{equation}\label{app:Beven-first-jet}
+ \Omega(0)\in\langle e_1,e_2,-\tfrac23e_3+e_4\rangle.
+\end{equation}
+It does not exclude the surface. Instead it says that a nonzero
+Pfaffian would require nonzero coefficients of $e_3$ and $e_4$.
+Both have weight $2k+2$. The component of that weight must be
+\[
+ A\,dx\wedge dw+B\,dy\wedge dz
+       +P(x,y)\,dx\wedge dy,
+ \qquad \operatorname{wt}P=2k-3.
+\]
+For the other coordinate two-forms the required coefficient weights
+are negative or one, and no coordinate has weight one. The displayed
+$P$ only involves $x,y$ because its weight is less than the weights
+of $z,w$. When $k=2$, $P=0$.
+
+On a dense chart, the equations give
+\[
+ \Delta=y^3-x^2,\qquad
+ w=\frac{xy^{k+1}}{\Delta},\qquad
+ z=\frac{x^2y^k}{\Delta}.
+\]
+The restriction of the component above, multiplied by $\Delta^2$,
+has coefficient
+\[
+ xy^k\bigl([A(k-2)-2B]y^3-A(k+1)x^2\bigr)+P\Delta^2
+\]
+in front of $dx\wedge dy$. Vanishing and relative primeness of
+$\Delta$ and $xy$ imply that $\Delta^2$ divides the parenthesized
+polynomial. Its weight is six, compared with twelve for $\Delta^2$,
+so both coefficients vanish. Thus
+$A(k+1)=0$ and $A(k-2)-2B=0$, giving $A=B=0$. This removes
+the only nondegenerate possibility in \eqref{app:Beven-first-jet}.
+
+The finite table and the three weighted arguments exhaust all
+non-$A$ forms and prove Proposition~\ref{app:nonA}. They concern
+arbitrary analytic symplectic forms in the normal-form coordinates;
+no equivariance hypothesis on that form was imposed.
+
+
+\begin{thebibliography}{CKNS}
+
+\bibitem[AE]{AE}
+J.~Asplund and T.~Ekholm,
+\emph{Chekanov--Eliashberg dg-algebras for singular Legendrians},
+\href{https://arxiv.org/abs/2102.04858}{arXiv:2102.04858}, version 2.
+
+\bibitem[BCSW]{BCSW}
+K.~Blakey, S.~Chanda, Y.~Sun, and C.~T.~Woodward,
+\emph{Augmentation varieties and disk potentials II},
+\href{https://arxiv.org/abs/2401.13021}{arXiv:2401.13021}, version 3.
+The theorem numbers cited here refer to this version.
+
+\bibitem[CKNS]{CKNS}
+L.~C\^ot\'e, C.~Kuo, D.~Nadler, and V.~Shende,
+\emph{Perverse microsheaves},
+\href{https://arxiv.org/abs/2209.12998}{arXiv:2209.12998}, version 3.
+
+\bibitem[DS]{DS}
+A.~D'Agnolo and P.~Schapira,
+\emph{Quantization of complex Lagrangian submanifolds},
+\href{https://arxiv.org/abs/math/0506064}{arXiv:math/0506064}.
+
+\bibitem[Ekh]{EkholmSurgery}
+T.~Ekholm,
+\emph{Holomorphic curves for Legendrian surgery},
+\href{https://arxiv.org/abs/1906.07228}{arXiv:1906.07228}.
+
+\bibitem[EL1]{ELChiang}
+J.~D.~Evans and Y.~Lekili,
+\emph{Floer cohomology of the Chiang Lagrangian},
+\href{https://homepages.math.uic.edu/~lekili/chiang.pdf}{author's manuscript}.
+
+\bibitem[EL2]{ELDuality}
+T.~Ekholm and Y.~Lekili,
+\emph{Duality between Lagrangian and Legendrian invariants},
+\href{https://arxiv.org/abs/1701.01284}{arXiv:1701.01284}.
+
+\bibitem[EV]{EV}
+H.~Esnault and E.~Viehweg,
+\emph{Lectures on Vanishing Theorems}, DMV Seminar 20, Birkh\"auser, 1992.
+\href{https://page.mi.fu-berlin.de/esnault/books/esvibuch.pdf}{Author's PDF}.
+
+\bibitem[GPS]{GPS}
+S.~Ganatra, J.~Pardon, and V.~Shende,
+\emph{Microlocal Morse theory of wrapped Fukaya categories},
+\href{https://johnpardon.com/manuscripts/15_wrappedconstructible.pdf}{author's manuscript}.
+
+\bibitem[GS]{GS}
+M.~Gromov and R.~Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity for
+lattices in groups of rank one}, Publ. Math. IH\'ES \textbf{76} (1992),
+165--246.
+\href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf}{Author's PDF}.
+
+\bibitem[KS]{KS}
+M.~Kashiwara and P.~Schapira,
+\emph{Sheaves on Manifolds}, Grundlehren der mathematischen
+Wissenschaften 292, Springer, 1990.
+
+\bibitem[KSSW]{KSSW}
+K.~Kurano, E.~Sato, A.~K.~Singh, and K.-i.~Watanabe,
+\emph{Multigraded rings, diagonal subalgebras, and rational singularities},
+\href{https://arxiv.org/abs/0901.0687}{arXiv:0901.0687}.
+
+\bibitem[N\'em]{Nem}
+A.~N\'emethi,
+\emph{Line bundles associated with normal surface singularities},
+\href{https://arxiv.org/abs/math/0310084}{arXiv:math/0310084}.
+
+\bibitem[NS]{NS}
+D.~Nadler and V.~Shende,
+\emph{Sheaf quantization in Weinstein symplectic manifolds},
+\href{https://arxiv.org/abs/2007.10154}{arXiv:2007.10154}, version 4.
+
+\bibitem[ST]{ST}
+K.~Shibata and N.~D.~Tam,
+\emph{Characterization of 2-dimensional normal Mather--Jacobian log
+canonical singularities}, Tohoku Math. J. \textbf{71} (2019), 123--136.
+\href{https://www.jstage.jst.go.jp/article/tmj/71/1/71_1552100445/_pdf/-char/ja}{Journal PDF}.
+
+\bibitem[Stacks]{StacksDuality}
+The Stacks Project Authors,
+\emph{Resolution of surfaces}, proof of Lemma 54.8.8,
+\href{https://stacks.math.columbia.edu/tag/0B4S}{Tag 0B4S}.
+
+\bibitem[Wahl]{Wahl}
+J.~M.~Wahl,
+\emph{A characterization of quasi-homogeneous Gorenstein surface
+singularities}, Compositio Math. \textbf{55} (1985), 269--288.
+\href{https://www.numdam.org/item/CM_1985__55_3_269_0.pdf}{Journal PDF}.
+
+\end{thebibliography}
+\end{document}

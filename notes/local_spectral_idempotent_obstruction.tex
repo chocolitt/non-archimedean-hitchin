@@ -1,0 +1,356 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Jac}{\operatorname{Jac}}
+
+\title{Local spectral degrees and ambient lattice idempotents}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+Choosing an idempotent of a particular lattice sheaf can evade
+the additive-transform obstruction of \cite{Cycle}: it is an
+operation on an object equipped with an endomorphism, not an
+additive transform of the scalar-coefficient sheaf category.
+However, an individual spectral sheet need not define such an
+ambient idempotent, even after ramified pullback makes the sheet
+single-valued.  We compute the obstruction for every smooth
+spectral germ, using the actual local comparison theorem of
+\cite{Comparison}.  Henselian lifting works for the idempotents
+which are present in the residue endomorphism algebra; it cannot
+create the missing rank-one projector at a ramified point.
+These statements concern direct summands of the given lattice
+sheaf and its ordinary pullbacks.  They do not exclude every
+operation on a contact-transformed or enlarged object, and do
+not refute numerical ramification parity.
+
+Let $O$ be the valuation ring of a finite extension $K/\Q_2$,
+with uniformizer $\pi_0$ and residue field $k$.
+Normalize the time period so that the strict lattices satisfy
+\[
+ \cP_{(x,t+1)}=\pi_0\cP_{(x,t)}.
+\]
+We assume that $\cP$ is the actual harmonic lattice sheaf and
+that its full spectral surface is reduced, smooth, finite over
+the base, and embedded in its cotangent bundle.
+
+\section{The residue algebra records points, not generic sheets}
+
+Fix a base point $x_0$.  Write the spectral fiber as a set
+\[
+ \{q_1,\ldots,q_N\},
+\]
+and let $e_i$ be the local degree of the spectral germ at $q_i$.
+Thus $\sum_i e_i=r$; a ramified point can have $e_i>1$ even
+though the spectral surface is smooth there.
+The primitive phases at these points may coincide modulo the
+time period.
+
+On a sufficiently small contractible base neighborhood, the
+rational local system is spatially trivial and has scalar
+time deck operator $\pi_0$.
+Every ordinary endomorphism of $\cP$ therefore rationalizes
+to one constant matrix in $M_r(K)$.
+Since the stalks of $\cP$ are torsion-free, this rationalization
+is injective on endomorphisms.  Let $\mathcal A$ denote the
+ring of such endomorphism germs over neighborhoods
+$U\times S^1$ of $\{x_0\}\times S^1$.
+
+Choose a time level in a gap between the distinct central
+phases.  Its lattice $L$ is constant after shrinking $U$,
+and all lattices during one full period lie between
+$\pi_0 L$ and $L$.  Hence
+\begin{equation}\label{eq:order}
+ \pi_0\End_O(L)\subset\mathcal A\subset\End_O(L).
+\end{equation}
+The left inclusion follows directly: a matrix in
+$\pi_0\End_O(L)$ sends every intermediate lattice into
+$\pi_0 L$, which is contained in every such lattice.
+The germ ring is consequently the inverse image of a
+finite-dimensional $k$-subalgebra of $\End_k(L/\pi_0 L)$.
+It is complete, and it is already the endomorphism ring
+on one sufficiently small neighborhood.  For the latter
+assertion, the increasing algebras obtained by shrinking
+$U$ stabilize inside the finite-dimensional vector space
+$\End_k(L/\pi_0L)$.
+
+\begin{theorem}\label{thm:order}
+There is a surjective ring map
+\begin{equation}\label{eq:semisimple}
+ \mathcal A\longrightarrow k^N
+\end{equation}
+whose components are the degree-zero microlocal actions
+at the spectral points over $x_0$.
+Its kernel $J$ is the Jacobson radical of $\mathcal A$.
+If there are $s$ distinct central phases, then
+\[
+ J^s\subset\pi_0\End_O(L),\qquad
+ J^{sn}\subset\pi_0^n\End_O(L)\quad(n\ge1).
+\]
+Every ambient idempotent has rational rank
+\begin{equation}\label{eq:ranks}
+ \sum_{i\in I}e_i
+ \quad\text{for some }I\subset\{1,\ldots,N\}.
+\end{equation}
+Every subset $I$ occurs.  In particular the primitive
+ambient summands have ranks $e_1,\ldots,e_N$.
+\end{theorem}
+
+\begin{proof}
+At a central phase $\theta$, let $L_-$ and $L_+$ be the
+constant lattices just before and just after the corresponding
+cluster.  The residue
+\[
+ F_\theta=\cP/(L_+)_U
+       \subset (L_-/L_+)_U
+\]
+on its time window has zero stalk at $(x_0,\theta)$.
+By the vanishing-stalk comparison in \cite{Comparison},
+its endomorphism germ algebra is
+\begin{equation}\label{eq:residue-end}
+ \End(F_\theta)=\prod_{q_i\text{ in this phase}} k.
+\end{equation}
+Here endomorphisms restrict injectively to the constant
+bottom value $L_-/L_+$: downward continuation recovers
+the same linear map at every stalk.
+Under the actual Milnor comparison, the factor belonging
+to $q_i$ acts by scalar multiplication on a bottom
+vector space of dimension $e_i$.
+
+Every element of $\mathcal A$ preserves the fixed central
+lattice chain and induces the indicated endomorphisms of
+all $F_\theta$.  This gives \eqref{eq:semisimple}.
+The comparison theorem simultaneously decomposes the
+actual lattice sheaf into the Milnor blocks at the $q_i$.
+Their integral block projectors prove surjectivity.
+
+Reduce the central lattice chain modulo $\pi_0 L$.
+It is a flag with $s$ successive quotients.  An element
+of $J$ acts trivially on each of these quotients, by
+\eqref{eq:residue-end} and restriction to the bottom
+value.  It therefore lowers this flag strictly.
+A product of $s$ such endomorphisms vanishes modulo
+$\pi_0$, proving the first power inclusion and then
+the second.  Conversely, an endomorphism acting
+trivially on every central quotient acts trivially on
+all the $F_\theta$, hence belongs to $J$.
+
+For $a\in J$, the series $1+a+a^2+\cdots$ converges in
+the complete order $\mathcal A$ and inverts $1-a$.
+The same holds for every multiple of $a$ by an element
+of $\mathcal A$, since $J$ is an ideal.  Thus
+$J\subset\Jac(\mathcal A)$.
+The quotient $k^N$ has zero Jacobson radical, giving
+the reverse inclusion.
+
+Finally let $E\in\mathcal A$ satisfy $E^2=E$.
+Its image in $k^N$ consists of zeros and ones.
+Since $E$ preserves $L$, the equality
+$L=E(L)\oplus(1-E)(L)$ shows that its rational rank
+is the rank of its reduction on $L/\pi_0L$.
+For an idempotent preserving a finite flag, the rank
+is the sum of its ranks on the successive quotients.
+Equation~\eqref{eq:residue-end} makes those ranks
+the sum of the $e_i$ at the factors where $E$ acts
+as one.  This proves \eqref{eq:ranks}.
+The block projectors already constructed realize
+every subset.  A projector with just one nonzero
+residue factor cannot split into two nonzero
+orthogonal projectors, since an idempotent in $J$
+is zero by its topological nilpotence.
+Conversely a projector with more than one nonzero
+factor is not primitive, as also follows from the
+conjugacy calculation below.
+\end{proof}
+
+When all the points have the same central phase,
+the bottom space splits as $\bigoplus_i k^{e_i}$ and
+the order has the particularly explicit form
+\begin{equation}\label{eq:one-phase}
+ \mathcal A=
+ \left(\bigoplus_{i=1}^N O\,I_{e_i}\right)
+       +\pi_0 M_r(O),\qquad J=\pi_0 M_r(O).
+\end{equation}
+Indeed preserving the actual intermediate lattices is
+equivalent to preserving their residue subspaces.
+By \eqref{eq:residue-end}, the permitted residue
+endomorphisms are exactly the block scalars displayed
+in \eqref{eq:one-phase}.
+
+\begin{corollary}\label{cor:indecomp}
+For a single smooth spectral germ of local degree $e$,
+its actual rank-$e$ lattice block has
+\[
+ \mathcal A=O\,I_e+\pi_0M_e(O),\qquad
+ \mathcal A/\Jac(\mathcal A)=k.
+\]
+It has no nontrivial ambient idempotent, including
+in degree zero of its derived endomorphism algebra.
+In particular it has no rank-one direct summand
+when $e>1$.
+\end{corollary}
+
+For the derived assertion, $\cP$ is an ordinary sheaf,
+so $\operatorname{Hom}_{D(O)}^0(\cP,\cP)$ is its
+ordinary endomorphism ring.  Passing to the derived
+category or its idempotent completion does not
+add a new degree-zero idempotent to this object.
+
+\section{What Henselian lifting does and does not supply}
+
+There is no failure of Hensel's method in the complete
+order just computed.  Given an element $a_0\in\mathcal A$
+whose image modulo $J$ is an idempotent, iterate
+\[
+ a_{n+1}=3a_n^2-2a_n^3.
+\]
+The polynomial identity
+\[
+ a_{n+1}^2-a_{n+1}
+   =(4a_n^2-4a_n-3)(a_n^2-a_n)^2
+\]
+shows that the error improves from $J^m$ to $J^{2m}$.
+Since every expression is a polynomial in one element,
+the calculation is valid in this noncommutative order.
+Completeness and topological nilpotence give a limiting
+idempotent with the prescribed reduction.
+
+Moreover, if idempotents $e,f$ have the same reduction,
+then
+\[
+ u=fe+(1-f)(1-e)\in1+J
+\]
+is invertible and satisfies $ue=fu$.
+Thus $f=ueu^{-1}$.
+In particular every idempotent is conjugate to the
+sum of the block projectors specified by its image
+in $k^N$.  This also proves the final primitivity
+assertion of Theorem~\ref{thm:order}.
+
+The available residue idempotents therefore select
+\emph{spectral points over the central base point}.
+They do not select one of the $e_i$ distinct sheets
+visible near a ramified point.  At a point with
+$N=1$ and $e_1>1$, the residue algebra is already
+the field $k$; there is no prospective rank-one
+idempotent for Hensel's method to start with.
+
+\section{Surjective pullback does not remove this obstruction}
+
+\begin{proposition}\label{prop:pullback}
+Let $f:Y\to U$ be a surjective continuous map with
+$Y$ connected, on a neighborhood where the spatial
+rational local system of $\cP$ is trivial.
+Then ordinary pullback along $f\times\operatorname{id}_{S^1}$
+induces an isomorphism between the ordinary endomorphism
+ring of $\cP$ on $U\times S^1$ and that of its pullback
+on $Y\times S^1$.
+If $U$ was chosen so that the original germ ring has
+stabilized, the latter ring is therefore the order
+computed above.  This assertion concerns these whole
+representatives; arbitrary shrinking around a source
+point need not preserve surjectivity.
+Consequently a single smooth spectral germ of local
+degree $e>1$ remains indecomposable after pullback
+to its own sufficiently small smooth source germ.
+\end{proposition}
+
+\begin{proof}
+After rationalization, the endomorphism local system
+on both spaces is the constant system $M_r(K)$;
+the scalar time deck operator acts trivially on it.
+Connectedness makes a global rational endomorphism
+one constant matrix $A$.
+Such a matrix preserves the pulled-back sheaf exactly
+when it preserves every lattice $\cP_{(f(y),t)}$.
+Surjectivity makes this the same condition as
+preserving every original lattice $\cP_{(x,t)}$.
+Preservation of stalks suffices here: both sheaves
+are subsheaves of their rational local systems,
+so the constant matrix restricts to a sheaf map
+if and only if it does so at each stalk.
+This proves equality of the orders.
+For a finite spectral germ, choose small
+representatives on which its map to $U$ is
+surjective and apply Corollary~\ref{cor:indecomp}.
+These representatives are cofinal: finiteness permits
+shrinking the target so that its inverse image in
+the selected local source block lies in any prescribed
+source neighborhood.  Thus the same conclusion holds
+for the endomorphism germ ring in this finite case.
+\end{proof}
+
+At the simplest fold,
+\[
+ \pi(u,v)=(z=u^2,v),\qquad \lambda=u\,dz,
+\]
+the two phases after pullback to the normal source
+disk are
+\[
+ h_\pm(u)=\operatorname{Re}(\pm2u^3/3).
+\]
+They are single-valued, but their first-jet graphs
+meet tangentially at $u=0$.
+The pulled-back actual rank-two lattice block has
+\begin{equation}\label{eq:fold-order}
+ \End(\cP)=\Z_2 I_2+2M_2(\Z_2).
+\end{equation}
+One can check \eqref{eq:fold-order} without a
+general ring argument.  The cubic Milnor model of \cite{Milnor}
+has three negative ends.  Its two-dimensional
+residue space sees all three one-dimensional
+subspaces of $\F_2^2$ as the parameter varies.
+For example the symmetry
+$w\mapsto\zeta w$, $z\mapsto\zeta^2z$ of
+$w^3/3-zw$, where $\zeta^3=1$, cyclically
+permutes these ends and the three subspaces.
+A matrix preserving $\langle e_1\rangle$ and
+$\langle e_2\rangle$ is diagonal, and preserving
+$\langle e_1+e_2\rangle$ makes its diagonal
+entries equal.  Its residue is therefore scalar.
+The actual local comparison transfers this
+calculation to the given harmonic block.
+The surjective normal-disk map $u\mapsto u^2$
+does not change the condition.
+
+Thus the projector onto one phase branch away
+from the collision does not extend as an ambient
+projector across the collision.  The obstruction
+appears before any higher lifting problem:
+the residue lattice diagram itself has no
+such projector.  A selected contact neighborhood
+or an idempotent in a microlocal localization
+does not change this ambient calculation.
+Constructing a different object on a different
+contact thickening remains outside the direct
+summand construction analyzed here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Comparison}
+\emph{Local comparison of an actual harmonic lattice
+sheaf with an integral Milnor model}, companion note
+\path{actual_harmonic_milnor_local_comparison.tex}.
+\bibitem{Cycle}
+\emph{A periodic index obstruction to contact-cycle
+extraction}, companion note
+\path{contact_cycle_extraction_obstruction.tex}.
+\bibitem{Milnor}
+\emph{Polynomial lattice lifts at explicit harmonic cusps},
+companion note \path{cusp_polynomial_lattice_lifts.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The simply ramified fibers of the non-archimedean Hitchin map}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathsf N}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Rea}{Re}
+\raggedbottom
+\title[Simply ramified harmonic fibers]{The simply ramified fibers of the\\
+non-archimedean Hitchin map}
+\date{}
+\begin{document}
+\begin{abstract}
+We summarize a proposed proof that the determinant-one representations of a
+surface group with given simply ramified harmonic spectrum form a torsor for
+a group of characters of the spectral curve. The inverse construction recovers
+the holonomy of a line one power of the uniformizer at a time.
+\end{abstract}
+\maketitle
+
+\section{Statement of the result}
+
+Let \(X\) be a compact connected Riemann surface of genus \(g\ge2\).
+Let \(F/\Q_p\) be finite, with valuation \(v(p)=1\), ring of integers \(A\),
+uniformizer \(\varpi\), residue field \(k=A/\varpi A\), and \(\delta=v(\varpi)\).
+A rank-\(r\) \(F\)-local system assigns an \(r\)-dimensional \(F\)-vector space to
+each point and an isomorphism to each path up to homotopy relative to its endpoints. Its isomorphism class
+corresponds to a representation of \(\pi_1(X)\) up to \(\GL_r(F)\)-conjugacy.
+
+\begin{definition}
+Write \(\omega_X\) for the holomorphic cotangent bundle. A trace-free
+\emph{spectral curve} of degree \(r\) is the locus of pairs \((x,\xi)\), with \(\xi\in\omega_{X,x}\), given by
+\[
+ \xi^r+a_2(x)\xi^{r-2}+\cdots+a_r(x)=0,\qquad
+ a_j\in H^0(X,\omega_X^{\otimes j}).
+\]
+Write \(\pi(x,\xi)=x\). The tautological one-form \(\lambda\) on \(Y\) sends
+\(w\in T_{(x,\xi)}Y\) to \(\xi(d\pi(w))\). We assume \(Y\) is smooth and connected.
+Over each branch value exactly one point has ramification index two and the
+others are unramified. Its real periods are \emph{admissible} if
+\(\Rea\int_\gamma\lambda\in\delta\Z\) for every closed path \(\gamma\) on \(Y\).
+\end{definition}
+
+\begin{definition}
+Let \(R\subset Y\) be the ramification points. A \emph{signed spectral line}
+is a rank-one \(F\)-local system \(L\) on \(Y\setminus R\) whose loop transport
+\(\chi_L(\gamma)\in F^\times\) satisfies
+\[
+ v(\chi_L(\gamma))=\Rea\int_\gamma\lambda,\qquad
+ \chi_L(m)=-1
+\]
+for every loop \(\gamma\) and every small loop \(m\) once around a point of \(R\).
+Write \(\mathcal L_Y(F)\) for the set of their isomorphism classes.
+\end{definition}
+
+For a semisimple local system \(E\) (a direct sum of irreducibles), choose a
+harmonic norm, i.e.\ an equivariant locally energy-minimizing map from the
+universal cover to the space of split additive norms on \(F^r\), the
+Bruhat--Tits building of \(\GL_r\) with its scalar direction. On regular
+patches a parallel basis gives
+\(\nu_x(\sum c_j e_j)=\min_j(v(c_j)+h_j(x))\) with harmonic real heights
+\(h_j\). The closure in \(T^*X\) of the unordered holomorphic covectors
+\(2\partial h_j\) (whose real parts are \(dh_j\)), counted with multiplicity, is the \emph{harmonic spectrum} of \(E\) \cite{GS,DM}.
+This assignment is the non-archimedean Hitchin map. Write \(\mathcal H_Y(F)\)
+for its fiber over \(Y\) on the isomorphism classes just defined.
+
+For \(Z=X,Y\), write \(U_Z=\Hom(H_1(Z,\Z),A^\times)\) for its group of
+unit-valued characters.
+The norm \(\Nm:U_Y\to U_X\) evaluates a character on the sum of all lifts of
+a loop in \(X\) avoiding the branch values. This sum is a cycle, and the lifts of a
+branch meridian bound disks after filling the ramification points.
+
+\begin{theorem}\label{thm:main}
+Suppose the real periods of \(Y\) are admissible. Fix a generic angle and the
+signed crossing convention of Lemma~\ref{lem:forward}. Nonabelianization gives
+a bijection \(\N:\mathcal L_Y(F)\longrightarrow\mathcal H_Y(F)\).
+The subset with trivial determinant character is a torsor for
+\(P_Y(F)=\ker(\Nm:U_Y\to U_X)\). That is, it is nonempty, and there is
+a unique group element taking any one of its points to any other.
+\end{theorem}
+
+\clearpage
+\section{Proof}
+
+Fix a reference signed line by prescribing \(\varpi^{\Rea\int_\gamma\lambda/\delta}\)
+on lifts of a homology basis of \(Y\) and \(-1\) on ramification meridians.
+The signs satisfy the meridian relation since \(\#R\) is even by Riemann--Hurwitz.
+Any two signed lines have a unique unit-character ratio in \(U_Y\).
+
+\begin{lemma}\label{lem:forward}
+For each signed line \(L\) the construction below gives a local system
+\(\N(L)\) with harmonic spectrum \(Y\). Its lattices of vectors above each height vary in an integral
+family with separate parameters for the unit character and the height period.
+\end{lemma}
+\begin{proof}
+The rank-one case is immediate. Fix an angle \(\theta\in\R/2\pi\Z\).
+Away from the branch values take
+the fiber \(\bigoplus_{\pi(y)=x}L_y\) with transport along lifts of paths.
+A \emph{detour} is a path \(d\) in \(Y\setminus R\) between distinct points
+\(s,t\) over \(x\). Its \emph{charge} is \(\int_d\lambda\).
+A \emph{wall} is an arc along which a detour varies with charge
+\(e^{i\theta}a\), \(a>0\), oriented by increasing \emph{action} \(a\).
+Using the orientation of \(X\) to orient transverse crossings,
+a positive crossing inserts \(1+\iota_t C q_s\), where \(q_s,\iota_t\)
+are the summand projection and inclusion, and \(C:L_s\to L_t\) is a signed
+sum of detour transports. The reverse crossing inserts the inverse.
+A detour issuing from a branch approaches it on one lift and returns on
+the other, bypassing the ramification point. On the two colliding summands
+the ordinary meridian transport \(J\) exchanges the lines and \(J^2=-1\).
+Take the component \(U\) of \(J^{-1}\) in the first wall direction and its
+inverse \(V\) between the two lines, both extended by zero. The three
+crossings are signed so that
+\((1+U)(1-V)(1+U)=J^{-1}\). Thus the corrected transport fills the puncture.
+
+Choose \(\cos\theta>0\) so the ray avoids nonzero periods and nonzero charges
+ending at branch values, and noncommuting walls meet transversely. Such angles
+exist by transversality of the charge functions and countability of path
+classes. At an intersection of walls, require the ordered product of crossings
+around it to be one. This determines the outgoing coefficients in increasing
+action, since every nonlinear term concatenates detours of smaller action. There are
+finitely many charge germs at bounded action. Indeed multiply a conformal
+length element by the minimum distance between distinct roots. In the induced
+metric on \(Y\), the path of a composed detour has length at most twice its
+action, since each edge is lifted twice. The metric has isolated cone points
+and its lifted closed balls are compact, bounding the relative path classes
+in endpoint charts. Their analytic carriers give a finite graph at each cutoff.
+
+Give \(L\) additive line norms by requiring transport along \(d\) to change
+height by \(\Rea\int_d\lambda\). This extends any starting norm consistently
+by the valuation condition on loops. Take the unit coefficients in the group algebra \(\Z[H_1(Y,\Z)]\), with
+each cycle acting by its basis monomial, and use \(T\) for a full height period.
+In parallel unit frames of heights \(h_s,h_t\), the added term has coefficient
+\(T^ec\), where \(c\) is a sum of signed unit transports and
+\(e\delta+h_t-h_s=a\cos\theta\). Since the heights can be kept in a window
+of width less than \(\delta\), factors of sufficiently large action act
+trivially on every height cut modulo a fixed power of \(T\). The finite graphs
+give compatible transports. Locally choose a cutoff above every aligned
+action at the given point (at most one per endpoint pair). The remaining
+changes are trivialized on a disk by transport from a common base point,
+using the joint identities. This gives integral lattice maps over
+\(\Z[H_1(Y,\Z)][[T]]\), which one evaluates at a unit character and \(T=\varpi\).
+
+Strict gain makes the shears preserve the minimum norm, whose heights satisfy
+\(2\partial h_y=\xi\). At a branch three equal-height rays bound sectors with distinct
+lines of greater height. The norm is continuous with bounded derivative,
+so harmonicity extends across the point by harmonic replacement and logarithmic
+cutoffs \cite{GS}. An invariant \(m\)-plane would have determinant height
+\(\min_{|I|=m}(v(p_I)+\sum_{j\in I}h_j)\), where \(p_I\) are the coordinates of
+a generator of its top exterior power. This minimum is superharmonic. After
+subtracting a harmonic function with the same periods it is constant on compact
+\(X\). A minimizing minor thus stays minimizing. By Cramer's rule projection to
+its coordinates is an isometry on the plane. Its jumps pick out these \(m\) roots
+where their heights are distinct modulo \(\delta\), hence by continuation on overlaps.
+For \(0<m<r\) this contradicts connectedness of the unramified part of \(Y\).
+\end{proof}
+
+\begin{definition}
+Put \(P_x(h)=\{w\in E_x:\nu_x(w)>h\}\). These free \(A\)-modules span
+\(E_x\). They define the \emph{norm lattice sheaf} \(P\), whose sections
+are locally parallel vectors satisfying the displayed height inequality. Since \(P_x(h+\delta)=\varpi P_x(h)\),
+heights may be taken modulo \(\delta\), with inclusion after a full turn
+acting by \(\varpi\). A deformation has \emph{zero period} if this map is
+zero. Fix a primitive \(f:Y\to\R/\delta\Z\) of \(\Rea\lambda\). On the
+connected unramified locus upstairs the heights modulo \(\delta\) have
+this same differential. Translating by their common difference aligns
+the norm with \(f\).
+\end{definition}
+
+\begin{lemma}\label{lem:jump}
+The reduction \(Q=P/\varpi P\) is determined by a residue line \(m(P)\) on
+\(Y\), a family of one-dimensional \(k\)-spaces with transport in a common
+orientation convention. Maps between reductions
+are precisely maps between their residue lines. The same line construction
+detects isomorphism classes of marked zero-period first-order deformations.
+Twisting the input to Lemma~\ref{lem:forward} by \(M\in U_Y\) twists its
+residue line by the reduction of \(M\). For first-order unit characters
+the same formula retains the infinitesimal part.
+\end{lemma}
+\begin{proof}
+Form \(K_x(h)=P_x(h)/P_x(h+\delta/2)\). At \(y=(x,\xi)\) take its
+\emph{directional jump} at \(h=f(y)\) with normal \(dh-\Rea\xi\), namely
+the local relative cohomology of sections across a test level with this
+normal. At an isolated jump one summand shrinks from \(A\) to \(\varpi A\),
+giving a copy of \(k\). The local splitting of harmonic maps \cite[\S6]{GS}
+separates the unequal roots. In the double block at a branch the two slopes,
+after subtracting their mean, tend to zero like \(|z|^{1/2}\) in a branch
+coordinate \(z\). The slope bound on the strict height cuts leaves only
+the limiting normal at the center. The lifted surface of normals is smooth,
+identified with \(Y\), so the directional jumps continue as a line.
+Ratios of two such lines are ordinary characters on \(Y\).
+
+Write \(\mu\) for taking these jumps and \(G\) for its right adjoint (maps
+to \(Gm\) are computed by maps of jumps to \(m\), in the derived category
+of sheaves with changes in these directions). No translate of this
+surface through a height in \((0,\delta)\) meets it, since \(x,\xi\)
+already determine \(y\). Write \(P_{1/2}\) for the translate of \(P\) by half a period. The two
+continuation maps \(a:P\to P_{1/2}\) and \(b:P_{1/2}\to P\) have composite
+\(\varpi\) in either order. The positive-translation comparison makes \(a\)
+an isomorphism on derived maps from a fixed test sheaf. The Sato--Sabloff
+exact triangle identifies the cone for \(b\) on these maps with maps of
+directional jumps. Together these identify \(Q\simeq G(m(P))\). The comparison over \(k\) is induced by
+the quotient \(Q\to K\), whose jump projects onto \(m(P)\) in degree zero.
+Adjunction now gives the assertion about maps \cite[Propositions
+3.10--3.11 and Theorem 3.15]{KL}.
+
+Let \(C=k\oplus I\) be the ring obtained by adjoining a finite-dimensional
+\(k\)-vector space \(I\) with multiplication
+\((c,i)(d,j)=(cd,cj+di)\). A \emph{marked} deformation has free \(C\)-stalks and a specified identification with \(Q\)
+modulo \(I\). At zero period its half-turn maps have zero composites.
+Modulo \(I\), the kernel of either is the image of the other by cancellation
+of \(\varpi\) in \(P\). Eliminating an invertible minor lifts this split exactness to
+the stalks over \(C\). The half-turn quotient is thus free and its jump
+is a \(C\)-line. The adjunction map to \(G\) of this line is an isomorphism
+by comparison on the two graded pieces of the filtration by \(I\), obtained
+by applying \(G\) to \(m(P)\) and \(m(P)\otimes I\). Finally put \(T=0\) in the
+forward family while retaining coefficients in \(C\). Strict gain makes
+each shear the identity on the directional jump. Along a spectral loop
+the ratio of the resulting line transports is therefore the input unit
+twist itself, including its \(I\)-part.
+\end{proof}
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Given \(E\), divide \(m(P)\) by the residue line of the reference system.
+The ratio is a \(k^\times\)-character. Lift its values on a homology basis
+to \(A^\times\) and twist the reference line to obtain a trial line \(L\).
+By Lemma~\ref{lem:jump} its lattice agrees with \(P\) modulo \(\varpi\).
+
+Suppose a matching has been chosen modulo \(\varpi^n\), \(n\geq1\).
+Set \(A_j=A/\varpi^jA\) and \(I=\varpi^nA/\varpi^{n+1}A\).
+Lift the trial character arbitrarily to the next order.
+Pair the actual and trial lattice maps using their matching and apply
+\[
+ A_{n+1}\times_{A_n}A_{n+1}\longrightarrow k\oplus I,\qquad
+ (a,b)\longmapsto (\bar b,a-b),
+\]
+where \(\bar b\) is the residue of \(b\). This is a ring map because
+\(\varpi I=I^2=0\). It sends the common period \((\varpi,\varpi)\) to zero.
+By Lemma~\ref{lem:jump}, the resulting difference is detected by the
+ratio of its line to the constant lift \(m(P)\otimes_k(k\oplus I)\). This ratio is
+\(1+\eta\), with \(\eta:H_1(Y,\Z)\to I\) additive. Extraction respects
+addition of differences, as one sees by placing two changes in \(k\oplus(I\oplus I)\), then
+applying \((i,j)\mapsto i+j\) on the ideal. Multiplying the
+trial character by \(1+\eta\) removes exactly the difference, by the last
+assertion of the lemma. The matching then lifts, since a trivial difference
+means that changes of stalk bases congruent to the identity make the two
+diagrams agree. The correcting character is unique. Lower-order
+automorphisms cause no ambiguity, since they are scalar on reduction
+and, by subtracting and dividing by \(\varpi\) inductively, scalar at
+each order.
+
+Completeness of \(A\) gives a signed line and an isomorphism of its lattice
+with \(P\). Inverting \(\varpi\) recovers \(E\). Starting with a signed
+line recovers that same line by uniqueness at each order. For independence
+of the aligned norm, let \(P,P'\) be two of its possible lattices in \(E\).
+Compactness and periodicity give a least integer \(j\) with
+\(\varpi^jP\subset P'\). Multiplication by \(\varpi^j\) induces a nonzero
+map on reductions, hence an isomorphism of their lines on connected \(Y\).
+Lemma~\ref{lem:jump} and Nakayama give an isomorphism of lattices.
+
+Finally each shear has determinant one, and the determinant of lifted
+transport is the permutation sign times the product on the lifted cycles.
+Thus \(\det\N(L\otimes M)=\det\N(L)\,\Nm M\) for \(M\in U_Y\), and the
+valuation of \(\det\N(L)\) vanishes because the roots sum to zero.
+The norm is onto. Indeed \(\pi_*H_1(Y,\Z)\) contains \(rH_1(X,\Z)\) by
+summing lifts. A proper image would give a connected finite cyclic unramified
+cover \(X'\to X\) disconnected after pullback to \(Y\). But the monic equation
+gives the direct image of \(\mathcal O_{Y\times_X X'}\) on \(X'\) as
+\(\bigoplus_{j=0}^{r-1}\omega_{X'}^{-j}\), with only constant global
+functions. By integral Poincar\'e duality the sum-of-lifts map, adjoint to
+\(\pi_*\), is a split injection, so any unit character on its image extends.
+One can therefore cancel the initial determinant. Writing \(\mathsf A\) for
+the inverse just constructed, the required action is
+\[
+       M\cdot[E]=[\N(\mathsf A(E)\otimes M)] .
+\]
+The unique element relating two points is the ratio of their recovered lines.
+\end{proof}
+
+\begin{thebibliography}{GS}
+\bibitem[DM]{DM} Y.~Deng and C.~Mese, \emph{Existence and unicity of
+pluriharmonic maps to Euclidean buildings and applications},
+\href{https://arxiv.org/abs/2410.07871}{arXiv:2410.07871}.
+\bibitem[GS]{GS} M.~Gromov and R.~Schoen, \emph{Harmonic maps into singular
+spaces and \(p\)-adic superrigidity for lattices in groups of rank one},
+\href{https://www.numdam.org/articles/10.1007/BF02699433/}{Publ. Math. IH\'ES 76 (1992)}.
+\bibitem[KL]{KL} C.~Kuo and W.~Li, \emph{Relative Calabi--Yau structure on
+microlocalization}, \href{https://arxiv.org/html/2408.04085v1}{arXiv:2408.04085}.
+\end{thebibliography}
+\end{document}

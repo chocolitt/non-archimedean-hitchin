@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\coker}{\operatorname{coker}}
+
+\title{The nonlinear product defect of the residual band comparison}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The actual half-period band gives a comparison of residual and
+microlocal endomorphism \emph{complexes}.  We compute its failure
+to preserve products by an integral coefficient Bockstein.  This
+identifies the quadratic obstruction for every period-zero
+residual tangent.  A genuine quotient construction for
+\emph{zero-period} deformations then gives a nonzero second-order
+period when the ramification sign class is a nonzero square of a
+degree-one class.  Finally an actual rank-one example on an
+Enriques surface shows why arbitrary derived band deformation
+towers cannot be transferred nonlinearly by this comparison.
+None of these statements proves general ramification parity or
+constructs an all-orders nonzero-period deformation.
+
+\section{Notation and the exact product defect}
+
+Use the hypotheses and actual maps of \cite{Residual}: the
+original $A=\Z_2$ lattice sheaf $P_0$ on
+$N=X_{\mathbb R}\times S^1$ has full smooth connected reduced
+spectral surface $S$.  Put $k=\F_2$ and
+\[
+ \alpha=c_1(\omega_{S/X})\bmod2\in H^2(S,k),\qquad
+ P_1=T_{1/2}P_0.
+\]
+Positive half-period continuation gives injective maps
+\[
+ a:P_0\longrightarrow P_1,\qquad
+ b:P_1\longrightarrow P_0,\qquad ab=ba=2.
+\]
+Write
+\[
+ Q=P_0/2P_0,\qquad K=P_0/bP_1,\qquad
+ P_0\xrightarrow{p}Q\xrightarrow{f}K,\qquad q_0=fp.
+\]
+Both $Q$ and $K$ are ordinary $k$-sheaves.  Let
+\[
+ B=\RHom_A(P_0,P_0),\qquad
+ E=\RHom_k(Q,Q),\qquad
+ M=\RHom_A(K,K).
+\]
+Actual microlocal restriction identifies the last algebra with
+the microlocal endomorphism algebra on $S$.  The comparison
+$\Phi:E\simeq M$ of \cite{Residual} is characterized by
+\begin{equation}\label{eq:characterization}
+ x_Kq_0=f[n]xp\qquad(x:Q\longrightarrow Q[n]),
+\end{equation}
+where $x_K:K\to K[n]$ is unique as a derived morphism, and
+$\Phi(x)=x_K$ under this identification.  Coefficients of $x$
+are forgotten to $A$ in this formula.
+
+Let $\mu:H^*(B)\to H^*(M)$ be actual microlocal restriction,
+using $\mu q_0$ to identify the two microlocal objects.  The
+coefficient triangle is
+\begin{equation}\label{eq:coefficient}
+ P_0\xrightarrow{2}P_0\xrightarrow{p}Q
+       \xrightarrow{\delta}P_0[1].
+\end{equation}
+Its integral Bockstein, after coefficient adjunction, is
+\begin{equation}\label{eq:bockstein}
+ \partial:H^n(E)\longrightarrow H^{n+1}(B)[2],\qquad
+ \partial y=\delta[n]yp.
+\end{equation}
+Finally $D:H^1(E)\to k$ denotes the residual full-period
+derivative.  Thus for a self-extension $0\to Q\xrightarrow{i}
+F\xrightarrow{r}Q\to0$, full-period continuation is
+$z_F=iD(F)r$.
+
+\begin{theorem}\label{thm:product}
+For $x\in H^1(E)$ and $y\in H^n(E)$,
+\begin{equation}\label{eq:product}
+ \boxed{\quad
+ \Phi(xy)=\Phi(x)\Phi(y)+D(x)\,\mu(\partial y).
+ \quad}
+\end{equation}
+Here $xy=x[n]\circ y$, and products on the right are derived
+composition.  In particular $\Phi$ preserves multiplication
+with every period-zero degree-one class on the left.
+\end{theorem}
+
+\begin{proof}
+For a degree-$m$ class $x$, the morphism
+\[
+ \Delta_x=x_Kf-f[m]x:Q\longrightarrow K[m]
+\]
+vanishes after composition with $p$, by
+\eqref{eq:characterization}.  Applying $\operatorname{Hom}_A(-,K[m])$
+to \eqref{eq:coefficient} gives a unique factorization
+\begin{equation}\label{eq:factor}
+ \Delta_x=v_x\delta,\qquad v_x:P_0[1]\longrightarrow K[m].
+\end{equation}
+Indeed the preceding map on
+$\operatorname{Hom}_A(P_0[1],K[m])$ is multiplication by two,
+which is zero because the target is the actual $k$-sheaf $K$.
+
+For $m=1$, the global comparison
+\[
+ q_0^*:\End_A(K)\xrightarrow{\sim}
+               \operatorname{Hom}_A(P_0,K)
+\]
+and $\End_A(K)=k$ imply $v_x=c_xq_0[1]$ for a scalar $c_x$.
+We determine this scalar by restricting the explicit equality
+\eqref{eq:factor} to a generic separated front.  This does
+\emph{not} restrict a global Hom equivalence to an open chart.
+
+In the two-term model of \cite[Section 2]{Residual}, the
+microlocal objects are
+\[
+ \mu P_0=[A\xrightarrow{2}A]\simeq k,\qquad
+ \mu_kQ=W=k[1]\oplus k,\qquad \mu_kK=k.
+\]
+Let $\epsilon_A\in\Ext_A^1(k,k)$ be the coefficient extension
+generator.  In these local identifications, the maps in
+\eqref{eq:coefficient} and the quotient map are
+\[
+ \mu p=(\epsilon_A,\id),\qquad
+ \mu f=\operatorname{pr}_k,\qquad
+ \mu\delta=(\id,-\epsilon_A).
+\]
+The $k$-linear map $\mu_kx:W\to W[1]$ has the sole possible
+block $\lambda:k[1]\to k[1]$.  Moreover
+$\mu x_K=\lambda\epsilon_A$, and
+$\lambda=D(x)$ by the residual derivative theorem.
+Consequently $\mu\Delta_x=(-\lambda,\lambda\epsilon_A)
+=-\lambda\mu\delta$.  As the relevant Hom groups are killed
+by two, $c_x=\lambda=D(x)$.
+
+Now compose \eqref{eq:factor}, shifted by $n$, with $yp$.
+Using \eqref{eq:characterization} for $x$, $y$, and $xy$ gives
+\[
+ (x_K[n]y_K-(xy)_K)q_0
+       =D(x)q_0[n+1]\delta[n]yp.
+\]
+Microlocalization and inversion of $\mu q_0$ prove
+\eqref{eq:product}.  The minus sign becomes a plus because
+$H^*(M)$ is killed by two.
+\end{proof}
+
+\section{The quadratic obstruction and a zero-period quotient functor}
+
+Remembering the actual $k$-structure on the band gives an
+equivalence of endomorphism algebras
+\[
+ \RHom_k(K,K)\simeq R\Gamma(S,k)
+\]
+by \cite[Section 3]{Band}.  Coefficient forgetting therefore
+induces an algebra map
+\[
+ \iota:H^*(S,k)\longrightarrow H^*(M).
+\]
+Its low-degree edge sequence says that $\iota$ is injective
+in degree one, its image there is $\ker q$, and
+\begin{equation}\label{eq:degree-two-kernel}
+ \ker\bigl(\iota:H^2(S,k)\to H^2(M)\bigr)=k\alpha.
+\end{equation}
+Here $q\Phi=D$ and $q:H^1(M)\to k$ is the microlocal edge map.
+
+\begin{corollary}\label{cor:square}
+If $x\in\ker D$, let $\beta_x\in H^1(S,k)$ be uniquely
+defined by $\Phi(x)=\iota(\beta_x)$.  Then
+\begin{equation}\label{eq:square}
+ \Phi(x^2)=\iota(\beta_x^2),\qquad
+ x^2=0\quad\Longleftrightarrow\quad\beta_x^2\in k\alpha.
+\end{equation}
+If $\alpha\ne0$, this applies to every residual degree-one
+class, since $D=0$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:product}, multiplicativity of $\iota$,
+and \eqref{eq:degree-two-kernel}.
+\end{proof}
+
+We use the following elementary deformation fact.  For an
+ordinary $k$-sheaf $F$, a self-extension class
+$x\in\Ext_k^1(F,F)$ defines a deformation with free stalks over
+$k[t]/(t^2)$.  It lifts with free stalks to $k[t]/(t^3)$
+if and only if $x^2=0$.  One direct proof of sufficiency is
+to represent $x$ by $0\to F\xrightarrow{i}F_2\xrightarrow{r}F\to0$.
+The Ext exact sequence shows that $x^2=0$ precisely when an
+extension of $F_2$ by $F$ exists whose pullback along $i$ is
+the same extension $x$.  Its middle sheaf $F_3$ contains a
+copy $j:F_2\hookrightarrow F_3$ and has a quotient
+$\pi:F_3\twoheadrightarrow F_2$ with $\pi j=ir$.  Set
+$t=j\pi$.  The three successive quotients are $F$, $t^3=0$,
+and every stalk is free over $k[t]/(t^3)$.  The converse is
+the same Ext exact sequence.  All such sheaves remain in the
+original constructible category and have no additional
+microsupport, since they are successive extensions of $F$.
+
+\begin{proposition}\label{prop:zero-functor}
+Let $R$ be a local Artin $k$-algebra, and let $F$ be an
+ordinary $R$-sheaf deformation of $Q$ with free $R$-stalks
+and full period $z_F=0$.  Positive half-period continuation
+defines an ordinary band deformation
+\begin{equation}\label{eq:quotient-functor}
+ K_F=\coker\bigl(b_F:T_{1/2}F\longrightarrow F\bigr).
+\end{equation}
+It has free $R$-stalks, reduces to $K$, and its formation
+commutes with Artin base change.  If $R=k[t]/(t^2)$ and $F$
+has tangent $x$, the tangent of $K_F$ is $\beta_x$ under
+$\Ext_k^1(K,K)=H^1(S,k)$.
+\end{proposition}
+
+\begin{proof}
+The positive maps $a_F,b_F$ have both composites equal to
+full-period continuation, hence equal to zero here.
+Stalkwise, reduction modulo the maximal ideal gives a split
+exact two-periodic complex with maps $a_Q,b_Q$.  To see
+exactness, if a stalk element $v\in(P_1)_u$ satisfies $b(v)=2w$, then
+$b(v-a(w))=0$, so $v=a(w)$ by injectivity of $b$; this proves
+$\ker b_Q=\operatorname{im}a_Q$.  The other equality is the
+same argument with $a,b$ interchanged.
+
+Choose bases over $R$ lifting a splitting of this reduced
+complex.  Gaussian elimination puts $b_F$ into the form
+$\operatorname{diag}(I_s,C)$, where $C$ reduces to zero.
+The relations $a_Fb_F=b_Fa_F=0$ force all blocks of $a_F$
+except its complementary diagonal block to be zero.  That
+block is invertible modulo the maximal ideal, hence
+invertible over $R$; its product with $C$ is zero, so $C=0$.
+The lifted two-periodic complex is therefore split exact
+at every stalk.  Its cokernel is free, and cokernels here
+commute with base change.  Reduction gives
+$\coker b_Q=P_0/bP_1=K$.
+
+For the tangent assertion, the quotient $F\to K_F$ gives
+a morphism of self-extension sequences reducing to $f:Q\to K$.
+If $y\in\Ext_k^1(K,K)$ is its band tangent, this means
+$yf=f[1]x$ in the $k$-linear derived category.  Forgetting
+coefficients and composing with $p$ gives
+$yq_0=f[1]xp$.  The characterization
+\eqref{eq:characterization} says that the underlying
+$A$-linear class of $y$ is $\Phi(x)$.  Injectivity of $\iota$
+in degree one identifies $y$ with $\beta_x$.
+\end{proof}
+
+\begin{corollary}\label{cor:second-period}
+Suppose
+\[
+ \alpha=\beta^2\ne0\qquad\text{for some }\beta\in H^1(S,k).
+\]
+Let $x\in\Ext_k^1(Q,Q)$ be the class corresponding to
+$\iota(\beta)$ under $\Phi$.  It has period derivative zero
+and admits an ordinary free-stalk deformation $F_3$ over
+$k[t]/(t^3)$.  Every such second-order lift satisfies
+\begin{equation}\label{eq:second-period}
+ z_{F_3}=t^2\id_{F_3}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $\alpha\ne0$, the residual derivative is zero.
+Corollary~\ref{cor:square} gives $x^2=0$, and the elementary
+extension construction above supplies $F_3$.
+Its period vanishes modulo $t^2$, so it maps $F_3$ into
+$t^2F_3$ and kills $tF_3$.  Thus it is induced by an
+endomorphism of $Q=F_3/tF_3$.  As $\End_k(Q)=k$, it has
+the form $c\,t^2\id$ with $c\in k$.
+
+If $c=0$, Proposition~\ref{prop:zero-functor} produces a
+free-stalk $k[t]/(t^3)$-deformation of $K$ with tangent
+$\beta$.  Its quadratic obstruction must vanish in
+$\Ext_k^2(K,K)=H^2(S,k)$.  But that obstruction is
+$\beta^2=\alpha\ne0$, a contradiction.  Therefore $c=1$.
+\end{proof}
+
+\begin{remark}
+For a degree-one mod-two class, $\beta^2$ is the reduction
+of its integral coefficient Bockstein, hence the reduction
+of a two-torsion integral class.  The hypothesis of
+Corollary~\ref{cor:second-period} therefore already implies
+numerical ramification parity.  The corollary verifies a
+genuine nonlinear construction in this case; it neither
+proves parity for a general $\alpha$ nor extends $F_3$ to
+all orders.  In particular $t^2$ in \eqref{eq:second-period}
+is nonzero but nilpotent, not a generically nonzero period
+in a family over $k[[t]]$.
+\end{remark}
+
+\section{An actual compact failure of nonlinear transfer}
+
+Let $X$ be a complex Enriques surface, and take the trivial
+rank-one representation $\rho:\pi_1(X)\to\Q_2^\times$.
+The harmonic map is constant, the spectral surface is the
+zero section $S=X$, and $\alpha=0$.  The actual $P_0$ is
+constant in the $X$ direction and is the rank-one,
+one-front circle lattice sheaf with jump $2$.  Its residual
+$Q$ has jump zero.  Its half-period band $K$ is constant
+in the $X$ direction with coefficient $k$.
+
+Let $\beta\in H^1(X,k)$ be the nonzero character of
+$\pi_1(X)=\Z/2$.  Then $\beta^2\ne0$.  Indeed a homomorphism
+$\Z/2\to\Z/4$ has zero reduction to $\Z/2$, so the
+Bockstein of $\beta$ for $0\to k\to\Z/4\to k\to0$ is
+nonzero; in degree one this Bockstein is the cup square.
+Equivalently, the integral Bockstein is the nonzero
+two-torsion canonical class, whose reduction is nonzero;
+see \cite[Section 3.1]{Beauville}.
+
+Let $\eta\in\Ext_k^1(Q,Q)$ be the time-jump deformation
+$0\mapsto t$ over $k[t]/(t^2)$, and also denote by $\beta$
+the spatial scalar self-extension of $Q$.  Then
+\[
+ x=\eta+\beta,\qquad D(x)=1.
+\]
+This deformation gives the spatial generator monodromy
+$1+t$ and the time-front map $t$.  It cannot lift to an
+ordinary free-stalk deformation over $k[t]/(t^3)$:
+on any open time plateau it would be a rank-one local
+system whose spatial generator acts by
+$1+t+c t^2$, and
+\[
+ (1+t+c t^2)^2=1+t^2\ne1.
+\]
+The order-two relation in $\pi_1(X)$ is violated.
+In fact $x^2$ is the spatial class $\beta^2$; the time
+generator has square zero and supercommutes with spatial
+classes in this external-product residual example.
+
+The corresponding band class behaves differently.
+Let $\epsilon_A\in\Ext_A^1(K,K)$ be the coefficient
+extension with middle band $A/4$, spatially constant.
+Actual time and spatial normalization give
+\[
+ \Phi(\eta)=\epsilon_A,\qquad
+ \Phi(\beta)=\iota(\beta).
+\]
+The class $\epsilon_A+\iota(\beta)$ is represented by
+the band with coefficient $A/4$ and spatial monodromy
+$-1$.  It has compatible lifts with coefficients
+$A/(2^n)$ and the same spatial monodromy $-1$ for every
+$n\ge1$.
+
+Here is a precise derived deformation interpretation of
+these lifts.  Put $A_n=A[s]/(s^n)$, let $L_{\mathrm{sgn}}$
+be the free rank-one $A$-local system on $X$ with monodromy
+$-1$, and let $I_A$ be the free coefficient band with the
+same half-open support and endpoint convention as $K$.
+The compatible two-term complexes
+\begin{equation}\label{eq:band-tower}
+ \left[A_n\xrightarrow{\,2-s\,}A_n\right]
+       \otimes_A L_{\mathrm{sgn}}\boxtimes I_A
+\end{equation}
+in degrees $-1,0$ have derived special fiber $K$.
+Multiplication by $2-s$
+is injective on $A_n$, and its cokernel is $A/(2^n)$,
+with $s$ acting by $2$.  At $n=2$, the resulting
+self-extension is precisely the sign band just described.
+These are coefficient-perfect \emph{derived} deformations
+of the $A$-object $K$.  Their ordinary cohomology sheaves
+are not claimed to be flat over $A_n$, and they are not
+ordinary free-stalk deformations over $k[s]/(s^n)$.
+
+This distinction is essential.  The actual length-three
+sign band shows
+$(\epsilon_A+\iota(\beta))^2=0$, whereas $x^2\ne0$.
+There is no contradiction with the ordinary product
+formula: in the unramified coefficient algebra one has
+\[
+ \epsilon_A\iota(\beta)+\iota(\beta)\epsilon_A
+       =\iota(\beta^2).
+\]
+Indeed both the constant and the sign $A/4$ bands have
+length-three lifts, so both corresponding squares vanish;
+expanding the second square proves the displayed identity.
+In particular the spatial $k$-cohomology does not commute
+graded-centrally with this $A/4$ coefficient extension.
+
+\begin{remark}
+Thus an arbitrary compatible derived band tower cannot
+always be transferred to a residual tower with free
+stalks in characteristic two while inducing $\Phi^{-1}$ on tangent
+classes.  The failure already occurs for an actual compact
+harmonic-map sheaf and at the first nonlinear obstruction.
+It is not a counterexample to parity: here $\alpha=0$,
+and the pure time class $\eta$ is unobstructed.  Moreover
+$\beta^2$ in this example is the reduction of torsion and
+does not detect a nonzero evaluation on a free integral
+two-cycle.  A more selective construction might still
+choose suitable band data; the present calculation does
+not supply such a choice in general.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Residual}
+\emph{Residual period deformations detect the full ramification
+sign class}, companion note,
+\texttt{residual\_period\_derivative\_parity.tex}.
+\bibitem{Band}
+\emph{The canonical ramified extension factors through an actual
+band sheaf}, companion note,
+\texttt{ramified\_band\_factorization.tex}.
+\bibitem{Beauville}
+A.~Beauville, \emph{On the Brauer group of Enriques surfaces},
+\href{https://arxiv.org/abs/0902.3721}{arXiv:0902.3721},
+especially Section~3.1.
+\end{thebibliography}
+\end{document}

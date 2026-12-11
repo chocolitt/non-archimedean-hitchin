@@ -1,0 +1,217 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\title{Normal Galois Lagrangian quotient germs}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+
+\begin{theorem}\label{main}
+Let $(B,0)$ be a smooth complex analytic germ of dimension $n$ and
+let $(S,o)\hookrightarrow T^*B$ be a closed embedded normal integral
+germ, finite and surjective over $B$. Suppose the tautological
+one-form is closed on the unramified locus and the projection
+$\pi:S\to B$ is the quotient by a finite effective group $H$ fixing $o$.
+Then in analytic coordinates $\pi$ is
+\[
+  (t_1,\ldots,t_s,z_{s+1},\ldots,z_n)\longmapsto
+  (t_1^{m_1},\ldots,t_s^{m_s},z_{s+1},\ldots,z_n).
+\]
+In particular $S$ is smooth, the reduced branch has normal crossings
+and $H=\prod_{i=1}^s\mu_{m_i}$ acts one coordinate at a time.
+\end{theorem}
+
+Write $A=\OO_{B,0}$, $R=\OO_{S,o}$ and
+\[
+ V=\mathfrak m_R/(\mathfrak m_R^2+\mathfrak m_A R).
+\]
+This is the cotangent space of the special fibre. The linear
+coordinates of the original cotangent fibres, with constants
+subtracted, span $V$ by embeddedness. In particular $\dim V\le n$.
+
+\begin{lemma}\label{characters}
+For every one-dimensional character $\chi$ occurring in $V$ there
+is a generator $t_\chi\in R$ of that character space modulo
+$\mathfrak m_A$, rescaled by a unit of $A$, and a coordinate
+$z_\chi$ of $B$ such that $t_\chi^{m_\chi}=z_\chi$, where
+$m_\chi$ is the order of $\chi$. These characters have multiplicity
+one in $V$, are nontrivial, and the $z_\chi$ can be taken as part
+of a single coordinate system.
+\end{lemma}
+
+\begin{proof}
+The $\chi$-eigensheaf of $\pi_*\OO_S$ is a direct summand by averaging.
+It has generic rank one by the normal basis theorem for the Galois
+extension of function fields. It is reflexive: functions extend
+across inverse images of subsets of the base of codimension at least
+two by finiteness and normality, and their character projections
+extend there as well. Rank-one reflexivity on a smooth germ makes
+this eigensheaf free. Choose a generator $t_\chi$.
+The invariant eigensheaf is $A$ itself. Thus the special fibre has one
+copy of each one-dimensional character and its residue field already
+accounts for the trivial character. This proves the assertions on
+multiplicities for $V$.
+
+Write the $\chi$-component of the tautological covector in
+$R\otimes_A\Omega_A^1$ as $t_\chi\beta_\chi$, an eigenfunction
+times a base one-form. For the characters in $V$ the covectors
+$\beta_\chi(0)$ are independent: the original fibre coordinates
+span $V$, hence also its quotient onto the sum of these character
+lines, and their coefficients on those lines form precisely this
+matrix of covectors. Character projection is a linear combination
+of translates of the closed tautological form on the unramified
+cover. Put $m=m_\chi$ and $f=t_\chi^m\in A$. Closedness gives
+\[
+                 df\wedge\beta_\chi+m f\,d\beta_\chi=0
+\]
+on the base, first away from ramification and then everywhere.
+It implies $\beta_\chi\wedge d\beta_\chi=0$. Since $\beta_\chi(0)\ne0$,
+holomorphic Frobenius gives $\beta_\chi=v\,dz$ with $v$ a unit and
+$z(0)=0$. Then $d(fv^m)\wedge dz=0$, so $fv^m$ depends only on
+$z$. It vanishes at $0$, since $t_\chi(o)=0$, and is not
+identically zero. Taking an analytic $m$th root of a unit and
+rescaling $t_\chi$ gives $t_\chi^m=z^a$, $a\ge1$.
+
+The degree of $t_\chi$ over $\operatorname{Frac}(A)$ is $m$,
+since its distinct $H$-translates number $m$. Consequently
+$\gcd(a,m)=1$, as otherwise $T^m-z^a$ factors over that field.
+Choose integers $l,k$ with $la+km=1$. The element
+$u=t_\chi^l z^k$ in $\operatorname{Frac}(R)$ satisfies $u^m=z$,
+so normality puts $u$ in $R$ and $u(o)=0$. Also $u^a=t_\chi$.
+As $t_\chi$ has nonzero class in $V$, we have $a=1$. The previously
+proved independence of the $\beta_\chi(0)$ gives independence of
+all the $dz_\chi(0)$.
+\end{proof}
+
+\begin{lemma}\label{linear}
+Let $H$ be a finite group acting linearly on $W$, let
+$W=W_1\oplus W_2$ be the decomposition into the sum of the
+one-dimensional constituents and the sum of the remaining
+irreducible constituents, and let $J:W\hookrightarrow E^*$ be an
+injective linear map. For $L:E\to W_2$, regarded as a map to $W$,
+the linear operator
+\[
+    L\longmapsto\bigl(\operatorname{skew}(JgL)\bigr)_{g\in H}
+\]
+is injective. Here $\operatorname{skew}$ is antisymmetrization
+of a bilinear form on $E$.
+\end{lemma}
+\begin{proof}
+Complete a basis of $J(W)$ to a basis of $E^*$, so that
+$J=\binom{I}{0}$. Write $L=(M\ \ N)$ in the dual coordinates.
+Symmetry at $g=1$ forces $N=0$ and $M=M^{\mathsf t}$. Symmetry
+at all $g$ now reads $gM=Mg^{\mathsf t}$. In particular $\im M$
+is invariant under $H$. Applying the identity to $gh$ and also
+to $g,h$ separately gives $(gh)M=(hg)M$. Hence $H$ acts through
+its abelianization on $\im M$. This subrepresentation is contained
+in $W_2$, so is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $H$-equivariant lifts of a basis of $V$ to $\mathfrak m_R$.
+Such lifts are obtained by averaging a linear splitting. On the
+character lines use the generators $t_i=t_{\chi_i}$ already found
+in Lemma~\ref{characters}. Regard their joint values as a column
+$y=(y_1,y_2)\in W=V^*$, writing $y_1=(t_i)_i$ and putting all
+higher-dimensional constituents in $y_2$. The $H$-action on
+this value space is linear. Choose local base coordinates $x$.
+Together $x,y$ span $\mathfrak m_R/\mathfrak m_R^2$ and give a
+local closed embedding. For instance start with the original
+analytic ambient embedding, extend these functions, and use the
+analytic inverse function theorem after completing independent
+linear parts by defining functions of $S$. The original cotangent
+coordinates can therefore be written as a holomorphic column
+$P(x,y)$ on an ambient neighborhood. Its partial derivative
+$J=P_y(0,0):W\to T^*_0B$ is injective since the original
+coordinates span $V$ modulo the base parameters.
+
+On an unramified local sheet put $L=D_x y$, with parts $L_1,L_2$
+according to $W=W_1\oplus W_2$. For each $g\in H$ the one-form
+with coefficient column $P(x,gy(x))$ is closed. In the $x$ coordinates
+this means
+\[
+    \operatorname{skew}\bigl(P_x(x,gy)+P_y(x,gy)\,g\,L\bigr)=0.
+\]
+These identities hold in $\operatorname{Frac}(R)$, where each
+base derivation extends uniquely in characteristic zero. All
+coefficient matrices belong to $R$. By Lemma~\ref{linear} the
+stacked system has a maximal minor on the unknown entries of $L_2$
+which is nonzero at $(0,0)$, hence a unit of $R$. Therefore every
+entry of $D_x y_2$ is an $R$-linear combination of $1$ and the
+entries of $D_x y_1$. For $W_1=0$ these entries of $D_x y_2$ lie
+in $R$; for $W_2=0$ there are no such unknowns.
+
+Away from $D=\bigcup_i\{z_i=0\}$ the derivatives of $y_1$ are
+locally bounded on all sheets, by $t_i^{m_i}=z_i$. Thus all
+derivatives of $y$ are locally bounded there on the unramified
+locus. Suppose there were an additional divisorial branch. Choose
+a general ramification point over that branch, avoiding $D$ and
+all bad loci of codimension two. The source and both reduced
+divisors are smooth there, and the map on the ramification divisor
+is locally biholomorphic by generic smoothness. After extraction
+of a unit root the local map is $(s,b)\mapsto (s^e,b)$, $e>1$.
+The closed embedding $(x,y)$ implies $\partial_s y\ne0$ at that
+point since $\partial_s x=0$. But on $s\ne0$ the chain rule and
+the boundedness just proved give $\partial_s y\to0$ as $s\to0$,
+a contradiction.
+
+Thus the branch is contained in $D$, up to a set of complex
+codimension at least two. In a small coordinate polydisk the
+complement of $D$ has fundamental group $\mathbf Z^s$. Removing
+an additional analytic set of codimension at least two does not
+alter this group, by general position of loops and homotopies
+with respect to a Whitney stratification. The unramified cover
+over this complement is connected: the chosen normal local
+source is irreducible and remains connected after removal of a
+proper analytic subset on a sufficiently small representative.
+Its deck group $H$ is consequently a quotient of $\mathbf Z^s$.
+
+Now $H$ is abelian and the $t_i$ from Lemma~\ref{characters}
+span all of $V$. They generate the special fibre algebra since
+it is local Artinian, hence generate $R$ over $A$ by Nakayama
+applied to the quotient by the finite $A$-subalgebra they generate.
+The resulting surjection
+\[
+       A[T_1,\ldots,T_s]/(T_i^{m_i}-z_i)_{i=1}^s
+                       \ \longrightarrow\ R
+\]
+is an isomorphism. Its source is regular and integral: in the
+coordinates of Lemma~\ref{characters}, simply replace the first
+$s$ base parameters with the $T_i$.
+Both sides have dimension $n$. The field extension of this coordinate
+power map has group $\prod_i\mu_{m_i}$, as asserted.
+\end{proof}
+
+\begin{corollary}
+Let $X$ be smooth, connected and projective over $\C$, and
+$S\subset T^*X$ a connected normal closed spectral support,
+finite Galois of degree $d$ over $X$ and with mean covector zero.
+For each $m\ge1$ and each finite extension $K/\mathbf Q_p$, the
+datum $m[S]$ belongs to the complex $\mathrm{SL}_{md}$ Hitchin
+image if and only if it belongs to the full Berkovich
+$\mathrm{SL}_{md}$ Hitchin image over $K$.
+\end{corollary}
+\begin{proof}
+The tautological form pulls back to a closed holomorphic one-form
+on a smooth projective resolution. At each point of a normal Galois
+cover the map of germs is the quotient by its stabilizer. Therefore
+Theorem~\ref{main} gives smoothness and local normal-crossing
+branch. The comparison in the given rank and determinant now
+follows from the normal-crossing theorem of \cite[Theorem 1]{NC}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{NC} \emph{Comparison in the original rank for normal spectral
+covers with normal-crossing branch}, project note,
+\href{normal_crossing_spectra_in_the_original_rank.tex}{source}.
+\end{thebibliography}
+\end{document}

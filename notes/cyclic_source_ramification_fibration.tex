@@ -1,0 +1,519 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Stab}{\operatorname{Stab}}
+
+\title{Cyclic source ramification forces collinear spectral covectors}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We replace a condition on the branch divisor in the base by a
+condition on the individual ramified germs in the spectral source.
+Different immersed branch images are initially allowed to intersect,
+be tangent, or have self-intersections.  The Galois closure may
+therefore be singular.  Total transforms of source ramification
+curves, including their exceptional components, retain the nef
+square-zero property needed for the Albanese argument.
+The conclusion is collinearity; in particular these additional
+branch intersections turn out to be impossible when $c_2(X)\ne0$.
+This does not cover cusp germs or corank-two points.
+
+\section{Statement and source normal bundles}
+
+Let $X$ be a connected smooth projective complex surface and let
+\[
+ i:T\hookrightarrow T^*X,\qquad p:T\longrightarrow X
+\]
+be a full smooth reduced finite spectral surface of degree $a>1$.
+Its tautological holomorphic one-form is closed, since $T$ is
+projective, and its embedding is Lagrangian.
+We impose the following local condition: at every ramified point
+there are analytic source and target coordinates in which
+\begin{equation}\label{eq:cyclic}
+ (u,v)\longmapsto (u,v^e),\qquad e\ge2.
+\end{equation}
+The coordinates on the target may depend on the chosen source
+point.  Thus this is \emph{not} initially a condition that all the
+branch germs through a base point are the same, or transverse.
+
+\begin{theorem}\label{thm:collinear}
+Assume $c_2(X)\ne0$ and \eqref{eq:cyclic} at every ramified point.
+After subtracting the mean spectral one-form, all spectral
+covectors belong to an actual line subbundle
+$L\subset\Omega_X^1$.  The translated $T$ is monic of degree
+$a$ in $\Tot(L)$, and its reduced branch divisor is smooth,
+with disjoint irreducible components.
+\end{theorem}
+
+The ramification is nonempty.  Indeed the Lagrangian Chern identity
+$c_2(T)=a^2c_2(X)$, compared with $c_2(T)=a c_2(X)$ for an
+etale cover, rules out an etale cover of degree greater than one
+under the stated Euler-number hypothesis.  The same compact-cycle
+argument makes $T$ connected and makes its pullback to every
+connected finite etale cover of $X$ connected: two disjoint
+spectral components of positive degrees $d_1,d_2$ would have
+intersection $d_1d_2c_2(X)\ne0$.  These facts are also proved
+in \cite{Tensor}.
+
+Write the ramification divisor as
+\[
+ R=\sum_j(e_j-1)R_j.
+\]
+Condition \eqref{eq:cyclic} says that the reduced curves $R_j$
+are smooth and disjoint, their maps into $X$ are immersions,
+and the kernel of $dp$ is transverse to them.  In particular
+$e_j$ is constant along $R_j$.
+
+\begin{lemma}\label{lem:source-normal}
+Every $R_j$ is nef and has square zero.  More precisely,
+\[
+ N_{R_j/T}^{\otimes(e_j+1)}\simeq\OO_{R_j}.
+\]
+\end{lemma}
+\begin{proof}
+On $R_j$ put $K=\ker(dp)$ and $I=\operatorname{im}(dp)$.
+The Lagrangian vertical derivative identifies
+$K=\operatorname{Ann}(I)\subset p^*\Omega_X^1$.
+The determinant of the tangent sequence consequently gives
+\[
+ K^{\otimes2}=\OO_T(-R)|_{R_j}.
+\]
+Transversality identifies $K=N_{R_j/T}$.  Since the reduced
+ramification components are disjoint, the displayed equality
+becomes $N_{R_j/T}^{\otimes2}=N_{R_j/T}^{-(e_j-1)}$.
+It gives the claimed torsion identity and $R_j^2=0$.
+An effective irreducible curve of square zero is nef, since
+its intersection with every other irreducible curve is
+nonnegative.
+\end{proof}
+
+\section{Local inertia on the possibly singular Galois closure}
+
+Translate the trace to zero.  Let $Y\to X$ be the normal Galois
+closure, with group $G$, and choose a projective $G$-equivariant
+resolution $\mu:Z\to Y$.  The labeled maps to $T$ will be
+written $q_i:Y\to T$, and their compositions with $\mu$ will
+also be denoted $q_i$ when the source is clear.  Put
+\[
+ \omega_i=q_i^*i^*\lambda_{\mathrm{Liouv}}
+       \in H^0(Z,\Omega_Z^1),\qquad
+ W=\operatorname{span}_{\C}\{\omega_i\}.
+\]
+The forms are pairwise distinct, sum to zero, and the action
+of $G$ on $W$ is faithful.  These assertions follow on the
+common etale locus from the distinct embedded spectral roots.
+
+\begin{lemma}\label{lem:local-inertia}
+Fix a base point $x$ and a point of $Y$ above it.  Let
+$f_1=0,\ldots,f_k=0$ be the distinct local reduced branch
+germs through $x$.  Each $f_l$ defines a smooth curve germ.
+The local Galois group is
+\[
+ \prod_{l=1}^k C_{M_l},
+\]
+where $M_l$ is the least common multiple of the source
+ramification indices over $f_l=0$.  Different factors act
+on disjoint subsets of the labeled sheets.  The corresponding
+normal Galois germ is
+\begin{equation}\label{eq:root-model}
+ s_l^{M_l}=f_l\quad(1\le l\le k).
+\end{equation}
+In particular, all local prime divisors lying over one fixed
+branch germ have the same cyclic inertia subgroup.
+\end{lemma}
+\begin{proof}
+Isolate the finitely many points of the fiber of $T\to X$ in
+small disjoint neighborhoods.  Each nontrivial local cover is
+cyclic of the form \eqref{eq:cyclic}, branched over one smooth
+germ.  In fixed target coordinates its field is obtained by
+adjoining an $e$th root of the equation $f_l$, since the
+additional unit has an analytic $e$th root.
+Taking the compositum of these local covers gives
+\eqref{eq:root-model}.  The degrees for distinct $f_l$ are
+independent: the divisorial valuations of the distinct
+irreducible equations separate the Kummer characters.  The
+group is the displayed product.  Equivalently, meridians about
+the different germs act independently, and a local source
+germ is moved by only the factor for its own branch.
+
+The complete-intersection algebra in \eqref{eq:root-model}
+is a domain, is Cohen--Macaulay, and is regular in codimension
+one: away from the finitely many branch intersections its
+localizations are smooth cyclic covers of a smooth divisor.
+It is therefore normal.  This is the local normal Galois
+closure, even when the germs $f_l$ are tangent or more than
+two of them meet.  Its abelian group acts by scaling the
+$s_l$, which proves the inertia assertion.
+\end{proof}
+
+For every $i,j$ consider the effective Cartier divisor
+$q_i^*R_j$ on $Y$ and its total transform on $Z$.
+Let $D$ denote a nonempty connected component of the support
+of such a total transform, equipped with its inherited positive
+divisor multiplicities.
+
+\begin{lemma}\label{lem:total}
+Every such $D$ is nef and has $D^2=0$.
+There is a nontrivial cyclic subgroup $I_D\subset G$ which
+fixes its image in $Y$ pointwise.  Every nonexceptional
+component of $D$ has inertia subgroup $I_D$.  For every
+$\sigma\in I_D$ and every labeled sheet $i$,
+\begin{equation}\label{eq:vanish}
+ (\omega_i-\omega_{\sigma i})|_{D_{\mathrm{red}}}=0.
+\end{equation}
+At least one of these differences is nonzero.
+\end{lemma}
+\begin{proof}
+The total transform of $q_i^*R_j$ is nef with square zero by
+Lemma~\ref{lem:source-normal} and projection.  Its distinct
+connected support components are disjoint.  Each inherits
+nefness: on one of its own irreducible components its
+intersection equals that with the whole nef divisor, and
+on every other curve it is nonnegative.  Their squares are
+nonnegative and sum to zero, so each has square zero.
+
+Locally at a point of $q_i^*R_j$ in $Y$, the selected source
+coordinate is a unit times $s_l^{M_l/e_j}$ in
+\eqref{eq:root-model}.  Thus its support is exactly
+$\{s_l=0\}$ there.  All the prime divisors in this local
+support have the same inertia subgroup $C_{M_l}$, and this
+subgroup fixes the entire support pointwise.
+This assignment of an inertia subgroup is locally constant
+on the support: on an overlap it agrees at a generic point
+of any common curve germ.  It is therefore constant on
+each connected support component in $Y$.
+The resolution has connected fibers, so its inverse image
+has the same connected-component decomposition.  This gives
+the asserted $I_D$ on $Z$.  Its elements fix all the strict
+transforms of these divisorial components pointwise, although
+they need not fix every exceptional curve pointwise.
+
+On the image of $D$ in $Y$ the maps $q_i$ and $q_{\sigma i}$
+agree.  Hence their cotangent-valued roots agree, and their
+pulled-back one-forms agree on every component of $D$,
+including all exceptional components.  This proves
+\eqref{eq:vanish}.  A nonidentity inertia element moves a
+sheet, and the corresponding forms are distinct; hence
+some difference is nonzero.
+\end{proof}
+
+\section{Curve fibrations from total transforms}
+
+\begin{lemma}\label{lem:albanese}
+Let $D$ be a nonzero connected effective nef divisor of
+square zero on a smooth projective surface $Z$.  If a
+nonzero holomorphic one-form $\alpha$ restricts to zero on
+the normalizations of all components of $D$, there is a
+surjective morphism with connected fibers
+\[
+ g:Z\longrightarrow C
+\]
+to a smooth projective curve, such that $\alpha$ is pulled
+back from $C$ and $D$ is a positive rational multiple of
+an entire fiber.  The fibration is uniquely determined,
+up to an isomorphism of its base, by the support of $D$.
+\end{lemma}
+\begin{proof}
+Quotient $\Alb(Z)$ by the abelian subvariety generated by
+the images of the Albanese varieties of the normalized
+components of $D$.  The form $\alpha$ descends to that
+quotient.  The resulting map is constant on each component
+of $D$, and therefore constant on its connected support.
+Its image is not a point, since $\alpha\ne0$.
+If its image had dimension two, the pullback of an ample
+class would have positive square and zero intersection
+with $D$.  Hodge index would force $D^2<0$, since $D$ is
+a nonzero effective numerical class.  Thus its image is
+a curve, and its Stein factorization gives $g$ and the
+required form on the smooth base $C$.
+
+Let $F$ be the fiber containing $D$.  Nefness and
+$D\cdot F=0$ give $D\cdot E=0$ for every irreducible
+component $E$ of $F$.  A component of $F$ outside $D$
+could consequently meet none of the components of $D$.
+Connectedness of $F$ excludes any such component.
+Write $F=\sum m_sC_s$ and $D=\sum d_sC_s$, and set
+$c=\max_s(d_s/m_s)$.  The divisor $cF-D$ is effective,
+has a zero coefficient, and has zero intersection with
+every $C_s$.  If it were nonzero, connectedness of the
+fiber would give an intersection between a zero-coefficient
+component and a positive-coefficient component, making
+its intersection with the former positive.  This is
+impossible.  Thus $D=cF$.
+
+If two connected-fiber maps have this support as an
+entire fiber, their fiber classes are proportional.
+Their map to the product of their bases cannot have
+two-dimensional image.  Stein factorization and the
+connectedness of the fibers identify the two bases and
+the maps.
+\end{proof}
+
+Apply Lemma~\ref{lem:albanese} to the divisors in
+Lemma~\ref{lem:total}.  Group them into families according
+to their uniquely determined connected-fiber fibration,
+and denote these maps and their form spaces by
+\[
+ g_a:Z\to C_a,\qquad U_a=g_a^*H^0(C_a,\Omega_{C_a}^1).
+\]
+Every resolution-exceptional curve is contracted by every
+$g_a$.  Indeed all labeled one-forms restrict to zero on
+such a curve, since its images in $X$ and in $T$ are points.
+The particular nonzero difference defining $g_a$ is
+$g_a^*\eta_a$ with $\eta_a\ne0$.  A nonconstant map of the
+normalized exceptional curve to $C_a$ would pull this form
+back nontrivially, a contradiction.  Thus each $g_a$ also
+descends to the normal surface $Y$.  No pointwise fixedness
+of exceptional curves under inertia is asserted or used.
+
+\begin{lemma}\label{lem:inertia-action}
+For a divisor $D$ in family $a$, every element of $I_D$
+preserves every fibration $g_b$ and acts trivially on its
+base when $b\ne a$.  Moreover
+\[
+ (1-\sigma)W\subset U_a\qquad(\sigma\in I_D).
+\]
+\end{lemma}
+\begin{proof}
+The subgroup $I_D$ preserves $D$, so uniqueness preserves
+$g_a$.  Every nonzero difference in
+\eqref{eq:vanish}, applied again to this same divisor,
+is pulled back from this same fibration.  This proves
+the displayed inclusion.
+
+Fix $b\ne a$ and a divisor $D_b$ defining family $b$.
+There is a nonexceptional irreducible component $F$ of
+$D$ which is horizontal for $g_b$.  Otherwise every
+component of $D$ would be vertical, since the exceptional
+ones already are.  Its connected support would be in a
+single $g_b$-fiber.  The nef square-zero fiber argument
+would make it the whole fiber, identifying the two
+families, a contradiction.
+The curve $F$ is fixed pointwise by $I_D$ and meets
+$D_b$, since it maps surjectively to $C_b$.
+Choose $z\in F\cap D_b$, and write $D_b$ as a connected
+support component of $q_j^*R_l$ on $Z$.
+
+Consider the local branch germs downstairs in $X$ at
+the image of $z$.  The germ associated to $F$ differs
+from the germ associated to $q_j^*R_l$.
+If they were the same, the local model
+\eqref{eq:root-model} would make the total transform of
+$q_j^*R_l$ contain an open germ of $F$.  Irreducibility
+would then put all of $F$ in this divisor; because it
+meets the connected component $D_b$, it would lie in
+$D_b$, contradicting horizontality.
+
+The two local cyclic inertia groups therefore have
+disjoint sheet supports by Lemma~\ref{lem:local-inertia}.
+In particular every $\sigma\in I_D$ fixes sheet $j$.
+It globally preserves $q_j^*R_l$, and, as it fixes
+$z$ on $F$, it preserves its connected support component
+$D_b$.  Uniqueness now makes $\sigma$ preserve $g_b$.
+Its induced automorphism of $C_b$ is the identity because
+the pointwise fixed curve $F$ surjects onto $C_b$.
+\end{proof}
+
+\section{The product of inertia families}
+
+Let $N\triangleleft G$ be generated by all divisorial
+inertia subgroups.  Every such subgroup occurs as some
+$I_D$: choose a sheet moved by its generic inertia, and
+take the corresponding source ramification component.
+An inertia subgroup cannot belong to two different
+families.  A nonzero difference of a form and its inertia
+translate would otherwise be pulled back from both
+curve fibrations.  Their generic cotangent directions,
+and hence their connected-fiber fibrations, would coincide.
+
+Let $N_a$ be generated by the subgroups in family $a$.
+Lemma~\ref{lem:inertia-action} gives
+\begin{equation}\label{eq:product}
+ N=\prod_a N_a,
+ \qquad W=W^N\oplus\bigoplus_a W_a,
+ \qquad W_a\subset U_a,
+\end{equation}
+with each $N_b$ acting trivially on $W_a$ for $b\ne a$.
+Here are the elementary group and linear-algebra details.
+For inertia elements $\sigma,\tau$ in different families,
+their cross-terms on $W$ vanish:
+\[
+ (\sigma-1)(\tau-1)W=(\tau-1)(\sigma-1)W=0.
+\]
+They commute on $W$ and hence in $G$ by faithfulness.
+Products in $N_a$ preserve $U_a$ and satisfy
+$(1-g)W\subset U_a$.  If an element of $N_a$ belongs
+also to the product of the other factors, it fixes
+$U_a$, so $(1-g)^2W=0$.  Its finite order forces it to
+act trivially, proving the internal direct product.
+The commuting averages
+\[
+ e_a=\frac1{|N_a|}\sum_{g\in N_a}g
+\]
+satisfy $(1-e_a)(1-e_b)=0$ for $a\ne b$.
+Setting $W_a=(1-e_a)W$ gives \eqref{eq:product}.
+
+The finite normal cover $X_1=Y/N\to X$ is unramified
+in codimension one, hence etale by purity of the branch
+locus \cite{Purity}.  This is valid without smoothness
+of $Y$.  The smooth spectrum
+$\widehat T=T\times_X X_1$ is connected by the initial
+compact-cycle argument.  Thus $N$ is transitive on the
+sheets.  Since the root sum is zero, $W^N=0$.
+
+Decompose one root according to \eqref{eq:product}.
+Its orbit is the full Cartesian sum of the $N_a$-orbits
+of its components:
+\begin{equation}\label{eq:roots}
+ \{\omega_i\}
+   =\left\{\sum_a w_{a,j_a}:(j_a)_a\in\prod_a I_a\right\}.
+\end{equation}
+Every orbit has size $d_a>1$; otherwise its group would
+fix the chosen root, hence every root by commutation and
+transitivity, contradicting faithfulness.
+The projected roots are constant linear combinations of
+the original cotangent-valued sections on $Y$.
+They are holomorphic there, and their invariant finite
+root sets define finite reduced embedded spectral
+surfaces $T_a\subset T^*X_1$.  The sums in
+\eqref{eq:roots} are distinct generically and have full
+degree $a=\prod_a d_a$.
+
+The normal tensor-algebra theorem \cite[Theorem 1]{Tensor}
+now gives
+\begin{equation}\label{eq:factors}
+ \widehat T=\prod_{a,X_1}T_a,
+\end{equation}
+with every factor and every partial product smooth,
+finite flat, and spectrally embedded.
+This is the step which replaces the smooth local
+Galois-cover argument in the normal-crossing proof.
+No normalization is substituted for the tensor algebra.
+Since $W_a\subset U_a$, the roots of each factor are
+generically collinear.
+
+\section{Excluding a second family and descending the line}
+
+There cannot be two different families.
+Indeed let $B_a,B_b$ be the pushforwards of the
+ramification divisors of their factors in
+\eqref{eq:factors}.  The tensor Chern identity of
+\cite[Theorem 3]{Tensor} gives
+\[
+ B_aB_b=d_ad_b(d_a-1)(d_b-1)c_2(X_1)\ne0.
+\]
+Their branch divisors have no common component: over a
+general common branch point their rank-one differential
+images would be the same tangent line, making the full
+fiber product singular.  Thus $B_aB_b\ge0$, and the
+displayed nonzero number is positive.  Choose a point
+in their branch intersection and ramified points of
+both factors above it.
+Smoothness of the full fiber product forces their
+differential images to be distinct lines spanning the
+target tangent plane.  The differential of the full
+projection at the resulting tuple has image contained
+in the intersection of those two lines, hence has
+rank zero.  This contradicts \eqref{eq:cyclic}, which
+is preserved by etale base change.
+Thus there is exactly one family, and all the original
+trace-free covectors are generically collinear.
+
+This collinearity descends from $X_1$ to $X$.
+To obtain an actual line subbundle, use normalized
+trace to write
+\[
+ p_*\OO_T=\OO_X\oplus E^\vee.
+\]
+The centered tautological covector induces
+$\beta:E\to\Omega_X^1$.  Its rank is generically one,
+so all $2\times2$ minors vanish everywhere.
+Its rank cannot be zero at a point: the cotangent
+coordinate functions would then all be scalars in
+the fiber algebra, contradicting its generation by
+the spectral embedding and its dimension $a>1$.
+Its image is therefore a line subbundle $L$.
+The fiber algebra is generated by its single linear
+coordinate; $1,z,\ldots,z^{a-1}$ is a local basis and
+the characteristic polynomial gives a monic equation
+of degree $a$ in $\Tot(L)$.
+
+Finally take local Frobenius coordinates with
+$L=\OO\,ds$.  On the etale locus a spectral root is
+$b_i(s,t)\,ds$.  Closedness gives $\partial_t b_i=0$.
+The symmetric coefficients of the monic polynomial
+therefore depend only on $s$ everywhere, by analytic
+continuation.  The local reduced branch is a union
+of distinct leaves $s=\mathrm{constant}$.
+It is smooth, with disjoint components globally.
+This proves Theorem~\ref{thm:collinear}.
+
+\begin{corollary}\label{cor:low-index-tensor}
+Let $X$ be a smooth projective minimal surface of
+general type.  Suppose a full smooth tensor-sum
+spectrum has two nontrivial factors and all generic
+ramification indices of one factor are at most three.
+Both factors are collinear, the full reduced branch
+is simple normal crossing, and $X$ has a finite
+etale cover by a product of curves.
+\end{corollary}
+\begin{proof}
+The low-index corank theorem of \cite{Reduced}
+and the mixed nilradical argument of \cite{Mixed}
+make every ramification germ of that factor
+cyclic of index two or three.  Theorem
+\ref{thm:collinear} makes it collinear.
+Apply the collinear tensor-factor theorem of
+\cite[Theorem 1]{ColTensor} to obtain the conclusions.
+\end{proof}
+
+\begin{remark}[Arithmetic scope]
+For actual semisimple representations over finite
+extensions of $\mathbf Q_2$, the same hypotheses
+give ramification parity modulo integral torsion,
+and therefore zero-rational-Chern-class polystable
+Higgs realization, by the established collinear
+and product-quotient results.  If the factorization
+exists only after finite etale base change, one
+applies the product-quotient theorem on the original
+base; one does not assume parity descends through
+an even-degree cover.  The case of a general
+tensor-indecomposable spectrum with cusp or
+corank-two points remains outside this argument.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Tensor} Companion note,
+\emph{Tensor factors of smooth embedded spectral surfaces},
+\path{smooth_tensor_factor_bound.tex}.
+\bibitem{Purity} The Stacks Project Authors,
+\emph{Purity of branch locus}, Lemma 58.21.4,
+\url{https://stacks.math.columbia.edu/tag/0BMB}.
+\bibitem{Reduced} Companion note,
+\emph{Low-index ramification in a smooth spectral tensor product},
+\path{reduced_ramification_tensor_reduction.tex}.
+\bibitem{Relations} Companion note,
+\emph{Ramified-point relations and nefness for spectral tensor factors},
+\path{ramification_relation_nefness.tex}.
+\bibitem{Mixed} Companion note,
+\emph{Nefness for mixed double and triple ramification relations},
+\path{low_index_ramification_relation_nefness.tex}.
+\bibitem{ColTensor} Companion note,
+\emph{A collinear tensor factor forces product geometry},
+\path{smooth_tensor_collinear_factor.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1201 @@
+Explain microlocal sheaf theory
+===============================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-09-21 15:26 EDT ──
+
+Can you give me a tutorial on microlocal sheaf theory/microlocalization?
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:26 EDT ──
+
+I’ll build up the geometry of microsupport, then explain microlocalization and work through some examples. I’ll also check references for the conventions and further reading.
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:27 EDT ──
+
+The key example is a half-line: including or excluding its endpoint reverses the singular cotangent direction. I’m checking those signs and shifts, and I’ll use the visualization skill to make that example explorable. I’ll assume familiarity with sheaves and derived categories.
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:29 EDT ──
+
+There are two related constructions called microlocalization: localizing the category of sheaves near cotangent directions, and Sato’s functor obtained from specialization and Fourier–Sato transform. I’ll explain both. One useful subtlety is that a “microstalk” needs a choice of Morse test: different tests at the same covector can change its cohomological shift.
+
+
+── ASSISTANT   ·   2026-09-21 15:32 EDT ──
+
+**Microlocal sheaf theory studies a sheaf near a point together with a cotangent direction.** Its basic invariant, the *microsupport*, records the directions in which local cohomology fails to propagate. Microlocalization then lets us study sheaves while retaining only their behavior near specified cotangent directions.
+
+I’ll explain the classical theory on a real manifold, assuming familiarity with sheaves and derived categories. Let \(k\) be a field and \(F\in D^b(k_X)\).
+
+The geometric intuition is that a covector \(\xi\in T_x^*X\) specifies an infinitesimal, cooriented hypersurface through \(x\). Choose a function \(\phi\) with \(d\phi_x=\xi\). We can ask whether sections defined on
+\[
+\{\phi<\phi(x)\}
+\]
+extend across the level hypersurface. This explains why cotangent directions appear: differentials of functions describe the boundaries across which we test propagation.
+
+The algebraic object measuring this is the **local Morse complex**
+\[
+M_{x,\phi}(F)
+:=
+\bigl(R\Gamma_{\{\phi\geq\phi(x)\}}F\bigr)_x.
+\]
+Here \(R\Gamma_ZF\) denotes the derived sheaf of sections supported in \(Z\).
+
+To unpack it, write \(j:\{\phi<\phi(x)\}\hookrightarrow X\), working near \(x\). The local-cohomology triangle gives
+\[
+R\Gamma_{\{\phi\geq\phi(x)\}}F
+\longrightarrow F
+\longrightarrow Rj_*j^{-1}F
+\xrightarrow{+1}.
+\]
+Consequently,
+\[
+M_{x,\phi}(F)
+\simeq
+\operatorname{Fib}\!\left(
+F_x\longrightarrow (Rj_*j^{-1}F)_x
+\right).
+\]
+Vanishing means that the germ at \(x\) is completely recovered from the side \(\phi<\phi(x)\), including all derived information.
+
+The precise definition is:
+\[
+\boxed{
+(x,\xi)\notin SS(F)
+\iff
+\begin{gathered}
+\text{there is a neighborhood }W\subset T^*X\text{ of }(x,\xi)\\
+\text{such that }M_{y,\psi}(F)=0
+\text{ whenever }(y,d\psi_y)\in W.
+\end{gathered}}
+\]
+The quantifier over **all nearby tests** matters. Testing one linear function at one point is insufficient in general. The resulting \(SS(F)\) is closed and invariant under positive rescaling of covectors. See [Schapira’s introduction](https://webusers.imj-prg.fr/~pierre.schapira/ConfSurveys/ShvSym.pdf).
+
+Let’s calculate the example that fixes the signs.
+
+Suppose \(X=\mathbb R\), and \(F\) is constructible for the stratification
+\[
+(-\infty,0),\quad \{0\},\quad (0,\infty).
+\]
+Locally, it is described by complexes and generization maps
+\[
+V_-\xleftarrow{a}V_0\xrightarrow{b}V_+.
+\]
+Using the tests \(\phi=x\) and \(\phi=-x\), respectively, gives
+\[
+\mu_+(F):=M_{0,x}(F)=\operatorname{Fib}(a),
+\qquad
+\mu_-(F):=M_{0,-x}(F)=\operatorname{Fib}(b).
+\]
+Thus the positive covector detects failure of the map toward the **left** to be an equivalence: the complementary open half-space for \(\phi=x\) is \(x<0\).
+
+Write \(k_A\) for the constant sheaf on a locally closed subset \(A\), extended by zero; for open \(A\), this means \(j_!k\).
+
+| \(F\) | Diagram \(V_-\leftarrow V_0\rightarrow V_+\) | \(\mu_+(F)\) | \(\mu_-(F)\) |
+|---|---|---|---|
+| \(k_{\mathbb R}\) | \(k\xleftarrow{1}k\xrightarrow{1}k\) | \(0\) | \(0\) |
+| \(k_{[0,\infty)}\) | \(0\leftarrow k\xrightarrow{1}k\) | \(k\) | \(0\) |
+| \(k_{(0,\infty)}\) | \(0\leftarrow0\rightarrow k\) | \(0\) | \(k[-1]\) |
+| \(k_{\{0\}}\) | \(0\leftarrow k\rightarrow0\) | \(k\) | \(k\) |
+
+The shift follows from \(\operatorname{Fib}(0\to k)=k[-1]\); in cohomological conventions, this has cohomology in degree \(1\).
+
+It follows that
+\[
+SS(k_{[0,\infty)})
+=
+\{(x,0):x\geq0\}
+\cup
+\{(0,\xi):\xi\geq0\},
+\]
+whereas
+\[
+SS(k_{(0,\infty)})
+=
+\{(x,0):x\geq0\}
+\cup
+\{(0,\xi):\xi\leq0\}.
+\]
+
+**Including or excluding the endpoint reverses the singular cotangent direction.** Notice also that the open half-line sheaf has zero stalk at \(0\), yet has nontrivial microlocal information there.
+
+[Visualization: microsupport-half-lines.html]
+
+These calculations explain much of the general geometry:
+
+- \(SS(F)\) lies in the zero section exactly when all cohomology sheaves of \(F\) are locally constant.
+- For a closed smooth submanifold \(Y\subset X\),
+  \[
+  SS(k_Y)=T_Y^*X
+  =\{(y,\xi):\xi|_{T_yY}=0\}.
+  \]
+- Microsupport is always coisotropic. For real-constructible sheaves in the usual subanalytic setting, it is a possibly singular conic Lagrangian subset.
+
+These foundational results are reviewed in [Guillermou, §1.2](https://arxiv.org/pdf/1905.07341).
+
+The conormal example is worth understanding directly. If \(d\phi_x|_{T_xY}\neq0\), the function \(\phi|_Y\) is locally a coordinate, and the constant sheaf on \(Y\) propagates across its level sets. If \(\phi\) vanishes on \(Y\), however, the entire sheaf is supported in \(\{\phi\geq0\}\), so the Morse complex is nonzero. The obstruction therefore lives in the conormal directions.
+
+This leads to a powerful **Morse-theoretic interpretation**. Suppose \(f:X\to\mathbb R\) is proper on \(\operatorname{supp}(F)\), and
+\[
+(x,df_x)\notin SS(F)
+\qquad\text{for }a\leq f(x)<b.
+\]
+Then restriction induces an equivalence
+\[
+R\Gamma(\{f<b\};F)
+\xrightarrow{\sim}
+R\Gamma(\{f<a\};F).
+\]
+For \(F=k_X\), the condition says that \(df\neq0\) throughout the relevant band: ordinary Morse theory reappears. For a general sheaf, the possible critical events occur where the graph of \(df\) meets its microsupport. This is the [microlocal Morse lemma](https://webusers.imj-prg.fr/~pierre.schapira/ResPapers/KGSDuke.pdf).
+
+There is a subtlety in calling \(M_{x,\phi}(F)\) “the microstalk at \((x,\xi)\).” Its degree can depend on the test function beyond its differential. For example, take
+\[
+X=\mathbb R^2,\qquad F=k_{\{y=0\}},\qquad p=(0,dy).
+\]
+Both \(\phi=y+x^2\) and \(\psi=y-x^2\) have differential \(dy\) at the origin, but
+\[
+M_{0,\phi}(F)=k,\qquad
+M_{0,\psi}(F)=k[-1].
+\]
+On the support of \(F\), the first support condition includes the entire line; the second includes only its origin. Their local cohomology differs accordingly. A microstalk therefore involves an appropriate Morse test and grading convention.
+
+Now we can make **categorical microlocalization** precise. For an open set \(U\subset T^*X\), form the Verdier quotient
+\[
+D^b(k_X;U)
+:=
+D^b(k_X)\Big/
+\{F:SS(F)\cap U=\varnothing\}.
+\]
+It discards sheaves with no microlocal information in \(U\). A map \(F\to G\) becomes invertible when
+\[
+SS(\operatorname{Cone}(F\to G))\cap U=\varnothing.
+\]
+For a single cotangent point \(p\), the analogous quotient \(D^b(k_X;p)\) is the category of microlocal germs at \(p\).
+
+As \(U\) varies, these quotients form a presheaf of categories. Using a dg or stable enhancement and sheafifying gives the sheaf of categories usually denoted \(\mu\mathrm{sh}\). Sheafification is essential: sections of the resulting sheaf need not equal the original quotient over an arbitrary open set. See [Kuo’s notes, Definition 2.10](https://chriskuo0.github.io/homepage/A_quick_introduction_of_microlocal_sheaf_theory.pdf).
+
+Here is a concrete identification in this quotient. There is a triangle
+\[
+k_{(-\infty,0)}
+\longrightarrow k_{\mathbb R}
+\longrightarrow k_{[0,\infty)}
+\xrightarrow{+1}.
+\]
+At \(p=(0,dx)\), the locally constant middle term becomes zero. Hence
+\[
+\boxed{
+k_{[0,\infty)}
+\simeq k_{(-\infty,0)}[1]
+\quad\text{in }D^b(k_{\mathbb R};p).
+}
+\]
+These sheaves have very different ordinary supports, but their singularity in this cotangent direction agrees after the shift. You can check this directly using the fiber formulas above.
+
+Morphisms also have a microlocal description. There is a complex of sheaves
+\[
+\mu\mathrm{hom}(F,G)\in D^b(k_{T^*X})
+\]
+satisfying
+\[
+\operatorname{supp}\mu\mathrm{hom}(F,G)
+\subset SS(F)\cap SS(G)
+\]
+and
+\[
+\operatorname{Hom}_{D^b(k_X;p)}(F,G)
+\cong
+H^0\!\left(\mu\mathrm{hom}(F,G)_p\right).
+\]
+Thus \(\mu\mathrm{hom}\) records morphisms locally in cotangent space. If \(\pi:T^*X\to X\), it also satisfies
+\[
+R\pi_*\mu\mathrm{hom}(F,G)
+\simeq R\mathcal Hom(F,G).
+\]
+The pointwise Hom formula does not automatically extend to arbitrary opens in the un-sheafified quotient. These statements are in [Schapira, §§4–5](https://webusers.imj-prg.fr/~pierre.schapira/LectNotes/MuShv.pdf).
+
+Near a nonzero point of a **smooth conic Lagrangian** \(\Lambda\), the microlocal category restricted to objects microsupported in \(\Lambda\) is locally modeled by complexes of vector spaces—perfect complexes in the finite constructible setting. A normalized microstalk realizes this model. Globally, grading and orientation twisting complicate the identification with ordinary local systems; singular points of \(\Lambda\) introduce additional gluing data. This is developed through [contact transformations and simple sheaves](https://link.springer.com/chapter/10.1007/978-3-662-02661-8_9).
+
+There is also the older, related **Sato microlocalization functor**. Given a smooth submanifold \(N\subset X\), it produces an actual complex of sheaves on the conormal bundle:
+\[
+\mu_NF\in D^b(k_{T_N^*X}).
+\]
+Its construction has two steps:
+\[
+F
+\ \xmapsto{\text{specialization}}\
+\nu_NF\text{ on }T_NX
+\ \xmapsto{\text{Fourier--Sato}}\
+\mu_NF\text{ on }T_N^*X.
+\]
+Specialization uses deformation to the normal bundle. In coordinates \(N=\{z=0\}\), imagine replacing \(z\) by \(tv\) and taking the sheaf-theoretic limit as \(t\to0^+\).
+
+The Fourier–Sato transform exchanges a vector bundle \(E\) with its dual. For a conic sheaf \(G\) on \(E\), one convention is
+\[
+G^\wedge
+=
+Rp_{2!}\!\left(
+p_1^{-1}G\otimes
+k_{\{\langle v,\xi\rangle\leq0\}}
+\right).
+\]
+Thus
+\[
+\boxed{\mu_NF=(\nu_NF)^\wedge.}
+\]
+The half-space kernel is a sheaf-theoretic Fourier kernel. See [Schapira, §2](https://webusers.imj-prg.fr/~pierre.schapira/ResPapers/Newspaces.pdf).
+
+The connection with the preceding construction is
+\[
+\mu_NF\simeq\mu\mathrm{hom}(k_N,F),
+\]
+viewed on its conormal support. So \(\mu_NF\) is a particular microlocal Hom object, while categorical microlocalization organizes all sheaves and their morphisms near cotangent directions.
+
+For an algebraic-geometric connection, let \(X\) now be complex and \(\mathcal M\) a coherent \(\mathcal D_X\)-module. Its solution complex satisfies
+\[
+SS\bigl(\operatorname{Sol}(\mathcal M)\bigr)
+=
+\operatorname{Char}(\mathcal M),
+\qquad
+\operatorname{Sol}(\mathcal M)
+=
+R\mathcal Hom_{\mathcal D_X}(\mathcal M,\mathcal O_X),
+\]
+identifying complex and real cotangent bundles via real parts. Microsupport therefore recovers the characteristic variety using only the sheaf of derived solutions. See [Schapira’s ICM article, Theorem 3.1](https://www.imj-prg.fr/wp-content/uploads/2020/prix/schapira1990.pdf).
+
+For further study, I’d use this order:
+
+1. [Schapira’s short review](https://webusers.imj-prg.fr/~pierre.schapira/LectNotes/MuShv.pdf), §§2–5, for microsupport, Morse theory, and the classical constructions.
+2. [Kuo’s introduction](https://chriskuo0.github.io/homepage/A_quick_introduction_of_microlocal_sheaf_theory.pdf), for the modern sheaf-of-categories viewpoint.
+3. [Kashiwara–Schapira, *Sheaves on Manifolds*](https://link.springer.com/book/10.1007/978-3-662-02661-8), Chapters IV–VII, for the full theory.
+
+A useful exercise is to compute \(SS(k_{[a,b)})\) using the three-stalk diagrams at its endpoints. The nonzero covectors at **both** endpoints point in the positive direction; understanding why is a good check that the sign convention has become intuitive.
+
+
+── USER  2   ·   2026-09-21 15:36 EDT ──
+
+Given a constructible sheaf F on X, does one naturally obtain an object of \mu sh supported on SS(F) which measures how F "jumps"?
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:36 EDT ──
+
+I’ll check the precise formulation, especially how the support of the microlocalized object relates to \(SS(F)\).
+
+
+── ASSISTANT   ·   2026-09-21 15:37 EDT ──
+
+**Yes. There is a canonical microlocalization of \(F\) as an object of \(\mu\mathrm{sh}\), and its support is exactly \(SS(F)\).** The choices involved in representing microstalks by complexes do not prevent this categorical object from being canonical.
+
+Explicitly, for each open \(U\subset T^*X\), take the image of \(F\) in
+\[
+\mu\mathrm{sh}^{\mathrm{pre}}(U)
+=
+\mathrm{Sh}(X)\big/
+\{G:SS(G)\cap U=\varnothing\}.
+\]
+These images are compatible under restriction. After sheafification they define
+\[
+\operatorname{mic}(F)\in
+\Gamma(T^*X,\mu\mathrm{sh}).
+\]
+At a cotangent point \(p\), its categorical germ satisfies
+\[
+\operatorname{mic}(F)_p=0
+\quad\Longleftrightarrow\quad
+p\notin SS(F).
+\]
+Equivalently, setting \(\Lambda=SS(F)\), this is an object of
+\[
+\Gamma(T^*X,\mu\mathrm{sh}_{\Lambda}),
+\]
+where \(\mu\mathrm{sh}_{\Lambda}\) denotes the subsheaf of categories consisting of objects supported in \(\Lambda\). This is the construction in [Kuo’s notes, §2.3](https://chriskuo0.github.io/homepage/A_quick_introduction_of_microlocal_sheaf_theory.pdf).
+
+To isolate how \(F\) **jumps**, restrict to the punctured cotangent bundle:
+\[
+\operatorname{mic}^{\times}(F)
+:=
+\operatorname{mic}(F)|_{T^*X\setminus 0_X}.
+\]
+Its support is \(SS(F)\setminus 0_X\). Locally constant sheaves become zero there, so this restriction measures the failure of local constancy.
+
+For example, near a hypersurface, choose a transverse coordinate \(t\). Locally the sheaf has a diagram
+\[
+V_-\xleftarrow{a}V_0\xrightarrow{b}V_+.
+\]
+The microlocal object in the two normal directions is represented by
+\[
+\mu_{+dt}(F)\simeq\operatorname{Fib}(a),
+\qquad
+\mu_{-dt}(F)\simeq\operatorname{Fib}(b).
+\]
+Thus it records the **derived failure of the generization maps to be equivalences**, including kernels, cokernels, and their degrees. For \(F=k_{[0,\infty)}\), the positive-direction complex is \(k\), while the negative-direction complex vanishes.
+
+The categorical formulation also packages how these local descriptions glue along the microsupport. Along a smooth Lagrangian piece, a choice of normalized microstalk identifies the local category with complexes of vector spaces; globally those identifications can have grading and orientation twisting.
+
+One limitation is useful to keep in mind:
+\[
+\operatorname{mic}^{\times}(F\oplus L)
+\simeq
+\operatorname{mic}^{\times}(F)
+\qquad\text{for any local system }L.
+\]
+So this canonically captures the singular behavior, while forgetting locally constant information.
+
+
+── USER  3   ·   2026-09-21 15:39 EDT ──
+
+Let's work on the projectivized cotangent bundle and suppose Z is a smooth Legendrian submanifold (obtained from a conic Lagrangian). Is there a nice description of the full subcategory of \mu sh supported on Z in terms of sheaves on Z?
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:39 EDT ──
+
+I’ll check the global twisting: locally this category is modeled by local systems on \(Z\), but identifying it globally with ordinary local systems can require grading and orientation data.
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:41 EDT ──
+
+Smooth Legendrian support gives twisted local systems on \(Z\). One convention matters here: on the quotient by positive real rays, that statement applies directly. On a complex projectivization, one must also account for monodromy around the \(\mathbb C^\times\) fibers.
+
+
+── ASSISTANT   ·   2026-09-21 15:42 EDT ──
+
+**Yes: on a smooth Legendrian, microsheaves are twisted local systems of complexes.** After choosing a trivialization of the twisting, they become ordinary local systems on \(Z\).
+
+Here I mean positive real projectivization,
+\[
+S^*X=(T^*X\setminus0_X)/\mathbb R_{>0},
+\]
+and assume \(Z\) is closed, or work in a neighborhood where it is closed. There is a locally constant sheaf of categories \(\mu\mathrm{sh}_Z\) on \(Z\), locally equivalent to the sheaf of categories of local systems. Thus
+\[
+\boxed{\Gamma(Z,\mu\mathrm{sh}_Z)
+\simeq \operatorname{Loc}^{\tau_Z}(Z;k),}
+\]
+where \(\tau_Z\) is a twisting determined by the Legendrian embedding and the cotangent polarization. This is [Nadler–Shende, Corollary 6.4](https://arxiv.org/pdf/2007.10154).
+
+The word **locally constant** matters: smooth Legendrian support permits local systems on \(Z\); arbitrary constructible sheaves on \(Z\) would introduce additional singularities.
+
+For coefficients in a field \(k\), the twisting has two parts:
+
+- **Maslov shifts:** a class \(m_Z\in H^1(Z;\mathbb Z)\), recording the cohomological shifts acquired by transporting microstalks.
+- **A sign gerbe:** after choosing a grading, the remaining obstruction is the image of a relative second Stiefel–Whitney class under
+  \[
+  H^2(Z;\mathbb Z/2)\longrightarrow H^2(Z;k^\times),
+  \qquad 1\longmapsto-1.
+  \]
+  The relative class compares the tangent bundle of the conic lift with the vertical polarization.
+
+Choosing trivializations of these obstructions gives
+\[
+\boxed{
+\Gamma(Z,\mu\mathrm{sh}_Z^{\mathrm{perf}})
+\simeq
+\operatorname{Loc}(Z;\operatorname{Perf}(k))
+=
+\operatorname{Fun}(\Pi_\infty Z,\operatorname{Perf}(k)).
+}
+\]
+Here we restrict to perfect microstalks; use \(\operatorname{Mod}(k)\) for the unrestricted version. The equivalence depends on the choices. The classical twisting theorem is [Guillermou, Theorem 11.5 and Corollary 11.9](https://arxiv.org/pdf/1212.5818).
+
+There is a particularly concrete way to obtain this equivalence: **choose a global simple microsheaf \(E\)** along \(Z\), meaning its local microstalks are rank-one complexes. Then
+\[
+\mathcal F\longmapsto
+\underline{\operatorname{RHom}}_{\mu\mathrm{sh}_Z}(E,\mathcal F)
+\]
+is a local system of complexes on \(Z\), and gives the equivalence. Its inverse is \(L\mapsto E\otimes L\). When represented by actual sheaves, the displayed Hom is \(\mu\mathrm{hom}(E,F)|_Z\).
+
+For example, take \(X=N\times\mathbb R_t\) and
+\[
+Z=\{(x,0;[dt]):x\in N\}.
+\]
+The sheaf \(k_{\{t\geq0\}}\) supplies a global simple object, giving
+\[
+\mu\mathrm{sh}_Z(Z)\simeq\operatorname{Loc}(N;k).
+\]
+Locally, this equivalence sends the diagram describing a sheaf across \(t=0\) to the fiber of its generization map toward \(t<0\).
+
+**If you mean complex projectivization by \(\mathbb C^\times\), there is an additional issue:** the full microlocal category retains monodromy around those fibers. One then naturally encounters twisted local systems on the conic lift, with descent or monodromy conditions needed to reduce to local systems on \(Z\). Even a projectivized conormal that is a point can retain a complex with an automorphism from its \(\mathbb C^\times\) lift. See [*Perverse microsheaves*, §5.3](https://arxiv.org/html/2209.12998).
+
+
+── USER  4   ·   2026-09-21 15:49 EDT ──
+
+Can you explain the Maslov shift and sign gerbe?
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:50 EDT ──
+
+I’ll explain them through the gluing of local microstalk functors: shifts appear on overlaps, and signs can obstruct coherence on triple overlaps.
+
+
+── ASSISTANT   ·   2026-09-21 15:52 EDT ──
+
+They are two successive obstructions to choosing **microstalk complexes consistently over \(Z\)**: first their degrees, then the coherence of the identifications between them. I’ll continue with positive real projectivization and coefficients in a field \(k\).
+
+Choose a good cover \(Z=\bigcup U_i\). On each \(U_i\), choose a simple microsheaf \(E_i\), which serves as the local object corresponding to \(k\). On an overlap,
+\[
+E_j\simeq E_i[n_{ij}]\otimes\ell_{ij},
+\]
+where \(n_{ij}\in\mathbb Z\) and \(\ell_{ij}\) is a one-dimensional \(k\)-vector space. These are the possibilities because invertible complexes over a field are lines placed in a single degree. This is the local description underlying the [Picard-groupoid formulation of the microlocal twist](https://arxiv.org/html/2004.14270).
+
+**The Maslov class is the obstruction to making the degrees agree.** The integers satisfy
+\[
+n_{ij}+n_{jk}=n_{ik},
+\]
+so they define
+\[
+m_Z=[n_{ij}]\in H^1(Z;\mathbb Z).
+\]
+Changing the degree of each \(E_i\) changes this cocycle by a coboundary. A *grading* is a choice of degree corrections that makes all the overlap shifts zero.
+
+Equivalently, transporting a local identification with complexes around a loop \(\gamma\) can return it shifted by
+\[
+[\langle m_Z,\gamma\rangle],
+\]
+up to the sign convention for transport. Thus “degree zero” need not have a globally consistent meaning.
+
+The shifts come directly from Morse theory. Consider
+\[
+X=\mathbb R_y^d\times\mathbb R_t,\qquad
+F=k_{\{t=0\}},
+\]
+and test at the covector \(dt\) using
+\[
+\phi_q(y,t)=t+q(y),
+\]
+where \(q\) is a nondegenerate quadratic form. If its negative eigenspace \(V_q^-\) has dimension \(r\), then
+\[
+\bigl(R\Gamma_{\{\phi_q\geq0\}}F\bigr)_0
+\simeq
+\operatorname{or}(V_q^-)[-r].
+\]
+Here \(\operatorname{or}(V_q^-)=H_c^r(V_q^-;k)\) is its orientation line.
+
+In particular,
+\[
+q=y^2\quad\leadsto\quad k,
+\qquad
+q=-y^2\quad\leadsto\quad k[-1],
+\]
+although both test functions have the same differential \(dt\). Changing the Morse index changes the degree.
+
+Geometrically, the tangent spaces of the conic Lagrangian move through the Lagrangian Grassmannian, compared with the vertical polarization. The Maslov index measures the resulting winding. In the universal two-dimensional model,
+\[
+L_\theta=\mathbb R(\cos\theta,\sin\theta),\qquad 0\leq\theta\leq\pi,
+\]
+is a loop of Lagrangian lines of Maslov index \(1\): the phase \(e^{2i\theta}\) winds once. Its categorical effect is a one-degree shift.
+
+**The sign gerbe appears after the degree problem has been removed.** Assume we have chosen a grading. Since the overlaps are contractible, choose isomorphisms
+\[
+\phi_{ij}:E_j\xrightarrow{\sim}E_i.
+\]
+On a triple overlap, their compositions may satisfy
+\[
+\boxed{\phi_{ij}\phi_{jk}=c_{ijk}\phi_{ik}}
+\]
+rather than the ordinary cocycle condition. The discrepancy \(c_{ijk}\) is a scalar automorphism. The geometric twisting admits representatives with
+\[
+c_{ijk}\in\{+1,-1\}.
+\]
+
+Associativity makes these scalars a Čech \(2\)-cocycle. Rescaling the \(\phi_{ij}\) changes it by a coboundary, so the obstruction is a class
+\[
+[c]\in H^2(Z;k^\times).
+\]
+This is the **sign gerbe**. It measures whether local simple objects can be glued coherently into one global simple object. The identification with the relative Stiefel–Whitney obstruction is [Guillermou, Theorem 11.5 and Corollary 11.9](https://arxiv.org/pdf/1212.5818).
+
+This differs from an ordinary sign local system:
+
+- A sign local system has transition functions on **double overlaps**, satisfying a cocycle condition; it is \(H^1\)-data.
+- A sign gerbe measures the **failure** of those identifications to satisfy the cocycle condition on **triple overlaps**; it is \(H^2\)-data.
+
+The orientation line in the Morse calculation explains the source of signs, but an orientation local system for one family of quadratic forms is only the first kind. The gerbe arises when trying to make all local comparison choices coherent.
+
+A useful geometric model is the obstruction to a spin structure. For an oriented real vector bundle, lift its transition functions
+\[
+g_{ij}:U_{ij}\to SO(n)
+\]
+locally to \(\widetilde g_{ij}:U_{ij}\to\operatorname{Spin}(n)\). On triple overlaps,
+\[
+\widetilde g_{ij}\widetilde g_{jk}\widetilde g_{ki}
+=\epsilon_{ijk}\in\{\pm1\}.
+\]
+The class of \(\epsilon\) is \(w_2\). Microlocally one gets a **relative** version, comparing the tangent bundle of the conic Lagrangian with the vertical polarization.
+
+With oriented \(X\) and \(Z\), this relative class can be written
+\[
+w_2(TZ)+\pi^*w_2(TX),
+\]
+where \(\pi:Z\to X\) is the front projection. Its image under \(1\mapsto-1\) is the \(k^\times\)-gerbe above.
+
+Once both obstructions are trivialized, the \(E_i\) glue to a global simple microsheaf \(E\), and
+\[
+\mathcal F\longmapsto
+\underline{\operatorname{RHom}}(E,\mathcal F)
+\]
+identifies microsheaves along \(Z\) with local systems of complexes. Different choices of \(E\) differ by a rank-one local system and a locally constant shift.
+
+Over characteristic \(2\), the sign obstruction disappears because \(-1=1\). The Maslov obstruction persists: ordinary \(\mathbb Z\)-graded complexes still distinguish \(k\) from \(k[1]\).
+
+
+── USER  5   ·   2026-09-21 15:53 EDT ──
+
+What is the object \tau_Z from your previous answer?
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:54 EDT ──
+
+I’ll make the type of \(\tau_Z\) precise and connect it to the overlap data above.
+
+
+── ASSISTANT   ·   2026-09-21 15:55 EDT ──
+
+Precisely, **\(\tau_Z\) is the classifying map of the locally constant sheaf of categories \(\mu\mathrm{sh}_Z\)**:
+\[
+\boxed{
+\tau_Z:Z\longrightarrow
+B\operatorname{Aut}_k(\operatorname{Perf}(k))
+\simeq B\operatorname{Pic}(k).
+}
+\]
+It is understood as a map of homotopy types, including its higher coherence data. This is the [classifying-map formulation in Jin’s introduction](https://arxiv.org/html/2004.14270).
+
+Here \(\operatorname{Pic}(k)\) is the **Picard groupoid of invertible complexes** under tensor product. Over a field:
+
+- Its objects are lines placed in a degree, \(\ell[n]\).
+- Their automorphisms are \(k^\times\).
+- Tensoring with such an object gives a \(k\)-linear autoequivalence of \(\operatorname{Perf}(k)\).
+
+Thus \(\tau_Z\) specifies how copies of \(\operatorname{Perf}(k)\) are glued over \(Z\). Equivalently, it classifies a \(\operatorname{Pic}(k)\)-torsor \(P_Z\), whose local sections are identifications of \(\mu\mathrm{sh}_Z\) with the untwisted sheaf of categories. The associated category bundle is
+\[
+\mathcal C_{\tau_Z}
+=
+P_Z\times^{\operatorname{Pic}(k)}\operatorname{Perf}(k)
+\simeq\mu\mathrm{sh}_Z.
+\]
+My notation meant
+\[
+\boxed{
+\operatorname{Loc}^{\tau_Z}(Z;k)
+:=\Gamma(Z,\mathcal C_{\tau_Z}).
+}
+\]
+So a twisted local system is a **section of this category bundle**.
+
+The connection with the preceding answer comes from
+\[
+\pi_1(B\operatorname{Pic}(k))=\mathbb Z,
+\qquad
+\pi_2(B\operatorname{Pic}(k))=k^\times,
+\]
+with no higher homotopy groups for a discrete field. These encode the degree shifts and scalar coherence, respectively. After choosing a splitting of this homotopy type, the homotopy class of \(\tau_Z\) is described by
+\[
+(m_Z,\epsilon_Z)\in
+H^1(Z;\mathbb Z)\times H^2(Z;k^\times),
+\]
+the Maslov class and sign-gerbe class discussed above.
+
+Finally, **an untwisting is a chosen nullhomotopy of \(\tau_Z\)**. Such a choice supplies an equivalence
+\[
+\mu\mathrm{sh}_Z\simeq
+\operatorname{Loc}_Z(\operatorname{Perf}(k)).
+\]
+Vanishing of the obstruction classes says that an untwisting exists; choosing one is the additional data needed to obtain a particular equivalence.
+
+
+── USER  6   ·   2026-09-21 15:56 EDT ──
+
+Is there an analogous description in the case Z is singular?
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:56 EDT ──
+
+I’ll distinguish what survives on the smooth strata from the extra data needed to glue across singularities.
+
+
+── ASSISTANT   ·   2026-09-21 15:58 EDT ──
+
+**Yes, but the replacement for \(\tau_Z\) is generally a constructible sheaf of categories with varying fibers.** A twist by \(\operatorname{Pic}(k)\) alone cannot capture what happens at singular points.
+
+Assume \(Z\) is a tame singular Legendrian, for example subanalytic in a real-analytic setting. With a suitable stratification, the microlocal category is described by
+\[
+\boxed{
+\mathcal C_Z:\operatorname{Exit}(Z)\longrightarrow
+\operatorname{Cat}^{\mathrm{st}}_k,
+}
+\]
+where \(\operatorname{Exit}(Z)\) is the exit-path \(\infty\)-category. The data consist of:
+
+- A category \(\mathcal C_z\) at each point.
+- Transport equivalences along each stratum.
+- Generally noninvertible generization functors from singular strata toward neighboring strata.
+- Coherent compatibilities among these functors.
+
+The category of global microsheaves is
+\[
+\Gamma(Z,\mu\mathrm{sh}_Z)
+\simeq
+\varprojlim_{\operatorname{Exit}(Z)}\mathcal C_Z.
+\]
+Constructibility of the microlocal sheaf of categories is discussed in [Kuo–Li, §2.3](https://academic.oup.com/imrn/article/2025/6/rnaf070/8092331).
+
+On the **smooth Legendrian locus** \(Z_{\mathrm{reg}}\), the fibers are \(\operatorname{Perf}(k)\), and this reduces to the previous twisting
+\[
+\tau_{Z_{\mathrm{reg}}}:Z_{\mathrm{reg}}\to B\operatorname{Pic}(k).
+\]
+At a singular point, however, the fiber category can change.
+
+The simplest useful example is the **arboreal \(A_2\) singularity**, whose underlying local space is a trivalent, Y-shaped graph. At its vertex,
+\[
+\boxed{
+\mathcal C_{\mathrm{vertex}}
+\simeq \operatorname{Perf}(kA_2)
+\simeq \operatorname{Fun}([1],\operatorname{Perf}(k)).
+}
+\]
+Thus an object is a morphism of perfect complexes
+\[
+f:A\longrightarrow B.
+\]
+With suitable labels and grading choices, its restrictions to the three smooth arms are
+\[
+A,\qquad B,\qquad \operatorname{Cone}(f).
+\]
+In particular, the branch data participate in an exact triangle
+\[
+A\longrightarrow B\longrightarrow C\longrightarrow A[1].
+\]
+The singularity packages the map and the exact-triangle relation between the branch microstalks. More generally, the arboreal singularity associated to a rooted tree \(T\) has local category \(\operatorname{Perf}(kT)\), with explicitly described restriction functors. See [Nadler, Theorem 1.8 and §4.2](https://arxiv.org/pdf/1309.4122).
+
+This example also shows precisely why a single Picard twist is insufficient. A small Y-shaped neighborhood is contractible, so a Picard-twisted local system of categories on it would be equivalent to the constant \(\operatorname{Perf}(k)\)-category. But the actual vertex category is \(\operatorname{Perf}(kA_2)\); their Grothendieck groups are respectively \(\mathbb Z\) and \(\mathbb Z^2\).
+
+Thus the singular analogue involves **local categories and gluing functors**, in addition to the grading and sign twists. It depends on the embedded Legendrian germ, not just the abstract topology of \(Z\).
+
+One distinction matters here: a singularity of the *front projection* need not be a singularity of \(Z\). An ordinary front cusp usually lifts to a smooth Legendrian, where the twisted-local-system description still applies.
+
+
+── USER  7   ·   2026-09-21 15:59 EDT ──
+
+Is there an explicit description of the behavior at singular points?
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 15:59 EDT ──
+
+I’ll give an explicit stalk-and-map calculation at a trivalent singularity, then explain how the same method applies to more general local models.
+
+
+── ASSISTANT UPDATE   ·   2026-09-21 16:01 EDT ──
+
+At the trivalent point, the local object is an arrow \(A\to B\). The three outgoing microstalks are \(A\), \(B\), and its fiber, so the singularity imposes an exact-triangle relation. I also checked a front model where this follows directly from the sheaf’s generization maps.
+
+
+── ASSISTANT   ·   2026-09-21 16:02 EDT ──
+
+**Yes: for a specified singularity, one can describe both the category at the singular point and its restriction functors to the neighboring branches.** Let me make the trivalent example completely explicit.
+
+Work in the contact chart
+\[
+J^1\mathbb R=\{(x,p,t)\},\qquad \alpha=dt-p\,dx.
+\]
+Take the Legendrian consisting of
+\[
+\{(x,0,0):x\in\mathbb R\}
+\;\cup\;
+\{(x,2x,x^2):x\geq0\}.
+\]
+These pieces meet at the same contact point, giving a genuine trivalent singularity. Its front consists of the line \(t=0\) and the half-parabola \(t=x^2,\ x\geq0\), both with upward coorientation.
+
+Put
+\[
+h(x)=\max(x,0)^2.
+\]
+A convenient local sheaf model has the following region stalks:
+
+| Region | Stalk complex |
+|---|---|
+| Below the front: \(t<0\) | \(0\) |
+| Wedge: \(x>0,\ 0<t<x^2\) | \(B\) |
+| Above the front: \(t>h(x)\) | \(A\) |
+
+The microsupport condition forces the boundary stalks to agree with the stalks on their upper side. The remaining gluing datum is one map
+\[
+u:A\longrightarrow B.
+\]
+
+Every such map is realizable. For example, set
+\[
+E_0=k_{\{t\geq0\}},\qquad E_1=k_{\{t\geq h(x)\}},
+\]
+with the restriction map \(E_0\to E_1\). Then the homotopy pullback
+\[
+F_u=
+(E_0\otimes B)
+\times^h_{E_1\otimes B}
+(E_1\otimes A)
+\]
+has exactly the region stalks above; the second map uses \(u\).
+
+Now calculate the three outgoing microstalks using our convention
+\[
+M_{\phi}(F)=\bigl(R\Gamma_{\{\phi\geq0\}}F\bigr)_x.
+\]
+
+- On the **left horizontal arm**, the boundary stalk is \(A\), and the stalk below is zero, giving \(A\).
+- On the **right horizontal arm**, the corresponding calculation gives \(B\).
+- On the **curved arm**, the boundary stalk is \(A\), and the stalk immediately below is \(B\), giving
+  \[
+  C=\operatorname{Fib}(u).
+  \]
+
+Thus the singularity imposes the exact triangle
+\[
+\boxed{C\longrightarrow A\xrightarrow{u}B\longrightarrow C[1].}
+\]
+
+This gives the entire local category:
+\[
+\boxed{
+(\mu\mathrm{sh}_Z)_0
+\simeq
+\operatorname{Fun}(\Delta^1,\operatorname{Perf}(k)).
+}
+\]
+Its three generization functors are
+\[
+u\longmapsto A,\qquad
+u\longmapsto B,\qquad
+u\longmapsto\operatorname{Fib}(u).
+\]
+Shifting the normalization on the third arm replaces the fiber by the cone. This is the standard \(A_2\) arboreal calculation; see [Nadler, Theorem 1.8 and §4.2](https://arxiv.org/pdf/1309.4122).
+
+Some immediate examples illustrate the behavior:
+
+| Vertex object \(u\) | Left arm | Right arm | Curved arm |
+|---|---|---|---|
+| \(k\xrightarrow{1}k\) | \(k\) | \(k\) | \(0\) |
+| \(0\to k\) | \(0\) | \(k\) | \(k[-1]\) |
+| \(k\to0\) | \(k\) | \(0\) | \(k\) |
+| \(k\xrightarrow{0}k\) | \(k\) | \(k\) | \(k\oplus k[-1]\) |
+
+The vertex remembers the **map**, including its extension data. Morphisms between \(u:A\to B\) and \(u':A'\to B'\) are homotopy-commutative squares. Explicitly, their mapping complex is
+\[
+\operatorname{Fib}\!\left(
+R\operatorname{Hom}(A,A')
+\oplus R\operatorname{Hom}(B,B')
+\xrightarrow{\;(a,b)\mapsto u'a-bu\;}
+R\operatorname{Hom}(A,B')
+\right).
+\]
+
+For **general arboreal singularities**, there is an equally explicit recipe. A rooted tree \(T\) gives the vertex category
+\[
+\operatorname{Perf}(kT),
+\]
+whose objects are diagrams of complexes with arrows directed toward the root. Neighboring strata correspond to diagrams of trees
+\[
+R\xleftarrow{q}S\xhookrightarrow{i}T,
+\]
+and the generization functor is
+\[
+\operatorname{Perf}(kT)
+\xrightarrow{i^*}
+\operatorname{Perf}(kS)
+\xrightarrow{q_!}
+\operatorname{Perf}(kR).
+\]
+These quotient functors are characterized on the standard projective generators:
+
+- \(i^*\) kills generators belonging to vertices outside \(S\).
+- \(q_!\) sends the generator at \(\alpha\) to the generator at \(q(\alpha)\).
+
+In particular, \(i^*\) here is **not generally ordinary restriction of a quiver representation to a subset of vertices**. The quotient can produce cone functors, as in the trivalent example.
+
+For more general tame Legendrian singularities, Nadler’s **non-characteristic expansion** gives a systematic reduction to arboreal and degenerate arboreal models while preserving the microlocal category. One then computes by gluing these explicit quiver categories and restriction functors. The resulting presentation need not be canonical or small. See [*Non-characteristic expansions of Legendrian singularities*](https://arxiv.org/abs/1507.01513).
+
+
+── USER  8   ·   2026-09-22 09:55 EDT ──
+
+Suppose we are in the situation where we have an exact Lagrangian subvariety Y of T^*X, where X is a complex surface, with Y finite over X. Consider the corresponding conic Lagrangian subvariety of T^*(X\times \mathbb{R}). Is there a nice description of the behavior at singular points in this case?
+
+
+── ASSISTANT UPDATE   ·   2026-09-22 09:56 EDT ──
+
+I’ll check what finiteness over a complex surface forces locally, especially at ramification points and where sheets meet.
+
+
+── ASSISTANT UPDATE   ·   2026-09-22 10:00 EDT ──
+
+There is a concrete description when two smooth branches meet cleanly: the singular stalk reduces to sheaves on a ball stratified by its center and punctured complement. For a complex surface, the relevant link is \(S^1\) along a double curve and \(S^3\) at an isolated transverse intersection. Smooth ramification of \(Y\to X\), by contrast, leaves the lifted Legendrian smooth.
+
+
+── ASSISTANT   ·   2026-09-22 10:04 EDT ──
+
+Yes—**there is a particularly explicit description at clean intersections of two branches**. Finiteness over a complex surface does not force all singularities to have this form, however.
+
+Here I interpret \(Y\) as a holomorphic Lagrangian and write \(\lambda|_Y=df\). Its real Legendrian lift has front coordinate \(t=-\operatorname{Re}f\). The lift is a graph over \(Y\), so it retains the intrinsic singularities of \(Y\); ramification of \(Y\to X\) alone does not create a singularity of the Legendrian.
+
+Suppose locally
+\[
+Y=Y_1\cup Y_2,
+\]
+where the two branches are smooth and meet **cleanly** along a smooth complex submanifold \(C\):
+\[
+T_yY_1\cap T_yY_2=T_yC.
+\]
+Put \(r=\operatorname{codim}_{\mathbb C}(C,Y_i)\). Since \(X\) is a surface, the possibilities are:
+
+- \(r=1\): a double curve;
+- \(r=2\): an isolated transverse intersection.
+
+The holomorphic symplectic normal form is
+\[
+Y\simeq 0_{\mathbb C^2}\ \cup\ T^*_{\mathbb C^{2-r}}\mathbb C^2.
+\]
+One obtains this from the clean-intersection normal form “zero section plus graph of a nondegenerate normal quadratic differential,” followed by a symplectic shear. See [Abouzaid–Manolescu, Lemma 6.1](https://web.stanford.edu/~cm5/SL2.pdf).
+
+After removing the smooth tangential factor, the **microlocal category at the singular point of the lift** is therefore equivalent to
+\[
+\boxed{
+\operatorname{Sh}_c\!\left(B^{2r},\{\{0\},B^{2r}\setminus\{0\}\};k\right).
+}
+\]
+Here \(B^{2r}\) is a small real ball, and the right side means derived sheaves constructible for the indicated two-stratum decomposition. This uses invariance under local contact transformations and contactification; the latter is discussed in [Nadler, §1.2, especially Remark 1.14](https://arxiv.org/pdf/1309.4122).
+
+This category has a very concrete description. An object consists of
+\[
+\boxed{
+V\in\operatorname{Perf}(k),\qquad
+L\in\operatorname{Loc}(S^{2r-1};\operatorname{Perf}(k)),\qquad
+u:V\longrightarrow R\Gamma(S^{2r-1};L).
+}
+\]
+The interpretation is:
+
+- \(V\) is the stalk at the center of the ball;
+- \(L\) describes the sheaf on the punctured ball, which retracts onto its link;
+- \(u\) specifies how the central stalk attaches to the surrounding sheaf.
+
+The map \(u\) is arbitrary, not necessarily an equivalence. This is ordinary sheaf recollement, applied after choosing the symplectic normal form. In particular, \(V\) is a stalk in this chosen model, rather than intrinsically one of the two branch microstalks.
+
+**For a clean double curve**, the link is \(S^1\). Write its local system as a perfect complex \(W\) with monodromy \(T:W\xrightarrow{\sim}W\). Then
+\[
+R\Gamma(S^1;L)\simeq
+\operatorname{Fib}\!\left(T-1:W\to W\right),
+\]
+so the singularity category is explicitly the category of data
+\[
+\boxed{
+(V,W,T,\quad u:V\to\operatorname{Fib}(T-1)).
+}
+\]
+Thus the singularity carries monodromy and an attaching map. Merely specifying the generic microstalks on the two branches loses this information.
+
+**For an isolated transverse intersection**, the link is \(S^3\), and the description is
+\[
+(V,L,\quad V\to R\Gamma(S^3;L)).
+\]
+For example, if \(L\) is the constant local system with value \(W\), this becomes
+\[
+V\longrightarrow W\oplus W[-3].
+\]
+In the full derived category one should retain \(\operatorname{Loc}(S^3;\operatorname{Perf}(k))\): simple connectivity does not eliminate higher coherent local-system data. This is consequently richer than the elementary \(A_2\) arrow category from the trivalent arboreal example.
+
+To see why finiteness alone is insufficient, consider the following family in \(T^*\mathbb C^2_{x,z}\):
+\[
+Y_m=\{p_x^2=x^m,\ p_z=0\}.
+\]
+These are all finite flat of degree two over \(\mathbb C^2\), and they are exact, with primitive
+\[
+f=\frac{2xp_x}{m+2}.
+\]
+Yet their local behavior differs:
+
+- \(m=1\): \(Y_m\) is smooth, although its projection is ramified. The local microlocal category is \(\operatorname{Perf}(k)\).
+- \(m=2\): two smooth branches meet cleanly along a curve; the \(S^1\)-link description above applies.
+- \(m=3\): a cusp times a complex line; the clean-intersection description does not apply.
+
+For cusps, tangential intersections, or several meeting branches, one needs the actual local equations or an appropriate front/arboreal model. The useful extra hypothesis yielding the explicit formulas above is **clean intersection**, beyond finiteness of the projection.
+
+
+── USER  9   ·   2026-09-22 10:05 EDT ──
+
+Can you give a good description for general singular Y, in terms of a resolution?
+
+
+── ASSISTANT UPDATE   ·   2026-09-22 10:06 EDT ──
+
+I’ll check whether a resolution gives a descent description, and what extra data it needs to retain from the singular Lagrangian.
+
+
+── ASSISTANT UPDATE   ·   2026-09-22 10:07 EDT ──
+
+Even at a node, normalization separates branches that have nonzero morphisms between them in the microlocal category. A useful description must recover those interactions. For nodes, this is done by Fourier–Sato gluing on the normalization; for general singularities, a non-characteristic arboreal expansion gives a category-preserving replacement.
+
+
+── ASSISTANT   ·   2026-09-22 10:09 EDT ──
+
+**An ordinary resolution does not reduce the answer to local systems on a smooth space.** There are useful descriptions using normalization plus additional gluing in special cases; the general resolution-like construction is a **non-characteristic arboreal expansion**.
+
+Let \(\pi:\widetilde Y\to Y\) be an algebraic resolution, and let \(\mathcal M_Y\) denote the sheaf of microlocal categories on the Legendrian lift, viewed as a sheaf of categories on \(Y\).
+
+The first difficulty is that
+\[
+\widetilde Y\xrightarrow{\pi}Y\hookrightarrow T^*X
+\]
+need not be a Lagrangian **immersion**. Its pulled-back symplectic form vanishes, but its differential can drop rank. For example, the normalization of the cusp from our previous example is
+\[
+(u,z)\longmapsto (u^2,z;u^3,0),
+\]
+whose differential kills \(\partial_u\) at \(u=0\). Thus the smooth-Lagrangian theorem identifying microsheaves with twisted local systems does not apply.
+
+Moreover, simply pulling back the categorical sheaf does not simplify its stalks:
+\[
+(\pi^{-1}\mathcal M_Y)_{\widetilde y}
+\simeq
+(\mathcal M_Y)_{\pi(\widetilde y)}.
+\]
+The original singular category remains over the exceptional locus.
+
+Even a node shows exactly what is missing. For
+\[
+Y=\{p_x^2=x^2,\ p_z=0\},
+\]
+the normalization separates two smooth branches. Locally, twisted local systems on the normalization give
+\[
+\operatorname{Perf}(k)\times\operatorname{Perf}(k).
+\]
+But the transverse microlocal category is
+\[
+\operatorname{Sh}_c(D^2,\{0,D^2\setminus0\};k).
+\]
+The objects corresponding to the two individual branches can be represented by
+\[
+E_0=k_{D^2},\qquad E_1=k_{\{0\}},
+\]
+and they satisfy
+\[
+R\operatorname{Hom}(E_0,E_1)\simeq k,
+\qquad
+R\operatorname{Hom}(E_1,E_0)\simeq k[-2].
+\]
+Separating the branches loses these morphisms and the resulting extensions.
+
+There is nevertheless a good **normalization description for nodes**. One takes constructible complexes on the normalization, allows singularities at the preimages of each node, and glues the two branch germs by **Fourier–Sato transform**:
+\[
+F_2\simeq \operatorname{FT}(F_1),
+\]
+with the appropriate shift convention. The symplectic form identifies the tangent spaces of the two branches as dual vector spaces. This is the construction of [Bezrukavnikov–Kapranov, Definition 1.4](https://www.numdam.org/item/AFST_2016_6_25_2-3_473_0.pdf).
+
+Near a clean double curve of your Lagrangian surface, this description applies in the transverse slice, with locally constant variation along the curve. Thus here one really obtains
+\[
+\text{constructible sheaves on the normalization}
+\quad+\quad
+\text{Fourier gluing along the double locus}.
+\]
+The gluing relates entire sheaf germs, including their nearby and vanishing cycles; identifying their stalks would not suffice.
+
+For **general singularities**, the established replacement is the following. Write \(\Lambda\) for your real Legendrian lift. Locally, one can construct an arboreal expansion \(\Lambda_{\mathrm{arb}}\) and an equivalence
+\[
+\boxed{
+\mu\operatorname{Sh}(\Lambda)
+\simeq
+\Gamma(\Lambda_{\mathrm{arb}},\mathcal A).
+}
+\]
+Here \(\mathcal A\) is an explicitly described constructible sheaf of categories:
+
+- At an ordinary arboreal model indexed by a rooted tree \(T\), its category is \(\operatorname{Perf}(kT)\).
+- Restriction functors come from subtree inclusions and contractions.
+- Generalized arboreal models incorporate specified vanishing conditions.
+- Global sections impose the compatibility maps and their higher coherences.
+
+The expansion preserves the microlocal category. This is [Nadler’s non-characteristic expansion theorem and Corollary 1.3](https://arxiv.org/pdf/1507.01513). It plays the role of resolving complicated singularities into standard pieces whose interactions are computable.
+
+For an arbitrary algebraic resolution \(\widetilde Y\to Y\), I do not know a general theorem giving an equally explicit description using sheaves on \(\widetilde Y\) and conditions on its exceptional divisor. The missing ingredient is precisely the microlocal gluing: Fourier transforms handle the nodal case, while arboreal expansion supplies a general method for retaining and computing it.
+
+
+── USER  10   ·   2026-09-22 11:38 EDT ──
+
+It's OK if you don't know such a theorem. Try to formulate and prove one.
+
+
+── ASSISTANT UPDATE   ·   2026-09-22 11:38 EDT ──
+
+I’ll try to formulate a precise resolution theorem and prove it, testing the statement on the node and cusp examples first. I’ll distinguish what follows formally from what requires new microlocal geometry.
+
+
+── ASSISTANT UPDATE   ·   2026-09-22 11:43 EDT ──
+
+I have a candidate with a proof: use the resolution to cover \(X\times\mathbb R\), translating the real coordinate by the primitive. The overlaps record differences of primitive values between sheets. Ordinary sheaf descent handles the gluing, and relative-cohomology conditions on this cover impose the required microsupport. This retains the embedding data, including where the resolution map drops rank.
+
+
+── ASSISTANT   ·   2026-09-22 11:47 EDT ──
+
+I can prove a general **resolution-and-descent presentation**. It is more elaborate than “local systems on the resolution,” but its ingredients are ordinary constructible sheaves, explicit correspondences, and relative cohomology. In particular, it does not leave unknown microlocal categories on the exceptional divisor.
+
+Let
+\[
+\pi:\widetilde Y\longrightarrow Y,\qquad
+q:\widetilde Y\longrightarrow X
+\]
+be a resolution and its composite with the projection. Work locally in the analytic setting, and write
+\[
+h=\operatorname{Re}(f\circ\pi)
+\]
+for the pulled-back primitive. After restricting to the relevant component of \(X\), the map \(q\) is proper and surjective.
+
+The useful construction is the following map between smooth real manifolds:
+\[
+N=\widetilde Y_{\mathbb R}\times\mathbb R_s,\qquad
+M=X_{\mathbb R}\times\mathbb R_t,
+\]
+\[
+\boxed{Q:N\longrightarrow M,\qquad
+Q(z,s)=\bigl(q(z),s-h(z)\bigr).}
+\]
+The resolved front is the image of \(s=0\).
+
+The relation \(N\times_MN\) is explicitly
+\[
+q(z_0)=q(z_1),\qquad
+s_1-s_0=h(z_1)-h(z_0).
+\]
+Thus the overlaps involve **differences of primitive values between sheets**, including their behavior along the exceptional locus.
+
+Here is a precise theorem.
+
+**Resolution–descent theorem.** Form the Čech nerve
+\[
+N_n=\underbrace{N\times_M\cdots\times_MN}_{n+1},
+\qquad Q_n:N_n\longrightarrow M,
+\]
+and let
+\[
+\mathcal D_Q=
+\operatorname*{Tot}_{[n]\in\Delta}D_c^b(N_n;k).
+\]
+Objects are ordinary constructible complexes \(G_n\), with homotopy-coherent descent identifications. Boundedness and finite-dimensional stalks can be required at level zero; descent supplies uniform bounds at all levels.
+
+For \(G_\bullet\in\mathcal D_Q\), a point \(a\in M\), and a test function \(\phi\) near \(a\), define
+\[
+\boxed{
+\mathsf M_{a,\phi}(G_\bullet)=
+\varinjlim_{U\ni a}
+\operatorname*{Tot}_{n}
+R\Gamma\!\left(
+Q_n^{-1}U,\,
+Q_n^{-1}\bigl(U\cap\{\phi<\phi(a)\}\bigr);
+G_n
+\right).
+}
+\tag{1}
+\]
+Here relative cohomology means the fiber of the restriction map between the two section complexes. Everything in (1) is ordinary sheaf cohomology on spaces constructed from the resolution.
+
+Let \(\Lambda\subset T^*M\cap\{\tau>0\}\) be the conification of \(Y\). For a conic open \(\Omega\subset\{\tau>0\}\), define:
+
+- \(\mathcal D_{\Lambda}(\Omega)\): descent objects for which (1) vanishes for every test with
+  \[
+  (a,d\phi(a))\in\Omega\setminus\Lambda;
+  \]
+- \(\mathcal N(\Omega)\): descent objects for which (1) vanishes for every test with
+  \[
+  (a,d\phi(a))\in\Omega.
+  \]
+
+Then
+\[
+\boxed{
+\mu\mathrm{sh}_{\Lambda}
+\simeq
+\left[
+\Omega\longmapsto
+\mathcal D_{\Lambda}(\Omega)/\mathcal N(\Omega)
+\right]^{\mathrm{sheaf}}.
+}
+\tag{2}
+\]
+In particular, shrinking \(\Omega\) around a singular point gives its microlocal category. The presentation is independent of the chosen resolution.
+
+The allowed set \(\Lambda\) is itself explicit in the resolution data. If \(b(z)\in T^*_{q(z)}X_{\mathbb R}\) is the real covector specified by \(\pi(z)\in Y\), then
+\[
+\Lambda=
+\left\{
+\bigl(q(z),-h(z);\tau b(z),\tau\bigr):
+z\in\widetilde Y,\ \tau>0
+\right\}.
+\tag{3}
+\]
+
+**Proof.** There are three steps.
+
+First, \(Q\) is proper and surjective. Indeed, it is the composite of the diffeomorphism
+\[
+(z,s)\longmapsto(z,s-h(z))
+\]
+with \(q\times\mathrm{id}_{\mathbb R}\). Proper-surjective descent therefore gives an equivalence
+\[
+D_c^b(M;k)\xrightarrow{\sim}\mathcal D_Q,
+\qquad
+F\longmapsto (Q_n^{-1}F)_n.
+\tag{4}
+\]
+The general derived descent theorem is available in [Haine, Theorem 0.5](https://peterjhaine.github.io/files/descent_for_sheaves_on_compacta.pdf).
+
+In our analytic setting, constructibility also descends: choose stratifications adapted to \(Q\) and \(G_0\). Locally on each target stratum, a source stratum admits a section of \(Q\); pulling \(G_0\) back along that section shows that the descended sheaf is locally constant there. Bounds and finite-dimensional stalks descend because, for \(Q(z,s)=a\),
+\[
+F_a\simeq(G_0)_{(z,s)}.
+\]
+
+Second, we calculate the Morse complex of the descended sheaf. Proper descent, applied over any open \(U\subset M\), gives
+\[
+R\Gamma(U;F)
+\simeq
+\operatorname*{Tot}_n
+R\Gamma(Q_n^{-1}U;G_n).
+\]
+Apply this both to \(U\) and to \(U\cap\{\phi<\phi(a)\}\). Taking the fiber of the restriction map, then taking the stalk at \(a\), yields
+\[
+\boxed{
+\mathsf M_{a,\phi}(G_\bullet)
+\simeq
+\bigl(R\Gamma_{\{\phi\ge\phi(a)\}}F\bigr)_a.
+}
+\tag{5}
+\]
+This is the key calculation. The neighborhood colimit remains **outside** the totalization, so no unjustified interchange of an infinite limit with a stalk is needed.
+
+Third, the Morse characterization of microsupport says that the first vanishing condition is precisely
+\[
+SS(F)\cap\Omega\subset\Lambda,
+\]
+while the second is precisely
+\[
+SS(F)\cap\Omega=\varnothing.
+\]
+Consequently (4) identifies the quotient in (2) with the usual microlocal localization having support in \(\Lambda\). Sheafifying gives the claimed equivalence.
+
+Finally, replacing the resolution by a dominating resolution changes the descent presentation but preserves its identification with sheaves on \(M\), including the Morse complexes (5). A common dominating resolution proves independence. \(\square\)
+
+There is some concrete computational content here. An object is specified by a sheaf \(G\) on the **smooth space** \(\widetilde Y\times\mathbb R\), an equivalence between its two pullbacks along the phase-difference correspondence, and the higher compatibility data. The extra conditions are relative-cohomology vanishings, rather than an unspecified categorical coefficient system. For uniformly bounded-below complexes, computing a fixed cohomological degree of the totalization uses only finitely many cosimplicial degrees. Subanalytic Morse probes allow those terms to be computed by triangulation.
+
+For example, consider the cusp
+\[
+Y=\{p_x^2=x^3,\ p_z=0\}.
+\]
+Its normalization is
+\[
+q(u,z)=(u^2,z),\qquad
+h(u,z)=\operatorname{Re}\frac{2u^5}{5}.
+\]
+The correspondence has the diagonal \(v=u\) and the other branch \(v=-u\). On the latter, the translation is
+\[
+s_v-s_u=h(-u)-h(u)
+=-\frac45\operatorname{Re}(u^5).
+\]
+For the smooth ramified example \(p_x^2=x\), the resolved projection is again \(q(u,z)=(u^2,z)\), but the translation is instead
+\[
+-\frac43\operatorname{Re}(u^3).
+\]
+Thus the same smooth resolution and the same map to \(X\) can produce different descent correspondences once the primitive is included. The theorem retains that distinction.
+
+What this proves is a general reconstruction from the **resolved map, its phase-difference correspondences, and explicit Morse relations**. A further theorem reducing those relations to a short list of Fourier-gluing conditions on a normal-crossing exceptional divisor would be substantially stronger; the argument above does not establish that reduction.

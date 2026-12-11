@@ -1,0 +1,452 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\DeclareMathOperator{\Alb}{Alb}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sym}{Sym}
+\title{Reduction of the two Hitchin images to surfaces of irregularity zero}
+\date{}
+\begin{document}\maketitle\raggedbottom
+
+For a smooth connected projective complex variety $X$ let
+$H(X,r)=\bigoplus_{j=2}^rH^0(X,\Sym^j\Omega^1_X)$ and let
+$B_\C(X,r),B_K(X,r)$ be the determinant-one complex and full
+Berkovich Hitchin images for $K/\Q_p$ finite. We use functoriality
+under projective pullback, direct sums, and rank-one twists, continuity,
+and closedness of the full images, as in \cite{Zoom,Degree}.
+
+\begin{theorem}\label{red}
+Fix $r\ge2$ and an integer $b\ge1$. There exist a smooth projective
+surface $S$ of irregularity zero and a positive integer $n$ with the
+following properties.
+\begin{enumerate}
+\item For each nonzero one-form $\eta$ on a fixed elliptic curve,
+there is a polynomial embedding with an affine-linear left inverse
+$T_\eta:H(X,r)\to H(S,nr)$. For $k=\C$ and for every finite
+$K/\Q_p$ with $k=K$, one has
+\[
+                T_\eta^{-1}B_k(S,nr)= B_k(X,r).
+\]
+The construction of $S,n$ is independent of the field and of $\eta$.
+\item The abelianization of $\pi_1S$ is $H_1(X,\Z)_{\rm tors}$.
+Every characteristic-zero linear representation of $\pi_1S$ of
+dimension at most $b$ factors through this finite abelianization.
+\item For $s>0$, the maps satisfy
+$D_sT_\eta(a)=T_{s\eta}(D_s a)$, where $D_s$ is weighted sheet dilation.
+Consequently the preimage formula also holds for the cones of
+horizontal residual spectra at each prime.
+\end{enumerate}
+One can take $S$ with ample cotangent bundle and
+$1<K_S^2/c_2(S)<1+\epsilon$ for any prescribed $\epsilon>0$.
+\end{theorem}
+
+In particular the assertion that the two images agree for all
+smooth projective varieties and all ranks at a given prime is
+equivalent to that assertion for surfaces as above, even if the
+bound $b$ on dimensions of finite-image representations is
+prescribed in advance. An individual discrepancy transfers at the
+same prime. The rank increases in this reduction.
+
+\section*{The sum of the Albanese maps}
+Write $A=\Alb(X)$, $q=\dim A$, $\Gamma=\pi_1X$,
+$L=H_1(X,\Z)/{\rm tors}$, and $D=H_1(X,\Z)_{\rm tors}$.
+Choose $n\ge q+2$, divisible by $r$, with
+$n-1\ge4(\max(r,b)+1)$. Enlarge $n$ freely. Write
+$G=\mathfrak A_n$ for the alternating group. Fix an Albanese map
+$u:X\to A$ and set $f:X^n\to A$, $f(x)=\sum_i u(x_i)$.
+
+\begin{lemma}\label{fiber}
+A general fibre $Y$ of $f$ is smooth, connected and projective,
+each coordinate map $p_i:Y\to X$ is surjective, and its inclusion
+identifies $\pi_1Y$ with
+\[
+              N=\ker(\Gamma^n\xrightarrow{\ \sum\ }L).
+\]
+The fundamental group of the quotient stack $[Y/G]$ with its
+coordinate permutation action is $N\rtimes G$.
+\end{lemma}
+\begin{proof}
+For $q=0$ the assertions follow from the product and an ambient
+diagonal basepoint. Suppose $q>0$. For a fixed nonzero invariant
+one-form $\alpha$ on $A$, $u^*\alpha$ is nonzero and its zero
+locus has codimension at least one in $X$. The critical locus
+of $f$ is covered by the image of the incidence over
+$\mathbf P^{q-1}$ whose fibre is $Z(u^*\alpha)^n$.
+Its codimension is at least $n-q+1\ge3$. This proves surjectivity
+by dominance and properness; the identical argument with $n-1$
+also gives surjectivity for that sum. This implies surjectivity of
+each $p_i$.
+
+In the Stein factorization the finite cover of $A$ is \'etale.
+Indeed over a general point of a ramification divisor of the
+normal Stein factor its differential has rank below $q$.
+The inverse image of this divisor over its general point contains
+a divisor of $X^n$, by the local Cartier equation and surjectivity.
+This contradicts the critical codimension bound. Purity of the
+branch locus over the smooth $A$ now gives the assertion. The map
+on fundamental groups is already onto $\pi_1 A=L$ from one
+factor, so the \'etale cover has degree one. The general fibre is
+smooth and connected. Since $\pi_2(A)=0$, Shimada's generalized
+Zariski--van Kampen theorem, Corollary 1.3 of \cite{Shim}, gives
+the asserted injection of $\pi_1Y$ and identifies its image.
+
+In the ambient quotient $[X^n/G]$ a diagonal basepoint supplies
+the split group $\Gamma^n\rtimes G$. Its map to $\pi_1 A$ is
+the sum on $\Gamma^n$ and zero on $G$. The image of
+$\pi_1([Y/G])$ lies in its kernel since $f|_Y$ is constant.
+Its subgroup $\pi_1Y$ maps isomorphically to $N$, and it
+surjects to $G$ since $Y$ is connected. The extension diagram
+therefore identifies it with $N\rtimes G$, including the stated
+coordinate action. Moving the basepoint to the ambient diagonal
+does not affect the kernel of the map to the abelian group $L$.
+\end{proof}
+
+\section*{Permutation coinvariants}
+For $g=(g_1,\ldots,g_n)\in N$ put
+$d(g)=\sum_i[g_i]\in D\subset H_1(X,\Z)$, using integral
+abelianization. The quotient of $N$ by relations
+$h(g)=g$ for all $h\in G$ is $D$, via $d$. Using only the
+stabilizer $G_1=\mathfrak A_{n-1}$ of slot one gives the quotient
+\[
+                N\longrightarrow\Gamma\times D,\qquad
+                g\longmapsto(g_1,d(g)).                     \tag{1}
+\]
+To verify this, write $e_{ij}(x)$ for $x$ in slot $i$, $x^{-1}$
+in slot $j$, and identities elsewhere. Among the permuted slots,
+every ordered pair of distinct indices is conjugate to every other
+such pair. Their $e_{ij}(x)$ have one common image in the quotient,
+and $e_{ij}(x)e_{jk}(x)=e_{ik}(x)$ makes that image trivial. The
+commutator of $e_{ij}(x)$ with $e_{ik}(y)$ is $[x,y]$ in slot $i$
+only. After dividing out the single-slot commutators, pair
+differences generate the kernel of total abelianization on the
+permuted slots. Conversely the asserted homomorphisms are
+invariant under the relevant permutations and surjective.
+For (1) any prescribed first coordinate and total torsion class
+can be compensated by one other slot.
+
+\section*{The projective variety and its spectral polynomial}
+Fix an elliptic curve $E$ and put $P=\ker(E^n\to E)$ for
+addition. It is a connected abelian variety, with lattice
+$\Lambda=\ker(\pi_1(E)^n\to\pi_1(E))$. Choose a simply connected
+smooth projective variety $F$ with free $G$-action using the
+Godeaux--Serre construction: take a general invariant complete
+intersection surface in projective space on sufficiently many
+copies of the regular representation. The nonfree locus has
+codimension greater than two, high divisible invariant degrees
+give a basepoint-free system by descent from the finite quotient,
+and Bertini and Lefschetz give the required smooth simply
+connected surface. Set
+\[
+                Z=(Y\times P\times F)/G.
+\]
+Its fundamental group identifies with $(N\times\Lambda)\rtimes G$.
+Indeed the ambient argument in Lemma~\ref{fiber} applies with the
+extra $P$ (whose origin is fixed), and multiplying by the simply
+connected $F$ does not change the quotient-stack fundamental
+group. The diagonal action on the product with $F$ is free.
+
+In characteristic zero $G$ and $G_1$ have no nontrivial linear
+representations of dimension at most $\max(r,b)$. Each is a
+nonabelian simple alternating group. A nontrivial representation
+must be faithful, whereas disjoint double transpositions in
+$\mathfrak A_{n-1}$ generate an elementary abelian 2-subgroup
+of rank at least $\max(r,b)+1$. Commuting involutions diagonalize
+and cannot act faithfully in a smaller dimension.
+The $G$-coinvariant quotient of $\Lambda$ is zero by the same
+pair-difference calculation. Since $G$ is perfect, the
+abelianization of $\pi_1 Z$ is $D$. Every representation of
+dimension at most $b$ is trivial on $G$, hence factors through
+$D$ by the coinvariant calculation. In particular $q(Z)=0$.
+
+For $a\in H(X,r)$ denote its monic polynomial of symmetric
+tensors by $P_a(t)$. Put $\eta_i=\operatorname{pr}_i^*\eta$ on
+$P$. They are distinct, have sum zero, and are permuted by $G$.
+The monic polynomial on the covering product
+\[
+          \prod_{i=1}^n (p_i^*P_a)(t-\eta_i)                  \tag{2}
+\]
+descends to $Z$, has trace zero, and defines $T_\eta$ there.
+It is polynomial in $a$. To recover its $i$-th factor, evaluate
+on tangent vectors $(w,sv)$ of $Y\times P$, with the numbers
+$c_j=\eta_j(v)$ distinct, and replace $t$ by $t+sc_i$. The
+coefficient of $s^{r(n-1)}$ is exactly
+\[
+       \left(\prod_{j\ne i}(c_i-c_j)^r\right)
+                              (p_i^*P_a)(t;w).
+\]
+Indeed the $i$-th factor is independent of $s$ and each other
+factor has the indicated leading coefficient. This operation
+is affine-linear in the coefficients of the monic input polynomial.
+The $p_i$ are dominant, so their pullbacks are injective on
+symmetric tensors. Finitely many evaluations followed by linear
+interpolation recover all coefficients of $a$. Thus $T_\eta$
+is a closed embedding with an affine-linear left inverse.
+
+\section*{Realizations in the two fields}
+First let $a$ be realized over $\C$ or over a finite extension
+of $K$ by $\rho:\Gamma\to\SL_r$. For a character $\chi$ of
+$\pi_1E$ with rank-one sheet $\eta$ form the representation on
+$n$ blocks with block $i$ given by $\chi(\lambda_i)\rho(g_i)$
+on $N\times\Lambda$. Here $\lambda=(\lambda_1,\ldots,\lambda_n)$
+is a tuple of sum zero in the elliptic lattice. Let $G$ permute
+the blocks. The determinant is one, since $\prod\chi(\lambda_i)=1$
+and $G$ consists of even permutations. After pullback to the
+product, its polynomial is (2). Over $\C$ every $\eta$ occurs.
+Over the local field one can approximate any $\eta$ by such
+classical characters over finite extensions, because their two
+valuations range over rational multiples of $v(p)$ independently.
+Take composita with the fields of definition of approximating
+classical realizations of $a$. Polynomial continuity and
+closedness of the full Berkovich image prove the forward
+implication for all its points.
+
+For the converse, first work with a representation on $Z$ whose
+polynomial is (2). On the normal finite-index subgroup
+$N\times\Lambda$ its restriction is semisimple; this follows
+from reductivity of the finite-index algebraic monodromy or
+from Clifford theory. The central elliptic lattice therefore has
+a simultaneous character-space decomposition after extending
+coefficients. On each character space the sheets have a common
+elliptic part, the rank-one form of the elliptic character. The
+remaining coefficients come from its representation of $N$ on $Y$,
+by the product description of the local system. Restriction to
+$P$ identifies the elliptic parts in (2) as $\eta_i$, each with
+multiplicity $r$. Group together the character spaces with each
+given elliptic part. The resulting $n$ blocks of dimension $r$
+are permuted in their indicated slots by $G$. They may contain
+several distinct elliptic characters of the same spectral value.
+
+On the first block $G_1$ acts trivially by the dimension bound.
+Thus its representation of $N$ factors by (1), in the form
+$\tau(g_1)C(d(g))$ for commuting representations
+$\tau:\Gamma\to\GL_r$, $C:D\to\GL_r$. On every other block the
+representation is the conjugate copy with $g_i$ in place of $g_1$.
+Both $\tau$ and the block representation on $N$ are semisimple:
+the block is a summand, and the additional factors $\Lambda,D$
+act by commuting semisimple operators. After a finite \'etale
+cover killing $D$ the block on $Y$ has precisely the polynomial
+of $p_i^*\tau$, which therefore holds on $Y$ itself.
+
+Write $\delta=\det\tau$. Taking the total determinant on $N$
+gives, for every $t=d(g)\in D$,
+\[
+                   1=\delta(t)\,\det C(t)^n .
+\]
+Here $\delta$ on the right is its character on $\Gamma_{\rm ab}$.
+Since $r$ divides $n$, the character $(\det C)^{-n/r}$ is an
+$r$-th root of $\delta|_D$. Splitting $\Gamma_{\rm ab}$ into $D$
+and a free summand and taking roots on a basis of the latter
+extends this to an $r$-th root of $\delta$, over a finite
+coefficient extension if necessary. Twisting $\tau$ by the inverse root gives an
+$\SL_r$ representation whose sheets are the former sheets
+minus their mean. The factor recovery following (2) shows that
+$\tau$ already has the trace-free spectral polynomial $P_a$.
+This proves the converse for the complex image.
+
+We detail the limit step giving the converse for the full
+Berkovich image. Approximate (2) by polynomials of classical
+characters on $Z$. Restrict to the abelian factor $P$.
+The unordered elliptic forms then converge to the multiset of
+$r$ copies of each $\eta_i$. Indeed the coefficient map from
+unordered lists of linear forms at one tangent space of $P$ is
+finite onto its image, by integrality of each coordinate of a root
+after evaluation on a tangent basis. Choose disjoint small balls
+at the $\eta_i$ in a $G$-invariant metric. Eventually they group
+the elliptic characters into $G$-permuted blocks of rank $r$ as
+above, with their individual elliptic forms tending uniformly to
+the corresponding centre. Apply (1) and the determinant argument
+to each term, giving $\tau_j$ on $\Gamma$.
+
+On restricting to $Y$, all coefficients of the block polynomials
+are bounded: the roots in each tangent direction are among the
+roots of the full restricted polynomial with bounded coefficients.
+Evaluations on finitely many tangent vectors determine each of
+the finite-dimensional coefficient spaces involved. Thus the
+block polynomials have convergent subsequences. In the full
+polynomial each individual elliptic form can be replaced by its
+centre with coefficient error tending to zero, as is seen on
+each fixed mixed tangent vector using boundedness of the
+horizontal roots. Every subsequential limit is consequently a
+factorization (2) with these same elliptic tags. Recovery at
+$(w,sv)$ as above gives convergence of the first block polynomial
+to $p_1^*P_a$. Injectivity of the linear pullback in each degree
+gives convergence of the coefficients of $\tau_j$ to $a$ on $X$,
+including convergence of their traces to zero. The determinant-one
+twists thus still have spectra tending to $a$. Closedness gives
+$a\in B_K(X,r)$. This proof allows arbitrary analytic preimages
+of (2) and makes no semisimplicity assertion for reductions modulo
+$p$.
+
+\section*{Passing to a surface and to the residual cone}
+Take a sufficiently ample smooth complete-intersection surface of
+$Z$. Weak Lefschetz preserves the fundamental group, and the
+restriction of spectra from $Z$ computes the maps on the surface.
+Choose the section to detect the finitely many coefficient spaces
+in degree at most $nr$, for instance using prescribed independent
+tangent evaluations. Alternatively Theorem 1 of \cite{Surface}
+gives a surface $S\to Z$ preserving the fundamental group and
+these coefficient spaces, with ample cotangent and the claimed
+Chern ratio. Composing (2) with pullback now gives the theorem's
+maps on $S$; the left inverse extends linearly from the image of
+the injective coefficient restriction.
+
+Formula (2) directly yields $D_sT_\eta=T_{s\eta}D_s$. For a fixed
+prime, the horizontal residual cone agrees near zero with the
+mixed-characteristic image, by \cite[Theorem 1]{Small}, on both
+$S$ and $X$. For sufficiently small $s>0$, membership of
+$T_\eta(a)$ in the surface residual cone is therefore equivalent
+to membership of $T_{s\eta}(D_s a)$ in the surface
+mixed-characteristic image. The established preimage identity
+at the nonzero tag $s\eta$ makes this equivalent to membership of
+$D_s a$ in the mixed-characteristic image on $X$, hence to
+membership of $a$ in its horizontal residual cone. This finishes
+the proof.
+
+\section*{A single smooth \'etale support at infinity}
+\begin{corollary}\label{end}
+If $a$ is in the symmetric difference of the two images on $X$ at
+$p$, the same side of the symmetric difference on $Z$ (and on $S$)
+contains the unbounded polynomial family $T_{z\eta}(a)$ for
+every $z\in\C^*$. On the variety $Z$ of irregularity zero, the
+normalized values for $z=R\to+\infty$ tend to a point belonging to
+both images whose reduced spectral support is smooth, connected and
+finite \'etale over $Z$, of generic multiplicity $r$. Every
+persistent trace of one of its separated clusters is exactly
+unchanged along the normalized family.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{red} for each nonzero $z\eta$, including
+the preimage identity on $Z$ proved on the way. The family is
+polynomial in $z$ by (2), and is unbounded by restriction to $P$.
+Injectivity of coefficient restriction to $S$ preserves
+unboundedness for the finite-dimensional family. In normalized
+coordinates,
+\[
+           D_{1/R} T_{R\eta}(a)=T_\eta(D_{1/R}a)
+                         \longrightarrow T_\eta(0).
+\]
+The trivial representation realizes zero in either field. On the
+cover $Y\times P\times F$ the central support is a disjoint union
+of $n$ graphs of the forms $\eta_i$, each counted $r$ times.
+They are everywhere distinct as full cotangent vectors, because
+their differences on $P$ are nonzero invariant one-forms. The
+downstairs reduced support is thus the smooth connected quotient
+$(Y\times P\times F)/G_1$, finite \'etale of degree $n$ over $Z$.
+Within the $i$-th cluster the sum of the $r$ normalized sheets
+equals $r\eta_i$ identically by trace freeness of $a$. This also
+gives equality of all periods of its persistent cluster trace.
+The claim of smooth \'etale support concerns $Z$ before the surface
+section, since distinct restricted covectors can coincide at a
+point of a section.
+\end{proof}
+
+Thus it would suffice for the general equality to prove exact
+comparison in rescaled neighborhoods of common values with smooth
+connected \'etale reduced support and arbitrary multiplicity, on
+varieties of irregularity zero. Precisely, for each such value
+$b$ it suffices that some neighborhood $U$ satisfy
+$U\cap D_{1/R}B_K=U\cap B_\C$ for all sufficiently large $R$.
+The corollary tests this condition along explicit polynomial arcs.
+Membership of the single central value in both images imposes no
+condition on these arcs by itself.
+
+\section*{An \'etale double cover at twice the original rank}
+There is a smaller construction for the last test when no condition
+on the irregularity of the auxiliary variety is imposed.
+\begin{theorem}\label{double}
+For every $X,r$ there is a smooth projective $W$ which for each
+nonzero $\eta\in H^0(E,\Omega_E^1)$ admits a polynomial embedding
+$U_\eta:H(X,r)\to H(W,2r)$ with
+\[
+       U_\eta^{-1}B_k(W,2r)=B_k(X,r)\quad (k=\C,K),
+       \qquad D_sU_\eta(a)=U_{s\eta}(D_s a).
+\]
+The value $U_\eta(0)$ belongs to both images. Its spectral cycle
+has smooth connected \'etale double support with multiplicity $r$.
+If the images differ on $X$, the comparison fails in every
+rescaled neighborhood of this double support on $W$, along the
+polynomial arcs of Corollary~\ref{end}.
+\end{theorem}
+\begin{proof}
+Take a simply connected smooth projective $F'$ with a free
+$C_4=\langle s\rangle$ action, and put
+$W=(X^2\times E\times F')/C_4$, with $s$ exchanging the two
+copies of $X$ and acting by negation on $E$. The fundamental
+group is $(\Gamma^2\times\pi_1E)\rtimes C_4$, by using the fixed
+basepoint on the diagonal of $X^2$ and the origin of $E$ before
+adjoining $F'$. Define the polynomial on the covering product by
+\[
+ U_\eta(P_a)(t)=(p_1^*P_a)(t-\eta)(p_2^*P_a)(t+\eta).
+\]
+It descends, and the coefficient extraction used for (2) gives an
+affine-linear left inverse. The two central covector graphs
+$\pm\eta$ are disjoint everywhere, and their quotient is the
+connected smooth double cover with stabilizer $\langle s^2\rangle$.
+
+Given a realization $\rho$ of $a$ and a rank-one elliptic character
+$\chi$ of sheet $\eta$, use the two blocks
+$\rho(g_1)\chi(\lambda)$ and $\rho(g_2)\chi(\lambda)^{-1}$,
+and send $s$ to $\left(\begin{smallmatrix}0&-I_r\\I_r&0
+\end{smallmatrix}\right)$. This is a determinant-one representation
+and realizes $U_\eta(a)$. As before, classical approximation gives
+the forward inclusion for arbitrary mixed-characteristic spectra
+and tags.
+
+Conversely group together the elliptic character spaces by their
+two forms $+\eta$ and $-\eta$. This gives rank-$r$ blocks exchanged
+by $s$, invariant under $\Gamma^2$. Denote their representations
+of $\Gamma^2$ by $L_+,L_-$. The determinant on the diagonal
+restriction of the positive block is exactly one. Indeed for
+every $g\in\Gamma$ one has
+\[
+ \det L_+(g,g)=\det L_+(g,1)\det L_+(1,g)
+               =\det L_+(g,1)\det L_-(g,1)=1.
+\]
+The positive block has horizontal polynomial $p_1^*P_a$, by
+separation of the elliptic parts. Pulling back along the
+holomorphic diagonal $X\to X^2$ gives $P_a$. Taking a
+semisimplification if needed leaves the polynomial unchanged
+(equivalently use holomorphic pullback of semisimple local
+systems on smooth projective varieties).
+
+For a Berkovich limit, approximate by classical realizations and
+use disjoint balls about $\pm\eta$, interchanged by negation.
+The two blocks have rank $r$ for all sufficiently close
+approximants and the determinant identity is exact at every
+stage. Their horizontal coefficients converge to the indicated
+ones by the bounded-root and coefficient-extraction argument
+above. Pulling back the positive block along the diagonal and
+using closedness finishes the proof. The statements about scale
+and the two cluster traces follow directly from the polynomial.
+\end{proof}
+
+For a witness on the mixed-characteristic side one may take $a$
+classical by density and closedness of the complex image. In this
+case choose a nonzero tag from a classical elliptic character
+$\chi$. All terms $U_{j\eta}(a)$ for $j=1,2,\ldots$ are realized
+over the same finite coefficient field, using $\chi^j$. Thus the
+test near the double support in this direction already concerns a
+sequence of classical characters of bounded field of definition.
+
+\begin{thebibliography}{9}
+\bibitem{Shim} I.~Shimada, \href{https://arxiv.org/abs/0906.1074}
+{Generalized Zariski--van Kampen theorem and its application to
+Grassmannian dual varieties}, Corollary 1.3.
+\bibitem{Degree}\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}
+{A compactly supported degree argument for fixed-scale Hitchin images}, project note.
+\bibitem{Small}\href{small_scale_mixed_characteristic_hitchin_image.tex}
+{The mixed-characteristic Hitchin image near zero}, project note.
+\bibitem{Surface}\href{surface_sections_preserving_the_hitchin_base.tex}
+{Surface sections preserving a bounded-degree Hitchin base}, project note.
+\bibitem{Zoom}\href{asymptotic_complex_and_building_hitchin_images.tex}
+{Asymptotic complex and building Hitchin images}, project note.
+\end{thebibliography}
+\end{document}

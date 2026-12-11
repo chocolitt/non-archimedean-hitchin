@@ -1,0 +1,421 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cE}{\mathcal E}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Rea}{\operatorname{Re}}
+
+\title{Polynomial lattice lifts at explicit harmonic cusps}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+An integral lift of a residue-flag diagram gives a particularly
+explicit tower of ramified microlocal lifts.  We prove this statement
+for a saturated subsheaf of a constant lattice and apply it to the
+explicit two-parameter $A_r$ generating-family harmonic germs of
+\cite{Local}, for every $r\ge2$.  The case $r=3$ is the quartic
+ordinary cusp; $r=2$ is a fold.
+The third layer is an actual ordinary free-stalk sheaf, and its first
+self-extension is the canonical ramified-descent extension of
+\cite{Descent}.  Consequently the canonical Yoneda square vanishes
+on each of these time windows.  We do not classify arbitrary harmonic
+cusp germs, construct a scalar-two-periodic global tower, or deduce
+parity on a compact spectral surface.
+
+\section{A polynomial deformation of an integral flag diagram}
+
+Set
+\[
+ A=\Z_2,\qquad O=A[\varpi],\qquad
+ \varpi=1+\sqrt3,\qquad \varpi^2=2\varpi+2.
+\]
+Write $\sigma(\varpi)=2-\varpi$ for coefficient conjugation.
+Let $M$ be a real analytic manifold, let
+$L=A_M^r$ be constant, and let $\cW\subset L$ be a
+real-constructible subsheaf.  Assume that every stalk of $\cW$
+and of $L/\cW$ is finite free over $A$.
+Thus each stalk $W\subset A^r$ is saturated and is a direct
+summand as an $A$-module.  Define
+\begin{equation}\label{eq:P}
+ \cP=\cW_O+\varpi L_O\subset L_O,\qquad
+ \cQ_z=\cW[z]+zL[z]\subset L[z].
+\end{equation}
+Subscripts denote scalar extension; adjoining $z$ means
+tensoring with $A[z]$.
+
+\begin{lemma}\label{lem:polynomial}
+The sheaf $\cQ_z$ has free $A[z]$-stalks of rank $r$ and fits
+in an exact sequence of $A[z]$-sheaves
+\begin{equation}\label{eq:exact}
+ 0\longrightarrow zL[z]\longrightarrow\cQ_z
+     \longrightarrow\cW\longrightarrow0,
+\end{equation}
+where $z$ acts by zero on the last term.
+Moreover
+\[
+ \cQ_z\otimes_{A[z],\,z\mapsto\varpi}O\simeq\cP.
+\]
+\end{lemma}
+
+\begin{proof}
+At a stalk choose $L=W\oplus W'$ over $A$.  Then
+\[
+ Q_z=W[z]\oplus zW'[z].
+\]
+This proves freeness and the asserted specialization.  Evaluation
+at $z=0$ gives \eqref{eq:exact}, since
+$W[z]\cap zL[z]=zW[z]$.  The construction and the maps in
+\eqref{eq:exact} do not depend on these stalkwise complements.
+\end{proof}
+
+For $n\ge1$ put
+\[
+ B_n=O[\eta]/(\eta^n),\qquad z\longmapsto\varpi-\eta,
+ \qquad
+ \cE_n=\cQ_z\otimes_{A[z]}B_n.
+\]
+We regard $\cE_n$ as a sheaf of $O$-modules, retaining its
+endomorphism $\eta$.
+
+\begin{proposition}\label{prop:tower}
+The $\cE_n$ form a compatible tower of ordinary sheaves.
+They have free $O$-stalks of rank $nr$, and
+\begin{equation}\label{eq:filtration}
+ \eta^i\cE_n/\eta^{i+1}\cE_n\simeq\cP
+ \quad(0\le i<n),\qquad
+ \cE_{n+1}/\eta^n\cE_{n+1}\simeq\cE_n.
+\end{equation}
+After inverting $\varpi$ they are constant local systems.
+
+Suppose in addition that
+$\SS(\cW)\setminus0_M=\Lambda$ is a smooth conic Lagrangian
+and that the local normalized microstalk of $\cW$ is $A$.
+Then
+\begin{equation}\label{eq:micro}
+ \SS(\cE_n)\setminus0_M=\Lambda,\qquad
+ \mu\cE_n\simeq O/(\varpi^n)
+\end{equation}
+locally on $\Lambda$, with the same normalization of the Morse shift.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:polynomial} makes $\cQ_z$ stalkwise flat over
+$A[z]$.  Consequently its derived base change to $B_n$ is its
+ordinary base change and has free $B_n$-stalks of rank $r$.
+This also proves all the exact filtration assertions.
+Since $\cQ_z[1/z]=L[z,1/z]$ and $\varpi-\eta$ is invertible
+after inverting $\varpi$, rationalization is constant.
+
+Away from the zero section, \eqref{eq:exact} identifies
+$\cQ_z$ microlocally with $\cW$, with $z$ acting by zero.
+$B_n$ has the usual two-term free $A[z]$-resolution defined by
+the matrix of $z$ on its finite free underlying $A$-module.
+Hence this scalar extension is a finite perfect construction
+and commutes with the constructible local Morse calculations
+\cite{KS}.  Thus, at a normalized microstalk, the
+calculation is
+\[
+ (A[z]/z)\otimes^L_{A[z]}B_n
+   \simeq
+ [\,B_n\xrightarrow{\ \varpi-\eta\ }B_n\,].
+\]
+Multiplication by $\varpi-\eta$ is injective: as an endomorphism
+of the free $O$-module $B_n$, its determinant is $\varpi^n\ne0$.
+Its cokernel is
+\[
+ B_n/(\varpi-\eta)\simeq O/(\varpi^n).
+\]
+There is therefore no additional cohomology group.
+The same exact sequence and derived scalar extension give
+$\SS(\cE_n)\setminus0_M\subseteq\Lambda$; the nonzero
+microstalk at every point of $\Lambda$ gives equality.
+\end{proof}
+
+\section{Identifying the first extension}
+
+Coefficient conjugation on $L_O$ preserves $\cP$.  Denote its
+$\sigma$-semilinear involution by $T$.
+The canonical ramified extension is
+\begin{equation}\label{eq:canonical}
+ 0\longrightarrow\cP\xrightarrow{j}
+ O\otimes_A\Res_A\cP\xrightarrow{m}\cP\longrightarrow0,
+ \quad
+ \begin{cases}
+ m(a\otimes p)=ap,\\
+ j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p).
+ \end{cases}
+\end{equation}
+Let its class be $\epsilon_{\cP}\in\Ext^1_O(\cP,\cP)$.
+
+\begin{proposition}\label{prop:canonical}
+The extension
+\[
+ 0\longrightarrow\cP=\eta\cE_2
+   \longrightarrow\cE_2\longrightarrow\cP\longrightarrow0
+\]
+is isomorphic to \eqref{eq:canonical}, including the displayed
+identifications of subobject and quotient.
+In particular
+\[
+ \epsilon_{\cP}^{\,2}=0\quad\hbox{in }\Ext^2_O(\cP,\cP).
+\]
+\end{proposition}
+
+\begin{proof}
+We verify compatibility on all generization maps in a
+constructible diagram.  Choose, at each stalk, an $A$-basis of
+$L$ adapted to $W$.  A basis of $Q_z$ consists of the chosen
+basis of $W$ and $z$ times its complementary basis vectors.
+For a generization $W_U\subseteq W_V$, the resulting matrix
+is
+\begin{equation}\label{eq:F}
+ F(z)=F_0+zF_1,\qquad F_i\in M_r(A),
+\end{equation}
+and $F_1$ has image in the unscaled $W_V$-coordinates.
+Indeed, an unscaled source vector has no component in the
+complement of $W_V$.  Scaled source vectors contribute either
+$z$ times an unscaled target coordinate or an unchanged scaled
+target coordinate.  This proves both assertions in
+\eqref{eq:F}; it also applies to changes of adapted basis.
+
+In the target basis of $P_V$, the semilinear matrix is
+\[
+ C_V=\operatorname{diag}(I_{\operatorname{rank}W_V},
+                    cI_{r-\operatorname{rank}W_V}),
+ \qquad c=\sigma(\varpi)/\varpi.
+\]
+In particular $C_VF_1=F_1$.
+The following direct calculation records the sign in
+\eqref{eq:canonical}.  In the left-$O$ basis
+$1\otimes e_j,1\otimes\varpi e_j$, induction of
+$F=F_0+\varpi F_1$ has matrix
+\[
+ \begin{pmatrix}F_0&2F_1\\F_1&F_0+2F_1\end{pmatrix}.
+\]
+Use the $O$-linear section sending each quotient basis vector
+to $1\otimes e_j$.  Its failure to commute with the map is
+$(-\varpi F_1p,F_1p)$.  In these coordinates the kernel
+embedding $j$ is
+$(\varpi\sigma(C_V),-\sigma(C_V))$.
+The off-diagonal extension matrix is consequently
+\[
+ -\sigma(C_V)^{-1}F_1=-C_VF_1=-F_1.
+\]
+Here $C_V\sigma(C_V)=I$.
+On the other hand, evaluating \eqref{eq:F} at
+$z=\varpi-\eta$ gives exactly
+\[
+ \begin{pmatrix}F(\varpi)&-F_1\\0&F(\varpi)\end{pmatrix}
+\]
+in the ordered subobject--quotient basis of $\cE_2$.
+Thus the stalkwise identifications commute with the whole
+diagram and prove the extension assertion.
+
+Finally, $\cE_3/\eta^2\cE_3\simeq\cE_2$ and
+$\eta\cE_3\simeq\cE_2$ identify both consecutive extensions
+with $\epsilon_{\cP}$.  The short exact sequence
+$0\to\eta^2\cE_3\to\cE_3\to\cE_2\to0$
+lifts $\epsilon_{\cP}$ across \eqref{eq:canonical}.
+The connecting homomorphism to $\Ext^2_O(\cP,\cP)$ is
+Yoneda product with $\epsilon_{\cP}$, so its square is zero.
+\end{proof}
+
+\section{The explicit harmonic \texorpdfstring{$A_r$}{Ar} germs}
+
+For every $r\ge2$, consider on a small $U\subset\C^2$ the
+explicit two-parameter family
+\begin{equation}\label{eq:family}
+ F^{(r)}(w;x,y)=\frac{w^{r+1}}{r+1}+\frac{xw^2}{2}+yw,
+ \qquad F^{(r)}_w=w^r+xw+y.
+\end{equation}
+Its critical locus gives the degree-$r$ spectral surface
+\begin{equation}\label{eq:surface}
+ S_r:\quad (x,w)\longmapsto
+ \left(x,-w^r-xw;\frac{w^2}{2},w\right)\in T^*U.
+\end{equation}
+It is a closed embedding: the coefficient of $dy$ recovers $w$,
+and the base coordinate recovers $x$.  Its projection to $U$
+is finite because the critical equation is monic in $w$.
+The tautological form pulls back to the differential of
+\[
+ F^{(r)}_{\rm crit}(w,x)
+   =-\frac{r}{r+1}w^{r+1}-\frac{xw^2}{2}.
+\]
+Thus $S_r$ is smooth, finite, reduced and Lagrangian.
+The branch curve has parametrization
+\begin{equation}\label{eq:branch}
+ x=-r w^{r-1},\qquad y=(r-1)w^r.
+\end{equation}
+It is a cusp of type $(r-1,r)$ for $r\ge3$; for $r=2$ it
+is smooth and the projection has an ordinary fold.
+In particular \eqref{eq:family} is the original quartic
+ordinary-cusp model when $r=3$.
+
+Choose a fixed closed disk $D=\{|w|\le R\}$ and its $r+1$
+negative ends
+\[
+ q_j=R\exp\!\left(\frac{(2j+1)\pi i}{r+1}\right),
+ \qquad 0\le j\le r,
+\]
+as in \cite{Local}.
+Take a sufficiently short time interval $I$ around zero and
+shrink $U$ so all critical heights are in its interior, all
+$r+1$ ends remain in every sublevel under consideration, and
+the boundary levels on $\partial D$ are transverse.
+Set
+\[
+ Q=\{(b,t,w)\in U\times I\times D:\Rea F^{(r)}(w;b)\le t\},
+ \qquad G=Rp_*A_Q,
+\]
+\[
+ L=A^{r+1}/A(1,\ldots,1),\qquad \cW=G/A .
+\]
+
+Every sublevel component meets the boundary, and the maximum
+principle implies that each component has no holes.  Thus $G$
+is an ordinary sheaf with stalk $H^0$ of the sublevel.
+Evaluation at the $r+1$ ends embeds $\cW$ into the
+rank-$r$ constant lattice $L$.
+Its stalk consists of functions constant on the blocks of
+the component partition, modulo constants.  These equality
+conditions define saturated submodules: both $\cW$ and
+$L/\cW$ have free $A$-stalks.
+
+The proper-pushforward microsupport estimate bounds the nonzero
+microsupport by the positive critical-value Legendrian, with no
+contribution from the boundary of $D$.  Its spectral surface is
+\eqref{eq:surface}.
+At a simple saddle the active summand of $\cW$ is the
+extension by zero of $A$ from the open region below its
+critical height.  Its microstalk is $A$ with the usual Morse
+shift.  Smooth-Lagrangian propagation gives the same local
+normalized microstalk everywhere, including over the
+order-$r$ critical point.
+Since these microstalks are nonzero, the microsupport bound is
+an equality.
+These arguments are integral; no reduction modulo $2$ is
+used to obtain them.
+
+The original strict-lattice sheaf is the inverse image of
+$\cW/2\cW$ in $L$, equivalently $\cW+2L$.  In a Morse-tree
+basis its diagonal lattice jumps are $2$.
+Indeed, at $r$ distinct critical points the real part has
+$r$ index-one saddles.  Their mergers form a tree on the
+$r+1$ negative ends, since the sublevels have no holes and
+are connected at the top.  The $r$ edge-difference
+functionals of a tree form an integral basis of $L^\vee$.
+Thus the integral construction works uniformly in every rank.
+Under the ramified extension to $K$, the first refined jump is
+$\varpi$, so on this time window its refined sheaf is exactly
+\[
+ \cP_K=\cW_O+\varpi L_O.
+\]
+Here time can be normalized by $v_K(2)=1$; the other refined
+phase is a half-period away.  The interval $I$ is chosen
+short enough to exclude that translated phase.
+The determinant-normalizing trace translation from
+\cite{Local} subtracts the holomorphic mean of the critical
+values from every critical primitive.  That mean is
+holomorphic on $U$ because it is a symmetric polynomial
+in the roots of the monic critical equation.  This is
+a smooth change of time coordinate and a common
+holomorphic translation of the spectral covectors;
+it does not affect any of the constructions above.
+All lattice data remain defined over $A$; division by $r$
+in the complex height normalization requires no further
+$2$-adic coefficient extension.
+
+\begin{theorem}\label{thm:cusp}
+For every $r\ge2$, let $\cP_K$ be the refined lattice
+sheaf of the actual harmonic
+$\mathrm{SL}_r(\Q_2)$-building map constructed from
+\eqref{eq:family}, restricted to this small time window.
+There is a compatible tower $\cE_n$ of ordinary free
+$O$-stalk sheaves of rank $rn$.
+It has the same clean nonzero microsupport and
+normalized microstalk $O/(\varpi^n)$.
+The first extension is the canonical ramified-descent
+extension, and its ambient Yoneda square vanishes.
+In particular the third layer is an odd-length microlocal
+lift on each of these explicit germs; $2$ acts nontrivially on
+$O/(\varpi^3)$.
+\end{theorem}
+
+\begin{proof}
+All hypotheses of Propositions~\ref{prop:tower}
+and~\ref{prop:canonical} were checked above.
+The assertion about $2$ follows from $v_\varpi(2)=2$.
+The fact that this lattice sheaf is the one of an actual
+pluriharmonic $\mathrm{SL}_r(\Q_2)$-building map, rather than
+only a formal flag diagram, is the construction of
+\cite[Proposition 3]{Local}.
+\end{proof}
+
+\section{The exact remaining limitations}
+
+The $(r+1)$-ended construction supplies an integral diagram,
+not just independent lifts of its stalk subspaces.
+Morse mergers form trees on the marked ends; their
+edge-difference functionals are integral bases.  This is
+why the polynomial deformation is functorial on every
+local generization.  A general residue-flag diagram need
+not have such a saturated integral lift.
+
+Conversely, an unramified harmonic spectral germ, even at
+a simultaneous real-phase collision, is already locally
+one-apartment-valued \cite{Forward}.  The residue flags in
+that germ are therefore coordinate flags and are
+integrally liftable.  An obstruction cannot be obtained
+by treating such a phase collision as an arbitrary Fano
+configuration.
+
+Neither observation classifies arbitrary harmonic cusp
+germs or identifies their integral diagrams with those
+of the explicit families \eqref{eq:family}.
+In particular it does not prove that every harmonic
+ordinary cusp is integrally equivalent to the quartic
+model.  Even such a local classification would
+not provide compatible identifications of the
+$\cE_3$ on overlaps of neighborhoods of a compact
+spectral surface.  We have also made no assertion about
+gluing the two refined phases with the prescribed
+scalar-two periodic descent.  The theorem is a local
+ambient lifting result, not a vanishing theorem for
+the global ramification class.
+
+\begin{thebibliography}{9}
+\bibitem{Local}
+\emph{A local ordinary cusp in the $\mathrm{SL}_3(\Q_2)$ building},
+companion note, \texttt{local\_cusp\_building\_model.tex}.
+\bibitem{Descent}
+\emph{Ramified descent gives a microlocally nontrivial self-extension},
+companion note,
+\nolinkurl{ramified_descent_self_extension.tex}.
+\bibitem{Forward}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf},
+companion note, \texttt{harmonic\_lattice\_microsupport.tex}.
+\bibitem{KS}
+M.~Kashiwara and P.~Schapira,
+\emph{Sheaves on manifolds},
+Grundlehren der mathematischen Wissenschaften
+\textbf{292}, Springer, 1990.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,222 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{A finite lattice-diagram obstruction to an ambient self-extension}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We give a finite diagram of free $\Z_2$-modules, with injective structure
+maps and constant rationalization, for which a prescribed nontrivial
+self-extension cannot exist, even noncanonically.  The obstruction is
+the failure to lift the Fano-plane incidence diagram to free direct
+summands over $\Z/4$.
+This is \emph{not} a harmonic smooth-spectral counterexample: no smooth
+base, periodic lattice sheaf, or clean microsupport is constructed here.
+It also does \emph{not} disprove existence of a self-extension after
+microlocalization.  Its conclusion concerns the finite ambient diagram
+and the specific deformation of its bottom-to-top inclusion.
+
+\section{The diagram and the extension class}
+
+Set $\Lambda=\Z_2^3$ and $W=\Lambda/2\Lambda=\F_2^3$.  Let
+$\mathcal I$ be the poset of all linear subspaces of $W$, including $0$
+and $W$.  Define a covariant diagram $D$ of $\Z_2$-modules by
+\[
+ D(A)=L_A=\{v\in\Lambda:\bar v\in A\},\qquad
+ D(A\subseteq B):L_A\hookrightarrow L_B.
+\]
+Every $L_A$ is free of rank three, and $D\otimes_{\Z_2}\Q_2$ is the
+constant diagram $\Q_2^3$.  The bottom and top objects are
+$L_0=2\Lambda$ and $L_W=\Lambda$.
+
+Consider an objectwise exact self-extension in the abelian category
+$\operatorname{Fun}(\mathcal I,\Z_2\text{-}\mathrm{Mod})$:
+\begin{equation}\label{eq:extension}
+ 0\longrightarrow D\longrightarrow E\longrightarrow D\longrightarrow0.
+\end{equation}
+Every $E_A$ is free of rank six.  Its structure maps are injective:
+an element in their kernel first maps to zero in the quotient diagram,
+then to zero in the subdiagram.  Consequently we can view all $E_A$ as
+submodules of $E_W$.
+
+Choose splittings at $0$ and $W$, using $v\mapsto2v$ to identify each
+copy of $L_0$ with $\Lambda$.  The map $E_0\to E_W$ then has the form
+\begin{equation}\label{eq:matrix}
+ \begin{pmatrix}2I&B\\0&2I\end{pmatrix},
+ \qquad B\in\Mat_3(\Z_2).
+\end{equation}
+Changing either splitting changes $B$ by an even matrix.  Thus
+$\bar B\in\Mat_3(\F_2)$ is well defined.  More explicitly, it is the
+class of the restriction of \eqref{eq:extension} to the two-object
+diagram $2\Lambda\hookrightarrow\Lambda$:
+\[
+ \Ext^1_{\{0<W\}}(D|_{\{0,W\}},D|_{\{0,W\}})
+ \simeq\Mat_3(\Z_2)/2\Mat_3(\Z_2).
+\]
+This formula follows directly by choosing splittings at the two
+objects; their changes alter the off-diagonal block by
+$2\Mat_3(\Z_2)+2\Mat_3(\Z_2)$.
+
+\begin{proposition}\label{prop:obstruction}
+For every self-extension \eqref{eq:extension}, one has $\bar B=0$.
+In particular, no such extension can have bottom-to-top map
+\[
+ \begin{pmatrix}2I&I\\0&2I\end{pmatrix}.
+\]
+Equivalently, restriction from self-extensions of $D$ to self-extensions
+of its bottom-to-top arrow is the zero map on $\Ext^1$.
+\end{proposition}
+
+\section{Proof by the Fano incidence diagram}
+
+\begin{lemma}\label{lem:scalar}
+For any self-extension \eqref{eq:extension}, the endomorphism
+$\bar B$ preserves every subspace of $W$.  Hence $\bar B$ is either
+$0$ or $I$.
+\end{lemma}
+
+\begin{proof}
+Use the splitting $E_W=\Lambda\oplus\Lambda$, with quotient map the
+second projection.  For $a\in L_A$, choose $(v,a)\in E_A$.  The element
+$(Ba,2a)$ belongs to $E_0\subseteq E_A$ by \eqref{eq:matrix}.  Therefore
+\[
+ 2(v,a)-(Ba,2a)=(2v-Ba,0)\in E_A.
+\]
+The kernel of $E_A\to L_A$ is $L_A$ in the first coordinate, so
+$2v-Ba\in L_A$.  Reducing modulo two gives $\bar B\bar a\in A$.
+An endomorphism of $\F_2^3$ preserving the coordinate lines is diagonal;
+preserving each line $\F_2(e_i+e_j)$ forces all three diagonal entries
+to agree.  This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:obstruction}]
+By Lemma~\ref{lem:scalar}, it remains to exclude $\bar B=I$.
+Assume this equality.  A change of splitting at $0$ makes $B=I$
+exactly.  Inside $E_W=\Lambda\oplus\Lambda$ we consequently have
+\begin{equation}\label{eq:bottom}
+ E_0=\{(2v+w,2w):v,w\in\Lambda\}.
+\end{equation}
+Write $R=\Z/4$.  The map
+\begin{equation}\label{eq:quotient}
+ q:\Lambda\oplus\Lambda\longrightarrow R^3,
+ \qquad q(v,w)=2v-w\pmod4
+\end{equation}
+is surjective and has kernel \eqref{eq:bottom}.  Indeed, if
+$w=2v+4c$, then $(v,w)$ is the image of $(-c,v+2c)$ in
+\eqref{eq:bottom}.  Thus $E_W/E_0\simeq R^3$.
+
+For each $A\in\mathcal I$, let $N_A=E_A/E_0\subset R^3$.  Quotienting
+the extension at $A$ by the extension at $0$ gives an exact sequence
+\[
+ 0\longrightarrow L_A/2\Lambda\longrightarrow N_A
+ \longrightarrow L_A/2\Lambda\longrightarrow0.
+\]
+If $k=\dim_{\F_2}A$, then $|N_A|=2^{2k}$.  Moreover, the reduction
+$R^3\to\F_2^3$ of \eqref{eq:quotient} is the second projection modulo
+two, so the reduction of $N_A$ is exactly $A$.
+Choose $k$ elements of $N_A$ reducing to a basis of $A$.  Their columns
+have a unit $k\times k$ minor and hence span a free rank-$k$ direct
+summand of $R^3$.  It already has $2^{2k}$ elements, so it equals $N_A$.
+We have therefore obtained an inclusion-preserving lift of \emph{all}
+subspaces of $\F_2^3$ to free direct summands of $R^3$ of the same ranks.
+
+Such a lift is impossible.  Normalize the lifts of the three
+coordinate points to $Re_1,Re_2,Re_3$.  The lift of
+$\F_2(e_1+e_2+e_3)$ is generated by a vector with three unit
+coordinates; diagonal rescaling, preserving the coordinate points,
+makes it $R(e_1+e_2+e_3)$.  A lifted plane containing two of these
+points is their $R$-span: the two generators are independent modulo
+two and already span a free rank-two summand of the required size.
+Intersecting these planes now forces the remaining three lifted
+points to be
+\[
+ R(e_1+e_2),\qquad R(e_1+e_3),\qquad R(e_2+e_3).
+\]
+For example, the first is the intersection of
+$Re_1+Re_2$ with $Re_3+R(e_1+e_2+e_3)$.
+In the Fano plane these three points lie in the common plane
+$\{(x_1,x_2,x_3):x_1+x_2+x_3=0\}$ over $\F_2$.
+Their lifts would therefore lie in one free rank-two summand of
+$R^3$, forcing the following determinant to vanish in $R$:
+\[
+ \det\begin{pmatrix}
+ 1&1&0\\1&0&1\\0&1&1
+ \end{pmatrix}=-2\ne0\quad\text{in }\Z/4.
+\]
+This contradiction excludes $\bar B=I$.  Lemma~\ref{lem:scalar}
+proves Proposition~\ref{prop:obstruction}.
+\end{proof}
+
+\begin{remark}[What the obstruction does not say]
+The split self-extension always exists; the proposition does not claim
+that every self-extension of the full diagram is split.  It says that
+none realizes a nonzero class on its bottom-to-top arrow.
+For one isolated index-two inclusion, the off-diagonal entry $1$ in
+$\left(\begin{smallmatrix}2&1\\0&2\end{smallmatrix}\right)$ changes its
+cokernel from $(\Z/2)^2$ to $\Z/4$.  The proposition rules out extending
+the analogous identity off-diagonal deformation simultaneously through
+this entire lattice diagram.  It does not identify that ambient
+requirement with existence of a microlocal extension of a harmonic
+lattice sheaf, nor does it rule out additional consequences of clean
+microsupport or harmonicity.
+\end{remark}
+
+\section{A small test for finite-set linearization}
+
+There is also an elementary obstruction to a different proposed
+enhancement: linearize the finite quotients as sets and take their
+augmentation spaces.  This operation need not preserve clean
+microsupport, even at two independent fronts.
+
+On $\R^2$ with coordinates $x,y$, let $U_1=\{x<0\}$ and
+$U_2=\{y<0\}$.  Consider the rank-two lattice sheaf with stalks
+\[
+ P_{x,y}=2^{\epsilon(x)}\Z_2 e_1
+          \oplus2^{\epsilon(y)}\Z_2 e_2,
+ \qquad
+ \epsilon(s)=\begin{cases}0&s<0,\\1&s\ge0,\end{cases}
+\]
+and the corresponding inclusion generizations.  It is the direct sum
+of two one-variable lattice jumps, so its nonzero microsupport has
+only the individual positive conormals to $x=0$ and $y=0$.
+The quotient $F=P/2\Z_2^2$ has stalks
+$\F_2^2,\F_2e_1,\F_2e_2,0$ in the four regions.
+
+Apply $A\mapsto\ker(\C[A]\xrightarrow{\mathrm{augmentation}}\C)$ to
+this finite constructible diagram.  In the region $U_1\cap U_2$, a
+basis of its three-dimensional augmentation space is
+\[
+ [e_1]-[0],\quad [e_2]-[0],\quad
+ [e_1+e_2]-[e_1]-[e_2]+[0].
+\]
+The side regions carry just the first and second lines respectively.
+Consequently the resulting sheaf is isomorphic to
+\[
+ \C_{U_1,!}\oplus\C_{U_2,!}\oplus\C_{U_1\cap U_2,!},
+\]
+where all three terms are extended by zero from the indicated open
+sets.  The third summand has, at the origin, positive conormals
+$a\,dx+b\,dy$ with $a,b>0$, absent from $\SS(P)$.
+Thus raw finite-set linearization, including its augmentation
+summand, is not a same-microsupport characteristic-zero enhancement.
+This example only tests that particular operation; it is not a
+nonexistence theorem for other enhancements.
+
+\end{document}

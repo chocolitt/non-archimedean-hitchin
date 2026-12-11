@@ -1,0 +1,337 @@
+Explain spectral network theory
+===============================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-08-28 13:50 EDT ──
+
+Can you give me a tutorial on the theory of spectral networks?
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 13:50 EDT ──
+
+I’ll frame this around spectral curves and nonabelianization, then work through an \(SL_2\) example. I’ll check the original references for conventions and pointers to further reading.
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 13:51 EDT ──
+
+The key distinction is between the spectral curve, which records eigenvalues, and the network, which tells you how to glue abelian transport into a nonabelian local system. I’m using the visualization skill to illustrate how the trajectories depend on a phase parameter.
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 13:53 EDT ──
+
+The local picture and the gluing rules fit together neatly: three trajectories emerge from a simple branch point, and higher-rank joints reflect multiplication of elementary matrices. I’ll also use an elliptic-curve example to show how a finite trajectory lifts to a homology cycle.
+
+
+── ASSISTANT   ·   2026-08-28 13:58 EDT ──
+
+Spectral networks, in the sense of Gaiotto–Moore–Neitzke, provide a way to **reconstruct nonabelian flat connections from abelian data on a branched cover**. The network specifies how to glue that data, and changes in the network encode wall-crossing transformations.
+
+I’ll explain this using spectral curves and Higgs bundles, then work through local and global examples. No physics background is needed.
+
+Start with a Riemann surface \(C\), possibly punctured, and a rank-\(n\) Higgs field \(\varphi\). Its **spectral curve** is
+\[
+\pi:\Sigma=\{\det(\lambda-\varphi)=0\}\longrightarrow C,
+\]
+where \(\lambda\) is the tautological one-form. Away from ramification, the sheets give eigenvalue one-forms
+\[
+\lambda_1,\ldots,\lambda_n.
+\]
+
+For a smooth spectral curve, the usual Higgs spectral correspondence reconstructs the Higgs bundle from a line bundle on \(\Sigma\): push forward the line bundle and let multiplication by \(\lambda\) define the Higgs field.
+
+Spectral networks give a related construction for **local systems**. Here pushforward alone is insufficient: going around a branch point permutes sheets, creating monodromy that must be corrected.
+
+To draw a network, choose a phase \(\vartheta\). An oriented wall labeled \(ij\) follows the equation
+\[
+\boxed{
+e^{-i\vartheta}(\lambda_i-\lambda_j)(\dot z)
+\in\mathbb R_{>0}.
+}
+\]
+Thus, in a local coordinate
+\[
+w_{ij}(z)=\int^z(\lambda_i-\lambda_j),
+\]
+the wall is a straight trajectory of direction \(e^{i\vartheta}\).
+
+The **WKB spectral network** is a distinguished collection of these trajectories: walls emerge from branch points, and further walls can emerge from intersections. It is not the entire collection of leaves of the differential equation. The general definition also allows combinatorial networks without choosing a Higgs field. [GMN, *Spectral networks*, §§5 and 9](https://arxiv.org/html/1204.4824)
+
+The rank-two case makes the geometry particularly concrete. Write
+\[
+\Sigma:\lambda^2=q
+\]
+for a quadratic differential \(q\). The eigenvalues are \(\pm\sqrt q\), so network trajectories are trajectories of the quadratic differential, with a phase rotation.
+
+Near a simple zero, choose a coordinate in which
+\[
+q=z\,dz^2.
+\]
+Then
+\[
+\lambda_+-\lambda_-=2\sqrt z\,dz,
+\qquad
+\int_0^z(\lambda_+-\lambda_-)=\frac43z^{3/2}.
+\]
+Forgetting sheet labels, the trajectories issuing from zero satisfy
+\[
+\operatorname{Im}\left(e^{-i\vartheta}\frac43z^{3/2}\right)=0,
+\]
+and hence
+\[
+\boxed{
+\arg z=\frac{2\vartheta}{3}+\frac{2\pi k}{3},
+\qquad k=0,1,2.
+}
+\]
+
+This explains the characteristic **three walls meeting at a simple branch point**, separated by \(120^\circ\). Changing the phase rotates them:
+
+[Visualization: spectral-network-phase.html]
+
+Increasing \(\vartheta\) by \(\pi\) restores the same unlabeled picture, while exchanging \(ij\) with \(ji\). Branch cuts, used to name the sheets, are auxiliary choices; they are not network walls.
+
+In higher rank, different eigenvalue differences define different trajectory directions. Compatible walls of types \(ij\) and \(jk\), with \(i,j,k\) distinct, can meet and generate an \(ik\)-wall. The relation
+\[
+(\lambda_i-\lambda_j)+(\lambda_j-\lambda_k)
+=\lambda_i-\lambda_k
+\]
+suggests this rule, but its real justification comes from consistency of parallel transport.
+
+Here is how that works.
+
+Let \(L\) be the abelian local system upstairs, temporarily suppressing a necessary sign twist. Locally away from the network, take
+\[
+V_z=\bigoplus_{i=1}^n L_{z_i},
+\]
+and transport each summand along its own sheet.
+
+When a path crosses an \(ij\)-wall, allow an additional route: travel upstairs from sheet \(i\), follow a prescribed **detour**, and return on sheet \(j\). For a wall emanating directly from a branch point, the detour goes toward the ramification point on one sheet and back on the other.
+
+The resulting gluing transformation is unipotent. Using row-vector conventions, it has the form
+\[
+S_{ij}=I+s_{ij}E_{ij}.
+\]
+The coefficient \(s_{ij}\) is determined by abelian transport along detours, rather than being an arbitrary parameter. More complicated walls carry several detour classes with integer multiplicities, called their *soliton data*. This corrected pushforward is **nonabelianization**. [Ionita–Morrissey, *Spectral Networks and Non-abelianization*](https://arxiv.org/abs/2103.12285)
+
+Now the joint rule becomes an elementary calculation:
+\[
+\begin{aligned}
+&(I+aE_{ij})(I+bE_{jk})\\
+&\qquad=(I+bE_{jk})(I+abE_{ik})(I+aE_{ij}).
+\end{aligned}
+\]
+Both sides equal
+\[
+I+aE_{ij}+bE_{jk}+abE_{ik}.
+\]
+
+The two products describe paths passing on opposite sides of a joint. The extra \(ik\)-wall makes their transports agree. Its coefficient \(ab\) records concatenation of the two detours.
+
+This is a central principle of the theory: **local network rules enforce homotopy invariance of the reconstructed parallel transport**. The branch-point rules likewise cancel the unwanted monodromy of naive pushforward.
+
+There is one technical subtlety worth retaining even in a first tutorial. The abelian object is not an unrestricted ordinary local system on all of \(\Sigma\). In a useful \(SL_2\) formulation, remove the ramification points and require
+\[
+\operatorname{Hol}_L(\text{small loop around ramification})=-1.
+\]
+The covering involution \(\sigma\) also comes with a flat antisymmetric pairing
+\[
+L\otimes\sigma^*L\longrightarrow\mathbb C.
+\]
+These conditions encode the ramification signs and determinant-one constraint. With suitable networks, puncture data, framings, and genericity assumptions, abelianization and nonabelianization are inverse constructions on appropriate loci—not a global identification of unrestricted character varieties. [Hollands–Neitzke, §§4 and 7](https://arxiv.org/html/1312.2979)
+
+Once a connection is abelianized, its abelian holonomies become **spectral coordinates**:
+\[
+X_\gamma=\operatorname{Hol}_L(\gamma).
+\]
+Here one fixes the ramification sign conventions and uses the appropriate cycle lattice; for \(SL_2\), the anti-invariant part under the covering involution is central.
+
+These coordinates have a particularly simple Poisson structure:
+\[
+\boxed{
+\{X_\alpha,X_\beta\}
+=\langle\alpha,\beta\rangle X_\alpha X_\beta,
+}
+\]
+where \(\langle\alpha,\beta\rangle\) is the relevant intersection pairing. Thus logarithms of holonomies give Darboux coordinates, after fixing boundary monodromies. [Hollands–Neitzke, §8](https://arxiv.org/html/1312.2979)
+
+Certain networks recover familiar coordinate systems. Standard rank-two networks relate to ideal triangulations, and suitable higher-rank networks reproduce Fock–Goncharov cluster coordinates. Networks adapted to pants decompositions give length–twist coordinates. One should not identify every spectral coordinate system with a cluster chart. [GMN, *Spectral Networks and Snakes*](https://arxiv.org/abs/1209.0866), [Hollands–Neitzke](https://arxiv.org/abs/1312.2979)
+
+To see what happens at special phases, consider the explicit example
+\[
+\Sigma:\quad y^2=z^3-z,
+\qquad
+\lambda=y\,dz.
+\]
+Take \(C=\mathbb C\), treating infinity as a puncture. The compactification of \(\Sigma\) is an elliptic curve.
+
+Two finite trajectories are immediately visible:
+
+- On \([-1,0]\), \(z^3-z>0\), so the interval is a trajectory at phase \(0\).
+- On \([0,1]\), \(z^3-z<0\), so the interval is a trajectory at phase \(\pi/2\).
+
+Each is a **saddle connection**: a trajectory joining two branch points. Lift the interval along one sheet and return along the other. Because the sheets meet at the endpoints, this produces a closed cycle upstairs.
+
+Choose \(\gamma_1\) to go from \(-1\) to \(0\) with \(y>0\), and \(\gamma_2\) to go from \(0\) to \(1\) with \(y\) positive imaginary, returning on the opposite sheets. Their periods are
+\[
+Z_{\gamma_1}=A,\qquad Z_{\gamma_2}=iA,
+\]
+where
+\[
+A=2\int_0^1\sqrt{t-t^3}\,dt>0.
+\]
+The cycles intersect once in magnitude. Thus finite trajectories downstairs detect both periods and intersecting homology classes upstairs.
+
+The spectral curve remains smooth at these phases. It is the trajectory configuration that degenerates.
+
+In the associated physical theory, \(\gamma\) is a charge and
+\[
+Z_\gamma=\oint_\gamma\lambda
+\]
+is its **central charge**. BPS particles saturate the mass bound \(M\geq |Z_\gamma|\). An isolated simple saddle contributes \(+1\) to the BPS index \(\Omega(\gamma)\); more complicated configurations require more elaborate counting. The index is a signed invariant, not simply the number of drawn edges. [Neitzke, *Lectures on BPS states and spectral networks*, §3.6](https://neitzke.github.io/website/exports/bps-lectures.pdf)
+
+Crossing a critical phase changes the spectral-coordinate chart. For a single active charge, one can choose signs and crossing direction so that the transformation reads
+\[
+\boxed{
+X_\beta\longmapsto
+X_\beta(1+X_\gamma)^{\Omega(\gamma)\langle\beta,\gamma\rangle}.
+}
+\]
+This is an elementary **Kontsevich–Soibelman transformation**. Reversing the crossing gives its inverse; conventions using twisted coordinates often write \(1-X_\gamma\) instead.
+
+For example, when \(\Omega(\gamma)=1\) and \(\langle\beta,\gamma\rangle=1\),
+\[
+(X_\gamma,X_\beta)
+\longmapsto
+\bigl(X_\gamma,X_\beta(1+X_\gamma)\bigr).
+\]
+The intersecting cycle acquires a correction, while the active cycle’s coordinate stays fixed. [Hollands–Neitzke, *Exact WKB and abelianization*, §2.5](https://arxiv.org/html/1906.04271)
+
+Two variations should be distinguished. Changing \(\vartheta\) with the spectral curve fixed reveals its existing BPS charges and changes coordinate charts. Changing the spectral curve can align central-charge phases and change the indices \(\Omega(\gamma)\). The wall-crossing formula says that the appropriate phase-ordered product of transformations remains unchanged through such a deformation, even though its factorization changes. [Neitzke, §3.6](https://neitzke.github.io/website/exports/bps-lectures.pdf)
+
+The differential equation defining the walls also has a direct analytic origin. Consider
+\[
+\hbar^2\psi''(z)=Q(z)\psi(z).
+\]
+The leading WKB expressions are
+\[
+\psi_\pm(z)\sim
+Q(z)^{-1/4}
+\exp\left(\pm\frac1\hbar\int^z\sqrt{Q(t)}\,dt\right).
+\]
+Their spectral curve is \(y^2=Q(z)\).
+
+Writing \(\arg\hbar=\vartheta\), the trajectories from a turning point \(z_0\) satisfy
+\[
+\operatorname{Im}\left(
+e^{-i\vartheta}\int_{z_0}^z\sqrt Q\,dz
+\right)=0.
+\]
+Along them the exponential action difference is real. This fixes the convention, since authors differ in their use of “Stokes” and “anti-Stokes.”
+
+Under the appropriate analytic hypotheses, Borel summation turns formal WKB expansions into actual solutions. Their changes across the network are triangular connection formulas; exponentiated, resummed WKB periods give abelian holonomy coordinates. Thus the network organizes exact transport beyond the leading approximation. [Iwaki–Nakanishi, *Exact WKB analysis and cluster algebras*](https://arxiv.org/abs/1401.7094)
+
+Finally, this connects back to nonabelian Hodge theory. A harmonic metric on a Higgs bundle produces a family of flat connections
+\[
+\nabla_\zeta
+=
+D_h+\zeta^{-1}\varphi+\zeta\,\varphi^{\dagger_h},
+\qquad \zeta\in\mathbb C^\times.
+\]
+As \(\zeta\to0\), spectral periods govern the leading exponential behavior. Networks organize the corresponding abelianization and its jumps. This is why they enter both asymptotic questions about nonabelian Hodge theory and constructions of hyperkähler metrics on Hitchin moduli spaces. [GMN, *Wall-crossing, Hitchin Systems, and the WKB Approximation*](https://arxiv.org/abs/0907.3987)
+
+For further study, I would use this order:
+
+1. [GMN, §§9–10](https://arxiv.org/html/1204.4824): the largely self-contained mathematical construction.
+2. [Hollands–Neitzke](https://arxiv.org/abs/1312.2979): explicit rank-two abelianization and coordinates.
+3. [Neitzke’s lectures](https://neitzke.github.io/website/exports/bps-lectures.pdf): the meaning of soliton counts, BPS indices, and wall-crossing.
+
+A useful first exercise is to check the three-prong calculation, multiply the matrices in the joint identity, and lift the two real intervals in \(y^2=z^3-z\). Those computations expose the trajectory geometry, the gluing mechanism, and the charge lattice.
+
+
+── USER  2   ·   2026-08-28 14:02 EDT ──
+
+Is there an analogous theory for non-archimedean local systems?
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 14:02 EDT ──
+
+I’ll distinguish local systems with non-archimedean coefficients from local systems on a non-archimedean curve. The analogues are quite different, especially for \(p\)-adic Simpson theory and monodromy actions on buildings.
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 14:05 EDT ──
+
+There is a direct spectral-network construction over a Novikov field. For \(p\)-adic coefficients, the building picture is also useful, but it does not retain all the monodromy data: even nontrivial bounded representations have constant harmonic maps to the building.
+
+
+── ASSISTANT   ·   2026-08-28 14:08 EDT ──
+
+**Yes—but the analogue splits into several theories.** For local systems on a **complex curve with non-archimedean coefficients**, there is both algebraic nonabelianization and a geometric theory involving buildings. There are also literal spectral-network constructions over Novikov fields.
+
+Let me first take the setting
+\[
+\rho:\pi_1(C)\longrightarrow SL_n(K),
+\]
+where \(C\) is a compact complex curve and \(K/\mathbb Q_p\) is finite.
+
+For a reductive representation, the analogue of a harmonic metric is a \(\rho\)-equivariant harmonic map
+\[
+h:\widetilde C\longrightarrow \mathcal B(SL_n,K)
+\]
+to the Bruhat–Tits building. Locally where the image lies in an apartment, write \(h=(h_1,\ldots,h_n)\). Harmonicity gives holomorphic one-forms satisfying
+\[
+dh_i=\operatorname{Re}\lambda_i.
+\]
+The \(\lambda_i\) are defined up to permutation, and their symmetric functions give spectral data. Thus a non-archimedean representation produces a **complex spectral curve on the original complex base**. This is part of the Gromov–Schoen theory. [Gromov–Schoen](https://pmihes.centre-mersenne.org/articles/10.1007/BF02699433/)
+
+For \(SL_2\), the building is a tree, and the spectral data amount to a quadratic differential. Its measured foliation has a dual \(\mathbb R\)-tree; the harmonic map can factor through this tree, with folding. In higher rank, one wants spectral networks to describe how apartment pieces glue and fold.
+
+This is precisely the direction developed by **Katzarkov–Noll–Pandit–Simpson**. Their universal-building program connects spectral networks, building-valued harmonic maps, and WKB asymptotics. They establish the proposed relationship in a nontrivial \(SL_3\) example, while formulating the general universal-building statement conjecturally. It should not be read as a general classification theorem for \(SL_n(\mathbb Q_p)\)-local systems. [*Harmonic Maps to Buildings and Singular Perturbation Theory*](https://arxiv.org/abs/1311.7101)
+
+There is an important limitation: the harmonic-map spectral data do not retain all coefficient information. For example, any representation with image in \(SL_n(\mathcal O_K)\) fixes the standard building vertex and admits a constant harmonic map, hence has zero spectral differential—even though the representation can be highly nontrivial. A full nonabelianization theory therefore needs additional abelian and gluing data, just as complex GMN theory does.
+
+The **algebraic gluing part** of spectral networks transfers more directly. Once a network is fixed, whenever its construction uses finite rational formulas, those formulas can be evaluated over \(K\). For example,
+\[
+(I+aE_{12})(I+bE_{23})
+=
+(I+bE_{23})(I+abE_{13})(I+aE_{12})
+\]
+works over \(K\) unchanged.
+
+The cluster-coordinate cases make this precise: the relevant framed-local-system moduli and rational charts are defined algebraically over \(\mathbb Q\), so they base-change to \(K\). One must retain the genericity, framing, and lifting conditions; eigenlines may require a finite field extension. This is algebraic base change, rather than a new \(p\)-adic trajectory theorem. [Fock–Goncharov](https://arxiv.org/abs/math/0311149), [Hollands–Neitzke](https://arxiv.org/html/1312.2979)
+
+Taking valuations then gives a tropical version of wall-crossing. For instance,
+\[
+(x,y)\longmapsto (x,y(1+x))
+\]
+becomes, away from cancellation,
+\[
+\boxed{
+(v(x),v(y))
+\longmapsto
+\bigl(v(x),\,v(y)+\min(0,v(x))\bigr).
+}
+\]
+This is a piecewise-linear transformation.
+
+But the cancellation qualification matters. With \(v(p)=1\),
+\[
+x=-1+p^r
+\quad\Longrightarrow\quad
+v(x)=0,\qquad v(1+x)=r.
+\]
+Consequently, valuations alone do not determine the full transformation: residue and unit information matters.
+
+There is also a **literal non-archimedean spectral-network nonabelianization theorem**. Kuwagaki constructs, under his “strongly GMN” hypotheses, an unobstructed phase, and a spin choice, a map
+\[
+\operatorname{Loc}_1(\Sigma;k)
+\longrightarrow
+\operatorname{Loc}_n(C\setminus D;\Lambda_k),
+\]
+where \(\Lambda_k\) is a universal Novikov field. Its elements are formal sums with real exponents tending to infinity, and the valuation records the smallest exponent. Network contributions are weighted by powers \(T^{\text{mass}}\), so increasing mass provides the completion needed for infinite constructions. [Kuwagaki, Theorem 7.2](https://arxiv.org/html/2408.05399v2#S7.SS2)
+
+This is genuinely a valued-field version of the construction we discussed. It does **not** automatically specialize to \(\mathbb Q_p\): arbitrary real exponents and convergence prevent simply substituting \(T=p\).
+
+If instead you mean local systems **on a \(p\)-adic curve**, the closest established correspondence is \(p\)-adic Simpson theory. Heuer constructs, after choices of an infinitesimal lift and an exponential, an equivalence between pro-étale \(\widehat{\mathcal O}\)-vector bundles and Higgs bundles; spectral varieties and invertible sheaves on them play a central role. These pro-étale vector bundles form a larger category than ordinary \(p\)-adic local systems, so the theorem is not an equivalence between all Higgs bundles and \(\mathbb Q_p\)-representations. [Heuer, Theorem 1.1 and §1.4](https://arxiv.org/html/2307.01303)
+
+The distinction is substantive: a continuous representation of a profinite étale fundamental group into \(GL_n(K)\), for finite \(K/\mathbb Q_p\), has compact image. Thus its building action fixes a point, whereas representations of the discrete fundamental group of a complex curve can be unbounded and have nonzero building spectral data.

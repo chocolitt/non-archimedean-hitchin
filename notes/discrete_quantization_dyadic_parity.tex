@@ -1,0 +1,868 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\Fuk}{\operatorname{Fuk}}
+\newcommand{\cFuk}{\operatorname{cFuk}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title{Characteristic-two quantization and smooth spectral parity}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Correction: conditional argument only.}
+The later proof audit found an invalid formal inference in the
+proof of \cite[Proposition 5.12]{KPS}.  The localization step used
+below is not established by that inference.  All conclusions in
+this note that use the quantization construction are conditional
+on the required contact-geometric essential surjectivity.
+See Hypothesis A.4 and Appendix B of the detailed exposition
+\texttt{smooth\_dyadic\_spectral\_surfaces.tex} for the precise
+input and the algebraic countermodel.  This does not refute the
+comparison for actual contact categories or the spectral assertion.
+
+\noindent\textbf{Reference scope.}
+This argument invokes the discrete comparison of
+Kuwagaki--Petr--Shende over $\F_2$ as an external theorem.
+It does not independently reconstruct all its analytic foundations.
+The more detailed exposition in
+\texttt{smooth\_dyadic\_spectral\_surfaces.tex} records the
+coefficient conventions and the enhanced-descent argument.
+
+\noindent\textbf{Scope.}
+Subject to the localization input just stated, the argument proves
+the smooth-spectral Hitchin-image assertion in every rank
+for semisimple representations over $\Q_2$, when the full
+degree-$r$ spectral cycle is reduced and is a smooth closed
+subvariety of $T^*X$, finite over the smooth projective surface $X$.
+In fact, the relative canonical bundle of the spectral surface
+has a holomorphic square root.  No normal-crossings assumption
+on either the ramification divisor or the branch curve is needed.
+The argument does not cover singular or nonreduced spectra.
+
+The new input is the \emph{discrete} comparison of
+Kuwagaki--Petr--Shende, before its almost-Novikov passage.
+It supplies a genuine ambient characteristic-two quantization
+with a simple microstalk.  The adjunction unit then splits the
+actual residual microlocal Postnikov class of the integral
+lattice sheaf.  This proves full mod-two ramification parity.
+The main implication does not require Floer formality, an
+integral simple brane, or a coherent period-parameter identification.
+An optional final section records finite period deformations.
+
+\section{The actual lattice sheaf and its microlocal reduction}
+
+Let $X$ be a smooth projective complex surface and
+$\rho:\pi_1(X)\to\mathrm{GL}_r(\Q_2)$ a semisimple
+representation.  Retain the actual lattice-sheaf construction
+of \cite{Micro} and the full smooth spectral hypotheses
+of \cite{Zero,Residual}.
+In particular $S$ is smooth and reduced, embedded in
+$T^*X$, and the projection
+\[
+ \pi:S\longrightarrow X
+\]
+is finite of full degree $r$.
+As part of the full spectral-surface hypothesis, $S$ is pure
+of dimension two and every component dominates the corresponding
+component of $X$.  We may work with $X$ connected.
+The projection is allowed to ramify.
+Its holomorphic Liouville form is denoted
+$\lambda|_S$ and its integral real phase is
+$\phi:S\to\R/\Z$.
+Put
+\[
+ A=\Z_2,\quad k=\F_2,\quad N=X_{\R}\times\R/\Z,\quad
+ Q=P_0/2P_0,
+ \qquad \alpha=c_1(\omega_{S/X})\bmod2.
+\]
+The original ordinary $A$-sheaf $P_0$ has free stalks of
+rank $r$ and actual full-period continuation $2\id$.
+Concretely, on $\widetilde X\times\R$ it consists of the
+locally constant sections $v$ of the representation satisfying
+$\nu_x(v)>t$, where $\nu_x$ is the harmonic family of additive
+norms, normalized by $\nu_x(2v)=\nu_x(v)+1$.
+It descends under $(x,t,v)\sim(x,t+1,2v)$ and the
+$\rho$-equivariant deck action.
+Write $\Lambda\simeq S$ for its single-phase Legendrian
+and $z$ for positive full-period continuation.
+We use the presentable derived sheaf category
+\[
+ \mathcal C_k=\Sh_\Lambda(N;k),
+ \qquad
+ \mu=\mu_k:\mathcal C_k\longrightarrow\mu\mathrm{sh}_\Lambda(\Lambda;k),
+ \qquad G=\mu^r.
+\]
+Infinite ordinary stalks and unbounded complexes are allowed
+in $\mathcal C_k$; we also write $G_k=G$.
+
+Two previously established statements will be used with their
+actual coefficient actions:
+\begin{equation}\label{eq:actual-Q}
+ G(k_S)\simeq Q,
+\end{equation}
+and
+\begin{equation}\label{eq:postnikov}
+ k_S[1]\longrightarrow\mu_kQ\longrightarrow k_S
+       \xrightarrow{\ \alpha\ }k_S[2].
+\end{equation}
+These are respectively \cite[Section 1]{Zero} and
+\cite[Section 3]{Bockstein}.
+The second triangle is the canonical truncation triangle.
+The $k$-action on $\mu_kQ$ is induced by
+$Q=P_0\otimes_A k$; it must not be replaced by a
+different action on the underlying integral microlocal
+object.
+
+We recall why \eqref{eq:actual-Q} retains the actual
+coefficient action.  Let $P_1=T_{1/2}P_0$ and let
+$a:P_0\to P_1$, $b:P_1\to P_0$ be positive half-period
+continuations, with $ba=ab=2$.
+Put $K=\operatorname{coker}(b)$.
+There are actual $k$-linear quotient maps
+$Q\to K$, and $\mu_kK|_\Lambda=k_S$.
+For every ambient $A$-sheaf $H$ with the specified
+microsupport, the positive-gap and negative Sato--Sabloff
+comparisons identify
+\[
+ \RHom_A(H,Q)\simeq\RHom_A(H,K)
+ \simeq\RHom_{\mu\mathrm{sh}_A}(\mu_AH,\mu_AP_0).
+\]
+The gap is precisely
+$\Lambda\cap T_u\Lambda=\varnothing$ for $0<u<1$,
+which follows from the embedded spectral covectors.
+The first equivalence is induced by $Q\to K$, and the
+second by actual microlocalization.
+Yoneda gives the $A$-linear right-adjoint identification.
+Since $Q\to K$ is itself $k$-linear, coefficient-linear
+adjunction gives \eqref{eq:actual-Q} in the $k$-category,
+not merely after restriction to $A$.
+More explicitly, if $L_{\mathcal C},L_{\mathcal D}$ are derived
+coefficient extension and $U_{\mathcal C},U_{\mathcal D}$ are
+restriction, then
+$\mu_kL_{\mathcal C}\simeq L_{\mathcal D}\mu_A$ gives
+$U_{\mathcal C}G_k\simeq G_AU_{\mathcal D}$ by taking
+right adjoints.  The actual $k$-linear adjoint of $\mu_k(Q\to K)$
+therefore forgets to the $A$-linear representing equivalence.
+Conservativity, not full faithfulness, of restriction proves
+the claim.
+These comparisons apply to the presentable categories:
+the Sato--Sabloff sequence requires compact intersection
+of supports, automatic on $N$, but not perfect ordinary
+stalks.  See \cite[Section 1]{Zero} for the quotient
+maps and \cite[Theorem 3.15]{KL} for that distinction.
+
+Here is the sign-class provenance and the precise edge
+sequence behind the criterion.  On the conic lift of
+$\Lambda$, the vertical and tangent Lagrangian bundles are
+respectively
+\[
+ \lambda_0\simeq\pi^*T^*X_{\R}\oplus\R,\qquad
+ \lambda_\Lambda\simeq TS_{\R}\oplus\R.
+\]
+Both are oriented.  Guillermou's relative
+Stiefel--Whitney description
+\cite[Definition 11.8 and Corollary 11.9]{Guillermou}
+therefore identifies the sign gerbe with
+\[
+ w_2(TS_{\R})+\pi^*w_2(TX_{\R})
+ =c_1(\omega_{S/X})\bmod2=\alpha.
+\]
+The grading below removes the Maslov shift.
+Let $m_A=\mu_A P_0$ and let $M$ be its global
+microlocal derived endomorphism complex.
+The actual clean local model is $m_A\simeq k$.
+Resolve it locally by $[A\xrightarrow{2}A]$.
+A triple-overlap sign $-1$ differs from $+1$
+by a homotopy $h$ satisfying $dh+hd=2\id$.
+After derived reduction, the differential becomes
+zero and the residual homotopy gives the degree-two
+descent cocycle $\alpha$ for the two cohomology
+sheaves.  This gives \eqref{eq:postnikov} with the
+coefficient-induced action, not just after forgetting
+to $A$.
+The local endomorphism cohomology of $m_A$ is $k$ in degrees
+zero and one.  Lifting the degree-one generator
+by $A/4$ on charts gives transgression $\alpha$:
+on a triple overlap the sign $-1=1+2\bmod4$
+is exactly its obstruction cocycle.
+Consequently the local-to-global sequence begins
+\[
+ 0\longrightarrow H^1(S;k)\longrightarrow H^1(M)
+ \xrightarrow{q}H^0(S;k)
+ \xrightarrow{\,a\mapsto a\alpha\,}H^2(S;k).
+\]
+The actual half-period quotient maps give the
+complex comparison
+$\Ext^1_k(Q,Q)\simeq H^1(M)$ of \cite{Residual}.
+At a separated front, the integral arrow is
+$[A\xrightarrow{2}A]$; its residual deformation
+has arrow $[k[u]/u^2\xrightarrow{u\lambda}k[u]/u^2]$.
+The same scalar $\lambda$ is both the edge value
+and the first variation of the full-period product.
+Thus period $u\id$ has edge value $1$.
+If $S$ has several connected components, this means
+the vector $(1)_i$ and yields $\alpha_i=0$ for all $i$.
+This residual-derivative criterion also applies
+to the optional period refinement below.
+
+\begin{remark}\label{rem:not-simple}
+The simple object sought below is \emph{not} $Q$.
+The normalized microstalk of $P_0$ over $A$ is $k$,
+whereas that of $Q$ over $k$ is locally
+$k\oplus k[1]$.
+No integral Floer brane with microstalk $A$, and no
+splitting of the latter two-term object, is assumed.
+\end{remark}
+
+\section{The geometric no-disc input}
+
+For the positive-contactization convention of $P_0$,
+identify the holomorphic cotangent bundle with the real
+cotangent bundle by $s\mapsto-\operatorname{Re}s$.
+Write $\lambda_{\rm geom}=-\lambda$,
+$\Omega=d\lambda_{\rm geom}$, and
+$\omega=\operatorname{Re}\Omega$.
+Then $W=(T^*X,\omega)$ is the ordinary real cotangent
+Weinstein manifold with primitive
+$\operatorname{Re}\lambda_{\rm geom}$.
+Its prequantization $V=W\times S^1$ has contact form
+$d\theta+\operatorname{Re}\lambda_{\rm geom}$.
+This vanishes on the lift $(s,\phi(s))$, since
+$d\phi=\operatorname{Re}\lambda|_S$.
+Thus its Legendrian is exactly the $\Lambda$ of $P_0$,
+with the same positive time direction.
+The geometric construction of \cite{Geometry} applies
+with the holomorphic tautological form replaced by its
+negative; equivalently, apply it to $-S$ in the usual
+cotangent coordinates.
+
+The geometric lemma proved in \cite{Geometry} supplies a
+globally uniformly $\omega$-tame almost complex structure
+$J_\theta$ with the following properties:
+\begin{enumerate}
+\item Every finite-energy $J_\theta$-holomorphic disc with
+boundary on $S$ is constant; the same holds for punctured
+discs with removable finite-energy boundary ends.
+\item The metric has bounded geometry.
+A proper radial function is strictly plurisubharmonic
+for $J_\theta$ outside a compact set.
+\item The symplectic form remains the fixed $\omega$:
+the rotation changes the almost complex structure, not
+the Liouville periods or the prequantization bundle.
+\end{enumerate}
+
+For clarity, the construction uses a K\"ahler connection
+on $X$, with horizontal and vertical metric weights
+$f(r)$ and $f(r)^{-1}$, where $f(r)=r$ outside a compact
+set.  The induced almost quaternionic structures satisfy
+\[
+ \Omega=\omega_J+i\omega_K,\qquad
+ J_\theta=\cos\theta\,J+\sin\theta\,K,\qquad
+ \omega(v,J_\theta v)=\cos\theta\,g(v,v)>0.
+\]
+With $d^c_\theta r=-dr\circ J_\theta$, outside that compact set
+\[
+ d^c_\theta r=\operatorname{Re}(e^{-i\theta}\lambda_{\rm geom}),
+ \qquad
+ dd^c_\theta r=\operatorname{Re}(e^{-i\theta}\Omega).
+\]
+A nonconstant disc has
+$\int\Omega\in e^{i\theta}\R_{>0}$.
+The possible relative periods form a countable set, so a
+choice with $\cos\theta>0$ excludes every such disc.
+The radial formula supplies the separate control at infinity.
+Finite-energy end removal is compatible with the
+general tame formulation of \cite[Theorem 1.9]{SV}.
+This is an almost-complex argument; a complete hyperk\"ahler
+metric on all of $T^*X$ is not assumed.
+
+The relative grading is available: for an almost
+hyperhermitian structure, the standard complex volume
+form for $J_\theta$ restricts to a positive real volume
+form on the complex Lagrangian $S$, up to a fixed phase.
+Thus $S$ is graded.  The circle translation has identity
+derivative in the product trivialization throughout the path,
+so the parameter recording
+one full period has cohomological degree zero.
+Over $k=\F_2$ no orientation or relative-spin choice
+is needed for the counts.
+The sphere-free continuation statement proved in
+\cite[Section 4]{Geometry} transports
+the zero bounding cochain at $J_\theta$ to a
+positive-energy bounding cochain $b$ for the
+$\omega$-compatible structure $J$.
+Because the Liouville periods are integral, the
+construction is over $k[[t]]$ and $b\in tC^1(S;k)[[t]]$.
+The compatible endpoint may have holomorphic discs;
+they are handled by $b$, not declared absent.
+
+\section{The exact discrete comparison and its interfaces}
+
+The following applies the discrete version of
+\cite{KPS}, using the version dated 11 February 2026.
+The absence of an almost localization in this step is
+essential.
+
+\begin{proposition}[Discrete quantization input]\label{prop:quantization}
+For the compact graded Lagrangian $S$ and the Legendrian
+$\Lambda$ above, transport of the no-disc object
+$(S,k_S,0)$ gives a compatible-endpoint object
+$(S,k_S,b)$ and hence
+an object $F\in\mathcal C_k$ with
+\begin{equation}\label{eq:micro-F}
+ \mu F\simeq k_S.
+\end{equation}
+The ordinary stalks of $F$ are not asserted to be finite.
+\end{proposition}
+
+\begin{proof}
+All geometric hypotheses in the discrete comparison have
+the required form.  The real cotangent manifold $W$ is
+Weinstein and has $c_1(W)=0$.
+Since $\omega$ is exact, it satisfies the monotonicity
+condition of \cite[Definition 4.3]{KPS} with zero
+Chern and symplectic classes.
+The prequantization is admissible by
+\cite[Proposition 4.7 and the proof of Theorem 9.1]{KPS}.
+Embeddedness of $S$ makes the action spectrum of $\Lambda$
+the positive integers; in particular the transversality
+condition on multiple points is vacuous and the action
+spectrum condition is satisfied.
+
+The no-disc statement makes the curvature of the
+rank-one object zero at $J_\theta$.  A constant disc
+with no inputs cannot supply a stable curvature
+contribution, and positive-area contributions are
+absent there.  Apply the sphere-free characteristic-two
+continuation of \cite{Geometry} to obtain the
+bounding cochain $b$ for the compatible structure $J$.
+No assertion that the full cochain algebra of $S$
+is formal over $k$ is used.
+
+Take the discrete subgroup $G=\Z$ in
+\cite[Theorem 7.18]{KPS}.  The $n=1$ chain in the proof
+of their Theorem 9.1 is, before all dense-subgroup
+limits and almost operations, the following comparison.
+We explicitly take perfect envelopes at the bounding-cochain
+interface, since Proposition 5.12 is a Morita statement:
+\begin{equation}\label{eq:discrete-chain}
+ \begin{split}
+ \operatorname{Perf}\!\left(
+ (\cFuk^\circ(S)|_{\vec\Z/\Z})^{bc}\right)
+ &\simeq \operatorname{Perf}(\Fuk(S\Lambda))\\
+ &\simeq
+ \Mod_{\mathrm{fd}}\!
+ \bigl(\mathcal W^+(W\times T^*S^1,\Lambda)^{op}\bigr)\\
+ &\hookrightarrow
+ \mu\mathrm{sh}^{+}_\Lambda(W\times T^*S^1).
+ \end{split}
+\end{equation}
+Here $S\Lambda$ is their notation for the Legendrian
+symplectization construction, not the spectral surface.
+The final arrow has the finite-microstalk subcategory as its
+image; it is not an equivalence with the whole presentable
+microsheaf category.  Ordinary stalks need not be finite.
+For $G=\Z$ the extra smash category has a single phase,
+so it is omitted from \eqref{eq:discrete-chain}.
+On the embedded Fukaya side the integer energy parameter
+is $t$ and the coefficient ring is $k[[t]]$.
+No central-parameter identification is needed for the
+main parity implication.
+The exactness assertions used are Theorem 7.18,
+Propositions 5.9, 5.12, 5.16--5.17, and the discrete chain
+in Section 9 of \cite{KPS}, together with
+\cite[Theorem 1.1]{GPS}.
+For the filling $W\times T^*S^1$, the proof of
+KPS Theorem 9.1 expressly replaces the
+topological-simplicity hypothesis of Proposition 5.16
+by the injection
+$\pi_1(W\times S^1)\hookrightarrow\pi_1(W\times T^*S^1)$;
+the gluing introduces no additional relevant discs.
+This is exactly the cotangent filling used here.
+The final almost fully faithful functor in KPS
+Theorem 9.1 is \emph{not} used.
+The small-step assumption in the proof of KPS
+Section 7.3 does not require replacing this object
+by a multi-phase sheaf: Theorem 7.18 is stated for
+every discrete $G\supset\Z$, and Corollary 7.20
+explicitly uses $G=\Z$.
+The full coarse-phase embeddings of Proposition 5.8
+and Lemma 2.16, and the object correspondence of
+Proposition 7.11, restrict the fine-group comparison
+to the coarse objects.  Section 9 explicitly retains
+these embeddings in its discrete chain.
+Thus possible area-one discs at the compatible
+endpoint do not change the exact single-phase
+$G=\Z$ comparison or the parameter for period one.
+
+\smallskip\noindent
+\emph{Bounding cochains and the specified microstalk.}
+There are two interfaces to check, not just an object label.
+First, ``curved equivalence'' in KPS Definition 3.5 means
+equivalence on associated graded categories.  The complete
+filtered morphism models required by their Definition 3.1
+are essential here: bar-localization formulas must be used
+with their energy completion, not as raw uncompleted sums.
+This is not a derived-completeness assertion about the
+eventual ambient sheaf or its ordinary stalks.
+The complete positive filtrations allow the usual order-by-order
+Maurer--Cartan lifting: at each order the curvature obstruction
+and the mismatch with the target solution are removed using
+the quasi-isomorphism on that associated-graded layer.
+Equivalently, the relevant mapping cone is acyclic.
+Completeness gives the lifted solution and its comparison
+isomorphism.  This procedure uses no exponential series or
+division by integers, so is valid over $k$.
+By Proposition 7.11, the underlying energy-zero object is
+the specified local system $k_S$.
+
+Second, a Morita equivalence alone does not preserve a
+rank-one local system.  Here is the additional compatibility.
+Put $\mathcal C=\cFuk(S\Lambda)$ and let
+\[
+ j:\Fuk(S\Lambda)\longrightarrow\mathcal C^{bc}
+\]
+be induced by the localization
+$\mathcal O\to\mathcal O[M^{-1}]$ of KPS Section 5.
+There is an underlying-local-system functor
+\[
+ h_{\mathcal C}:\mathcal C^{bc}\longrightarrow
+              \Loc^{\mathrm{fd}}(S;k).
+\]
+It is the normalized energy-zero quotient, followed by the
+Morse-to-local-system comparison.  Concretely, only short
+Morse chords survive; self-chords of positive integer period
+are discarded.  Short chords have small positive raw action;
+zero here refers to the normalized prequantization grading.
+Action positivity prevents a long input from contributing
+to a short output.  The short-chord operations are precisely
+the classical local-system operations, and the continuation
+minima act as identities.  Positive bounding cochains disappear
+in this quotient.  Thus
+\[
+ h_{\mathcal C}(\Lambda,M,b)=M.
+\]
+This description also verifies compatibility with the
+Lagrangian-side comparison: for the coarse phase, the generator
+calculation in the proof of KPS Proposition 7.16 sends the
+chord indexed by an integer $a\geq0$ to $t^a$ times its corresponding
+singular cochain.  Exactly $a=0$ survives in the energy-zero
+quotient.  One may compute first for a sufficiently fine
+discrete subgroup and then use the full coarse-phase embeddings
+already discussed.  Indeed, in the normalized Lagrangian model
+every exponent on coarse-phase Hom spaces is an integer,
+so the fine positive filtration
+$\mathcal F^{\geq1/N}$ has the same restriction as
+$\mathcal F^{\geq1}$.
+
+On $\Fuk(S\Lambda)$, KPS Proposition 5.9 identifies this
+same short-chord functor with restriction of the associated
+Chekanov--Eliashberg module to the based-loop coefficient
+algebra.  Denote that restriction by $h_{\rm CE}$.
+In the relative bar model for module morphisms, restriction
+is projection to the length-zero local-system morphism complex.
+In the two-copy Morse model this is exactly projection to the
+short chords; terms involving Reeb-chord generators are
+discarded.  The action-positivity and continuation observations
+above therefore apply to morphisms and higher operations as well.
+The identification is natural on morphisms and operations,
+not just on objects, and gives
+\[
+ h_{\mathcal C}\circ j\simeq h_{\rm CE}.
+\]
+The compatible associated-graded comparisons in Lemmas
+5.10--5.11 are the ones used in Proposition 5.12, so its
+Morita equivalence is the perfect-envelope extension of
+this particular $j$.
+Both local-system functors extend to finite twisted complexes
+and retracts, since $\Loc^{\mathrm{fd}}(S;k)$ is stable and
+idempotent complete.  Therefore the inverse image of our
+chosen object under $\operatorname{Perf}(j)$ has derived
+CE restriction $k_S$.
+It need not be presented by a bounding cochain on a single
+original $\mathcal O$-object; no such stronger lifting
+assertion is required.
+
+The resulting finite CE module consequently has value $k$
+on a linking disk, by KPS Proposition 5.16.
+The GPS equivalence sends a linking disk to a corepresentative
+of the sheaf microstalk.  This proves \eqref{eq:micro-F};
+it does not give the two-term microstalk of $Q$.
+Any dual in the local-system conventions is harmless here,
+since $k^\vee=k$.
+Since $k^\times=\{1\}$ and the grading is fixed,
+these simple local microstalks form $k_S$ globally.
+If $S$ is disconnected, apply the construction to
+each component and take their finite direct sum.
+The resulting microstalk is still $k_S$.
+
+\smallskip\noindent
+\emph{Optional enhancement: the central parameter.}
+The comparison of Theorem 7.18 is $\vec G$-equivariant,
+including morphisms, not merely equivariant on objects.
+Proposition 5.17 retains this structure on modules.
+KPS Construction 8.7 identifies the sheaf action with
+the GKS time-translation action and its positive
+continuation maps.
+The morphism $0\to1$ is multiplication by $t$ on
+the discrete Fukaya side and $z$ on the sheaf side.
+It therefore gives coherent central
+$k[t]$-linearity.
+This is stronger than an equality between two
+classes in $H^0\End(F)$, and is the reason that
+$z_{F_n}=t$ survives coefficient base change.
+This enhancement is used only in the optional
+finite-period construction below.
+
+\smallskip\noindent
+\emph{An ambient object, not only a quotient.}
+Put
+\[
+ \mathcal W_+
+ =\mathcal W^+(T^*N,\Lambda)^{op}
+ \ \subset\
+ \mathcal W=\mathcal W(T^*N,\Lambda)^{op}.
+\]
+This is a full inclusion.  Derived left Kan extension
+of the KPS module along this inclusion is a
+$\mathcal W$-module whose restriction to
+$\mathcal W_+$ is the original module.
+Thus its values on all linking disks are unchanged.
+The GPS equivalence on perfect categories,
+followed by Ind-completion, identifies
+$\Mod(\mathcal W)$ with $\Sh_\Lambda(N;k)$.
+It supplies the required genuine ambient $F$
+and preserves the microstalk just computed.
+The theorem allows unbounded complexes and
+infinite-rank ordinary stalks.
+This same ambient induction is explicit in
+\cite[Remark 5.18]{KPS}, including its equivariance.
+
+Equivalently, KPS Section 8.2 explicitly realizes
+$\mu\mathrm{sh}^{+}_\Lambda$ by its projector as
+an ambient subcategory.  In our cotangent case
+the permitted core-times-zero-time part is exactly
+the zero section of $T^*N$.
+Both descriptions are prior to, and distinct
+from, any Novikov almost quotient.
+
+\smallskip\noindent
+\emph{Coefficients and the compatible endpoint.}
+Use the construction with $k=\F_2$ from the start,
+not a reduction of a purported integral rank-one brane.
+We invoke the comparison under the field-coefficient
+convention of \cite[Section 3.1]{KPS}.  Its stated
+admissibility definition imposes no relative-spin hypothesis.
+The continuation input is the chain-level,
+sphere-free statement of \cite{Geometry}, not
+characteristic-zero de Rham integration with its
+coefficients replaced by $k$.  Exactness rules out
+nonconstant spheres throughout the tame path.
+Stable disc trees with a distinguished output
+boundary mark then have no isotropy, so their
+parameterized charts admit compatible single-valued
+perturbations and mod-two fundamental chains.
+The radial maximum principle provides the uniform
+compactness needed by that argument.
+
+The KPS comparison itself is now used with the
+compatible endpoint $J$ and its transported bounding
+cochain $b$.  No extension of its Appendix A from
+compatible to tame structures is required.
+Here the characteristic-two comparison is an external input
+from \cite{KPS}.  The preceding ordinary-disc argument
+does not independently construct all its quilted operations
+and their compatible chains.  In particular, an analytic
+precursor using real de Rham coefficients cannot simply be
+reduced modulo two.  This qualification concerns the scope
+of our verification, not a demonstrated failure of the
+comparison as stated in \cite{KPS}.
+We use the uncurved object obtained by imposing
+the Maurer--Cartan equation, not a claim that the
+compatible-endpoint curvature vanishes before
+inserting $b$.
+This supplies the required ambient object with its
+specified characteristic-two microstalk.
+\end{proof}
+
+\begin{remark}[Optional period enhancement]\label{rem:period-enhancement}
+Keeping the full equivariant comparison just described
+gives $F$ a coherent central $k[t]$-action with
+$t=z$.  Hence
+\begin{equation}\label{eq:finite-F}
+ F_n=F\otimes^L_{k[t]}k[t]/(t^n)
+\end{equation}
+has a specified coefficient action and
+$z_{F_n}=t\id$.
+The main theorem below uses only the ambient
+object and \eqref{eq:micro-F}, not this refinement.
+\end{remark}
+
+\begin{remark}\label{rem:no-A-lift}
+The construction does not promote the equality
+$z_{P_0}=2$ to a coherent
+$\Z[[t]]/(t-2)$-module structure on $P_0$.
+That promotion has not been assumed.
+Instead, the simple quantization is constructed
+over characteristic two independently of $P_0$.
+The representation is used in the actual
+identifications \eqref{eq:actual-Q} and
+\eqref{eq:postnikov}.
+\end{remark}
+
+\section{The adjunction splitting and the Higgs bundle}
+
+\begin{theorem}[Smooth spectral parity in every rank]\label{thm:parity}
+Under the full smooth spectral hypotheses of Section 1,
+\[
+ \alpha=c_1(\omega_{S/X})\bmod2=0.
+\]
+In particular $\omega_{S/X}$ has a
+holomorphic square root and the spectral point has
+a polystable zero-rational-Chern-class Higgs realization,
+stable when $S$ is connected.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:quantization} gives a genuine
+ambient $F$ with $\mu_kF\simeq k_S$.
+The following formal argument shows that any such
+ambient object suffices.  Put $m=k_S$ and choose
+$\mu_kF\simeq m$.
+Let $\eta$ and $\varepsilon$ be the unit and counit
+of $\mu_k\dashv G_k$.
+Using the actual identification $Q\simeq G_k(m)$,
+the unit gives a $k$-linear map
+\[
+ s=\mu_k(\eta_F):m\longrightarrow\mu_kG_k(m)
+                         \simeq\mu_kQ.
+\]
+The adjunction triangle identity says
+\[
+ \varepsilon_m\circ s=\id_m,
+ \qquad
+ \varepsilon_m:\mu_kQ\longrightarrow m.
+\]
+Since $H^0(\mu_kQ)=m$, this makes $H^0(s)$ an
+isomorphism on each connected component.
+The composite of $s$ with the truncation
+$\mu_kQ\to m$ in \eqref{eq:postnikov} is therefore
+an automorphism of $m$.
+Rescaling the section by its inverse splits that
+truncation triangle.  Its connecting class
+$\alpha$ must vanish.
+This argument is entirely $k$-linear with the
+actual coefficient actions.  It uses neither the
+full-period cone for $F$ nor a central parameter
+on $F$.
+
+Vanishing of the integral class modulo two means
+$c_1(\omega_{S/X})$ is twice an integral class.
+That half-class is of type $(1,1)$; the integral
+$(1,1)$ theorem and divisibility of $\operatorname{Pic}^0(S)$
+give a holomorphic square root.
+The spectral pushforward construction and its
+Chern-character calculation give the asserted
+Higgs realization as follows.
+Write $R=c_1(\omega_{S/X})$ and choose
+$L^2\simeq\omega_{S/X}$.
+Smoothness and finiteness make $\pi$ finite flat,
+by miracle flatness for the pure surface $S$ over the
+regular surface $X$, so $E=\pi_*L$ is a vector bundle.
+Multiplication by the tautological one-form gives
+its integrable Higgs field.
+
+The Lagrangian normal-bundle sequence and the
+cotangent tangent sequence give the identity
+\[
+ [T_S]+[T_S^*]=\pi^*([T_X]+[T_X^*])
+ \quad\hbox{in }K^0(S).
+\]
+Consequently $p_1(T_S)=\pi^*p_1(T_X)$.
+On a complex surface
+$\operatorname{Td}(T)=e^{c_1(T)/2}(1-p_1(T)/24)$,
+with all expressions truncated above degree four.
+Since $c_1(T_S)-\pi^*c_1(T_X)=-R$, it follows that
+\[
+ \frac{\operatorname{Td}(S)}{\pi^*\operatorname{Td}(X)}
+ =e^{-R/2}.
+\]
+Grothendieck--Riemann--Roch therefore gives
+\[
+ \operatorname{ch}(E)
+ =\pi_*\!\left(
+ e^{R/2}\frac{\operatorname{Td}(S)}
+                  {\pi^*\operatorname{Td}(X)}\right)
+ =\pi_*(1)=r.
+\]
+Thus $c_1(E)$ and $c_2(E)$ vanish rationally.
+
+On a connected component $S_i$, smoothness makes
+$S_i$ irreducible, and full embedded spectrality
+makes the generic Higgs algebra its function field.
+The rank-one module $L|_{S_i}$ over that field has
+no nonzero proper invariant subspace.  Its
+pushforward is therefore stable for every
+polarization.  Componentwise GRR gives slope zero
+for each summand, so the direct sum over $S_i$
+is polystable.
+\end{proof}
+
+\section{An optional finite-period refinement}
+
+\begin{proposition}\label{prop:finite}
+Retain the coherent period enhancement of
+Remark~\ref{rem:period-enhancement}.
+For every $n\geq1$, the object $F_n$ of
+\eqref{eq:finite-F} is an ordinary free-stalk
+$k[t]/(t^n)$-deformation of the actual $Q$,
+of rank $r$, with full-period continuation $t\id$.
+\end{proposition}
+\begin{proof}
+The full-period adjunction triangle of
+\cite[Section 1]{Zero} gives, for every
+$E\in\mathcal C_k$,
+\[
+ E\xrightarrow{z_E}E\longrightarrow G_k\mu_kE.
+\]
+It holds in the large presentable category:
+the positive-gap comparison and the
+Sato--Sabloff sequence
+\cite[Propositions 3.10--3.11 and Theorem 3.15]{KL}
+do not impose perfect ordinary stalks.
+Their compact-support-intersection hypothesis holds
+because $N$ is compact.
+For the literal translating movie, the parameter
+covector is $-\tau<0$ along its actual
+microsupport; the maps are the specified
+positive continuation maps.
+Applying the triangle to $F$ gives
+\[
+ F\otimes^L_{k[t]}k
+ =\operatorname{cofib}(z_F)\simeq G_k(k_S)\simeq Q.
+\]
+Hence, with $D_n=k[t]/(t^n)$,
+$F_n\otimes^L_{D_n}k\simeq Q$.
+
+For completeness no perfection assumption on $F_n$
+is needed to deduce freeness.
+A composition series of the $D_n$-module $D_n$,
+tensored derivedly with $F_n$, expresses $F_n$
+as a finite successive extension of the ordinary
+sheaf $Q$.  It is therefore ordinary, and its stalks
+have $k$-length $rn$ and residue $k^r$.
+Lifting a residue basis gives a surjection
+$D_n^r\to(F_n)_x$ by Nakayama.
+Equal lengths make it an isomorphism.
+The same finite filtration proves constructibility
+and microsupport containment.
+The specified coefficient action gives
+$z_{F_n}=t\id$.
+\end{proof}
+
+The first-order object $F_2$ also proves
+$\alpha=0$ by the residual-derivative criterion
+in Section 1, but that additional machinery is
+unnecessary for the adjunction proof.
+This paragraph is not an assumption about the
+ordinary stalks of the unquotiented $F$.
+
+\section{Scope of the conclusion}
+
+No coefficient tower is needed for the main proof.
+The argument does not identify the full integral
+deformation functor with a rank-one local-system
+functor, construct an integral simple quantization,
+or transfer multiplication through the complex
+comparison in \cite{Residual}.
+It also does not deduce a coherent division of any
+Hochschild class from its evaluation on $P_0$.
+
+The inputs to the theorem are precise:
+the no-disc characteristic-two brane, the \emph{exact
+discrete} KPS comparison with its genuine ambient
+object and specified microstalk, and the actual
+identification $G_k(k_S)=P_0/2P_0$ with Postnikov
+class $\alpha$.
+Neither field-valued Floer unobstructedness alone nor
+the almost Novikov comparison alone gives this conclusion.
+In particular an arbitrary geometric odd-parity spectral
+surface is not thereby an integral $\Q_2$ spectrum:
+the ordinary free integral $P_0$ and the actual
+comparison \eqref{eq:actual-Q} are indispensable.
+Smoothness of a normalization does not supply the
+smooth embedded Legendrian used in the proof.
+No extension to singular or nonreduced spectral
+cycles, or to arbitrary ramified dyadic coefficient
+fields, is asserted here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Micro}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf}.
+Companion note \path{harmonic_lattice_microsupport.tex}.
+\bibitem{Geometry}
+\emph{Generic-angle disc vanishing on a holomorphic cotangent bundle}.
+Companion note \path{generic_angle_cotangent_discs.tex}.
+\bibitem{Zero}
+\emph{Zero-period residual deformations are rank-one microlocal
+local systems}. Companion note
+\path{zero_period_abelianization.tex}.
+\bibitem{Residual}
+\emph{Residual period deformations detect the full ramification sign class}.
+Companion note \path{residual_period_derivative_parity.tex}.
+\bibitem{Bockstein}
+\emph{The integral microlocal Bockstein and its coefficient obstruction}.
+Companion note \path{integral_microlocal_bockstein_obstruction.tex}.
+\bibitem{KPS}
+T.~Kuwagaki, A.~Petr and V.~Shende,
+\emph{On Fukaya categories and prequantization bundles},
+\href{https://arxiv.org/abs/2406.08852}{arXiv:2406.08852v3},
+11 February 2026.
+\bibitem{GPS}
+S.~Ganatra, J.~Pardon and V.~Shende,
+\emph{Microlocal Morse theory of wrapped Fukaya categories},
+Ann. of Math. \textbf{199} (2024), 943--1042,
+\href{https://arxiv.org/abs/1809.08807}{arXiv:1809.08807},
+Theorem 1.1.
+\bibitem{KL}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization:
+an approach by contact isotopies},
+\href{https://arxiv.org/abs/2408.04085}{arXiv:2408.04085},
+Propositions 3.10--3.11 and Theorem 3.15.
+\bibitem{Guillermou}
+S.~Guillermou,
+\emph{Quantization of conic Lagrangian submanifolds of
+cotangent bundles},
+\href{https://arxiv.org/abs/1212.5818}{arXiv:1212.5818},
+Definition 11.8 and Corollary 11.9.
+\bibitem{SV}
+J.~P.~Solomon and M.~Verbitsky,
+\emph{Locality in the Fukaya category of a hyperk\"ahler manifold},
+Compos. Math. \textbf{155} (2019), 1924--1958,
+\href{https://arxiv.org/abs/1805.00102}{arXiv:1805.00102}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,440 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Res}{\operatorname{Res}}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{Periodic polynomial lattice lifts with deformed rational monodromy}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The integral partition sheaf in the local harmonic cusp construction
+gives a compatible lifting tower over the \emph{whole} time circle,
+not only one refined phase.  Its first extension is the canonical
+ramified-descent extension, including the subobject and quotient.
+From the third layer onward the rational period is allowed to
+deform at second order.  Keeping the period exactly scalar two
+would force the regular microquotients of any ordinary free-stalk
+positive lift to be killed by two, in every rank.  We also give
+an explicit rank-one obstruction in the specified
+$\eta$-equivariant polynomial lifting class.
+The required integral partition sheaf is available on the local
+base germs considered here; none is supplied on a compact spectral
+surface, and no global ramification-parity theorem is proved.
+
+\section{Hypotheses and the two phases}
+
+Put
+\[
+ A=\Z_2,\quad O=A[\varpi],\quad K=\Q_2(\sqrt3),
+ \quad\varpi=1+\sqrt3,\quad\varpi^2=2\varpi+2.
+\]
+Let $\sigma$ be coefficient conjugation.  Define
+\begin{equation}\label{eq:constants}
+ q=\frac2\varpi=\varpi-2,
+ \qquad c=\frac2{\varpi^2}=\frac q\varpi\in O^\times.
+ \qquad \sigma(\varpi)=-q=-c\varpi.
+\end{equation}
+
+Let $U$ be a real analytic neighborhood and let $L=A_U^r$ be
+a constant lattice, also denoting its pullback to time intervals
+by $L$.  Fix $I=(-a,a)$ with $0<a<1/4$.
+Assume that $\cW\subset L$ on $U\times I$ is a real-constructible
+subsheaf such that:
+\begin{enumerate}
+\item every stalk of $\cW$ and $L/\cW$ is finite free over $A$;
+\item on fixed collars of the two endpoints of $I$, one has
+      $\cW=L$ at the lower end and $\cW=0$ at the upper end;
+\item the nonzero microsupport of $\cW$ is a smooth conic
+      Lagrangian $\Lambda$, and its local normalized microstalk
+      is $A$.
+\end{enumerate}
+For the norm-sheaf application the stalk submodules are also
+nested as time increases.  This extra condition is preserved
+by our construction but is not needed for its algebraic claims.
+
+Let $\cW^{+}$ be the time translate of $\cW$ to $I+1/2$.
+The original refined norm sheaf on one period is
+\begin{equation}\label{eq:P}
+ \cP=\begin{cases}
+ \cW_O+\varpi L_O,&t\in I,\\
+ \varpi\cW_O^{+}+2L_O,&t\in I+1/2.
+ \end{cases}
+\end{equation}
+The first window ends in $\varpi L_O$, which is the constant
+value until the second window begins; after that window the
+constant value is $2L_O$.  At the lower end of the first window
+it is $L_O$.  These are glued using their identical values on
+endpoint collars, and extended on the time cover by
+\[
+ \cP_{t+1}=2\cP_t.
+\]
+Coefficient conjugation preserves every term of this sheaf.
+Its semilinear involution is denoted by $T$.
+
+All period formulas in this note use the deck convention
+\begin{equation}\label{eq:deck-original}
+ (b,t,v)\longmapsto(b,t+1,2v).
+\end{equation}
+In particular ``scalar-two period'' refers to this displayed
+map.  If local-system holonomy is instead defined by positive
+parallel transport followed by identifying the endpoint fiber,
+its matrix is the inverse of the displayed deck operator.
+
+\section{The full-circle tower}
+
+For $n\ge1$ let $B_n=O[\eta]/(\eta^n)$ and put
+\begin{equation}\label{eq:fgh}
+ f=\varpi-\eta,\qquad
+ g=c(\varpi+\eta)=q+c\eta,\qquad
+ h=fg=2-c\eta^2.
+\end{equation}
+The same symbols denote their images in each $B_n$.
+Both $f$ and $g$ are non-zero-divisors in $B_n$: their
+determinants as $O$-linear endomorphisms are respectively
+$\varpi^n$ and $q^n$.  The element $h$ is also regular and
+becomes invertible in $K[\eta]/(\eta^n)$.
+
+Inside the constant rational module
+$L\otimes_A K[\eta]/(\eta^n)$ on a time period, define
+\begin{equation}\label{eq:En}
+ \cE_n=\begin{cases}
+ \cW_{B_n}+fL_{B_n},&t\in I,\\
+ f\cW_{B_n}^{+}+hL_{B_n},&t\in I+1/2.
+ \end{cases}
+\end{equation}
+Between the windows it has the constant value $fL_{B_n}$;
+after the second window it has value $hL_{B_n}$.
+The endpoint assumptions make these actual sheaf gluings.
+Extend them to $U\times\R$ by
+\begin{equation}\label{eq:deck-new}
+ \cE_{n,t+1}=h\cE_{n,t},\qquad
+ (b,t,v)\longmapsto(b,t+1,hv).
+\end{equation}
+Multiplication by $h$ is an isomorphism from each lattice onto
+the displayed next-period lattice.  Thus \eqref{eq:deck-new}
+is a genuine descent datum and defines an ordinary sheaf on
+$U\times S^1$.  Multiplication by $\eta$ commutes with it.
+
+\begin{theorem}\label{thm:periodic}
+The sheaves \eqref{eq:En} descend to a compatible tower on
+$U\times S^1$.  They have free $B_n$-stalks of rank $r$, hence
+free $O$-stalks of rank $nr$, and
+\begin{equation}\label{eq:graded}
+ \eta^i\cE_n/\eta^{i+1}\cE_n\simeq\cP\quad(0\le i<n),
+ \qquad \cE_{n+1}/\eta^n\cE_{n+1}\simeq\cE_n.
+\end{equation}
+Their rationalization is a local system, constant in the base
+$U$, whose period operator is multiplication by $h$.
+In the basis of powers of $\eta$, it is
+$2I-cN_n^2$, repeated $r$ times, where $N_n$ is the nilpotent
+operator of multiplication by $\eta$.
+
+Their nonzero microsupport is exactly the disjoint union
+$\Lambda\cup(\Lambda+1/2)$ on the circle.  On both components
+the local normalized microstalk is $O/(\varpi^n)$.
+On the first component $\eta$ acts as $\varpi$; on the second
+it acts as $-\varpi$.
+\end{theorem}
+\begin{proof}
+At every stalk choose an $A$-module splitting $L=W\oplus W'$.
+On the first window the stalk is
+$W_{B_n}\oplus fW'_{B_n}$, free over $B_n$; on the second
+it is $fW_{B_n}\oplus hW'_{B_n}$, again free.
+These descriptions, regularity of $f,g,h$, and reduction
+modulo powers of $\eta$ prove \eqref{eq:graded} locally.
+They glue on the constant collars, and the period on every
+graded piece is $h\bmod\eta=2$.  Compatibility in $n$ follows
+from the same polynomial formulas and period operator.
+After inverting $\varpi$, both $f$ and $g$ are units, so all
+the local sheaves become the same constant rational module;
+the remaining gluing is precisely \eqref{eq:deck-new}.
+
+For microsupport, use the polynomial sheaf
+\[
+ \cQ_z=\cW[z]+zL[z]
+\]
+and its exact sequence
+$0\to zL[z]\to\cQ_z\to\cW\to0$, with $z$ zero on the
+last term.  The sheaf $\cQ_z$ has free $A[z]$-stalks.
+Specialization $z=f$ gives the first sheaf in \eqref{eq:En}.
+The $A[z]$-module $B_n$ is finite perfect: its finite free
+underlying $A$-module, with its prescribed $z$-action, gives
+the usual two-term resolution $zI-T_z$.
+Thus derived coefficient extension commutes with the local
+Morse calculations.  Away from the zero section they give
+\[
+ [B_n\xrightarrow{f}B_n]\simeq B_n/(f)
+       \simeq O/(\varpi^n).
+\]
+Regularity of $f$ removes the other cohomology group.
+On the second window multiplication by $f$ identifies the
+sheaf with the specialization $z=g$ of the translated
+polynomial sheaf.  Its microstalk is
+\[
+ B_n/(g)=B_n/(\varpi+\eta)\simeq O/(\varpi^n).
+\]
+These equations also give the stated $\eta$-actions.
+The polynomial exact sequence gives no other nonzero
+microsupport, and the nonzero microstalk gives equality on
+both smooth components.  The constant collar gluings and
+period seam introduce none.  The windows are disjoint, as
+required.  These are the perfect-base-change calculations
+of \cite{Cusp}, now on both phases.
+\end{proof}
+
+\section{The first extension, including the seam}
+
+\begin{proposition}\label{prop:canonical}
+On the whole circle the extension
+\begin{equation}\label{eq:first}
+ 0\longrightarrow\cP=\eta\cE_2\longrightarrow\cE_2
+          \longrightarrow\cP\longrightarrow0
+\end{equation}
+is the canonical ramified-descent extension of \cite{Descent}
+\begin{equation}\label{eq:descent}
+ 0\longrightarrow\cP\xrightarrow{j}
+ O\otimes_A\Res_A\cP\xrightarrow{m}\cP\longrightarrow0,
+ \quad
+ j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p),
+ \quad m(a\otimes p)=ap.
+\end{equation}
+The isomorphism respects both end identifications.
+In particular its class $\epsilon_{\cP}$ satisfies
+$\epsilon_{\cP}^2=0$ in the unrestricted ambient category
+of ordinary $O$-sheaves on $U\times S^1$.
+\end{proposition}
+\begin{proof}
+Choose $A$-bases adapted to every stalk $W\subset L$.
+For an inclusion of such submodules, the polynomial
+generization in the basis consisting of $W$ and $z$ times
+its complement has the form $F_0+zF_1$.
+Here $F_1$ has image in the unscaled target $W$-coordinates.
+These facts hold also for changes of adapted basis.
+
+Recall the direct extension calculation from \cite{Cusp}.
+If $C$ is the semilinear matrix of $T$ in the target
+$O$-basis, induction of a matrix $F'_0+\varpi F_1$ has,
+in a section-compatible subobject--quotient splitting,
+off-diagonal term $-CF_1$.
+Indeed in the left-$O$ basis $(1\otimes e,1\otimes\varpi e)$
+the kernel map is $(\varpi\sigma(C),-\sigma(C))$ and the
+section defect is $(-\varpi F_1,F_1)$.
+Since $C\sigma(C)=I$, its preimage under $j$ is $-CF_1$.
+
+On the first window the target basis of $\cP$ is formed
+from $W$ and $\varpi$ times its complement.  Conjugation
+has $C=\operatorname{diag}(1,-c)$ on these parts, so
+$CF_1=F_1$.  The off-diagonal term is $-F_1$, exactly
+the specialization $F_0+(\varpi-\eta)F_1$.
+
+On the second window the basis is instead formed from
+$\varpi W$ and $2$ times the complement.  Its semilinear
+matrix is $C=\operatorname{diag}(-c,1)$.
+Generization is $F_0+qF_1=(F_0-2F_1)+\varpi F_1$, so the
+canonical off-diagonal term is $+cF_1$.  In the lifted
+basis formed from $fW$ and $h$ times the complement,
+generization is $F_0+gF_1$, giving exactly that term.
+Thus the two local extension identifications are natural
+for all generizations and changes of adapted basis.
+
+They also agree on the constant collars.  The common
+middle collar has basis $fe$ upstairs and $\varpi e$
+in the quotient: both identifications send its quotient
+basis to $1\otimes\varpi e$ and its subobject basis to
+$j(\varpi e)$.  At the period seam, $h=2$ in $B_2$.
+The next-period basis is $2e$, and
+\[
+ 1\otimes2e=2(1\otimes e),\qquad j(2e)=2j(e),
+\]
+because $2\in A$.  Hence the identifications respect the
+period datum as well as the two end objects in
+\eqref{eq:first}.
+
+Finally $\eta\cE_3\simeq\cE_2$ and
+$\cE_3/\eta^2\cE_3\simeq\cE_2$, with compatible adjacent
+extensions.  The three-step filtration is a blended
+extension of \eqref{eq:first} with itself; the usual Ext
+connecting homomorphism, equal to Yoneda multiplication
+by $\epsilon_{\cP}$, consequently kills that class.
+No fixed-rationalization constraint is imposed in this
+ambient Ext group.
+\end{proof}
+
+\section{Why fixing the scalar-two period is stronger}
+
+\begin{proposition}\label{prop:positive-period}
+Let $\mathcal F$ be an ordinary constructible sheaf on a time
+circle with finite free $O$-stalks, locally constant
+rationalization, and no negative nonzero microsupport.
+Suppose its rational deck-period operator is scalar two in
+the convention \eqref{eq:deck-original}.
+Then every normalized regular jump microstalk is killed by two.
+
+The same conclusion holds at an isolated regular front of a
+sheaf on $U\times S^1$ under these hypotheses on a
+noncharacteristic vertical fiber.  In particular it applies
+to clean positive microsupport having no nonzero covector
+with time component zero.  Such a sheaf cannot have regular
+microstalk $O/(\varpi^3)$, in any ordinary rank.
+\end{proposition}
+\begin{proof}
+Near a jump write the ordinary stalk diagram as
+$F_-\leftarrow F_0\to F_+$.  The negative Morse complex is
+\[
+ \operatorname{Cone}(F_0\longrightarrow F_+)[-1].
+\]
+Absence of negative microsupport makes the indicated map an
+isomorphism.  The other generization is rationally an
+isomorphism, and its kernel is therefore torsion.  Since its
+domain is free over $O$, the kernel is zero.
+Trivializing rationalization on the time cover consequently
+identifies all stalks with decreasing lattices $L(t)$ in one
+rational vector space.  The deck convention gives
+$L(t+1)=2L(t)$.
+
+Choose times $t_-<t_+<t_-+1$ immediately before and after
+the jump.  Then
+\[
+ 2L(t_-)=L(t_-+1)\subseteq L(t_+)\subseteq L(t_-).
+\]
+The positive microstalk is, up to its Morse shift, the
+quotient $L(t_-)/L(t_+)$, which is killed by two.
+
+For the higher-dimensional statement, the conormal to a
+vertical fiber has time component zero, so the stipulated
+microsupport makes the restriction noncharacteristic.
+At an isolated regular front its normal Morse complex is
+the same jump complex on this fiber.  Finally,
+$v_\varpi(2)=2$ shows that two acts nontrivially on
+$O/(\varpi^3)$.
+\end{proof}
+
+Thus changing the rational period in our positive ordinary
+tower is essential, independently of the canonical-layer
+condition.  This proposition does not concern arbitrary
+complexes with nonfree ordinary stalks or constructions
+allowing negative microsupport.
+
+Take $U$ to be a point and $r=1$.  The sheaf $\cP$ has two
+simple positive jumps per circle, with generizations
+given by $\varpi$ and $q=2/\varpi$ in the respective
+lattice bases.  Its canonical first extension has
+first-order phase factors
+\[
+ \varpi-\eta,\qquad q+c\eta
+       \quad\text{in }B_2.
+\]
+
+\begin{proposition}\label{prop:fixed}
+There is no lift over $B_3=O[\eta]/(\eta^3)$ with free
+rank-one $B_3$-stalks, compatible $\eta$-filtration and
+the preceding fixed first-order extension, whose rational
+deck-period operator remains exactly scalar two.
+This statement is restricted to the specified
+$\eta$-equivariant lifting class.
+\end{proposition}
+\begin{proof}
+Trivialize the sheaf on the two regular arcs and choose
+bases compatible with the fixed first-order identifications.
+The two phase maps must have the form
+\[
+ f_3=\varpi-\eta+a\eta^2,
+ \qquad g_3=q+c\eta+b\eta^2,
+ \qquad a,b\in O.
+\]
+Constant-arc identifications can be absorbed into these
+phase maps.  In particular, a seam unit congruent to one
+modulo $\eta^2$ only changes the allowed coefficients
+$a,b$.  Scalar-two period would require $f_3g_3=2$.
+But
+\begin{equation}\label{eq:fixed-obstruction}
+ f_3g_3=2+(qa+\varpi b-c)\eta^2.
+\end{equation}
+Since $q,\varpi\in\varpi O$ and $c$ is a unit, the
+coefficient in parentheses cannot vanish.  This proves
+the assertion.
+\end{proof}
+
+Our positive construction chooses $a=b=0$, retaining
+exactly the second-order correction $-c\eta^2$ in its
+period.  For $n\ge3$ this period is not scalar, although
+it reduces to scalar two at the first two layers and has
+the unchanged determinant $2^{nr}$.
+The matrix proof of Proposition~\ref{prop:fixed} uses the
+specified polynomial action and filtration data; the more
+general positive-sheaf obstruction is
+Proposition~\ref{prop:positive-period}.
+Neither contradicts the ambient square-zero conclusion
+of Proposition~\ref{prop:canonical}, which allows the
+rational monodromy to deform.
+
+\section{Application and remaining scope}
+
+The closed-sublevel construction for
+\[
+ F(w;x,y)=\frac{w^{r+1}}{r+1}+\frac{xw^2}{2}+yw
+\]
+has $r+1$ fixed negative ends and supplies
+$L=A^{r+1}/A(1,\ldots,1)$ and the integral saturated
+partition sheaf $\cW$.
+On a sufficiently short window it equals $L$ below all
+critical heights and zero above them.
+The integral microsupport and actual harmonic-map
+properties are proved in \cite{Local,Cusp}; for $r=3$
+this is the ordinary quartic cusp.
+Shrink the base and the time window so that the two
+refined phase windows above are disjoint.
+With $v_K(2)=1$, the refined norm sheaf is precisely
+\eqref{eq:P}.  The determinant-normalizing trace
+translation is a common smooth change of time coordinate
+and preserves the construction, including periodicity.
+
+Theorem~\ref{thm:periodic} and
+Proposition~\ref{prop:canonical} therefore give the
+full-circle tower for these actual local harmonic
+models in every rank $r\ge2$.  This is a stronger local
+ambient lifting statement than a lift on just one phase.
+The separate comparison theorem of \cite{Comparison}
+now transfers this tower to the actual lattice sheaf
+of every harmonic map with full smooth embedded spectrum,
+locally on the base and in every rank.
+Neither construction produces compatible integral
+partition sheaves or tower identifications on overlaps
+covering a compact spectral surface.  That global problem
+and numerical ramification parity remain unresolved here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Cusp} Companion note,
+\emph{Polynomial lattice lifts at explicit harmonic cusps},
+\path{cusp_polynomial_lattice_lifts.tex}.
+\bibitem{Local} Companion note,
+\emph{A local ordinary cusp in the $\mathrm{SL}_3(\Q_2)$ building},
+\path{local_cusp_building_model.tex}.
+\bibitem{Descent} Companion note,
+\emph{Ramified descent gives a microlocally nontrivial self-extension},
+\path{ramified_descent_self_extension.tex}.
+\bibitem{Comparison} Companion note,
+\emph{Local comparison of an actual harmonic lattice sheaf
+with an integral Milnor model},
+\path{actual_harmonic_milnor_local_comparison.tex}.
+\end{thebibliography}
+\end{document}

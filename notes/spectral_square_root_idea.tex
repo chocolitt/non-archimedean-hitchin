@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{mathpazo,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A square-root argument for smooth spectral surfaces}}
+\setlength{\parskip}{.5ex}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cO}{\mathscr O}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\Td}{Td}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\id}{id}
+
+\title{A square-root argument for smooth spectral surfaces}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We explain how the numerical square-root problem for a smooth spectral
+surface becomes a splitting problem for a complex of sheaves. The two
+ingredients are a universal property of the lattice sheaf modulo two
+and a sheaf quantizing the spectral surface, supplied by Floer theory.
+\end{abstract}
+
+\maketitle
+
+\section{The square-root problem}
+
+Let $X$ be a smooth projective complex surface and let
+$\rho:\pi_1(X)\to\GL_r(\Q_2)$ be a semisimple representation.
+Suppose its degree-$r$ spectral surface $Y\subset T^*X$ is smooth,
+reduced, and embedded, with finite projection $\pi:Y\to X$.
+We recall the spectral construction in \S\ref{sec:lattice}. Our goal is to find
+a \emph{numerical square root} of
+$\omega_{Y/X}:=\omega_Y\otimes\pi^*\omega_X^{-1}$, where
+$\omega_Y=\det\Omega_Y^1$ and similarly for $X$. This means a line
+bundle $L$ on $Y$ such that
+\begin{equation}\label{eq:numerical-root}
+ 2c_1(L)=c_1(\omega_{Y/X})\quad\text{in }H^2(Y,\Q),
+\end{equation}
+or equivalently, $L^{\otimes2}$ and $\omega_{Y/X}$ have the same
+degree on every curve in $Y$.
+
+Here is why this is the relevant line bundle. Write $\lambda$ for
+the tautological one-form on $T^*X$, whose value at $(x,\xi)$ is
+$v\mapsto\xi(d\pi(v))$. Its restriction to the projective surface
+$Y$ is closed. Thus $Y$ is \emph{Lagrangian}: it has half the
+dimension of $T^*X$ and $d\lambda$ vanishes on its tangent spaces.
+The resulting identification of its normal bundle with $T^*Y$ gives
+\[
+ \frac{\Td(Y)}{\pi^*\Td(X)}
+ =\exp\!\left(-\frac{c_1(\omega_{Y/X})}{2}\right).
+\]
+Here $\Td$ denotes the Todd class. Since $X$ and $Y$ are smooth
+surfaces, $\pi$ is flat, so $\pi_*L$ is a vector bundle of rank $r$.
+Grothendieck--Riemann--Roch then gives $\ch(\pi_*L)=r$, where
+$\ch$ is the Chern character.
+Multiplication by $\lambda$ equips $\pi_*L$ with a Higgs field,
+that is, a map $\theta:\pi_*L\to\pi_*L\otimes\Omega_X^1$ with
+$\theta\wedge\theta=0$. Its eigen-one-forms are precisely the
+points of $Y$, and its rational Chern classes vanish.
+
+Put $k=\F_2$ and
+$\alpha=c_1(\omega_{Y/X})\bmod2\in H^2(Y,k)$.
+We will obtain the numerical square root by killing $\alpha$.
+Concretely, choose transition functions $g_{ij}$ for $\omega_{Y/X}$
+on a sufficiently fine analytic cover and local square roots $h_{ij}$.
+Then
+\begin{equation}\label{eq:signs}
+ h_{ij}h_{jk}h_{ki}=(-1)^{a_{ijk}},\qquad [a]=\alpha.
+\end{equation}
+If $\alpha=0$, changing the $h_{ij}$ by signs makes them transition
+functions of a square root. This holomorphic line bundle is algebraic
+because $Y$ is projective, and satisfies \eqref{eq:numerical-root}.
+
+\section{The lattice sheaf and its microstalks}\label{sec:lattice}
+
+Set $A=\Z_2$. The harmonic-map construction associated to $\rho$
+gives a family of nonarchimedean norms on $\Q_2^r$ over the
+universal cover of $X$. Here the target is the space of such norms,
+and harmonic means locally minimizing Dirichlet energy, the integral
+of the squared differential. Locally on a dense open set, one can
+choose a basis $e_i$ in which the norms have the form
+$\nu_x(\sum_i c_i e_i)=\min_i\{v_2(c_i)+a_i(x)\}$,
+where $v_2$ is the $2$-adic valuation, normalized by $v_2(2)=1$,
+and the $a_i$ are locally real parts of holomorphic functions.
+The closed holomorphic one-forms $\lambda_i=2\partial a_i$
+have real parts $da_i$; $Y$ is the closure of their graphs.
+
+The lattices $\{v:\nu_x(v)>\tau\}$ form a sheaf $\cP$ of $A$-modules.
+Since increasing $\tau$ by one multiplies the lattice by two, the
+identification $(\tau,v)\sim(\tau+1,2v)$, together with $\rho$, descends
+this sheaf to $N=X_{\R}\times\R/\Z$. Here $X_{\R}$ denotes the
+underlying real manifold. Every stalk is free of rank $r$ over $A$.
+At a simple jump, the restriction map is multiplication by two in
+one summand and an isomorphism in the others. Define $Q=\cP/2\cP$.
+
+We briefly explain how to record these jumps. A \emph{microstalk}
+is the local complex measuring a sheaf's change across a level set
+in a specified cotangent direction. For a local restriction map
+$V_+\to V_-$, our convention is the two-term complex
+$[V_+\to V_-]$ in degrees $-1,0$. Thus the relevant local complexes are
+\begin{equation}\label{eq:local-complexes}
+ \cP:\ [A\xrightarrow{2}A]\simeq k,
+ \qquad
+ Q:\ [k\xrightarrow{0}k]=k[1]\oplus k.
+\end{equation}
+We use cohomological shifts, so $k[1]$ lies in degree $-1$.
+The \emph{singular support} records the cotangent directions in
+which these local change complexes can be nonzero.
+
+The jump positions $\tau=a_i(x)\bmod\Z$ define a map
+$\phi:Y\to\R/\Z$ with $d\phi=\Rea(\lambda|_Y)$.
+Writing $y=(\pi(y),\xi_y)\in T^*X$, the singular directions are
+\begin{equation}\label{eq:directions}
+ \Lambda=\{(\pi(y),\phi(y);-\Rea\xi_y,1):y\in Y\},
+\end{equation}
+where covectors are considered up to positive scaling.
+For $k$-sheaves with these singular directions, the microstalks glue
+to a complex on $Y$ with locally constant cohomology, denoted $\mu H$.
+This construction is called \emph{microlocalization}.
+The smoothness of $Y$ allows the local description to continue
+across the ramification of $\pi$.
+
+\section{The extension carried by \texorpdfstring{$\mu Q$}{mu Q}}
+
+All sheaves here use the classical topology. We work in their derived
+categories, so maps inducing isomorphisms on cohomology are inverted.
+Write $k_Y$ for the constant sheaf on $Y$ with value $k$.
+By \eqref{eq:local-complexes}, $\mu Q$ has cohomology $k_Y$ in
+degrees $-1$ and $0$. Its canonical projection $p$ to degree-zero
+cohomology fits into an exact triangle, the derived-category analogue
+of a short exact sequence:
+\begin{equation}\label{eq:extension}
+ k_Y[1]\longrightarrow\mu Q\xrightarrow{p}k_Y
+ \xrightarrow{\alpha}k_Y[2].
+\end{equation}
+This is an extension of complexes: its class lies in
+$\Ext^2(k_Y,k_Y)=H^2(Y,k)$. It splits precisely when $p$ has a
+section, or equivalently when its last arrow vanishes.
+
+The last arrow is the square-root class because the comparison maps
+between integral microstalks compose on triple overlaps up to the
+signs in \eqref{eq:signs}; this is the change-of-coordinates
+calculation of \cite{Gui}.
+One can see how the signs survive reduction modulo two using
+the resolution $D=[A\xrightarrow{2}A]$ of $k$.
+The identity map $h:D^0\to D^{-1}$ satisfies
+$dh+hd=2\id_D$. Thus the discrepancy $(-1)^{a_{ijk}}$ on a triple
+overlap is recorded by the comparison homotopy $a_{ijk}h$.
+After reduction modulo two the differential becomes zero, but
+these homotopies remain. To glue the local degree-zero summands
+requires overlap corrections $b_{ij}h$ with $\delta b=a$.
+Here $\delta$ is the \v Cech coboundary. Consequently the obstruction
+to a global splitting is $[a]=\alpha$, as asserted in
+\eqref{eq:extension}.
+
+The other crucial property of $Q$ is its universality: for every
+complex of $k$-sheaves $H$ on $N$ whose nonzero singular directions
+lie in $\Lambda$, there is a natural isomorphism
+\begin{equation}\label{eq:universal}
+ \Hom_{N;k}(H,Q)\xrightarrow{\sim}\Hom_{Y;k}(\mu H,k_Y),
+ \qquad g\longmapsto p\circ\mu g.
+\end{equation}
+The Hom groups are taken in the derived categories of $k$-sheaves.
+In words, every map from the microstalks of $H$ to $k_Y$ comes
+from a unique map $H\to Q$.
+
+This follows from the sheaf comparison for circle translation
+\cite{KL}. A nonintegral translate of $\Lambda$ is disjoint from
+$\Lambda$, since $Y\hookrightarrow T^*X$ is embedded. The lattice
+inclusions give maps between the translated sheaves; after one
+period, the resulting map on $\cP$ is multiplication by two.
+Comparing morphisms before and after translation identifies $Q$
+as the object representing the right-hand side of
+\eqref{eq:universal}, with precisely the projection $p$ above.
+
+\section{The Floer sheaf and the splitting}
+
+The role of Floer theory is to supply a \emph{sheaf quantization}
+of $Y$: a complex $F$ of $k$-sheaves on $N$ with singular directions
+in the prescribed $\Lambda$ and an isomorphism
+$\eta:\mu F\xrightarrow{\sim}k_Y$.
+More precisely, $F$ carries a natural $k[[t]]$-action, with $t$
+acting by continuation once around the circle
+\cite[\S\S8.1--8.3]{KPS}. Here $t$ is a formal parameter,
+distinct from the circle coordinate $\tau$. To apply the $k$-linear
+universal property \eqref{eq:universal}, we restrict scalars along
+$k\hookrightarrow k[[t]]$, preserving $\mu F\simeq k_Y$.
+This means forgetting the $t$-action, rather than reducing modulo $t$.
+This is the geometric input to the argument. The Floer construction
+uses the constant sheaf $k_Y$ on the reflected real Lagrangian
+$Y^-:=\{(\pi(y),-\Rea\xi_y):y\in Y\}\subset T^*X_{\R}$,
+with the same circle coordinate $\phi$ as in \eqref{eq:directions}.
+Taking real parts identifies $T^*X$ with $T^*X_{\R}$ and identifies
+$Y^-$ with the complex submanifold $-Y$. The reflection accounts
+for the minus sign in \eqref{eq:directions}.
+
+The complex geometry provides the required auxiliary almost complex
+structure: an endomorphism $J$ of the real tangent bundle with
+$J^2=-1$. In the Floer construction, the obstruction terms count
+discs with boundary on $Y^-$ satisfying the Cauchy--Riemann equation
+for $J$. For a suitable family of rotated structures $J_\vartheta$,
+such a disc $u:D\to T^*X$, with $D$ the unit disc, would satisfy
+\[
+ \int_{\partial D}u^*\lambda
+ =e^{i\vartheta}\operatorname{Area}(u),
+ \qquad \operatorname{Area}(u)>0\quad\text{if }u\text{ is nonconstant},
+\]
+Here $\operatorname{Area}(u)$ is the area for the chosen metric.
+Since $\lambda|_{-Y}$ is closed, its integrals over closed curves
+(its periods) form a countable subset of $\C$.
+Choosing $\vartheta$ outside the arguments of
+its nonzero periods excludes nonconstant discs.
+
+On the Floer side, a disc of symplectic area $n$ contributes a
+factor $t^n$; the areas are integral because
+$d\phi=\Rea(\lambda|_Y)$, and power series allow sums over
+arbitrarily large areas. Starting from $Y^-$ with its constant
+rank-one local system, the comparison of \cite{KPS} produces a
+module, meaning a compatible assignment of complexes to test
+Lagrangians in $T^*N$. The cotangent Floer--sheaf correspondence
+\cite{GPS} realizes this module by the sheaf $F$.
+A small Lagrangian disc probing a point of $\Lambda$ has value
+$k$ in degree zero; under the correspondence this is exactly the
+microstalk of $F$. On each microstalk $t$ acts by zero, so its
+coefficient module is $k[[t]]/(t)\simeq k$.
+These microstalks form the constant sheaf $k_Y$, since
+$\F_2^\times=\{1\}$.
+
+The role of $F$ is to supply an ambient $k$-sheaf with microstalk
+$k_Y$ in degree zero. The integral sheaf $\cP$ has local microstalk
+$k$, but its reduction $Q$ acquires the extra term in degree $-1$
+shown in \eqref{eq:local-complexes}.
+Now apply \eqref{eq:universal} to $H=F$. The isomorphism $\eta$
+corresponds to a map $g:F\to Q$ satisfying $p\circ\mu g=\eta$.
+Therefore
+\begin{equation}\label{eq:section}
+ s:=(\mu g)\eta^{-1}:k_Y\longrightarrow\mu Q,
+ \qquad p\circ s=\id_{k_Y}.
+\end{equation}
+This splits \eqref{eq:extension}, so $\alpha=0$. The transition
+functions in \eqref{eq:signs} then give a square root of
+$\omega_{Y/X}$, and hence the numerical square root needed for
+the spectral construction of \S1.
+
+\begin{thebibliography}{KPS}
+\bibitem[GPS]{GPS}
+S.~Ganatra, J.~Pardon, and V.~Shende,
+\emph{Microlocal Morse theory of wrapped Fukaya categories},
+Ann. of Math. \textbf{199} (2024), 943--1042,
+\href{https://arxiv.org/abs/1809.08807}{arXiv:1809.08807}.
+\bibitem[Gui]{Gui}
+S.~Guillermou,
+\emph{Quantization of conic Lagrangian submanifolds of cotangent bundles},
+\href{https://arxiv.org/abs/1212.5818}{arXiv:1212.5818}.
+\bibitem[KL]{KL}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization},
+\href{https://arxiv.org/abs/2408.04085}{arXiv:2408.04085}.
+\bibitem[KPS]{KPS}
+T.~Kuwagaki, A.~Petr, and V.~Shende,
+\emph{On Fukaya categories and prequantization bundles},
+\href{https://arxiv.org/abs/2406.08852v3}{arXiv:2406.08852v3}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1475 @@
+Clarify Hitchin map image conicality
+====================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-11-23 09:51 EST ──
+
+Let X be a smooth projective complex variety, and K a non-archimedean local field. In this repo we have, among other things, been studying the "Hitchin map" (coming from work of Gromov-Schoen and Korevaar-Schoen) from M_B(X,r)_K^{an} (the Berkovich analytification of the character variety) to the Hitchin base of X (a complex vector space). In general is the image of this map conical?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 09:51 EST ──
+
+I’ll check how the repo defines the map at a Berkovich point and which scaling action it uses on the Hitchin base. Those details matter even in rank one.
+
+
+── ASSISTANT   ·   2026-11-23 09:54 EST ──
+
+For the repo’s **weighted Hitchin dilation** \(D_t(b)_j=t^j b_j\), the general mixed-characteristic question is open. For **ordinary scalar multiplication** on the Hitchin base, the answer is no.
+
+**Mixed characteristic.** Let \(K/\mathbf Q_p\) be finite, let \(B_K\) be the full Berkovich image, and let \(B_{\mathrm{Dol}}\) be the complex Hitchin image for \(\mathrm{SL}_r\) with vanishing rational Chern classes. The repo proves the closed-set limit
+\[
+\lim_{T\to\infty}D_{1/T}B_K=B_{\mathrm{Dol}}.
+\]
+Consequently, if \(B_K\) is invariant under all positive real weighted dilations, the left side is \(B_K\) itself. Conversely, if \(B_K=B_{\mathrm{Dol}}\), scaling the Higgs field gives invariance under every complex weighted dilation. Thus **even positive-real conicity is equivalent to the full equality \(B_K=B_{\mathrm{Dol}}\)**. The repo proves equality for every \(p\) when \(X\) is a curve or \(r=2\), and for all but finitely many \(p\) for each fixed \((X,r)\). The arbitrary-prime case in higher rank and dimension is the question left open. [Asymptotic comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:506) · [Main theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:67) · [Open question](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:349)
+
+**Equal characteristic \(p\).** Positive-real weighted conicity does hold. Substituting powers of a uniformizer over finite extensions realizes every positive rational rescaling of a classical spectrum. Density of classical points, continuity, and closedness of the full image then give every positive real rescaling. This argument gives no conclusion about complex phases. The distinction in mixed characteristic is that \(v(p)>0\) is fixed throughout the Berkovich space over \(K\). [Uniformizer rescaling argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/small_scale_mixed_characteristic_hitchin_image.tex:65)
+
+**Ordinary scalar multiplication.** Take \(X=E\times E\). Diagonal characters on the two elliptic factors give an \(\mathrm{SL}_3\) spectrum with sheets \(u,v,-u-v\), where \(u,v\) are independent one-forms. Suppose \(c(b_2,b_3)\) were also a Hitchin value, with \(c\ne0\). Its cubic coefficient is \(c\,uv(u+v)\), so unique factorization forces its three sheets at a point to be proportional to \(u,v,u+v\), respectively. Their sum is zero, forcing them to be \(su,sv,-s(u+v)\) for a single \(s\). The quadratic and cubic coefficients now give \(c=s^2=s^3\), hence \(c=1\). In particular, even \(2(b_2,b_3)\) is absent.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 09:55 EST ──
+
+I’ll look for a proof or counterexample for the weighted action itself. I’ll test whether representations specific to characteristic \(p\) can break phase invariance, and whether the fixed value of \(v(p)\) can force a missing dilation in mixed characteristic.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:04 EST ──
+
+I found a concrete way to test phase invariance in characteristic \(p\). If the full reduced character variety is an affine curve, only finitely many points at infinity can contribute nonzero spectra, so its image is a finite union of positive weighted rays. I’m checking candidate lattices for that property. The calculation has to distinguish genuine families of characters from families of conjugate matrices.
+
+
+── ASSISTANT   ·   2026-11-23 10:13 EST ──
+
+I found a sufficient condition for a counterexample to **weighted complex conicity**. The general statement remains unresolved.
+
+Suppose that, for some smooth projective \(X\), the full reduced \(\mathrm{SL}_r\) character variety over \(\overline{\mathbf F}_p\) has **dimension exactly one**. Then for \(K=\mathbf F_p((t))\), its Berkovich Hitchin image is a finite union of positive weighted rays, at least one of which is nonzero. Such a union cannot contain the weighted \(S^1\)-orbit of any nonzero point. [Proposition and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/one_dimensional_character_varieties_and_weighted_hitchin_rays.tex:19)
+
+The reason is that every nontrivial real valuation of a curve function field over \(\overline{\mathbf F}_p\) is \(s\,\operatorname{ord}_P\) for a point \(P\) of its smooth projective model. Varying \(s>0\) gives exactly one weighted ray. At points over the affine character curve, continuity forces the spectrum to vanish. At a puncture, some character coordinate has a pole, and properness forces the spectrum to be nonzero. There are only finitely many punctures.
+
+I tested this criterion on the Deligne–Mostow lattice \(\Gamma_{6,3}\) in rank three and characteristic three. Its apparent one-parameter family preserves a complete flag and has constant semisimplification. In fact, an exact calculation shows that its **entire semisimple character variety is zero-dimensional**. All 24 dimension checks in the note passed. I also proved that a nonuniform ball lattice satisfying the criterion would give a smooth projective example by toroidal compactification. [Lattice reduction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/one_dimensional_character_varieties_and_weighted_hitchin_rays.tex:87) · [Candidate calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/one_dimensional_character_varieties_and_weighted_hitchin_rays.tex:156)
+
+The missing step on this route is an actual projective group with a one-dimensional modular character variety. For **mixed characteristic**, even positive-real weighted conicity remains equivalent to \(B_K=B_{\mathrm{Dol}}\) by the repo’s asymptotic comparison. [Fixed-scale equivalence](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:506)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:13 EST ──
+
+I’ll test a different source of examples: representations of arrangement groups that extend across a smooth projective compactification. The key checks are whether the family survives semisimplification and whether other components could supply the missing phases.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:26 EST ──
+
+I’ll check which dilations the construction supports and where the repo’s comparison theorems apply. The distinction between positive real scaling and complex scaling matters here.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:28 EST ──
+
+The repo’s asymptotic comparison gives a precise answer in mixed characteristic: conicity at a fixed prime is equivalent to equality with the Dolbeault image at that prime. I also found how to settle one case the diagonal-ramification note leaves open, namely rank three when the residue characteristic divides the branching order.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:37 EST ──
+
+I found a proof of complex conicity in rank two over local fields of either characteristic. It uses Corlette–Simpson’s factorization through an orbicurve and the repo’s construction of tree actions there. In characteristic two this gives conicity even for examples where the image differs from the Dolbeault image.
+
+
+── ASSISTANT   ·   2026-11-23 10:39 EST ──
+
+**For the weighted complex dilation \(D_z(b)_j=z^j b_j\), the general case remains open.** In the repo’s \(\mathrm{SL}_r\) setting, the answer is yes for every curve in every rank, and for every smooth projective \(X\) in rank two, over any non-archimedean local field. [Curve comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:67) · [Equal-characteristic transfer](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/small_scale_mixed_characteristic_hitchin_image.tex:349) · [Rank-two theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rank_two_mixed_characteristic_image_equality.tex:26)
+
+**In mixed characteristic, conicity is equivalent to the repo’s fixed-prime comparison question.** Write \(B_K\) for the full Berkovich image and \(B_{\mathrm{Dol}}\) for the Dolbeault image. For fixed \(K/\mathbb Q_p\), the asymptotic comparison gives
+\[
+\lim_{T\to\infty}D_{1/T}B_K=B_{\mathrm{Dol}}.
+\]
+If \(B_K\) is invariant under positive real dilations, the sets on the left are all \(B_K\), so \(B_K=B_{\mathrm{Dol}}\). Conversely, that equality gives complex conicity by scaling the Higgs field. Thus even positive real conicity would settle the comparison at \(p\). For fixed \(X,r\), the repo proves it at all but finitely many primes. [Asymptotic comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:506) · [Fixed-prime question](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:349)
+
+**In equal characteristic, positive real conicity always holds.** The representation equations are defined over the trivially valued prime field. One can rescale the valuation there and then adjoin a Gauss variable with the original value of the uniformizer to recover an isometric copy of \(K\). This multiplies every harmonic sheet by the prescribed positive real scalar. Complex phase invariance in higher rank remains unresolved. [Valuation argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/one_dimensional_character_varieties_and_weighted_hitchin_rays.tex:28)
+
+I extended the rank-two proof to equal characteristic. An unbounded Zariski-dense classical representation factors projectively through an orbicurve, where the tree construction realizes the whole relevant space of quadratic differentials. For an action preserving an apartment, rotating the holomorphic one-form on the cover ordering its two sheets gives the required representation. Closedness and density then give the result for the full Berkovich image. In particular, the repo’s characteristic-two example has Dolbeault image \(\{0\}\) and Berkovich image an entire complex line, fully consistent with conicity. I also verified complex conicity for the rank-three diagonal-ramification models, including wild characteristic. [Rank-two proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rank_two_mixed_characteristic_image_equality.tex:311) · [Corlette–Simpson, Theorem 5.13](https://arxiv.org/pdf/math/0702287#page=39) · [Rank-three models](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/surface_braid_meridians_and_low_rank_hitchin_images.tex:262)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:40 EST ──
+
+I’ll look at the higher-rank case through orbicurve representations. The question is whether a rotation can preserve enough of the local monodromy data to give a representation of the original projective group.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:49 EST ──
+
+The higher-rank argument now covers spectra whose sheets span one cotangent direction. I also found an arithmetic constraint on a possible counterexample: restrictions to an elliptic curve cannot detect a single unrotatable real direction. I’m checking the proof for simultaneous restrictions to several varieties.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 10:57 EST ──
+
+The restriction argument works in every rank: when the restricted representations split into characters, their possible real periods form a finite union of Hodge subspaces. I’m checking the final reduction to identify which higher-rank representations could still give a counterexample.
+
+
+── ASSISTANT   ·   2026-11-23 11:01 EST ──
+
+**The general case remains unresolved.** For the repo’s \(\mathrm{SL}_r\) map, with \(D_z(b)_j=z^j b_j\), I obtained two reductions that narrow where complex conicity could fail.
+
+- **For fixed \(X,r\), the image is a weighted complex cone at every sufficiently large residue prime**, in both mixed and equal characteristic. It equals the Dolbeault Hitchin image there. In mixed characteristic at a fixed prime, even invariance under positive real dilations is equivalent to that equality: the closed-set limit of \(D_{1/T}B_K\) as \(T\to\infty\) is \(B_{\mathrm{Dol}}\), so a dilation-invariant \(B_K\) must equal its limit. [Large-prime argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/equal_characteristic_rotations_at_spectral_rank_one.tex:611) · [Fixed-prime equivalence](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:506)
+- **In every local-field characteristic, all complex dilations of a realized value \(b\) occur if its spectral sheets generically span at most one cotangent direction.** This covers every smooth projective curve in every rank and every smooth projective \(X\) in rank two. The equal-characteristic proof keeps the projective lifting class when rotating the orbicurve representations, so the rotated factors assemble on the original \(X\). [Equal-characteristic proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/equal_characteristic_rotations_at_spectral_rank_one.tex:29) · [Mixed-characteristic comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rank_one_locus_fixed_scale_hitchin_images.tex:51)
+
+In equal characteristic, positive real conicity always holds. A failure of **complex** conicity would force a projective representation of dimension \(d\ge3\) on a finite étale cover of degree at most \(\lfloor r/d\rfloor\), with at least two generically independent spectral sheets and simple monodromy identity component. In rank three the representation must already be on \(X\), with Zariski-dense image in \(\mathrm{PGL}_3\). This also proves conicity in every rank for varieties rationally dominated by products of curves. [Reduction and corollaries](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/equal_characteristic_rotations_at_spectral_rank_one.tex:463)
+
+I also proved that joint restrictions to varieties on which the representations split into characters have conical image: their possible real periods form a finite union of rational Hodge subspaces. This rules out detecting a missing phase by restriction to an elliptic curve alone. I have no proof or counterexample for the remaining higher-spectral-rank case at the exceptional primes. [Restriction theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelian_probes_hitchin_image.tex:202)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:01 EST ──
+
+I’ll test a potential counterexample from a surface group with an explicit finite presentation. I’ll also check whether a missing phase on a surface or a finite cover would remain missing for the full character variety.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:07 EST ──
+
+A character curve can obstruct complex scaling even when the full character variety has higher dimension. It suffices for the characters restricted to a projective subvariety to vary in exactly one dimension. I’ll verify that this gives an obstruction for the full Berkovich image and check whether any of the candidate surfaces meets the hypothesis.
+
+
+── USER  2   ·   2026-11-23 11:10 EST ──
+
+I wonder if conicality can be tested locally. E.g. can we describe the tangent cone to the image of the Hitchin map at a point?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:11 EST ──
+
+I’ll look at the ordinary real tangent cone at a nonzero spectrum and the weighted tangent cone at the origin. They answer different questions about scaling, and the repository’s period coordinates may give a concrete description of the first one.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:14 EST ──
+
+I found a local criterion in the repository for mixed characteristic. Testing the outward weighted Euler vector at every nonzero classical value is enough. I also checked a singular example on an abelian surface where two sheets coincide. Its tangent cone has a quadratic factor, which shows why the period-coordinate formula needs a hypothesis on the spectral stratum.
+
+
+── ASSISTANT   ·   2026-11-23 11:16 EST ──
+
+Yes. **In mixed characteristic, weighted complex conicity can be tested by one tangent direction at every nonzero classical value.**
+
+Write \(J_K\) for the full Berkovich image, \(D_z(b)_j=z^jb_j\), and \(E_b=(j b_j)_j\) for the weighted Euler vector. Use the ordinary real tangent cone
+\[
+T_bJ_K=\left\{\lim_{n\to\infty}\frac{b_n-b}{t_n}:b_n\in J_K,\ t_n\downarrow0\right\}.
+\]
+For \(K/\mathbb Q_p\) finite, the repository proves
+\[
+J_K\text{ is weighted }\mathbb C^\times\text{-conical}
+\quad\Longleftrightarrow\quad
+E_b\in T_bJ_K\ \text{for every nonzero classical value }b.
+\]
+Here *classical* allows representations over any finite extension of \(K\), and the tangent cone is taken in the **full** image. The equivalence also holds with \(iE_b\) in place of \(E_b\). In particular, if conicity fails, there is a classical \(b\) at which **every** larger scale \(D_s b\), \(s>1\), is absent and the outward direction is already missing to first order. [Classical endpoint theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/classical_endpoints_of_exceptional_hitchin_rays.tex:22)
+
+**What the tangent cone looks like.** On a relatively open dense part of \(J_K\), one can choose real absolute periods \(P\) of the spectral sheets as coordinates on a smooth stratum containing the whole image germ. In these coordinates the image is locally a finite union of rational polyhedra \(Q_\nu\). Thus, with \(y=P(b)\),
+\[
+dP_b(T_bJ_K)=\bigcup_{\nu:\,y\in Q_\nu}T_yQ_\nu.
+\]
+Each cone on the right is given by the inequalities active at \(y\). Along a positive scaling ray, \(P(D_s b)=sP(b)\), so the outward test asks simply whether \(y\) belongs to one of those cones. [Local period polyhedra](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/period_polyhedra_and_classical_lifts_at_a_fixed_prime.tex:25)
+
+At a **singular nonzero value**, the cone can already be nonpolyhedral. Take an abelian surface in rank three, put \(V=H^0(X,\Omega_X^1)\), and take the sheets \((\alpha,\alpha,-2\alpha)\) with \(\alpha\ne0\). At \(b=(-3\alpha^2,2\alpha^3)\), I get
+\[
+T_bJ_K=
+\left\{\bigl(-6\alpha u-w^2,\;6\alpha^2u-2\alpha w^2\bigr):u,w\in V\right\}.
+\]
+The \(w^2\) term explains the geometry. Splitting the coincident sheets by \(\pm\sqrt t\,w\) changes the coefficients at order \(t\). Differentiating only the motions of the distinct sheet centers would miss that entire quadratic cone. This calculation works in either coefficient characteristic. [Proof and arbitrary-rank cluster formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/tangent_cones_at_singular_abelian_hitchin_values.tex:23)
+
+**At the origin**, the weighted tangent is a different object. In mixed characteristic, \(J_K\) agrees on a neighborhood of zero with the positive weighted cone of spectra from the horizontal special fiber. Thus positive radial conicity near zero holds automatically, and the nonzero-point test carries the global information. In equal characteristic, positive weighted scaling already preserves the entire image, so complex conicity is equivalent to \(iE_b\in T_bJ_K\) at every nonzero \(b\). These criteria leave the unrestricted conicity question open. [Mixed-characteristic germ at zero](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/small_scale_mixed_characteristic_hitchin_image.tex:40) · [Tangent-flow criterion](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/tangent_cones_at_singular_abelian_hitchin_values.tex:121)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:16 EST ──
+
+I’ll use the tangent criterion to look for a missing phase. I’ll check whether valuations on a positive-characteristic character component can force its spectral periods into a real subspace that excludes the phase direction.
+
+
+── USER  3   ·   2026-11-23 11:21 EST ──
+
+What have we proven about real conicality?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:21 EST ──
+
+I’ll check the exact hypotheses for positive real scaling, including what the small-scale and large-scale theorems say at a fixed prime.
+
+
+── ASSISTANT   ·   2026-11-23 11:22 EST ──
+
+For the full Berkovich image, positive real weighted conicity is proved in every rank when \(K\) has characteristic \(p>0\). For \(K/\mathbb Q_p\), it is equivalent to equality with the complex Dolbeault Hitchin image. We have that equality for every prime on curves, in rank two on every smooth projective \(X\), and for all sufficiently large primes for fixed \((X,r)\). At the remaining primes the germ at zero is always positively conical, while global positive conicity is unresolved. The local test there is whether every nonzero classical value admits even one strictly larger attained scale.
+
+
+── ASSISTANT   ·   2026-11-23 11:26 EST ──
+
+For the **full Berkovich image** \(B_K\), weighted real conicity is proved in every rank when \(\operatorname{char}K=p>0\). For \(K/\mathbb Q_p\), it is proved in many cases and remains open in general. Write \(D_s(b)_j=s^j b_j\). It suffices to consider \(s>0\), since taking the dual representation always realizes \(D_{-1}b\). [Building duality](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/order_three_central_characters_in_unmarked_hitchin_images.tex:176)
+
+**Equal characteristic.** For every \(b\in B_K\) and every real \(s>0\), we have \(D_sb\in B_K\). The representation equations are defined over the trivially valued finite field. We can therefore multiply the valuation of a realizing field by \(s\), which multiplies each building sheet by \(s\), and then adjoin a Gauss variable to restore the prescribed absolute value on \(K\). [Valuation-rescaling argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/one_dimensional_character_varieties_and_weighted_hitchin_rays.tex:28)
+
+**Mixed characteristic.** Here we proved the equivalence
+\[
+ B_K\text{ is positively real conical}
+ \quad\Longleftrightarrow\quad B_K=B_{\mathrm{Dol}}.
+\]
+Indeed, \(D_{1/T}B_K\to B_{\mathrm{Dol}}\) as \(T\to\infty\). If \(B_K\) is conical, the sets on the left are all \(B_K\). The converse follows from Higgs-field scaling. Thus real conicity would already give **complex** conicity. Equality holds for every prime when \(X\) is a curve or \(r=2\), and for all sufficiently large primes for each fixed \((X,r)\). At every prime, including the remaining ones, \(B_K\) also agrees **near zero** with a positive weighted cone. [Limit at infinity](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:29) · [Known equality cases](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:67) · [Germ at zero](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/small_scale_mixed_characteristic_hitchin_image.tex:40)
+
+There is a sharper **one-sided test**. It suffices to show that every nonzero classical value \(b\) admits *one* smaller attained scale \(D_{s(b)}b\), with \(0<s(b)<1\). In particular, proving \(D_{1/2}B_K\subseteq B_K\) would settle the entire mixed-characteristic question. The analogous test with one **larger** scale was already proved. If real conicity fails, there must be a classical witness whose positive ray meets the full image at only finitely many scales, all rational relative to that witness. We have no such example. [Inward test and finite-ray theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/finite_radial_fibres_and_inward_hitchin_scaling.tex:22) · [Outward test](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/classical_endpoints_of_exceptional_hitchin_rays.tex:22)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:26 EST ──
+
+The finite-ray theorem narrows a mixed-characteristic counterexample to a spectrum attained at only finitely many positive scales. I’ll test whether varying the complex phase can force another positive scale on such a ray.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:37 EST ──
+
+In mixed characteristic, I found that the conicity question can be expressed as a bound on the rational rank of the complex periods of the spectral one-forms. I’ll check that the bound uses the intrinsic spectral cover and accounts for every character component realizing the datum.
+
+
+── ASSISTANT   ·   2026-11-23 11:42 EST ──
+
+The general question remains open. In mixed characteristic, we proved **an exact period criterion for real conicity**.
+
+Let \(J_K\) be the full Berkovich image. For \(b\in J_K\), let \(k(b)\) be the rational rank of the complex periods of all its spectral one-forms on a smooth projective cover where the sheets are ordered. Let \(d(b)\) be the largest dimension of a Betti component whose Berkovich image contains \(b\). Then
+\[
+J_K\text{ is positively real conical}
+\quad\Longleftrightarrow\quad
+k(b)\le d(b)+1\quad\text{for every }b\in J_K.
+\]
+When conicity holds, the stronger bound \(k(b)\le d(b)\) holds everywhere. Thus proving the weaker bound universally would settle the mixed-characteristic question, while a single datum with \(k(b)\ge d(b)+2\) would refute it. [Period criterion and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/intrinsic_complex_period_ranks_and_real_hitchin_conicity.tex:44)
+
+The key step strengthens the finite-ray result. If conicity fails, there is a nonempty relatively open set of values \(b\) for which **only finitely many complex scalars** \(z\) satisfy \(D_zb\in J_K\). At every attained point on such an orbit, the real tangent cone misses every nonzero direction in the complex Euler line. One can choose a classical witness for this finite-orbit statement. The high-period-rank witness in the criterion may be nonclassical. [Finite complex amplitudes](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/finite_complex_amplitudes_of_exceptional_hitchin_values.tex:24)
+
+In equal characteristic, positive real conicity already holds unconditionally. We also proved full complex conicity in rank three for smooth projective models of rational surfaces with \(p\)-power roots along simple normal crossings divisors of rational curves, under the stated fundamental-group hypothesis. These surfaces had been candidates for failure. [Root-surface theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/ternary_spectra_on_prime_power_root_surfaces.tex:37)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:42 EST ──
+
+I’ll check whether the equal-characteristic problem also has a local test at classical values. Positive real scaling is automatic there, so the remaining question is whether the phase direction can disappear at a boundary of the image.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:46 EST ──
+
+For the full Berkovich image, positive real conicality holds in equal characteristic. In mixed characteristic, the repo proves that it is equivalent to equality with the complex Dolbeault image. That equality is known for curves, in rank two, and at all sufficiently large primes for fixed \(X,r\). The tangent test also gives a way to detect any exceptional prime at a classical value.
+
+
+── ASSISTANT   ·   2026-11-23 11:50 EST ──
+
+**The full Berkovich Hitchin image is always real-conical in equal characteristic. In mixed characteristic, real conicality is equivalent to equality with the complex Dolbeault image.** For the repo’s \(\mathrm{SL}_r\) character variety, write \(J_K\) for the image and \(D_s(b)_j=s^jb_j\). It suffices to consider \(s>0\), since passing to the dual representation realizes \(D_{-1}\).
+
+In **equal characteristic**, the character variety is defined over the trivially valued finite constant field. Given a valued character, multiply its valuation by any \(s>0\). This scales each spectral one-form by \(s\). Adjoining a Gauss variable of the original uniformizer value makes the rescaled character available over an isometric copy of \(K\). Thus \(D_sJ_K=J_K\) for every \(s>0\), in every rank. [Valuation-rescaling argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/one_dimensional_character_varieties_and_weighted_hitchin_rays.tex:28)
+
+In **mixed characteristic**, we proved that \(D_{1/T}J_K\) converges to the Dolbeault image \(B_{\mathrm{Dol}}\) as \(T\to\infty\). If \(J_K\) is real-conical, every set in that limit is \(J_K\), so \(J_K=B_{\mathrm{Dol}}\). Conversely, \(B_{\mathrm{Dol}}\) is a weighted complex cone. We have proved equality for every prime when \(X\) is a curve, when \(r=2\), or when \(X\) is rationally dominated by a product of curves. For every fixed \(X,r\), it holds at all sufficiently large primes. **At the remaining mixed-characteristic primes, we have neither a general proof nor a counterexample.** [Limit theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:29) · [Comparison theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:67) · [Product-dominated case](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/simple_monodromy_of_spectral_rank_at_least_two.tex:86)
+
+**There is a local test in mixed characteristic.** Put \(E_b=(j b_j)_j\). Real conicality is equivalent to
+\[
+E_b\in T_bJ_K\qquad\text{at every nonzero classical value }b,
+\]
+where \(T_b\) is the real contingent tangent cone and *classical* means realized over a finite extension of \(K\). Testing \(-E_b\) alone also suffices. If conicality fails, there is a classical \(b\) whose positive ray meets \(J_K\) at only finitely many scales, and neither radial direction lies in the tangent cone there. The germ at zero, however, is always a positive weighted cone. [Outward tangent test](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/classical_endpoints_of_exceptional_hitchin_rays.tex:22) · [Finite-ray theorem and inward test](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/finite_radial_fibres_and_inward_hitchin_scaling.tex:22) · [Germ at zero](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/small_scale_mixed_characteristic_hitchin_image.tex:40)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:50 EST ──
+
+I’ll test the remaining rank-four Picard modular case against the new dimension criterion. An odd-dimensional character variety in positive characteristic would give a counterexample for the full Berkovich image.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 11:56 EST ──
+
+The discriminant-seven Picard modular candidate has a zero-dimensional rank-four character variety, including at \(p=7\). I also found a geometric test for projective surfaces with prescribed branching: the vanishing order of a wedge of two spectral sheets can force every spectrum to have rank at most one, where rotation is already proved.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 12:07 EST ──
+
+I proved that a plane-curve complement with finite orders imposed on its meridians has a smooth projective model preserving its entire modular representation space in fixed rank and characteristic. That lets us test published plane-curve presentations directly. One exceptional sextic is ruled out in rank three; its rank-four case is still under examination.
+
+
+── ASSISTANT   ·   2026-11-23 14:43 EST ──
+
+**The general weighted complex-conicality question remains unresolved.** Positive real conicality holds in equal characteristic. In mixed characteristic it is equivalent to equality with the Dolbeault image, and that equality remains open at the exceptional primes. [Rescaling argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/one_dimensional_character_varieties_and_weighted_hitchin_rays.tex:28) · [Mixed-characteristic limit theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:29)
+
+There is a new **all-rank positive case**. Let \(Y\) be a rational surface with a simple normal crossings divisor of rational curves. Give each component orbifold order two, and suppose each meets the rest in at most three points. For the smooth projective model constructed in the notes, the full Hitchin image is weighted complex-conical over every local field. The proof shows that every pair of spectral sheets has zero wedge. Along each boundary curve the sheets vanish tangentially, and closedness gives enough vanishing to cancel the possible pole of the wedge. Its symmetric coefficients then descend to pluricanonical sections on \(Y\), which vanish by rationality. Every spectrum consequently has rank at most one, where rotation is already proved. [Surface criterion and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/canonical_pole_bounds_for_wedges_of_spectral_sheets.tex:102)
+
+There is also a broader way to **test for a counterexample**. Start with any reduced plane curve, including a singular one, and impose finite orders on its meridians. For each fixed \(r,p\), I proved that a smooth projective variety realizes the resulting group’s entire characteristic-\(p\) rank-\(r\) representation scheme. An odd-dimensional full character variety in such an example would therefore refute complex conicality. [Projective realization theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/projective_models_for_modular_characters_of_open_surfaces.tex:157) · [Parity obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/equal_characteristic_angular_saturation_and_parity.tex:22)
+
+The two Eyral–Oka sextics pass this test in a stronger sense. Every meridian filling is a finite extension of the triangle group \(\Delta(2,3,m)\). On **any** smooth projective variety with that fundamental group, the Hitchin image is complex-conical in every rank and over every local field. [Sextic calculation and conicality theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/meridian_fillings_of_the_eyral_oka_sextics.tex:107)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 14:43 EST ──
+
+I’ll check whether the projective realization theorem can turn a known plane-curve group into a counterexample, and whether the tangent criterion gives a stronger restriction on where one could occur.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 14:56 EST ──
+
+I found a way to test conicality from finitely many tangent vectors of \(X\). In mixed characteristic, if the Dolbeault image has complex dimension \(d\), then \(d\) generic scalar measurements always fill \(\mathbb C^d\), even at a hypothetical bad prime. I’m checking that one more measurement detects every failure.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 14:58 EST ──
+
+I’ll check the precise statements for positive real scaling, including what holds near zero and what holds for the full image.
+
+
+── ASSISTANT   ·   2026-11-23 14:59 EST ──
+
+For the full Berkovich image, positive real conicality is proved in equal characteristic. In mixed characteristic it is equivalent to equality with the complex Dolbeault Hitchin image. We have that equality for curves, for rank two, and for all sufficiently large primes for fixed \(X,r\). At a possible exceptional prime, the germ at zero is still conical. The unrestricted mixed-characteristic case remains open in the repo.
+
+
+── ASSISTANT   ·   2026-11-23 15:00 EST ──
+
+For the full Berkovich \(\mathrm{SL}_r\) Hitchin image \(J_K\), **real conicality is proved in equal characteristic. In mixed characteristic it is proved for curves, for rank two, and for all sufficiently large primes for each fixed \(X,r\).** The general case at a prescribed mixed-characteristic prime remains unresolved in the repo. Here the dilation is \(D_s(b)_j=s^j b_j\). It suffices to consider \(s>0\), since passing to the dual representation gives \(D_{-1}\), and the trivial representation gives the origin. [Mixed-characteristic comparison, Theorem B](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:65)
+
+In **equal characteristic**, the representation equations are defined over a trivially valued finite field. Multiplying the valuation by \(s>0\) scales every apartment coordinate, and hence every spectral one-form, by \(s\). Adjoining a Gauss variable with the original uniformizer value realizes the result over an isometric copy of the prescribed \(K\). Thus \(D_sJ_K=J_K\) for every \(s>0\). [Valuation argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/classical_phase_tangents_in_equal_characteristic.tex:16)
+
+In **mixed characteristic**, we proved the exact equivalence
+\[
+J_K\text{ is real conical}\quad\Longleftrightarrow\quad J_K=B_{\mathrm{Dol}},
+\]
+where \(B_{\mathrm{Dol}}\) is the complex Dolbeault Hitchin image. The reason is that \(D_{1/T}J_K\) converges to \(B_{\mathrm{Dol}}\) as \(T\to\infty\). If \(J_K\) is real conical, every set in that limit is \(J_K\). Conversely, \(B_{\mathrm{Dol}}\) is weighted complex conical by scaling the Higgs field. So in mixed characteristic, proving real conicality would also prove complex conicality. [Asymptotic comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:29)
+
+**There is a local test, but the origin alone cannot detect failure.** At every mixed-characteristic prime, \(J_K\) agrees on a neighborhood of zero with a positive weighted cone. The decisive test is at nonzero **classical values**, meaning values realized over finite extensions of \(K\). Writing \(E_b=(j b_j)_j\), we proved that real conicality is equivalent to \(E_b\in T_bJ_K\) at every such \(b\), where \(T_b\) is the real contingent tangent cone. Equivalently, it suffices that each such \(b\) admit even **one** smaller attained scale \(D_s b\), with \(0<s<1\) allowed to depend on \(b\). If conicality fails, some classical ray meets the image in only finitely many positive scales. [Germ at zero](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/small_scale_mixed_characteristic_hitchin_image.tex:40) · [Outward tangent criterion](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/classical_endpoints_of_exceptional_hitchin_rays.tex:22) · [Inward scaling and finite rays](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/finite_radial_fibres_and_inward_hitchin_scaling.tex:105)
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 15:00 EST ──
+
+I’ll check whether the characteristic-two family from the plane-curve calculation gives a counterexample on a smooth projective variety. The remaining issue is whether the group can be realized geometrically while keeping its one-dimensional family of characters.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 15:08 EST ──
+
+The abstract group does have a one-dimensional characteristic-two character variety. We also found a rigid complex representation that rules out the group itself as a smooth projective fundamental group. An extra relation preserves the modular curve and removes that obstruction. I’ll check what geometric realizations this still permits.
+
+
+── USER  4   ·   2026-11-23 15:12 EST ──
+
+Alright, now let K be perfectoid. it seems natural to try to compare the Hitchin image of M_B(X,r)_K^{an} to that of M_B(X,r)_{K^\flat}^{an}, where K^\flat is the tilt. In rank 1 is such a comparison plausible?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 15:12 EST ──
+
+I’ll check the rank-one formula against the valuation on the tilt, both for the full Berkovich image and for characters defined over the coefficient field itself.
+
+
+── ASSISTANT   ·   2026-11-23 15:13 EST ──
+
+Yes. For \(\mathrm{GL}_1\), the full Berkovich Hitchin images over \(K\) and \(K^\flat\) are canonically equal. Both are **all of \(H^0(X,\Omega_X^1)\)**. With the repo’s \(\mathrm{SL}_1\) convention, both images are simply \(\{0\}\).
+
+The \(\mathrm{GL}_1\) calculation works over any complete non-archimedean field \(F\). A Berkovich character \(\chi\), valued in its completed residue field, determines the additive character
+\[
+\ell_\chi(\gamma)=-\log|\chi(\gamma)|\in\mathbb R.
+\]
+The rank-one building is a line, and \(\gamma\) acts on it by translation through \(\ell_\chi(\gamma)\). Thus the Hitchin one-form is the unique holomorphic form \(\omega_\chi\) satisfying
+\[
+\operatorname{Re}\int_\gamma\omega_\chi=\ell_\chi(\gamma)
+\qquad\text{for every }\gamma\in H_1(X,\mathbb Z),
+\]
+using the apartment coordinate with that translation sign. This is the real Hodge isomorphism \(H^0(X,\Omega_X^1)\simeq H^1(X,\mathbb R)\). Every real period character occurs: choose a basis of \(H_1(X,\mathbb Z)/\mathrm{tors}\) and take the Gauss point of the character torus with those prescribed coordinate valuations. [Rank-one periods and Gauss realizations in the repo](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelian_probes_hitchin_image.tex:349)
+
+Tilting gives a **pointwise** comparison as well. For a \(K^\flat\)-valued character \(\chi^\flat\), multiplicativity of \(\sharp\) makes \(\gamma\mapsto\chi^\flat(\gamma)^\sharp\) a \(K\)-valued character. Since \(|a^\sharp|_K=|a|_{K^\flat}\), the two characters give exactly the same one-form. Even restricting to field-valued characters, the images on both sides consist precisely of the forms whose real periods lie in the common value group \(v(K^\times)=v((K^\flat)^\times)\). Passing to Berkovich points allows arbitrary real periods. [Scholze, *Perfectoid Spaces*, Lemma 3.4]​​(https://www.math.uni-bonn.de/people/scholze/PerfectoidSpaces.pdf)
+
+
+── USER  5   ·   2026-11-23 15:17 EST ──
+
+I wonder if \sharp induces a map from the character variety over K^\flat to that over K. At least on the locus where abelianization makes sense, it seems to...
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 15:17 EST ──
+
+I’ll check how far the pointwise \(\sharp\) construction extends on the Berkovich torus, and what changes when the abelianization data have to be glued back into a higher-rank representation.
+
+
+── ASSISTANT   ·   2026-11-23 15:19 EST ──
+
+Yes. **In rank one, \(\sharp\) gives a canonical continuous map on the underlying Berkovich character spaces**, and it commutes with the Hitchin map.
+
+For a split character torus \(T\), the construction is the level-zero projection
+\[
+ |T_{K^\flat}^{\mathrm{an}}|
+ \;\simeq\;
+ \varprojlim_{[p]} |T_K^{\mathrm{an}}|
+ \;\xrightarrow{\ \mathrm{pr}_0\ }\;
+ |T_K^{\mathrm{an}}|.
+\]
+On a \(K^\flat\)-valued character it sends \(\chi\) to \(\gamma\mapsto\chi(\gamma)^\sharp\). The tower description extends this formula to every Berkovich point. It is functorial for monomial maps and preserves the valuation of every character, so the real periods defining the Hitchin one-form agree. This also handles torsion in \(H_1(X,\mathbb Z)\): prime-to-\(p\) roots of unity are transported by \(\sharp\), and the image is trivial on \(p\)-primary torsion. In mixed characteristic the comparison is a map of topological spaces. [Scholze, *Perfectoid Spaces*, Theorem 8.5](https://www.math.uni-bonn.de/people/scholze/PerfectoidSpaces.pdf#page=46) · [Berkovich torus construction in the repo](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/tilting_the_quotient_by_initial_torus_centers.tex:48)
+
+**On an abelianization chart, your proposed map has the natural formula**
+\[
+ \rho\longmapsto
+ \operatorname{NA}_{K}\!\left(
+    \operatorname{Ab}_{K^\flat}(\rho)^\sharp
+ \right).
+\]
+For direct sums of characters this works unconditionally: apply the torus map to the ordered eigencharacters and descend by the symmetric group. For a spectral line on a cover, \(\sharp\) also respects its multiplicative norm and period conditions. The extra issues are whether it preserves the prescribed descent signs and whether the formula agrees across charts. The latter matters because the nonabelianization matrices contain **sums** of detour transports. The repo’s spectral correspondence is proved for discretely valued local fields, so its use over perfectoid fields is an additional hypothesis here. [Spectral-line conditions](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:84) · [Detour formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:251)
+
+There is a sharp limit to the proposal **even on a smooth étale spectral cover**. In the repo’s dyadic example, \(\pi_1X=\mathbb Z^2\rtimes C_2\), with the involution acting by inversion. Over \(K^\flat\) of characteristic two, a translation can act by \(\operatorname{diag}(t,t^{-1})\), with \(0<|t|<1\), and the involution by the matrix swapping the two eigenlines. This gives an \(\mathrm{SL}_2\)-character with nonzero Hitchin value. Over mixed-characteristic \(K\), every involution in \(\mathrm{SL}_2\) is scalar, so the inversion relation forces the translations to have order at most two. The entire Hitchin image is zero. Thus **no Hitchin-preserving map exists on that \(\mathrm{SL}_2\) locus**, although the representation splits into lines on an étale double cover. In \(\mathrm{GL}_2\) the same swap still works after applying \(\sharp\) to \(t\). Its determinant changes from \(1\) to \(-1\), which pinpoints exactly what goes wrong with determinant-one descent. [Construction and spectral cover](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/equal_characteristic_two_hitchin_counterexample.tex:32)
+
+
+── USER  6   ·   2026-11-23 15:25 EST ──
+
+Hmm, what if we build in the phase somehow?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 15:25 EST ──
+
+I’ll check what happens if the phase is part of the spectral-network data, and whether allowing the output Hitchin value to rotate changes the dyadic obstruction.
+
+
+── ASSISTANT   ·   2026-11-23 15:27 EST ──
+
+Yes. On a smooth, simply ramified spectral curve, I’d build in **a network phase and, in residue characteristic two, a sign correction**. The phase \(\theta\) selects the abelianization chart. The sign correction can be constructed explicitly from the spectral polynomial.
+
+Let \(\pi:Y\to C\) be the spectral curve \(P(\lambda)=0\), with ramification divisor \(R\). Choose a theta characteristic \(S\) on \(C\), so \(S^2\simeq K_C\). On \(Y\setminus R\), take the local square roots
+\[
+\sqrt{P'(\lambda)}\ \in\ \pi^*S^{\,r-1}.
+\]
+Their monodromy defines a sign character \(\tau\). It has exactly the two properties needed for determinant-one descent:
+
+- Around a simple ramification point, \(P'(\lambda)\) has a simple zero, so \(\tau\) has holonomy \(-1\).
+- Its norm downstairs is the sign of the sheet permutation. Indeed, on ordered sheets,
+  \[
+  \prod_i P'(\lambda_i)
+  =(-1)^{\binom r2}\left(\prod_{i<j}(\lambda_i-\lambda_j)\right)^2.
+  \]
+  The product of the chosen square roots therefore picks up the same sign as the Vandermonde when the sheets are permuted.
+
+Now suppose \(K\) has mixed characteristic \((0,2)\). If \(L^\flat\) is a determinant-one spectral line over \(K^\flat\), the rule
+\[
+                         L^\flat\longmapsto \tau\otimes(L^\flat)^\sharp
+\]
+**preserves the spectral periods and gives the correct mixed-characteristic signs**. The twist has valuation zero, restores the branch holonomy \(-1\), and cancels the permutation sign in the determinant. At odd \(p\), \(\sharp\) already preserves \(-1\), so the untwisted rule suffices. [Determinant formula in the repo](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:615)
+
+This gives a precise candidate on **phase-marked** characters:
+\[
+(\rho,\theta,S)\longmapsto
+\operatorname{NA}_{K,\theta}\!\left(
+  \tau\otimes\bigl(\operatorname{Ab}_{K^\flat,\theta}(\rho)\bigr)^\sharp
+\right)
+\qquad (p=2).
+\]
+The assertion on spectral lines follows from the calculation above. Promoting it to a map on character spaces requires abelianization and reconstruction over the two perfectoid fields. The repo proves its correspondence for discrete local fields. Keeping \(\theta\) as part of the input lets us formulate the comparison without assuming independence of the chart. Forgetting \(\theta\) would require a further wall-crossing identity, since chart changes can involve factors \(1+x\) and generally \((1+x)^\sharp\ne1+x^\sharp\). [Field hypotheses](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:72) · [Wall-crossing formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:228)
+
+If by phase you mean allowing the **output Hitchin value to rotate** by \(D_{e^{i\theta}}\), the dyadic étale example still rules out a global comparison: the tilted value is nonzero at every rotation, while the entire untilted \(\mathrm{SL}_2\) image is zero. The simply ramified curve is where the additional sign data give a positive construction. [Dyadic example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/equal_characteristic_two_hitchin_counterexample.tex:32)
+
+
+── USER  7   ·   2026-11-23 15:30 EST ──
+
+OK, does the candidate on phase-marked characters extend to the whole character variety?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 15:30 EST ──
+
+I’ll distinguish the obstruction for general \(X\) from the extension question on a fixed curve, where the candidate is defined using a smooth, simply ramified spectral cover.
+
+
+── ASSISTANT   ·   2026-11-23 15:33 EST ──
+
+**No, in general. Even with the phase \(\theta\) held fixed, the proposed \(\sharp\) rule need not extend continuously to the whole Berkovich character variety.** This already happens in rank two on a compact Riemann surface, with \(K=\mathbb C_p\) and \(p\) odd, so the dyadic sign issue is unnecessary.
+
+The obstruction is that **the spectral differential can cross a wall while \(\theta\) stays fixed**. In the closed-curve construction in the repo, the spectral cover stays smooth and simply ramified. A saddle connection aligns with the chosen phase, and the two limiting abelianization coordinates differ by a transformation of the form
+\[
+J(x,y)=(x,yR(x)),
+\]
+with \(R\) a nonconstant rational function. The repo proves a nonextension theorem for tensor powers. Its wall and finite-fibre lemmas give the following argument for \(\sharp\). [Fixed-phase wall construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:48) · [Horn–Möller wall-crossing formula](https://arxiv.org/abs/2508.07727)
+
+Take \(\epsilon=(1,\zeta_p,\zeta_{p^2},\ldots)\in\mathbb C_p^\flat\). It has infinite order and \(\epsilon^\sharp=1\). Thus a spectral-torus translation \(\tau\) that multiplies \(x\) by a nontrivial power \(\zeta\) of \(\epsilon\) is invisible after sharpening. If the two chamber prescriptions had a common continuous extension, the output at the wall would be invariant under both \(\tau\) and \(J\tau J^{-1}\). Their commutator fixes \(x\) and multiplies \(y\), up to inversion, by
+\[
+r(x)=\frac{R(\zeta x)}{R(x)}.
+\]
+This is nonconstant because \(\zeta\) has infinite order. [Two-sided limits of the path lifts](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:278)
+
+The decisive point is that this discrepancy **survives reconstruction of the character**. At the wall point used in the repo, \(x\) is transcendental over \(\mathbb C_p^\flat\) and \(y\) can be fixed to a scalar. Then \(r(x)^\sharp\) is a nontorsion principal unit. Indeed, if it were torsion, all its compatible \(p\)-power roots would belong to \(\mathbb C_p\), forcing \(r(x)\) to belong to \(\mathbb C_p^\flat\). Iterating the commutator \(p^n\) times now gives infinitely many distinct untilted spectral points: their \(y\)-coordinates approach the original scalar with strictly increasing valuations of the difference. Continuity would send all of them to the same reconstructed character. But the repo proves that the limiting reconstruction map has **finite fibres** at sufficiently large spectral width. This is the contradiction. It uses forward path lifts on the regular fibres and does not require a perfectoid abelianization theorem for arbitrary characters. [Finite-fibre lemma](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:348)
+
+So the candidate is **chamberwise**. Keeping \(\theta\) records the direction of the network, but at a critical differential the same \((\rho,\theta)\) can be approached from both sides. Keeping those two lateral markings distinct avoids the contradiction and gives a different domain. The obstruction concerns this particular sharpening rule; it leaves open other comparisons that use different wall corrections.
+
+
+── USER  8   ·   2026-11-23 16:04 EST ──
+
+What if we consider the space of pairs (\rho, \mu), where \rho is a character and \mu is a phase for which the corresonding spectral curve has no saddle connections?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 16:04 EST ──
+
+I’ll check whether removing the critical phases gives continuity as both \(\rho\) and \(\mu\) vary, and what hypotheses the spectral cover still needs.
+
+
+── ASSISTANT   ·   2026-11-23 16:07 EST ──
+
+In rank two on a curve, **marking a saddle-free phase removes the wall-crossing obstruction**. The spectral construction is continuous as both the character and the phase vary wherever the character admits unique spectral abelianization. Extending it to *every* saddle-free Berkovich pair still requires a fibre theorem over \(K^\flat\).
+
+More precisely, take a smooth spectral double cover \(Y_q=\{\lambda^2=q\}\) and a saddle-free phase \(\mu\) with \(\operatorname{Re}\mu>0\), the convergence range for the repo’s convention \(v(\operatorname{Hol}_L)=\operatorname{Re}\int\lambda\). Write \(N_{F,\mu}\) for nonabelianization. Given a signed spectral line \(L\), the proposed rule is
+\[
+ \bigl(N_{K^\flat,\mu}(L),\mu\bigr)
+ \longmapsto
+ \bigl(N_{K,\mu}(\mathrm{sh}_{\mathrm{sgn}}L),\mu\bigr).
+\]
+Here \(\mathrm{sh}_{\mathrm{sgn}}\) is toric sharp with the chosen branch-sign correction in residue characteristic two. The rule preserves \(q\), since sharp preserves all spectral holonomy valuations.
+
+**Continuity on spectral data holds in the subspace topology.** At any saddle-free \((q,\mu)\), fix a test loop and a detour-length cutoff \(M\). The finitely many crossings up to that cutoff persist, in the same order, under small changes of both \(q\) and \(\mu\). They give the same Laurent polynomial in the marked spectral holonomies. The omitted terms have valuation at least \(M\operatorname{Re}\mu-C\), uniformly nearby. Thus the traces vary continuously even if excluded directions accumulate at \(\mu\). There is no need for an open interval of saddle-free phases. [Finite-mass stability in the repo](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:248) · [Horn–Möller, §6.1](https://arxiv.org/html/2508.07727v1#S6.SS1)
+
+For the **space of character pairs** you propose, the remaining question is precise. Does every \((\rho,\mu)\) have a spectral lift \(L\), and if it has two lifts, do they give the same sharpened character? These two assertions suffice. Locally the possible lifts lie in a compact Berkovich polyannulus because their valuations are prescribed by the periods of \(q\). Consequently, once the output is independent of the lift, continuity descends to character pairs. The repo proves uniqueness for actual local systems over finite extensions of \(\mathbb Q_p\) with the prescribed period condition. The corresponding assertion for arbitrary \(K^\flat\)-Berkovich characters remains open in this argument. [Simply ramified fibre theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172)
+
+
+── USER  9   ·   2026-11-23 16:33 EST ──
+
+Great, try to resolve this question.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 16:34 EST ──
+
+I’ll try to prove that every saddle-free character has a spectral lift and that sharpening is independent of the lift. I’ll start with the rank-two curve case and check which arguments survive in characteristic \(p\).
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 16:38 EST ──
+
+I found a way to recover a spectral line from its downstairs character. Along a complete phase trajectory, the two sheets are distinguished by exponential contraction in opposite directions. I’m writing up that argument and checking how to obtain existence over \(K^\flat\) from the repo’s local-field theorem.
+
+
+── ASSISTANT   ·   2026-11-23 16:44 EST ──
+
+**Yes for \(\mathrm{SL}_2\) on a compact curve of genus at least two.** Suppose \(q=h(\rho)\) has simple zeros, \(\mu\) is saddle-free for \(q\), and \(\operatorname{Re}\mu>0\). Using the repo’s mixed-characteristic local-field fibre theorem, I get a **unique Berkovich spectral lift** of every such pair \((\rho,\mu)\). The lift varies continuously in both variables. Consequently, spectral sharpening gives a continuous surjection from the saddle-free pairs over \(K^\flat\) to those over \(K\), preserving both \(q\) and \(\mu\). In residue characteristic two, the construction uses a choice of theta characteristic on the curve. [Proof (PDF)](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/saddle_free_phase_pairs_over_perfectoid_fields.pdf) · [TeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex)
+
+**Uniqueness comes from following the phase flow.** Along a complete regular \(\mu\)-trajectory, a vector on one sheet contracts as \(e^{-s\operatorname{Re}\mu}\), while a vector on the other sheet expands at the reciprocal rate. Forward and backward contraction therefore recover the two labelled lines from the downstairs system. They also recover the holonomy. Subdivide a transverse loop so each piece crosses at most one detour of mass \(\le M\), then project downstairs transport onto the continuing sheet. Every nonordinary contribution returning to that sheet must switch sheets twice, so it uses a detour of mass \(>M\). The ultrametric inequality keeps the error uniformly small regardless of the number of pieces. Taking \(M\to\infty\) recovers each spectral holonomy. [Uniqueness proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:112)
+
+**Existence in characteristic \(p\)** is where the local-field hypothesis needed work. For a representation over \(k((t))\), sufficiently ramified mixed-characteristic fields reproduce any prescribed finite truncation of its valuation ring. A finite ball in the Bruhat–Tits tree contains the harmonic image of a collared fundamental polygon. Transferring that ball and its side pairings preserves the harmonic differential *exactly*. The repo’s theorem supplies spectral lines for the transferred representations, and taking limits of their unit holonomies gives a line in characteristic \(p\). Density of classical characters and compactness of the spectral parameters then give existence at every Berkovich point, including those with incommensurable real periods. [Equal-characteristic argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:163) · [Local-field theorem used](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172)
+
+The marked phase matters throughout. It supplies the trajectories that recover the lines, and continuity holds in the subspace topology even when excluded saddle directions accumulate at \(\mu\).
+
+
+── USER  10   ·   2026-11-23 17:05 EST ──
+
+Can we get this map to extend to spectral covers that are singular?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:05 EST ──
+
+I’ll test extension at a node first, where two branch points collide, and check whether the answer depends on keeping gluing data on the singular cover.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:10 EST ──
+
+I found a candidate obstruction at a single node. The two smoothings give the same limiting tilted character, but their sharpened gluing coordinates differ. I’m checking that the downstairs character still detects this difference after the branch points collide.
+
+
+── ASSISTANT   ·   2026-11-23 17:13 EST ──
+
+**No in general. A single ordinary node can obstruct continuous extension, even when the limiting phase is saddle-free.** For \(K=\mathbf C_3\) and a fixed curve of genus at least four, I get a Berkovich pair \((\rho_0,\mu_0)\) with irreducible, one-nodal spectral curve. Two families of smooth saddle-free pairs converge to \((\rho_0,\mu_0)\), while their sharpened characters have distinct limits. [Proof (PDF)](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/sharpening_at_a_nodal_spectral_curve.pdf) · [TeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/sharpening_at_a_nodal_spectral_curve.tex)
+
+The obstruction comes from a saddle joining two simple zeros. As the zeros collide, the saddle shrinks to length zero, so the limiting differential can have **no positive-length saddle connection** in the marked direction. Before the collision, the two sides of the saddle wall describe the same limiting character by a coordinate change \(y\mapsto y(1-x)\), up to orientation. Here \(x\) is the signed holonomy of the vanishing cycle and \(y\) is the holonomy of a cycle crossing the neck once. [Horn–Möller, §6](https://arxiv.org/html/2508.07727v1#S6)
+
+Choose the limiting \(x\) to be a Gauss unit and fix \(y=c\) on one side. After sharpening, the two predictions for \(y\), in the same coordinates, are
+\[
+c^\sharp
+\qquad\text{and}\qquad
+c^\sharp\frac{1-x^\sharp}{(1-x)^\sharp}.
+\]
+The ratio differs from \(1\) by exactly \(|3|\) in absolute value. Crucially, the **downstairs character still detects \(y\)** at the node. On one of the four outgoing trajectories there is a single detour through the colliding pair. Projecting transport to the opposite sheet there and following an exterior return path recovers the holonomy across the neck. Thus the discrepancy survives after forgetting the spectral coordinates. [Detection lemma](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/sharpening_at_a_nodal_spectral_curve.tex:194)
+
+This gives a specific nonclassical boundary point where the marked phase alone is insufficient. Any refinement supporting a continuous extension there would have to distinguish the two approaches to the vanishing saddle.
+
+
+── USER  11   ·   2026-11-23 17:15 EST ──
+
+Do you think this can be resolved in some way?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:15 EST ──
+
+I’ll check whether recording which side of the vanishing saddle we approach gives a continuous map at the node, and whether the target needs the same extra data.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:18 EST ──
+
+For an isolated node, the side determines how to recover the limiting spectral line from the downstairs character. This means the source can record just one extra sign; it needn’t carry a separately chosen line or gluing scalar. I’m writing down why that sign suffices for any approach from the same side.
+
+
+── ASSISTANT   ·   2026-11-23 17:20 EST ──
+
+Yes. **For an ordinary node, one extra sign suffices.** The resolved source remembers which side of the vanishing saddle the character approached from. The target can remain the ordinary phase-marked character variety. [Proof (PDF)](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/resolving_sharpening_at_an_isolated_node.pdf) · [TeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex)
+
+Orient the vanishing cycle \(\alpha\) and write \(Z_\alpha(q)=\int_\alpha\lambda_q\). On the smooth saddle-free locus, the pair \((\rho,\mu)\) already determines the sign
+\[
+s=\operatorname{sign}\operatorname{Im}\!\left(\bar\mu\,Z_\alpha(h(\rho))\right).
+\]
+Take the closure of the graph of this sign. Over an approachable nodal pair this gives one or two boundary points, according to which sides occur. **Sharpening extends uniquely and continuously to this space.** In the earlier \(\mathbf C_3\) counterexample both signs occur, and their extended values differ. Merely recording the limiting argument of \(Z_\alpha\) would miss the distinction, since both families approach the same aligned direction. [One-node theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex:54)
+
+The reason the sign suffices is that, once the side is fixed, the limiting downstairs character recovers the entire spectral parameter. Transport away from the node recovers the holonomies of cycles that stay outside the neck. On the chosen side, one outgoing ray carries a single detour. Following that detour and returning through the exterior recovers a cycle crossing the neck once. Together these generate the spectral homology, so there is no further gluing parameter to choose. [Reconstruction argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex:166)
+
+The same proof gives **one sign per node** for several distinct ordinary nodes, provided the spectral normalization is connected, at least one simple branch point remains, and the limiting phase has no positive-length saddle connection. For more general singularities, closing the graph of the original comparison still gives a canonical topological resolution over the approachable locus. An explicit finite description of its boundary data beyond these nodal strata remains open here. [Several-node result](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex:245)
+
+
+── USER  12   ·   2026-11-23 17:38 EST ──
+
+Do you think you can relate the full character variety over K^\flat to that over K this way?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:38 EST ──
+
+I’ll check which characters are actually reached by the resolved comparison, and whether the remaining fibres admit a compatible construction. The zero-Hitchin fibre is a useful test because it contains open sets of bounded characters.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:44 EST ──
+
+A finite-image example gives a stronger obstruction than the nodal one. Even without continuity, a global rule that agrees with sharpening on split characters can give incompatible answers after pullback to finite étale covers. There’s also a positive result for finite monodromy of order prime to \(p\).
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:45 EST ──
+
+The obstruction gives an exact criterion on finite-image characters. A character admits an untilt compatible with the split rule on finite covers precisely when its semisimple monodromy group has order prime to \(p\). I’ll write up the proof alongside the weaker correspondence that covers both full spaces, and use the PDF skill to check the compiled note.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 17:48 EST ──
+
+There’s a positive answer if we let the scale vary. For a closed curve in rank two, inverse Frobenius followed by \(\sharp\) gives approximate generator matrices, and the surface relation can be corrected exactly. The resulting mixed-characteristic characters recover the tilted character from trace evaluations, including when its spectral cover is singular.
+
+
+── ASSISTANT   ·   2026-11-23 17:53 EST ──
+
+For a closed complex curve \(C\) of genus at least two, **the full tilted \(\mathrm{SL}_2\) character variety can be recovered from mixed-characteristic characters at shrinking scales**. This works over every Hitchin fibre, including singular spectral covers and \(q=0\). A single continuous sharpening map at the original scale is obstructed.
+
+Here is the precise comparison. Let \(x\) be any Berkovich character over \(K^\flat\), with \(h_{K^\flat}(x)=q\). Put \(P_n(a)=(a^{1/p^n})^\sharp\). There are actual characters \(y_n\) over \(K\), for all sufficiently large \(n\), satisfying
+\[
+h_K(y_n)=p^{-2n}q,\qquad
+\lim_{n\to\infty}p^n v\!\left(f_n(y_n)\right)=v\!\left(f(x)\right)
+\]
+for every polynomial \(f\) in word traces, where \(f_n\) applies \(P_n\) to its coefficients. Whenever \(f(x)\ne0\), the rescaled valuations are **eventually equal**. These tests determine the entire Berkovich point \(x\). Conversely, every sequence in the mixed fibres over \(p^{-2n}q\) has, along any fixed nonprincipal ultrafilter, a unique tilted limit over \(q\) in this sense.
+
+The construction starts by applying \(P_n\) to generator matrices. Its additive error vanishes modulo \(p\) on integral inputs, which gives enough precision to correct the surface relation by Hensel lifting. The finite polygon test for the harmonic map then gives the exact factor \(p^{-2n}\). On the smooth saddle-free locus, the approximants can be taken to be precisely the phase-marked sharpenings after inverse Frobenius. At singular spectra the finite-level lifts involve choices. [Scholze, Lemma 3.4](https://arxiv.org/html/1111.4914v1)
+
+**At fixed scale, there is also an algebraic obstruction.** Over \(K=\mathbf C_p\), a finite-image semisimple character admits an untilt agreeing with rank-one sharpening on every finite étale cover where it splits **if and only if its monodromy has order prime to \(p\)**. In particular the defining character of a quotient \(\pi_1(C)\twoheadrightarrow\mathrm{SL}_2(\mathbf F_p)\) has no such untilt. This obstruction already lies over \(q=0\) and requires no continuity assumption. The nodal example separately obstructs continuous extension of the phase-marked rule on a fixed curve. [Nodal example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/sharpening_at_a_nodal_spectral_curve.tex:21)
+
+For the original question about **arbitrary smooth projective \(X\)**, even the shrinking-scale comparison can fail. Take a projective surface with \(\pi_1(X)=A_5\) and \(K=\mathbf C_2\). The tilt has the defining character of \(A_5\simeq\mathrm{SL}_2(\mathbf F_4)\), while every two-dimensional characteristic-zero representation of \(A_5\) is trivial. A single order-three element distinguishes them at every scale, even though both Hitchin images are \(\{0\}\). [Godeaux–Serre construction, Lemma 6](https://msp.org/gt/2015/19-1/gt-v19-n1-p06-s.pdf)
+
+[TeX proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_sharpening_of_surface_characters.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/asymptotic_sharpening_of_surface_characters.pdf" purpose="output"}
+
+
+── USER  13   ·   2026-11-23 18:43 EST ──
+
+Sorry, what I mean is, we have a map from the set of pairs (\rho, u), where \rho is a K^\flat local system with smooth spectral cover and u is a phase with no saddle connections, to M_B(X, r)_K^{an}. Can we extend this to the full K^\flat character variety after adding some auxiliary extra data, in addition to u?
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 18:43 EST ──
+
+I’ll focus on extension at the original scale. The question is whether extra data can specify a value over every character, including characters that cannot be approached from the smooth saddle-free locus.
+
+
+── ASSISTANT UPDATE   ·   2026-11-23 18:48 EST ──
+
+There’s an open neighbourhood of the trivial character on which the Hitchin differential is identically zero. This rules out covering the whole space by marking smoothings of each given character. A different construction does cover it at fixed scale if, on that missing part, the mark is allowed to specify a smoothing of the spectral value with a different limiting character.
+
+
+── ASSISTANT   ·   2026-11-23 18:51 EST ──
+
+If the extra data should belong to **the given local system \(\rho\)**, I know how to extend the map on additional singular strata, but I don’t know a geometric marking that works for every \(\rho\). There is a full **topological** extension at the original scale, and its construction pinpoints what is missing. I’m working in the closed-curve, \(\mathrm{SL}_2\) setting where we have the saddle-free comparison.
+
+Let \(U\) be the original domain of smooth saddle-free pairs. For any \((\rho,u)\in\overline U\), one can mark **an approach to \((\rho,u)\) through \(U\)**. Precisely, take an ultrafilter of smooth tilted pairs converging to \((\rho,u)\). Their sharpenings have a unique limit along that ultrafilter because the mixed Hitchin map is proper. The limit has exactly \(h_{K^\flat}(\rho)\). At an approachable ordinary node, this large mark can be replaced by one bit: the side from which the vanishing period approaches the phase wall. [Nodal extension](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex:49)
+
+**Smoothings of \(\rho\) cannot cover the full variety.** The trivial character has an open neighbourhood on which \(h=0\). Indeed, require \(\lvert\operatorname{tr}_w-2\rvert<1\) for the generators and their pairwise products. These elements are elliptic in the tree, and the generators have a common fixed point. No choice of phase or smoothing direction makes a character in this neighbourhood a limit of smooth spectral characters.
+
+One can still obtain a proper decorated space over **every** \((\rho,u)\). On the missing locus, allow the mark to be a smooth tilted degeneration with the same limiting **differential and phase**. Such marks always exist on a curve. The resulting map is continuous and agrees with the original sharpening on \(U\). Its limitation is precise: on this extra part, the possible outputs depend on \(\rho\) only through \(h(\rho)\). [Construction and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/markings_for_fixed_scale_sharpening.tex:25)
+
+A more geometric answer works for **monomial local systems**, including irreducible dihedral examples with singular spectral cover. Mark a parallel unordered pair of lines. In an adapted frame every nonzero entry of a matrix product is a single product, so applying \(\sharp\) to the nonzero entries gives an actual mixed local system. Its apartment action, and hence its Hitchin differential, is unchanged. At \(p=2\) one also marks a square root of the permutation-sign character to correct the determinant. This construction retains the monodromy of \(\rho\). Finding comparable data for arbitrary \(\rho\), compatible with the spectral limits where they meet, is the remaining question. [Monomial and integral constructions](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/markings_for_fixed_scale_sharpening.tex:109)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/markings_for_fixed_scale_sharpening.pdf" purpose="output"}
+
+
+── USER  14   ·   2026-11-24 14:37 EST ──
+
+Suppose \rho is a K^\flat local system with smooth spectral curve. Given a saddle-free phase, one can abelianize, and then apply \sharp to get a rank 1 K-local system on the spectral curve, which one can then non-abelianize. Does the output depend on the phase?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 14:37 EST ──
+
+I’ll check how the spectral coordinates change across a saddle direction and whether sharpening commutes with that change after passing back to the character variety.
+
+
+── ASSISTANT   ·   2026-11-24 14:39 EST ──
+
+**Yes. Two saddle-free phases can give different \(K\)-local systems for the same \(\rho\), even when its spectral curve is smooth.** Both outputs have the same Hitchin differential \(h(\rho)\). The dependence occurs already for \(\mathrm{SL}_2\) with \(K=\mathbf C_3\).
+
+The reason is visible at a direction with one saddle connection. In suitable signed spectral coordinates, the change across that direction fixes the saddle holonomy \(a\) and sends a transverse holonomy \(b\) to \(b(1-a)\), up to reversing the crossing. Changing coordinates and then sharpening gives \(b^\sharp(1-a)^\sharp\). Sharpening first and changing coordinates over \(K\) gives \(b^\sharp(1-a^\sharp)\). These can differ because \(\sharp\) is multiplicative and need not preserve \(1-a\). [Horn–Möller, Theorem 6.3](https://arxiv.org/html/2508.07727v1#S6.SS2)
+
+The repo’s wall calculation shows that this discrepancy survives nonabelianization. On a fixed smooth spectral fibre, it gives two families approaching the wall whose tilted characters converge to the same point and whose sharpened characters have distinct limits. If the output were phase-independent on that fibre, one could compute both families using a single fixed saddle-free phase. Sharpening at that fixed phase is continuous, so their limits would agree. This proves that some **single** \(\rho\) has different outputs at two actual saddle-free phases. By joint continuity and density of classical points, \(\rho\) can be taken to be a \(\mathbf C_3^\flat\)-valued local system. [Wall calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/sharpening_at_a_nodal_spectral_curve.tex:260) · [Continuity of the phase-marked map](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:313)
+
+
+── USER  15   ·   2026-11-24 14:42 EST ──
+
+Suppose now that K_1, K_2 are two untilts of the same positive characteristic perfectoid field. Are M_B(X, r)_{K_i}^{an} homeomorphic to one another for i=1,2?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 14:42 EST ──
+
+I’ll check whether a topological invariant can distinguish the two analytifications. Phase dependence obstructs one proposed map, but it leaves open the possibility of a different homeomorphism.
+
+
+── ASSISTANT   ·   2026-11-24 14:44 EST ──
+
+**No in general.** There are two mixed-characteristic untilts of the same valued field for which the rank-two \(\mathrm{SL}_2\) character variety has **three Berkovich points over one and two over the other**.
+
+Take \(X\) to be the classical Godeaux surface. It is a free \(\mathbf Z/5\)-quotient of the simply connected Fermat quintic surface, so \(\pi_1(X)=\mathbf Z/5\). In characteristic zero, a determinant-one character is determined by the trace of a generator. The three geometric possibilities are
+\[
+2,\qquad \zeta_5+\zeta_5^{-1}=\frac{-1+\sqrt5}{2},\qquad
+\zeta_5^2+\zeta_5^{-2}=\frac{-1-\sqrt5}{2}.
+\]
+Thus the topology is determined by whether the last two traces split over the coefficient field. [Classical Godeaux surface](https://arxiv.org/abs/1206.1830)
+
+Now set \(\pi_1=\sqrt5\), \(\pi_2=\sqrt{10}\), and let
+\[
+K_i=\widehat{\bigcup_{n\ge0}\mathbf Q_5\!\left(\pi_i^{1/5^n}\right)}
+\]
+using compatible roots. **Their tilts are isometric.** Indeed, modulo \(5\), the integer ring at level \(n\) in either tower is \(\mathbf F_5[T_n]/(T_n^{2\cdot5^n})\), with the same transition \(T_n\mapsto T_{n+1}^5\). The tilt construction therefore gives the same completed perfection of \(\mathbf F_5((t))\), with \(v(t)=1/2\) when \(v(5)=1\). [Scholze, Lemma 3.4](https://arxiv.org/html/1111.4914v1#S3)
+
+By construction \(\sqrt5\in K_1\). If \(\sqrt5\) belonged to \(K_2\), then \(\sqrt{10}/\sqrt5\) would give a square root of \(2\) in its residue field \(\mathbf F_5\), which is impossible. So over \(K_1\) all three traces give separate points. Over \(K_2\) the two roots of \(T^2+T-1\) give a single quadratic Berkovich point. All characters in this example have zero Hitchin differential.
+
+**For the closed-curve case we were discussing, this example leaves the homeomorphism question unresolved.** If both untilts are algebraically closed and mixed characteristic, there is a positive statement for every \(X,r\): after normalizing the valuations, both analytifications are homotopy equivalent to \(M_B(X,r)_{\mathbf C_p}^{\mathrm{an}}\) by the base-extension theorem of Hrushovski–Loeser. A homeomorphism would be stronger. [Hrushovski–Loeser, Theorem 13.2.3(1)](https://webusers.imj-prg.fr/~francois.loeser/HL1_current.pdf#page=159)
+
+
+── USER  16   ·   2026-11-24 14:46 EST ──
+
+What about in the algebraically closed setting?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 14:46 EST ──
+
+I’ll check what is known about the underlying Berkovich topology over algebraically closed untilts, especially whether the base-extension theorem can be strengthened from homotopy equivalence to homeomorphism.
+
+
+── ASSISTANT   ·   2026-11-24 14:50 EST ──
+
+For two **algebraically closed characteristic-zero untilts** \(K_1,K_2\), the character varieties have the same homotopy type. I don’t know whether their underlying Berkovich spaces are always homeomorphic, even for \(M_B(C,\mathrm{SL}_2)\) with \(C\) a smooth projective curve of genus \(g\ge 2\).
+
+Write \(V=M_B(X,r)\). Its \(\mathbf Q_p\)-model gives, after choosing embeddings of \(\mathbf C_p\) into the two untilts, a comparison
+\[
+V_{K_1}^{\mathrm{an}}\longrightarrow V_{\mathbf C_p}^{\mathrm{an}}
+\longleftarrow V_{K_2}^{\mathrm{an}}.
+\]
+Hrushovski–Loeser prove that both arrows are homotopy equivalences. More precisely, one can choose compatible deformation retractions for which the arrows restrict to homeomorphisms of skeleta. This part holds for any two algebraically closed complete extensions of \(\mathbf Q_p\), regardless of their tilts. [Hrushovski–Loeser, Theorem 13.2.3(1) in the preprint](https://webusers.imj-prg.fr/~francois.loeser/HL1_current.pdf#page=159)
+
+**The comparison map itself can identify distinct characters.** Take \(K_1=\mathbf C_p\) and an algebraically closed untilt \(K_2\) of \(\mathbf C_p^\flat\) properly containing \(\mathbf C_p\), as in Kedlaya–Temkin. Choose \(a\in K_2\setminus\mathbf C_p\) and \(0<|\epsilon|<\operatorname{dist}(a,\mathbf C_p)\). Then \(|a-c|=|a+\epsilon-c|\) for every \(c\in\mathbf C_p\). By factorization, \(a\) and \(a+\epsilon\) give the same seminorm on \(\mathbf C_p[T]\). This happens inside the surface character variety itself. A surjection \(\pi_1(C)\twoheadrightarrow\mathbf Z\) gives a family sending \(1\in\mathbf Z\) to \(\left(\begin{smallmatrix}0&-1\\1&t\end{smallmatrix}\right)\). Its trace recovers \(t\), so the two parameters give distinct \(K_2\)-characters with the same image in \(V_{\mathbf C_p}^{\mathrm{an}}\). [Kedlaya–Temkin, Theorem 1.3](https://arxiv.org/abs/1506.00742)
+
+**On that very trace line, an abstract homeomorphism does exist.** Here the common tilt \(F\) matters. Choose \(t\in F\) with \(\max_i|p|_{K_i}\le |t|<1\), using norms compatible with the tilt, and put \(t_i=t^{\sharp_i}\). Both truncated rings \(\mathcal O_{K_i}/(t_i)\) identify with \(\mathcal O_F/(t)\). Choosing matching digit representatives gives a bijection \(K_1\to K_2\) by matching \(t_i\)-adic expansions. It is an isometry because the first differing digit determines the distance. It therefore transports nested closed balls and induces a homeomorphism of Berkovich affine lines. The argument works because over an algebraically closed field the functions \(|T-a|\) generate the topology of the line. Extending it to the full character variety would require controlling seminorms of polynomials in several trace coordinates at once. That is the step I don’t know how to make. [Scholze, Lemma 3.4](https://people.mpim-bonn.mpg.de/scholze/PerfectoidSpaces.pdf#page=15) · [Baker–Rumely, Chapter 1](https://doi.org/10.1090/surv/159)
+
+
+── USER  17   ·   2026-11-24 14:54 EST ──
+
+Is there a homeomorphism over the Hitchin base?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 14:54 EST ──
+
+I’ll check how the Hitchin map behaves under extension of the coefficient field and whether its fibers give an obstruction to a homeomorphism over the base.
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 14:57 EST ──
+
+I found a counterexample with the repo’s normalization \(v(p)=1\). On an elliptic curve, one untilt has a one-point Hitchin fiber where the other has several points. The example depends on how the valuation scales are fixed, so I’ll make that distinction explicit.
+
+
+── ASSISTANT   ·   2026-11-24 14:57 EST ──
+
+**No in general, with the repo’s normalization \(v(p)=1\).** Two algebraically closed characteristic-zero untilts of the same perfectoid field can have a singleton Hitchin fiber over one and a nonsingleton fiber over the other. This happens for \(\mathrm{SL}_2\) on a complex elliptic curve. [Normalization in the manuscript](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:73)
+
+First consider rank one on an elliptic curve \(E\). After choosing generators of \(H_1(E,\mathbf Z)\), the character variety is \(\mathbf G_m^2\). In real-period coordinates on \(H^0(E,\Omega_E^1)\), its Hitchin map is
+\[
+x\longmapsto \bigl(v_x(T_1),v_x(T_2)\bigr).
+\]
+Thus we can compare the fibers over one fixed pair of real numbers.
+
+Take \(\alpha=\sqrt[3]{2}\) and an algebraically closed characteristic-\(p\) perfectoid field \(F\) with value group \(\Gamma=\mathbf Q+\alpha\mathbf Q\). For example, complete the algebraic closure of \(\mathbf F_p(s,t)\) for the monomial valuation with \(v(s)=1\) and \(v(t)=\alpha\). The primitive Witt-vector ideals \(([s]-p)\) and \(([t]-p)\) give algebraically closed untilts \(K_1,K_2\). In the valuation scale inherited from \(F\), the values of \(p\) are respectively \(1\) and \(\alpha\). After normalizing each by \(v_i(p)=1\), the value groups become
+\[
+\Gamma_1=\mathbf Q+\alpha\mathbf Q,\qquad
+\Gamma_2=\mathbf Q+\alpha^{-1}\mathbf Q.
+\]
+In particular, \(\alpha\in\Gamma_1\setminus\Gamma_2\), since \(1,\alpha,\alpha^2\) are linearly independent over \(\mathbf Q\). [Weinstein, Theorem 2.3.2](https://swc-math.github.io/aws/2017/2017WeinsteinNotes.pdf#page=18)
+
+Now take the Hitchin value \(w=(\alpha,\pi)\).
+
+- **Over \(K_2\), the fiber is a singleton.** No nonzero integral combination of \(\alpha\) and \(\pi\) belongs to \(\Gamma_2\). Consequently the terms of every Laurent polynomial have distinct valuations at weight \(w\). Its value is forced to be the minimum, so the Gauss point is the unique point of the fiber.
+- **Over \(K_1\), the fiber has several points.** For each \(c\in K_1\) of valuation \(\alpha\), specialize \(T_1=c\) and give \(T_2\) the Gauss valuation of weight \(\pi\). Distinct \(c\)’s give distinct points over \(w\).
+
+For \(\mathrm{SL}_2\), the elliptic character variety is \(\mathbf G_m^2/\{\pm1\}\), with simultaneous inversion. The quadratic Hitchin value is \(\omega_w^2\), where \(\omega_w\) is the one-form with real periods \(w\). Its two square roots correspond to \(w\) and \(-w\). Inversion exchanges those two disjoint torus fibers, so the quotient fiber is in bijection with the fiber over \(w\). The cardinality discrepancy survives. Thus even a **bijection over the Hitchin base** can fail.
+
+The normalization matters. If you require the identifications with the common tilt to be isometric **after** imposing \(v_i(p)=1\), the normalized value groups coincide. I don’t know whether a homeomorphism over the Hitchin base exists under that stronger hypothesis, including for two untilts of \(\mathbf C_p^\flat\).
+
+
+── USER  18   ·   2026-11-24 15:09 EST ──
+
+What I'm looking for is an analogue of the twistor family of \lambda-connections, with its canonical sections, arising from non-abelian Hodge theory. It seems natural to try to replace the twistor line with the Fargues-Fontaine curve. What do you think?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:09 EST ──
+
+I’ll look at what the Fargues–Fontaine curve already parametrizes and compare it with the feature of the twistor family you’re after: a section attached to an individual local system.
+
+
+── ASSISTANT   ·   2026-11-24 15:13 EST ──
+
+I think the Fargues–Fontaine curve is a natural base for this question. **In rank one there is already a family over it with the defining feature you want: through every point of every untilt fiber, at infinite Kummer level, there passes exactly one distinguished section.** The distinction between a character and a character equipped with compatible \(p\)-power roots is what makes this work.
+
+Let \(F\) be the algebraically closed tilt, let \(D_F\) be its Fargues–Fontaine curve, and let \(T\) be the identity component of the rank-one character variety of \(X\). Take \(P=T_F^{\mathrm{perf}}\), the perfectoid torus obtained by adjoining all \(p\)-power roots of the coordinates. Functoriality of the relative Fargues–Fontaine curve gives a family
+\[
+D_P\longrightarrow D_F.
+\]
+Every character \(\chi\in T(F)\) is a map \(\operatorname{Spa}(F)\to P\), so it gives a canonical section \(D_\chi\colon D_F\to D_P\). At a marked untilt \(y\) with field \(K_y\), the fiber is the Kummer tower of \(T_{K_y}\), and the section evaluates to
+\[
+\bigl(\chi^{\sharp_y},\;(\chi^{1/p})^{\sharp_y},\;
+                 (\chi^{1/p^2})^{\sharp_y},\ldots\bigr).
+\]
+The identity \(F^\times\simeq\varprojlim_{z\mapsto z^p}K_y^\times\) shows that evaluation is a bijection from these distinguished sections to the \(K_y\)-valued points of the tower. An ordinary \(K_y\)-character remembers only the first term. [Fargues–Scholze, Chapter II, Propositions II.1.17–18](https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf#page=55)
+
+There is even a direct appearance of \(\mathcal O(1)\). If \(\chi\) takes values in \(1+\mathfrak m_F\), then for every loop \(\gamma\),
+\[
+\varphi\bigl(\log[\chi(\gamma)]\bigr)=p\log[\chi(\gamma)].
+\]
+Thus \(\gamma\mapsto\log[\chi(\gamma)]\) defines a global section of \(H^1(X,\mathbf Q_p)\otimes\mathcal O_{D_F}(1)\). Its value in the trivialization at a marked untilt is the \(p\)-adic logarithm of the specialized holonomy. These principal-unit characters all have **zero building Hitchin value**, yet their twistor sections distinguish them. That gives the proposed family information that the harmonic Hitchin map alone cannot see. [Weinstein, §2.5, Theorem 2.5.1](https://swc-math.github.io/aws/2017/2017WeinsteinNotes.pdf#page=21)
+
+**In higher rank, I would formulate the problem as finding the right fibers and their evaluation maps.** One can already apply \(P\mapsto D_P\) to the perfected characteristic-\(p\) Betti space. The missing theorem is an interpretation of a point of its untilt as a \(K_y\)-local system on \(X\), possibly with extra data. The ordinary product \(M_B(X,r)_{\mathbf Q_p}\times D_F\) illustrates the problem: since \(M_B\) is affine and \(H^0(D_F,\mathcal O)=\mathbf Q_p\), every analytic section has constant Betti character. [Weinstein, Theorem 2.5.3](https://swc-math.github.io/aws/2017/2017WeinsteinNotes.pdf#page=22)
+
+For the project in this repo, I would start with **one wall between two smooth rank-two spectral charts**. Each phase supplies a spectral torus, hence the rank-one construction above. The first substantive test is whether the two resulting families can be glued across that wall with compatible evaluations to ordinary local systems. A wall-crossing factor \(1+z\) makes the issue precise: the Teichmüller lifts \([1+z]\) and \(1+[z]\) generally differ. A rule accounting for that discrepancy and composing consistently under successive wall crossings would give the proposal genuinely nonabelian content. The repo’s fixed-phase comparison supplies the individual charts on which to test it. [Fixed-phase construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:301)
+
+There is a close precedent worth reading alongside this. Sean Howe constructs a fully faithful exact tensor functor from étale \(\mathbf Q_p\)-local systems on a smooth rigid \(p\)-adic variety to twistor bundles on a **thickened relative Fargues–Fontaine curve**. Your problem keeps \(X\) complex and varies the coefficient field of its topological local systems. The rank-one construction above applies directly to that setting; the spectral wall-crossing question is where I would look for its higher-rank analogue. [Howe, Theorem 11.2.1 and Remark 11.2.2](https://arxiv.org/html/2508.11589v2#S11.SS2)
+
+
+── USER  19   ·   2026-11-24 15:15 EST ──
+
+In rank 1, do these sections have constant Hitchin image?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:15 EST ──
+
+I’ll check how the valuation normalization enters the rank-one period formula, including what happens when the Frobenius marking changes.
+
+
+── ASSISTANT   ·   2026-11-24 15:15 EST ──
+
+**With the valuation transported from the common tilt, yes. With the repo’s normalization \(v(p)=1\), a nonzero rank-one section has a constant positive ray of Hitchin values, and its magnitude can vary.**
+
+Fix a valuation \(v_F\) on the tilt and a character \(\chi:\pi_1(X)\to F^\times\). Its rank-one Hitchin value is the unique holomorphic one-form \(\omega_\chi\) with real periods
+\[
+\operatorname{Re}\int_\gamma\omega_\chi=v_F(\chi(\gamma)).
+\]
+At a marked untilt \(y\), the section evaluates at level zero to \(\chi^{\sharp_y}\). The tilt-compatible valuation \(\widetilde v_y\) satisfies \(\widetilde v_y(a^{\sharp_y})=v_F(a)\), so **every real period stays the same**. [Rank-one period convention](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/central_and_traceless_parts_of_descending_hitchin_homeomorphisms.tex:27) · [Scholze, Lemma 3.4](https://people.mpim-bonn.mpg.de/scholze/PerfectoidSpaces.pdf#page=16)
+
+For the repo’s normalization, put \(c_y=\widetilde v_y(p)\). Dividing the valuation by \(c_y\) gives the exact variation
+\[
+h_{K_y,\,v(p)=1}(\chi^{\sharp_y})=\frac{1}{c_y}\,\omega_\chi.
+\]
+Even changing the Frobenius marking changes the level-zero holonomy by a \(p\)-power. Thus for \(\omega_\chi\ne0\), the positive ray \(\mathbf R_{>0}\omega_\chi\) is intrinsic on the Fargues–Fontaine curve. [Manuscript normalization](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:73)
+
+In particular, **all the principal-unit sections discussed above have identically zero Hitchin image**, in either normalization. Their \(\mathcal O(1)\)-valued logarithmic periods can still distinguish them inside that zero fiber.
+
+
+── USER  20   ·   2026-11-24 15:17 EST ──
+
+Alright. Can you find an analogue of this story in higher rank?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:17 EST ──
+
+I’ll look for a higher-rank family whose sections can actually be constructed, and check how its Hitchin coefficients vary with the untilt.
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:21 EST ──
+
+I found a construction in every rank with Zariski-dense monodromy. The representations at different untilts preserve isometric copies of the same tree, which lets us compare their harmonic maps directly. I’m checking the construction against the repo’s building and spectral calculations.
+
+
+── ASSISTANT   ·   2026-11-24 15:23 EST ──
+
+Yes. **In every rank \(r\ge 2\), there are Fargues–Fontaine families whose distinguished sections evaluate to Zariski-dense \(\mathrm{SL}_r\)-local systems and have constant, nonzero Hitchin image in the tilt-compatible scale.** There is also a construction closer to your original proposal that works on a whole smooth, phase-marked spectral fiber in rank two.
+
+### A family with Zariski-dense monodromy in every rank
+
+Let \(C\) be any smooth projective complex curve of genus at least two. Fix a quotient \(\pi_1(C)\twoheadrightarrow F_2=\langle A,B\rangle\), and let \(F\) be the algebraically closed tilt. The idea is to arrange that the two generators act on **the same marked metric tree inside every untilt building**. Then one harmonic map into that tree computes all the Hitchin values.
+
+Here is an explicit construction. Take \(t\in F^\times\) with \(v_F(t)>0\), and set
+\[
+(d_1,\ldots,d_r)=(r-1,r-3,\ldots,1-r),\qquad
+D(z)=\operatorname{diag}(u_1z^{d_1},\ldots,u_rz^{d_r}).
+\]
+Choose \(u_1,\ldots,u_{r-1}\) to be distinct rational primes different from \(p\), and \(u_r=(u_1\cdots u_{r-1})^{-1}\). Choose a matrix \(P\) over \(\mathcal O_F\) whose reduction has every minor nonzero. At a marked untilt \(y\), put \(t_y=t^{\sharp_y}\), apply \(\sharp_y\) entrywise to the chosen frame \(P\) to get \(P_y\), and define
+\[
+\rho_y(A)=D(t_y),\qquad \rho_y(B)=P_yD(t_y)P_y^{-1}.
+\]
+These formulas give an analytic family on the Frobenius cover, by using Teichmüller lifts for \(t\) and the entries of \(P\). On the Fargues–Fontaine curve itself, the perfected parameter torus gives the family with compatible \(p\)-power roots. Each enhanced parameter determines a unique distinguished section, and a Frobenius marking gives its displayed ordinary character. [Fargues–Scholze, §II.1](https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf#page=55)
+
+Two features make this example work.
+
+- **The whole group \(\mathrm{SL}_r\) occurs as Zariski closure.** The powers of \(D(t_y)\) are dense in the diagonal torus. Indeed, any multiplicative relation among its eigenvalues first has zero \(t_y\)-exponent by valuation, and then unique factorization of the \(u_i\) makes the relation a power of the determinant. The closure therefore contains both the diagonal torus and its \(P_y\)-conjugate. Since \(P_y\) and \(P_y^{-1}\) have all entries nonzero, the Lie algebra of the second torus has a nonzero component in every root space of the first. Together they generate \(\mathfrak{sl}_r\). [Related density argument in the repo](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/repeated_spectral_roots_dense_monodromy.tex:300)
+- **The harmonic spectrum stays fixed.** At the standard building vertex, the four directions of \(A^{\pm1},B^{\pm1}\) have pairwise opposite residue flags, by the minor condition. The weight vector \(d\) is self-opposite, so each pair makes angle \(\pi\). Consequently every reduced path in the Cayley tree maps to a geodesic. This embeds the tree as a convex subtree, with edge length \(\lVert d\rVert v_F(t)\) in every untilt. Its harmonic map remains harmonic in the ambient building by nearest-point projection. Along each edge the apartment derivatives have the same weights \(d_i\), so the full tuple of Hitchin coefficients is independent of \(y\). It is nonzero because the tree action has no fixed point. [Building directions, Kleiner–Leeb, §4.2](https://numdam.org/item/10.1007/BF02698902.pdf)
+
+In particular, writing \(b=(b_2,\ldots,b_r)\) for this fixed value and \(c_y\) for the tilt-compatible valuation of \(p\), the repo’s normalization \(v_y(p)=1\) gives **exactly the weighted scaling law**
+\[
+h_{K_y}(\rho_y)=\bigl(c_y^{-2}b_2,\ldots,c_y^{-r}b_r\bigr).
+\]
+This example requires a marked free quotient and frame, but uses no phase.
+
+### A whole phase-marked fiber in rank two
+
+For a smooth spectral double cover with simple zeros, fix a saddle-free phase and an actual signed spectral line \(L/F\) of quadratic Hitchin value \(q\). Take the relative Fargues–Fontaine curve of its perfected spectral torus shell. At a marked untilt, evaluate the compatible roots of the spectral holonomies and nonabelianize at each level. The resulting sequence of **ordinary rank-two characters** has Hitchin values
+\[
+q,\quad p^{-2}q,\quad p^{-4}q,\quad\ldots
+\]
+in tilt-compatible units. The bonding map abelianizes, takes the \(p\)-th power in spectral torus coordinates, and nonabelianizes again. In residue characteristic two this uses the theta-characteristic sign correction. By the repo’s fixed-phase abelianization theorem and rank-one tilting, **each untilt-valued point of this enhanced fiber lies on exactly one distinguished section**. [Phase-marked fiber theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:44) · [Sharpening and the sign correction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:301)
+
+I think the second construction comes closest to what you asked for. Its preferred sections run through an entire enhanced Hitchin fiber and evaluate to actual nonabelian local systems. What remains unresolved is whether those sections admit an intrinsic description that survives a change of phase and extends across singular spectral covers.
+
+
+── USER  21   ·   2026-11-24 15:28 EST ──
+
+Can you explain the second construction in detail, explaining it as if to a graduate student unfamiliar with the context?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:28 EST ──
+
+I’ll work through the construction one fiber at a time, starting with what the spectral line records and then explaining why compatible roots give a section over the Fargues–Fontaine curve.
+
+
+── ASSISTANT   ·   2026-11-24 15:30 EST ──
+
+The construction starts with **one rank-one local system on a double cover of a complex curve**. From it, we get a rank-two local system on the original curve over *every* marked untilt. More precisely, at each untilt we get a sequence
+\[
+\rho_0,\rho_1,\rho_2,\ldots
+\]
+of rank-two local systems. The whole sequence remembers the original rank-one system. Keeping just \(\rho_0\) loses information. This is where the distinguished sections enter.
+
+### 1. How a rank-two local system gives a quadratic differential
+
+Let \(C\) be a compact Riemann surface of genus at least two. A rank-two local system over a field \(K\) is specified by its **monodromy**: a matrix \(\rho(\gamma)\) describing parallel transport around each loop \(\gamma\), with concatenation of loops corresponding to multiplication of matrices. We take these matrices in \(\mathrm{SL}_2(K)\) and identify representations that differ by a change of basis.
+
+When \(K\) is non-archimedean, \(\mathrm{SL}_2(K)\) acts on a metric tree. From this action one constructs a \(\rho\)-equivariant harmonic map from the universal cover of \(C\) to the tree. Wherever the map lands locally in an interval, one can choose an orientation of the interval and write the map as a real harmonic function \(u\). Then \(2\partial u\) is a holomorphic one-form. Reversing the orientation changes its sign, so its **square** is independent of the choice. These squares give a holomorphic quadratic differential
+\[
+q=h_K(\rho)\in H^0(C,K_C^2).
+\]
+The *Hitchin fiber at \(q\)* consists of the characters giving this same differential. [Harmonic construction in the manuscript](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:105)
+
+### 2. How the double cover turns the problem into rank one
+
+Fix a nonzero \(q\) with only simple zeros. Form the **spectral double cover**
+\[
+\pi:\Sigma_q\longrightarrow C,\qquad
+\Sigma_q=\{(x,\xi)\in T^*C:\xi^2=q(x)\}.
+\]
+Over a point where \(q\ne0\), its two sheets are the two choices of \(\sqrt q\). At a simple zero the sheets meet. On \(\Sigma_q\) there is a single-valued holomorphic one-form \(\lambda\), the chosen square root, satisfying \(\lambda^2=\pi^*q\).
+
+We also choose a **phase** \(\mu\). Locally, integrating \(\sqrt q\) gives a flat coordinate on \(C\), and \(\mu\) specifies a direction in that coordinate. A *saddle connection* is a straight trajectory joining zeros, possibly the same zero at both ends. We choose a direction with no saddle connections and use the repo’s convention \(\operatorname{Re}\mu>0\).
+
+The fixed-phase theorem in the repo gives a way to describe the entire rank-two Hitchin fiber at \(q\) using **line** local systems on \(\Sigma_q\). Such a line assigns a scalar \(L(\beta)\in K^\times\) to each loop \(\beta\) upstairs, away from the ramification points. The condition that encodes \(q\) is
+\[
+v_K\bigl(L(\beta)\bigr)=\operatorname{Re}\int_\beta\lambda.
+\tag{1}
+\]
+There are also sign conditions at the branch points and a norm condition ensuring determinant one downstairs. Equation (1) fixes the valuations of the scalars. Their unit parts can still vary, which is how many different characters can have the same \(q\). [Fixed-phase theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:20)
+
+Here is how scalar transports produce noncommuting matrices. Above an ordinary point \(x\in C\), the two sheets give two lines, and their direct sum is a two-dimensional space. To transport along a path downstairs, one follows its lifts upstairs. At certain trajectories prescribed by the phase, one also counts paths that take a **detour** through a branch point neighborhood and return on the other sheet. Such a detour contributes an off-diagonal matrix entry. Longer detours contribute scalars of smaller absolute value, so the sums converge. The resulting operation \(L\mapsto\rho\) is called **nonabelianization**. The substantive theorem is that, with the phase fixed, this operation can be inverted on the Hitchin fiber. [Detour construction and convergence](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:63)
+
+### 3. What happens at one untilt
+
+Now fix an algebraically closed perfectoid field \(F\) of characteristic \(p\), and start with an actual \(F\)-valued spectral line \(L\) satisfying (1). This last assumption matters: the real periods in (1) must belong to \(v_F(F^\times)\).
+
+A **marked untilt** is a characteristic-zero field \(K_y\) together with an identification \(K_y^\flat\simeq F\). The fact about tilting we need is the multiplicative identification
+\[
+F^\times \simeq \varprojlim_{z\mapsto z^p} K_y^\times.
+\]
+In concrete terms, a scalar \(a\in F^\times\) specifies a sequence
+\[
+a_0=a^{\sharp_y},\qquad
+a_1=(a^{1/p})^{\sharp_y},\qquad
+a_2=(a^{1/p^2})^{\sharp_y},\ldots,
+\qquad a_{n+1}^p=a_n.
+\]
+With the valuation transported from \(F\), these have valuations \(v_F(a),v_F(a)/p,v_F(a)/p^2,\ldots\). [Scholze, Lemma 3.4](https://people.mpim-bonn.mpg.de/scholze/PerfectoidSpaces.pdf#page=16)
+
+For the moment take \(p\) odd. Apply this operation to **every** scalar \(a=L(\beta)\). Multiplicativity ensures that the loop relations still hold, so at each level \(n\) we get a line local system \(L_{y,n}\). Its periods are
+\[
+v_{K_y}\bigl(L_{y,n}(\beta)\bigr)
+    =\frac{1}{p^n}\operatorname{Re}\int_\beta\lambda.
+\]
+Thus the one-form at level \(n\) is \(\lambda/p^n\). **This explains the square in the answer:** the corresponding quadratic differential is \(q_n=q/p^{2n}\). The map \((x,\xi)\mapsto(x,\xi/p^n)\) identifies the spectral covers for \(q\) and \(q_n\). This positive rescaling preserves the trajectory directions, so we can use the same phase at every level.
+
+Nonabelianizing each line now gives
+\[
+\rho_{y,n}=\operatorname{NA}_{q_n,\mu}(L_{y,n}),
+\qquad
+h_{K_y}(\rho_{y,n})=\frac{q}{p^{2n}}.
+\]
+For example, at \(p=3\) the first three characters have Hitchin values \(q,q/9,q/81\). To recover \(\rho_{y,0}\) from \(\rho_{y,1}\), abelianize \(\rho_{y,1}\), cube its **scalar** holonomies, and nonabelianize at \(q\). All the power operations take place on lines.
+
+At \(p=2\) there is one adjustment. A small loop around a ramification point must have holonomy \(-1\) in characteristic zero, and squaring would erase that sign. A choice of theta characteristic on \(C\) supplies a reference sign character \(\eta\). One takes powers in the coordinates \(L/\eta\) and then restores \(\eta\). The signs have valuation zero, so the formula for \(q_n\) is unchanged. [Sign correction at \(p=2\)](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/saddle_free_phase_pairs_over_perfectoid_fields.tex:300)
+
+### 4. Why this gives a distinguished section
+
+There are two different bases in this story. The **Hitchin base** records the quadratic differential of a character. The **Fargues–Fontaine curve** \(D_F\) lets the coefficient field vary. A point of \(D_F\), together with a Frobenius marking, specifies the untilt \(K_y\) used above.
+
+The allowed spectral holonomies form a space of multiplicative coordinates with prescribed valuations, called a *torus shell*. Adjoining all compatible \(p\)-power roots of those coordinates gives a perfectoid space \(P\) over \(F\). The relative Fargues–Fontaine construction then gives a family
+\[
+D_P\longrightarrow D_F.
+\]
+Our original \(F\)-valued spectral line specifies a point \(L:\operatorname{Spa}(F)\to P\). Functoriality turns that point into a **section** \(s_L:D_F\to D_P\). At a marked untilt \(y\), its value is precisely the compatible tower just constructed, expressed in rank-two coordinates as \((\rho_{y,n})_{n\ge0}\). [Fargues–Scholze, §II.1](https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf#page=55)
+
+The twistor-like property is **uniqueness through an enhanced point**. Suppose someone gives you the whole compatible tower at a single marked untilt. Abelianize each level. For each loop upstairs, you now have a sequence \((a_0,a_1,\ldots)\) with \(a_{n+1}^p=a_n\). Tilting recovers a unique \(a\in F^\times\) from that sequence. Doing this for every loop recovers \(L\), hence the distinguished section \(s_L\) and its values at every other untilt. If you are given only \(\rho_{y,0}\), even the first root of a free holonomy coordinate can be changed by a \(p\)-th root of unity. That is exactly the information the enhancement retains.
+
+Finally, **varying the untilt \(y\)** and **moving up the tower \(n\)** have different effects. In the tilt-compatible scale, level zero has Hitchin value \(q\) at every marked untilt, while level \(n\) has value \(q/p^{2n}\). If one independently normalizes each field by \(v_y(p)=1\), and \(c_y\) denotes the tilt-compatible value of \(p\), the formula becomes \(q/(c_y^2p^{2n})\). The construction keeps the phase fixed throughout. Whether the distinguished sections from different phases glue is the remaining question.
+
+
+── USER  22   ·   2026-11-24 15:32 EST ──
+
+So this works for smooth spectral covers. What about in general?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:32 EST ──
+
+I’ll check which parts of the construction survive when the spectral cover is singular or nonreduced, and what the repo’s nodal examples say about extending the distinguished sections.
+
+
+── ASSISTANT   ·   2026-11-24 15:35 EST ──
+
+For rank two on a closed complex curve, **the smooth construction extends across ordinary nodes if you remember which side of each wall you approached from**. Without that information, continuity already fails at a single node. For arbitrary spectral curves, including the nonreduced curve at \(q=0\), there is a comparison that recovers every tilted character as a limit. The step from those limits to distinguished Fargues–Fontaine sections remains open in general.
+
+### What goes wrong at one node
+
+Suppose two simple zeros of \(q\) collide. Locally the limiting spectral curve looks like \(\xi^2=z^2\): two branches meet at a point. On a nearby smooth cover, there is a loop \(\alpha\) around the neck that is about to pinch. Its **vanishing period**
+\[
+t(q)=\int_\alpha\lambda_q
+\]
+tends to zero. For a fixed phase \(\mu\), the short trajectory joining the two zeros can approach alignment with \(\mu\) from either side.
+
+The two sides give different formulas for the spectral coordinates of the same rank-two character. One coordinate change involves a factor \(1-x\), where \(x\) is a spectral holonomy. This is exactly where sharpening causes trouble: changing coordinates and then sharpening gives \((1-x)^\sharp\), while sharpening first gives \(1-x^\sharp\).
+
+The repo shows that this discrepancy survives downstairs. For \(K=\mathbf C_3\) and genus at least four, there are two approaches to the **same tilted Berkovich character and the same limiting phase** whose sharpenings converge to **different ordinary mixed-characteristic characters**. The limiting spectral curve is irreducible with just one node. Even its limiting phase has no positive-length saddle connection. Thus evaluating a proposed continuous extension at this one untilt already gives a contradiction. [Nodal counterexample](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/sharpening_at_a_nodal_spectral_curve.tex:21) · [Computation of the two limits](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/sharpening_at_a_nodal_spectral_curve.tex:247)
+
+### What repairs it
+
+Orient the vanishing loop and record one sign on the smoothing:
+\[
+s=\operatorname{sgn}\operatorname{Im}\bigl(\overline\mu\,t(q)\bigr).
+\]
+At the node \(t=0\), retain the sign from the approach. The repo proves that on each such side the limiting character determines a unique limiting spectral parameter. Sharpening that parameter and applying the limiting detour rule gives a **unique continuous extension** preserving \(q\) and \(\mu\), in tilt-compatible valuation units. For \(k\) distinct ordinary nodes, one sign per node suffices under the stated hypotheses, including a remaining simple zero and no positive-length saddle in the limiting direction. This gives at most \(2^k\) marked points over an approachable character. [One-node extension](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex:54) · [Several nodes](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex:245)
+
+This also explains how much of the preceding tower survives. For a chosen side and an \(F\)-valued limiting spectral parameter, one can take compatible roots in its torus coordinates as before. At level \(n\), the vanishing period becomes \(t/p^n\), so **the same side label works at every level**. This gives levelwise evaluations at \(q/p^{2n}\). The nodal theorem applies to characters approachable from that side. It does not identify the entire singular fiber with a perfectoid torus.
+
+### What survives for every \(q\)
+
+There is a stronger general result than one might expect from the failure at a node. Fix an untilt \(K\), write \(F=K^\flat\), and use matching valuation scales. Given **any** rank-two Berkovich character \(x\) over \(F\) with Hitchin value \(q\), for every sufficiently large \(n\) there is a genuine character \(y_n\) over \(K\) with
+\[
+h_K(y_n)=p^{-2n}q.
+\]
+Moreover, the \(y_n\) can be chosen so that their rescaled trace data recover **the entire character \(x\)**. Precisely, if \(f\) is a polynomial in word traces and \(f_n\) transports its coefficients by \(a\mapsto(a^{1/p^n})^\sharp\), then
+\[
+p^n v\bigl(f_n(y_n)\bigr)\longrightarrow v\bigl(f(x)\bigr).
+\]
+This holds even at \(q=0\). What the theorem supplies is a sequence of approximations. The smooth construction supplies something stronger: bonding maps between successive levels and a distinguished section determined by a compatible tower. [All-fiber approximation theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_sharpening_of_surface_characters.tex:29)
+
+There is a concrete reason that a general construction needs an idea beyond remembering smoothing directions. **The trivial character has an open neighborhood on which \(h=0\) identically.** No character in that neighborhood can be approached by characters with smooth spectral cover. And if one additionally asks that evaluation commute with finite étale pullback on semisimplified characters and recover rank-one sharpening on sums of lines, some finite-monodromy characters at \(q=0\) have no compatible characteristic-zero value at all. [Open neighborhood in the zero fiber](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/markings_for_fixed_scale_sharpening.tex:89) · [Finite-monodromy obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_sharpening_of_surface_characters.tex:327)
+
+So the node and the zero fiber pose different mathematical problems. At a node, a smoothing exists and **one bit of geometric information** can select its limit. In the interior of the zero fiber, there is no smoothing of the given character to select. A general twistor analogue would need data attached directly to that local system and a definition of what its evaluation at an untilt should retain.
+
+
+── USER  23   ·   2026-11-24 15:37 EST ──
+
+Try to find a general twistor analogue. What new idea is needed?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:37 EST ──
+
+I’ll look for a construction that starts from the representation itself, so it can reach characters in the zero fiber as well as those that admit spectral coordinates. I’ll check which parts can actually be proved.
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:42 EST ──
+
+I found a way to get one analytic family near the characteristic-\(p\) boundary from a surface representation, even when its spectral curve is singular. I’m checking when that family gives a preferred section and what extra structure would make its values at different Frobenius levels compatible.
+
+
+── ASSISTANT   ·   2026-11-24 15:47 EST ──
+
+There is a canonical Fargues–Fontaine family with sections through **every geometric character**, including those with singular spectral cover. Its fibers are perfectoid spaces. To get preferred sections valued in **ordinary mixed-characteristic local systems**, I think the missing idea is a Frobenius correspondence on deformations of the whole representation. For closed complex curves, one can already construct genuine mixed-characteristic families close to the characteristic-\(p\) boundary.
+
+### A canonical family in every rank
+
+Let \(F\) be the algebraically closed tilt and let \(P\) be the completed perfection of the reduced analytic character variety \(M_B(X,r)_F^{\mathrm{an}}\). Apply the relative Fargues–Fontaine construction to \(P\). Functoriality gives a map
+\[
+D_P\longrightarrow D_F.
+\]
+Every \(F\)-valued character \(x\) gives a map \(\operatorname{Spa}F\to P\), hence a **canonical section** \(D_x:D_F\to D_P\). At a marked untilt \(K_y\), the fiber is the perfectoid untilt \(P^{\sharp_y}\). This construction needs neither a phase nor a smooth spectral cover. [Fargues–Scholze, Proposition II.1.2](https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf#page=49)
+
+The distinction from an ordinary \(K_y\)-character shows up in a single matrix product. A scalar in the perfected affine line is a sequence \(a=(a_0,a_1,\ldots)\) with \(a_{n+1}^p=a_n\). Projection to \(a_0\) preserves multiplication, which explains why rank-one sharpening works. Matrix multiplication also uses addition. The transported addition on sequences has characteristic \(p\), so projection to \(a_0\in K_y\) cannot preserve it. Retilting recovers the entire original character and its Hitchin invariant. Computing a Hitchin invariant from an ordinary \(K_y\)-local system requires a further construction. [Scholze, *Perfectoid spaces*, Lemma 3.4](https://www.numdam.org/articles/10.1007/s10240-012-0042-x/)
+
+### What works for ordinary local systems
+
+For a closed complex curve \(C\) of genus at least two, **every semisimple \(\mathrm{GL}_r(F)\)-representation lifts to a representation over the ring of overconvergent Witt vectors**, with the prescribed Teichmüller lift of its determinant. Its matrix entries give one analytic family \(G\) on a neighborhood of the characteristic-\(p\) end of the marked period space. All sufficiently deep Frobenius markings of every untilt evaluate that same family.
+
+For \(\mathrm{SL}_2\) the result also controls the differential exactly. Normalize \(\nu_y(p)=1\) and define \(s_y\) by \(\nu_y([a])=s_yv_F(a)\). Then, for every sufficiently small \(s_y\),
+\[
+h_{K_y}(G(y))=s_y^2h_F(\rho).
+\]
+This includes every singular quadratic differential and the zero fiber. The reason is that the harmonic gluing conditions involve only finitely many matrix entries in polygon frames. Their leading Witt terms control all the required valuations on a common neighborhood. The choice of lift can change the mixed-characteristic character even when this differential stays fixed. [Proof of the lifting and Hitchin statements](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/overconvergent_twistor_germs_for_surface_characters.pdf)
+
+### What would make the sections preferred
+
+There is a concrete model for the missing structure. Give an integral chart of the framed representation space a lift \(\Phi\) of Frobenius. Then every integral tilted point of the chart determines a **unique compatible tower** of ordinary untilt points satisfying \(\Phi(b_{n+1})=b_n\). On a spectral torus, \(\Phi(t)=t^p\) recovers the rank-one construction. This follows from the universal property of Witt vectors. [Bhatt–Scholze, §2](https://www.math.uni-bonn.de/people/scholze/prisms.pdf#page=14)
+
+The difficulty is gluing these choices. Already on the affine line, choosing the \(p\)th-power rule in coordinate \(t\) lifts \(x\) to \([x]\), while choosing it in coordinate \(t+1\) gives \([x+1]-1\). For representations, the first discrepancy between two lifts defines a class in \(H^1(C,\operatorname{Ad}\rho)\). I would therefore look for a **Frobenius correspondence that relates the local choices across changes of frame and spectral walls**. In rank two it has a precise test: successive ordinary characters at a fixed untilt must satisfy \(h(b_n)=p^2h(b_{n+1})\). The boundary families above meet that test at every spectral type. Selecting them intrinsically and continuing them to level zero is the open step.
+
+For arbitrary smooth projective \(X\), there is an actual limit to this proposal. The repo’s characteristic-two \(A_5\) example has a nontrivial rank-two tilted character even though every ordinary characteristic-zero rank-two character is trivial. So the perfected family can be general in \(X\); a faithful ordinary realization needs hypotheses on \(X\). [The \(A_5\) obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_sharpening_of_surface_characters.tex:347)
+
+
+── USER  24   ·   2026-11-24 15:51 EST ──
+
+What is a "Frobenius correspondence"?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:51 EST ──
+
+I’ll make the two arrows explicit and distinguish this proposed correspondence from the Frobenius that already acts on the Fargues–Fontaine cover.
+
+
+── ASSISTANT   ·   2026-11-24 15:51 EST ──
+
+I used **Frobenius correspondence** as a proposed name for a geometric relation that says when two ordinary mixed-characteristic local systems can be consecutive terms of a Frobenius tower. The Frobenius on the Fargues–Fontaine cover already shifts the marking of an untilt. The proposed correspondence would say what that shift does to the **local system**.
+
+Concretely, take an integral model \(\mathcal M\) of the character space over \(\mathbb Z_p\). A correspondence is a space with two maps
+\[
+\mathcal M \xleftarrow{\ s\ } \mathcal C \xrightarrow{\ t\ } \mathcal M.
+\]
+A point \(c\) records a step from \(s(c)=\rho_{n+1}\) to \(t(c)=\rho_n\). The condition that makes it a *Frobenius* step is that, on the special fiber,
+\[
+t_0=\operatorname{Frob}_{\mathcal M_0}\circ s_0.
+\]
+On a framed representation in characteristic \(p\), this Frobenius raises each **matrix entry** to the \(p\)th power. If an integral chart admits a Frobenius lift \(\Phi\), its graph gives the simplest example, with \(s=\mathrm{id}\) and \(t=\Phi\). [Stacks Project, Frobenii](https://stacks.math.columbia.edu/tag/0CC6) · [Bhatt–Scholze, Remark 1.2](https://www.math.uni-bonn.de/people/scholze/prisms.pdf#page=2)
+
+**Rank one gives the model.** On a character torus take \(\Phi(z)=z^p\). A tower then satisfies \(z_{n+1}^p=z_n\), exactly the compatible-root data defining a tilted character. In higher rank, taking entrywise \(p\)th powers in characteristic zero generally breaks matrix multiplication. Allowing a correspondence leaves room for a point \(c\) to carry the extra data specifying how to lift the representation and preserve its relations.
+
+For the twistor question, the mod-\(p\) condition alone is too weak. In rank two, at a fixed marked untilt, the branch we want should also satisfy
+\[
+h(\rho_n)=p^2h(\rho_{n+1}),
+\]
+and a preferred section would require a distinguished compatible tower through the given tilted character. **Constructing a correspondence with those properties across spectral walls is the open part of the proposal.**
+
+
+── USER  25   ·   2026-11-24 15:52 EST ──
+
+I wonder if one can use Fock-Goncharov coordinates to construct and glue the \Phi?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:52 EST ──
+
+I’ll check what happens to the \(p\)th-power map under a single Fock–Goncharov flip. That should distinguish gluing an actual Frobenius lift from gluing a correspondence with extra data.
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 15:55 EST ──
+
+The flip calculation gives an explicit correction, and the full \(A_2\) pentagon admits a formal Frobenius lift. I also found a separate obstruction on a closed surface: a lift defined on the whole rank-two character space cannot commute with a Dehn twist at certain bounded characters. I’m writing out the hypotheses, since that obstruction is stronger than failure of the seedwise power rule.
+
+
+── ASSISTANT   ·   2026-11-24 15:58 EST ──
+
+Yes. **Fock–Goncharov coordinates give an explicit Frobenius lift across a flip, and corrected lifts exist around the full \(A_2\) pentagon.** The harder step is making the lift intrinsic to a closed surface. There is an obstruction to doing that using the topology alone.
+
+### A lift across one flip
+
+Take the elementary cluster mutation
+\[
+x'=x^{-1},\qquad y'=y(1+x).
+\]
+Taking \(p\)th powers in each seed gives two answers for the image of \(y'\), namely \(y^p(1+x^p)\) and \(y^p(1+x)^p\). They already disagree modulo \(p^2\). [Fock–Goncharov, §1.2](https://arxiv.org/pdf/math/0311245)
+
+The correction is to **take the \(p\)th power of the exchange factor \(1+x\)**. Set
+\[
+\Phi^*x=(1+x)^p-1,\qquad \Phi^*y=y^p.
+\]
+Since \(1+\Phi^*x=(1+x)^p\), the same map in the flipped seed reads
+\[
+\Phi^*x'=\frac{(x')^p}{(1+x')^p-(x')^p},
+\qquad
+\Phi^*y'=(y')^p.
+\]
+The denominator is \(1\bmod p\), so these formulas glue on the two entire \(p\)-adic formal seed tori. There is also a useful link to the Hitchin question. With \(v(p)=1\), whenever \(v(x)<1/(p-1)\), the map multiplies the valuations of **both coordinates in both seeds** by \(p\), even when there is cancellation in \(1+x\). This proves a valuation statement across the wall. Equality of the full Hitchin differentials requires more.
+
+### What happens around the pentagon
+
+The coefficient-free \(A_2\) cluster surface has the smooth affine model \(abc=b+c+1\), covered by its five seed tori. Formal smoothness gives a Frobenius lift on its entire \(p\)-adic completion. For \(p\ne5\), one can even choose it to commute with rotation of the pentagon, by averaging the choices of lift at each successive power of \(p\). Thus **the pentagon itself poses no obstruction to corrected gluing**. This argument leaves a choice of lift.
+
+### Where a global construction meets an obstruction
+
+For a closed surface of genus at least two and \(p\ge5\), **no Frobenius lift on the full integral \(\mathrm{SL}_2\)-character space can commute with a nonseparating Dehn twist \(T\)**, even modulo \(p^2\). The obstruction occurs at a bounded, absolutely irreducible character. Its reduction is fixed by \(T^p\), but every lift of that character modulo \(p^2\) has a word trace that changes by \(p\) under \(T^p\). A Frobenius lift commuting with \(T\) would have to produce a fixed lift. Even a finite étale correspondence respecting \(T\) must have a number of geometric branches divisible by \(p\) there. [Proofs and explicit character](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/fock_goncharov_frobenius_and_dehn_twists.pdf)
+
+For the twistor construction, this suggests using the cluster charts to **describe how candidate lifts transform**, and the complex structure or harmonic map to **select a branch**. A Dehn twist generally changes the complex structure, so the obstruction leaves room for precisely that dependence. The concrete test for the selection is whether successive ordinary characters satisfy \(h(\rho_n)=p^2h(\rho_{n+1})\) across flips. Fock–Goncharov’s quantum Frobenius gives a precedent for exact mutation compatibility, though its powers land in the center of a quantum algebra and supply no ordinary second character. [Fock–Goncharov, Theorem 3.11](https://arxiv.org/pdf/math/0311245#page=38)
+
+
+── USER  26   ·   2026-11-24 16:00 EST ──
+
+Try to make a global construction. Of course it can depend on the complex structure.
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 16:00 EST ──
+
+I’ll look for a construction on the whole closed-surface character space at fixed complex structure, and test whether it produces ordinary characters with the required Hitchin scaling.
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 16:08 EST ──
+
+I found a way to get actual ordinary characters at every untilt. It uses the finitely many functions that determine the Hitchin differential for the fixed curve. After making those functions monomials times units on an auxiliary space, one Frobenius lift controls them all. The proof works outside a finite set of residue primes.
+
+
+── ASSISTANT   ·   2026-11-24 16:13 EST ──
+
+For a fixed closed complex curve \(C\) of genus at least two, I get a **global marked Frobenius correspondence in rank two**, valid outside a finite set of residue primes depending on \(C\). It covers the entire character variety, including the zero Hitchin fiber and every singular spectral curve. A marked tilted character gives ordinary mixed-characteristic local systems at **every** marked untilt, including level zero. [Proof and construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/global_marked_harmonic_frobenius.pdf)
+
+The key is that we only need Frobenius to control **finitely many functions**. For the fixed complex structure, the repo gives regular functions \(g_1,\ldots,g_N\) on the characteristic-zero character variety such that
+\[
+v_{x'}(g_j)=a\,v_x(g_j)\ \text{for every }j
+\quad\Longrightarrow\quad
+h_C(x')=a^2h_C(x).
+\]
+This is where the complex structure enters. It tells us which functions the construction must respect. [Finite determination theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/definability_of_the_fixed_prime_hitchin_image.tex:143)
+
+**The construction.** Stratify the framed representation variety according to which \(g_j\) vanish. Compactify each smooth stratum so that its boundary has simple normal crossings. The auxiliary mark consists of a framing of the representation, a complementary hyperplane in the chosen projective embedding, and a frame for each boundary divisor line bundle. On the resulting smooth affine space \(T\), every nonzero \(g_j\) has the form
+\[
+g_j=u_j\prod_i t_i^{e_{ij}},
+\]
+where \(u_j\) is an integral unit and the \(t_i\) are global boundary equations. The map \(T\to\mathbb A^m\) given by the \(t_i\) is smooth. Consequently we can choose **one global Frobenius lift** on the completion of \(T\) satisfying \(\Phi^*t_i=t_i^p\). This choice is made before choosing a character or an untilt. The unit factors have valuation zero, so every branch satisfies
+\[
+h_C(\pi\Phi b)=p^2 h_C(\pi b).
+\]
+Properness of the compactification ensures every geometric character admits a mark, even when its monodromy is unbounded.
+
+**The twistor sections.** A marked \(F\)-character has a unique Frobenius-compatible Witt lift on its chosen model. Evaluation at a marked untilt \(K_y\) gives a tower of ordinary representations \(\rho_{y,n}\), bonded by \(\Phi\) on the marked space. In valuation units matched to \(F\),
+\[
+h_{K_y}(\rho_{y,n})=p^{-2n}h_F(\rho),\qquad n\ge0.
+\]
+In particular, **the level-zero Hitchin image is constant across untilts**. The full tilted representation is also recovered by boundary reduction. Changing the Frobenius marking shifts the tower, which gives descent over the Fargues–Fontaine curve. [Witt lift and descent](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_marked_harmonic_frobenius.tex:171)
+
+The marks are essential in a precise sense. Even with \(C\) fixed, **no everywhere-defined \(\mathbf C_p\)-analytic self-map of the ordinary character variety satisfies \(h_C(f(x))=p^2h_C(x)\) for every \(x\)**. The proof uses the multicurve Gauss valuations and the trace identity for two curves meeting once. It requires no mapping-class equivariance. [Obstruction proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_marked_harmonic_frobenius.tex:275)
+
+The finite exceptional set comes from spreading the compactifications and their boundary divisors to mixed characteristic. I have not determined that set, or proved that these marked sections agree with a prescribed saddle-free spectral sharpening. What the construction supplies is a single global correspondence, with exact Hitchin scaling at every level, once the auxiliary models and marks are chosen.
+
+
+── USER  27   ·   2026-11-24 17:22 EST ──
+
+Can you explain the construction in detail, explaining it as if to a graduate student unfamiliar with the context?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 17:22 EST ──
+
+I’ll use rank one as a guide, then work through what the auxiliary marks do in rank two and why the Hitchin formula holds at every untilt.
+
+
+── ASSISTANT   ·   2026-11-24 17:24 EST ──
+
+Fix a closed complex curve \(C\) of genus at least two. The construction starts with a rank-two local system on \(C\) whose matrices have entries in a field \(F\) of characteristic \(p\). After adding some geometric data to that local system, it produces rank-two local systems with coefficients in **every mixed-characteristic untilt** \(K_y\) of \(F\). Their Hitchin differentials agree when measured in the same valuation units.
+
+The idea is to find finitely many functions that control the Hitchin differential, and then build a space on which Frobenius acts predictably on the valuations of all those functions. The result works outside a finite set of primes depending on \(C\). Here is how the pieces fit together.
+
+## 1. What are we trying to transport?
+
+A rank-two \(\mathrm{SL}_2\)-local system on \(C\) amounts to a homomorphism
+\[
+\rho:\pi_1(C)\longrightarrow \mathrm{SL}_2(K).
+\]
+Choosing a basis gives actual matrices. For a genus-\(g\) surface, these are matrices \(A_1,B_1,\ldots,A_g,B_g\) satisfying the single relation
+\[
+[A_1,B_1]\cdots[A_g,B_g]=I.
+\]
+The character variety remembers the semisimple representation up to change of basis. The curve \(C\) stays fixed throughout. What varies is the field containing the matrix entries.
+
+When \(K\) is nonarchimedean, \(\mathrm{SL}_2(K)\) acts on a metric tree, its Bruhat–Tits building. Thus \(\rho\) gives an action of \(\pi_1(C)\) on a tree. An equivariant harmonic map from the universal cover of \(C\) to that tree has a **Hopf differential**
+\[
+q=h_K(\rho)\in H^0(C,\omega_C^2).
+\]
+Locally, where the map takes values in a line in the tree, \(q\) is the square of its complex derivative, up to a fixed convention. This explains a factor that will recur throughout: multiplying tree lengths by \(a\) multiplies \(q\) by \(a^2\).
+
+Rank one suggests how to change fields. An untilt \(K_y\) comes with a multiplicative map \(a\mapsto a^{\sharp_y}\) from \(F\) to \(K_y\). Composing a line character with this map gives another line character, since multiplication is the only operation in its group law. Rank-two matrix multiplication also involves addition. Applying sharp to each matrix entry can therefore destroy the surface relation. We need to lift a point of the **space of solutions** to that relation.
+
+## 2. The harmonic map gives us a finite target
+
+The main input from the repo is a finite-determination theorem. For the fixed complex curve \(C\), there are finitely many regular functions \(g_1,\ldots,g_N\) on the characteristic-zero character variety with the following property. If two characters \(x,x'\) satisfy
+\[
+v(g_j(x'))=a\,v(g_j(x))\qquad\text{for every }j,
+\]
+then
+\[
+h(x')=a^2h(x).
+\]
+Here \(v\) is the additive valuation, with \(v(0)=+\infty\). This is where the complex structure enters the construction. It allows the analytic problem of controlling the harmonic differential to be handled by controlling the sizes of a finite list of algebraic functions. [Finite-determination theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/definability_of_the_fixed_prime_hitchin_image.tex:143)
+
+So the immediate problem is concrete. Can we construct a transformation \(\Phi\) for which **each \(v(g_j)\) is multiplied by \(p\)**?
+
+## 3. A toy example explains the auxiliary marks
+
+Suppose the space is the line with \(0\) and \(1\) removed, and the two functions we care about are
+\[
+g_1(x)=x,\qquad g_2(x)=1-x.
+\]
+The rule \(x\mapsto x^p\) controls \(v(x)\) perfectly. But if \(x\) is close to \(1\), the valuation of \(1-x^p\) can differ from \(p\,v(1-x)\). The second function detects proximity to a different point.
+
+Now compactify the line to \(\mathbf P^1\). The three relevant boundary points are \(0,1,\infty\). Their roles can be read directly from the divisors
+\[
+\operatorname{div}(x)=[0]-[\infty],\qquad
+\operatorname{div}(1-x)=[1]-[\infty].
+\]
+Suppose we have chosen equations \(t_0,t_1,t_\infty\) for those boundary divisors. Then, up to invertible factors,
+\[
+x=\frac{t_0}{t_\infty},\qquad
+1-x=\frac{t_1}{t_\infty}.
+\]
+On an integral model, an integral invertible factor has valuation zero. Consequently, if we can arrange \(t_i\mapsto t_i^p\) for all three boundary equations, **both desired valuations scale correctly**, including near \(x=1\).
+
+There is a geometric subtlety here. A divisor generally has only *local* equations. Its global defining section lives in a line bundle. A **frame** for that line bundle is a choice of basis in its one-dimensional fiber. Once the frame is part of the point, the defining section becomes an actual scalar \(t_i\). This is the purpose of the boundary frames in the construction.
+
+## 4. How the construction works on the character variety
+
+Start with the space of actual representation matrices satisfying the surface relation. Divide it into finitely many smooth pieces \(S\), chosen so that each \(g_j\) is either identically zero or nowhere zero on each piece. This allows characters at which a function vanishes, including singular characters, to participate in the construction.
+
+For each piece, choose a smooth projective compactification \(\overline S\) whose boundary divisors \(D_1,\ldots,D_m\) have **normal crossings**. This means that near a point where several boundary divisors meet, they look like distinct coordinate hyperplanes. The compactifications are first made in characteristic zero. Their equations and smooth-crossing properties spread to \(\mathbf Z_p\) outside a finite set of primes. This is the source of the good-prime restriction.
+
+We enlarge \(\overline S\) by recording two choices at a point:
+
+- A hyperplane missing the point, in a fixed projective embedding. This standard device gives an affine space of auxiliary choices over each point and makes the total parameter space affine.
+- A frame for each boundary line bundle \(\mathcal O(D_i)\). These produce global scalar functions \(t_1,\ldots,t_m\) on the enlarged space \(T\).
+
+Now the toy calculation holds simultaneously for every nonzero \(g_j\):
+\[
+g_j=u_j\prod_{i=1}^m t_i^{e_{ij}},
+\qquad e_{ij}\in\mathbf Z,
+\]
+where \(u_j\) and its inverse are integral regular functions on \(T\). The exponents are just the orders of zero or pole of \(g_j\) along the boundary divisors.
+
+Why can we prescribe Frobenius on *all* the \(t_i\) at once? The map \(T\to\mathbb A^m\) with coordinates \(t_i\) is smooth. At a point where \(t_i=0\), normal crossings supply an independent direction transverse to that divisor. Where \(t_i\ne0\), changing its frame varies \(t_i\) independently. Smoothness then lets us lift characteristic-\(p\) Frobenius successively modulo \(p^2,p^3,\ldots\), while prescribing
+\[
+\Phi^*t_i=t_i^p
+\]
+at every stage. We choose one such \(\Phi\) on the completed affine model, once for the whole piece.
+
+Let \(b\) be a marked point and let \(\pi(b)\) be its ordinary character. The monomial formula gives
+\[
+v(g_j(\pi\Phi b))
+   =\sum_i e_{ij}\,p\,v(t_i(b))
+   =p\,v(g_j(\pi b)).
+\]
+Finite determination now gives the exact identity
+\[
+\boxed{h(\pi\Phi b)=p^2h(\pi b).}
+\]
+
+This explains the two arrows in the **correspondence**
+\[
+M_B(C,\mathrm{SL}_2)^{\mathrm{an}}
+\ \xleftarrow{\ \pi\ }\ E\
+\xrightarrow{\ \pi\Phi\ }\
+M_B(C,\mathrm{SL}_2)^{\mathrm{an}}.
+\]
+A point of \(E\) is a character together with the marks above. The left arrow reads its character now. The right arrow applies Frobenius upstairs and then reads its character. Every geometric character admits such a mark. In particular, if its matrix entries are unbounded, properness still extends its point to the compactification over the valuation ring. Its reduction can land on the boundary, and the \(t_i\) record precisely that behavior. [Construction of the two arrows](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_marked_harmonic_frobenius.tex:101)
+
+## 5. How one marked character gives a section over all untilts
+
+Let \(F\) be algebraically closed and perfectoid of characteristic \(p\), and choose a mark \(b^\flat\) above an \(F\)-representation \(\rho\). Write \(A\) for the coordinate ring of its chosen model \(T\). The mark gives a map \(A/p\to\mathcal O_F\).
+
+The Witt vector ring \(W(\mathcal O_F)\) serves two purposes. It reduces modulo \(p\) to \(\mathcal O_F\), and every marked untilt \(K_y\) supplies an evaluation map
+\[
+\theta_y:W(\mathcal O_F)\longrightarrow\mathcal O_{K_y}.
+\]
+Once \(\Phi\) and \(b^\flat\) are fixed, the universal property of Witt vectors gives a **unique Frobenius-compatible lift** \(\widetilde b:\widehat A\to W(\mathcal O_F)\). Thus we lift the representation data once, before choosing an untilt. Every subsequent evaluation is a ring homomorphism, so the resulting matrices satisfy the surface relation exactly. [Bhatt–Scholze, §2](https://www.math.uni-bonn.de/people/scholze/prisms.pdf#page=14)
+
+Write \(\varphi_W\) for Witt-vector Frobenius. At the marked untilt \(y\), evaluate
+\[
+b_{y,n}=\theta_y\circ\varphi_W^{-n}\circ\widetilde b,
+\qquad n=0,1,2,\ldots .
+\]
+These points satisfy \(\Phi(b_{y,n+1})=b_{y,n}\). On each boundary coordinate, this is the familiar rank-one sequence
+\[
+a^{\sharp_y},\quad (a^{1/p})^{\sharp_y},\quad
+(a^{1/p^2})^{\sharp_y},\ldots .
+\]
+On the rest of the coordinates, the chosen Frobenius lift supplies the corrections needed for the matrices to define a local system.
+
+There is one last point in the proof. Knowing that successive differentials differ by \(p^2\) determines the tower only up to its initial differential. **Why is that differential the one belonging to the original \(\rho\)?** At sufficiently deep levels, the leading Witt coefficients control the finitely many valuation inequalities used to glue the original harmonic map into the tree. This identifies the differential there with the appropriately scaled \(h_F(\rho)\). The exact bonding identity then carries that identification all the way back to level zero. The same argument uses a fixed tree norm when \(h_F(\rho)=0\). [Harmonic comparison at deep levels](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_marked_harmonic_frobenius.tex:197)
+
+In valuation units matched to \(F\), the outcome is
+\[
+h_{K_y}(\rho_{y,n})=p^{-2n}h_F(\rho).
+\]
+If instead every untilt is normalized by \(v_y(p)=1\), define \(s_y\) by \(v_y(a^{\sharp_y})=s_yv_F(a)\); the right side then acquires a factor \(s_y^2\). Changing the marking of the untilt by Frobenius shifts the tower by one level. That shift is what allows the **whole tower** to descend over the Fargues–Fontaine curve. [Fargues–Scholze, §II.1](https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf#page=47)
+
+The analogy with a preferred twistor section is precise at this point. A **marked** input determines one family, and its level-zero Hitchin image is constant across untilts in matched units. The choices of compactification and Frobenius lift are made once for the model; the choice of a point above the character is made for each input. Different marks can produce different ordinary local systems with the same differential. Whether the complex geometry of \(C\) itself selects a preferred mark, or selects the branch given by spectral sharpening on the smooth locus, remains open in this construction. [Full proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/global_marked_harmonic_frobenius.pdf)
+
+
+── USER  28   ·   2026-11-24 17:25 EST ──
+
+There seem to be a bunch of choices here. Is the construction independent of them?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 17:25 EST ──
+
+I’ll check whether changing the Frobenius lift can change an actual word trace while keeping the tilted representation, its mark, and its Hitchin differential fixed.
+
+
+── ASSISTANT   ·   2026-11-24 17:29 EST ──
+
+**The normalized Hitchin differential is independent of the choices. The ordinary character can depend on them.** In the rank-two construction, even if we fix the tilted representation \(\rho\), its mark \(b\), the enhanced model \(T\), and the marked untilt \(K_y\), changing the Frobenius lift \(\Phi\) can change the trace of a loop.
+
+Here is where the freedom enters. The construction prescribes \(\Phi^*(t_i)=t_i^p\) for the boundary coordinates \(t_i\). This controls the valuations that determine the Hitchin differential. In a direction along which all the \(t_i\) are fixed, the requirement on \(\Phi\) is weaker. For a coordinate \(u\) in such a direction, it only prescribes \(\Phi^*(u)\equiv u^p\pmod p\). The first correction, the coefficient of \(p\), can affect an ordinary trace.
+
+One can see this on an actual family of irreducible surface representations. Put
+\[
+A(u)=\begin{pmatrix}u&-1\\1&0\end{pmatrix},
+\qquad B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Send the generators of the first two handles to \((A(u),B)\) and \((B,A(u))\), and all remaining generators to the identity. The surface relation holds because the two commutators are inverses. The trace of the first generator is exactly \(u\).
+
+Choose a point on an open part of this family lying in one stratum, with \(u\) in a finite field \(k\), and fix a mark there. As \(u\) varies, we can vary the divisor frames to keep every \(t_i\) fixed. Thus the trace has nonzero derivative in a direction where the Frobenius lift is free. Smoothness and affineness of \(T\) let us choose two **global** Frobenius lifts whose first corrections on this trace differ by \(1\) at the mark. Frobenius compatibility then makes the two lifted traces differ by \(p\) modulo \(p^2\) in \(W(k)\). Since \(W(k)\) embeds in every marked untilt, the resulting characters are distinct there. Both have Hitchin differential zero.
+
+What *is* canonical has two parts. Once \((T,\Phi,b)\) is fixed, its Frobenius-compatible Witt lift is unique, so compatible changes of coordinates give the same section. And across **all** admissible choices, at level \(n\) and marked untilt \(y\), the construction gives
+\[
+p^{2n}s_y^{-2}\,h_{K_y}(\rho_{y,n})=h_F(\rho),
+\]
+where \(s_y\) compares the valuation at \(y\) with the chosen valuation on \(F\). Thus the construction gives a choice-independent answer over the Hitchin base. Selecting a distinguished section through the **character varieties** would require an additional principle that fixes the freedom visible in the trace calculation. [Construction and scaling formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_marked_harmonic_frobenius.tex:29)
+
+
+── USER  29   ·   2026-11-24 19:05 EST ──
+
+This seems very non-canonical. I wonder if Gromov-Schoen theory gives rise to some kind of Frobenius action on the character variety?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 19:05 EST ──
+
+I’ll check what Frobenius does to the harmonic map in characteristic \(p\), then see which parts of that action still make sense for an ordinary character in mixed characteristic.
+
+
+── ASSISTANT   ·   2026-11-24 19:07 EST ──
+
+Yes, on a canonical part of the Berkovich character variety. For a closed complex curve \(C\) of genus at least two and \(G=\mathrm{SL}_2\), there is a distinguished locus over \(\mathbf C_p\) on which multiplication of building lengths by \(p\) gives a genuine invertible action. On the full character variety, there is a precise obstruction to extending it analytically.
+
+The starting point is simple. If \(u:\widetilde C\to(T,d)\) is an equivariant harmonic map to a tree, replace \(d\) by \(p\,d\). The energy of every competitor is multiplied by \(p^2\), so \(u\) is still harmonic. Its Hopf differential changes from \(q\) to \(p^2q\). In characteristic \(p\), this has an exact counterpart on characters. Applying the field Frobenius **entrywise** to every matrix of \(\rho\) gives a representation \(\rho^{(p)}\), and \(v(a^p)=p\,v(a)\) gives precisely this scaling on its tree. Thus in equal characteristic arithmetic supplies the action and harmonic theory explains its effect. [Gromov–Schoen](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf)
+
+**Over \(\mathbf C_p\), the canonical locus comes from the Gauss section.** Write \(Y=M_B(C,\mathrm{SL}_2)_{\mathbf C_p}^{\mathrm{an}}\) and \(h:Y\to H^0(C,K_C^2)\). For each \(q\), its vertical measured foliation determines a distinguished Berkovich character \(c(q)\) with \(h(c(q))=q\). Concretely, intersections with that foliation give the weights of a Gauss norm in the multicurve trace basis. Doubling a transverse measure doubles all those weights, and likewise for multiplication by \(p\). Hence on the image of the section we have
+\[
+c(q)\longmapsto c(p^2q),\qquad c(q)\longmapsto c(p^{-2}q)
+\]
+as mutually inverse maps. [Gauss section and length formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/graded_skein_reductions_on_arbitrary_hitchin_rays.tex:36)
+
+There is a strong sense in which this action is **forced**. Any continuous map \(F:Y\to Y\) satisfying \(h(F(x))=p^2h(x)\) must obey \(F(c(q))=c(p^2q)\). Indeed, the differentials \(q'\) whose fiber is a single point are dense. Whenever \(p^2q\) is such a differential, there is only one possible value for \(F(c(q))\). Continuity gives the assertion for every \(q\), including singular differentials and zero. [Density of singleton fibers and continuity of the section](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/connectedness_of_all_rank_two_hitchin_fibers.tex:304)
+
+On all of \(Y\), the formula \(x\mapsto c(p^2h(x))\) therefore gives a canonical **continuous self-map**. Its cost is explicit. Every bounded character, for instance, goes to the same point \(c(0)\). And the repo proves that **no everywhere \(\mathbf C_p\)-analytic self-map** of \(Y\) has this scaling law, even for one fixed complex structure and without any equivariance requirement. There is also an obstruction to carrying along the entire tree action by rescaling it. One surface representation has five marked half-lengths \((0,0,3,2,1)\) in the normalization \(v(p)=1\), and no character over any valued extension of \(\mathbf C_p\) realizes \(p\) times that vector. [Analytic obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_marked_harmonic_frobenius.tex:279) · [Five-length obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/five_marked_lengths_detect_the_residue_prime.tex:24)
+
+For the twistor question, this pins down exactly where the missing information lies. Harmonic theory and the Gauss section already prescribe the Frobenius orbit through every \(c(q)\). For a general character \(x\) over \(q\), remembering **which point of the fiber** \(x\) was is the extra task. A construction that does that for every \(x\) would have to go beyond rescaling its harmonic tree, and beyond an analytic self-map of the ordinary character variety.
+
+
+── USER  30   ·   2026-11-24 19:09 EST ──
+
+What if we replace C_p by some bigger field. Can this be fixed?
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 19:09 EST ──
+
+I’ll check which obstructions survive extension of the valued field, and whether any larger coefficient field carries a Frobenius that scales the harmonic map.
+
+
+── ASSISTANT UPDATE   ·   2026-11-24 19:11 EST ──
+
+The five word lengths in the counterexample recover \(v(p)\), so they obstruct rescaling over every valued extension of \(\mathbf C_p\). I also checked the weaker condition of scaling only the Hitchin differential. The analytic obstruction extends to larger fields by a separate trace argument.
+
+
+── ASSISTANT   ·   2026-11-24 19:11 EST ──
+
+If \(L\) is a larger complete field **with a valuation extending the one on \(\mathbf C_p\)**, the obstruction survives. This holds even if \(L\) is algebraically closed and \(v(L^\times)=\mathbf R\). The issue is the fixed value of \(p\), rather than a shortage of possible lengths.
+
+For the closed-surface \(\mathrm{SL}_2\) character variety, there are two distinct statements.
+
+- **Scaling the whole tree action is impossible, even pointwise.** Normalize \(v(p)=1\). There is a representation for which five specified words have half-lengths \((0,0,3,2,1)\). If a representation over *any* real-valued field has half-lengths \(s(0,0,3,2,1)\) on those words, their trace identities force \(v(p)=s\). Thus over every valued extension of \(\mathbf C_p\), only \(s=1\) is possible. These five lengths remember the normalization of the ground field. [Five-length theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/five_marked_lengths_detect_the_residue_prime.tex:24)
+- **Scaling only the Hopf differential still admits no global \(L\)-analytic self-map.** The repo states this over \(\mathbf C_p\), but its proof extends to \(L\), including for maps defined only over \(L\). The multicurve Gauss norms remain multiplicative after scalar extension, and word-trace lengths and Hopf differentials are preserved under restriction to the original Berkovich space. The same growth argument and characteristic-zero trace identity therefore rule out \(h(Fx)=p^2h(x)\). A homeomorphism required only to scale \(h\) is a weaker question. [Gauss norm calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/graded_skein_reductions_on_arbitrary_hitchin_rays.tex:36) · [Analytic obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_marked_harmonic_frobenius.tex:279)
+
+**There is a positive answer if the valuation itself may move.** Between \((\mathbf C_p,v)\) and \((\mathbf C_p,pv)\), keep every monodromy matrix exactly as it is. Every tree length is then multiplied by \(p\), and the Hopf differential by \(p^2\). On Berkovich points the map is simply \(|\cdot|_x\mapsto|\cdot|_x^p\). This preserves the entire character, and its inverse is just as canonical. It moves between two normalizations of the same field.
+
+One can even realize this idea as an action on a **single** characteristic-zero field. Take the Hahn field \(L=\mathbf C_p((t^{\mathbf Q}))\) with its \(t\)-adic valuation. The substitution \(t^r\mapsto t^{pr}\) is a field automorphism with \(v_t(\sigma f)=p\,v_t(f)\). Applying it to every matrix entry gives an invertible semilinear operation on characters with exactly the desired scaling. The price is visible on the original representations: \(v_t\) is trivial on \(\mathbf C_p^\times\), so every original \(\mathbf C_p\)-representation now has zero Hopf differential. [Hahn-field automorphisms](https://arxiv.org/abs/2107.03362)
+
+For the twistor analogy, this points toward a family in which Frobenius **moves the valuation**. Enlarging a single normalized \(p\)-adic fiber can make more Berkovich characters representable by ordinary matrices, but the five-length calculation shows exactly why it cannot implement that motion inside the fiber.

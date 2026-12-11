@@ -1,0 +1,223 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\Ind}{Ind}
+\title{\'Etale induction and local dimension at normal arithmetic spectra}
+\date{}
+\begin{document}\maketitle
+Let $X$ be smooth connected complex projective, $K/\Q_p$ finite,
+and $b$ a full Berkovich $\mathrm{SL}_r$ Hitchin value. Suppose its
+reduced support $Z$ is normal of full degree $r$, with all generic
+multiplicities one. Write $D_X(b)$ for the real local dimension of
+the entire arithmetic image at $b$, in the sense of \cite{Local}.
+Put $q(P)=h^1(P,\mathcal O_P)$ for normal projective $P$.
+
+Index the disjoint integral components of $Z$ by $Z_j$. The image of
+$\pi_1 Z_j$ in $\pi_1 X$ has finite index: over a suitable ordinary
+open the map is finite \'etale, and its fundamental group surjects
+onto $\pi_1X$ downstairs. Let $f_j:Y_j\to X$ be the connected
+finite \'etale cover of this image. The map $Z_j\to X$ lifts
+holomorphically to $Y_j$, maximally among connected \'etale
+intermediates. Put $s_j=\deg(Z_j/Y_j)$. Regarded over $Y_j$, the
+sheets have a holomorphic mean $u_j$; subtract it to obtain $a_j$.
+Its support is a translate of $Z_j$, and stays integral on every
+connected finite \'etale cover of $Y_j$. Indeed the pullback is
+connected by surjectivity on $\pi_1$, and normal by \'etaleness.
+
+Fix free splittings of the integral first homology groups. A mark
+$\eta_j$ is a character of $\Tor H_1(Y_j,\Z)$, extended trivially
+on that splitting. Identify roots of unity at the two coefficient
+places using a fixed algebraic closure of $\Q$. Write $D_j(\eta_j)$
+for the local real dimension at $a_j$ of the arithmetic image with
+determinant fixed to $\eta_j$, and write $-\infty$ if it is absent.
+Let $T_j:H_1(X,\Z)\to H_1(Y_j,\Z)$ be transfer and $\epsilon_j$
+the sign of the permutation on cosets. Call a tuple of marks compatible
+when
+\[
+ \left.\prod_j\epsilon_j^{s_j}(\eta_j\circ T_j)\right|_{\Tor H_1(X,\Z)}=1.
+\]
+This condition is independent of the splittings.
+
+\begin{theorem}\label{add}
+With this notation,
+\[
+ D_X(b)=2\Big(\sum_j q(Y_j)-q(X)\Big)
+           +\max_{\eta\ {\rm compatible}}\sum_j D_j(\eta_j).
+\]
+Consequently $2(q(Z)-q(X))-D_X(b)$ equals the minimum of the sums
+of $2(q(Z_j)-q(Y_j))-D_j(\eta_j)$ over compatible marks. Each
+finite summand is nonnegative and even.
+\end{theorem}
+
+\begin{lemma}\label{mark}
+For a normal full-degree, multiplicity-one spectrum $a$ of a fixed
+finite-determinant system on a smooth projective $Y$, let $e$ be the
+irregularity of the support minus $q(Y)$. The local dimension of
+its fixed-determinant arithmetic image is at most $2e$, and is the
+maximum of the dimensions of the fixed-determinant Betti components
+attaining it. The fixed-determinant complex image contains $a$ if
+and only if this local dimension is $2e$.
+\end{lemma}
+\begin{proof}
+Here and below the determinant at the two places is the same finite
+character $\eta$. There is a direct reduction to ordinary special
+linear groups. If $s$ is the rank, $m$ the order of $\eta$, take
+the cyclic cover $Y_\eta\to Y$ and a connected simply connected
+smooth projective $T$ with a free $\mu_{ms}$-action, by Serre's
+construction \cite{Serre}. The diagonal free quotient
+$Q=(Y_\eta\times T)/\mu_{ms}$ uses $z\mapsto z^s$ on the deck
+group. Its fundamental group is
+$\{(\gamma,z):z^s=\eta(\gamma)\}$. The systems on $Y$ of
+determinant $\eta$ are exactly the special-linear systems on $Q$
+with the central $\mu_s$ acting as $z^{-1}I$, by
+$(\gamma,z)\mapsto z^{-1}\rho(\gamma)$. This identifies character
+spaces algebraically. The scalar condition is open and closed,
+since the conjugacy class of an element of finite order lies in
+a finite discrete list. Multiplication by the finite character has
+zero differential. Hence the corresponding spectra are pullbacks
+under the smooth projection $Q\to Y$, also over Berkovich fields
+by compatibility with finite reciprocal twists and pullback. Its
+fibres are $T/\mu_s$, with $H^1(\mathcal O)=0$. The new support is
+the smooth base change of the original support, embedded in the
+pulled-back cotangent subbundle; its irregularity and that of the
+base are preserved by Leray and cohomology and base change.
+
+Apply the tangent bound and componentwise open-ray argument of
+\cite[Theorem on starting with an arithmetic value]{Normal} to each
+component in this scalar sector. For the unmarked-within-sector
+necessity, if a component $V$ complexly attains $a$, a general
+exclusive realization nearby gives $2e\le\dim V$, using constancy
+of the normal irregularity along arcs and \cite[Theorem~1]{Irreg}.
+Conversely $\dim V=2\dim_{\C} B_\C(V)\le2e$ by the tangent bound.
+Its image thus equals the unique pointwise component through $a$,
+by the normal smoothness theorem. The componentwise orientation
+argument of \cite{Degree} puts that whole image in the arithmetic
+image of this very $V$. For $a=0$ the full-degree reduced
+hypotheses force rank one, which is immediate. The arithmetic
+components have closed images and local dimension equal to their
+individual dimensions \cite[Theorem~1]{Local}; taking their finite
+union gives the stated maximum. Evenness follows from the Betti
+component dimension formula used in \cite{Normal}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{add}]
+Take a common connected finite \'etale Galois cover $X'\to X$
+splitting all coset permutations. Over $X'$ the support decomposes
+into disjoint compact normal components indexed by the cosets for
+each $j$. Choose disjoint neighborhoods equivariantly for the
+finite deck group. For every sufficiently close multiset, its
+pullback has the resulting ordered partition, with the same block
+degrees, by compactness. The coefficients of each block and its
+mean vary continuously: extraction of the factors of a finite
+multiset in separated open sets is continuous, and coefficients
+on the compact base determine their finite-dimensional section
+topology. Blocks for the chosen cosets descend to $Y_j$.
+
+Every nearby arithmetic system is $\bigoplus_j\Ind W_j$ with
+$W_j$ on $Y_j$ having exactly those block spectra. Here is the
+separation argument, also used in \cite[Theorem~1]{Packets}.
+On $X'$ restriction is semisimple. No simple constituent can
+meet two of the separated clusters by compact building separation
+\cite[Theorem~1]{Separation}, applied to each constituent. The
+union of the isotypical spaces of one cluster is preserved by its
+stabilizer and permuted by the original group. It therefore gives
+an honest representation $W_j$ of $\pi_1Y_j$; induction of these
+spaces recovers the system. These assertions apply after valued
+coefficient extension to representatives of Berkovich characters,
+by the direct-sum and finite-cover functoriality in \cite{Packets}.
+Conversely such an induced sum has precisely the union of the
+transported spectra, as may be verified on $X'$.
+
+On a chosen free basis divide $W_j$ by a line character taking
+$s_j$-th roots of its determinant values, trivial on torsion.
+The resulting centered block has finite determinant $\eta_j$.
+Conversely add arbitrary mean forms $u'_j$ to centered blocks by
+line characters trivial on torsion: their real periods specify
+the valuations on a basis of free first homology, realizable
+over a valued extension using Gauss variables. Independent block
+characters and these variables admit a common valued extension,
+as for the product of framed spaces in \cite{Packets}.
+The trace-zero condition is
+\[
+                      \sum_j s_j\operatorname{Tr}_{Y_j/X} u'_j=0.
+\]
+The induced determinant is the product of the transferred block
+determinants and $\epsilon_j^{s_j}$. After imposing zero trace its
+absolute value is one, and compatibility is exactly triviality on
+torsion. Any remaining determinant is corrected by unit characters
+on the free summands of the $Y_j$. Indeed $\oplus_j s_jT_j$ on
+homology modulo torsion is injective since
+$(f_j)_*T_j=[Y_j:X]I$. A unit character on its image extends to
+the free target, the group of absolute-value-one scalars in an
+algebraically closed valued field being divisible. Such corrections
+preserve the means. In the complex construction use positive
+characters for the means and the divisible group $U(1)$ for
+the same correction.
+
+The mean-form space has complex dimension $\sum_j q(Y_j)-q(X)$,
+since trace is onto by pullback. Locally for a fixed tuple of
+marks, induction of multisets gives the product of this mean space
+and the centered block image germs. The forward map is the
+algebraic union of transported multisets. Its inverse on the
+distinguished neighborhoods is the continuous separated-cluster
+extraction followed by centering. The germs are definable in the
+structures used for the local dimension theorem. For example the
+union map is polynomial on spectral coefficients, with finite
+fibres since both the blocks and their means are recovered from
+finitely many partitions at the generic point. Thus real local
+dimensions add. A mark whose centered value is absent contributes
+no germ, since the fixed-determinant images are closed. The union
+over the finitely many compatible markings gives the maximum in
+the formula. Subtraction from $2(q(Z)-q(X))$ and Lemma~\ref{mark}
+complete the proof.
+\end{proof}
+
+\begin{corollary}
+Suppose $q(Z_j)-q(Y_j)\le1$ for all $j$. If $b$ is absent from
+the complex image, every compatible tuple of arithmetic block
+realizations contains a nonzero centered block attained only by
+isolated characters in its marked Betti space. That block is
+strongly absolutely irreducible and unbounded at the specified
+prime. There is a finite list of possible such centered values at
+each prime depending only on $X,r$. In particular, integrality at
+the specified prime of the isolated characters of the finitely many
+indicated torsion-determinant moduli rules out all such discrepancies.
+\end{corollary}
+\begin{proof}
+A nonzero centered tautological class and its complex conjugate
+are independent in the trace kernel: pull back to a resolution
+and use the Hodge decomposition and the degree-one hyperresolution
+description in \cite{Normal}. Thus relative irregularity zero
+forces zero centered sheets, of rank one by reducedness. If every
+nonzero block could be attained on a positive-dimensional marked
+component, Lemma~\ref{mark} and evenness would give dimension two
+for each such block. They would then have complex realizations with
+the same marks, whose induced sum and mean corrections give $b$.
+On every connected finite \'etale base change the original block
+support is integral and reduced, so a nontrivial direct sum after
+restriction would contradict the direct-sum rule there. This proves
+strong absolute irreducibility. A bounded system has zero sheets.
+There are only finitely many subgroups of index at most $r$ in
+the finitely generated $\pi_1X$, finitely many ranks and torsion
+marks on these covers, and finitely many isolated characters in
+each of these moduli. This gives the list. Each of these characters
+is algebraic, hence bounded away from finitely many primes. General
+large-prime comparison for fixed $X,r$ already follows from
+\cite{Uniform}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Normal} \emph{Local equality of the two Hitchin images at a normal spectral support}, project note.
+\bibitem{Local} \emph{Local dimension and an exact fixed-scale period-rank criterion}, project note.
+\bibitem{Irreg} \emph{Spectral irregularity at arbitrary Hitchin values and an obstruction at a fixed prime}, project note.
+\bibitem{Degree} \emph{A compactly supported degree argument for fixed-scale Hitchin images}, project note.
+\bibitem{Packets} \emph{Divisorial collisions, induction, and fixed-scale Hitchin images}, project note.
+\bibitem{Separation} \emph{Separating building sheets along a compact projective test}, project note.
+\bibitem{Uniform} \emph{Uniform exceptional primes in projective families and in bounded detecting genus}, project note.
+\bibitem{Serre} J. de Jong, H. Esnault and M. Groechenig, \href{https://arxiv.org/abs/2206.03590}{\emph{Rigid non-cohomologically rigid local systems}}, Section 3 (Serre's free simply connected construction).
+\end{thebibliography}
+\end{document}

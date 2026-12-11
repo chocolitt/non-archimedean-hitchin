@@ -1,0 +1,79 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[shortlabels]{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{.6ex}
+\raggedbottom
+\newcommand{\V}{\mathbb V}
+\newcommand{\R}{\mathbb R}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem*{proposition}{Proposition}
+\title{A characterization of the spectral projections}
+\date{}
+\begin{document}
+\maketitle
+Let $X$ be a smooth projective connected complex variety and $\V$ a local system with harmonic metric $\nu_x=-\log\|\cdot\|_x$ over a spherically complete algebraically closed non-archimedean field with value group $\R$. Write $S\subset T^*X$ for the support of its spectral cycle and $U\subset X$ for the open set over which the number of distinct spectral covectors is maximal. For $y\in S_x$ write $\xi_y$ for the corresponding covector and $m_y$ for its multiplicity. Fix $-\pi/2<\theta<\pi/2$.
+
+Near $p\in X$, choose a coordinate ball $B$ over which the Liouville form on $S$ has a continuous primitive $H$ with locally subanalytic graph, normalized by $H|_{S_p}=0$ (Lemma~2.5.3 of the paper cited below). Put
+\begin{equation*}
+ t_y=\im(e^{-i\theta}H(y)),\qquad
+ \Omega_B=\{(x,u)\in(B\cap U)\times\R : u\ne t_y\text{ for all }y\in S_x\}.
+\end{equation*}
+We identify the fibers of $\V$ over $B$ with $\V_p$ by parallel transport. We use the operator norm at $p$ to compare their endomorphisms.
+
+\begin{proposition}
+Up to equality almost everywhere, the spectral decomposition for $\theta$
+\begin{equation*}
+                 \V_x=\bigoplus_{y\in S_x} E_y(x)
+\end{equation*}
+is the unique direct sum decomposition indexed by $S_x$ satisfying the following conditions on a set $G\subset U$ of full measure. Write $P_y(x)$ for the corresponding projections.
+\begin{enumerate}[(1)]
+\item For $x\in G$, $y\in S_x$ and $0\ne v\in E_y(x)$, the local parallel extension $\widetilde v$ of $v$ satisfies
+\begin{equation*}
+                  d_x\big(z\mapsto\nu_z(\widetilde v(z))\big)=\re\xi_y\,.
+\end{equation*}
+\item For every $p\in X$ and $\eps>0$ there exists a ball $B$ as above such that
+\begin{equation*}
+       \|C(x,u)-C(x',u')\|_p\le\eps,\qquad
+       C(x,u)=\sum_{t_y<u}P_y(x)\,,
+\end{equation*}
+whenever $(x,u)$ and $(x',u')$ lie in the same connected component of $\Omega_B$ and $x,x'\in G$.
+\end{enumerate}
+The decomposition is automatically orthogonal and $\dim E_y(x)=m_y$ on $G$.
+\end{proposition}
+
+Thus one may move the level $u$ as well as the point $x$. The components in (2) are taken before removing the exceptional set. The condition is imposed also at points $p$ of the discriminant, though the projections themselves are needed only almost everywhere on $U$.
+
+\begin{proof}
+We use the finite splittings of \S4 of \emph{The non-archimedean Hitchin map and integrality of rigid local systems}. Recall that such a splitting $Q$ is parallel on the open strata, or chambers, of a finite subanalytic stratification adapted to $U$. It is orthogonal of ranks $m_y$, and on its $y$-summand the additive norm of any nonzero parallel vector varies by the real part of the integral of the Liouville form along the sheet $y$.
+
+On a stratum $D$ of real codimension one, group the sheets by equality of the restrictions of $\im(e^{-i\theta}\xi_y)$ to $TD$. The error $e(Q)$ is the supremum, over all such strata and groups $I$, of the norms of the jumps of $\sum_{y\in I}Q_y$. By Proposition~4.1.3 there are finite splittings of arbitrarily small error, and
+\begin{equation}\tag{$\ast$}\label{eq:sharp}
+              \operatorname*{ess\,sup}_{x\in U}
+              \max_{y\in S_x}\|Q_y(x)-P_y^\theta(x)\|_x\le e(Q)\,.
+\end{equation}
+
+\emph{Necessity.} Choose a sequence of finite splittings with errors tending to zero. Let $G$ consist of the points lying in a chamber of every splitting at which all the estimates~\eqref{eq:sharp} for this sequence hold. If $e(Q)<1$ and $v$ belongs to the image of $P_y^\theta(x)$, then for $v\ne0$,
+\begin{equation*}
+                          \|v-Q_y(x)v\|_x<\|v\|_x\,.
+\end{equation*}
+By continuity this strict inequality persists for the parallel extensions near $x$. Their norms therefore agree by the ultrametric inequality. The variation of the norm on the image of $Q_y$ gives (1).
+
+Take $Q$ in the sequence with $2e(Q)<\eps$. Near $p$, subdivide so that the sheets extend to the closure of each face (stratum of real codimension one) and the partition by tangential differentials is locally constant there. Then shrink $B$ so that every remaining face has $p$ in its closure and the operator norms at $x\in B$ and at $p$ differ by a factor of at most two. On a face, sheets in the same group have equal $t$-values, since their difference is constant along the face and tends to zero at $p$.
+
+Join the two points of (2) by a path in $\Omega_B$ whose projection crosses faces transversely and avoids strata of higher codimension. Between crossings the sum defined using $Q$ is parallel. At a crossing its indices form a union of whole groups, so its jump has norm at most $2e(Q)$ at $p$. The ultrametric inequality gives the same bound along the entire path and, by~\eqref{eq:sharp}, for the sum defined using $P^\theta$.
+
+\emph{Sufficiency.} Conversely, suppose (1) and (2) hold. At $x\in G$ use the parallel orthogonal decomposition of Lemma~4.3.1 about the ordinary point $x$. Write $v=\sum_z v_z$ in this decomposition. The additive norm of the parallel extension of $v$ is the minimum of the additive norms of its nonzero components, whose differentials at $x$ are the distinct forms $\re\xi_z$. If the minimum is differentiable at $x$, its differential agrees with that of every component attaining it. By (1), for $0\ne v\in E_y(x)$ only $v_y$ attains it. Thus projection to the $y$-summand is injective on $E_y(x)$, and equality of dimensions follows by summing. The decomposition is orthogonal, since in a sum of vectors from the $E_y(x)$ a term of largest norm strictly dominates every other term in its own component.
+
+Fix $0<\eps<1/2$. Cover $X$ by finitely many smaller balls with closures in balls as in (2), again with operator norms comparable within a factor of two. Take a finite subanalytic triangulation subordinate to this cover, adapted to $U$ and to the equalities $t_y=t_z$ in each chart. Refine so the partition by tangential differentials is locally constant on each face. On each chamber the sheets are strictly ordered by $t_y$, since $d(t_y-t_z)$ is nowhere zero for distinct sheets. Each sum over an initial segment of this order has oscillation at most $\eps$ in the flat norm of its chart. Indeed, one may take the level halfway between the two successive values. Taking differences gives the same bound for each $P_y$.
+
+Choose a point of $G$ in each chamber and extend its projections $Q_y$ by parallel transport. Then $\|Q_y-P_y\|_x\le 2\eps$ on $G$ in that chamber. Hence the $Q_y$ are contractions everywhere by continuity. For a nonzero parallel vector $v$ in the image of $Q_y$, the parallel extensions of $v(x)$ and $P_y(x)v(x)$ have identical norm germs at each such $x$, as above. Thus $\nu_x(v(x))-\re H(y)$ is locally Lipschitz with differential zero almost everywhere, hence constant. This proves that $Q$ is a finite splitting.
+
+Finally, fix $x_0$ on a face and a covering chart containing $x_0$. Choose levels immediately above and below each distinct $t$-value at $x_0$. They separate the same groups of sheets throughout a neighborhood of $x_0$. Approach $x_0$ from the two sides through points of $G$. By (2), for each group the two sums of the $P_y$ differ by at most $2\eps$ in the norm at $x_0$. By continuity of the metric, $\limsup_{x\to x_0,\,x\in G}\|Q_y(x)-P_y(x)\|_{x_0}\le2\eps$ on either side. The sums of the $Q_y$ have one-sided limits, so each has jump of norm at most $2\eps$. Each group defined by the tangential differentials is a union of these groups, since equality of values along the face implies equality of tangential differentials. Thus $e(Q)\le2\eps$. By~\eqref{eq:sharp} we have $\|P_y-P_y^\theta\|_x\le 2\eps$ almost everywhere. Let $\eps$ tend to zero.
+\end{proof}
+\end{document}

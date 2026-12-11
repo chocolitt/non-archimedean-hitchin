@@ -1,0 +1,244 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\title{How many local evaluations detect Hitchin conicity?}
+\date{}
+\begin{document}\maketitle
+
+Fix a smooth connected projective complex variety $X$ and $r\ge2$.
+Write $J_K$ for its full Berkovich $\mathrm{SL}_r$ Hitchin image
+and $B$ for its complex Dolbeault image. The weighted action is
+$D_z(b)_j=z^j b_j$, $2\le j\le r$. A local scalar measurement below
+uses one tangent vector $v\in T_xX$ and only the coefficients at $x$.
+Put $L=(r-1)\operatorname{lcm}(2,\ldots,r)$. A test parameter
+$u=(v,P)$ consists of $v$ and a weighted homogeneous polynomial
+$P$ of degree $L$ in the $r-1$ scalar variables of weights $2,\dots,r$.
+Define
+\[
+      F_u(b)=P\big(b_2(v,v),\ldots,b_r(v,\ldots,v)\big).
+\]
+For a tuple of parameters write $F=(F_{u_1},\ldots,F_{u_m})$.
+Then $F(D_z b)=z^L F(b)$. Classical spectra allow finite extensions
+of the prescribed local field.
+
+\begin{theorem}\label{mixed}
+Let $d=\dim_\C B$. For a Zariski general tuple of $d+1$ parameters,
+simultaneously at every mixed-characteristic prime,
+\[
+  J_K=B\quad\Longleftrightarrow\quad F(J_K)=F(B)
+       \quad\Longleftrightarrow\quad F(J_K)\text{ is a positive real cone}.
+\]
+The left condition is equivalent to weighted real or complex conicity
+of $J_K$. If equality fails, a classical $b\in J_K$ witnesses
+$F(b)\notin F(B)$, and all sufficiently large positive multiples
+of $F(b)$ are missing from $F(J_K)$. The observed image is closed.
+
+For $m\le d$, a Zariski general tuple instead satisfies
+$F(J_K)=\C^m$ simultaneously at every mixed-characteristic prime.
+\end{theorem}
+
+The second statement describes the threshold for these generic
+measurements, including at any hypothetical exceptional prime.
+It does not require that an exceptional prime exist.
+
+\begin{lemma}\label{separation}
+The full family of tests has common zero set $\{0\}$ in the Hitchin
+base. Two tuples $a,b$ give identical responses to all tests exactly
+when $a=D_\zeta b$ for some $\zeta^L=1$.
+\end{lemma}
+\begin{proof}
+The degree-$L$ monomials in the scalar variables generate the
+$\mu_L$-invariant ring. Indeed write every exponent of variable $j$
+as a multiple of $\ell/j$ plus a remainder, where
+$\ell=\operatorname{lcm}(2,\dots,r)$. The remainders have total
+weight strictly less than $(r-1)\ell=L$. From a monomial of weight
+$kL$, $k\ge2$, one can therefore peel off $r-1$ blocks of weight
+$\ell$ to get a factor of weight $L$ and argue inductively. A
+finite group quotient separates its geometric orbits. If two
+global tuples have identical tests, at each tangent vector all
+their scalar coefficients agree up to some $\zeta\in\mu_L$.
+Each fixed-$\zeta$ equality cuts out a closed subvariety of $TX$.
+Since $TX$ is irreducible and finitely many such sets cover it,
+one equality holds identically. Polarization gives the same
+identity for the tensor tuples. The converse follows by homogeneity.
+\end{proof}
+
+Let $\mathcal P$ be the irreducible algebraic parameter space
+$TX$ times the vector space of these polynomials. In particular
+the parameters may all be chosen with their base points in any
+prescribed nonempty complex open subset of $X$.
+
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+The projectivization of $B\setminus\{0\}$ has dimension $d-1$
+when $d>0$. For each of its points the zero test parameters form
+a proper algebraic subset of $\mathcal P$ by Lemma~\ref{separation}.
+Thus the incidence of a simultaneous zero of $d$ tests has dimension
+at most $(d-1)+d(\dim\mathcal P-1)<d\dim\mathcal P$. For a
+general tuple, $F_1,\ldots,F_d$ have no common zero on $B$ other
+than zero. Take a geometric Betti component with $d$-dimensional
+Dolbeault image. The polynomial projection theorem \cite[Theorem 1]{Proj}
+gives $(F_1,\ldots,F_d)(J_K)=\C^d$ at every mixed-characteristic
+prime. The same holds for fewer coordinates: the set of prefixes
+which extend to a tuple in the nonempty Zariski open of good
+$d$-tuples contains a nonempty Zariski open. For $d=0$, $B=\{0\}$
+and $J_K=\{0\}$ by the finite restriction theorem, or by
+large-prime equality, local purity and the identity restriction
+\cite{Local,Finite,Map}.
+
+Suppose $d>0$ and now take $m=d+1$. For each exceptional prime
+choose $b_p\in J_K\setminus B$, which may be taken classical.
+Indeed inclusion $J_K\subseteq B$ would force equality by
+\cite[Theorem 1]{Degree}, and classical values are dense.
+There are only finitely many such primes \cite[Theorem B]{Map},
+and passing to a finite local extension does not affect the full
+image. For every $a\in B$ some test distinguishes $a$ from $b_p$,
+since $B$ contains the full complex orbit of $a$. The incidence
+of simultaneous equalities $F_{u_i}(a)=F_{u_i}(b_p)$ in
+$B\times\mathcal P^m$ therefore has dimension at most
+$d+m(\dim\mathcal P-1)<m\dim\mathcal P$. Exclude the Zariski
+closures of these finitely many projected incidences. We now have
+$F(b_p)\notin F(B)$ at every bad prime.
+
+Use the weighted radius $N(b)=\max_j\|b_j\|^{1/j}$. For a good
+choice of the first $d$ tests, $F$ is nonzero on the compact link
+$B\cap\{N=1\}$. The mixed-characteristic blowdown theorem
+\cite[Theorem 1]{Zoom} implies that for fixed $p$ every sequence
+$a_i\in J_K$ with $N(a_i)\to\infty$ approaches this link after
+normalization by $D_{1/N(a_i)}$. Hence
+$\|F(a_i)\|\ge c_p N(a_i)^L$ outside a bounded set, with $c_p>0$.
+In particular the restriction to $J_K$ is proper. Its ordinary
+blowdown satisfies
+\[
+                   T^{-L} F(J_K)\longrightarrow F(B)
+                   \qquad (T\to\infty)
+\]
+in the closed-set sense. The lower inclusion follows by applying
+$F$ to approximating rescaled spectra; for the upper one, the
+bound just proved makes $D_{1/T}a$ bounded whenever
+$T^{-L}F(a)$ is bounded, so a subsequence converges in $B$.
+If arbitrarily large multiples of $F(b_p)$ were attained, this
+limit would put $F(b_p)$ in $F(B)$. If $J_K=B$, on the other
+hand, the observed image is complex conical by homogeneity.
+\end{proof}
+
+\begin{theorem}\label{equal}
+Suppose $K$ has positive characteristic and $D$ is the dimension
+of the reduced geometric character variety in that characteristic.
+With $m=\lfloor D/2\rfloor+1$, there is a dense real open definable
+subset of $\mathcal P^m$ on which
+\[
+ J_K\text{ is a weighted complex cone}\quad\Longleftrightarrow\quad
+ F(J_K)\text{ is a complex cone}.
+\]
+For these choices $F(J_K)$ is closed. If conicity fails, a classical
+$b\in J_K$ and a single $z\in S^1$ may be fixed before choosing
+the tuple, so that $z^LF(b)$ is outside $F(J_K)$ throughout this
+open set.
+\end{theorem}
+\begin{proof}
+The image $J_K$ is closed, definable and of real dimension $D$,
+and is positively homogeneous \cite{Positive,Angular}. Its
+weighted unit link, when nonempty, has real dimension $D-1$.
+For each point of the link the individual zero tests have real
+codimension at least two in $\mathcal P$, by algebraicity in the
+test parameter and Lemma~\ref{separation}. Counting dimensions of
+the simultaneous incidence, and taking its definable closure
+after projection, shows that generically $F$ has no zero on
+the link. Compactness gives properness on $J_K$ by homogeneity.
+For $J_K=\{0\}$ the conclusion is immediate.
+
+If conicity fails, there is a classical $b$ with finitely many
+attained unit phases \cite[Theorem 1]{Angular}. Choose $z\in S^1$
+so none of the $D_{\zeta z}b$, $\zeta\in\mu_L$, is in $J_K$.
+For each $a\in J_K$ its responses coincide with those of $D_z b$
+on a proper algebraic subset of the individual parameter space.
+The dimension of the definable incidence of $m$ such equalities
+is at most
+\[
+                  D+m(2\dim_\C\mathcal P-2)
+                         < 2m\dim_\C\mathcal P.
+\]
+The closure of its projection has the same strict dimension bound.
+Outside this closed exceptional set $F(D_zb)=z^L F(b)$ is missing.
+Conicity in the other direction follows by homogeneity.
+\end{proof}
+
+\section*{Recovering the contingent cone after restriction}
+There is also a pointwise test using just tensor evaluations. For
+$v\in T_x X$ let $A_v(a)=(a_j(v^{\otimes j}))_{j=2}^r$ and for a
+tuple of such vectors write $A=(A_{v_1},\ldots,A_{v_m})$. These
+maps are complex linear in the coefficients and intertwine the
+weighted dilations. All tangent cones below are the ordinary real
+contingent cones in coefficient space.
+
+\begin{theorem}\label{tangent}
+In either characteristic let $D=\dim_{\R}J_K$ and fix $b\in J_K$.
+For $m=\lfloor D/2\rfloor+1$ and a dense real open definable set
+of $m$-tuples of tangent vectors of $X$,
+\[
+             T_{A(b)} A(J_K)=A(T_b J_K).
+\]
+Given any finite list of ambient vectors $w$ at $b$, the tuple can
+generically also be chosen so that, for each listed vector,
+\[
+            w\in T_b J_K\quad\Longleftrightarrow\quad
+            A(w)\in T_{A(b)}A(J_K).
+\]
+In particular the same tuple can test the inward, outward and phase
+vectors $-E_b,E_b,iE_b$, where $E_b=(j b_j)_j$. The generic set
+in this statement may depend on $b$ and on the list.
+\end{theorem}
+\begin{proof}
+Put $J=J_K$, choose Euclidean norms and form the compact set
+\[
+  S_b=\overline{\{(a-b)/\|a-b\|:a\in J,\ a\ne b\}}.
+\]
+It is definable of real dimension at most $D$. For each nonzero
+tensor tuple $h$, the equations $A_v h=0$ define a proper algebraic
+subset of $TX$ by polarization. Hence the incidence of tuples in
+$(TX)^m$ annihilating some point of $S_b$ has real dimension at
+most $D+m(2\dim_{\C}TX-2)<2m\dim_{\C}TX$. Its projection is
+closed by compactness. Off this projection there is $c>0$ with
+$\|A(a-b)\|\ge c\|a-b\|$ for all $a\in J$. If
+$(A(a_n)-A(b))/t_n$ converges with $t_n\downarrow0$, this estimate
+makes $(a_n-b)/t_n$ bounded; any subsequential limit belongs to
+$T_bJ$ and maps to the prescribed vector. The reverse inclusion
+follows by continuity.
+
+For any listed $w\notin T_bJ$, repeat the incidence argument on
+the closure of the unit directions of $w-h$ for $h\in T_bJ$.
+This set also has dimension at most $D$: the tangent cone is the
+zero-parameter fibre in the boundary of the definable set
+$\{(t,(a-b)/t):t>0,\ a\in J\}$, whose dimension is $D+1$.
+Avoiding this extra set prevents $A(w)=A(h)$ for every $h\in T_bJ$.
+Intersect the finitely many dense open sets so obtained. Empty
+direction sets impose no conditions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Proj}\emph{Polynomial projections of fixed-prime Hitchin images},
+\nolinkurl{polynomial_projections_of_fixed_prime_hitchin_images.tex}.
+\bibitem{Map}\emph{The non-archimedean Hitchin map},
+\nolinkurl{the_nonarchimedean_hitchin_map.tex}.
+\bibitem{Degree}\emph{A compactly supported degree argument for
+fixed-scale Hitchin images},
+\nolinkurl{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}.
+\bibitem{Zoom}\emph{Limits of the complex and building Hitchin images},
+\nolinkurl{asymptotic_complex_and_building_hitchin_images.tex}.
+\bibitem{Local}\emph{Local dimension and an exact fixed-scale
+period-rank criterion},
+\nolinkurl{local_dimension_and_exact_fixed_scale_period_rank_criterion.tex}.
+\bibitem{Finite}\emph{Geometric restriction tests for fixed-scale
+Hitchin images}, \nolinkurl{finite_restriction_tests_and_fixed_scale_hitchin_images.tex}.
+\bibitem{Positive}\emph{Local period polyhedra for equal-characteristic
+Hitchin images}, \nolinkurl{local_period_polyhedra_in_equal_characteristic.tex}.
+\bibitem{Angular}\emph{Angular saturation and parity of
+equal-characteristic Hitchin images},
+\nolinkurl{equal_characteristic_angular_saturation_and_parity.tex}.
+\end{thebibliography}
+\end{document}

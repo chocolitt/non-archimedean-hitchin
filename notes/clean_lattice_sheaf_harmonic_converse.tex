@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathscr B}
+\newcommand{\GL}{\mathrm{GL}}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\length}{\operatorname{length}}
+
+\title{From clean positive lattice sheaves to harmonic building maps}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The input below is an actual ordinary sheaf of free $\Z_2$-lattices,
+not merely a characteristic-two microlocal object.  Its full positive
+microsupport is prescribed by a smooth holomorphic spectral cover.
+We recover a harmonic building map from this input.  The essential
+local assertion is that the absence of extra microsupport forces
+opposite lattice flags at a real phase collision.  We also explain
+why stable antimicrolocalization of a simple $\F_2$-object does not
+automatically supply this integral input.  No ramification-parity
+vanishing theorem is asserted.
+
+\section{The integral input and the statement}
+
+Let $X$ be a connected smooth projective complex surface, equipped
+with a K\"ahler metric.  Let $S\hookrightarrow T^*X$ be a smooth
+reduced Lagrangian surface, finite of full degree $r$ over $X$.
+Write $\pi:S\to X$, $\ell(q)\in T^*_{\pi(q)}X$ for its tautological
+covector, and $\lambda$ for the induced closed holomorphic one-form
+on $S$.  Suppose a real-analytic phase
+\[
+ \vartheta:S\longrightarrow\R/\Z,
+ \qquad d\vartheta=\operatorname{Re}\lambda
+\]
+is specified.  On $M=X_{\R}\times\R/\Z$ set
+\[
+ \Lambda^+=\{
+  (\pi(q),\vartheta(q);-\tau\operatorname{Re}\ell(q),\tau):
+  q\in S,\ \tau>0\}.
+\]
+The embeddedness assumption makes this a smooth embedded conic
+Lagrangian.  In particular its nonzero covectors have $\tau>0$.
+
+Put $O=\Z_2$ and $k=\F_2$.  We impose the following integral
+hypotheses on $\cP$:
+\begin{enumerate}
+\item $\cP$ is an ordinary, degree-zero real-constructible sheaf of
+ $O$-modules with free stalks of a fixed finite rank $N>0$.
+\item $\cP[1/2]$ is a rational local system.  On
+ $\widetilde X\times\R$ choose its constant-fiber description $V$
+ so that its descent action is
+ \begin{equation}\label{eq:descent}
+ (\gamma,n):(x,t,v)\longmapsto
+ (\gamma x,t+n,2^n\rho(\gamma)v),
+ \qquad \rho:\pi_1(X)\to\GL(V).
+ \end{equation}
+ This convention fixes the orientation of the scalar-two period.
+\item $\SS(\cP)\setminus0_M=\Lambda^+$, and the microlocal stalk
+ on each smooth sheet is a single $k$, with the usual local Morse
+ shift.  In particular this is a full microsupport assertion, not
+ just a statement on a dense regular subset.
+\end{enumerate}
+
+\begin{theorem}\label{thm:converse}
+Under these hypotheses $N=r$.  The stalk lattices of $\cP$ determine
+a unique continuous $\rho$-equivariant map
+\[
+ u:\widetilde X\longrightarrow\cB(\GL_r(\Q_2))
+\]
+to the enlarged building, with $\cP$ its strict norm-lattice sheaf.
+The map $u$ is locally Lipschitz and harmonic.  Away from a closed
+subanalytic subset of real codimension at least two it locally lies
+in one apartment, with pluriharmonic weight functions $a_i$ satisfying
+\[
+ 2\partial a_i=\lambda_i,
+\]
+where $\lambda_i$ are the local sheets of $S$.
+Thus its spectral cycle is exactly $S$.  If $\rho$ is semisimple,
+this realizes $S$ as the harmonic spectral cycle of that
+representation.
+\end{theorem}
+
+Together with the forward result of \cite{Forward}, this gives a
+converse with the \emph{whole integral realization} as input.  It
+does not construct such a realization from a formal simple
+microlocal object.
+
+\section{Strict lattices, norms, and the rank identity}
+
+Since all stalks are torsion-free, the natural map
+$\cP\to\cP[1/2]$ is injective.  We therefore regard its lifted
+stalks as lattices $L_x(t)\subset V$.
+
+\begin{lemma}\label{lem:norm}
+For each $x$, the lattices $L_x(t)$ decrease with $t$, use the strict
+boundary convention, and satisfy
+\[
+ L_x(t+1)=2L_x(t).
+\]
+They define a splittable additive norm
+\begin{equation}\label{eq:norm}
+ \nu_x(v)=\sup\{t:v\in L_x(t)\},\qquad
+ L_x(t)=\{v:\nu_x(v)>t\}.
+\end{equation}
+The resulting norm map is continuous.
+\end{lemma}
+
+\begin{proof}
+Restriction to a vertical line is noncharacteristic: its conormal
+has $\tau=0$, whereas every nonzero microsupport covector has
+$\tau>0$.  On the line the microsupport is therefore positive.
+At a jump, the generization to the future side is an isomorphism;
+the generization to the past side is injective because the sheaf
+is a subsheaf of the constant rational system.  This proves
+monotonicity and the strict, future-side boundary convention.
+The period follows from \eqref{eq:descent}.
+
+Membership of a fixed vector in the stalks of a subsheaf of a
+constant sheaf is an open condition.  Its membership set on the
+vertical line is consequently an open initial interval.  Periodicity
+and the lattice property make its endpoint finite for $v\ne0$,
+and give \eqref{eq:norm}.  The module property implies the
+ultrametric inequality, units preserve the norm, and
+$\nu_x(2v)=1+\nu_x(v)$.
+
+In one period the lattice chain lies between a lattice $L$ and $2L$.
+It is a flag in $L/2L$; an adapted residue basis lifts to a basis
+of $L$.  This proves that the norm is splittable, hence is a point
+of the enlarged building.
+
+For continuity, fix $x_0$ and choose time cuts just before and
+after each of the finitely many phase values in $S_{x_0}$.
+The cuts avoid the projection of the microsupport.  Thus the
+lattices at all these cuts are constant for $x$ near $x_0$.
+Properness of $\pi$ and continuity of $\vartheta$ ensure that all
+nearby phases stay in arbitrarily small intervals around the old
+ones.  There are no lattice jumps outside these intervals.  The
+fixed cut lattices and monotonicity then show, uniformly for
+$v\ne0$, that $\nu_x(v)$ and $\nu_{x_0}(v)$ lie in the same small
+phase interval, after shifting both by an integer.  Consequently
+\[
+ d_\infty(\nu_x,\nu_{x_0})
+ =\sup_{v\ne0}|\nu_x(v)-\nu_{x_0}(v)|\longrightarrow0.
+\]
+This metric is equivalent, with rank-dependent constants, to the
+enlarged-building metric.  Equivariance is immediate from
+\eqref{eq:descent}.  Finally a subsheaf of a constant sheaf is
+determined by these membership conditions, so the recovered strict
+lattice sheaf is the original $\cP$.
+\end{proof}
+
+\begin{proposition}\label{prop:rank}
+The ordinary rank is the sum of the positive microlocal torsion
+lengths met by a generic vertical circle.  In particular $N=r$.
+\end{proposition}
+
+\begin{proof}
+On the etale locus of $\pi$, write the phases locally as $a_i$
+modulo $\Z$.  Distinct sheet covectors are unequal at every point,
+so $d(a_i-a_j)\ne0$.  Hence the phases are pairwise distinct at a
+generic point of this locus.  There the vertical circle meets
+$r$ separate simple fronts.  A positive jump is an inclusion
+$L_+\subset L_-$ whose quotient is the microlocal module, up to
+shift.  Its length is one under our hypotheses.  Adding lengths
+over the circle gives
+\[
+ \sum\length_O(L_-/L_+)
+ =\length_O(L/2L)=N.
+\]
+This proves both assertions.
+\end{proof}
+
+This identity already prevents increasing the ordinary rank by
+adding an invisible free local-system summand with the same
+scalar-two period.  Such a summand would add rank but no vertical
+jump length.  Equivalently an invertible integral monodromy cannot
+be scalar $2$ on a nonzero free lattice.
+
+\section{The flag calculation at a phase collision}
+
+We give the elementary local calculation, including its boundary
+convention.  Let $W$ be an $s$-dimensional $k$-space.  In the
+$(h,t)$-plane consider the lines $t=c_i h$, where
+$c_1<\cdots<c_s$.  A subsheaf $F$ of the constant $W$ is assumed
+to be $W$ below all the lines and zero above all the lines, to
+drop by one dimension at each line, and to use the smaller
+future-side stalk at a line.  In particular $F_{(0,0)}=0$.
+The chambers on $h>0$ and $h<0$ determine complete flags
+$F_\bullet$ and $G_\bullet$ in $W$, indexed by dimension.
+
+\begin{lemma}\label{lem:flags}
+Suppose the microsupport of $F$ at the origin contains no nonzero
+directions except positive multiples of $d(t-c_i h)$.  Then
+\[
+ F_{s-j}\oplus G_j=W\qquad(1\le j<s).
+\]
+Thus the two flags are opposite.
+\end{lemma}
+
+\begin{proof}
+Choose $c_j<c<c_{j+1}$ and put $\phi=t-ch$.  The covector
+$d\phi$ is forbidden by the hypothesis, so its local Morse complex
+vanishes.  Since the origin stalk is zero, this Morse complex is
+a shift of the derived sections of $F$ on a sufficiently small
+negative half-disc $\{\phi<0\}$.
+
+Positive radial contraction identifies this calculation with an
+open angular interval.  At its positive-$h$ end the subspace is
+$F_{s-j}$; at its negative-$h$ end it is $G_j$; in its central
+part it is $W$.  Cover the interval by a left and a right open
+interval with overlap inside this central part.  On either side
+the subspaces form a nested flag.  An adapted basis writes that
+restriction as a constant endpoint subspace plus extensions by
+zero from proper open half-intervals, each with one endpoint at
+the boundary of that piece.  These
+extra summands have zero derived global sections.  Hence the two
+pieces have derived sections $F_{s-j}$ and $G_j$, respectively,
+and their overlap has sections $W$.
+
+Mayer--Vietoris therefore gives, up to the common Morse shift, the
+two-term complex
+\begin{equation}\label{eq:morse}
+ [\ F_{s-j}\oplus G_j\ \xrightarrow{\ (v,w)\mapsto v-w\ }\ W\ ].
+\end{equation}
+Its kernel is $F_{s-j}\cap G_j$ and its cokernel is
+$W/(F_{s-j}+G_j)$.  Acyclicity for each $j$ proves the claim.
+\end{proof}
+
+For $s=2$ the test is particularly transparent.  If the two side
+lines agree, \eqref{eq:morse} has a nonzero kernel and cokernel;
+an additional middle-slope microsupport direction appears.  If
+they differ, the map is an isomorphism and the two norm directions
+are opposite.  This is the obstruction to folding the same lattice
+flag back onto itself.
+
+We now apply the calculation on the etale locus of $S\to X$.
+Each local phase is a real-analytic function $a_i$ with
+$da_i=\operatorname{Re}\lambda_i$.  Away from all phase ties,
+the chamber lattices give one fixed adapted basis, so $u$ lies
+in an apartment with weights $a_i$.
+
+At a generic point of a phase-tie hypersurface, every tie through
+that point either is the same hypersurface germ or belongs to a
+different phase level.  For one cluster of $s$ phases, choose a
+local equation $h=0$ for this hypersurface and write
+\[
+ a_i=a+g_i h.
+\]
+The numbers $c_i=g_i(x_0)$ are distinct: otherwise two sheet
+covectors would coincide at $x_0$.  After reindexing they have the
+order used in Lemma~\ref{lem:flags}.
+
+Choose constant outer lattices $L_{\rm early}\supset L_{\rm late}$
+at time cuts surrounding just this cluster.  The time window is
+shorter than one, so monotonicity and periodicity give
+\[
+ 2L_{\rm early}\subset L_{\rm late}\subset L_{\rm early}.
+\]
+Across either side of the hypersurface there are $s$ simple jumps;
+therefore
+$W=L_{\rm early}/L_{\rm late}\simeq k^s$.
+The constant lower lattice embeds in $\cP$ on the neighborhood,
+and $\cP/L_{\rm late}$ is a subsheaf of constant $W$.  Its collision
+stalk is zero by the strict vertical convention.  The two sides
+give precisely the flags of the lemma.
+
+For completeness the straight fan is a valid local model even when
+the $g_i$ are not constant.  Their order remains fixed nearby.
+A piecewise-linear change of the $t-a$ coordinate, depending
+continuously on the other coordinates, simultaneously straightens
+the graphs $t-a=g_i h$.  For a chosen intermediate $c$ it can also
+preserve the extra graph $t-a=ch$ and its two sides.  This identifies
+the local-cohomology calculation with the straight fan calculation.
+Alternatively take a transverse two-disc containing the vertical
+direction; it is noncharacteristic since its conormal has $\tau=0$.
+The chamber lattices are constant in the remaining directions.
+
+Clean microsupport now gives opposite flags.  A common adapted
+residue basis lifts to a lattice basis and gives one apartment
+on both sides, with the analytically continued weights $a_i$.
+When several clusters occur at different heights, carry out this
+construction in each graded block of the fixed coarse lattice
+chain.  Compatible lifts give a single basis for the entire chain.
+
+\section{The exceptional set and harmonic removability}
+
+The branch locus is complex analytic of complex codimension at
+least one.  On its complement every phase-equality locus is a
+smooth real-analytic hypersurface, since $d(a_i-a_j)\ne0$.
+The intersections of unequal hypersurface germs have real
+codimension at least two; coincident germs were handled by the
+multi-flag argument.  A subanalytic stratification of this finite
+phase data therefore gives a closed subanalytic exceptional set
+$E\subset X$ of real codimension at least two, outside which the
+preceding local-apartment conclusion holds.  The phase data are
+subanalytic also near the branch locus, by proper projection from
+the finite real-analytic cover; thus this choice is local across
+that locus as well.
+
+On $X\setminus E$, each weight is locally the real part of a
+holomorphic primitive, because $S$ is Lagrangian.  It is harmonic
+for the K\"ahler metric.  An apartment is convex in the building;
+metric projection onto it does not increase energy.  Consequently
+the local apartment map is harmonic as a building-valued map.
+
+The spectral covectors are bounded on compact subsets.  They
+therefore bound the derivatives of all these apartment maps
+uniformly.  Lemma~\ref{lem:norm} has already given continuity
+everywhere.  A closed subanalytic set of real codimension at least
+two can be avoided by paths whose lengths are arbitrarily close
+to the length of a given short segment.  For instance a generic
+two-segment perturbation avoids it, since the cones from the two
+endpoints over that set have codimension at least one.  Integrating
+the uniform derivative bound on such paths and using continuity
+proves that $u$ is locally Lipschitz across $E$ as well.
+
+\begin{lemma}\label{lem:remove}
+Let $Z$ be a locally finite Euclidean building.  A locally
+Lipschitz map from a Riemannian manifold to $Z$ which is harmonic
+off a closed subanalytic set of real codimension at least two is
+harmonic everywhere.
+\end{lemma}
+
+\begin{proof}
+Such a set has local $W^{1,2}$-capacity zero.  Indeed stratify it
+into smooth strata.  A smooth stratum of codimension two has
+zero capacity by logarithmic cutoffs in its normal two-disc;
+strata of larger codimension use the usual radial cutoffs.
+Countable coverings of the strata and subadditivity of capacity
+give the assertion for the whole set.
+
+On a small ball let $v$ be the energy-minimizing map with the same
+Sobolev boundary values as $u$.  Existence and local Lipschitz
+regularity hold for these targets; see \cite[Corollary 4.3 and
+Theorem 2.4]{GS}.  The function $w=d(u,v)$ belongs to $H^1$, has
+zero boundary trace, and is weakly subharmonic off the exceptional
+set by \cite[Lemma 5.3]{GS}.  Capacity cutoffs extend the inequality
+across the set: in the weak inequality tested against
+$\eta\chi_n$, the error is bounded by
+\[
+ \|\eta\|_\infty\|\nabla w\|_{L^2}
+                 \|\nabla\chi_n\|_{L^2}\longrightarrow0,
+\]
+where $\chi_n$ vanishes near the exceptional set and tends to one.
+The weak maximum principle for $w\in H^1_0$, with $w\ge0$, gives
+$w=0$.  Thus $u=v$ and is harmonic on the ball.
+\end{proof}
+
+Applying this lemma proves Theorem~\ref{thm:converse}.  The spectral
+cycle is $S$ because its forms agree with the $\lambda_i$ on the
+dense local-apartment locus.  The theorem constructs the harmonic
+map itself; it does not require a prior existence theorem for
+the rational monodromy.  Semisimplicity is only needed when
+identifying it with the usual representation-theoretic spectral
+construction.
+
+\section{Why a simple characteristic-two object is not the input}
+
+The distinction from standard sheaf quantization is categorical
+as well as geometric.  For example the doubling theorem of
+Nadler--Shende gives a stable-category right inverse to an
+appropriate microlocalization functor under its stated hypotheses
+\cite[Theorem 7.17]{NS}.  It does not assert degree-zero free
+integral stalks or a scalar-two rational period.
+
+\begin{proposition}\label{prop:additive}
+Let $M_0$ be a simple $O$-microlocal object on a smooth support,
+locally a shifted copy of $k$.  Any additive antimicrolocalization
+functor applied to $M_0$ produces an object whose rationalization
+vanishes.  It cannot produce a nonzero sheaf satisfying the
+integral hypotheses of Theorem~\ref{thm:converse}.
+\end{proposition}
+
+\begin{proof}
+The local derived endomorphism complex has no negative cohomology
+and its degree-zero cohomology is $k$.  Thus the local-to-global
+spectral sequence in degree zero gives
+\[
+ \operatorname{End}^0(M_0)=H^0(S,k).
+\]
+This remains true with the usual sign or Maslov gluing: the
+degree-zero endomorphism sheaf is still the constant sheaf $k$,
+and negative local endomorphisms still vanish.  No triviality of
+the full derived endomorphism algebra is asserted.  In particular
+$2\operatorname{id}_{M_0}=0$.  An additive functor preserves this
+identity.  After inverting $2$, its image has zero identity and
+is the zero object.  In contrast multiplication by $2$ is a
+nonzero injective endomorphism of every nonzero free stalk of
+$\cP$, and $\cP[1/2]$ has rank $r$.
+\end{proof}
+
+Nor does adjoining finitely many perfect locally constant
+$O$-complexes repair the period.  Their rational cohomology has
+circle monodromy preserving an integral lattice, so every
+eigenvalue has valuation zero.  This property survives finite
+cones, extensions, and direct summands; torsion objects add
+nothing after rationalization.  Scalar-two monodromy has
+valuation one instead.  This observation is only about these
+specified operations, not arbitrary non-locally-constant integral
+constructions or compatible towers of higher coefficient lifts.
+
+\begin{remark}
+For the Legendrian lift above, equality of normalized covectors
+after a time shift forces equality of the points of $S$, by its
+embeddedness.  Hence there are no nonintegral time-translation
+Reeb chords.  This geometric property by itself does not remove
+the coefficient and period obstructions just described.
+\end{remark}
+
+\begin{remark}
+The smooth odd-ramification geometric covers in \cite{Odd},
+including their integral-period variants, are not counterexamples
+to Theorem~\ref{thm:converse}.  Combined with the established
+harmonic parity theorem for product quotients \cite{Products},
+the theorem says that those variants cannot have an ordinary
+free integral realization with semisimple rational background
+satisfying all the hypotheses here.  A formal characteristic-two
+microlocal object on them is a strictly weaker datum.
+The unrestricted parity problem for genuine harmonic spectra
+remains unresolved by this note.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{GS}
+M. Gromov and R. Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity
+for lattices in groups of rank one},
+Publ. Math. IH\'ES \textbf{76} (1992), 165--246.
+\url{https://www.numdam.org/item/PMIHES_1992__76__165_0.pdf}.
+
+\bibitem{NS}
+D. Nadler and V. Shende,
+\emph{Sheaf quantization in Weinstein symplectic manifolds},
+arXiv:2007.10154v4, July 18, 2026, Section 7.
+\url{https://arxiv.org/pdf/2007.10154}.
+
+\bibitem{Forward}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf},
+companion note, \path{harmonic_lattice_microsupport.tex}.
+
+\bibitem{Odd}
+\emph{A smooth geometric spectral cover with odd ramification},
+companion note, \path{geometric_odd_ramification_example.tex}.
+
+\bibitem{Products}
+\emph{Smooth spectral surfaces on quotients of products of curves},
+companion note, \path{smooth_spectral_product_quotients.tex}.
+\end{thebibliography}
+\end{document}

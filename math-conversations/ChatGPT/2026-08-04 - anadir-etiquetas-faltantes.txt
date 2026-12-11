@@ -1,0 +1,620 @@
+Añadir etiquetas faltantes
+==========================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-08-04 03:23 EDT ──
+
+Let $X$ be a compact Riemann surface and C(X) the character variety parametrizing conjugacy classes of semisimple representations $\pi_1(X)\to GL_r(\mathbb{Q}_p)$. Is there a reference for the fact that the energy functional on C(X) is proper?
+
+
+── ASSISTANT ──
+
+Yes, **with one important qualification concerning \(GL_r\) and the central direction**.
+
+### The direct reference
+
+Fix a finite generating set \(S\subset \pi_1(X)\), and let \(\mathscr B^{\mathrm{enl}}\) denote the enlarged Bruhat–Tits building associated with \(GL_r(\mathbb Q_p)\). For a representation \(\rho\), set
+\[
+\lambda_S(\rho)
+  =
+  \inf_{x\in\mathscr B^{\mathrm{enl}}}
+  \left(
+    \sum_{s\in S} d\bigl(x,\rho(s)x\bigr)^2
+  \right)^{1/2}.
+\]
+The clean reference is:
+
+> **A. Parreau**, *Espaces de représentations complètement réductibles*,  
+> J. London Math. Soc. (2) **83** (2011), 545–562, Proposition 25.
+
+Proposition 25 states that \(\lambda_S\) is continuous and descends to a **continuous proper function** on the maximal Hausdorff quotient \(R//G\). For \(G=GL_r(\mathbb Q_p)\), Parreau’s completely reducible representations are precisely the semisimple linear representations, so this quotient is the character space in your question. :chatgpt-content-reference{index="0"}
+
+The same compactness statement is also recorded in:
+
+> **A. Parreau**, *Compactification d’espaces de représentations de groupes de type fini*,  
+> Math. Z. **272** (2012), 51–86, §5.5, especially Proposition 5.5 and the remark immediately following it.
+
+There she states directly that bounded \(\lambda_S\) puts the conjugacy class in a fixed compact subset, and refers back to the 2011 paper for continuity and properness. :chatgpt-content-reference{index="1"}
+
+Thus, if by “energy” you mean the discrete energy of the equivariant map from the Cayley graph,
+\[
+E_S(\rho)=\frac12\,\lambda_S(\rho)^2,
+\]
+then Parreau’s Proposition 25 is exactly the desired reference.
+
+### Dirichlet energy of the equivariant harmonic map
+
+Suppose instead that
+\[
+E_X(\rho)
+   =
+   \inf_u \frac12\int_X |du|^2
+\]
+is the Dirichlet energy of a \(\rho\)-equivariant harmonic map
+\[
+u:\widetilde X\longrightarrow \mathscr B^{\mathrm{enl}}.
+\]
+For fixed \(X\) and \(S\), the standard comparison is
+\[
+\lambda_S(\rho)^2\leq C_{X,S}\,E_X(\rho).
+\]
+Indeed, the local gradient estimate for energy-minimizing maps into nonpositively curved complexes bounds the Lipschitz constant of \(u\), on a fixed compact set in \(\widetilde X\), by \(C\sqrt{E_X(\rho)}\). Applying this along finitely many lifted loops representing the elements of \(S\) gives the displayed inequality. The relevant analytic estimate is Theorem 2.4 of:
+
+> **M. Gromov and R. Schoen**, *Harmonic maps into singular spaces and \(p\)-adic superrigidity for lattices in groups of rank one*,  
+> Publ. Math. IHÉS **76** (1992), 165–246. :chatgpt-content-reference{index="2"}
+
+Conversely, a fixed one-vertex cell decomposition of \(X\), followed by geodesic extension and CAT(0) coning, gives
+\[
+E_X(\rho)\leq C'_{X,S}\lambda_S(\rho)^2.
+\]
+Thus the two energies are coarsely equivalent. In particular, Parreau’s properness implies
+\[
+[\rho_n]\longrightarrow\infty\text{ in }C(X)
+\quad\Longrightarrow\quad
+E_X(\rho_n)\longrightarrow\infty.
+\]
+Together with the usual lower-semicontinuity/continuity of the minimizing energy, this gives properness of \(E_X\). I am not aware of a source that states this exact Dirichlet-energy formulation verbatim; the standard citation chain is Parreau, Proposition 25, plus the Gromov–Schoen local estimate.
+
+### The \(GL_r\) caveat
+
+The statement is generally **false** if the energy is computed using only the reduced building
+\[
+\mathscr B(PGL_r,\mathbb Q_p),
+\]
+because that building does not detect the center of \(GL_r\).
+
+For example, when \(g(X)\geq1\), choose a nonzero homomorphism
+\[
+\nu:\pi_1(X)\longrightarrow \mathbb Z
+\]
+and a semisimple representation \(\rho_0\). Then
+\[
+\rho_n(\gamma)=p^{\,n\nu(\gamma)}\rho_0(\gamma)
+\]
+induces exactly the same action as \(\rho_0\) on the reduced building, so its reduced-building energy is constant. Nevertheless,
+\[
+v_p\!\left(\det\rho_n(\gamma)\right)
+   =
+   nr\,\nu(\gamma)+v_p\!\left(\det\rho_0(\gamma)\right),
+\]
+so the classes \([\rho_n]\) escape every compact subset of the \(GL_r\)-character variety.
+
+Parreau explicitly uses the associated CAT(0) space with a nontrivial Euclidean factor corresponding to the center when the reductive group is \(GL_r\); equivalently, one uses
+\[
+\mathscr B^{\mathrm{enl}}(GL_r,\mathbb Q_p)
+   \simeq
+   \mathscr B(PGL_r,\mathbb Q_p)\times\mathbb R
+\]
+up to normalization. :chatgpt-content-reference{index="3"}
+
+So the precise statement suitable for citation is:
+
+> By Parreau, Proposition 25, the minimum-displacement function is proper on the semisimple \(GL_r(\mathbb Q_p)\)-character space, provided one uses the enlarged Bruhat–Tits building. Since, for fixed \(X\), the harmonic-map energy dominates the square of the minimum displacement, the harmonic-map energy is proper as well.
+
+Alternatively, properness for the reduced building is valid after fixing the determinant character, or after replacing \(GL_r\) by \(SL_r\) or \(PGL_r\).
+
+
+── USER  2   ·   2026-08-09 15:35 EDT ──
+
+Explain in detail the line “Conversely, a fixed one-vertex cell decomposition of X, followed by geodesic extension and CAT(0) coning, gives
+E_X(\rho)\leq C'_{X,S}\lambda_S(\rho)^2.”
+
+
+── ASSISTANT ──
+
+The line compresses a concrete competitor construction. The essential statement is the following.
+
+Let \(Y\) be a complete CAT(0) space, let
+\[
+\rho:\Gamma=\pi_1(X)\longrightarrow \operatorname{Isom}(Y),
+\]
+and define
+\[
+E_X(\rho)
+=
+\inf\left\{
+E(u):u:\widetilde X\to Y\ \text{\(\rho\)-equivariant}
+\right\}.
+\]
+Then, for every finite generating set \(S\) of \(\Gamma\), there is a constant \(C_{X,S}\), independent of \(Y\) and \(\rho\), such that
+\[
+E_X(\rho)
+\leq
+C_{X,S}
+\inf_{x\in Y}\sum_{s\in S}d\bigl(x,\rho(s)x\bigr)^2.
+\]
+The energy here can be understood in the Korevaar–Schoen sense; for Lipschitz maps it is controlled by the integral of the square of the metric differential. :chatgpt-content-reference{index="0"} Gromov–Schoen work in this metric-energy framework for nonpositively curved complexes and Euclidean buildings, and explicitly use finite-energy Lipschitz equivariant competitors in their existence theory. :chatgpt-content-reference{index="1"}
+
+I will prove the estimate.
+
+## 1. A fixed one-vertex decomposition
+
+Fix a finite polygonal \(\Delta\)-decomposition \(K\) of \(X\) having one vertex \(v\). Strictly speaking, this is a \(\Delta\)-complex or polygonal CW decomposition rather than a simplicial complex in the strict sense, since its edges are loops based at \(v\).
+
+Choose a lift \(\widetilde v\in \widetilde X\). For each oriented edge \(e\) of \(K\), choose the lift \(\widetilde e\) beginning at \(\widetilde v\). Its other endpoint has the form
+\[
+t_e\widetilde v
+\]
+for a uniquely determined \(t_e\in\Gamma\). Let
+\[
+T=\{t_e:e\in K^{(1)}\}.
+\]
+The set \(T\) generates \(\Gamma\), since the \(1\)-skeleton generates the fundamental group and the \(2\)-cells only impose relations.
+
+The decomposition and all its geometric data are fixed once and for all. In particular, the number and shapes of the \(2\)-cells will eventually be absorbed into a constant depending only on \(X\) and \(K\).
+
+## 2. Define the map on vertices and edges
+
+Fix a point \(x\in Y\). Define a map on the vertices of \(\widetilde K\) by
+\[
+u_x(\gamma\widetilde v)=\rho(\gamma)x,
+\qquad \gamma\in\Gamma.
+\]
+It is automatically equivariant:
+\[
+u_x(\delta\gamma\widetilde v)
+=
+\rho(\delta\gamma)x
+=
+\rho(\delta)u_x(\gamma\widetilde v).
+\]
+
+A lift of the edge \(e\) starting at \(\gamma\widetilde v\) ends at
+\[
+\gamma t_e\widetilde v.
+\]
+Extend \(u_x\) over this edge by the constant-speed geodesic from
+\[
+\rho(\gamma)x
+\quad\text{to}\quad
+\rho(\gamma t_e)x.
+\]
+Its target length is
+\[
+\begin{aligned}
+d\bigl(\rho(\gamma)x,\rho(\gamma t_e)x\bigr)
+&=
+d\bigl(x,\rho(t_e)x\bigr),
+\end{aligned}
+\]
+because \(\rho(\gamma)\) acts isometrically.
+
+The uniqueness of geodesics in a CAT(0) space ensures that these edge maps are equivariant and unambiguously defined.
+
+## 3. The CAT(0) cone extension of one triangle
+
+Consider one lifted \(2\)-simplex \(\widetilde\Delta\), whose vertices are mapped to three points
+\[
+y_0,y_1,y_2\in Y.
+\]
+Set
+\[
+a=d(y_1,y_2),\qquad
+b=d(y_0,y_2),\qquad
+c=d(y_0,y_1).
+\]
+
+Let
+\[
+\beta(t)=[y_1,y_2]_t,\qquad 0\leq t\leq1,
+\]
+be the constant-speed geodesic from \(y_1\) to \(y_2\). Here \([p,q]_r\) denotes the point at parameter \(r\) on the geodesic from \(p\) to \(q\).
+
+Parametrize the domain triangle as a cone from its vertex \(v_0\) over the opposite edge:
+\[
+\Phi(r,t)
+=
+(1-r)v_0+r\bigl((1-t)v_1+tv_2\bigr),
+\qquad
+0\leq r,t\leq1.
+\]
+Define
+\[
+F\bigl(\Phi(r,t)\bigr)
+=
+[y_0,\beta(t)]_r.
+\]
+
+Thus, for each point \(\beta(t)\) on the target edge \(y_1y_2\), we take the geodesic from \(y_0\) to \(\beta(t)\). This is what “CAT(0) coning” means here.
+
+The map has the prescribed geodesic boundary values:
+
+\[
+\begin{aligned}
+F(\Phi(r,0))&=[y_0,y_1]_r,\\
+F(\Phi(r,1))&=[y_0,y_2]_r,\\
+F(\Phi(1,t))&=[y_1,y_2]_t.
+\end{aligned}
+\]
+
+So it agrees with the maps already defined on all three edges.
+
+## 4. Quantitative estimate for the cone
+
+There are two CAT(0) inequalities involved.
+
+First, distance to a fixed point is convex along a geodesic. Therefore
+\[
+d\bigl(y_0,\beta(t)\bigr)
+\leq
+(1-t)d(y_0,y_1)+t\,d(y_0,y_2)
+\leq
+\max\{b,c\}.
+\]
+Consequently, in the radial direction,
+\[
+\left|\partial_r F\right|
+=
+d\bigl(y_0,\beta(t)\bigr)
+\leq
+\max\{b,c\}.
+\]
+
+Second, geodesics with a common initial point contract linearly. Namely,
+\[
+d\bigl([y_0,z]_r,[y_0,z']_r\bigr)
+\leq
+r\,d(z,z').
+\]
+This is the Busemann convexity consequence of the CAT(0) inequality. :chatgpt-content-reference{index="2"} Applying it with \(z=\beta(t)\) and \(z'=\beta(t')\) gives
+\[
+\begin{aligned}
+d\bigl(F(\Phi(r,t)),F(\Phi(r,t'))\bigr)
+&\leq
+r\,d\bigl(\beta(t),\beta(t')\bigr)\\
+&=
+r\,a\,|t-t'|.
+\end{aligned}
+\]
+Thus
+\[
+\left|\partial_t F\right|\leq ra.
+\]
+
+Now the Euclidean metric on a fixed nondegenerate triangle, in the coordinates \((r,t)\), is uniformly comparable to
+\[
+dr^2+r^2dt^2,
+\]
+and its area element is uniformly comparable to
+\[
+r\,dr\,dt.
+\]
+For the standard right triangle this can be seen directly from
+\[
+\Phi(r,t)=\bigl(r(1-t),rt\bigr).
+\]
+
+Hence the energy density of \(F\) is bounded, up to a constant depending only on the shape of the domain triangle, by
+\[
+\left|\partial_r F\right|^2
++
+\frac{1}{r^2}\left|\partial_tF\right|^2.
+\]
+Using the estimates above,
+\[
+\begin{aligned}
+E_{\Delta}(F)
+&\leq
+C_\Delta
+\int_0^1\int_0^1
+\left(
+\max\{b,c\}^2
++
+\frac{(ra)^2}{r^2}
+\right)
+r\,dt\,dr\\
+&\leq
+C_\Delta'
+\left(
+a^2+b^2+c^2
+\right).
+\end{aligned}
+\]
+This is the basic triangle-filling estimate:
+\[
+\boxed{
+E_{\Delta}(F)
+\leq
+C_\Delta
+\sum_{0\leq i<j\leq2}d(y_i,y_j)^2.
+}
+\]
+
+The cancellation of the \(r^2\) is the important point. Although the angular coordinate \(t\) becomes singular at the cone point \(r=0\), CAT(0) convexity makes the target variation in the \(t\)-direction shrink by the same factor \(r\).
+
+Equivalently, one can check directly that
+\[
+d\bigl(F(r,t),F(r',t')\bigr)
+\leq
+R|r-r'|+\min\{r,r'\}a|t-t'|,
+\qquad
+R=\max\{b,c\},
+\]
+which shows that \(F\) is Lipschitz with respect to the intrinsic metric of the domain triangle.
+
+## 5. Glue the triangle fillings
+
+Apply this construction to every lifted \(2\)-simplex.
+
+Two adjacent triangles induce the same map on their common edge because both restrict there to the unique constant-speed geodesic between the same endpoint images. Thus the triangle maps glue to a continuous, piecewise Lipschitz map
+\[
+u_x:\widetilde X\longrightarrow Y.
+\]
+
+For translates of a chosen lifted triangle, define the filling by equivariance:
+\[
+u_x|_{\gamma\widetilde\Delta}
+=
+\rho(\gamma)\circ u_x|_{\widetilde\Delta}\circ\gamma^{-1}.
+\]
+The resulting global map is \(\rho\)-equivariant.
+
+Every side of a lifted triangle is a lift of one of the finitely many edges \(e\) of \(K\). Its image length is therefore
+\[
+d\bigl(x,\rho(t_e)x\bigr).
+\]
+Summing the triangle estimate over a fundamental collection of triangles gives
+\[
+E(u_x)
+\leq
+C_K
+\sum_{t\in T}
+d\bigl(x,\rho(t)x\bigr)^2.
+\]
+Here \(C_K\) absorbs:
+
+- the number of triangles;
+- the number of times each edge occurs among triangle boundaries;
+- the shapes of the domain triangles;
+- comparison between the fixed piecewise Euclidean cell metric and the given smooth metric on \(X\).
+
+Because the decomposition is finite and fixed, all of these are uniform constants.
+
+## 6. Passing from the cellular generators \(T\) to the prescribed set \(S\)
+
+This is a minor point that the original sentence suppressed.
+
+The one-vertex decomposition naturally produces the generating set \(T\), which need not equal the generating set \(S\) used in the definition of \(\lambda_S\). For every \(t\in T\), choose a word
+\[
+t=s_1^{\varepsilon_1}\cdots s_m^{\varepsilon_m},
+\qquad
+s_j\in S,\quad \varepsilon_j\in\{\pm1\}.
+\]
+Then, by following the corresponding orbit path,
+\[
+\begin{aligned}
+d\bigl(x,\rho(t)x\bigr)
+&\leq
+\sum_{j=1}^m
+d\bigl(x,\rho(s_j^{\varepsilon_j})x\bigr)\\
+&=
+\sum_{j=1}^m
+d\bigl(x,\rho(s_j)x\bigr),
+\end{aligned}
+\]
+since
+\[
+d(x,\rho(s^{-1})x)=d(x,\rho(s)x).
+\]
+By Cauchy–Schwarz,
+\[
+d\bigl(x,\rho(t)x\bigr)^2
+\leq
+m^2
+\sum_{s\in S}d\bigl(x,\rho(s)x\bigr)^2.
+\]
+Therefore
+\[
+\sum_{t\in T}d\bigl(x,\rho(t)x\bigr)^2
+\leq
+A_{T,S}
+\sum_{s\in S}d\bigl(x,\rho(s)x\bigr)^2,
+\]
+where one may take, for example,
+\[
+A_{T,S}
+=
+\sum_{t\in T}|t|_S^2.
+\]
+
+Combining the estimates,
+\[
+E(u_x)
+\leq
+C'_{X,S}
+\sum_{s\in S}d\bigl(x,\rho(s)x\bigr)^2.
+\]
+
+## 7. Take the infimum over \(x\)
+
+Since \(u_x\) is one admissible equivariant map,
+\[
+E_X(\rho)\leq E(u_x)
+\]
+for every \(x\in Y\). Hence
+\[
+\begin{aligned}
+E_X(\rho)
+&\leq
+C'_{X,S}
+\inf_{x\in Y}
+\sum_{s\in S}d\bigl(x,\rho(s)x\bigr)^2\\
+&=
+C'_{X,S}\lambda_S(\rho)^2.
+\end{aligned}
+\]
+
+The infimum defining \(\lambda_S\) need not be attained; the argument applies to every \(x\), so one can simply take an infimum or use an approximating sequence.
+
+If \(E_X(\rho)\) is defined as the energy of the equivariant harmonic map rather than as an infimum, then the harmonic map is energy minimizing and therefore has energy no greater than the explicitly constructed competitor \(u_x\).
+
+## The standard \(4g\)-gon picture
+
+For a genus-\(g\) surface, take the usual presentation
+\[
+\Gamma
+=
+\left\langle
+a_1,b_1,\ldots,a_g,b_g
+\;\middle|\;
+[a_1,b_1]\cdots[a_g,b_g]=1
+\right\rangle.
+\]
+Let
+\[
+R=s_1s_2\cdots s_{4g}
+\]
+be the boundary word and let \(q_j=s_1\cdots s_j\) be its prefixes. A lifted fundamental polygon has vertices whose images are
+\[
+x,\ \rho(q_1)x,\ \rho(q_2)x,\ldots,\rho(q_{4g})x=x.
+\]
+Consecutive target vertices are at distance
+\[
+d\bigl(x,\rho(s_j)x\bigr).
+\]
+If the polygon is triangulated by diagonals from its first vertex, the \(j\)-th diagonal has target length
+\[
+d\bigl(x,\rho(q_j)x\bigr)
+\leq
+\sum_{i=1}^j d\bigl(x,\rho(s_i)x\bigr).
+\]
+Thus every side length of every triangle is bounded by a fixed finite sum of generator displacements. Applying the triangle cone estimate and summing the finitely many triangles yields
+\[
+E(u_x)
+\leq
+C_g
+\sum_{i=1}^g
+\left(
+d(x,\rho(a_i)x)^2+d(x,\rho(b_i)x)^2
+\right).
+\]
+This is exactly the fundamental-polygon version of the general cell-decomposition argument.
+
+So the substantive ingredient behind the quoted line is the elementary CAT(0) triangle-filling estimate
+\[
+E(\text{geodesic cone over a triangle})
+\lesssim
+\text{sum of squared side lengths}.
+\]
+Everything else is equivariant bookkeeping and a finite comparison of generating sets.
+
+
+── USER  3   ·   2026-08-09 15:48 EDT ──
+
+Is there a reference for this argument?
+
+
+── ASSISTANT ──
+
+Yes. For the **inequality itself**, the cleanest reference is:
+
+> N. J. Korevaar and R. M. Schoen,  
+> *Sobolev spaces and harmonic maps for metric space targets*,  
+> Comm. Anal. Geom. **1** (1993), no. 3–4, 561–659,  
+> §2.6, especially Proposition 2.6.1 and equation (2.6xi), pp. 644–650.
+
+Their notation is as follows. For fixed generators \(\gamma_1,\ldots,\gamma_m\) of \(\Gamma=\pi_1(X)\), they set
+\[
+\delta(P)=\max_{1\le i\le m}
+d\bigl(P,\rho(\gamma_i)P\bigr).
+\]
+Proposition 2.6.1 constructs, for every \(P\in Y\), a \(\rho\)-equivariant globally Lipschitz map
+\[
+u_P:\widetilde X\longrightarrow Y
+\]
+such that
+\[
+\operatorname{Lip}(u_P)\le C_X\delta(P).
+\]
+Consequently,
+\[
+E(u_P)\le C'_X\delta(P)^2.
+\]
+In the proof of Theorem 2.6.4 they record this consequence explicitly as equation (2.6xi):
+\[
+E_0\le C_X\delta(P)^2,
+\]
+where \(E_0\) is the infimum of the energies of equivariant maps. :chatgpt-content-reference{index="0"}
+
+Since
+\[
+\delta(P)^2
+\le
+\sum_{s\in S}d\bigl(P,\rho(s)P\bigr)^2,
+\]
+taking the infimum over \(P\in Y\) gives exactly
+\[
+E_X(\rho)
+\le
+C_{X,S}\inf_{P\in Y}
+\sum_{s\in S}d\bigl(P,\rho(s)P\bigr)^2
+=
+C_{X,S}\lambda_S(\rho)^2.
+\]
+
+There is, however, a distinction between the **result** and the **particular proof I described**. Korevaar–Schoen do not use a one-vertex triangulation and cone each triangle. They first construct a piecewise constant equivariant map on translates of a fundamental domain and then regularize it using their CAT(0) center-of-mass construction. The word-length estimate for orbit points is exactly the same bookkeeping that appears in the cellular argument.
+
+For a reference formulated for finite \(2\)-complexes, see:
+
+> G. Daskalopoulos and C. Mese,  
+> *Harmonic maps from 2-complexes*,  
+> Comm. Anal. Geom. **14** (2006), no. 3, 497–549,  
+> Proposition 4.3, p. 527.
+
+They prove the existence of a globally Lipschitz equivariant map for an action on an NPC space and state that the proof of Korevaar–Schoen, Proposition 2.6.1, carries over “almost verbatim.” :chatgpt-content-reference{index="1"}
+
+I do not know a published reference that writes out verbatim the exact sequence
+
+\[
+\text{one-vertex triangulation}
+\;\longrightarrow\;
+\text{geodesic extension over edges}
+\;\longrightarrow\;
+\text{CAT(0) coning over faces}
+\]
+
+together with the displayed energy estimate. That is an elementary simplicial specialization. To cite the triangle-filling step separately, one may instead invoke the generalized Kirszbraun extension theorem of Lang–Schroeder: a Lipschitz map from the boundary of a Euclidean triangle to a CAT(0) space admits an extension with the same Lipschitz constant. This immediately gives
+\[
+E_\Delta(F)\le \operatorname{Area}(\Delta)\operatorname{Lip}(F)^2
+\le C_\Delta\sum_{e\subset\partial\Delta}
+\ell_Y(F(e))^2.
+\]
+The reference is:
+
+> U. Lang and V. Schroeder,  
+> *Kirszbraun’s theorem and metric spaces of bounded curvature*,  
+> Geom. Funct. Anal. **7** (1997), 535–560. :chatgpt-content-reference{index="2"}
+
+Thus, for a paper, I would cite the estimate succinctly as:
+
+> By Korevaar–Schoen [KS, Proposition 2.6.1 and (2.6xi)], for every \(P\in Y\) there is a \(\rho\)-equivariant Lipschitz competitor \(u_P\) satisfying  
+> \[
+> E(u_P)\le C_{X,S}\sum_{s\in S}d(P,\rho(s)P)^2.
+> \]
+> Taking the infimum over \(P\) yields  
+> \[
+> E_X(\rho)\le C_{X,S}\lambda_S(\rho)^2.
+> \]
+
+This avoids having to cite the simplicial-coning construction separately.

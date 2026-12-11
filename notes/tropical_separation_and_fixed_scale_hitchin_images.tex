@@ -1,0 +1,169 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Trop}{Trop}
+\DeclareMathOperator{\rec}{rec}
+\title{Separating inequalities and tropical intersections for a prescribed Hitchin ray}
+\date{}
+\begin{document}
+\maketitle
+
+Let $X$ be smooth projective over $\C$, fix $r$ and a nonzero point $b$
+in its trace-free Hitchin base, and let $D_s$ act by $s^j$ in
+degree $j$. Write $B_K$ for the full Berkovich image at the fixed
+scale $v(p)=\log p$ and $B_{\C}$ for the complex image. We use the
+finite system of frame and distance comparisons of \cite{Ray}.
+In each zero pattern, let $V$ be the corresponding graph in a torus
+and let $A$ run over the individual closed polyhedra obtained by
+setting $s=1$ in the system and projecting out the apartment shifts.
+One can replace $V$ by each of its geometric irreducible components,
+which are defined over number fields. Choose a place over $p$ when
+using such a component. In this notation the test of \cite{Ray} is
+\begin{equation}\label{pair}
+ D_s b\in B_K\ \Longleftrightarrow\ (sA)\cap\Trop_p(V)\ne\varnothing
+               \quad\text{for at least one pair }(A,V).
+\end{equation}
+Here and below a union of the polyhedra $A$ within a zero pattern is
+allowed when discussing containment of a cycle. There is also a
+trivially valued test
+\begin{equation}\label{triv}
+ b\in B_{\C}\ \Longleftrightarrow\ A\cap\Trop_0(V)\ne\varnothing
+               \quad\text{for at least one pair }(A,V).
+\end{equation}
+For \eqref{triv}, use the same fixed source patches, finite distance
+comparisons, and the reconstruction of the harmonic map in \cite{Ray}.
+Complex harmonic bundle rays give the required equicharacteristic-zero
+buildings in the forward direction. In the other direction the
+trivial-valuation fundamental theorem gives the prescribed finite
+list of matrix and minor valuations in such a building: equivalently,
+approximate the finite list over $\C$ with logarithms divided by a
+scale tending to infinity using the amoeba limit theorem. Keeping all
+nonzero matrix entries and all graph equations gives the prescribed
+valuations in the limit field. The harmonic comparison and transfer
+back to complex targets are those of \cite[Sections 3--6]{Zoom}.
+These tests use finite systems depending on $b$. No uniform limit on
+the number of charts for varying $b$ is needed.
+
+\section*{The inequalities that can produce an exceptional scale}
+
+Choose descriptions $A=\{w:Uw\le a\}$ and
+$Q=\{w:V'w\le(\log p)q\}$, where $Q$ is an individual cell
+of $\Trop_p(V)$. The matrices $U,V'$ can be taken integral,
+$q$ rational, and $a$ real: elimination of the shifts in
+\cite{Ray} uses rational left hand sides and arbitrary real
+right hand sides. The rationality for $Q$ uses the value group
+of the algebraic closure of a local number field.
+Let $D$ be a finite set of generators of the extreme rays of
+the rational pointed cone
+\[
+ \{(\lambda,\mu):\lambda,\mu\ge0,\quad
+                 \lambda^{t}U+\mu^{t}V'=0\}.
+\]
+Put $a_d=\lambda^t a$ and $q_d=\mu^t q$ for $d=(\lambda,\mu)\in D$.
+
+\begin{proposition}\label{dual}
+The exact positive scales contributed by this pair of cells satisfy
+\[
+     s a_d+(\log p)q_d\ge0\qquad (d\in D).
+\]
+In particular $A\cap\rec Q\ne\varnothing$ if and only if
+$a_d\ge0$ for every $d$. Under this latter hypothesis the cell pair
+contributes every sufficiently large scale precisely when
+$q_d\ge0$ for every $d$ with $a_d=0$. If that condition fails,
+the cell pair contributes no scale. A nonempty bounded interval
+of realized scales for a cell pair can only occur when this pair
+has $A\cap\rec Q=\varnothing$.
+\end{proposition}
+\begin{proof}
+Intersect $Uw\le s a$ and $V'w\le(\log p)q$ and apply Farkas's lemma.
+Using $V'w\le0$ instead gives the claim about $\rec Q$. Under
+$a_d\ge0$, each $a_d>0$ imposes only a lower bound, and each
+$a_d=0$ imposes precisely the stated constant inequality.
+\end{proof}
+
+In particular every finite positive endpoint in the exact ray test is
+of the form $-(\log p)q_d/a_d$ with $a_d q_d<0$ in at least one
+cell pair. An empty ray at a specified $b\in B_{\C}$ can arise
+in this system only if \emph{every} pair with
+$A\cap\rec Q\ne\varnothing$ has a zero-slope certificate
+$a_d=0$, $q_d<0$. At least one such cell pair is available for
+testing by \eqref{triv} and the equality of the support of the
+recession fan with $\Trop_0(V)$ \cite[Corollary 11.13]{Gubler}.
+This is a necessary arithmetic condition on any completely missing
+complex ray. It places no condition on a presentation chosen in
+advance of $b$ beyond the finite comparison in \cite{Ray}.
+
+\section*{A test that works at every prime and every scale}
+
+For a single $V\subset\mathbb G_m^N$ of dimension $d$, let $A_*$
+be the union of its allowed closed polyhedra at $s=1$. All tropical
+cycles below have rational directions and positive integral weights.
+
+\begin{proposition}\label{stable}
+Suppose $A_*$ contains the support of a balanced tropical cycle $C$
+of dimension $N-d$. If the stable intersection of
+$\Trop_0(V)$ with $\rec C$ has positive degree, then $D_s b\in B_K$
+for every prime $p$ and every $s>0$. It suffices instead that the
+stable intersection of $s_0 C$ with $\Trop_{p_0}(V)$ have positive
+degree for one prime $p_0$ and one scale $s_0>0$. This latter
+test also implies $b\in B_{\C}$.
+\end{proposition}
+\begin{proof}
+The recession cycle of $sC$ is independent of $s>0$ with the
+same weights. Allermann--Hampe--Rau show that two cycles with
+the same recession cycle have identical numerical intersections
+\cite[Theorem 5.7]{AHR}. Apply this separately to both factors.
+The support of $\rec\Trop_p(V)$ is $\Trop_0(V)$, and its
+top-dimensional weights are positive. Positivity of a complementary
+stable intersection number between effective fans depends only on
+their supports: take a common subdivision and a generic displacement
+and count the transverse intersections with their positive lattice
+indices and facet weights. This argument avoids any comparison of
+the actual multiplicities across coefficient valuations. Thus all
+the stated intersection numbers are either all positive or all zero.
+The support of the stable intersection lies in the ordinary
+intersection of the two supports, which now gives \eqref{pair}
+for every $p,s$, and \eqref{triv} over trivially valued constants.
+\end{proof}
+
+\begin{corollary}
+For the same $V$ it suffices that $A_*$ contain an affine translate
+$a+L$ of a rational subspace and that the quotient torus morphism
+with tropical kernel $L$ map $V$ dominantly to the quotient torus.
+\end{corollary}
+\begin{proof}
+Write $\pi$ for the quotient linear map. For every $p$ the image of
+$\Trop_p(V)$ under $\pi$ is the whole quotient real vector space.
+Indeed the algebraic image contains a Zariski-open dense subset,
+whose valuation vectors are dense in that space; one can choose
+generic units for any valuation in the divisible value group.
+The linear image of the finite tropical complex is closed.
+Thus for every $s>0$ some $w\in\Trop_p(V)$ satisfies
+$\pi(w)=s\pi(a)$, giving $w\in sA_*$. The identical argument
+applies over a trivially valued base using valued extensions.
+\end{proof}
+
+For example, the torus graph $y=p x$ has trivial tropicalization
+$w_y=w_x$ and $p$-adic tropicalization $w_y=w_x+\log p$.
+The allowed polyhedron $A=\{w_y=w_x\}$ meets the first one in a
+whole line and misses the second one at every positive scale.
+Its parallel line is not a complementary cycle of positive
+intersection degree. This is an example for the polyhedral tests in
+isolation. A counterexample to Hitchin image equality needs such
+failure for all admissible presentations of an actual spectral datum.
+
+\begin{thebibliography}{9}
+\bibitem{AHR} L. Allermann, S. Hampe and J. Rau,
+\href{https://arxiv.org/abs/1408.1537}{On rational equivalence in tropical geometry}.
+\bibitem{Gubler} W. Gubler,
+\href{https://arxiv.org/abs/1108.6126}{A guide to tropicalizations}.
+\bibitem{Ray} \emph{An exact polyhedral test on one Hitchin ray at a fixed prime}, companion note.
+\bibitem{Zoom} \emph{Limits of the complex and building Hitchin images}, companion note.
+\end{thebibliography}
+\end{document}

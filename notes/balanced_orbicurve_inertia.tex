@@ -1,0 +1,475 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\title{Balanced cyclic inertia of smooth dyadic orbicurve spectra}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We prove an all-rank constraint on the actual finite-order
+inertia of a \emph{linear} representation over $\Q_2$ with a full
+smooth embedded curve spectrum.  Its characteristic-zero
+inertia multiplicities are balanced.  This identifies the
+dimension of the orbicurve character germ with twice the
+genus of the coarse spectral curve.
+For free diagonal quotients of products of curves, actual
+orbicurve deformations and independent scalar twists then
+verify the dimension criterion of \cite{Dimension}.
+The latter geometric class was already parity-settled in
+\cite{Product}; this is a verification of the new criterion,
+not an additional class of Hitchin-image examples.
+No integral deformation-ring flatness is asserted.
+
+\section{An elementary integral lifting lemma}
+
+Put $A=\Z_2$, $K=\Q_2$, $k=\F_2$, and let
+$H=\langle s\mid s^m=1\rangle$, with $m\geq2$.
+Write $N_m(t)=1+t+\cdots+t^{m-1}$.
+For a character $\chi:H\to A^\times$, write $K_\chi$
+for its one-dimensional representation.
+
+\begin{lemma}\label{lem:cyclic}
+Let $L$ be an $A$-free $A[H]$-module.  The following
+residual modules imply the indicated characteristic-zero
+representations:
+\begin{align*}
+ L/2L\simeq k[H]^q
+ &\quad\Longrightarrow\quad L_K\simeq K[H]^q,\\
+ L/2L\simeq k[H]^q\oplus k
+ &\quad\Longrightarrow\quad L_K\simeq K[H]^q\oplus K_\chi,\\
+ L/2L\simeq k[H]^{q-1}\oplus k[t]/(N_m)
+ &\quad\Longrightarrow\quad
+ L_K\oplus K_\chi\simeq K[H]^q .
+\end{align*}
+Here the last case has $q\geq1$, and the character
+$\chi$ need not be specified beforehand.
+\end{lemma}
+
+\begin{proof}
+Lift the generators of every displayed free $k[H]$
+summand to $L$ and propagate them by $s$.
+This gives an $A[H]$-map from a free $A[H]$-module
+whose reduction is injective.  A unit minor makes it
+an $A$-split injection with $A$-free quotient $M$.
+It splits also over $A[H]$: the Frobenius isomorphism
+$A[H]\simeq\Hom_A(A[H],A)$ and adjunction give
+\[
+ \Ext^1_{A[H]}(M,A[H])\simeq\Ext^1_A(M,A)=0.
+\]
+In the first case no quotient remains, and in the
+second it is a rank-one lattice, giving $\chi$.
+
+In the last case $M/2M\simeq k[t]/(N_m)$.
+Lift its cyclic generator to $v\in M$.  Its translates
+\[
+ v,\ sv,\ \ldots,\ s^{m-2}v
+\]
+are an $A$-basis.
+Thus $M=A[t]/(f)$ for a monic polynomial $f$ of
+degree $m-1$.  The relation $s^m=1$ says that
+$f$ divides $t^m-1$ over $A$; monic division and
+the indicated basis verify this without a field
+extension.  Its quotient is $t-\chi(s)$, where
+$\chi(s)^m=1$.  Over $K$, all these polynomials
+are separable, so
+$M_K\oplus K_\chi\simeq K[H]$.
+\end{proof}
+
+\section{The actual residual inertia module}
+
+Consider a cyclic orbifold chart with coordinate $z$
+and action $z\mapsto\zeta_m z$.  Let an actual harmonic
+map to the building of $\GL_r(K)$ be equivariant
+for a matrix $U$ with $U^m=1$.
+Suppose its \emph{full} degree-$r$ spectral curve is
+smooth and embedded near the fiber over $z=0$.
+The cotangent coordinate transforms by
+\[
+ (z,\lambda)\longmapsto
+ (\zeta_m z,\zeta_m^{-1}\lambda).
+\]
+There is at most one zero cotangent point in this
+fiber.  All nonzero points have trivial stabilizer.
+Their projection multiplicities may exceed one.
+
+\begin{theorem}\label{thm:balanced}
+The representation of $H$ on $K^r$ has one of the forms
+\[
+ \begin{cases}
+   K[H]^q, &\text{if there is no zero cotangent point},\\
+   K[H]^q\oplus K_\chi,
+       &\text{if the zero point is unramified},\\
+   V,\quad V\oplus K_\chi\simeq K[H]^q,
+       &\text{if the zero point is ramified}.
+ \end{cases}
+\]
+In particular, after algebraic closure every $m$-th
+root of unity occurs with multiplicity either
+$\lfloor r/m\rfloor$ or $\lceil r/m\rceil$.
+If $\varepsilon=1$ when the zero cotangent point
+exists, and $\varepsilon=0$ otherwise, then
+\begin{equation}\label{eq:centralizer}
+ \dim_K\End_H(K^r)
+       =\frac{r^2}{m}+\varepsilon\left(1-\frac1m\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{The fixed spectral germ.}
+If its tangent is nonvertical, the zero point is
+an unramified graph $\lambda=a(z)$.
+Otherwise $w=\lambda$ is a parameter and $z=f(w)$,
+where
+\[
+ f(\zeta_m^{-1}w)=\zeta_m f(w).
+\]
+Writing $e=\operatorname{ord}_0 f$, one has
+$e\equiv-1\pmod m$.
+Consequently the total degree is congruent to
+$0,1$, or $-1$ modulo $m$ in the three respective cases.
+
+\emph{Equivariant comparison over $k$.}
+The fixed norm at $z=0$ defines an $H$-invariant
+periodic lattice chain.  In one of its isolated
+phase windows, let $L_-$ and $L_+$ be the constant
+lower and upper endpoint lattices, and put
+\[
+ F=\cP/(L_+)_{\mathrm{constant}}
+       \ \subset\ (L_-/L_+)_{\mathrm{constant}} .
+\]
+This is the residue used in \cite[Sections 2--3]{Comparison}.
+It is an ordinary decreasing $k$-sheaf, equals
+$L_-/L_+$ in the lower collar, and has zero stalk
+at the central phase point.  Its nonzero
+microsupport is the smooth Legendrian of the
+spectral germs in this window, with simple
+normalized microstalk $k$.
+
+Choose the integral Milnor models for these germs
+and reduce them modulo two.
+For nonzero spectral points, choose one model
+per $H$-orbit and induce it around that orbit.
+For a vertical zero germ, use the generating function
+\begin{equation}\label{eq:generating}
+ G(w,z)=zw-\int_0^w f(v)\,dv .
+\end{equation}
+It is exactly invariant under
+$(w,z)\mapsto(\zeta_m^{-1}w,\zeta_m z)$,
+its critical locus is $z=f(w)$, and
+$\partial G/\partial z=w=\lambda$.
+For an unramified graph, its primitive
+$\int_0^z a(v)\,dv$ is invariant.
+Match the primitive constants with the actual
+phases.  These choices give an honest
+$H$-equivariant model residue $F_{\mathrm{mod}}$
+on an invariant disc and phase window.
+It has the same smooth microsupport, the same
+shifts, and the same zero central stalk as $F$.
+
+The vanishing-stalk comparison of
+\cite[Section 1, Corollary 2]{Comparison}
+gives a \emph{unique} isomorphism germ
+$F\simeq F_{\mathrm{mod}}$ over $k=\F_2$.
+That statement and its proof work unchanged for
+a curve base: the common cosphere fiber is finite,
+and the zero stalk kills the first term of the
+Sato triangle.  The underlying primary tools are
+\cite[Proposition 5.6.3, proof of Corollary 5.6.4,
+and Proposition 6.1.2]{KS}.
+Uniqueness makes this isomorphism $H$-equivariant:
+for each $h\in H$, its two transforms are
+isomorphisms of the same germ and hence agree.
+A finite intersection of neighborhoods realizes
+all these equalities simultaneously.
+The lower-collar argument of
+\cite[Section 2, Lemma 3]{Comparison}
+then identifies the bottom vector spaces
+as $k[H]$-modules.
+No integral equivariant comparison has been claimed.
+
+\emph{Computing the bottom modules.}
+A nonzero spectral orbit contributes free
+$k[H]$-modules, even if its members are ramified.
+An unramified zero graph contributes $k$.
+For \eqref{eq:generating}, its central Milnor
+fiber has $e+1$ points.  They are nonzero and
+$H$ acts freely on them, so, with $e+1=jm$,
+the bottom module is
+\begin{equation}\label{eq:augmentation}
+ \widetilde H^0(\text{Milnor fiber};k)
+    \simeq k[H]^j/k
+    \simeq k[H]^{j-1}\oplus k[t]/(N_m).
+\end{equation}
+Here the quotient is by the constant functions.
+The last isomorphism follows by elementary row
+operations on the $j$ copies and by identifying
+the invariant line in $k[H]$ with $kN_m$.
+The Milnor/sublevel construction and its bottom
+cohomology are those of \cite[Sections 2--3]{Model};
+in this one-variable case the fiber is simply
+the indicated finite set.
+
+\emph{Combining the phases and lifting.}
+Choose any endpoint lattice $L$ in one full period.
+The central norm chain gives an $H$-invariant
+filtration of $L/2L$ with the just-computed
+bottom modules as its successive quotients.
+All quotients are free over $k[H]$, except
+possibly the single one containing the zero
+spectral point.  The algebra $k[H]$ is Frobenius,
+so its free modules are both projective and
+injective.  These free pieces therefore split
+from the filtration on either side of the
+exceptional quotient.  The resulting module
+$L/2L$ has exactly one of the three forms
+in Lemma~\ref{lem:cyclic}.
+That lemma proves the asserted representations.
+Their eigenvalue multiplicities give
+\eqref{eq:centralizer} directly.
+\end{proof}
+
+\begin{remark}\label{rem:linear}
+The relation $U^m=1$ is used in the integral lifting
+lemma.  We have treated honest linear representations
+over $\Q_2$, not projective representations whose
+inertia lifts may have a nontrivial scalar $m$-th
+power.  The uniqueness over $\F_2$ is likewise
+explicit; an extension to other residue fields
+would require tracking the residual microlocal
+characters.  Neither extension is silently assumed.
+\end{remark}
+
+\section{The orbicurve dimension identity}
+
+Let a finite group $G$ act faithfully on a smooth
+projective curve $C$ of genus at least two.
+Put $\mathfrak B=[C/G]$, let $B=C/G$ be its
+coarse curve of genus $g$, and let the cone orders
+be $m_1,\ldots,m_n$.
+Let
+\[
+ \rho_{\mathfrak B}:\Gamma=\pi_1(\mathfrak B)
+                    \longrightarrow\GL_r(\Q_2)
+\]
+be absolutely irreducible.
+Assume that its pulled-back full spectral curve
+$\Sigma\subset T^*C$ is smooth and connected.
+Write $T=\Sigma/G$ for the smooth coarse quotient,
+and let $\varepsilon_i$ indicate whether the
+zero cotangent point exists over the $i$th cone.
+
+\begin{proposition}\label{prop:dimension}
+The full unframed characteristic-zero character
+germ at $\rho_{\mathfrak B}$ is formally smooth and
+has dimension
+\begin{equation}\label{eq:dimension}
+ d_{\mathfrak B}
+   =\dim_{\Q_2}H^1(\Gamma,\End\rho_{\mathfrak B})
+   =2g(T).
+\end{equation}
+The assertion concerns the full germ, not just
+its reduced support.
+\end{proposition}
+
+\begin{proof}
+Over a characteristic-zero field, orbifold
+Poincar\'e duality and absolute irreducibility give
+$H^2(\Gamma,\End^0\rho_{\mathfrak B})=0$.
+For example, this duality follows from ordinary
+duality on $C$ by taking $G$-invariants; the trace
+pairing on $\End^0$ is perfect.
+Thus fixed-determinant representation deformations
+are unobstructed.  Determinant deformations form
+a smooth $2g$-dimensional character germ.
+Taking the unique formal $r$-th root of the
+relative determinant separates this factor.
+The standard obstruction argument therefore
+proves formal smoothness over $\Q_2$.
+See \cite[Theorem 2.14, Proposition 2.15,
+and Lemma 2.16]{Porti} for orbifold duality and
+the corresponding full-scheme smoothness
+argument for special linear groups; the above
+argument supplies the general-linear and
+characteristic-zero coefficient formulations.
+
+Put $z_i=\dim\End_{\langle U_i\rangle}(\Q_2^r)$.
+The local stabilizers have no positive-degree
+cohomology in characteristic zero.  Computing
+Euler characteristic on $B$ with its cone
+points removed and adding the invariant
+stalks gives
+\[
+ \chi(\Gamma,\End\rho_{\mathfrak B})
+   =r^2(2-2g-n)+\sum_i z_i.
+\]
+Both $H^0$ and $H^2$ have dimension one, so
+\begin{equation}\label{eq:euler}
+ d_{\mathfrak B}
+    =2+r^2(2g-2)+\sum_i(r^2-z_i).
+\end{equation}
+Theorem~\ref{thm:balanced} identifies every $z_i$.
+
+Adjunction for a smooth degree-$r$ spectral curve
+in $T^*C$ gives
+$K_\Sigma\simeq\pi^*K_C^{\otimes r}$, hence
+$2g(\Sigma)-2=r^2(2g(C)-2)$.
+Riemann--Hurwitz for $C\to B$ and $\Sigma\to T$
+therefore gives
+\begin{equation}\label{eq:rh}
+ 2g(T)-2
+  =r^2\left(2g-2+\sum_i\left(1-\frac1{m_i}\right)\right)
+    -\sum_i\varepsilon_i\left(1-\frac1{m_i}\right).
+\end{equation}
+Indeed nonzero spectral points have trivial
+stabilizer, and the unique possible zero point
+over a cone has its entire order-$m_i$ stabilizer.
+Substitution of \eqref{eq:centralizer} into
+\eqref{eq:euler} gives \eqref{eq:dimension}.
+\end{proof}
+
+\begin{remark}
+Smooth spectral geometry alone gives the
+right-hand side of \eqref{eq:rh}; it does not
+determine $z_i$.
+For the allowed residues $r\equiv0,\pm1\pmod{m_i}$,
+the minimum possible centralizer dimension is
+$r^2/m_i+\varepsilon_i(1-1/m_i)$.
+Thus without the actual harmonic-sheaf input
+the comparison would give
+$d_{\mathfrak B}\leq2g(T)$, with equality only
+for balanced inertia.  This is where
+Theorem~\ref{thm:balanced} is needed.
+\end{remark}
+
+\section{Free product quotients: actual deformations}
+
+\begin{corollary}\label{cor:quotient}
+In the preceding setup let $D$ be a connected smooth
+projective curve with a $G$-action such that the
+diagonal action on $C\times D$ is free.
+Put
+\[
+ X=(C\times D)/G,\qquad S=(\Sigma\times D)/G,
+\]
+and let $\rho_X$ be the pullback of
+$\rho_{\mathfrak B}$ along $X\to\mathfrak B$.
+Assume, as in the actual product-quotient construction,
+that $S$ is its full spectral surface.
+If $\mathcal R_{\rho_X}$ is the full unframed
+characteristic-zero spatial deformation ring, then
+\[
+ \dim\mathcal R_{\rho_X}\ \geq\ b_1(S,\Q).
+\]
+Consequently the dimension criterion of
+\cite[Section 4]{Dimension} gives numerical
+ramification parity and the required stable
+zero-rational-Chern-class Higgs realization.
+\end{corollary}
+
+\begin{proof}
+Let $D_0=D/G$ and put $h=g(D_0)$.
+The free finite quotient and the K\"unneth formula give
+\[
+ H^1(S,\Q)
+   \simeq H^1(\Sigma,\Q)^G\oplus H^1(D,\Q)^G,
+ \qquad b_1(S,\Q)=2g(T)+2h .
+\]
+This formula allows stabilizers on $\Sigma$
+and on $D$ individually.
+
+There is an actual morphism of characteristic-zero
+character germs
+\[
+ (\sigma,\eta)\longmapsto
+ f^*\sigma\otimes p^*\eta ,
+ \qquad f:X\to\mathfrak B,\quad p:X\to D_0,
+\]
+where $\sigma$ varies near $\rho_{\mathfrak B}$
+and $\eta$ near the trivial rank-one character.
+Its source is smooth of dimension
+$d_{\mathfrak B}+2h=2g(T)+2h$.
+Its differential is injective.
+Indeed $f$ is a bundle with connected fiber $D$
+over the orbicurve.  Its orbifold universal cover
+is contractible since $g(C)\geq2$.
+The homotopy sequence therefore makes
+$\pi_1(X)\to\Gamma$ surjective with kernel
+$\pi_1(D)$, so inflation on $H^1$ is injective
+and its image restricts to zero on $\pi_1(D)$.
+Scalar directions pulled from $D_0$ restrict
+injectively to $H^1(D,\Q_2)$: pullback for the
+finite map $D\to D_0$ is injective in
+characteristic zero.
+Restriction therefore first kills the
+$\eta$-direction in a putative tangent relation,
+and inflation then kills the $\sigma$-direction.
+
+Equivalently the map on completed local rings
+surjects onto the power-series ring of this
+smooth source, by the cotangent criterion and
+complete Nakayama.  This proves the dimension
+lower bound for the full target germ.
+No assertion that \emph{all} deformations of
+$\rho_X$ split this way is needed.
+Finally $S$ is smooth and embedded since its
+pullback to the \'etale cover $C\times D$ is
+$\Sigma\times D\subset T^*(C\times D)$.
+The stated application of \cite{Dimension}
+is therefore within its full smooth spectral
+hypotheses.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KS}
+M.~Kashiwara and P.~Schapira,
+\emph{Microlocal study of sheaves},
+Ast\'erisque \textbf{128} (1985).
+\url{https://webusers.imj-prg.fr/~pierre.schapira/BooksMono/Ast128.pdf}.
+
+\bibitem{Porti}
+J.~Porti, \emph{Deforming reducible representations
+of surface and 2-orbifold groups},
+Geom.\ Dedicata \textbf{219} (2025), 54.
+\url{https://arxiv.org/pdf/2309.00282}.
+
+\bibitem{Comparison}
+\emph{Local comparison of an actual harmonic lattice sheaf
+with an integral Milnor model}.
+Companion note
+\path{actual_harmonic_milnor_local_comparison.tex}.
+
+\bibitem{Model}
+\emph{Milnor lattice models for arbitrary smooth local spectra}.
+Companion note \path{general_local_milnor_lattice_models.tex}.
+
+\bibitem{Dimension}
+\emph{Flatness of the integral deformation ring suffices
+for ramification parity}.
+Companion note \path{flat_deformation_ring_parity.tex}.
+
+\bibitem{Product}
+\emph{Smooth spectral surfaces on quotients of products of curves}.
+Companion note
+\path{smooth_spectral_product_quotients.tex}.
+\end{thebibliography}
+\end{document}

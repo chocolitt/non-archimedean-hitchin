@@ -1,0 +1,211 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\title{The total orbifold polynomial of a representation with bounded fibre monodromy}
+\date{}
+\begin{document}
+\maketitle
+
+Let $f:X\to\D$ be a pencil from a connected smooth projective complex
+variety to the compact effective orbicurve of its actual fibre
+multiplicities, with connected general fibre. Write
+$N=\ker(\Gamma=\pi_1X\to\Pi=\pi_1^{\rm orb}\D)$. A smooth projective
+modification of $X$ is allowed. Fix compatible log-modulus conventions.
+
+\begin{theorem}\label{main}
+Let $K/\Q_p$ be finite. Every semisimple $\SL_r$ representation over
+a finite extension of $K$ with bounded image of $N$ has its complete
+building spectrum realized by a complex $\SL_r$ local system on $X$.
+The same holds for Berkovich characters admitting a bounded-$N$
+representative over a valued extension. The rank, the residue prime,
+and the torsion in the abelianization of every stabilizer are unrestricted.
+\end{theorem}
+
+\section{Descent of the complete polynomial}
+We use the Clifford and harmonic decomposition proved in
+\href{bounded_fibre_orbicurve_hitchin_realization.tex}{the bounded-fibre
+note, Sections 1--2}. For each absolutely irreducible constituent, take
+an $N$-isotype $W$ and its stabilizer $G$. The constituent is
+$\operatorname{Ind}_G^\Gamma W$. The cover $X'\to X$ for $G$ is the
+pullback of the orbifold cover $\D'\to\D$ for $G/N$. On $W=U\otimes M$
+write $s=\dim U$ and $t=\dim M$. Its projective action has factors
+$\alpha:G\to\PGL_s$, which is bounded, and
+$\tau:G/N\to\PGL_t$. The trace-free spectrum of $W$ is the pullback
+of the orbifold harmonic spectrum of $\tau$, repeated $s$ times.
+These assertions also apply when either dimension is one.
+
+\begin{lemma}\label{horizontal}
+The full characteristic polynomial of the original representation is
+the pullback of a monic trace-free polynomial $P$ on $\D$ with
+holomorphic orbifold coefficients. If any trace-free multiplicity
+polynomial has an identically zero root on a cover $\D'$ of coarse
+genus zero, then $P$ has an identically zero root.
+\end{lemma}
+\begin{proof}
+The homomorphism $\log|\det W|:G\to\R$ vanishes on $N$: boundedness
+bounds its values on all powers. Consequently it factors through $G/N$
+and then through the coarse fundamental group, since the peripheral
+inertias have finite order. Its harmonic one-form is pulled back from
+the coarse curve by rank-one functoriality. Dividing by $st$ gives
+precisely the common scalar sheet to add back to the trace-free
+polynomial. It vanishes for coarse genus zero.
+
+Take a common normal finite orbifold cover dominating all the $\D'$.
+On this cover form the product of the scalar-shifted polynomials,
+with their multiplicities and all coset translates. Its pullback to
+the corresponding cover of $X$ is the original full spectrum there,
+by induction and direct sum. It is therefore deck-invariant, since
+pullback from the orbicurve is injective on holomorphic differentials
+by dominance. Finite orbifold-étale descent gives $P$. An identically
+zero root in one of the unshifted genus-zero blocks makes the constant
+coefficient of this product zero, hence also that of $P$.
+\end{proof}
+
+\section{Marked projective classes and the split exceptions}
+For completeness we specify the class-preserving constructions used
+for a multiplicity factor of \emph{any} rank $t\ge2$. Fix a complex
+coefficient embedding $\sigma$ for the representation, its finitely
+many determinant-normalized generator lifts, and their finite central
+scalars. The marked class is the class of the pullback of
+$\SL_t\to\PGL_t$, with $\mu_t$ identified by $\sigma$. For hyperbolic
+$\D'$ the group class agrees with the orbifold class. Choose a
+topological $\mathrm U(t)$ lift of the reference bundle. At an
+order-$m$ cone let $A$ be its determinant exponent. Put the cone in
+$T$ if $m\mid t$ and
+\[
+       A\ne (t/m)m(m-1)/2 \pmod m .
+\]
+The near-balanced space $\mathcal W$ has logarithmic vanishing orders
+$\gamma_j=\lceil j/m\rceil+\mathbf1_{j=t}\mathbf1_{x\in T}$.
+The actual spectrum lies in $\mathcal W$. Orbifold invariance gives
+the ceiling bound. Nonvanishing of the uniformizing determinant
+forces regular cyclic inertia multiplicities by the
+\href{nonzero_spectral_cluster_inertia_bound.md}{nonzero-cluster
+theorem}, giving the extra order at every mismatch. The assertion
+includes primes dividing $m$.
+
+Whenever $\mathcal W$ contains one integral spectral curve, the
+\href{weighted_companion_parabolic_realization.md}{weighted companion
+construction} realizes a dense open subset of $\mathcal W$ in the
+specified marked projective class. The near-balanced flags and the
+coarse determinant degree match this full class, including its
+restriction kernel at the cone points, as in
+\href{bounded_fibre_orbicurve_hitchin_realization.tex}{the bounded-fibre
+note, Section 3}. Here are the relevant ranges.
+
+\begin{itemize}
+\item In coarse genus $g\ge2$, the degree-$t$ coefficient line has
+degree at least $t(2g-2)\ge2g$. A general section has a simple
+unmarked zero, giving an integral Eisenstein binomial.
+\item In coarse genus one, the same argument applies for determinant
+line degree at least two. With no cone the group is abelian. For even
+$t\ge4$, inspection of $t-\gamma_t$ leaves only $t=4$ with one
+order-two mismatch below degree two. For odd $t\ge5$ every cone
+contributes at least two: in the adjusted case $m\mid t$ implies
+$m\ge3$ and $t-t/m-1\ge2$. For $t=3$ each cone contributes at
+least one. A degree-one determinant line can only occur with a
+single cone, of order two or a mismatched cone of order three. In
+each exceptional case of ranks three and four all coefficient lines
+are $\mathcal O(x)$ in a coarse holomorphic cotangent trivialization.
+Their meromorphic sections are constants. For $t=2$, degree at most
+one likewise gives a constant coefficient in that trivialization,
+even if the allowed pole divisor is empty. Thus in all these
+exceptions the individual sheets are constant multiples of one
+holomorphic form on the coarse elliptic curve. They admit exact
+linear determinant correction as described below.
+\item In coarse genus zero, write $\Delta$ for the adjusted
+degree-$t$ coefficient-line degree. A positive $\Delta$ supplies a
+simple unmarked zero. For $\Delta=0$, the
+\href{genus_zero_near_balanced_spectral_realization.md}{determinant
+and pencil reduction, Sections 2--4} supplies an integral polynomial
+unless the entire system is composed of several binomials in powers
+of one primitive differential. The reduction uses the ruled-surface
+linear system and the Kummer criterion in characteristic zero and
+works for odd $t$ as well. For every genuinely composed case, the
+\href{composed_pencil_classification_and_central_gluing.md}{six-signature
+classification and its Section 5} give generic projective realization
+in the \emph{full} prescribed class. The possible ranks are
+$4,6,8,12$. In rank two any nonzero allowed quadratic already gives
+an integral polynomial, since a square root would be an orbifold
+holomorphic one-form on a genus-zero coarse curve.
+\item If the coarse genus is zero and $\Delta<0$, the constant
+coefficient vanishes identically. Lemma~\ref{horizontal} applies to
+the \emph{whole} spectrum. No assertion about the image in the
+prescribed class of this individual factor is required.
+\end{itemize}
+
+In a bounded projective factor its zero trace-free spectrum is
+realizable in its original class on $X'$ by scaling the embedded
+reference Higgs field to zero and taking a limit in the fixed class.
+When $t=1$ there is no projective multiplicity class to realize.
+
+\section{Proof of Theorem~\ref{main}}
+For virtually abelian $\Pi$, including the spherical cases, apply the
+\href{bounded_fibre_orbicurve_hitchin_realization.tex}{bounded-fibre
+theorem, Section 5}. Assume henceforth that $\D$ is hyperbolic.
+If $r$ is odd, the genuine
+\href{odd_rank_orbicurve_hitchin_section.md}{odd-rank orbifold Hitchin
+section} for $P$ on $\D$ pulls back to the required determinant-one
+system. If $r$ is even and $P$ has zero constant coefficient, write
+$P(z)=zQ(z)$. Its degree-$(r-1)$ quotient is monic and trace-free,
+with holomorphic orbifold coefficients. Apply the same section to
+$Q$ and add the trivial line (for $r=2$, $Q=z$). This includes
+every genus-zero block with negative adjusted determinant degree,
+regardless of its rank, compact factor, or stabilizer index.
+
+It remains to consider even $r$ and $P$ with nonzero constant
+coefficient. All the genus-zero multiplicity blocks therefore have
+$\Delta\ge0$. For factors with marked-class dominance use the
+central-extension assembly on $X'$ of
+\href{bounded_fibre_orbicurve_hitchin_realization.tex}{the bounded-fibre
+note, Section 4}. It replaces $\alpha$ by a zero-spectrum projective
+system in its original class and $\tau$ by a system in its original
+marked class. The scalar character on their simultaneous central
+extension, transported by
+\[
+        \Phi(a)=\sigma(a)|\sigma(a)|^{-1}|a|_K^c ,
+\]
+then descends with their tensor product to a linear block of
+determinant exactly $\Phi(\det W)$. Here $c$ is the common rank-one
+normalization. For generic constructions the spectral data converge
+to those of the original block with this flat determinant fixed.
+
+For the split elliptic exceptions above, realize the $t$ individual
+coarse one-forms by harmonic lines with positive real monodromy.
+Their product is trivial by trace zero. Take $s$ copies and give
+all $st$ lines the common scalar character $|\det W|_K^{c/(st)}$.
+Multiply one line by the unitary character
+$\sigma(\det W)/|\sigma(\det W)|$. The resulting block also has the
+specified sheets and determinant $\Phi(\det W)$. This covers all
+the low-degree elliptic cases without a marked-class assumption
+there. A block with bounded $\tau$ can instead use the zero-spectrum
+fixed-class construction on $X'$.
+
+Induce from the stabilizers and take direct sums. Induced determinants
+are products of block determinants and coset permutation signs, and
+$\Phi(-1)=-1$. The resulting representations consequently have
+determinant one throughout. The polynomial operations on the spectra
+commute with limits, and properness of the Dolbeault Hitchin map on
+$X$ gives the desired value also for nongeneric factors.
+
+Finally $N$ is the image of the finitely generated fundamental group
+of a smooth general fibre. For a bounded-$N$ analytic representative
+use the strict affinoid density argument in the
+\href{bounded_fibre_orbicurve_hitchin_realization.tex}{bounded-fibre
+note, Section 5}: after valued extension and framing the finitely many
+$N$-generators and their inverses are integral. Classical points in
+these framed affinoid domains have bounded $N$ and approximate the
+given character. Continuity and closedness of the complex
+determinant-one image finish the proof.
+\end{document}

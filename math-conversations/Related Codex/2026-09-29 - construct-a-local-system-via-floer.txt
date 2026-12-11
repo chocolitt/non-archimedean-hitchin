@@ -1,0 +1,118 @@
+Construct a local system via Floer
+==================================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-09-29 12:57 EDT ──
+
+Let X be a smooth projective complex variety and Z\subset T^*X a smooth (Lagrangian) subvariety, finite flat over X. Can one use family Floer homology (applied to Z, against a varying cotangent fiber) to produce a local system on X (over the Novikov field of characteristic 2)?
+
+
+── ASSISTANT UPDATE   ·   2026-09-29 12:57 EDT ──
+
+I’ll check whether the cotangent-fiber Floer groups fit together across the branch locus, and what hypotheses family Floer theory needs here.
+
+
+── ASSISTANT UPDATE   ·   2026-09-29 12:58 EDT ──
+
+Once the fiberwise Floer groups are defined and invariant under continuation, they do form a local system, including across ramification. The key issue is unobstructedness: the standard theorem for holomorphic Lagrangians assumes a complete hyperkähler ambient manifold, which a general \(T^*X\) need not have. I’m checking whether that hypothesis can be avoided here.
+
+
+── ASSISTANT UPDATE   ·   2026-09-29 13:02 EDT ──
+
+There is a more direct route in this cotangent-bundle setting. A Kähler metric on \(X\) gives suitable almost-complex structures with controlled behavior at infinity; a generic rotation rules out disks bounded by \(Z\) using their complex symplectic periods. This appears to supply the unobstructedness needed for the construction, and the resulting local system has rank \(\deg(Z/X)\).
+
+
+── ASSISTANT   ·   2026-09-29 13:05 EDT ──
+
+**Yes, as an existence statement with a choice of unobstructed Floer brane structure on \(Z\).** The resulting local system has rank \(d=\deg(Z/X)\). The substantive point is ruling out disk bubbling; characteristic \(2\) handles the orientation issues.
+
+Here is a direct argument in your Kähler cotangent-bundle setting. Write \(I\) for the holomorphic complex structure, \(\Omega\) for the holomorphic symplectic form, and fix
+\[
+\omega=\operatorname{Re}\Omega.
+\]
+
+A Kähler metric on \(X\) gives an \(I\)-invariant horizontal–vertical splitting of \(T(T^*X)\). Using the metric to exchange the two summands, with a radial rescaling at infinity, one obtains an \(\omega\)-compatible almost complex structure \(J\) satisfying
+\[
+IJ=-JI.
+\]
+It can be chosen cylindrical at infinity. These almost-quaternionic structures on Kähler cotangent bundles are described, for example, in [Doan–Rezchikov, §5.1](https://arxiv.org/html/2210.12047v2#S5.SS1).
+
+Put
+\[
+J_\theta=\cos\theta\,J+\sin\theta\,IJ.
+\]
+For \(|\theta|<\pi/2\), this is \(\omega\)-tame. Pointwise, with \(g=\omega(\,\cdot\,,J\,\cdot\,)\),
+\[
+\Omega(v,J_\theta v)=e^{i\theta}g(v,v).
+\]
+Consequently, a nonconstant \(J_\theta\)-holomorphic disk \(u\) with boundary on \(Z\) would satisfy
+\[
+\int_u\Omega\in e^{i\theta}\mathbb R_{>0}.
+\]
+But \(\Omega|_Z=0\), so these integrals belong to the **countable** period set
+\[
+\left\{\int_\beta\Omega:\beta\in H_2(T^*X,Z;\mathbb Z)\right\}.
+\]
+Choosing an arbitrarily small \(\theta\) outside the arguments of its nonzero elements excludes every such disk. This is the period argument underlying [Solomon–Verbitsky’s unobstructedness result](https://arxiv.org/abs/1805.00102); here the cotangent geometry supplies the requisite almost complex structures without a complete hyperkähler metric.
+
+There is a useful detail concerning infinity. Outside a disk bundle containing \(Z\), one can slowly cut the angle \(\theta\) back to \(0\) as a function of the logarithmic fiber radius. The radius remains strictly plurisubharmonic if the cutoff is sufficiently slow. Thus disks bounded by \(Z\) remain in the region where the angle is constant, while the resulting almost complex structure agrees with the usual cylindrical \(J\) near infinity. This gives admissible, disk-free Floer data for the **fixed** form \(\omega\). In particular, \(Z\) is tautologically unobstructed, with bounding cochain \(0\).
+
+Now take the characteristic-\(2\) Novikov field \(\Lambda\) and define
+\[
+\mathcal V_x=HF^*(T_x^*X,Z;\Lambda).
+\]
+Cotangent fibers are exact, and moving \(x\) along a path gives Hamiltonian continuation isomorphisms. Homotopies of paths give the same maps on cohomology, so the \(\mathcal V_x\) form a local system on all of \(X\).
+
+At a regular value \(x\), the Floer complex has exactly \(d\) intersection generators. With the natural complex-Lagrangian gradings, they all have the same degree, so the differential vanishes. The relevant index calculation is [Jin, Propositions 5.1–5.2](https://msp.org/gt/2015/19-3/gt-v19-n3-p15-p.pdf). After a uniform grading shift,
+\[
+\mathcal V_x\simeq \Lambda^d
+\]
+in degree zero. Continuation defines its fibers across the branch locus as well; it is generally not the naive pushforward of the constant sheaf on \(Z\).
+
+The qualification is **canonicity**: this constructs a local system after choosing the unobstructed Floer structure. Independence of different such choices, including passage across disk walls, requires a further argument.
+
+
+── USER  2   ·   2026-09-29 13:27 EDT ──
+
+What if Z is singular?
+
+
+── ASSISTANT UPDATE   ·   2026-09-29 13:27 EDT ──
+
+I’ll check which parts of the smooth argument survive for a singular \(Z\), especially whether normalization gives a usable immersed Lagrangian.
+
+
+── ASSISTANT   ·   2026-09-29 13:29 EDT ──
+
+**Immersion-type singularities can be handled; arbitrary singularities require additional input.** The distinction is whether \(Z\) can be represented by a smooth Lagrangian immersion.
+
+Suppose the normalization \(\widetilde Z\) is smooth and
+\[
+\iota:\widetilde Z\longrightarrow T^*X
+\]
+is an immersion with transverse double points—as happens for a nodal spectral curve. Then one can use immersed Floer theory, whose objects include precisely such immersions equipped with bounding-cochain data. See [Akaho–Joyce](https://arxiv.org/abs/0803.0717).
+
+In this holomorphic situation, the generic-phase argument from my previous answer also excludes nonconstant disks **whose boundaries switch branches at double points**. Their boundaries still lie in the image \(Z\), and their complex symplectic periods belong to the countable period set associated with
+\[
+H_2(T^*X,Z;\mathbb Z).
+\]
+Thus one can choose disk-free data and use the zero bounding cochain. Immersed family Floer then gives
+\[
+x\longmapsto HF^*(T_x^*X,\iota;\Lambda).
+\]
+At a generic \(x\), there are \(d=\deg(Z/X)\) generators, all in the same degree, so this again produces a rank-\(d\) local system, after a grading shift.
+
+For **general singularities**, normalization does not solve the problem. Already the local spectral curve
+\[
+Z=\{p^2=q^3\}\subset T^*\mathbb C
+\]
+is finite flat of degree \(2\) over the \(q\)-line, but its normalization
+\[
+t\longmapsto(q,p)=(t^2,t^3)
+\]
+has zero derivative at \(t=0\). It is not a Lagrangian immersion. Consequently, ordinary immersed Floer theory does not supply the required boundary-value problem. In higher dimensions, the normalization itself can also be singular.
+
+The period argument may still exclude positive-area curves, but **disk exclusion alone does not construct Floer theory with arbitrary singular boundary conditions**. One needs a suitable singular brane or sheaf quantization, or a chosen unobstructed smoothing, together with control of its relationship to \(Z\). I do not know a general theorem supplying this from your hypotheses alone.
+
+Once such a compact unobstructed object has been constructed, continuation against cotangent fibers again produces a local system on all of \(X\). The unresolved step in the general singular case is constructing that object.

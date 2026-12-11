@@ -1,0 +1,153 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\Ad}{Ad}\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Lie}{Lie}\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbf C}\newcommand{\Q}{\mathbf Q}
+\title{Finite families of commutator powers for Hitchin spectra}
+\date{}
+\begin{document}\maketitle
+
+Let $f:Y\to X$ be a dominant generically finite morphism between
+smooth connected projective complex varieties. Let $b$ be a trace-free
+pointwise spectral datum of rank $r\ge2$ on $X$. Use the stable sheet
+length $s=s_{f^*b}$ of \cite{Cost}. Thus $L(v)$ is the infimum of
+$\int_c (\sum_i(\Re\lambda_i(\dot c))^2)^{1/2}$ over free loops in
+the conjugacy class $v$ in $Y$, for the pulled-back sheets, and
+$s(v)=\inf_{j\ge1}L(v^j)/j$. Choose a finite symmetric generating
+set for $\pi_1Y$, let $B_j$ be its ball of word radius $j$, and put
+$n=r^2-1$.
+
+\begin{theorem}\label{test}
+Suppose that for each $w\in B_{n^2}$ one has
+\[
+   \liminf_{k\to\infty}\frac{1}{k}
+                 \max_{h\in B_{n^4-1}} s([w^k,h])=0 .
+\]
+If $b$ is realized over $\C$ or over the full Berkovich character
+variety at one mixed-characteristic prime, every complex dilation of
+$b$ is realized by a virtually abelian determinant-one representation
+over $\C$ and at every mixed-characteristic prime.
+\end{theorem}
+
+\begin{proof}
+Choose a mixed-characteristic realization $\rho$ over an algebraically
+closed complete valued field $F$. For a complex input this uses the
+large-prime comparison as in \cite{Cost}. Set $A=\rho(f_*\pi_1Y)$,
+and let $J$ be its Zariski closure. The image of $f_*$ has finite
+index, so $J^\circ$ is the connected reductive algebraic monodromy
+of $\rho$. Put $\mathfrak s=[\Lie J^\circ,\Lie J^\circ]$ and
+$d=\dim\mathfrak s\le n$. The full group $J$ acts on $\mathfrak s$
+by a representation $D$ preserving its Killing form $\kappa$. We
+bound $D(A)$. The case $d=0$ is immediate, so suppose $d>0$.
+
+For $g\in J(F)$, the function $p_g(h)=\tr D([g,h])$ belongs to
+the space of matrix coefficients of the conjugation action
+$R(h)$ on $\operatorname{End}(\mathfrak s)$ through $D(h)$. Indeed
+$p_g(h)=\tr(D(g)R(h)(D(g)^{-1}))$. On this function space the
+evaluations at the images of $B_{d^4-1}$ span the dual. To see this,
+the spans of the matrices $R(h)$ on successive word balls start with
+the identity and lie in an algebra of dimension at most $d^4$. Once
+two successive spans agree, multiplication by each generator preserves
+that span, so it already contains $R(A)$. Vanishing of a matrix
+coefficient on this span gives vanishing on $J$ by density. This
+argument uses the full generating set even when $J$ is disconnected.
+
+For a fixed $U\in\mathfrak s$, taking the coefficient of $t^2$ on
+the formal arc $h=\exp(tU)$ in $J^\circ$ defines a linear functional
+on that space. Direct expansion gives
+\[
+ [t^2]p_g(\exp(tU))=
+ \kappa(U,U)-\kappa(D(g)U,U).
+\]
+In fact the two exponentials in the commutator are those of
+$t\ad(D(g)U)$ and $-t\ad U$. This coefficient is a fixed linear
+combination of the finite evaluations above. Take $U$ among the
+vectors $e_i,e_i+e_j$ of a fixed basis and its pairwise sums.
+Polarizing $\kappa(D(g)U,U)$ gives
+$\kappa((D(g)+D(g)^{-1})e_i,e_j)$ since $D(g)$ preserves $\kappa$.
+Nondegeneracy and the ultrametric inequality give a constant $C_0$
+independent of $g$ such that, for the coordinate operator norm,
+\[
+ \|D(g)+D(g)^{-1}\|\le C_0
+       \max\bigl(1,\max_{h\in B_{n^4-1}}|p_g(\rho(f_*h))|\bigr).
+\]
+
+By the sheet-length inequality of \cite[equation (2)]{Cost}, every
+eigenvalue $z$ of $\rho(f_*v)$ satisfies $|\log|z||\le C_r s(v)$,
+including for nonclassical coefficients. The $J$-module $\mathfrak s$
+is a submodule of conjugation on the original matrix algebra.
+Its eigenvalues on $v$ are among ratios of original eigenvalues.
+In particular $|\tr D(\rho(f_*v))|\le\exp(2C_r s(v))$.
+
+Fix $w\in B_{n^2}$ and put $M=D(\rho(f_*w))$. For an eigenvalue
+$\alpha$ of $M$ with $|\alpha|\ne1$, the eigenvalue
+$\alpha^k+\alpha^{-k}$ of $M^k+M^{-k}$ has absolute value
+$\exp(k|\log|\alpha||)$. Apply the last two bounds with
+$g=\rho(f_*w)^k$, divide logarithms by $k$, and take the limit
+inferior. The hypothesis forces $|\log|\alpha||=0$. Thus all
+eigenvalues on each of the tested short words have absolute value
+one.
+
+Apply Breuillard's nonarchimedean joint spectral radius formula
+\cite[Theorem 7]{Bre} to the matrices $D(\rho(f_*B_1))$ of size
+$d$. The joint spectral radius is attained on a product of length
+at most $d^2$. It is therefore one. The extremal ultrametric norm
+from that theorem makes the symmetric generator set act isometrically,
+so the entire matrix group $D(A)$ is bounded.
+
+In particular the action of the connected monodromy subgroup on
+each simple factor of $\mathfrak s$ is bounded. The block and
+determinant argument of \cite[proof of Theorem 1]{Cost} now applies:
+on a finite-index normal subgroup the individual isotypes have bounded
+projective action since conjugation on their endomorphisms factors
+through the adjoint group. Their stabilizer blocks have a single
+scalar sheet with repetition. Inducing rank-one characters with the
+specified sheets and transported determinant phases gives the claimed
+virtually abelian realizations in each field, also after any common
+complex dilation.
+\end{proof}
+
+\begin{proposition}
+For any finite list of pairs of words in $F_2$, there exists a
+Zariski-dense unbounded subgroup of $\mathrm{SL}_2(\Q_p)$ generated
+by two matrices such that the commutators in the list all have
+eigenvalues of absolute value one. The same assertion holds for a
+projective curve group of genus at least two and any finite list of
+pairs in that group.
+\end{proposition}
+
+\begin{proof}
+Use $a=\operatorname{diag}(p,p^{-1})$ and
+$b_N=\left(\begin{smallmatrix}1&p^N\\p^N&1+p^{2N}\end{smallmatrix}\right)$.
+As $N\to\infty$, every fixed word commutator tends to the identity
+because the limiting pair generates a cyclic group. Its trace is
+therefore $p$-integral for all sufficiently large $N$. In determinant
+one and rank two this gives unit eigenvalues. A single $N$ works for
+the entire finite list. The Zariski closure contains the diagonal
+torus and its $b_N$-conjugate. In its Lie algebra a conjugate of the
+diagonal trace-free generator has both off-diagonal entries nonzero.
+Its two root projections lie in that Lie algebra by torus invariance,
+so the closure is $\mathrm{SL}_2$. The powers of $a$ are unbounded,
+and indeed
+\[
+ \tr[a^k,b_N]=2-p^{2N}(p^k-p^{-k})^2
+\]
+has absolute value greater than one for $k>N$. Precompose with an
+epimorphism from a surface group to $F_2$ for the curve assertion.
+\end{proof}
+
+This example concerns actual Jordan lengths of fixed word commutators.
+The stable sheet length is an upper bound for them. The example leaves
+open whether any specified finite list of stable sheet lengths for a
+fixed geometric family provides further information.
+
+\begin{thebibliography}{9}
+\bibitem{Cost} Project note, \emph{Single commutators, joint real period
+fibres, and fixed-scale Hitchin images},
+\nolinkurl{commutator_lengths_and_real_period_fibres.tex}.
+\bibitem{Bre} E. Breuillard, \emph{On the joint spectral radius},
+\href{https://arxiv.org/abs/2103.09089}{arXiv:2103.09089}.
+\end{thebibliography}
+\end{document}

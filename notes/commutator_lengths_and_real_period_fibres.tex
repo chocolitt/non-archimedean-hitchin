@@ -1,0 +1,116 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\title{Single commutators, joint real period fibres, and fixed-scale Hitchin images}
+\date{}
+\begin{document}\raggedbottom\maketitle
+Let $X$ be a connected smooth projective complex variety and $b$ a pointwise multiset of $r$ trace-free holomorphic cotangent sheets. For a piecewise smooth path $c$ define
+\[
+  l_b(c)=\int\Big(\sum_{i=1}^r (\Re\lambda_i(\dot c))^2\Big)^{1/2}.
+\]
+This is symmetric in the local labels and makes sense at a collision. Write $L_b(w)$ for the infimum on free loops representing the conjugacy class of $w$, and $s_b(w)=\inf_{m\ge1}L_b(w^m)/m$. The value of the latter infimum is unchanged if replaced by a limit inferior at infinity, by repeated traversal. For a projective map $f:Y\to X$ use the pulled cotangent sheets in defining these quantities on $Y$.
+
+\begin{theorem}\label{main}
+Suppose some dominant generically finite $f:Y\to X$ from a smooth connected projective variety satisfies
+\[
+          s_{f^*b}([g,h])=0\qquad (g,h\in\pi_1Y).                 \tag{1}
+\]
+If $b$ occurs in the complex Hitchin image or in the full Berkovich Hitchin image at any mixed-characteristic prime, it is realized by a virtually abelian determinant-one representation in the complex theory and at every mixed-characteristic prime. The same holds for every complex dilation of its sheets. In particular the ordering of any such realized datum splits on a finite \'etale cover of $X$. Arbitrary multiplicities are allowed.
+\end{theorem}
+
+\begin{lemma}\label{linear}
+Let $A$ be a Zariski dense subgroup of a connected adjoint simple algebraic group $J$ over an algebraically closed nonarchimedean valued field of characteristic zero. Put $\mathfrak j=\operatorname{Lie}J$. If $|\tr\Ad([g,h])|\le1$ for all $g,h\in A$, then $\Ad(A)$ is matrix-bounded, including inverses.
+\end{lemma}
+\begin{proof}
+For each $g$ the regular function $p_g(h)=\tr(\Ad([g,h]))$ on $J$ belongs to one finite-dimensional function space, the span of products of entries of $\Ad(h)$ and $\Ad(h)^{-1}$. Evaluations at finitely many elements of $A$ span the dual of this space by Zariski density. Thus every fixed linear functional on that space takes uniformly bounded values on $p_g$. Fix a nonzero $U\in\mathfrak j$. Apply the functional taking the coefficient of $t^2$ at the formal arc $h=\exp(tU)$. The coefficient is
+\[
+    \tr((\ad U)^2)-\tr(\ad(\Ad(g)U)\,\ad U)
+    =\kappa(U,U)-\kappa(\Ad(g)U,U),
+\]
+where $\kappa$ is the Killing form. Replace $g$ by $b^{-1}ga$ for $a,b\in A$. The adjoint orbit of $U$ spans $\mathfrak j$ since its span is a nonzero invariant ideal. Choose a basis in this orbit. Nondegeneracy and invariance of $\kappa$ now bound every matrix entry of $\Ad(g)$ in the fixed basis. The same bound holds for $g^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $b$ occurs over $\C$, the large-prime comparison for fixed $X,r$ puts it in a full mixed-characteristic image \cite[Theorem~1]{Large}. Start with any such point, realized by a semisimple representation $\rho$ over an algebraically closed complete valued extension. For every $w\in\pi_1Y$ and eigenvalue $z$ of $\rho(f_*w)$ one has
+\[
+                 |\log |z||\ \le C_r\,s_{f^*b}(w).                \tag{2}
+\]
+Here the constant only allows for normalizing the spectral differential. For classical coefficients the displacement along the equivariant harmonic image of a lifted loop bounds the absolute eigenvalue logarithms. In a regular apartment chart its speed is the displayed integrand up to normalization \cite{GS}. One can perturb any smooth loop by arbitrarily small isotopies so that almost every parameter is in the full-measure regular locus, by using local translations and Fubini. The maps are locally Lipschitz and the sheet integrand is continuous, so the inequality extends to each original loop. Apply this on $Y$ to the restricted map, or to the pluriharmonic map for the restriction. For analytic coefficients approximate by classical characters. The largest eigenvalue absolute value of a monic polynomial $T^r+\sum_{i=1}^r a_iT^{r-i}$ is $\max_i |a_i|^{1/i}$; apply this to the matrix and its inverse. It is continuous in the analytic character. Spectral convergence on the compact loop gives convergence of its integrals. Finally apply the bound to every power and divide by that power.
+
+Write $G$ for the reductive algebraic monodromy. The image of $\pi_1Y$ in $\pi_1X$ has finite index, as is seen on the finite \'etale locus. Choose a finite-index normal subgroup $P$ of $\pi_1X$ inside that image with connected Zariski closure $G^\circ$. Every single commutator of elements of $P$ lifts to a single commutator on $Y$. By (1)--(2) its eigenvalues all have absolute value one. The same is true on the simple Lie algebra ideals of $[\operatorname{Lie}G^\circ,\operatorname{Lie}G^\circ]$, since the adjoint representation on each is a subrepresentation of conjugation on the original matrix algebra. Lemma~\ref{linear} bounds the image of $P$ in every simple adjoint factor of $G^\circ/Z(G^\circ)$. Every algebraic representation of this quotient has bounded matrices on this image. Indeed in its closed embedding by the adjoint representations, regular functions are polynomials in the entries and inverse determinants. In particular any irreducible $G^\circ$-type in the original representation has projectively bounded $P$-action, by applying this to conjugation on the endomorphisms of that type.
+
+For a simple constituent of $\rho$, partition its restriction to $P$ into isotypic summands. The whole constituent is induced from one summand $W_i$ on its stabilizer $H_i$ in $\pi_1X$, with $d_i=\dim W_i$. Include the induced terms for every constituent and repetition. On $P$ the action on $W_i$ is an irreducible type tensored with an identity. Thus the $H_i$-action on $W_i$ is projectively bounded, as $H_i/P$ is finite. Its spectrum on the corresponding \'etale cover $X_i$ is $d_i$ copies of one holomorphic form $\eta_i$, the determinant sheet divided by $d_i$. To justify this also over a nondiscretely valued field, the honest action on $\operatorname{End}(W_i)$ is bounded and has zero building spectrum. For example, extend scalars to a spherically complete field with full real value group. The supremum of the coordinate norms over the bounded matrix group defines an invariant norm equivalent to the coordinate norm. It has an orthogonal basis and can be rescaled to the coordinate norm. The resulting framed representation belongs to the analytic domain of integral generator and inverse matrices. Classical points are dense there and have zero spectrum. Pullback, tensor and dual compatibility at analytic points follow by the same density on the unrestricted framed source. In particular all differences of sheets of $W_i$ vanish. Induction now says that $b$ is the union of the translates of these $d_i\eta_i$ packets, where $d_i$ denotes multiplicity.
+
+Here is the determinant computation for replacing all these blocks by lines. On the finitely generated scalar group generated by the values of all $\det W_i$ and $-1$, choose a retraction to its finite torsion, identified with roots of unity in the target, fixing $-1$. Let $\epsilon_i$ be its composition with $\det W_i$. Replace $W_i$ on $H_i$ by $d_i-1$ trivial lines and one line $\epsilon_i$. Their induced sum has determinant one: induction contributes the coset sign to the power $d_i$ times the transferred block determinant, and the common retraction takes the original determinant identity to this one. Now twist each of those $d_i$ lines by the same rank-one character with sheet $\eta_i$. Use a common multiplicative lift of the real periods on all blocks, with the rank-one normalization. The complex positive real lift suffices over $\C$; at a finite prime use Gauss monomials on a basis for the finitely generated additive group of periods. The product of the transferred twists to the powers $d_i$ is exactly one since its period is the trace of $b$. This construction realizes $b$ in both determinant-one theories. More generally one may replace the $\eta_i$ independently by any forms on $X_i$ with $\sum_i d_i\operatorname{Tr}_{X_i/X}\eta_i=0$. This includes all common complex multiples. On a common normal finite-index subgroup the resulting representations are diagonal.
+\end{proof}
+
+\begin{corollary}\label{explicit}
+Under (1) membership is decided as follows, simultaneously over $\C$ and at all mixed-characteristic primes. A ramified ordering is omitted. For an \'etale ordering use one stabilizer cover $q_j:X_j\to X$ per orbit of distinct sheets, write $m_j$ for its generic multiplicity and $T_j:H_1(X,\mathbb Z)\to H_1(X_j,\mathbb Z)$ for transfer. Let $e$ be the product of the coset permutation signs raised to the respective $m_j$. Then $b$ occurs if and only if
+\[
+                    e|_{\ker(\oplus_j T_j)}=1.
+\]
+\end{corollary}
+\begin{proof}
+The theorem constructs a representation on lines permuted by the full group. On an ordering cover, further refined to fix these lines, collect the lines with a given sheet. The resulting $m_j$-dimensional summand is preserved by the stabilizer of that sheet. Write $\delta_j$ for the determinant character on this summand. The induced determinant identity reads $e\prod_j(\delta_j\circ T_j)=1$, proving necessity. Conversely the kernel condition lets $e$ factor through the image of $\oplus_j T_j$. Extend this character to the whole direct sum with values in the divisible group of roots of unity. In each block take $m_j$ copies of the real-period line of its sheet and twist just one copy by the corresponding factor of this extension. The previous determinant calculation gives the assertion. For the \'etale, generically reduced case compare \cite[Theorem~2]{Negative}.
+\end{proof}
+
+On an ordering resolution $Y$ let $F:\widetilde Y\to\R^r$ be the simultaneous primitive of the ordered real sheet forms. Deck transformations act on its target by their periods. The length of a path for the pulled-back datum is exactly the Euclidean length of its $F$-image.
+
+\begin{corollary}\label{fibres}
+It is sufficient for (1) that every single commutator have a positive power preserving a path component of some level of $F$. It suffices in particular that one nonempty level have finitely many path components. The same conclusions hold if, for every such commutator $w$, points $x_m$ can be joined to $w^m x_m$ by paths whose $F$-images have length $o(m)$ along an unbounded sequence of powers.
+\end{corollary}
+\begin{proof}
+A commutator has zero period. It preserves each level setwise. Components of the real analytic levels are piecewise smoothly path connected, so a stabilized component supplies a loop of zero sheet length for the indicated power. The last assertion follows directly from projecting the paths to $Y$.
+\end{proof}
+
+For instance suppose the period group is discrete with real span $V$. Every linear functional annihilating $V$ gives an exact harmonic real one-form on compact $Y$, hence zero. Thus there is an induced map $Y\to T=V/\operatorname{per}(\pi_1Y)$, after adjusting the additive constant. If it is a submersion, the conclusion applies. It is a smooth proper fibre bundle. Its map on fundamental groups is onto by the choice of lattice, so its fibre is connected, and the fundamental group of that fibre maps onto the period kernel. Consequently a fibre on the universal cover over a specified point of $V$ is connected. A ramified ordering satisfying this test is omitted at every prime and over $\C$.
+
+\begin{corollary}\label{kernel}
+Under (1), a mixed-characteristic realization can be replaced in every field by a virtually abelian realization whose kernel contains the given kernel. For arbitrary prescribed torsion elements of $\pi_1X$, existence of a realization killing all of them is the same in every field, including $\C$. This latter assertion holds also for all simultaneous complex dilations of a datum realized with the specified torsion elements killed.
+\end{corollary}
+\begin{proof}
+Every element in the original kernel acts trivially on the set of blocks. On all the relevant stabilizers its conjugates have trivial old determinant, trivial retracted determinant, and zero period for the real part of $\eta_i$. Hence they act trivially in all the replacing lines. If one changes the forms, this remains true for elements of finite order, on which all real periods vanish.
+
+For a complex input, the conditions $\rho(u)=1$ for the prescribed torsion words are given on the framed representation scheme by a finite sublist, by Noetherianity in characteristic zero. For each such $u$ the identity locus is open and closed on the complex character variety: the conjugacy class of a finite-order matrix varies in a finite discrete set. Scaling the Higgs field by any nonzero complex scalar therefore keeps these identities. In the passage from this ray to its equicharacteristic-zero building limit, the word matrices still equal the identity. Apply the large-prime transfer with these additional finite word equations. More explicitly the frame argument of \cite[Sections 2--3]{Frames} uses the framed scheme with the generator matrices satisfying a finite presentation; adding the relators $u=1$ replaces that finite-type scheme by the one for the corresponding finitely presented quotient. The input is a representation of this quotient, and the gluing words, the finite apartment cover on the detecting curve, and the harmonic map there are unchanged. The resulting building realization at a sufficiently large mixed prime factors through this quotient. Equivalently these identity constraints persist in the character limits, since their locus in the character space is closed. Now apply the first paragraph. This argument only requires a sufficiently large prime for the particular finite list and the given datum.
+\end{proof}
+
+\begin{theorem}\label{mean}
+The conclusions of Theorem~\ref{main} and Corollaries~\ref{explicit} and~\ref{kernel} hold if the period kernel preserves a mean on the path components of just one nonempty level of $F$. More precisely, for any valued realization, either its projective simple factors on connected monodromy are bounded, or there are a free group $D=\langle a,b\rangle\subset[\pi_1Y,\pi_1Y]$ of rank two and a constant $c>0$ such that
+\[
+               s_{f^*b}(w)\ge c\, |w|_{\rm cyc}\qquad(w\in D).
+\]
+Here $|w|_{\rm cyc}$ is cyclically reduced length in this free basis. In particular $D$ acts freely on the path components of \emph{every} nonempty joint level. This applies to full Berkovich points.
+\end{theorem}
+\begin{proof}
+Work over an algebraically closed complete valued extension. Take $P$ as in Theorem~\ref{main} and a simple adjoint factor $J$ on which $P$ has unbounded adjoint image. The image $A$ of the commutator subgroup of $f_*^{-1}(P)$ in $J$ is normal in the image of $P$ and Zariski dense, since the connected simple group is perfect. In its adjoint action on $V=\operatorname{Lie}J$ the subgroup $A$ is unbounded. Indeed, if it were bounded, choose a matrix basis of $\operatorname{End}V$ in $\Ad(A)$ by irreducibility and Burnside. Its conjugates by $P$ stay bounded by normality, bounding conjugation on $\operatorname{End}V$. For a matrix $T$ the sup entry norm of conjugation is $\|T\|\|T^{-1}\|$. As the adjoint matrices have determinant one, they and their inverses would be bounded on $P$. Also some $g\in A$ has eigenvalues of differing absolute values on $V$. Otherwise all absolute values are one, and all traces of elements of $A$ have absolute value at most one. Pairing with the same matrix basis under trace then bounds every entry on $A$.
+
+Write $k$ for the multiplicity, counted algebraically, of the largest eigenvalue modulus of $g$. In $\bigwedge^kV$ the largest modulus occurs on exactly one eigenline with algebraic multiplicity one. Take the irreducible $J$-summand $U$ containing it. Its top eigenvalue $\lambda$ has modulus greater than one, by $\det(g|_V)=1$ and the strict gap. The group $J$ has no nontrivial characters, so $\det(g|_U)=1$ and a bottom eigenvalue $\mu$ on $U$ satisfies $|\mu|<|\lambda|$. On $U$ we have $\lambda^{-m}g^m\to P_+$, a rank-one projector, and $B_m=\mu^m g^{-m}$ has norm bounded above and bounded away from zero. This follows from Jordan form and the fact that integer binomial coefficients have absolute value at most one.
+
+We produce an element proximal in both directions over the original valuation. For each nonzero $B\in\operatorname{End}U$ the regular function $q_B(h,l)=\tr(P_+hBl)$ is nonzero on $J^2$ by Burnside, allowing $h,l$ to vary independently. The product $q_B(h,l)q_B(h^{-1},l^{-1})$ is nonzero as well, by irreducibility of $J^2$. Thus the corresponding quadrics in $B$ obtained from pairs $(h,l)\in A^2$ have no common projective zero. Finitely many suffice. Their maximum in absolute value at $B$ is at least $c_0\|B\|^2$, $c_0>0$: by the homogeneous Nullstellensatz, a power of each coordinate is a homogeneous polynomial combination of the selected quadrics. For each $B_m$ select a pair giving this bound. Both traces are individually bounded away from zero, since both are bounded above. For $v_m=g^m h g^{-m}l$, the matrices $(\mu/\lambda)^m v_m$ and $(\mu/\lambda)^m v_m^{-1}$ differ by quantities tending to zero from $P_+hB_m l$ and $l^{-1}P_+h^{-1}B_m$. These last matrices have rank at most one, bounded entries and traces bounded away from zero. Consequently each scaled matrix has one simple eigenvalue bounded away from zero in absolute value and all others tending uniformly to zero: use the characteristic coefficients and the Newton polygon. For large $m$ this gives an element $v=v_m$ whose action and inverse on $U$ are proximal, both with spectral radius greater than one.
+
+Take a conjugate $l v l^{-1}$ with $l\in A$ so that the attracting lines for both signs of each generator miss the repelling hyperplanes for both signs of the other. Each required avoidance and its condition with $l^{-1}$ is a nonempty Zariski open condition by irreducibility of $U$, and their intersection is nonempty on $A$. One may also arrange distinct attracting lines. Around the four attracting lines take sufficiently small projective neighbourhoods. On the neighbourhoods transverse to a given repelling hyperplane, the projection onto its attracting line has norm bounded below on unit vectors. Large powers of that generator send each allowed neighbourhood into its own attracting neighbourhood and expand all vectors in those cones by a factor greater than two. This follows from convergence of the normalized powers to the rank-one projector, uniformly in operator norm. Use the same exponent for both generators and their inverses. Iterating a cyclically reduced word of length $n$ on its cyclically admissible cone now gives spectral radius at least $2^n$ by the spectral-radius formula. Hence the two resulting elements generate a free group; lift them to $[f_*^{-1}(P),f_*^{-1}(P)]$. Eigenvalues on $U$ are products of at most $k$ ratios of eigenvalues in the original representation. Inequality (2) bounds the logarithm of this spectral radius by $2k C_r s_{f^*b}(w)$, proving the estimate.
+
+An element stabilizing a path component of a level has zero stable sheet length, so the action on each such component set is free. A nonempty free set for a free group of rank two admits no invariant mean: choose an orbit transversal and project equivariantly to the group acting on itself. Thus an invariant mean for the period kernel rules out the unbounded alternative. The block construction and the torsion-marked reduction from the preceding results finish the proof.
+\end{proof}
+
+In fact every level in the unbounded alternative contains a quasi-isometrically embedded free-group orbit for the ambient path pseudodistance $d_F(x,y)=\inf_{c:x\leadsto y}\operatorname{length}(F\circ c)$. Fix $x$ in the level. For any reduced word $w$, append a single letter $t$ so that $wt$ is cyclically reduced of length $|w|+1$. Then $d_F(x,wx)+d_F(x,tx)\ge s_{f^*b}(wt)\ge c(|w|+1)$. The finitely many displacements of the individual letters give the opposite linear bound. These points project to distinct components, each of zero diameter in the pseudodistance.
+
+If equality of the two unmarked images fails at a prescribed prime, there is a classical building point outside the complex image by the compactly supported degree theorem and density \cite[Theorem~1]{Degree}. Its spectrum has this free-group orbit on every joint level of every ordering resolution.
+
+There is a corresponding test allowing a change of phase. Suppose a building representation realizes $b$ and its ordering is ramified, or its \'etale ordering fails the sign test of Corollary~\ref{explicit}. If at \emph{any} phase $e^{it}$ the joint real primitive of $e^{it}b$ has a nonempty level with amenable component action of its period kernel, then $b$ is outside the complex image. Indeed the complex image contains every phase of each of its points by Higgs scaling. Ordering and the transfer sign are unchanged by nonzero dilation. Conversely every point in the complex image missing from even one mixed-characteristic image must exhibit the free-group alternative on every ordering resolution at every phase. The criterion does not exhibit a building representation satisfying the first pair of conditions.
+
+\begin{thebibliography}{9}
+\bibitem{GS} M. Gromov and R. Schoen, \href{https://www.numdam.org/item/PMIHES_1992__76__165_0/}{Harmonic maps into singular spaces and $p$-adic superrigidity for lattices in groups of rank one}.
+\bibitem{Large} \href{uniform_apartment_covers_and_large_prime_hitchin_images.tex}{Uniform apartment covers and the large-prime comparison}, project note.
+\bibitem{Frames} \href{finite_apartment_covers_and_fixed_prime_hitchin_rays.tex}{Finite apartment covers and transfer of individual Hitchin rays}, project note.
+\bibitem{Degree} \href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}{Fixed-scale comparison by compactly supported degree}, project note.
+\bibitem{Negative} \href{local_constancy_of_spectral_orderings_at_negative_collision_divisors.tex}{Negative collision divisors and local constancy of spectral orderings}, project note.
+\end{thebibliography}
+\end{document}

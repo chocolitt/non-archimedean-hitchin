@@ -1,0 +1,258 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}\newcommand{\Cp}{\mathbf C_p}
+\newcommand{\an}{\mathrm{an}}
+\title{Continuity and completed residue fields of marginal graphs}
+\date{}
+\begin{document}\maketitle
+Let $K=\Cp$ with $v(p)=1$, and consider the subspace $V$ of the
+analytic two-dimensional torus above the rational tropical ray
+$\{(t,0):t>0\}$. Write $X,Y$ for its coordinates and $\pi_X,\pi_Y$
+for the two marginal Berkovich points. The range of $\pi_X$ is
+$S=\{0<|X|<1\}$ and the range of $\pi_Y$ is the unit shell.
+
+\begin{theorem}\label{main}
+Suppose $F:V\to V$ is a homeomorphism, $f:S\to S$ is a
+homeomorphism, and
+\[
+ \pi_XF=f\pi_X,\qquad \pi_YF=\pi_Y,\qquad
+ v(f(z))=a\,v(z)\quad(z\in S)
+\]
+for a positive real $a$, using $v(z)$ for the coordinate valuation.
+Then $a=1$.
+\end{theorem}
+The hypotheses ask for exact one-dimensional marginals in addition
+to their weights. The conclusion concerns a homeomorphism with
+these identities, without assuming an analytic or definable graph
+for its classical action.
+
+\begin{lemma}\label{lemma}
+Let $F:V\to V$ be a homeomorphism. Suppose there is a function
+$f_0:S(K)\to S(K)$ such that on classical points
+$F(x,y)=(f_0(x),y)$. If $z\in F^{-1}(\{Y=1+X\})$, then the value
+of $Y$ in $\mathcal H(z)$ belongs to the embedded complete field
+$H=\mathcal H(\pi_X z)$.
+\end{lemma}
+\begin{proof}
+Write $\xi,\upsilon$ for the values of $X,Y$ in $\mathcal H(z)$.
+For each positive integer $j$ choose a basic neighborhood $U_j$
+of $z$ inside $F^{-1}(\{|Y-1-X|<|p|^j\})$, nesting the
+neighborhoods as $j$ increases. A basic neighborhood in the
+subspace $V$ is given by finitely many strict polynomial norm
+inequalities with thresholds in $|K^\times|$, together with
+$0<|X|<1$, $|Y|=1$. Laurent denominators can be cleared.
+Thus choose such formulas $U_j(X,Y)$, ensuring nesting by taking
+successive intersections. For $x,y,y'\in K$, if $U_j(x,y)$ and
+$U_j(x,y')$ both hold, then
+\[
+ |y-1-f_0(x)|<|p|^j,\quad |y'-1-f_0(x)|<|p|^j,\quad
+ |y-y'|<|p|^j.
+\]
+The implication from the two $U_j$ tests to the last inequality
+uses only valued-field language and parameters in $K$. Algebraically
+closed valued fields are existentially closed in algebraically
+closed valued extensions \cite[\S2.1]{HL}. Consequently this
+implication holds over every such extension.
+
+Choose an algebraically closed valued field $\Omega$ containing
+$\mathcal H(z)$ and within it an algebraic closure $\overline H$
+of $H$. The embedding of $H$ is the one coming from $\xi$.
+The pair $(\xi,\upsilon)$ satisfies every $U_j$.
+Existential closedness applied over $\overline H$ gives
+$u_j\in\overline H$ with $U_j(\xi,u_j)$.
+Every $H$-conjugate of $u_j$ also satisfies this formula since
+$H$ is henselian. The transferred diameter bound thus yields
+\[
+ |u_j-\upsilon|<|p|^j,\qquad
+ |\sigma(u_j)-u_j|<|p|^j
+ \quad(\sigma\in\operatorname{Gal}(\overline H/H)).
+\]
+In completions of these fields the limit of $u_j$ is $\upsilon$
+and belongs to $\widehat{\overline H}^{\operatorname{Gal}(\overline H/H)}$.
+The Ax--Sen--Tate theorem \cite[p.~417]{Ax} identifies the latter
+field with $H$ in characteristic zero. It applies to every
+complete nontrivially valued rank-one $H$ here. This proves the
+inclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The one-dimensional marginal theorem \cite[similarity theorem]{marg}
+already implies that $a$ is rational and that $f,f^{-1}$ preserve
+classical points. A point whose two marginals are classical has
+a unique lift, which is their classical pair. Thus $F$ and its
+inverse satisfy Lemma~\ref{lemma} on classical points.
+
+Choose any positive irrational $w$, and let $z'$ be the point
+on $Y=1+X$ over the one-dimensional Gauss point of weight $aw$.
+Set $z=F^{-1}(z')$. The first marginal of $z$ is the Gauss point
+of weight $w$, since the fiber of that weight on the line consists
+of one point. The corresponding complete field $H$ has value group
+$\Q+\Z w$, by the Gauss formula and the preservation of value
+groups by completion. Since the second marginal is identical,
+$v_z(Y-1)=v_{z'}(Y-1)=aw$. Lemma~\ref{lemma} implies $Y-1\in H$.
+Hence $aw\in\Q+\Z w$. Since $w$ is irrational and $a$ is
+rational, one has $a\in\Z$. Applying the same argument to $F^{-1}$
+gives $1/a\in\Z$ and hence $a=1$.
+\end{proof}
+
+The lemma also holds for the inverse image of any graph
+$Y=g(X)$ in the target with $g$ regular there: substitute
+$g(f_0(x))$ in its classical diameter argument. It is the small
+diameter of the graph neighborhoods over the \emph{same classical
+first coordinate} that permits transfer. A map preserving only
+the projection to tropical weights does not supply this condition.
+
+\section*{A separation estimate for arbitrary radial surjections}
+Normalize $|p|=e^{-1}$ and put $b_p=p/(p-1)^2$.
+The following test does not assume classical outputs.
+
+\begin{theorem}\label{quant}
+Let $F:V\to V$ be continuous, surjective, and cover
+$t\mapsto at$ for a positive rational $a\notin\Z$.
+For any set map $f:S(K)\to K$ it is impossible that, for some
+$D>b_p$, the bounds
+\[
+  |X'-f(x)|_{F(x,y)}\le e^{-D},\qquad
+  |Y'-y|_{F(x,y)}\le e^{-D}
+       \qquad(x,y\in V(K))
+\]
+both hold. Here $X',Y'$ denote the target coordinates, and
+$(x,y)$ ranges over classical pairs in $V$. More locally, the
+same contradiction holds given these bounds in a rational open
+weight interval containing a positive irrational $w$ with
+$aw<D-b_p$, provided $F$ has a preimage in that interval of
+the target graph point used below.
+\end{theorem}
+\begin{proof}
+Choose a rational $D'$ with $b_p<D'<D$ and a positive
+irrational $w$ with $aw<D'-b_p$. In the local version first
+choose $w$ as specified and then choose $D'$ between $aw+b_p$
+and $D$. Let $z'$ be the point on $Y'=1+X'$ with first
+marginal the Gauss point at $aw$, and choose $z$ with $F(z)=z'$.
+Its first marginal is the unique Gauss point of weight $w$.
+At every classical pair, the second bound implies
+\[
+ \max(|Y'-1|_{F(x,y)},e^{-D})
+          =\max(|y-1|,e^{-D}).
+\]
+Classical pairs are dense in $V$ and in restrictions to open
+weight intervals, since such domains are locally strict rational
+polyannuli. Both sides extend continuously. At $z'$ the norm of
+$Y'-1$ is $e^{-aw}>e^{-D}$, giving $v_z(Y-1)=aw$.
+
+Choose a rational-threshold basic neighborhood $U$ of $z$ in the
+inverse image of $|Y'-1-X'|<e^{-D'}$, restricting it to the
+given weight interval when applicable. For any classical pair
+$(x,y)\in U$ the two bounds imply $|y-1-f(x)|<e^{-D'}$ by
+evaluating all three differences at $F(x,y)$ and the ultrametric
+inequality. Thus the implication from $U(x,y),U(x,\tilde y)$ to
+$v(y-\tilde y)>D'$ holds on $K$. As in Lemma~\ref{lemma}, this
+implication transfers to valued extensions. With the same notation
+$H,\xi,\upsilon$ choose $u\in\overline H$ with $U(\xi,u)$.
+Then $v(u-\upsilon)>D'$ and $v(\sigma u-u)>D'$ for every
+$\sigma\in\operatorname{Gal}(\overline H/H)$. Ax's quantitative
+approximation theorem \cite[Proposition 1 and proof of the
+main theorem]{Ax} gives $b\in H$ with
+$v(u-b)>aw$: the loss in valuation is at most $b_p v(p)=b_p$,
+and $D'-b_p>aw$. This also follows directly from the
+approximation theorem after normalizing $u$ to be integral;
+here $u$ is a unit because $U$ includes the unit-shell condition.
+Consequently $v(\upsilon-b)>aw$ and $v(b-1)=aw$. The value
+group of $H$ is $\Q+\Z w$. This contradicts $a\notin\Z$ as
+in Theorem~\ref{main}.
+\end{proof}
+
+For any nonidentity positive rational scale, either it or its
+inverse is nonintegral. Thus for any homeomorphic lift of such a
+scale at least one of the two directions falls under this
+separation estimate. The estimate is a lower bound for the
+error of the two indicated marginal prescriptions; no sharpness
+of the constant for these maps is asserted.
+
+\section*{The approaches to an irrational radial fiber}
+Here is a description using the ray topology alone. For $t>0$
+write $V_t=\{v(X)=t,\ v(Y)=0\}$. For any compact interval of
+positive $t$, the union of its $V_t$ is compact metrizable as a
+closed subset of a compact polyannulus. Denote
+\[
+    E_t^+=\bigcap_{\delta>0}\overline{\bigcup_{t<s<t+\delta}V_s},
+    \qquad
+    E_t^-=\bigcap_{\delta>0}\overline{\bigcup_{t-\delta<s<t}V_s}
+\]
+with limits inside $V$. They are contained in $V_t$.
+
+\begin{theorem}\label{irrational}
+For every positive irrational $t$, $E_t^+=E_t^-=V_t$.
+In fact the full compact fibers converge to $V_t$ in the
+Hausdorff topology from either side. At every positive rational
+$t$ the union $E_t^+\cup E_t^-$ is a proper subset of $V_t$.
+Consequently the scales admitting homeomorphic lifts to this
+whole ray form a subgroup of $\Q_{>0}^{\times}$ by this
+attachment test alone.
+\end{theorem}
+\begin{proof}
+For each ordinary open neighborhood $U$ of a point of $V_t$,
+choose inside $U$ a basic neighborhood defined in $V$ by
+finitely many strict polynomial norm inequalities with rational
+valuation thresholds. This is possible by the evaluation topology
+and the density of $v(K^\times)$ in $\R$. The set of weights $s$
+realized by points of this basic neighborhood is a finite union
+of intervals and points with rational endpoints, allowing unbounded
+intervals and endpoints of either type. For example, append all the
+nonzero tested polynomials as graph coordinates in a torus and
+take the rational-affine polyhedral tropicalization. Its coordinate
+projection after imposing the rational inequalities and $v(Y)=0$
+has the asserted form. Polynomials allowed to vanish can first
+be split into their finitely many zero patterns. Real weights of
+analytic points, including irrational weights, are realized by
+the tropical fundamental theorem. Equivalently, valued-field
+quantifier elimination followed by ordered divisible group
+elimination gives this description \cite[\S2.1]{HL}.
+
+If $t$ is irrational, a finite union of this kind containing $t$
+contains an interval about $t$. Thus each neighborhood of every
+point of $V_t$ meets \emph{every} sufficiently close $V_s$. Compactness
+of $V_t$ gives the uniform inner Hausdorff inclusion, using any
+finite cover by small balls. The outer Hausdorff inclusion follows
+from compactness of a fixed positive interval slab and continuity
+of $v(X)$. If $t$ is rational, take a classical $X$ of that
+weight and any unit $Y$. Sufficiently small coordinate discs
+about the pair lie in $V_t$, so the point is approached from
+neither side. A homeomorphism of the ray covering multiplication
+by $a$ carries the two approach sets to the corresponding sets
+at $at$. It must carry the rational times onto themselves; in
+particular $a$ is rational.
+\end{proof}
+
+At rational times the first-center fan criterion identifies
+$E_t^\pm$ more precisely. In coordinates on the original torus
+the local germ at a point $x$ with initial reduction center $C_x$
+is the translated fan $\operatorname{Trop}(C_x)$
+\cite[stabilized local-image lemma]{inc}. Restricting a neighborhood
+to the line $(s,0)$ shows $x\in E_t^\pm$ precisely when the
+respective direction $\pm(1,0)$ belongs to this fan. Thus all
+one-sided attachments at rational times in this ray depend only
+on first reduction as a membership test. This does not determine
+the topology of the attached subspaces.
+
+\begin{thebibliography}{9}
+\bibitem{Ax} J. Ax,
+\href{https://math.bu.edu/people/jsweinst/AWS/Files/AxZerosOfPolynomialsOverLocalFields.pdf}
+{Zeros of polynomials over local fields---the Galois action},
+J. Algebra 15 (1970), 417--428.
+\bibitem{HL} E. Hrushovski and F. Loeser,
+\href{https://arxiv.org/abs/1009.0252}{Non-archimedean tame topology
+and stably dominated types}.
+\bibitem{marg} \emph{Coordinate projections at a rational tropical
+crossing}, companion note.
+\bibitem{inc} \emph{Residue incidence and radial lifts on a
+tropicalized torus}, companion note.
+\end{thebibliography}
+\end{document}

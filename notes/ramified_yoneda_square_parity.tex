@@ -1,0 +1,461 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cExt}{\mathcal Ext}
+\newcommand{\cHom}{\mathcal Hom}
+\newcommand{\red}{\operatorname{red}_2}
+\newcommand{\tors}{\mathrm{tors}}
+
+\title{A ramified Yoneda square and numerical ramification parity}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+\enlargethispage{4pt}
+
+\noindent\textbf{Scope.}
+We compute a Yoneda square in an explicitly specified sign-twisted
+category of sheaves over $O=\Z_2[\sqrt3]$.
+Its value is the sign-gerbe class, up to the square of a degree-one
+cohomology class.  The latter correction pairs trivially with every
+integral two-cycle.  This applies to the self-extension of the
+ramified periodic lattice sheaf constructed in the companion note
+\path{ramified_descent_self_extension.tex}, after the clean
+microlocal identification supplied elsewhere.
+No vanishing theorem for that ambient or microlocal Yoneda square
+is proved here.  In particular, this note does not settle the
+general ramification-parity problem.
+
+\section{The coefficient ring and the precise category}
+
+Put
+\[
+ O=\Z_2[\sqrt3],\qquad \varpi=1+\sqrt3,
+ \qquad k=O/(\varpi)=\F_2,
+ \qquad A_j=O/(\varpi^j).
+\]
+The equation $\varpi^2=2\varpi+2$ is Eisenstein.  In particular
+$O$ is a discrete valuation ring, $v_O(2)=2$, and
+\begin{equation}\label{eq:ring}
+ A_2\simeq k[\varpi]/(\varpi^2),\qquad
+ 2\equiv\varpi^2\pmod{\varpi^3},\qquad
+ -1\equiv1+\varpi^2\pmod{\varpi^3}.
+\end{equation}
+For the last two congruences use
+$2=\varpi^2/(1+\varpi)$.
+
+Let $S$ be a paracompact smooth manifold admitting a good cover
+$\mathfrak U=\{U_i\}$, and fix a \v Cech cocycle
+\[
+ a=(a_{ijk})\in Z^2(\mathfrak U;k),\qquad
+ \alpha=[a]\in H^2(S;k).
+\]
+All coefficient sheaves in this note are constant sheaves, not
+holomorphic structure sheaves.  Define
+$\mathcal A_a=\operatorname{Mod}_a(O_S)$ to be the abelian
+category of sign-twisted sheaves: an object consists of sheaves
+$F_i$ of $O$-modules on $U_i$ and isomorphisms $g_{ij}$ satisfying
+\begin{equation}\label{eq:twist}
+ g_{ij}g_{jk}=(-1)^{a_{ijk}}g_{ik}.
+\end{equation}
+Morphisms respect these identifications.  We take Ext in the
+derived category of this abelian category.  Equivalently one may
+use the derived category of modules in the associated sheaf of
+categories; the local-to-global derived Hom construction gives
+the same Ext groups used below.
+
+The local sheaves $k_{U_i}$ with identity identifications define
+a global object $M$, because $-1$ acts trivially on $k$.
+The same is true of $A_2$.  There is therefore a distinguished
+extension in this specified sign model,
+\begin{equation}\label{eq:e-zero}
+ e_0:\quad 0\longrightarrow M
+       \xrightarrow{\,1\mapsto\varpi\,} A_2
+       \longrightarrow M\longrightarrow0,
+ \qquad \epsilon_0=[e_0]\in\Ext^1_{\mathcal A_a}(M,M).
+\end{equation}
+The word ``distinguished'' refers to the displayed sign model:
+we will separately describe changes of the extension class.
+All Ext groups between $M$ and itself are $k$-vector spaces,
+since $\varpi\operatorname{id}_M=0$.
+
+\section{The edge map and the choices of first extension}
+
+\begin{lemma}\label{lem:edge}
+There are natural identifications
+\[
+ \cExt^q_O(M,M)=
+ \begin{cases}k_S,&q=0,1,\\0,&q\ne0,1.\end{cases}
+\]
+The local-to-global edge map
+\begin{equation}\label{eq:edge}
+ \iota:H^2(S;k)\longrightarrow\Ext^2_{\mathcal A_a}(M,M)
+\end{equation}
+is injective.  Moreover
+\begin{equation}\label{eq:ext-one}
+ 0\longrightarrow H^1(S;k)\longrightarrow
+ \Ext^1_{\mathcal A_a}(M,M)\longrightarrow H^0(S;k)
+ \longrightarrow0
+\end{equation}
+is exact.  On a connected $S$, every extension whose local class
+is the nonzero DVR extension is uniquely
+$\epsilon_\beta=\epsilon_0+\beta$ with $\beta\in H^1(S;k)$.
+\end{lemma}
+\begin{proof}
+The two-term free resolution $[O\xrightarrow{\varpi}O]$ of $k$
+computes the local derived Hom.  The identifications of its two
+cohomology sheaves are unaffected by the sign twist.
+Use the spectral sequence
+\[
+ E_2^{p,q}=H^p(S;\cExt^q_O(M,M))
+ \ \Longrightarrow\ \Ext^{p+q}_{\mathcal A_a}(M,M).
+\]
+The global extension \eqref{eq:e-zero} maps to the generator
+of the $q=1$ row on each component.  Thus the transgression
+$d_2^{0,1}:H^0(S;k)\to H^2(S;k)$ is zero.
+There is no other incoming differential at $(2,0)$ and no
+outgoing differential there.  This proves injectivity of
+\eqref{eq:edge}, as well as \eqref{eq:ext-one}.
+\end{proof}
+
+Here is an explicit representative of $\epsilon_\beta$.
+Represent $\beta$ by a cocycle $b=(b_{ij})$ with values in $k$.
+Use $A_2$ on every $U_i$, with transition maps
+\begin{equation}\label{eq:beta-transition}
+ g^{(2)}_{ij}=1+\varpi b_{ij}.
+\end{equation}
+These preserve the two copies of $M$ in \eqref{eq:e-zero}.
+They satisfy \eqref{eq:twist}, since $A_2$ has characteristic two.
+The automorphisms of the local extension fixing both ends are
+exactly $1+\varpi k$.  Consequently this description gives
+precisely the $H^1(S;k)$-torsor in Lemma~\ref{lem:edge}, with
+the Baer-sum convention used there.
+
+\section{The square computation}
+
+\begin{theorem}\label{thm:square}
+In the category just specified, every extension with the local
+DVR generator satisfies
+\begin{equation}\label{eq:square}
+ \boxed{\ \epsilon_\beta^2
+       =\iota\bigl(\alpha+\beta\smile\beta\bigr).\ }
+\end{equation}
+In particular its square belongs to the canonical
+$H^2(S;k)$ filtration piece of $\Ext^2$, not merely to the
+kernel of restriction to local Ext groups.
+For any $\gamma\in H^1(S;k)$, changing the first extension gives
+\begin{equation}\label{eq:change}
+ (\epsilon_\beta+\gamma)^2-\epsilon_\beta^2
+       =\iota(\gamma\smile\gamma).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $E_\beta$ for the middle object of the extension
+$e_\beta:0\to M\to E_\beta\to M\to0$.
+Applying $\operatorname{RHom}(M,-)$ to this sequence gives a
+connecting homomorphism
+\begin{equation}\label{eq:connecting}
+ \Ext^1(M,E_\beta)\longrightarrow\Ext^1(M,M)
+       \xrightarrow{\ \partial\ }\Ext^2(M,M).
+\end{equation}
+By the definition of the Yoneda product,
+$\partial(\epsilon_\beta)=\epsilon_\beta^2$.
+The corresponding lifting problem is a blended extension:
+an extension $0\to E_\beta\to Q\to M\to0$ together with an
+identification of its pushout along $E_\beta\to M$ with
+$e_\beta$.
+
+Choose locally the lift $Q=A_3$, with $A_2\to A_3$ given
+by multiplication by $\varpi$, and with the standard
+identification of its pushout $A_3/(\varpi^2)$ with $A_2$.
+The underlying nonzero extension class is unique, since
+the map
+\[
+ \Ext^1_O(k,A_2)=A_2/\varpi A_2
+       \longrightarrow\Ext^1_O(k,k)=k
+\]
+is an isomorphism, and its nonzero class is represented by
+$0\to A_2\to A_3\to k\to0$.
+We do not assert uniqueness after adding a chosen
+identification of the pushout; we use the standard choice
+just made on every chart.
+Automorphisms of this blended extension fixing its prescribed
+adjacent $A_2$ extensions are exactly multiplication by
+$1+\varpi^2 c$, $c\in k$.  This identifies their sheaf with
+$\cHom(M,M)=k_S$.
+
+In view of \eqref{eq:beta-transition}, the possible comparison
+maps between local lifts have the form
+\begin{equation}\label{eq:three-transition}
+ g^{(3)}_{ij}=1+\varpi b_{ij}+\varpi^2 c_{ij}.
+\end{equation}
+Lift the values $b_{ij},c_{ij}$ to $0$ or $1$ in $O$.
+Since $b$ is a $k$-cocycle, its lifted coboundary is divisible
+by $2$; multiplication by $\varpi$ makes this zero in $A_3$.
+Expanding \eqref{eq:twist} for \eqref{eq:three-transition}
+using \eqref{eq:ring} therefore gives exactly
+\begin{equation}\label{eq:obstruction}
+ (\delta c)_{ijk}=a_{ijk}+b_{ij}b_{jk}.
+\end{equation}
+Thus the obstruction cocycle of these local blended extensions
+is $a+b\smile b$.
+
+For clarity, this is the Ext obstruction itself, not merely
+an obstruction with the same vanishing locus.  Compute the
+connecting map in \eqref{eq:connecting} by local lifts of the
+upper extension and comparisons on double intersections.
+Their failure to satisfy the descent equation on triple
+intersections is its connecting cocycle.  In the present
+calculation the local lifts and the double-intersection
+comparisons already exist, so this cocycle lies in \v Cech
+degree two with coefficients $\cHom(M,M)$.
+Passing from that double complex to global derived Hom is
+precisely the edge map \eqref{eq:edge}.  Equation
+\eqref{eq:obstruction} proves \eqref{eq:square}.
+
+Finally, ordinary cohomology is graded commutative, and in
+characteristic two $(\beta+\gamma)^2=\beta^2+\gamma^2$.
+Apply \eqref{eq:square} to obtain \eqref{eq:change}.
+\end{proof}
+
+\begin{remark}
+The congruence $2\equiv\varpi^2\pmod{\varpi^3}$ is essential.
+The first extension is globally available because $-1=1$ on
+$A_2$, whereas its square sees the first nontrivial sign action
+on $A_3$.  The existence of the length-two extension alone
+does not imply that its square is zero.
+\end{remark}
+
+\section{Integral two-cycles and the torsion qualification}
+
+For an extension $\epsilon$ with the local generator, define
+$q_\epsilon\in H^2(S;k)$ uniquely by
+\[
+ \iota(q_\epsilon)=\epsilon^2.
+\]
+Existence and uniqueness follow from Theorem~\ref{thm:square}
+and Lemma~\ref{lem:edge}.
+
+\begin{corollary}\label{cor:numerical}
+For every $z\in H_2(S;\Z)$ and every such $\epsilon$,
+\begin{equation}\label{eq:cycle}
+ \langle q_\epsilon,\red z\rangle
+       =\langle\alpha,\red z\rangle.
+\end{equation}
+Suppose in addition that $S$ is compact and
+$\alpha=\red r$ for $r\in H^2(S;\Z)$.  Then
+\begin{equation}\label{eq:parity}
+ r\in2\bigl(H^2(S;\Z)/\tors\bigr)
+ \quad\Longleftrightarrow\quad
+ \langle q_\epsilon,\red z\rangle=0
+       \text{ for every }z\in H_2(S;\Z),
+\end{equation}
+where on the left $r$ means its image modulo torsion.
+\end{corollary}
+\begin{proof}
+For $\beta\in H^1(S;k)$, the degree-one Bockstein identity is
+\[
+ \beta\smile\beta
+       =\red\bigl(\delta_{\Z}\beta\bigr),
+\]
+where $\delta_{\Z}$ is the connecting homomorphism for
+$0\to\Z\xrightarrow{2}\Z\to k\to0$.
+One can check the identity directly: for a $0,1$ lift
+$\widetilde b$ of a degree-one cocycle, the integral cocycle
+$\delta\widetilde b/2$ reduces on a triple intersection to
+$b_{ij}b_{jk}$.
+The class $\delta_{\Z}\beta$ is killed by two, and hence
+pairs trivially with every integral two-cycle.  Naturality of
+the Kronecker pairing and \eqref{eq:square} give
+\eqref{eq:cycle}.
+
+For a compact smooth manifold, the universal coefficient
+theorem identifies the torsion-free quotient of $H^2(S;\Z)$
+with $\Hom(H_2(S;\Z),\Z)$.
+Its class is divisible by two exactly when all its integral
+pairings are even.  This proves \eqref{eq:parity}.
+\end{proof}
+
+Equivalently, for any map $f:\Sigma\to S$ from a closed
+connected oriented surface, pull back the twisted category
+and the extension.  Its square is
+\[
+ (f^*\epsilon)^2
+    =\iota_\Sigma(f^*\alpha),
+\]
+because degree-one classes on $\Sigma$ have square zero.
+The edge map on $\Sigma$ is injective, and $H^2(\Sigma;k)=k$,
+so this square vanishes exactly when
+$\langle\alpha,f_*[\Sigma]\rangle=0$.
+Integral two-homology classes are represented by maps from
+closed oriented surfaces (allowing disjoint unions), so this
+tests all the cycles in Corollary~\ref{cor:numerical}.
+
+\begin{remark}[Square zero is stronger than numerical parity]
+The condition $\epsilon^2=0$ asks for
+$\alpha+\beta^2=0$ in the \emph{whole} group $H^2(S;k)$.
+Numerical parity only asks for vanishing on reductions of
+integral two-cycles.  Integral torsion can survive reduction
+modulo two.  Consequently Corollary~\ref{cor:numerical} does
+not replace its numerical test by the stronger assertion
+$\epsilon^2=0$, nor does it claim that changing $\epsilon$
+can remove every torsion contribution.
+\end{remark}
+
+\section{Application to the actual ramified lattice sheaf}
+
+Let $P_K$ be the refined strict-lattice sheaf with
+$K=\Q_2(\sqrt3)$ and with the original scalar-$2$ time
+monodromy retained.  Its construction is described in
+\path{ramified_odd_valuation_refinement.tex}.
+It has the coefficient-conjugation involution $T$, semilinear
+for $\sqrt3\mapsto-\sqrt3$.
+The companion note \path{ramified_descent_self_extension.tex}
+constructs an exact sequence of actual ambient sheaves
+\begin{equation}\label{eq:ambient}
+ 0\longrightarrow P_K\xrightarrow{\ j\ }
+ O\otimes_{\Z_2}\operatorname{Res}_{\Z_2}P_K
+ \xrightarrow{\ m\ }P_K\longrightarrow0,
+\end{equation}
+where
+\[
+ m(a\otimes p)=ap,\qquad
+ j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p).
+\]
+There is no choice of an additional local system in this
+construction.
+
+Use the clean positive microsupport component established
+for the harmonic lattice sheaf in
+\path{harmonic_lattice_microsupport.tex} and its ramified
+refinement.  Identify that component with the smooth spectral
+surface $S$.  In its Maslov-normalized sign description the
+local object is $M=k$, and the sign class is
+\[
+ \alpha=\red[R_\pi].
+\]
+This is the clean microlocal identification used to apply the
+algebra above; this note does not reprove that geometric input.
+Microlocalization of \eqref{eq:ambient} gives an extension
+$\epsilon_P$ of $M$ by itself.  Locally its middle module is
+\[
+ O\otimes_{\Z_2}k=O/(2)=A_2,
+\]
+and the injection is multiplication by $\varpi$.
+Thus it has the nonzero local DVR class.  In fact the
+coefficient-compatible sign model identifies the actual
+extension more precisely.
+
+\begin{proposition}\label{prop:actual-canonical}
+Use the microlocal sign charts defined over $\Z_2$, and
+extend their coefficients to $O$.  In these charts
+\[
+ \epsilon_P=\epsilon_0,\qquad
+ \epsilon_P^2=\iota(\alpha).
+\]
+\end{proposition}
+\begin{proof}
+Restriction of coefficients and induction
+$O\otimes_{\Z_2}-$ commute with the local Morse complexes:
+the former is exact, and the latter is finite free.
+These identifications also respect the chart transitions,
+whose Morse kernels and orientation lines are defined over
+$\Z_2$ before coefficient extension.
+
+The normalized $\Z_2$-microlocal object
+$\mu_{\Z_2}(\operatorname{Res}_{\Z_2}P_K)$ is locally $k$.
+In the sign model it is the identity-glued object $k$:
+its automorphism group is $k^\times=\{1\}$, and its negative
+local Ext groups vanish, so the space of identifications and
+their higher coherences is contractible.
+Induction sends this object to the identity-glued
+$O\otimes_{\Z_2}k=A_2$.
+The normalized endpoint objects are similarly $M$.
+There is a unique nonzero map $M\to A_2$ and a unique nonzero
+map $A_2\to M$; their local Hom sheaves are $k$, with no
+negative Ext.  The local calculation of \eqref{eq:ambient}
+gives these nonzero maps.  Its microlocal extension is
+therefore exactly \eqref{eq:e-zero}.
+Apply Theorem~\ref{thm:square} with $\beta=0$.
+\end{proof}
+
+The general formula with $\beta$ remains useful when one
+changes the first extension or does not retain these
+coefficient-compatible identifications.
+
+For every integral two-cycle $z$ on $S$ one obtains
+\begin{equation}\label{eq:actual}
+ \langle q_{\epsilon_P},\red z\rangle
+       =\langle[R_\pi],z\rangle\pmod2.
+\end{equation}
+The unresolved step is to prove the vanishing of the left
+side for the actual ambient extension.  Neither freeness of
+its ordinary stalks, existence of \eqref{eq:ambient}, nor the
+square calculation alone supplies that vanishing.
+
+\section{A complete quantum-torus check}
+
+Consider the twisted group algebra
+\[
+ A=O\langle x^{\pm1},y^{\pm1}\rangle/(xy=-yx)
+\]
+and its module $k$ on which $\varpi$ acts by zero and $x,y$
+act by one.  It is the local-system model of the sign gerbe
+on $\mathbb T^2$ with class
+$\alpha=ab$, where $a,b$ are the two standard generators
+of $H^1(\mathbb T^2;k)$.
+For example the multiplication cocycle for monomials
+$x^m y^n$ is $(-1)^{nm'}$.
+Since $\mathbb T^2$ is aspherical, the derived Hom obtained
+from its contractible universal cover and group cochains is
+the same as $\operatorname{RHom}_A(k,k)$.
+
+The module $A_2$ with $x=y=1$ defines $\epsilon=\epsilon_0$.
+The local-to-global spectral sequence has two rows
+$H^*(\mathbb T^2;k)$, and this global $\epsilon$ splits its
+associated graded as a module over base cohomology.
+In particular the dimensions in degrees $0,1,2,3$ are
+$1,3,3,1$, with no higher Ext.
+Theorem~\ref{thm:square} gives $\epsilon^2=ab$.
+Applying the same formula to $\epsilon+a$ and $\epsilon+b$
+gives
+\[
+ \epsilon a=a\epsilon,\qquad \epsilon b=b\epsilon.
+\]
+The base-cohomology relations are $a^2=b^2=0$ and $ab=ba$.
+These generators and relations give all eight dimensions,
+and therefore the full algebra is
+\begin{equation}\label{eq:quantum-ext}
+ \Ext_A^*(k,k)
+   \simeq k[a,b,\epsilon]/(a^2,b^2,\epsilon^2-ab),
+ \qquad |a|=|b|=|\epsilon|=1.
+\end{equation}
+The element $ab\epsilon$ is nonzero, as is seen in bidegree
+$(2,1)$ of the spectral sequence.  Thus
+$\epsilon^3=ab\epsilon\ne0$ while $\epsilon^4=0$.
+
+As a quadratic check, put $X=x-1$ and $Y=y-1$.
+The relation becomes
+\[
+ 2+2X+2Y+XY+YX=0.
+\]
+Its initial quadratic term at $(\varpi,X,Y)$ is
+$\varpi^2+XY+YX$, consistent with
+$\epsilon^2=ab$ in \eqref{eq:quantum-ext}.
+This example is a calculation in a twisted category, not an
+ambient harmonic smooth-spectral counterexample.
+
+\end{document}

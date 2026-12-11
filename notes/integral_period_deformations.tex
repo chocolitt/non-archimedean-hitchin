@@ -1,0 +1,297 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Rea}{\operatorname{Re}}
+
+\title{Integral real periods in smooth spectral deformation classes}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This note does not construct a $p$-adic representation or prove
+ramification parity.  It shows that every smooth finite spectral
+surface can be deformed slightly and then rescaled so that the
+real part of its Liouville form has integral periods, without
+changing the divisibility of its ramification class.
+Consequently, integral real periods alone do not select particular
+smooth spectral deformation classes.  A parity theorem using
+only this period condition would imply a parity theorem for
+all smooth finite spectral surfaces, whether or not they arise
+from representations.
+
+\section{The local deformation and period theorem}
+
+Let $X$ be a smooth projective complex surface and let
+\[
+ i:S\hookrightarrow M:=T^*X,\qquad \pi:S\longrightarrow X
+\]
+be a smooth reduced closed surface, finite and surjective of degree
+$r$.  We allow $S$ to be disconnected.
+Write $\theta$ for the Liouville form on $M$, set $\omega=d\theta$,
+and let $\lambda=i^*\theta$.
+The source is projective, so $\lambda$ is closed.
+Thus $S$ is a compact K\"ahler Lagrangian submanifold of the
+holomorphic symplectic manifold $M$.
+
+Use the integral period lattice
+\[
+ \Lambda=H^1(S,\Z)\subset H^1(S,\R).
+\]
+There is no torsion ambiguity in this notation: integral
+cohomology in degree one is torsion-free.
+
+\begin{theorem}\label{thm:local}
+The local space of compact embedded deformations of $S$ in
+$T^*X$ is smooth, of complex dimension $h^0(S,\Omega_S^1)$.
+After shrinking to a simply connected neighborhood $U$ of $S$,
+all its members $S_t$ are smooth finite spectral surfaces of
+degree $r$.
+The Gauss--Manin marking identifies their real cohomology
+in degree one, and the map
+\[
+ P:U\longrightarrow H^1(S,\R),\qquad
+ P(t)=\Rea[\theta|_{S_t}]
+\]
+is a local real-analytic diffeomorphism at the original surface.
+\end{theorem}
+
+\begin{proof}
+The unobstructedness input is
+\cite[Corollary 6.10, p.~28]{BM}.
+Its relevant assertion applies to a compact coisotropic
+submanifold whose Hodge-to-de Rham spectral sequence degenerates
+at $E_1$, when the Poisson anchor maps its global holomorphic
+one-forms onto its embedded first-order deformation space.
+In that case the full embedded deformation functor is
+unobstructed and small embedded deformations remain coisotropic.
+The ambient Poisson manifold need not be compact.
+
+Here compactness and $E_1$-degeneration hold because $S$ is
+projective.  The symplectic form identifies
+\[
+ N_{S/M}\xrightarrow{\ \sim\ }\Omega_S^1,\qquad
+ v\longmapsto(\iota_v\omega)|_S.
+\]
+This is well-defined on normal classes because $S$ is
+Lagrangian, and its inverse is the anchor map.
+In particular the required map on global sections is an
+isomorphism, not just surjective.
+The cited corollary therefore gives a smooth Douady germ,
+with tangent space
+$H^0(S,N_{S/M})\simeq H^0(S,\Omega_S^1)$.
+Equivalently one may use the local Hilbert scheme: compact
+analytic subvarieties of the quasi-projective $T^*X$ are
+algebraic, by taking their closure in a projective
+compactification and applying Chow's theorem.
+
+Shrink the germ so that its universal family
+$\mathcal S\to U$ is smooth and proper.
+The projection
+$\mathcal S\to X\times U$ is proper.
+Its non-quasi-finite locus is closed and has proper image in
+$U$; that image does not contain the original parameter.
+After shrinking again this map is finite.
+Miracle flatness makes it finite flat, of the original degree
+$r$.  Its fibers are consequently smooth projective finite
+spectral surfaces.
+
+Ehresmann's theorem gives a differentiable local marking of
+the proper smooth family; its induced cohomology marking is
+the Gauss--Manin marking.
+For a real one-parameter variation with normal velocity $v$,
+Cartan's formula gives
+\[
+ \frac{d}{dt}[\theta|_{S_t}]
+   =[(\iota_vd\theta)|_S].
+\]
+The additional term $d(\iota_v\theta)$ is exact and contributes
+no period.  Hence, under the displayed normal-bundle
+identification, the differential of $P$ is
+\[
+ H^0(S,\Omega_S^1)_{\R}\longrightarrow H^1(S,\R),
+ \qquad \alpha\longmapsto\Rea[\alpha].
+\]
+Hodge decomposition makes this an isomorphism of real vector
+spaces: every real class is the real part of a unique
+holomorphic one-form class.
+Periods in a holomorphic smooth proper family are
+real-analytic, so the real inverse function theorem proves
+the assertion.
+\end{proof}
+
+\begin{remark}
+Noncompactness of $T^*X$ is not being bypassed by an assumed
+holomorphic Lagrangian neighborhood theorem.
+It is covered directly by the hypotheses of
+\cite[Corollary 6.10]{BM}; their introduction, p.~3, explicitly
+distinguishes this setting from the compact-ambient
+McLean--Voisin result.
+\end{remark}
+
+\section{Scaling to integral periods}
+
+For $a\in\C^*$ let
+\[
+ m_a:T^*X\longrightarrow T^*X,\qquad (x,\xi)\longmapsto(x,a\xi).
+\]
+This preserves embeddedness, smoothness, finiteness, and the
+Lagrangian condition.  It satisfies $m_a^*\theta=a\theta$.
+
+\begin{theorem}\label{thm:integral}
+For every sufficiently large positive integer $n$, there exists
+a deformation $S_{t_n}$ with $t_n\to0$ such that
+\[
+ T_n=m_n(S_{t_n})
+\]
+has integral real Liouville periods:
+\[
+ \Rea[\theta|_{T_n}]\in H^1(T_n,\Z).
+\]
+The surfaces $S$, $S_{t_n}$, and $T_n$ lie in the same
+deformation class through smooth finite embedded spectral
+surfaces.  Their ramification classes have the same
+divisibility in integral cohomology modulo torsion under the
+resulting topological identifications.
+\end{theorem}
+
+\begin{proof}
+Put $v=P(0)$.  Choose a norm on $H^1(S,\R)$ and a bounded
+fundamental parallelepiped for the full lattice $\Lambda$.
+There is a constant $C$ such that, for every $n$, one can choose
+$\ell_n\in\Lambda$ with
+\[
+ \|\ell_n-nv\|\le C.
+\]
+Thus $\ell_n/n\to v$.
+The local inverse in Theorem~\ref{thm:local} gives, for all
+large $n$, parameters $t_n\to0$ satisfying
+$P(t_n)=\ell_n/n$.
+The scaling identity gives
+\[
+ \Rea[\theta|_{m_n(S_{t_n})}]
+      =nP(t_n)=\ell_n
+\]
+in the integral marking.  If $H^1(S,\R)=0$, the same argument
+is interpreted with its zero lattice and $t_n=0$.
+
+Connect $0$ to $t_n$ inside a small connected neighborhood in
+$U$, and connect the scaling factor $1$ to $n$ in $\R_{>0}$.
+These give the claimed chain of smooth finite spectral
+deformations.
+
+On the proper smooth local family, the line bundle
+\[
+ \omega_{\mathcal S/U}\otimes\pi_{\mathcal S}^*\omega_X^{-1}
+\]
+restricts to $\omega_{S_t/X}$.
+Its integral first Chern class is a locally constant section
+of the Gauss--Manin local system in degree two.
+Scaling does not even change the projection to $X$ or the
+abstract source surface.
+Divisibility of the ramification class, including divisibility
+modulo torsion, is therefore unchanged.
+\end{proof}
+
+Equivalently, the rational-real-period points are dense in
+each local smooth spectral deformation space.
+The integral-real-period points themselves are locally
+discrete, by Theorem~\ref{thm:local}; the theorem does not
+assert their local density.
+The integral points $T_n$ become close to the original
+surface only after scaling them back by $1/n$.
+
+\section{The trace-free version}
+
+\begin{proposition}\label{prop:trace}
+If the original spectral trace is zero, both the small
+deformations and the scaled surfaces in
+Theorem~\ref{thm:integral} may be taken to have trace zero.
+\end{proposition}
+
+\begin{proof}
+The mean spectral trace defines a holomorphic map from the
+local deformation space to $H^0(X,\Omega_X^1)$.
+Translation by a global holomorphic one-form on $X$ changes
+this mean trace by exactly that form.
+Thus the trace map is a submersion, and its zero fiber is
+smooth near $S$.
+
+Let
+\[
+ V=\ker\bigl(\pi_*:H^1(S,\R)\longrightarrow H^1(X,\R)\bigr),
+ \qquad \Lambda_0=V\cap H^1(S,\Z).
+\]
+The proper degree-zero cohomological pushforward is integral
+and constant in the marking, so $V$ is a rational subspace
+and $\Lambda_0$ is a full lattice in $V$.
+Pushforward of the Liouville class equals the spectral trace
+class, as is seen by summing the sheets on the etale locus.
+Consequently the period map of the trace-zero locus lands
+in $V$.
+Its differential is the real-part isomorphism restricted to
+the trace-zero holomorphic forms, and it is an isomorphism
+onto $V$ by Hodge decomposition.
+Apply the lattice approximation in the preceding proof in
+$V$ with lattice $\Lambda_0$.
+Scaling preserves zero trace.
+\end{proof}
+
+\section{The precise limitation of a periods-only argument}
+
+\begin{corollary}\label{cor:limitation}
+Suppose that every smooth finite embedded spectral surface
+whose Liouville form has integral real periods has even
+ramification class modulo torsion.
+Then every smooth finite embedded spectral surface has that
+parity, with no period hypothesis.
+The same implication holds within the trace-zero locus.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:integral}, or its trace-zero version,
+and use invariance of the ramification class under the
+constructed deformations and scaling.
+\end{proof}
+
+The corollary by itself is an implication between parity
+statements.  An explicit smooth geometric spectrum with odd
+ramification is supplied in the companion note \cite{Example}.
+Applying Theorem~\ref{thm:integral} to that example gives
+integral-real-period spectra with odd ramification, so the
+periods-only parity statement is in fact false.
+Integral real periods cannot, by themselves, be an additional
+topological condition excluding the odd-ramification deformation
+classes.
+A representation-theoretic proof may still use extra global
+structure not retained by these deformations.
+Nothing here asserts that $S_{t_n}$ or $T_n$ arises from a
+$p$-adic representation, nor that representation-theoretic
+realizability is invariant under these deformations.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BM}
+R.~Bandiera and M.~Manetti,
+\emph{On coisotropic deformations of holomorphic submanifolds},
+J. Math. Sci. Univ. Tokyo \textbf{22} (2015), no.~1, 1--37,
+Corollary~6.10, p.~28.
+\url{https://www.ms.u-tokyo.ac.jp/journal/pdf/jms220101.pdf}.
+\bibitem{Example}
+Companion note, \emph{A smooth geometric spectral cover with odd
+ramification}, \path{geometric_odd_ramification_example.tex}.
+\end{thebibliography}
+\end{document}

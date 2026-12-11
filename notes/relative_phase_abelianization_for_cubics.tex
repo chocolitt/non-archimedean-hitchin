@@ -1,0 +1,558 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\newcommand{\Cp}{\mathbb C_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Relative-phase abelianization for cubic spectral curves}
+\date{}
+\begin{document}
+\maketitle
+
+Let $X$ be a compact Riemann surface of genus $g\ge2$. We fix a complete
+algebraically closed nontrivially valued field $K$ of characteristic zero,
+with real additive valuation $v$. The spectral curve of a rank-three local
+system is the three-valued differential obtained from its harmonic norm.
+Along an oriented wall from sheet $i$ to sheet $j$ we use
+\[
+          (\lambda_j-\lambda_i)(\dot\gamma)\in e^{i\theta}\R_{>0},
+          \qquad \cos\theta>0 .
+\]
+In particular transporting a coefficient in $\Hom(L_i,L_j)$ along such a
+wall increases its norm height by $\cos\theta$ times the relative flat
+length. We give two results for curves with nonproportional sheet
+differences. The first uses the local-field inverse of \cite{local}.
+The second constructs a nonlinear inverse near a singular spectral curve.
+
+\section{Smooth simply ramified cubics over the completed algebraic closure}
+
+\begin{theorem}\label{t:cp}
+Assume the simply ramified local-field theorem and its integral
+common-phase forward construction in \cite{local}. Let $K=\Cp$, and let
+$E$ have smooth connected simply ramified cubic spectrum $Y$. For a
+fixed generic phase and signed primary convention of that theorem,
+$E$ admits a unique signed spectral line for this construction. It is the
+limit of the lines obtained by applying the local-field inverse to any
+sufficiently close sequence of algebraic representations converging to $E$.
+No lower bound on the valuation of errors in $K^\times$ is required.
+\end{theorem}
+
+\begin{proof}
+We may center the spectrum. On a basis of $H_1(X,\Z)$ take cube roots
+of the determinant holonomies, twist $E$ by the inverse of the resulting
+character, and at the end untwist the spectral line by pullback.
+The comparison for centered data allows arbitrary determinant with
+valuation zero. Normalize $v(p)=1$.
+
+The real periods of the tautological form on $Y$ belong to $\mathbb Q$.
+Indeed on the ordinary cover adapted parallel frames give a leading
+diagonal character with values in $K^\times/(1+\mathfrak m_K)$.
+An off-diagonal entry has strictly positive relative gain: its gain is
+nonnegative in a whole ordinary chart and has nonzero differential where
+the sheet covectors differ. Diagonal terms consequently multiply modulo
+principal units, and their valuations are the changes in the sheet
+primitive \cite{filtered}. Loops off the ramification and the other lifts
+of branch values surject onto $H_1(Y,\Z)$. This proves the assertion
+since $v(\Cp^\times)=\mathbb Q$. Finite generation supplies a single
+denominator. Choose a finite extension $F/\Qp$ admitting all these
+periods, and a reference signed $F$-line with the prescribed valuations.
+
+Relative to that line the parameter space is the strict affinoid torus
+\[
+  T=\operatorname{Sp} F\langle z_1^{\pm1},\ldots,z_b^{\pm1}\rangle,
+                  \qquad b=2g(Y).
+\]
+Its points have $|z_i|=1$. The forward map $N:T\to M_B(X,3)_F^{\rm an}$
+is analytic and compatible with complete extension of $F$. Indeed the
+integral construction evaluates Laurent polynomials in the unit holonomies
+at each precision, with the remaining terms tending uniformly to zero in
+the Gauss norm after the period variable is specialized to a uniformizer.
+The same signed transports and ordered products are obtained when the
+reference line is regarded over a ramified extension.
+
+First $N$ is injective on geometric classical points over any algebraically
+closed complete extension of $F$. The equalizer of the two images in $T^2$
+is closed affinoid, since the character variety is affine. A point off the
+diagonal has $|z_i-z'_i|\ge|\varpi|^n$ for some $i,n$. The corresponding
+strict rational subdomain of this equalizer is defined over $F$. If nonempty
+after extension it is nonempty over $F$ and has a rigid point over some
+finite extension $F'/F$, by the affinoid Nullstellensatz. This would give
+two different signed $F'$-lines with the same nonabelianization, contradicting
+\cite{local}. The outputs here are absolutely irreducible (a proper semisimple
+decomposition would decompose the connected smooth spectrum), so character
+equality gives isomorphism, also over $F'$ by scalar descent of intertwiners.
+
+Now approximate a representative $\rho$ of $E$ by representations $\rho_n$
+over finite extensions of $F$. The system is irreducible and the surface
+representation variety is smooth there: the relator differential surjects
+onto the tangent of $\mathrm{SL}_3$ by trace duality and scalar centralizer.
+In an étale chart defined over $\overline{\Qp}$ approximate the independent
+coordinates by algebraic elements. A local inverse gives nearby points,
+which are algebraic because the chart is quasi-finite. This approximation
+preserves the surface relation exactly.
+
+For all large $n$ the harmonic spectrum is the same $Y$. To see this,
+trivialize the given norm on a finite cover by relatively compact charts
+with finitely many overlap words. Small changes of these transition matrices
+fix every norm in the relevant bounded sets: a matrix differing from the
+identity by strictly positive uniform gain is an isometry. Thus the same
+local harmonic maps glue for $\rho_n$, with the same differentials. Harmonic
+spectra commute with extension from a local field, by the convex embedding of
+its building and uniqueness of the harmonic spectrum. This is the local
+persistence argument of \cite{filtered}.
+
+Apply the finite-local-field inverse to obtain $L_n$. The Berkovich space
+$T_K$ is compact. Any accumulation point of $L_n$ maps to $[E]$ by
+continuity. The fibre over this classical point is a nonempty strict
+$K$-affinoid, hence has a classical point. By the equalizer argument it
+has only one. Its reduced affinoid algebra is then $K$, by the affinoid
+Nullstellensatz, so its entire underlying space is a singleton. Compactness
+now gives convergence of the full sequence. At a $K$-point this implies
+valuation-topology convergence of each $z_i$, as one sees by evaluating
+$|z_i-z_i(L)|$. This also proves independence of the approximation.
+\end{proof}
+
+\section{A nonlinear inverse at an integral nodal cubic}
+
+Let $p:S\to X$ be a connected étale cover of degree three and let $L_0$ be
+a $K$-line local system on $S$. Let $\omega$ be the holomorphic differential
+whose real periods are the valuations of its holonomies. Use $dp$ to view
+$\omega$ as a map $S\to T^*X$. Suppose this map is generically one-to-one
+onto a curve $Y$ having only ordinary transverse double points. In particular
+no three sheets coincide. Its normalization is $S$. Write $E_0=p_*L_0$.
+One may start with $Y$ and choose $L_0$ whenever the real periods belong to
+$v(K^\times)$, since $H_1(S,\Z)$ is free.
+
+\begin{theorem}\label{t:nodal}
+For a generic common relative phase, there is a local $K$-analytic
+abelianization of a neighborhood of $[E_0]$ in the full $\mathrm{GL}_3$
+character variety. Its values are nodal microlocal objects on $Y$, and
+the inverse is parallel transport with relative-phase wall crossings.
+The neighborhood is contained in the harmonic fibre of $Y$. This applies
+when the sheet monodromy is $S_3$ and the three differences are
+nonproportional.
+\end{theorem}
+
+Here we fix a starting sector at each node and markings for the local
+coordinates. The result is a statement about analytic germs. We describe
+the construction since an identification of smooth germs by dimension
+would leave the wall comparisons undetermined.
+
+\subsection*{The four comparisons at a node}
+Write $S^\circ$ for $S$ with both preimages of every node removed. We use
+the rank-one nodal chart of Bezrukavnikov--Kapranov \cite{bk,filtered}.
+Take a line $L$ on $S^\circ$, with two maps $u:P\to Q$, $l:Q\to P$
+between the tangential fibres at each node. After a choice of the two
+frames put $d=1+ul$. The meridians are $d$ on $P$, $d^{-1}$ on $Q$
+in the corresponding orientation. In invariant notation these are
+$1+lu$ and $(1+ul)^{-1}$. The handle holonomies and the two arrows at
+each node are free local coordinates: the two meridians multiply to one
+in the abelian surface relation. Changing a frame changes the coordinates
+of the maps in the indicated Hom spaces.
+
+Take the handle holonomies close to those of $L_0$, and the two arrows
+small. Ordinary transport is initially the sum over sheet lifts. At the
+node two relative trajectories run out on each of the two root directions.
+In a marking in which the comparison plane is $Q\oplus P$, the four
+crossing factors in cyclic product order can be written
+\[
+ U(u)L(l)U(-u/d)L(-ld)=\operatorname{diag}(d,d^{-1}).
+ \tag{1}
+\]
+Here $U$ and $L$ denote the upper and lower elementary shears; the
+letter $L$ in (1) denotes a matrix. This identity follows by
+multiplication. Equivalently these are changes of representatives in
+the successive quotients of a four-line gallery, with two other lines
+written as graphs over $P,Q$ \cite{filtered}. One can take the entries of
+the first two shears as the arrow coordinates: the meridian relation then
+forces the last two by (1). The diagonal product cancels the ordinary
+meridian, and the third sheet has identity comparison. In particular, to
+first order the same-root coefficients on its two outgoing arms are $u,-u$
+or $l,-l$. A reversal of crossing orientation inverts its factor.
+
+Give $L$ the additive line norms with differential $\Rea\omega$ in flat
+frames, fixing a starting norm. The peripheral scalars and the variation of
+handle holonomies are units, so these norms are well-defined and have fixed
+heights in marked frames. Restrict to a small closed parameter polydisc
+such that all four added maps in (1) have gain at least $\epsilon>0$ at
+their source node, uniformly in the Gauss norm. This is possible even
+when the two heights there differ: the gain of $u$ is $v(u)+h_Q-h_P$,
+that of $l$ is $v(l)+h_P-h_Q$, and $|d|=1$ uniformly. At the central
+parameter all the shears are the identity.
+
+\subsection*{Extension of the comparisons}
+An initial charge is the primitive of $\lambda_j-\lambda_i$ vanishing at
+the emitting node. At a meeting of composable arrows concatenate charges.
+Thus a charge is an integral of the tautological form along a path in the
+\emph{nodal} curve, allowed to pass from one normalized branch to the
+other at a node. It has value $e^{i\theta}A$ on an outgoing carrier, with
+$A>0$. The action $A$ increases by relative flat length and adds at a
+joint. Choose the phase to avoid nonzero absolute periods on this curve and
+nonzero relative charges between lifts of its nodes. These exclusions are
+countable. They prevent positive-action arrivals at a node and cycles of
+positive arrows over a point.
+
+We can also require transverse intersections of noncommuting carriers.
+Here are details of the angle argument used in \cite{local}. On a compact
+connected ordering cover the three distinct forms are one finite group
+orbit and have the same norm for an invariant positive Hermitian metric
+on the vector space of forms. They cannot lie on an affine real line.
+For two locally continued composable charges $A_1,A_2$, a positive
+constant ratio would give such a line on differentiation. A constant
+ratio outside the positive real axis gives no positive intersection.
+Otherwise critical points of $A_2/A_1$ away from its poles are isolated.
+At a common positive alignment, the differential of the two equations
+$\operatorname{Im}(e^{-i\theta}A_j(x))=0$ on $(x,\theta)$ has full rank
+except possibly at these critical points: linear dependence would force
+$dA_2=(A_2/A_1)dA_1$. Exclude their angles and the critical values of
+projection of the remaining smooth incidence curve to the angle. Sard's
+theorem and countably many path classes give one usable phase. An
+already present third carrier can pass through the same joint.
+
+Over an ordinary joint the active ordered pairs form an acyclic directed
+graph: a cycle would be a nonzero aligned period on $Y$. In rank three
+they thus lie in one triangular group. The only new root created by
+reordering noncommuting factors is given, with crossing signs, by
+\[
+       (1+B)(1+A)=(1+A)(1+BA)(1+B),
+       \quad A:L_i\to L_j,\quad B:L_j\to L_k .
+ \tag{2}
+\]
+There is no further commutator with $BA$ at this joint. The outgoing
+$(i,k)$ carrier exists since its charge is the sum and its differential
+is nonzero there. At a transverse meeting its outward tangent lies
+between the two input outward tangents, by
+$\lambda_k-\lambda_i=(\lambda_k-\lambda_j)+(\lambda_j-\lambda_i)$.
+An existing long-root coefficient receives the signed composite additively.
+Coinciding contributions to a root are summed as maps of actual fibres,
+even when different detours give the same charge. This prescribes the
+crossings with identity total meridian at each ordinary joint.
+
+We give a convergence argument which uses smallness of the nodal arrows.
+A contribution with $n$ primary leaves and total action $A$ has gain
+at least $n\epsilon+A\cos\theta$. At a bound $H$ for this weight both
+$n$ and $A$ are bounded. There are finitely many relevant trajectory
+pieces. Indeed for $n=1$ there are finitely many initial prongs and each
+is followed only for bounded relative length. On the compact ordered-pair
+curve such a bounded segment extends to its endpoint in the flat metric of
+the holomorphic difference; at a zero it has a Puiseux parametrization.
+Positive arrivals at zeros have already been excluded. Induct on $n$.
+A new contribution arises from a meeting of pieces with smaller leaf
+numbers. Two bounded analytic pieces have finitely many transverse
+intersections, by extension at their endpoints and compactness. Coincident
+same-root arcs propagate their sum and do not interact with each other.
+Each new contribution again has only bounded length. This proves finiteness
+at $H$, including the pieces needed to propagate unchanged lower orders.
+For a new root use (2) with only the summands whose weights are retained.
+Both operations, forward propagation and nonlinear composition, increase
+weight, so increasing the cutoff preserves every contribution already
+retained. No discreteness of the value group is used.
+
+For precision, the ordered crossing products define analytic holonomies.
+Take small disks on which the three height oscillations are less than
+$\epsilon/4$, in frames continued from a base point. On slit disks around
+nodes, changes of these line frames along a meridian are unit isometries.
+The effect of changing the comparison norm from the crossing point to a
+reference point of a disk is bounded by twice the height oscillation.
+Thus all factors and inverses are isometries for this reference norm,
+and omitted terms have gain at least $H-\epsilon/2$ there. Products are
+Cauchy in the parameter Tate algebra: inserting any number of such terms
+has the same error bound by the ultrametric inequality and invariance of
+the gain filtration under isometries. Compute along piecewise analytic
+transversals, subdivided into these disks. For a fixed precision the finite
+wall diagram satisfies (2) modulo the error, and its artificial cutoff
+endpoints have identity crossing modulo that error. Near a node the finitely
+many remote pieces at that precision miss a sufficiently small disk; (1)
+gives the missing meridian relation. Hence homotopies inside each disk
+give equal limiting transports. Subdivision of a homotopy into finitely
+many disks proves the surface relations. This constructs an analytic map
+$N$ to the character variety. At zero arrows it is ordinary induction.
+All sufficiently close outputs have the original harmonic spectrum by the
+finite-chart persistence argument in the proof of Theorem~\ref{t:cp}.
+
+\subsection*{The derivative and its inverse}
+Put $Q_2=(S\times_X S)\setminus\Delta$ and
+$H=\Hom(p_1^*L_0,p_2^*L_0)$ on this space. Choosing a source and target
+sheet identifies matrix entries and gives
+\[
+ H^1(X,\End E_0)=H^1(S,K)\ \oplus\ H^1(Q_2,H).
+ \tag{3}
+\]
+On the diagonal the differential of $N$ is ordinary induction, hence
+the inclusion of the first summand. On $Q_2$ put
+$\beta=p_2^*\omega-p_1^*\omega$. Each component is a compact étale
+cover of $X$, and $\beta$ is a nonzero holomorphic form on it. Its
+simple zeros are exactly the ordered preimages of nodes. The valuation
+character of $H$ is $[\Rea\beta]$, which is nonzero on each component
+by harmonicity. Thus $H_0$ and $H_2$ with these coefficients vanish.
+By Euler characteristic, $\dim H_1(Q_2,H)$ is the number of these zeros.
+
+Here is the actual linear map in (3). At a zero $z$ take its two
+outgoing positive $\beta$-prongs as one oriented unstable separatrix,
+with a coefficient in $H_z$ continued in both directions from $z$.
+Crossing the two arms has opposite signs. The first-order part of (1)
+therefore gives intersection against this weighted separatrix. The
+diagonal meridians have zero first derivative in the arrow variables and
+all newly scattered contributions have order at least two. It follows
+by differentiating the uniformly convergent products (on a smaller
+polydisc if necessary) that this intersection is precisely the holonomy
+cocycle for the arrow, in the off-diagonal summand of (3). Signs can
+be fixed by orienting each separatrix.
+
+We verify that the separatrices give a basis, since a dimension count
+would not identify the differential. Truncate each arm at flat length
+$T$. The coefficient at its end has gain $T\cos\theta$ in the line
+metric, up to its initial height. Cap the two ends by a chain with
+coefficients tending uniformly to zero. To do so join the endpoints
+to a base point using paths of uniformly bounded length for a fixed
+smooth metric. Absorb the remaining boundary by one fixed loop whose
+holonomy minus one is invertible, which exists by nontriviality of $H$.
+These operations cost bounded norm height. In particular the resulting
+closed twisted chains have limiting homology classes: evaluate on a
+fixed finite set of transverse dual cycles, using that all intersections
+with later tails have coefficient of gain at least $T\cos\theta-O(1)$.
+The ultrametric bound is independent of the number of crossings.
+Twisted Poincaré duality and finite dimensional completeness give
+convergence and independence of the caps. One can choose piecewise
+analytic representatives transverse to the prongs, and perturb each
+finite cap to general position with arbitrarily small geometric displacement
+and bounded coefficient cost.
+
+Repeat with the two negative prongs and the dual system $H^\vee$.
+The complete positive and negative separatrices on $Q_2$ meet only
+at the originating zero when their zeros agree; any other intersection
+would give a saddle connection. At that zero they cross transversely.
+In the intersection pairing of the truncated closed cycles, terms
+involving a cap tend to zero because the other chain coefficients
+are bounded in the dual metric everywhere. The limiting pairing is
+therefore the diagonal evaluation $H_z\otimes H_z^\vee\to K$, up to
+orientation signs. Consequently the positive separatrices are linearly
+independent and form a basis by the count above. In particular the
+linear inverse in the off-diagonal summand is evaluation on the
+negative separatrices. This is a direct surface computation of the
+Morse--Novikov coordinates considered in \cite{deform}.
+
+The reference $E_0$ is absolutely irreducible. On the connected Galois
+ordering cover its three line characters have different valuation
+characters, since the differences of forms are nonzero harmonic forms.
+There is a loop outside their finitely many equality hyperplanes in
+integral homology. Its three eigenlines are distinct, and the sheet
+permutation action is transitive, which excludes a proper invariant
+subspace. The character variety is smooth there by surface duality and
+the scalar centralizer. The nodal chart is smooth in its handle and
+arrow coordinates. We have computed its derivative onto (3), so the
+non-archimedean inverse function theorem gives Theorem~\ref{t:nodal}.
+
+Concretely one records the holonomy of the given representation in
+local coordinates at $[E_0]$, subtracts the predicted holonomy, and
+applies the inverse of the differential just computed. Repeating with
+this fixed linear inverse converges after shrinking the polydisc, since
+the higher-order remainder has arbitrarily small Lipschitz constant
+there. This uses one reference line and also applies to inputs which
+are not induced from a line. The neighborhood really contains such
+inputs: there are only finitely many index-three subgroups, and the
+line-character families they induce have dimension at most $2g(S)$.
+The full neighborhood has dimension $2g(S)+12(g-1)=18g-16$.
+
+\paragraph{Examples with full sheet monodromy.}
+For instance take a curve $X$ of gonality at least four and a connected
+non-Galois étale triple cover, obtained from a surjection of its surface
+group to $S_3$. The gonality of $S$ is at least that of $X$: for a
+degree-$d$ function $f$ on $S$, some $\mathrm{Nm}(f-a)$ on $X$ is
+nonconstant and its poles have degree at most $d$. If all were constant,
+the polynomial of $f$ would have constant coefficients. Riemann--Roch
+now shows that holomorphic differentials on $S$ separate values at
+every three points of one fibre. On the ordered-pair cover the resulting
+system of differences is base-point free and a general member has simple
+zeros. Triple equality imposes two independent conditions over each
+point of the one-dimensional base, so a general form avoids it. The good
+conditions are open and homogeneous. By the real-part isomorphism of
+Hodge theory choose a form in this open set whose real periods, after
+rescaling, are integral multiples of some $v(t)>0$. These are realized
+by a character with values in $t^\Z$. The span of the three differences
+is the nonzero image of the irreducible standard complex representation
+of $S_3$, hence is two-dimensional. This produces an integral cubic
+with $6(g-1)$ nodes and genuinely nonproportional differences.
+
+\section{Higher contact and three colliding sheets}
+
+Keep the connected étale normalization $p:S\to X$, the line $L_0$, and
+the generically distinct sheets. We now allow any collisions of these
+three sheets. In particular two can have higher contact, or all three
+can meet. The local construction below gives a specified ordinary
+sector representative in the real primitive contact charts of
+\cite{sectors}.
+
+\begin{theorem}\label{t:multiple}
+For a generic common phase and fixed local markings, a neighborhood
+of $[p_*L_0]$ admits an analytic reconstruction by an exterior line,
+sector comparisons at the collisions, and the same wall transport as
+above. These data give a microlocal sheaf of generic rank one through
+each collision. For two colliding sheets of contact order $m$ there
+are $2m$ local comparison parameters. For three colliding sheets the
+number is $\sum_{i\ne j}m_{ij}$, where
+$m_{ij}=\operatorname{ord}_x(\lambda_j-\lambda_i)$.
+The reconstruction retains the sector identifications. For an ordinary
+node they are given by the two-arrow chart of Theorem~\ref{t:nodal}.
+\end{theorem}
+
+\begin{proof}
+Consider a cluster of $k=2$ or $3$ branches over $x$. On a disk choose
+primitives $F_j=\int_x\lambda_j$. For each ordered pair in this cluster
+the equation $F_j-F_i\in e^{i\theta}\R_{>0}$ gives $m_{ij}+1$ outgoing
+half-arcs. Indeed $F_j-F_i$ is a local coordinate to the power
+$m_{ij}+1$, up to a nonzero constant. After the genericity exclusions
+already made, different noncommuting arcs cannot coincide away from the
+center. We may in addition exclude the finitely many angles at which
+the leading real height difference of another pair vanishes on one of
+these prongs. Each leading term there is of the form
+$\Rea(C\exp(i(m_{ab}+1)\theta/(m_{ij}+1)))$ up to the finitely many
+choices of angular lift, with $C\ne0$. The prongs and their ordering
+in the punctured disk therefore define finitely many sectors,
+including when some prongs have the same tangent at the center.
+
+Choose a starting sector and bases in the exterior tangential lines.
+For the $h$th outgoing prong in cyclic order take
+$S_h=1+a_h E_{ji}$ for its ordered pair $i\to j$. In the starting
+flat coordinates let $G_0=1$ and $G_{h+1}=G_h S_h$, indexing the
+factors from zero. Impose the equations
+\[
+        \operatorname{offdiag}\!\left(\prod_h S_h\right)=0 .
+        \tag{4}
+\]
+Their derivative at zero is the sum of the coefficients for each
+ordered pair separately. Select one prong for each ordered pair.
+The derivative in these chosen variables is the identity, so (4)
+determines them analytically and uniquely near zero from the remaining
+$\sum_{i\ne j}m_{ij}$ entries. The diagonal product is the exterior
+meridian in the convention using the $G_h$ to identify the exterior
+with the central fibre. The corrections to ordinary transport use the
+inverse changes of frame and cancel this meridian. Its determinant is
+one, as required by the surface relation on $S^\circ$. At all collisions
+together this prescribes the puncture transports, leaving the normalized
+handle holonomies free. Taking the reciprocal orientation throughout gives
+the convention of (1).
+
+Here is the sheaf associated to these matrices. In a sector with
+frame $G_h$ take the constant sections with stalk values in
+\[
+       \sum_{\Rea F_i(y)>t} G_h L_i\ \subset W,\qquad
+                       W=\bigoplus_{i=1}^k L_i .
+\]
+At the center take $W$ below the common height and zero at and above it.
+Across an $i\to j$ prong one has $\Rea(F_j-F_i)>0$. Changing the
+$i$th representative by a multiple of the $j$th therefore preserves
+every threshold subspace on the prong. Equation (4) closes the cycle
+of splittings. The sector sheaf argument of \cite{sectors} applies:
+off the center one sees the positive conormals of the graph fronts
+and graded lines. At the center subtract their common linear term;
+the gradients then tend uniformly to zero. For clarity, a vector's
+threshold in each sector is the minimum of the heights of its nonzero
+components. These thresholds agree on the edges and have Lipschitz
+constant bounded by the maximum gradient on the disk. This bound follows
+by subdivision of a segment by the finitely many subanalytic sectors
+and also holds for tangent prongs. The finite poset resolution by the
+resulting open hypographs gives the positive vertical covector as the
+only possible nonzero limiting direction. The smooth microstalks are
+identified across a prong by projection to the common graded, as
+specified by $G_{h+1}$. Thus the sector model attaches to the exterior
+line. This constructs a real-contact microlocal object with its linear
+comparison data. We do not need a classification of the local
+microlocal category at a triple point.
+
+Shrink the parameter polydisc so that all the maps in these finitely
+many factors, including the solved ones, have uniform gain at least
+$\epsilon>0$ at their emitters. Their constant terms vanish. The
+finite-leaf-number and bounded-length proof of the wall construction
+applies unchanged: every input has this gain, and a bounded trajectory
+of a holomorphic form extends with a Puiseux parametrization even at
+a higher zero. The comparison on a small loop now follows from (4).
+
+It remains to check the derivative at a zero of $\beta$ on $Q_2$ of
+order $m$. Write its $m+1$ positive prongs as $r_0,\ldots,r_m$ in
+cyclic order. By the derivative of (4) the currents with coefficients
+$r_j-r_0$, $1\le j\le m$, are the primary first variations. The negative
+prongs alternate with the positive ones. For the dual test for $j$,
+take the two negative prongs bounding the sector containing $r_j$, with
+opposite signs. In a small disk connect their ends by an arc separating
+$r_j$ from the other positive prongs. The algebraic intersection of
+this arc with an oriented connection from $r_0$ to $r_s$ is
+$\pm\delta_{js}$. For a fixed truncation length one may choose the disk
+after truncating: apart from their initial pieces the finitely many
+truncated arms miss the center, since there is no saddle connection.
+Resolve the local intersections inside this disk. Outside these small
+resolutions, an outgoing and an incoming separatrix cannot meet.
+Closing the truncated ends and passing to the limit gives the diagonal
+pairing as in the proof of Theorem~\ref{t:nodal}. Different ordered
+pairs at the same triple collision are distinct points of $Q_2$.
+The total number of independent classes is the degree of the zero
+divisor of $\beta$ on $Q_2$, equal to $\dim H^1(Q_2,H)$ as before.
+Together with the handle parameters this gives an invertible analytic
+differential. The same inverse function argument proves the assertion.
+\end{proof}
+
+\section{The separated sheet at a collision}
+
+There is also a local statement for a cubic system which need not lie
+near any induced system. Suppose two roots collide at $z$ and a third
+root $\sigma$ stays distinct. Suppose the harmonic norm is continuous
+and has ordinary adapted parallel frames on the punctured disk. On a
+smaller disk it admits a flat orthogonal splitting into a $\sigma$-line
+and a two-dimensional block for the colliding pair.
+
+Indeed choose a horizontal direction $v$ with
+$\Rea(\lambda_j-\sigma)(v)<-\delta$ there for both roots in the pair,
+for some $\delta>0$. Subtract $h=\Rea\int\sigma$ from all heights.
+For a flat vector the resulting height on an ordinary horizontal
+interval is locally the minimum of a constant and strictly decreasing
+functions (omitting absent components). A constant interval consequently
+extends to its left through every ordinary point: at its left endpoint
+the constant term realizes the minimum, and any tied decreasing term
+would strictly lower the height immediately to the right. Take a flat
+spectator vector $e$ from an adapted chart to the right of $z$. In a
+thin rectangle through $z$ all horizontal lines meet that chart, so its
+centered height is constant throughout, by propagation and continuity
+on the line through $z$. Do the same for the dual system from a chart to
+the left, using $-v$, to get a flat functional $\ell$ of constant dual
+centered height. On the interior of the rectangle each has just the
+spectator term attaining its minimum in any ordinary adapted frame,
+by the strict derivative test. In the pairing $\ell(e)$ the spectator
+product thus strictly dominates the others. In particular
+\[
+            v(\ell(e))=\nu_x(e)+\nu_x^\vee(\ell)
+\]
+throughout, including at $z$ by continuity. The projector
+$e\ell/\ell(e)$ and its complement preserve the norm filtration.
+They give the asserted splitting; projecting adapted basis vectors of
+the double block along $e$ gives the two expected heights locally.
+The choices of $e,\ell$ need not persist around a global return.
+
+For a cubic with ramification of its normalization as well as nodes,
+the small-arrow argument alone does not control the primary contributions
+at the smooth branch points, whose initial gain can be zero. A ramified
+triple collision also has sheet permutation on a small circle and
+is outside the unramified-branch construction of (4).
+
+\begin{thebibliography}{9}
+\bibitem{bk} R. Bezrukavnikov and M. Kapranov, \emph{Microlocal sheaves
+and quiver varieties}, \href{https://doi.org/10.5802/afst.1502}{Ann.
+Fac. Sci. Toulouse 25 (2016), 473--516}.
+\bibitem{local} Project notes, \emph{Abelianization and nonabelianization
+over a non-archimedean local field}, theorem on simply ramified harmonic
+fibres and its integral forward construction.
+\bibitem{filtered} Project notes, \emph{Characters and filtered gluing on
+singular spectral covers}, sections on leading frames, local persistence
+and the ordinary node.
+\bibitem{deform} Project notes, \emph{Three constructions at a singular
+spectral curve}, section on deformations of an induced line.
+\bibitem{sectors} Project notes, \emph{Microlocal sheaves from flags at infinity},
+theorem on the sector sheaf and its proof by a hypograph resolution.
+\end{thebibliography}
+\end{document}

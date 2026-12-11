@@ -1,0 +1,106 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=1.04in,vmargin=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsthm,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two sheet-difference rays in rank three}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\title{Two sheet-difference rays in rank three}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a semisimple rank-three local system on a smooth projective curve of genus two for which the two outgoing sheet-difference rays select incompatible lines. The spectral curve is reduced and has three components. For every phase in an open interval and almost every starting point in a nonempty open set, the intersection of the two families of rescaled lattices shrinks exponentially to zero. The example also excludes a choice of positive phase for which the intersections recover all three sheets.
+\end{abstract}
+\maketitle
+
+\section{The two estimates}
+Let $E$ be a local system over a complete non-archimedean field $K$ with real additive valuation $v$. Write $\nu_x$ for its harmonic additive norm and $P_x(c)=\{u:\nu_x(u)>c\}$ for the cut at height $c$. The sheets of the spectral curve are the one-forms $\lambda_j$ whose real parts are the differentials of the heights in local coordinates of the harmonic norm. At a point $x$ where the sheets are distinct, choose a label $i$ and a phase $\theta$ with $\cos\theta>0$. For each $j\ne i$ follow the ray from $x$ prescribed by
+\[
+  (\lambda_i-\lambda_j)(\dot\gamma_{ij})=e^{i\theta}.
+\]
+Write $T_{ij,t}$ for parallel transport to time $t$, and $H_{ij}(t)=\int_{\gamma_{ij}|[0,t]}\Rea\lambda_i$. Fix $\varpi$ of positive valuation $\delta$ and set
+\[
+ D_T=\bigcap_{\substack{j\ne i\\0\le t\le T}}
+ \varpi^{\lfloor H_{ij}(t)/\delta\rfloor}
+ T_{ij,t}^{-1} P_{\gamma_{ij}(t)}(c)\ \subset E_x .
+\]
+All the intersections in this note use the flat identifications with this initial fibre. Fix a coordinate norm $\|\cdot\|$ on $E_x$ for the absolute value $|a|=\exp(-v(a))$, and its induced norm on the exterior square. A sufficient condition for $\bigcap_T D_T$ to span a line is that $D_T$ contain a vector of norm at least some fixed $b>0$ for every $T$, and that $\sup_{u,w\in D_T}\|u\wedge w\|\to0$ \cite[Proposition 4.1]{periodic}.
+
+\begin{theorem}\label{thm}
+There is a smooth projective complex curve $X$ of genus two, a holomorphic differential $\eta$ on $X$, and a semisimple rank-three $\C_5$-local system with spectral forms $\eta,-\eta,i\eta$. Fix the sheet $\eta$. For every $-\pi/2<\theta<\pi/4$ there is a nonempty open set $U_\theta$ in the étale locus on which almost every starting point has both rays complete and satisfies
+\[
+             \sup_{u\in D_T}\|u\|\le C_x e^{-a_\theta T},
+             \qquad a_\theta>0 .
+\]
+Here $c$, the initial norm, and $\theta$ are fixed and $C_x$ may depend on them. Almost every refers to the area measure of $|\eta|^2$. For the sheet $-\eta$ the same assertion holds for $-\pi/4<\theta<\pi/2$. Thus for every phase with $\cos\theta>0$ at least one sheet fails the first estimate on a full-measure subset of a nonempty open set.
+\end{theorem}
+
+\section{A curve and its harmonic norm}
+Let $B=\C/(\Z+i\Z)$ with coordinate $z$ modulo periods. Take two copies $B_1,B_2$, cut each along the vertical segment from $0$ to $i/2$, and glue each bank to the opposite bank in the other copy by translation. The result $X$ is a connected double cover of $B$, simply branched at the two endpoints. It is a compact Riemann surface of genus two. The differential $\eta=dz$ pulls back to a holomorphic differential with a simple zero at each endpoint.
+
+Let $G$ be a graph consisting of two oriented circles meeting in one vertex, each of circumference two. On $B_j$ send $z$ to the point with coordinate $2\Rea z$ modulo two on the $j$th circle. These maps agree on the slit since its real part is zero. Write $f:X\to G$ for the resulting map. The induced map on fundamental groups is surjective. Indeed horizontal circles in the two tori above the slit give the two generators, based at points of the connected fibre over the vertex and joined inside that fibre.
+
+We realize the universal covering tree $\widetilde G$ in the tree of $\mathrm{SL}_2(\Q_5)$. Normalize $v(5)=1$ and give each edge of the latter tree length one. At its standard lattice vertex $o$ the incident directions are labelled by $\mathbb P^1(\mathbb F_5)$. Ends of the tree correspond to lines in $\Q_5^2$, and the geodesic joining two ends consists of the projective norms split by the corresponding pair of lines \cite[Chapter II, \S1]{serre}. Take
+\[
+ A=\begin{pmatrix}5&0\\0&5^{-1}\end{pmatrix},\qquad
+ g=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad B'=gAg^{-1}.
+\]
+The axis of $A$ goes through $o$, and $A$ translates it by length two. The matrix $g$ fixes $o$ and takes the pair $0,\infty$ to $1,2$. The edges from $o$ towards $A^{\pm1}o$ and $(B')^{\pm1}o$ therefore start in four distinct directions. Send the two free generators of $\pi_1(G)$ to $A,B'$. Mapping their lifted edges to these length-two segments gives an equivariant isometric embedding $\widetilde G\to\mathcal T_5$. Indeed the image of a reduced edge path has no backtracking. Composing with $f_*$ gives a rank-two local system $W$. It is absolutely irreducible since $A$ and $B'$ have disjoint eigenline pairs.
+
+Here is a direct verification that the lift $F:\widetilde X\to\widetilde G$ gives a harmonic norm. There is a function $h:\widetilde G\to\R$ which increases at unit speed along each positively oriented edge. It is well defined after fixing its value at one vertex and is $1$-Lipschitz. Locally $h\circ F=2\Rea\int\eta+\mathrm{constant}$. Away from the preimage of the vertex, an area-zero set, $F$ and $h\circ F$ have equal energy density. The maps are locally Lipschitz, including at the slit endpoints where the translation coordinate has a simple branch. For a competitor in a disk with the same boundary values, composing with $h$ gives an energy lower bound attained by the harmonic function $h\circ F$. This proves energy minimization, also at the zeros of $\eta$. Nearest-point projection to the embedded complete convex subtree gives the same conclusion for competitors in the full tree.
+
+Use determinant-normalized additive norms on $W$. In an apartment the tree distance is the oscillation of the two changes of height. Thus displacement by $2\,d\Rea z$ in an oriented edge gives changes $d\Rea z$ and $-d\Rea z$ in the two heights. The spectral forms are $\pm\eta$. Now add the rank-one local system $S$ whose holonomy on a loop $\beta$ is
+\[
+                 5^{\int_\beta\Rea(i\eta)}.
+\]
+The exponent is integral since $\eta$ comes from the square torus. Its harmonic norm has differential $\Rea(i\eta)$ in a parallel frame. Give $E=W\oplus S$ the minimum of these two block norms and extend scalars to $K=\C_5$. This norm is harmonic in the full building. Indeed the determinant-normalized subtree for $W$ and the real height of $S$ form a complete convex product in that building. For two points of the product one can use an apartment through the two tree points and append the line $S$. The geodesic interpolates within the product, whose metric is a weighted orthogonal product in these coordinates. Projection to it reduces the energy comparison to the two harmonic factors. The spectral curve is the union of the three graphs of $\eta,-\eta,i\eta$. They are disjoint away from the two zeros and meet with distinct tangents at each zero.
+
+\section{The two forward ends}
+For the target sheet $\lambda_1=\eta$, label the other sheets $\lambda_2=-\eta$ and $\lambda_3=i\eta$. In the translation coordinate the prescribed velocities are constant,
+\[
+       v_2=\frac{e^{i\theta}}2,\qquad
+       v_3=\frac{e^{i\theta}}{1-i}.
+\]
+In the interval in Theorem~\ref{thm}, both have positive real part. Their slopes $m_2=\tan\theta$ and $m_3=\tan(\theta+\pi/4)$ satisfy $m_2<m_3$. Write $b=1/2$ for the height of the upper slit endpoint. In $B_1$ take initial points $-d+iy$, for $d>0$ sufficiently small, such that
+\[
+                  y+d m_2<b<y+d m_3 .
+\]
+Shrink $d$ so that both crossings occur near $b$. The first ray crosses the interior of the slit and continues in $B_2$. The second passes above the endpoint and continues in $B_1$. These strict inequalities define the open set $U_\theta$ in the theorem.
+
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=1.0cm,>=stealth,font=\footnotesize]
+\draw[gray!55,dashed] (0,0)--(0,1.1);
+\draw[very thick] (0,-1.07)--(0,0);
+\fill (0,0) circle (1.5pt) node[right=3pt] {slit endpoint};
+\draw[->,thick] (-1.7,-.56)--(1,-.56) node[right] {$\gamma_{12}$ in $B_2$};
+\draw[->,thick] (-1.7,-.56)--(.85,.99) node[right] {$\gamma_{13}$ in $B_1$};
+\fill (-1.7,-.56) circle (1.7pt) node[left] {$x$};
+\end{tikzpicture}
+\end{center}
+
+In the graph both paths advance along the same positive edge to the same lifted vertex. There they leave by the two distinct positive edge germs. As long as they continue, increasing real part makes each lifted path geodesic. In particular their tree images can never rejoin. Almost every point of $U_\theta$ gives two complete rays. For example the starting points of a ray that hits a slit endpoint project in $B$ to a backwards real half-line from that endpoint. This half-line has area zero even when it is dense. There are only two directions and two endpoints to exclude.
+
+Fix such a point. In the initial fibre of $W$ let $P_2,P_3$ denote the lines corresponding to the two forward ends. They are distinct by the separation at the lifted vertex. The whole geodesic joining these ends is split by $P_2,P_3$ and contains both outgoing tails. In the determinant-normalized norm, along tail $j$ the height on $P_j$ increases at rate $s_j=\Rea v_j>0$, and that on the other line decreases at rate $s_j$. In both tests $H_{1j}(t)=s_jt$. Consequently if $u=u_2+u_3+u_S$ belongs to $D_T$, then the test along $\gamma_{12}$ gives $\|u_3\|\le C e^{-2s_2T}$ and that along $\gamma_{13}$ gives $\|u_2\|\le C e^{-2s_3T}$. Here $u_j\in P_j$ and $u_S\in S_x$. The constants absorb the finite initial segments, the initial cut $c$, and the rounding error, which is less than one valuation unit for $\varpi=5$. Any fixed positive period works with its own bounded error.
+
+Finally the integral of $\Rea(\lambda_1-\lambda_3)$ on $\gamma_{13}$ is $T\cos\theta$, so the same cut gives $\|u_S\|\le C e^{-T\cos\theta}$. The decomposition is fixed in the initial fibre, hence Theorem~\ref{thm} follows for the sheet $\eta$ with
+\[
+                a_\theta=\min(2s_2,2s_3,\cos\theta)>0 .
+\]
+For $-\eta$ use the translation coordinate $-z$. In that coordinate the target form is the coordinate differential, and the third form is $-i$ times it. The two velocities have arguments $\theta$ and $\theta-\pi/4$. Both have positive real part for $-\pi/4<\theta<\pi/2$. Their slopes are distinct, so points on the incoming side of a slit endpoint again have crossings on opposite sides of the endpoint. Increasing $-\Rea z$ traverses the graph edges in their negative orientations, and the same two tails and estimates result. This proves the remaining assertion.
+
+The exterior-square estimate holds in this example since all the vectors shrink. Each ray has the prescribed positive height gap against its named competitor. The failure arises because the fast lines selected in $W_x$ by the two rays are different. In fact all three forms are multiples of $\eta$. Using both ends of a single straight trajectory with three distinct projected velocities gives the opposite-flag construction of \cite{flags}. The two rays tested here leave $x$ in different directions for that same differential. The example uses a reducible local system and a reducible spectral curve, and leaves the question for an irreducible cubic open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{periodic} Project notes, \emph{Spectral lines from the periodic norm sheaf}, \path{notes/lines_from_the_periodic_norm_sheaf.tex}.
+\bibitem{serre} J.-P. Serre, \href{https://doi.org/10.1007/978-3-642-61856-7}{\emph{Trees}}, Springer, 1980, Chapter II.
+\bibitem{flags} Project notes, \emph{Abelianization by flags for spectral curves with proportional differences}, \path{notes/flag_abelianization_on_translation_spectral_covers.tex}.
+\end{thebibliography}
+\end{document}

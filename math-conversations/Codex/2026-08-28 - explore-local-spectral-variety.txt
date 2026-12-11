@@ -1,0 +1,95 @@
+Explore local spectral variety
+==============================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-08-28 13:21 EDT ──
+
+Let X be a smooth complex projective variety, and \rho: \pi_1(X)\to SL_r(\mathbb{Q}_p) a representation (say with Zariski-dense image). Associated to this data is a \rho-equivariant harmonic map from the universal cover of X to an affine building, i.e. a harmonic norm on the corresponding local system. To this one may associate a tuple of symmetric differentials and hence a spectral variety Y, which is a Lagrangian submanifold of T^*X.
+
+Is there a good local theory here? For example, is the harmonic map locally determined by the local structure of the spectral variety Y\subset T^*X? For \Delta a complex disc, and a Lagrangian subvariety Y\subset T^*\Delta, can one construct a harmonic map to an affine building that essentially agrees with the previous construction?
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 13:21 EDT ──
+
+I’ll check the local theory and how much of the building-valued harmonic map the spectral data retain, especially near branch points on a disc.
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 13:22 EDT ──
+
+The spectral data determine the map in an apartment, by integrating the real parts of the spectral one-forms. The subtlety is at singular points: those differentials can lose information about how branches of the image are identified. The literature treats this through “universal” or “versal” buildings.
+
+
+── ASSISTANT UPDATE   ·   2026-08-28 13:24 EDT ──
+
+There is a stronger existence result on a disc: a reduced finite spectral curve can be realized in a real affine building using a WKB limit of connections with that characteristic polynomial. This does not by itself give a map into the specified building over \(\mathbb Q_p\). I also have an explicit nonuniqueness example inside the same Bruhat–Tits tree.
+
+
+── ASSISTANT   ·   2026-08-28 13:28 EDT ──
+
+Yes: **there is a local existence theory, but spectral data do not generally determine the harmonic-map germ.** One must also distinguish realization in some real affine building from realization in the particular building of \(\mathrm{SL}_r(\mathbb Q_p)\).
+
+First, the spectral variety need not be smooth; more generally it is a Lagrangian multisection, with multiplicities. For the disc question, one should require that \(Y\to\Delta\) be finite of degree \(r\), with trace zero. Being Lagrangian alone is insufficient: every complex curve in \(T^*\Delta\), including a vertical fiber, is Lagrangian.
+
+On the regular locus, the reconstruction is elementary. Write the spectral sheets as one-forms
+\[
+\lambda_1,\ldots,\lambda_r,\qquad \sum_i\lambda_i=0.
+\]
+Using the normalization \(\lambda_i=2\partial u_i\), the apartment-valued map is
+\[
+u(x)=c+\left(\operatorname{Re}\int_{x_0}^x\lambda_1,\ldots,
+                 \operatorname{Re}\int_{x_0}^x\lambda_r\right)
+\in\mathfrak a=\{(x_i)\in\mathbb R^r:\textstyle\sum x_i=0\}.
+\]
+In higher dimensions, the Lagrangian condition gives \(d\lambda_i=0\), so the same formula works on a sufficiently small simply connected neighborhood. Thus the spectral data determine the apartment coordinates up to translation and permutation. They do not specify how the resulting pieces sit together in the building.
+
+Here is an explicit failure of uniqueness, already **inside a fixed Bruhat–Tits tree**. In rank one, normalize the spectral equation as \(\eta^2=q\), and take
+\[
+q=z^2\,dz^2,\qquad h(z)=\operatorname{Re}(z^2/2).
+\]
+The complement of \(h=0\) consists of four cyclic sectors, with signs \(+,-,+,-\).
+
+* One realization is \(u_2=h\), mapping into a geodesic line.
+* Choose a tripod with rays \(A,B,C\). Define \(u_3\) by sending both positive sectors to \(A\), the two negative sectors separately to \(B,C\), at distance \(|h|\) from the vertex.
+
+Both have spectral differential \(q\), but their image germs are a line and a tripod. Such a tripod exists in the Bruhat–Tits tree for every prime \(p\). This is the standard phenomenon of folding nonadjacent prongs; see [Farb–Wolf, §3.2](https://arxiv.org/pdf/math/0003051).
+
+Harmonicity of the second map can be checked directly. There is a \(1\)-Lipschitz signed Busemann function \(b\) on the tree that is \(+t\) on \(A\) and \(-t\) on \(B,C\). Consequently \(b\circ u_3=h\) and \(E(u_3)=E(h)\). Any competitor \(v\) with the same boundary values satisfies
+\[
+E(v)\ge E(b\circ v)\ge E(h)=E(u_3).
+\]
+So this is actual energy minimization, not merely agreement of differentials away from the origin.
+
+There is nevertheless a particularly good theory at **simple branch points**. For \(r=2\), a zero of order \(m\) of \(q\) gives a canonical \((m+2)\)-pronged leaf-space tree. At a simple zero, the three prongs cannot fold together, so the local image is necessarily a tripod. In higher rank, when just two sheets meet with simple ramification, the standard local model is
+\[
+T_3\times\mathbb R^{r-2},
+\]
+combining the tripod construction with integration in the remaining directions. This model is described in [Katzarkov–Noll–Pandit–Simpson, *Constructing Buildings and Harmonic Maps*, §5.5](https://arxiv.org/pdf/1503.00989). The counterexample above involves a nodal spectral curve, not a simple branch.
+
+For your converse question, **every reduced finite trace-zero spectral curve over a disc admits a realization in a real affine building of type \(A_{r-1}\)**. This follows by applying the WKB construction of Katzarkov–Noll–Pandit–Simpson locally:
+
+1. Write
+   \[
+   Y=\{P(z,\xi)=0\},\qquad
+   P=\xi^r+a_2(z)\xi^{r-2}+\cdots+a_r(z),
+   \]
+   where the tautological form is \(\xi\,dz\).
+2. Choose a holomorphic companion matrix \(A(z)\) with characteristic polynomial \(P\), and form the flat connections
+   \[
+   \nabla_t=d-tA(z)\,dz.
+   \]
+3. Parallel transport a fixed Hermitian norm, obtaining maps into \(\mathrm{SL}_r(\mathbb C)/\mathrm{SU}_r\). Divide distances by \(t\) and take an ultralimit.
+
+The target is a real affine building. Away from the discriminant, WKB identifies the limiting map with the real-part integration formula above. Transport estimates give local Lipschitz bounds across the discriminant, and removable singularities give harmonicity there. Thus its spectral curve is exactly \(Y\). The relevant results are [KNPS, Theorem 4.7 and Proposition 4.8](https://arxiv.org/pdf/1311.7101). This constructs a realization, not a unique reconstruction.
+
+The qualification about the target is substantive. For example, normalize a Bruhat–Tits tree to have unit edges, with the corresponding normalization of \(q\). On the unit disc consider the smooth spectral curve
+\[
+\eta^2=(\tfrac14-z^2)\,dz^2.
+\]
+Its two simple branch points must map to vertices. The real interval between them must map to a geodesic of length
+\[
+\int_{-1/2}^{1/2}\sqrt{\tfrac14-x^2}\,dx=\frac{\pi}{8}.
+\]
+But vertex distances are integers. Hence this spectral curve cannot be realized on the entire disc in that fixed tree. With another metric convention, scale \(q\) so that this length lies strictly between zero and one edge length. This obstruction disappears when considering a sufficiently small germ around either branch point.
+
+The broader attempt to construct a preferred object encoding all realizations is precisely the **universal/versal building** program of KNPS. Their [*Constructing Buildings and Harmonic Maps*](https://arxiv.org/abs/1503.00989) develops the geometric reconstruction through spectral networks, with general statements formulated conjecturally and special cases established. That problem is stronger than existence of some building-valued realization, and allows for the folding information that the spectral variety itself forgets.

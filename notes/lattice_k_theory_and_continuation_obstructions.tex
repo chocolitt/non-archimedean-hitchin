@@ -1,0 +1,256 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\title{Two formal obstructions for periodic lattice microlocalization}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This note excludes an odd-degree relative determinant obtained from
+ordinary algebraic $K$-theory, even if one retains the full
+$K$-theory of $\Q_2$.  It also shows that the nullhomotopy of
+$2\mu P$ furnished by positive continuation does not, by itself,
+supply a microlocal self-extension or remove the sign gerbe.
+Neither statement is a counterexample to ramification parity for
+an actual harmonic lattice sheaf.  In particular, we make no claim
+that all \emph{unlocalized, parameter-dependent} continuation
+geometry is trivial.
+
+\section{Relative lattice \texorpdfstring{$K$}{K}-theory and its grading}
+
+Put $O=\Z_2$, $F=\Q_2$, $k=\F_2$, and let
+$\mathcal T=\Perf_{\rm tors}(O)$ be the category of perfect
+$O$-complexes with torsion cohomology.  Localization and devissage
+give
+\begin{equation}\label{eq:loc}
+ K(\mathcal T)\simeq K(k),\qquad
+ K(O)\longrightarrow K(F)\xrightarrow{\partial}\Sigma K(k).
+\end{equation}
+An inclusion of equal-rank lattices $L'\subset L$ gives the
+class of its finite quotient.  In particular the boundary of
+$[2]\in K_1(F)$ is $[k]\in K_0(k)=\Z$, up to the harmless
+overall sign convention for $\partial$.
+
+Quillen's finite-field calculation \cite{QuillenFinite} reads
+\[
+ K_0(k)=\Z,\qquad K_{2j}(k)=0,\qquad
+ K_{2j-1}(k)=\Z/(2^j-1)\quad(j\ge1).
+\]
+Thus
+\[
+ K(k)_{(2)}\simeq H\Z_{(2)},\qquad
+ K(k)^\wedge_2\simeq H\Z_2.
+\]
+Consequently the cofiber in \eqref{eq:loc}, after localization
+at two or completion at two, is the corresponding suspension
+of this Eilenberg--Mac Lane spectrum.  There is no extra positive
+relative homotopy group at the prime two hidden by replacing
+lattice quotients with their full exact $K$-theory.
+
+Let $\mathcal P$ be the connective Picard spectrum of graded
+complex lines.  Its objects are $(n,L)$ with $n\in\Z$ and $L$
+a one-dimensional complex vector space, with tensor symmetry
+$(-1)^{nm}$ between degrees $n,m$.  Then
+\[
+ \pi_0\mathcal P=\Z,\qquad \pi_1\mathcal P=\C^*.
+\]
+For the \emph{classical stable} Hopf element
+$\eta\in\pi_1\mathbb S$, its action is
+\begin{equation}\label{eq:eta}
+ \eta:\pi_0\mathcal P\longrightarrow\pi_1\mathcal P,
+ \qquad n\longmapsto(-1)^n.
+\end{equation}
+This is the self-symmetry of a graded line.  It is precisely the
+$k$-invariant retained by determinant functors; see
+\cite[Sections 1.1, 1.4, and 1.6]{MTW}.
+
+\begin{proposition}\label{prop:relative}
+Every spectrum map $K(\mathcal T)\to\mathcal P$ sends the
+length-one class $[k]$ to an even degree.
+In particular no exact determinant functor to graded complex
+lines has degree equal to torsion length.
+\end{proposition}
+
+\begin{proof}
+The class $\eta[k]$ lies in $K_1(k)=0$.
+Naturality of $\eta$ and \eqref{eq:eta} give
+$(-1)^{\deg D([k])}=1$.
+The passage from exact determinant functors to the associated
+$K$-theory $1$-type is the universal property in \cite{MTW}.
+\end{proof}
+
+The grading here is the standard \emph{Euler-rank determinant
+grading}; a one-dimensional complex concentrated in any one
+cohomological degree has odd determinant degree.
+An ordinary ungraded line, with no such normalization, is not
+excluded by Proposition~\ref{prop:relative}.
+
+\section{Keeping the full fraction-field \texorpdfstring{$K$}{K}-theory does not repair it}
+
+\begin{proposition}\label{prop:full}
+There is no spectrum map
+\[
+ D:K(\Q_2)\longrightarrow\Sigma\mathcal P
+\]
+whose map on $\pi_1$ sends $[2]$ to an odd integer.
+In particular the valuation homomorphism on $K_1(\Q_2)$ has
+no such graded-line refinement, even without requiring $D$ to
+factor through the localization boundary.
+The obstruction is sharp: every even multiple of valuation
+does admit such a refinement.
+\end{proposition}
+
+\begin{proof}
+The unit of algebraic $K$-theory sends $\eta$ to
+$[-1]\in K_1(\Q_2)$: its rank-one self-symmetry is the sign of
+the transposition.  The product on $K_1$ is the Steinberg
+symbol.  Hence the Steinberg relation gives
+\[
+ \eta[2]=\{-1,2\}=\{-1,1-(-1)\}=0
+       \quad\text{in }K_2(\Q_2).
+\]
+But $\pi_1(\Sigma\mathcal P)=\Z$, and $\eta$ maps an odd
+integer there to $-1\in\pi_2(\Sigma\mathcal P)=\C^*$.
+Naturality gives the contradiction.
+
+For an even integer $d$, the functor from the discrete Picard
+groupoid $\Z$ sending $n$ to $(dn,\C)$ is symmetric monoidal:
+all its Koszul signs are trivial.  Compose the boundary in
+\eqref{eq:loc}, the rank map $K(k)\to H\Z$, and the suspension
+of this functor.  The resulting map induces $d$ times valuation.
+\end{proof}
+
+\begin{remark}[The absolute obstruction depends on the field]
+Proposition~\ref{prop:full} does not persist for every ramified
+extension of $\Q_2$.  The companion note
+\path{ramified_odd_valuation_refinement.tex} constructs an
+odd-valuation map
+\[
+ K(K)\longrightarrow\Sigma\mathcal P,
+ \qquad K=\Q_2(\sqrt3),
+\]
+using the quadratic Hilbert character and the fact that
+$K(i)/K$ is unramified.  The restriction back to $K(\Q_2)$
+has \emph{even} valuation degree, so there is no contradiction
+to Proposition~\ref{prop:full}.
+This new map is not relative: it is nontrivial on integral
+$K_2(\mathcal O_K)$ and cannot factor through
+$\Sigma K(\F_2)$.  The residue-field obstruction in
+Proposition~\ref{prop:relative} remains in force.
+\end{remark}
+
+This is not the assertion that relative determinants of ordinary
+$O$-lines do not exist.  For $L'\subset L$ of equal rank,
+$\det_O L\otimes(\det_O L')^{-1}$ is perfectly well-defined,
+with its rational trivialization.  Its ordinary virtual-rank
+grading is zero.  Declaring its valuation to be an \emph{odd}
+complex determinant grading is the additional operation excluded
+above.  Doubling that grading removes the tested sign.
+
+\begin{remark}[Wild symbols are not relative characters]
+The low-degree part of \eqref{eq:loc} gives a surjection
+$K_2(\Z_2)\to K_2(\Q_2)$, because $K_1(\F_2)=0$.
+Thus a character of $K_2(\Q_2)$ trivial on the integral image
+is trivial everywhere.  For example the quadratic Hilbert
+character sends the integral unit symbol $\{-1,-1\}$ to $-1$;
+equivalently $-1$ is not a norm from $\Q_2(i)$, as the
+sum-of-two-squares equation is impossible modulo four after
+clearing the smallest valuation.
+It cannot serve as a relative $K_2$ character trivial on integral
+lattice data.  This concerns the stable $K_2$/Steinberg
+construction, not the different Siegel-Levi cocycle expressed
+using determinants, nor every possible metaplectic comparison.
+\end{remark}
+
+\section{The continuation nullhomotopy}
+
+Let $M=\mu P$ on a clean smooth microlocal support $\Lambda$.
+Assume its normalized local stalk is $k$ in the $O$-linear
+microlocal category.  Thus its local derived endomorphism
+complex has cohomology $k$ in degrees zero and one and none
+in negative degrees.  A local shift of the normalization does
+not change this assertion.
+
+\begin{lemma}\label{lem:null}
+Multiplication by two on $M$ is nullhomotopic, and the space
+of its nullhomotopies is contractible.  Its coherent
+factorizations through objects which are zero after
+localization along $\Lambda$ add no choice of nullhomotopy.
+\end{lemma}
+
+\begin{proof}
+The local-to-global spectral sequence for self-Ext has terms
+$H^p(\Lambda,\mathcal Ext^q(M,M))$ with $p,q\ge0$.
+It follows that
+\[
+ \Ext^{-j}(M,M)=0\ (j>0),\qquad
+ \Ext^0(M,M)=H^0(\Lambda,k).
+\]
+Therefore $2\operatorname{id}_M=0$ in $\Ext^0$.
+The higher homotopy groups of the endomorphism mapping space
+are these negative Ext groups, so the mapping space is
+$0$-truncated.  The path space between $2\operatorname{id}_M$
+and zero is consequently contractible.  Maps to or from a
+zero object, and all their higher coherences, are contractible
+as well, proving the last assertion.
+\end{proof}
+
+For the periodic strict-lattice sheaf, positive continuation
+over one time period is multiplication by two.  If an
+intermediate translate has microsupport disjoint from
+$\Lambda$, that continuation factors through an object zero
+in the localized category.  Lemma~\ref{lem:null} shows exactly
+what this consequence supplies: the already automatic,
+contractibly unique nullhomotopy of $2M$.  It is not an
+element of $\Ext^1(M,M)$ and does not lift its local generator.
+
+For an explicit distinction, take the sign-gerbe twist of
+$O$-module categories over $\mathbf P^2$ associated to the
+nonzero class $\alpha\in H^2(\mathbf P^2,\F_2)$.
+The local objects $k$ glue globally, because $-1$ acts as $1$
+on $k$.  They have the nullhomotopy in Lemma~\ref{lem:null}.
+A self-extension with locally nontrivial module extension
+would have middle module $\Z/4$, whose automorphisms preserving
+the end terms are $\{\pm1\}$.  Its descent would require
+$\alpha$ to be a coboundary, which it is not.  Locally split
+extensions are classified by $H^1(\mathbf P^2,k)=0$.
+Thus this example has no nonzero global self-extension at all,
+despite the coherent nullhomotopy of multiplication by two.
+This is an abstract categorical example, not an ambient
+free-stalk lattice sheaf or a harmonic building example.
+
+\medskip
+These obstructions leave open constructions using additional
+geometry not retained by the specified $K$-theory maps or by
+the localized continuation nullhomotopy.  In particular they
+do not identify the microlocal sign gerbe with any flat
+projective obstruction and do not settle ramification parity.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{QuillenFinite}
+D.~Quillen, \emph{On the cohomology and $K$-theory of the general
+linear groups over a finite field}, Ann. of Math. \textbf{96}
+(1972), 552--586, Theorem~8.
+\url{https://annals.math.princeton.edu/1972/96-3/p07}.
+\bibitem{MTW}
+F.~Muro, A.~Tonks, and M.~Witte,
+\emph{On determinant functors and $K$-theory},
+arXiv:1006.5399v2, Sections 1.1, 1.4, and 1.6.
+\url{https://arxiv.org/pdf/1006.5399}.
+\end{thebibliography}
+\end{document}

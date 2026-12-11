@@ -1,0 +1,425 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\End}{\mathcal E nd}
+\newcommand{\Hom}{\mathcal H om}
+\newcommand{\Ext}{\mathcal E xt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Quot}{\operatorname{Quot}}
+\newcommand{\ad}{\operatorname{ad}}
+
+\title{A Quot description of rigidity for full-rank weight-one rank-three VHSs}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We give an algebraic description of the remaining deformation
+question for a rank-three complex variation of Hodge structure
+of type $(1,2)$.  The complex period differential is explicitly
+assumed to have generic rank two.  We do not deduce this
+assumption from a two-dimensional nonarchimedean spectrum.
+The degeneracy divisor $D$ below is an archimedean period-map
+divisor; it is not identified with the ramification divisor $R$
+of a nonarchimedean spectral surface.
+
+Under these hypotheses, rigidity is equivalent to isolation of
+a particular point of $\Quot(\Omega_X^1)$, and cohomological
+rigidity is equivalent to that point being isolated and reduced.
+Its formal germ is quadratic.  This is a precise formulation
+of a missing reducedness theorem, not a proof of that theorem
+or of spectral ramification parity.
+
+\section{The normalized pair}
+
+Let $(X,H)$ be a connected polarized smooth projective complex
+surface.  Let $(E,\theta)$ be a stable Higgs bundle with
+\[
+ E=L\oplus V,\qquad \operatorname{rk}L=1,\quad
+ \operatorname{rk}V=2,\qquad \det E\simeq\OO_X,
+ \qquad c_2(E)=0\quad\text{in }H^4(X,\Q),
+\]
+where
+\[
+ \theta:L\longrightarrow V\otimes\Omega_X^1,
+ \qquad \theta|_V=0.
+\]
+This is a system of Hodge bundles of type $(1,2)$.
+Nonabelian Hodge theory gives an irreducible local system
+$\sigma$ with a polarizable complex VHS of this type.
+All representation deformations in this note have fixed
+determinant.
+
+Put
+\[
+ W=V\otimes L^{-1},\qquad \ell=c_1(L).
+\]
+The Higgs field gives the normalized period differential
+\[
+ \phi:T_X\longrightarrow W.
+\]
+We assume throughout that $\phi$ is generically an isomorphism.
+Since both bundles have rank two, $\phi$ is injective and
+\begin{equation}\label{eq:pair}
+ 0\longrightarrow T_X\xrightarrow{\phi}W
+       \longrightarrow Q\longrightarrow0
+\end{equation}
+has a torsion cokernel of homological dimension at most one.
+When nonzero, $Q$ is pure of dimension one.  The determinant
+of $\phi$ defines an effective Cartier divisor
+\[
+ D=\operatorname{div}(\det\phi),\qquad
+ \OO_X(D)\simeq\omega_X\otimes L^{-3}.
+\]
+No reducedness or normal-crossing condition is imposed on $D$.
+
+Dualizing \eqref{eq:pair} gives
+\begin{equation}\label{eq:quotient}
+ 0\longrightarrow F:=W^*\xrightarrow{\phi^*}\Omega_X^1
+      \longrightarrow C:=\Ext^1(Q,\OO_X)\longrightarrow0.
+\end{equation}
+Write $q$ for this point of the Quot scheme with the Hilbert
+polynomial of $C$.  Define
+\begin{equation}\label{eq:T}
+ \mathcal T=\Ext^1(Q,W)=W\otimes C.
+\end{equation}
+If $Q_{\mathrm{old}}$ denotes the cokernel of the unnormalized
+map $T_X\otimes L\to V$, the same sheaf is
+$\Ext^1(Q_{\mathrm{old}},V)$.
+
+\section{The weight-zero deformation complex}
+
+Give $L$ Hodge grade one and $V$ grade zero.
+For the Higgs deformation complex
+\[
+ \End^0(E)\xrightarrow{[\theta,-]}
+ \End^0(E)\otimes\Omega_X^1\xrightarrow{[\theta,-]}
+ \End^0(E)\otimes\omega_X,
+\]
+assign a term of form degree $j$ and endomorphism Hodge
+grade $i$ the total weight $i+j$.
+The differential preserves this weight.
+
+\begin{proposition}\label{prop:zero}
+The weight-zero deformation complex is isomorphic to
+\begin{equation}\label{eq:zero-complex}
+ \bigl[\End(W)\longrightarrow\Hom(T_X,W)\bigr],
+ \qquad a\longmapsto a\phi,
+\end{equation}
+in degrees zero and one.  Its differential is injective and
+its cokernel is $\mathcal T$.  Consequently its first and
+second hypercohomology groups are
+\[
+ H^0(X,\mathcal T),\qquad H^1(X,\mathcal T).
+\]
+\end{proposition}
+
+\begin{proof}
+A trace-free diagonal endomorphism of $L\oplus V$ is
+$(\alpha,A)$ with $\alpha=-\tr A$.  Its action on the Higgs
+field, up to an irrelevant overall sign, is
+\[
+ A\theta-\theta\alpha=(A+(\tr A)I_V)\theta.
+\]
+The map $A\mapsto A+(\tr A)I_V$ is a Lie algebra
+automorphism of $\End(V)$: it is the identity on the
+trace-free part and multiplication by three on the center.
+It gives \eqref{eq:zero-complex} after tensoring by $L^{-1}$.
+
+Generic invertibility of $\phi$ makes precomposition
+injective.  Applying $\Hom(-,W)$ to \eqref{eq:pair} gives
+\[
+ 0\longrightarrow\End(W)\longrightarrow\Hom(T_X,W)
+   \longrightarrow\Ext^1(Q,W)\longrightarrow0,
+\]
+because $Q$ is torsion and $T_X,W$ are locally free.
+Thus the complex is quasi-isomorphic to $\mathcal T[-1]$.
+\end{proof}
+
+\begin{proposition}\label{prop:quot}
+The formal deformation functor of these graded Higgs bundles
+with fixed determinant is identified, on isomorphism classes,
+with the formal germ at $q$ of the open locus of
+$\Quot(\Omega_X^1)$ where the kernel is locally free.
+One fixes the initial cube root $L$ when making this
+identification.  Its tangent and obstruction spaces are
+$H^0(\mathcal T)$ and $H^1(\mathcal T)$.
+\end{proposition}
+
+\begin{proof}
+The normalized data consist of a vector bundle $W$ and a
+generically invertible map $T_X\to W$.  Duality identifies
+them with the quotients \eqref{eq:quotient} having locally
+free kernel.  This also holds for infinitesimal families.
+Fiberwise injectivity of a map between vector bundles gives
+flatness of its cokernel over the deformation base.  Applying
+the same argument to the dual map makes its cokernel flat
+as well.  Dualizing the two-term locally free resolution
+twice recovers the original pair.
+
+To recover the unnormalized data, choose
+\[
+ L^3\simeq\det F=(\det W)^{-1},\qquad V=W\otimes L.
+\]
+The cube map on the Picard scheme is etale in characteristic
+zero, so the chosen initial root lifts uniquely on isomorphism
+classes across each infinitesimal thickening.  The possible
+central $\mu_3$ automorphisms act trivially on the normalized
+pair and do not affect the coarse formal germ.
+Equivalently, the homomorphism on diagonal changes of basis
+is $B\mapsto(\det B)B$, a central isogeny of degree three.
+
+Kernel local freeness and Higgs stability are open conditions.
+The rational Chern classes are locally constant in these
+families, and integrability is automatic because the Higgs
+field vanishes on $V$.  Thus these conditions do not add
+equations in the formal neighborhood of the given point.
+
+The usual Quot deformation theory gives tangent
+$\operatorname{Hom}(F,C)$ and obstruction
+$\operatorname{Ext}^1(F,C)$; see \cite{Stacks}.
+As $F$ is locally free, these are $H^0(W\otimes C)$ and
+$H^1(W\otimes C)$, agreeing with Proposition~\ref{prop:zero}.
+\end{proof}
+
+\begin{remark}
+If $L$ is held fixed separately, the unnormalized pair
+$(V,T_X\otimes L\to V)$ instead gives a Quot chart for
+$(T_X\otimes L)^*$.  This is not the full fixed-determinant
+graded deformation problem, in which $L$ may vary.
+\end{remark}
+
+\section{The other tangent weights}
+
+\begin{proposition}\label{prop:tangent}
+The first cohomology of the adjoint local system has only
+total Hodge weights zero and one.  If $A$ denotes the
+weight-zero part, then
+\[
+ A\simeq H^0(X,\mathcal T),\qquad
+ H^1(X,\ad\sigma)=A\oplus\overline A,
+ \qquad h^1(X,\ad\sigma)=2h^0(X,\mathcal T).
+\]
+The second summand has weight one.  Here conjugation is
+the real structure on the adjoint VHS, not an assertion
+that the rank-three local system itself has a real form.
+\end{proposition}
+
+\begin{proof}
+In total cohomological degree one the possible weights
+are $-1,0,1,2$.  The weight-two complex begins in degree
+one, with the differential
+\[
+ W^*\otimes\Omega_X^1\longrightarrow\End(W)\otimes\omega_X.
+\]
+It is injective.  It suffices to check this where $\phi$
+is an isomorphism, because both sides are vector bundles.
+Choose there a basis in which
+$\theta=e_1\,dx+e_2\,dy$.  For
+\[
+ \eta=e_1^*(a\,dx+b\,dy)+e_2^*(c\,dx+d\,dy),
+\]
+the $V$-diagonal component of $[\theta,\eta]$ has coefficient
+\[
+ \begin{pmatrix}b&d\\-a&-c\end{pmatrix}
+\]
+in front of $dx\wedge dy$.  Its vanishing forces $\eta=0$.
+Hence first hypercohomology in weight two vanishes.
+
+The polarization of the complex VHS supplies a real
+adjoint VHS, with real form given by the Lie algebra of
+the corresponding unitary group; see \cite[\S8.4]{GM}.
+On cohomology of degree $j$, its conjugation exchanges
+total Hodge weights $w$ and $j-w$.  It therefore exchanges
+weights $-1$ and $2$ in degree one, killing weight $-1$,
+and exchanges weights zero and one.  Proposition~\ref{prop:zero}
+identifies the weight-zero summand.
+\end{proof}
+
+\section{Quadraticity and the exact reducedness question}
+
+\begin{theorem}\label{thm:rigidity}
+The completed local ring of the Quot scheme at $q$ is a
+quadratic complete local algebra.  Its tangent space is
+$A=H^0(X,\mathcal T)$ and its quadratic obstruction map is
+\[
+ \kappa_0:\operatorname{Sym}^2 A\longrightarrow H^1(X,\mathcal T),
+ \qquad a^2\longmapsto\tfrac12[a,a].
+\]
+More precisely, its ideal in the completed symmetric algebra
+of $A^*$ is generated by the image of $\kappa_0^*$.
+
+Moreover:
+\begin{enumerate}
+\item $\sigma$ is rigid in the fixed-determinant rank-three
+character space if and only if $q$ is isolated in the Quot scheme;
+\item $H^1(X,\ad\sigma)=0$ if and only if $q$ is an isolated
+reduced point of the Quot scheme.
+\end{enumerate}
+Thus a rigid but non-cohomologically-rigid local system in
+this class is exactly an isolated nonreduced Quot point
+with the indicated stable Higgs and Chern-class properties.
+\end{theorem}
+
+\begin{proof}
+We spell out the graded formality required here; ungraded
+quadraticity alone would not identify the fixed-type problem.
+Take the smooth Dolbeault resolution of the Higgs deformation
+complex.  Its differential is
+$D''=\bar\partial+[\theta,-]$ and preserves total Hodge weight.
+The companion operator $D'=\partial+[\theta^*,-]$ raises
+that weight by one.  The principle of two types gives
+quasi-isomorphisms of differential graded Lie algebras
+\[
+ (\mathcal A,D'')\longleftarrow(\ker D',D'')
+       \longrightarrow(H_{D'}(\mathcal A),0).
+\]
+Both maps preserve the total Hodge grading.  Taking their
+weight-zero parts therefore remains a pair of quasi-isomorphisms.
+This is the Hodge-graded form of Goldman--Millson formality;
+the grading compatibility is recorded explicitly in
+\cite[proof of Theorem 3.24]{ES}.  The harmonic-bundle
+principle of two types and its Lie-algebra compatibility
+are explained in \cite[\S\S7--8]{GM}.
+
+The weight-zero complex has no degree-zero cohomology by
+Proposition~\ref{prop:zero}.  Its formal deformation functor
+is consequently the Maurer--Cartan cone of its cohomology
+Lie algebra, with no infinitesimal automorphism quotient.
+Proposition~\ref{prop:quot} identifies that functor with the
+formal Quot germ.  This proves its stated quadratic presentation.
+
+The full adjoint deformation problem is also formal.
+By Proposition~\ref{prop:tangent}, write a tangent vector
+as $a+b$, with $a$ of weight zero and $b$ of weight one.
+Its quadratic equation splits by weight into
+\[
+ [a,a]=0,\qquad [a,b]=0,\qquad [b,b]=0.
+\]
+If a nonzero solution has $a\ne0$, it gives a nonzero
+solution in the weight-zero cone.  If $a=0$, conjugation
+sends $b\ne0$ to a nonzero weight-zero vector with square
+zero.  Conversely, every solution in the weight-zero
+cone is a solution in the full cone.
+Thus one cone has only the origin as its underlying
+reduced germ if and only if the other does.
+A homogeneous complex cone has a positive-dimensional
+germ at its vertex precisely when it has a nonzero point:
+the latter supplies the line through that point.
+This proves the equivalence of isolation and rigidity.
+
+Finally, Proposition~\ref{prop:tangent} says that adjoint
+cohomology vanishes exactly when the Quot tangent space
+vanishes.  For a finite-type scheme over $\C$, a point
+has zero tangent space exactly when its local ring is
+$\C$, by Nakayama's lemma.  This is equivalent to being
+isolated and reduced.
+\end{proof}
+
+\section{The numerical dimension test and its limit}
+
+\begin{proposition}\label{prop:RR}
+One has
+\[
+ \chi(X,\mathcal T)=2\bigl(3\ell^2-c_2(X)\bigr).
+\]
+In particular, if $q$ is isolated, then $3\ell^2\le c_2(X)$.
+If $3\ell^2>c_2(X)$, there is an actual positive-dimensional
+family of stable graded Higgs bundles through the given point,
+and $\sigma$ is not rigid.
+\end{proposition}
+
+\begin{proof}
+The vanishing Chern classes of $E$ give
+\[
+ c_1(V)=-\ell,\quad c_2(V)=\ell^2,
+ \qquad c_1(W)=-3\ell,\quad c_2(W)=3\ell^2.
+\]
+From \eqref{eq:zero-complex},
+$[\mathcal T]=[W\otimes\Omega_X^1]-[\End(W)]$ in $K$-theory.
+Writing $K=c_1(\omega_X)$ and $c=c_2(X)$, this gives
+\[
+ \operatorname{ch}_0(\mathcal T)=0,\qquad
+ \operatorname{ch}_1(\mathcal T)=2K-6\ell,
+\]
+\[
+ \operatorname{ch}_2(\mathcal T)
+   =K^2-2c+6\ell^2-3K\ell.
+\]
+Riemann--Roch gives the formula after subtracting
+$\frac12K\operatorname{ch}_1(\mathcal T)$.
+
+Since $\mathcal T$ is supported in dimension at most one,
+$\chi(\mathcal T)=h^0(\mathcal T)-h^1(\mathcal T)$.
+The quadratic presentation in Theorem~\ref{thm:rigidity}
+uses $h^0(\mathcal T)$ variables and at most
+$h^1(\mathcal T)$ equations.  The local dimension is
+therefore at least $\chi(\mathcal T)$ by the height theorem.
+This proves both claims.
+\end{proof}
+
+If $D$ is empty, then $\phi$ is an isomorphism and
+$\mathcal T=0$, so $\sigma$ is cohomologically rigid.
+More generally, $H^1(\mathcal T)=0$ makes the Quot point
+unobstructed; if it is also isolated, then $H^0(\mathcal T)=0$.
+Neither vanishing has been established for general $D$.
+The inequality $3\ell^2\le c_2(X)$ at an isolated point
+is compatible with $h^0(\mathcal T)>0$ and
+$h^1(\mathcal T)\ge h^0(\mathcal T)$.
+
+Stability and rational Chern vanishing have already been
+incorporated in the Quot chart.  Its stable closed points
+give polarized type-$(1,2)$ VHSs and hence equivariant
+holomorphic maps to the negatively curved complex ball.
+This analytic fact does not add a condition cutting out
+the reduction of the Quot germ.  A proof that every isolated
+Quot point in this particular chart is reduced would, by
+Theorem~\ref{thm:rigidity}, prove precisely the missing
+rigid-implies-cohomologically-rigid assertion for this class.
+No such proof or counterexample is supplied here.
+
+For a complex realization of an unbounded, Zariski-dense
+$\mathrm{SL}_3(K)$ representation, the integrality argument
+of \cite{Adjoint} gives $H^1(X,\ad\sigma)\ne0$.
+If that realization satisfies the type-$(1,2)$ and generic
+complex period-rank-two hypotheses of this note, then
+$H^0(\mathcal T)\ne0$ and $D$ is nonempty.
+If it were also rigid, its Quot point would be isolated
+and nonreduced.  This conclusion does not compare $D$
+with the nonarchimedean spectral ramification $R$, and
+does not prove that $[R]$ is divisible by two modulo torsion.
+
+\begin{thebibliography}{9}
+\bibitem{GM}
+W.~M.~Goldman and J.~J.~Millson,
+\emph{The deformation theory of representations of fundamental groups
+of compact Kahler manifolds},
+Publ.\ Math.\ IHES \textbf{67} (1988), 43--96.
+\href{https://www.math.umd.edu/~wmg/PMIHES_1988__67__43_0.pdf}
+{Author-hosted primary PDF}.
+\bibitem{ES}
+P.~Eyssidieux and C.~Simpson,
+\emph{Variations of mixed Hodge structure attached to the deformation
+theory of a complex variation of Hodge structures}.
+\href{https://arxiv.org/abs/0902.2626}{arXiv:0902.2626},
+especially Theorem 3.24 and its proof.
+\bibitem{Stacks}
+The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0CZU}{Tag 0CZU}
+and \href{https://stacks.math.columbia.edu/tag/0CZV}{Tag 0CZV},
+obstructions and deformations of quotients.
+\bibitem{Adjoint}
+\emph{Nonrigidity inside the actual adjoint monodromy group}.
+Companion note \path{adjoint_monodromy_nonrigidity.tex}.
+\end{thebibliography}
+\end{document}

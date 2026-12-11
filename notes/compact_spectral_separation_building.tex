@@ -1,0 +1,492 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{Separating building sheets along a compact projective test}
+\date{}
+\begin{document}\maketitle
+
+Let $K/\mathbb Q_p$ be finite, and let $F\xrightarrow j Y\xrightarrow a X$
+be morphisms between smooth connected projective complex varieties.
+Write $J=(aj)_*\pi_1F\subset\pi_1X$. If $b$ is a Hitchin datum on $X$,
+we use its covectors after pullback to $\Omega^1_Y$.
+
+\begin{theorem}\label{main}
+Suppose $J$ has finite index. On a neighbourhood of $j(F)$ suppose
+the sheets of $a^*b$ have an ordered partition into two nonempty
+groups of constant multiplicities, with covectors in different groups
+distinct at every point. For any full Berkovich $\SL_r$ character of
+spectrum $b$, restriction to $J$ is not absolutely irreducible.
+Sheets in one group may collide, and the restrictions of sheets from
+different groups to $\Omega^1_F$ may coincide.
+\end{theorem}
+
+An ordered partition here means a continuously varying partition of
+the finite unordered multiset, preserved under continuation, or
+equivalently a local factorization into two distinguished relatively
+prime cotangent multiset factors. Only the neighbourhood of the test
+enters this condition.
+
+\section{Symmetric shifts of norm blocks}
+
+Use multiplicative norms, so a norm orthogonal for a decomposition
+$V=\bigoplus_i V_i$ evaluates $\sum v_i$ as $\max_i N(v_i)$. Write
+$N_x$ for a local branch of a pluriharmonic norm map to the building
+of a finite local field. Use the determinant-normalized representative
+of a reduced norm.
+
+\begin{lemma}\label{shift}
+Under the partition hypothesis there is a uniformly small
+$\varepsilon>0$ along $j(F)$ and two equivariant pluriharmonic
+maps on its test domain, obtained from the norm map by opposite
+local shifts of the two groups. The original restricted map is
+their pointwise midpoint and the endpoints are everywhere distinct.
+\end{lemma}
+\begin{proof}
+At any source point $p$ of the neighbourhood, the local derivative
+splitting of Gromov--Schoen \cite[Lemma 6.2, Theorems 6.3(ii), 2.4
+and p.~229]{GS} supplies local fixed vector-space blocks, one for
+each distinct first-order sheet covector (one can initially keep
+separate jump phases). For precision, in the tangent cone the
+derivative is Euclidean, and the whole nearby image is in the local
+parallel set of its flat. The transverse factor has Lipschitz
+constant tending to zero on shrinking balls. At a zero derivative
+this holds for the whole map. At a lattice vertex choose opposite
+generic directions in the derivative flat; their opposite partial
+flags split the residue space into their simultaneous weight spaces.
+Every tangent apartment containing the flat respects these blocks.
+Lifting a basis of each block to the original lattice splits the
+nearby norms: in a ball of radius less than half a valuation step
+the next lattice layer cannot affect the leading weighted filtration.
+At an arbitrary point apply the same argument in each quotient of
+its periodic lattice chain and stay within half the least positive
+cyclic phase gap. Taking all phases at once and grouping equal
+weights gives the required orthogonal decomposition of the full
+vector space for all nearby $N_x$. This local calculation, including
+the residual Lipschitz estimate, is also detailed in
+\cite[the local building splitting]{Blocks}.
+
+Thus in a trivialization the norm on each block $V_i$ has, along a
+smooth path with initial tangent $v$ through $p$, the expansion
+\[
+    \log N_{p+tv}(w)-\log N_p(w)=t\,d_i(v)+o(|t|),
+             \qquad 0\ne w\in V_i,                                  \tag{1}
+\]
+uniformly in $w$. The flat component gives $d_i$ and the
+transverse estimate gives the uniform error in norm distance.
+The $d_i$ are the real parts of the ambient holomorphic sheets
+at $p$, with the fixed spectral normalization: compare on the
+dense apartment-regular locus and let $x\to p$, where the
+residual derivatives tend to zero. The real parts distinguish
+distinct complex cotangent covectors as real linear functionals.
+Shrinking the chart groups these blocks according to the given
+partition. Different phases with the same $d_i$ can be joined.
+
+Let the cluster ranks be $r_1,r_2$. Choose distinct constants
+$c_1,c_2$ with $r_1c_1+r_2c_2=0$. In each fixed orthogonal
+two-block chart multiply the norm on block $k$ by $e^{s c_k}$.
+These maps are pluriharmonic locally: the block-preserving norms
+form the closed convex product of the corresponding extended
+buildings with trace condition, and these shifts are translations
+in its central Euclidean direction. Projection into a convex
+target preserves the local minimizing comparison. In particular
+the restriction to a holomorphic test remains harmonic.
+
+We check that the shifted norms agree on overlaps for all sufficiently
+small $|s|$, although the fixed block subspaces themselves need
+not agree. At a point $p$ of overlap let the two splittings be
+$\bigoplus_i V_i$ and $\bigoplus_j W_j$. Refine each coarse cluster
+at $p$ into its first-order blocks: the two projections to the
+extended block buildings are locally pluriharmonic, so the same
+local splitting applies within each block. Refinement does not
+change a shift constant on that cluster. The component
+$T_{ij}:W_j\to V_i$ of the identity is a contraction for $N_x$
+at every nearby $x$. If it is nonzero, (1) on its domain and
+range yields the operator-norm formula
+\[
+ \log\|T_{ij}\|_{N_{p+tv}}=\log\|T_{ij}\|_{N_p}
+                          +t(d_i-d_j)(v)+o(|t|).
+\]
+When $i,j$ belong to different clusters, $d_i\ne d_j$. Applying
+contractivity for both signs of $t$ gives $\|T_{ij}\|_{N_p}<1$.
+The reverse change of splitting has the same strict gaps.
+By continuity these persist uniformly near $p$. Once the two
+norms are shifted, the off-cluster component norms are multiplied
+by $e^{s(c_i-c_j)}$, while within-cluster component norms retain
+their original bounds. For sufficiently small $|s|$ every component
+in both directions remains a contraction. By the ultrametric
+triangle inequality this says precisely that the two shifted
+norms agree on the full vector space.
+
+Choose finitely many charts with relatively compact shrinkings
+covering the compact test, and apply the preceding overlap
+argument on the compact intersections of their closures.
+Flat bundle transition matrices are included in the identity
+comparison by using the same local frame. A common
+$0<\varepsilon$ therefore glues the shifts $s=\pm\varepsilon$
+on the test; the local construction has the prescribed
+equivariance. In every product chart the two translations are
+opposite along a nonzero vector and the original norm is their
+midpoint.
+\end{proof}
+
+\section{An extremal harmonic map on the test}
+
+\begin{lemma}\label{extend}
+Pass to the finite \'etale cover $X_J\to X$ and lift the test
+$aj:F\to X_J$. For a representation of $J$ in a local-field
+special linear group, every equivariant harmonic map on $F$ is
+the restriction of an ambient equivariant harmonic map on $X_J$,
+provided at least one such ambient map exists.
+\end{lemma}
+\begin{proof}
+Choose a pluriharmonic ambient map $u_0$ and let $w_0$ be its
+restriction. For any other equivariant harmonic map $w$ on $F$,
+the segment comparison of Daskalopoulos--Mese
+\cite[\S3.3, (3.16)--(3.17)]{DM} gives an equivariant isometry
+from the closed convex hull $C_0$ of $w_0(\widetilde F)$ to
+the closed convex hull of $w(\widetilde F)$, carrying $w_0$ to $w$.
+Indeed the segments joining corresponding values are parallel;
+flat quadrilateral interpolation extends them through successive
+geodesic hulls of the image, preserving all distances, and then
+by continuity through their closures. This part of their argument
+precedes the additional hypothesis that the hull be the entire
+building. Equivariance under $\pi_1 F$ is equivariance under its
+full image $J$. Project $u_0$ to $C_0$ and compose with this
+isometry. The resulting ambient map is equivariant and has energy
+at most the original minimum, so is a minimizer. On a smooth
+projective source it is pluriharmonic by the compact
+pluriharmonicity theorem; its restriction is $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First take a classical character, enlarging its finite field of
+definition as needed, and suppose its $J$-action absolutely
+irreducible. The equivariant harmonic maps on $F$ have common
+minimal energy and hence uniformly bounded Lipschitz constants
+on compact charts. Their possible values at a fixed $\widetilde x_0$
+lie in a compact subset of the locally finite reduced building.
+Indeed each member of a finite list of $J$-words moves that value
+a uniformly bounded distance by following fixed loops in $F$.
+Choose word matrices spanning the full matrix algebra by Burnside.
+They have uniformly bounded operator norms in the harmonic norm,
+as the determinant is one. Express the matrix units in that basis
+to compare the harmonic norm to the standard one up to scalar and
+bounded distortion. Properness of the building gives the compact
+bound. Arzel\`a--Ascoli, equivariance and lower semicontinuity of
+energy show that the evaluation set is compact. Choose a harmonic
+map $w$ maximizing the squared distance of its value at
+$\widetilde x_0$ to a fixed point.
+
+By Lemma~\ref{extend}, $w$ is the restriction of an ambient
+pluriharmonic map. Pull to the appropriate component of the
+finite \'etale base change of $Y$ along $X_J\to X$, containing
+the lifted $F$. Spectral uniqueness gives the original ambient
+coefficients independently of this choice of harmonic map.
+Lemma~\ref{shift} now gives two distinct harmonic maps on $F$
+with midpoint $w$. Strict midpoint convexity of squared distance
+in a CAT(0) space contradicts the chosen maximum.
+
+For a Berkovich character, absolute irreducibility on $J$ is an
+algebraic open condition on the character (in characteristic zero
+one can test a nonzero trace-pairing determinant of word matrices).
+If it held, approximate by classical characters in that open.
+On a relatively compact neighbourhood of the compact test, the
+two original groups of cotangent covectors have a uniform positive
+separation in a Hermitian norm, after shrinking the neighbourhood.
+Coefficient convergence implies uniform convergence of the unordered
+root multisets there. This follows either from continuity of the
+inverse of the finite multiset coefficient map onto its image,
+or from root bounds and compactness. Assign nearby roots to
+the corresponding original groups. Local multiplicities are
+unchanged and this assignment is continuous and globally ordered
+there. The classical contradiction applies to every sufficiently
+close approximant.
+\end{proof}
+
+\section{Tests with normal fibre image}
+
+\begin{theorem}\label{normal}
+In Theorem~\ref{main}, it suffices that $J=(aj)_*\pi_1 F$ be
+normal in a finite-index subgroup of $a_*\pi_1Y$ containing $J$.
+In particular the theorem applies to the image of a smooth
+connected general fibre of a proper morphism from $Y$. The
+restriction to $J$ of any Berkovich character with the indicated
+ambient separation is not absolutely irreducible.
+\end{theorem}
+
+\begin{proof}
+Work first over a finite local field, suppose $J$ acts absolutely
+irreducibly and let $\Delta$ be its reduced building. Pass to the
+finite \'etale cover of $Y$ corresponding to the inverse image of
+the normalizing subgroup; $F$ lifts since its image is $J$. We
+can now write $J\triangleleft H$ where $H$ is the monodromy source
+image of this cover. Its action is irreducible since that of $J$ is.
+An equivariant pluriharmonic map for the original character pulls
+back to this cover.
+
+There is no $J$-fixed point at infinity of $\Delta$, since that
+would give a nontrivial invariant flag. Moreover a finite list of
+elements of $J$ has proper simultaneous displacement sublevels,
+by the matrix-unit bound in the proof of Theorem~\ref{main}.
+Monod's minimal-set splitting \cite[Proposition~38 and
+Remarks~36, 39]{Monod} therefore applies. The union of the minimal
+nonempty closed convex $J$-invariant sets is a closed convex
+product $C\times T\subset\Delta$, whose slices
+$C_t=C\times\{t\}$ are precisely those sets. The factor
+identifications are the canonical closest-point projections between
+slices. Thus every element of $H$ permutes the slices by normality
+and preserves the product structure: it commutes with the canonical
+projections after sending each slice to its image. The group $J$
+acts trivially on $T$. This factor is bounded, since at $(c,t)$ the
+displacement of any fixed $J$-element is independent of $t$ and
+the simultaneous displacement sublevels just proved are bounded.
+It is complete and has a circumcenter $o$ fixed by $H$.
+
+In fact each $H$-orbit in $T$ is finite. Write $\delta(x,y)$ for
+the vector distance in the model closed Weyl chamber of $\Delta$.
+For $t,t'\in T$ the vector
+$\delta((c,t),(c,t'))$ is independent of $c$. To see this, move
+$c$ along a constant-speed geodesic segment. The two corresponding
+segments in $\Delta$ are compact. Subdivide their common parameter
+interval into finitely many pieces on which each segment stays in
+one fixed simplex; the building is locally finite and its simplices
+are convex. For each pair of simplices take an apartment containing
+both. There the difference of the two moving positions is affine
+in the parameter and has constant Euclidean norm by the product
+metric, so it is constant. Its Weyl-chamber representative agrees
+at the endpoints of the successive subintervals by continuity of
+vector distance. Now for fixed $c$ every $(c,ht)$ has the same
+vector distance from $(c,o)$, using the independence just proved
+and type preservation. In a locally finite affine building the set
+of points at a prescribed vector distance from a given point is
+finite: its compact ball meets finitely many simplices, and any
+one simplex is contained in an apartment with the basepoint. The
+vector distance permits at most one point per Weyl group element
+in this apartment. This proves the finite-orbit assertion.
+
+As before choose a $J$-equivariant harmonic map $w$ on $F$
+maximizing the squared basepoint distance among such maps. Its
+closed convex image hull is $J$-minimal. Indeed, project $w$
+to any $J$-minimal closed convex set. The projection is still a
+minimizer and its image hull is that entire set by minimality.
+The Daskalopoulos--Mese equivariant hull isometry in
+Lemma~\ref{extend} identifies it with the original hull of $w$.
+Thus that hull is one of the slices $C_t$. Its stabilizer
+$H'\subset H$ has finite index by the preceding argument and
+contains $J$. On the corresponding further finite \'etale cover
+of the ambient variety the same $F$ lifts with its original
+monodromy image $J$.
+
+Project the ambient harmonic map equivariantly to $C_t$ on this
+cover. It remains minimizing and pluriharmonic. Its restriction
+to $F$ must equal $w$. Indeed any other $J$-equivariant harmonic
+map into $C_t$ has image hull $C_t$ by minimality. The parallel
+segment comparison and hull extension in Lemma~\ref{extend}
+then give a $J$-equivariant surjective isometry of $C_t$ sending
+$w$ to this map. Its displacement is constant (also by convexity
+and $J$-minimality). A nontrivial constant-displacement isometry
+of a complete CAT(0) space translates along an axis, and a group
+commuting with it fixes the forward endpoint: the images of the
+orbit of an axis point remain a uniformly bounded distance from
+that orbit. This would give a $J$-fixed point at infinity of
+$\Delta$. The isometry is therefore the identity. This is the
+minimal-target uniqueness argument of \cite[\S3.3]{DM}.
+Lemma~\ref{shift} on the ambient lifts now contradicts extremality
+as before. For a Berkovich character use openness of irreducibility
+on $J$ and uniform persistence of the two clusters on the compact
+test, exactly as in the proof of Theorem~\ref{main}. The intermediate
+covers depending on a classical approximant are internal to its
+contradiction and are not needed in the approximation.
+\end{proof}
+
+\paragraph{Applying the test to individual constituents.}
+The proof works for a general-linear representation after fixing the
+additive constant of the harmonic determinant coordinate at the
+chosen basepoint. Equivalently use its reduced norm map, subtracting
+the common scalar mean from every covector. The criterion is unchanged
+by this translation and the two deformations have zero determinant
+coordinate. The Burnside estimate bounds the reduced norm: a bound on
+word displacement bounds the spread of its singular log-values, and
+their sum is the fixed log-modulus of that word's determinant.
+
+Pass to a finite-index normal subgroup with connected algebraic
+monodromy and take each simple module of the restricted representation.
+On a common cover where the original sheets have global labels,
+the roots of each simple constituent come from this finite list
+with locally constant generic multiplicities. This uses direct-sum
+compatibility, also at a valued point by continuity on the joint
+framed space of block representations and density of its classical
+points. Each test lifts after a finite cover of its domain, retaining
+finite-index image in the new group, so its image is Zariski dense
+in the same connected monodromy. If two labels of a simple module
+belonged to different parts, Theorem~\ref{main} applied to the
+module on the corresponding finite \'etale cover of $X$ would
+contradict absolute irreducibility there on the finite-index test.
+Thus each simple module uses just one part of every tested partition.
+In particular, if the common refinement of the partitions is into
+singletons, all the simple modules have scalar spectrum. These
+spectra split on a finite \'etale cover and are realized complexly
+by the scalar character and induction construction in the
+\href{rank_one_locus_fixed_scale_hitchin_images.tex}{rank-one note,
+the alternative with no pencil}. This conclusion applies to
+arbitrary multiplicities and generic spectral rank.
+
+\paragraph{The ternary consequence.}
+For a full-rank ternary datum with a global singleton and a
+quadratic pair, a finite-index compact test separating the singleton
+from the pair gives an actual rank-one summand in a realizing
+representation. Indeed the simple constituents on the connected
+monodromy cover carrying the singleton have no other sheet and
+their total rank is one by its multiplicity. Their orbit under the
+full group still carries only this globally invariant sheet, so
+the line is globally invariant. An honest
+rank-two block plus an inverse-determinant line realizes the datum
+in both fields by the marked rank-two comparison. In particular
+the finite list of exceptional crossing ratios from \cite{Ternary}
+applies to a building input as well as a complex input.
+
+There is also a ternary application when the test has only normal
+image. Suppose the three globally labelled roots on a smooth
+splitting variety $Y$ generically span a two-dimensional space
+and $\pi_1Y$ maps to a finite-index subgroup of $\pi_1X$.
+Let $F$ be a smooth connected general fibre of a pencil on $Y$.
+Assume two root differences are nowhere zero as ambient covectors
+along $F$ and at least one sheet restricts nontrivially to $F$.
+Then a realizing character cannot have Zariski-dense projective
+image in $\mathrm{PGL}_3$. Indeed the two differences give the
+partition with their common label singled out. For a building
+character Theorem~\ref{normal} excludes absolute irreducibility
+on the normal fibre subgroup, hence excludes projective density
+there. For a complex character the holomorphic spectral projector
+on the compact test splits the restricted harmonic system (the
+degree and Chern--Weil argument of \cite{Ternary}). In either
+case the projective closure of the fibre subgroup, normal in the
+connected simple group $\mathrm{PGL}_3$ under the density
+assumption, would therefore have to be trivial. Scalar monodromy
+on $F$ contradicts its nonzero trace-free spectrum. For a
+Berkovich input this last implication also follows by classical
+approximation on the algebraic locus with scalar fibre monodromy.
+The ternary subgroup classification and rank-two transfer in
+\cite{Ternary} thus give fixed-scale comparison for this datum.
+
+For example, on a splitting surface suppose one difference is
+the pullback of a nonzero differential from the base of a pencil
+with connected fibres. Over a general regular value this
+difference is nowhere zero as an ambient covector. If the zero
+divisors of either other difference are all vertical, its isolated
+zeros and vertical components miss a general fibre as well.
+Generic span two forces some sheet to be nonzero on a general
+fibre, so the preceding comparison applies.
+
+\paragraph{Prime-rank exclusion.}
+More generally, in either theory let a separated compact test as in
+Theorem~\ref{normal} have nonzero restricted trace-free spectrum
+and let $a_*\pi_1Y$ have finite index in $\pi_1X$. Then no
+realizing representation can have connected algebraic monodromy
+which acts irreducibly and is projectively simple. Indeed take the
+finite \'etale covers of $Y$ and $F$ corresponding to the connected
+monodromy subgroup and the normalizing finite-index subgroup.
+The restricted sheets retain their separation and nonzero
+spectrum. The projective closure of the new normal test subgroup
+is normal in the connected projective group. Density would imply
+absolute irreducibility on the test, whereas triviality would
+force zero trace-free spectrum, giving contradictions as above.
+
+Consequently, at any prime rank $\ell$, such a datum either splits
+on a finite \'etale cover into global one-forms or all its
+realizations are reducible. To see this, for an irreducible
+representation let $G$ be its reductive Zariski closure. The
+$G^\circ$-isotypic summands have equal ranks and form one orbit
+under $G$. If there are several, primeness forces $\ell$ lines.
+If there is only one isotype and it occurs with multiplicity
+greater than one, primeness forces $G^\circ$ to act by scalars.
+In both cases the spectrum splits on the connected monodromy
+cover; for a Berkovich point use classical approximation on the
+framed locus diagonal on that fixed cover, and closedness of the
+set of split data there. In the remaining case $G^\circ$ acts
+irreducibly. Its derived-group representation is a tensor product
+over its simple factors up to a central isogeny. Primeness allows
+just one nontrivial factor, so its connected projective image is
+simple, as already excluded. In particular a generically
+irreducible spectral polynomial which does not split on a finite
+\'etale cover and satisfies this test is in neither image.
+
+In arbitrary rank the same exclusion holds if the spectrum remains
+generically irreducible on every finite \'etale cover of $X$, its
+generic sheets are distinct, and there is no relation
+$\lambda_i+\lambda_j=\lambda_k+\lambda_l$ among four distinct
+generic sheets. Indeed the connected monodromy representation
+must act irreducibly, since an invariant direct-sum decomposition
+on its cover would factor the spectral polynomial there. If two
+nontrivial simple factors acted, choose two different indices in
+each tensor factor and fix the other indices. The four tensor
+weights form a rectangle whose opposite sums agree. The four
+corresponding cotangent sheets are distinct by simplicity of the
+spectrum. The sheet addition rule for projective tensor products
+uses centered factor sheets with the same scalar added to every
+sum; see the tensor formula in the
+\href{solvable_fibre_pencils_fixed_scale_hitchin_images.tex}{solvable-fibre
+note}. For an analytic character this rule can also be used as a
+closed condition: on the connected monodromy cover the representation
+takes values, after conjugation, in the standard projective tensor
+product subgroup lifted to $\mathrm{SL}_r$. Approximate on its
+framed representation scheme over a finite local field. The
+existence of the rectangle relation is closed on multiset
+coefficient data, as is seen by taking the finite image of the
+corresponding union of ordered-sheet loci. This excludes the
+second simple factor, and the case of simple projective monodromy
+has already been excluded by the normal test.
+
+\paragraph{When the entire independence divisor is negative definite.}
+Suppose $Y$ is a smooth projective splitting surface with independent
+holomorphic forms $\alpha,\eta$, and the intersection matrix of the
+support of $D=\operatorname{div}(\alpha\wedge\eta)$ is negative
+definite, also allowing $D=0$. Then $Y$ is birational to an abelian
+surface. Indeed $D$ is canonical and is its entire negative part in
+the Zariski decomposition, with positive part zero. More explicitly,
+if $mD\sim\sum e_iD_i+R$ is effective, with $R$ sharing no component
+with $D=\sum d_iD_i$, then
+\[
+      (D_i\cdot D_j)(m d_j-e_j)_j=(R\cdot D_i)_i\ge0 .
+\]
+A negative-definite intersection matrix with nonnegative off-diagonal
+entries has componentwise nonpositive inverse. This follows, for
+example, by writing its negative as $a I-B$ for a nonnegative symmetric
+$B$ with spectral radius less than $a$, and using the geometric
+series. Thus $e_i\ge md_i$ for all $i$, and the effective residual
+divisor is linearly trivial, hence zero. Therefore $\kappa(Y)=0$.
+The classification of smooth projective surfaces now gives an abelian
+minimal model, since the independent forms imply Albanese dimension
+two. In particular, if $Y\to X$ is generically finite and dominant,
+its finite-index image on fundamental groups makes $\pi_1X$ virtually
+abelian. All actual spectra split on finite \'etale covers, and the
+two fixed-scale images agree in all ranks for $K/\mathbb Q_p$ finite
+by \href{curve_products_fixed_scale_hitchin_images.tex}
+{the virtually solvable group comparison}.
+
+\begin{thebibliography}{9}
+\bibitem{GS} M. Gromov and R. Schoen,
+\href{https://www.numdam.org/item/PMIHES_1992__76__165_0/}{Harmonic
+maps into singular spaces and $p$-adic superrigidity for lattices
+in groups of rank one}, Publ. Math. IHES 76 (1992).
+\bibitem{DM} G. Daskalopoulos and C. Mese,
+\href{https://arxiv.org/html/2111.11422}{Uniqueness of equivariant
+harmonic maps to symmetric spaces and buildings}.
+\bibitem{Monod} N. Monod,
+\href{https://arxiv.org/abs/math/0504241}{Superrigidity for irreducible
+lattices and geometric splitting}, J. Amer. Math. Soc. 19 (2006).
+\bibitem{Blocks} \href{harmonic_lattice_microsupport.tex}
+{The local building splitting at the sheaf level}, accompanying note.
+\bibitem{Ternary} \href{ternary_linear_quadratic_orbicurve_parity.md}
+{A linear sheet and a quadratic pair in rank three}, accompanying note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,160 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\tr}{tr}
+\title{A uniform derived level for linear trace tests}
+\date{}
+\begin{document}
+\maketitle
+
+Let $\Gamma$ be a finitely generated group, $N\triangleleft\Gamma$
+any normal subgroup and $r\ge1$. Write $N^{(0)}=N$ and
+$N^{(i+1)}=[N^{(i)},N^{(i)}]$. Fix a Jordan bound $J_r$ for finite
+subgroups of $\GL_r$ in characteristic zero \cite{Jordan}, and put
+\[
+                   d_r=\lceil\log_2 J_r\rceil+2 .
+\]
+For an algebraic group we take the Zariski closure at each
+derived step. Boundedness over a local field is with respect to its
+nonarchimedean norm.
+
+\begin{theorem}\label{main}
+For a semisimple representation $\rho:\Gamma\to\GL_r(F)$ over
+a finite extension of $\mathbb Q_l$, boundedness of the traces
+on $N^{(j)}$ for at least one $j\ge0$ is equivalent to boundedness
+on $N^{(d_r)}$. In this case every eigenvalue of $\rho(g)$ is a unit
+for $g\in N^{(d_r)}$.
+
+The following three conditions are equivalent for determinant-one
+representations in rank $r$.
+\begin{enumerate}
+\item For one prime $l$, every semisimple representation over a
+finite extension of $\mathbb Q_l$ has bounded traces on some
+$N^{(j)}$, where $j$ may depend on the representation.
+\item The complex characters give finitely many restriction
+characters on $N^{(d_r)}$.
+\item For all but finitely many rational primes $l$, every
+semisimple representation over a finite extension of $\mathbb Q_l$
+has integral traces on $N^{(d_r)}$.
+\end{enumerate}
+They are also equivalent to finite complex restriction characters
+on $N^{(j)}$ for some $j$. The same equivalences hold for $\GL_r$.
+\end{theorem}
+
+\begin{lemma}\label{algebraic}
+For every possibly disconnected reductive $G\subset\GL_r$
+over an algebraically closed field $k$ of characteristic zero,
+$G^{(d_r)}$ is algebraically perfect.
+\end{lemma}
+\begin{proof}
+The component group $F=G/G^\circ$ is a quotient of a finite
+subgroup of $\GL_r(k)$. Indeed take a maximal torus $T$ of $G^\circ$.
+Conjugacy of maximal tori gives a surjection
+$Q=N_G(T)/T\to F$, with finite kernel the Weyl group.
+The extension of $Q$ by $T(k)$ defined by $N_G(T)(k)$
+has class in $H^2(Q,T(k))$. Restriction and corestriction
+show this cohomology is killed by $m=|Q|$. As multiplication
+by $m$ on $T(k)$ is surjective, the cohomology exact sequence gives
+a representative cocycle with values in the finite group $T[m]$.
+Choose coset representatives realizing that cocycle. Their union
+of $T[m]$-cosets is a finite subgroup surjecting onto $Q$, as desired.
+Jordan's theorem therefore gives a normal abelian subgroup
+$A\triangleleft F$ with $[F:A]\le J_r$.
+
+Set $S=[G^\circ,G^\circ]$, a connected perfect semisimple group.
+It is contained in every $G^{(i)}$. The quotient $\bar G=G/S$ has
+torus identity component, so the inverse image $B$ of $A$ in
+$\bar G$ is solvable of derived length at most two. The finite
+quotient $\bar G/B=F/A$ has order at most $J_r$. Its derived series
+has reached a perfect group after $t=\lceil\log_2J_r\rceil$ steps,
+since each proper step at least halves its order.
+
+Write $E=\bar G^{(t)}$ and $B'=E\cap B$. Every derived subgroup
+of $E$ has the same image in $E/B'$, which is perfect. Hence
+$E=E^{(3)}B'$. The quotient $E/E^{(3)}$ is an image of the
+solvable group $B'$ and has derived length at most two. Thus
+$E^{(2)}=E^{(3)}$. Since $S$ is contained in every derived subgroup
+upstairs, the equality lifts to $G^{(t+2)}=G^{(t+3)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Work over an algebraic closure of $F$ to form algebraic groups.
+The closure of $\rho(\Gamma)$ is reductive by semisimplicity.
+The closure $G$ of $\rho(N)$ is normal there and is reductive:
+its connected unipotent radical is characteristic, hence normal
+in the ambient reductive group. The same applies at each derived
+step. The commutator morphism on a product of Zariski-dense subsets
+gives
+\[
+                \overline{\rho(N^{(j)})}^{\,\mathrm{Zar}}
+                          =G^{(j)} .
+\]
+By Lemma \ref{algebraic}, these groups all equal one perfect
+reductive group $D$ for $j\ge d_r$.
+
+For a semisimple group of matrices, uniformly bounded traces imply
+bounded matrices. Over a finite splitting extension its matrix
+algebra is semisimple, and its trace pairing in the given faithful
+module is nondegenerate: the usual matrix trace forms on the
+simple factors have nonzero multiplicities in characteristic zero.
+Choose a basis $B_i$ of that algebra from the group. The numbers
+$\tr(gB_i)$ control all coordinates of $g$, including when $g$
+is an inverse.
+
+Suppose the traces are bounded on $N^{(j)}$ with $j>d_r$.
+Put $U=\rho(N^{(j)})$ and $V=\rho(N^{(d_r)})$. Then $U$ is
+bounded by the preceding paragraph, is normal in $V$, and is
+Zariski dense in $D$. Decompose the standard module into
+irreducible $D$-summands over a finite extension. On each summand
+the determinant is trivial because $D$ is perfect. The image of
+$U$ acts absolutely irreducibly and spans the full matrix algebra.
+Conjugation by $V$ carries a basis in $U$ into a bounded set, as
+does the inverse conjugation. Thus the projective image of $V$ is
+bounded in its closed embedding by conjugation on the matrix
+algebra. The determinant-one isogeny onto the projective linear
+group is finite, so the image of $V$ on the summand is bounded.
+This bounds the full matrix group $V$. For $j\le d_r$ bounded
+traces on $N^{(d_r)}$ follow directly by inclusion, and again
+give bounded matrices. Boundedness of all positive and negative
+powers gives unit eigenvalues.
+
+For the equivalences use the reduced determinant-one character
+variety over $\mathbb Q$. If (1) holds, the first assertion makes
+every word trace from $N^{(d_r)}$ integral at all
+$\overline{\mathbb Q}_l$-points. Each such point is realized after
+a finite coefficient extension. A regular function nonconstant on a
+geometric irreducible component has image containing a cofinite
+subset of the affine line; it cannot take only integral values.
+Thus each of these word traces is constant on every geometric
+component. This persists on extension from $\overline{\mathbb Q}$
+to $\mathbb C$ and gives (2), since there are finitely many
+components.
+
+More generally, assume the complex restrictions to $N^{(j)}$ are
+finite for any fixed $j$. Each word trace on $N^{(j)}$ is constant
+on every geometric irreducible component. Choose one
+$\overline{\mathbb Q}$-point per component, together with
+semisimple representative matrices over a common number field.
+Outside finitely many rational primes their generator matrices
+and inverses are integral at every place. For any such prime and
+any local-field character, all its traces on $N^{(j)}$ agree
+with the corresponding component representative under an embedding
+of the number field into $\overline{\mathbb Q}_l$. They are integral
+simultaneously on this entire subgroup. The first assertion of
+the theorem gives integrality on $N^{(d_r)}$, proving (3).
+Finally (3) implies (1). The argument for the general linear
+character variety is identical.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Jordan} M. J. Collins,
+\href{https://doi.org/10.1515/JGT.2007.032}{On Jordan's theorem for
+complex linear groups}, J. Group Theory 10 (2007), 411--423.
+\end{thebibliography}
+\end{document}

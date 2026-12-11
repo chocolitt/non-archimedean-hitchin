@@ -1,0 +1,783 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pic}{\operatorname{Pic}}
+
+\title{The stable graded character and its torus wall characters}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The graded character obtained from the full $K$-theory
+spectrum has a different general-linear extension from
+the off-diagonal Brylinski--Deligne extension used in
+\cite{Wall}.  We calculate its ordinary commutators,
+including the determinant correction, while retaining
+the same special-linear commutator from that note.
+We then compare its one-wall unit character with the
+actual third-layer coefficient action.  They agree
+on $-1$ but disagree on $3$.
+These are explicit arithmetic and local-model tests.
+No common endpoint splitting is imposed, and no
+identification of the global spectral sign gerbe is
+asserted.
+The final section gives a quartic determinant
+correction which repairs scalar unit actions and
+has coherent transported splittings on the original
+rational comparison groupoid.  It does not repair
+all spectator actions or preserve the original
+graded direct-sum rule.
+Finally, an exact Steinberg relation rules out
+the natural active/inactive coefficient prescription
+as raw commutators in any central extension of
+$\GL_r(K)$ for $r\ge3$.  This is not a no-go
+for transported endpoint splittings.
+
+\section{The extension attached to the spectrum map}
+
+Let
+\[
+ K=\Q_2(\sqrt3),\qquad O=\Z_2[\varpi],\qquad
+ \varpi=1+\sqrt3,\qquad v(\varpi)=1.
+\]
+Write $(a,b)_K$ for the quadratic Hilbert symbol.
+The construction in \cite{Refinement} gives a map
+of spectra
+\[
+ \Phi_K:\mathbf K(K)\longrightarrow
+       \Sigma\Pic^{\Z}(\C),
+\]
+with degree character $v$ on $K_1$ and Hilbert
+character on $K_2$.
+Recall the identity
+\begin{equation}\label{eq:hopf}
+ (a,-1)_K=(-1)^{v(a)}.
+\end{equation}
+
+For each rank $r$, restrict to $B\GL_r(K)$.
+This is a monoidal character with values in graded
+complex lines, of degree $v(\det g)$.
+Forgetting the grading gives a
+$\C^\times$-central extension, denoted $E_r$.
+We always compute its \emph{ordinary} lift commutator,
+without inserting an additional Koszul sign into
+the definition of commutator.
+
+Because $\Phi_K$ is a map of spectra, these
+characters respect direct sums with the symmetric
+monoidal structure of graded lines.
+When multiplying two tensor products of such
+lines, interchanging factors of degrees $m,n$
+contributes $(-1)^{mn}$.
+This is the graded-line convention of
+\cite[Sections 2B and 2D]{OZ}; it cannot be replaced
+by the ordinary symmetry of ungraded lines.
+
+For $a\in K^\times$, let $D_i(a)$ be the diagonal
+matrix with $a$ in position $i$ and ones elsewhere.
+Let $c_1(a,b)$ denote the commutator in $E_1$.
+
+\begin{proposition}\label{prop:torus}
+For $a,b\in K^\times$,
+\begin{equation}\label{eq:rank-one}
+ c_1(a,b)=(a,b)_K(-1)^{v(a)v(b)}.
+\end{equation}
+For diagonal matrices $A=\diag(a_1,\ldots,a_r)$
+and $B=\diag(b_1,\ldots,b_r)$, the commutator in
+$E_r$ is
+\begin{equation}\label{eq:full}
+ [\widetilde A,\widetilde B]
+ =\left(\prod_{i=1}^r(a_i,b_i)_K\right)
+     (-1)^{(\sum_i v(a_i))(\sum_i v(b_i))}.
+\end{equation}
+In particular, if $i\ne j$, then
+\[
+ [\widetilde{D_i(a)},\widetilde{D_j(b)}]
+       =(-1)^{v(a)v(b)}.
+\]
+All these commutators are independent of the chosen
+lifts.
+\end{proposition}
+
+\begin{proof}
+Direct-sum compatibility gives the formula
+\begin{equation}\label{eq:blocks}
+ [\widetilde A,\widetilde B]
+ =\prod_i c_1(a_i,b_i)\,
+   (-1)^{\sum_{i\ne j}v(a_i)v(b_j)}.
+\end{equation}
+For clarity, choose multiplication maps on each
+rank-one graded character.  The multiplication
+map on the tensor product character must move
+the $b_i$ factor past each later $a_j$ factor.
+Its sign is
+$(-1)^{\sum_{i<j}v(b_i)v(a_j)}$.
+Comparing the two multiplication orders gives
+exactly the off-diagonal sign in \eqref{eq:blocks}.
+
+To determine $c_1$, work in rank three and take
+\[
+ A=\diag(a,a^{-1},1),\qquad
+ B=\diag(b,1,b^{-1}).
+\]
+The restriction of $E_3$ to $\SL_3(K)$ is the
+Hilbert pushout of the normalized Steinberg
+extension: its class is determined by the
+specified map on $K_2(K)$.
+The standard torus commutator is $(a,b)_K$
+(reversing the normalization has no effect on
+this quadratic character).
+On the other hand, \eqref{eq:blocks} gives
+$c_1(a,b)(-1)^{v(a)v(b)}$.
+This proves \eqref{eq:rank-one}.
+Substitution in \eqref{eq:blocks} proves
+\eqref{eq:full}.
+
+As an internal consistency check, the right
+side of \eqref{eq:rank-one} is alternating:
+$(a,a)_K=(a,-1)_K=(-1)^{v(a)}$ by the
+Steinberg identity and \eqref{eq:hopf}, so
+$c_1(a,a)=1$.
+An ordinary commutator must have this property.
+\end{proof}
+
+\section{The distinction from the off-diagonal BD extension}
+
+Let $E_r^{\rm BD}$ be the Hilbert pushout of
+the split Brylinski--Deligne extension whose
+quadratic form is
+\[
+ Q(n_1,\ldots,n_r)=\sum_{i<j}n_i n_j,
+\]
+as specified in \cite{Wall}.
+Its torus commutator is
+\begin{equation}\label{eq:bd}
+ [\widetilde A,\widetilde B]_{\rm BD}
+       =\prod_{i\ne j}(a_i,b_j)_K.
+\end{equation}
+This follows from the bilinear form
+$B_Q(x,y)=(\sum x_i)(\sum y_i)-\sum x_i y_i$;
+see \cite[Section 7.6]{BD}.
+
+\begin{corollary}\label{cor:difference}
+The quotient of \eqref{eq:full} by
+\eqref{eq:bd} is
+\begin{equation}\label{eq:det-difference}
+ (\det A,\det B)_K
+        (-1)^{v(\det A)v(\det B)}
+       =c_1(\det A,\det B).
+\end{equation}
+For $r\ge3$, the difference between the two
+$\C^\times$-extension classes is pulled back
+by determinant from a central extension of
+$K^\times$ with commutator $c_1$.
+The extensions have the same special-linear
+restriction, but are not the same general-linear
+extension.
+\end{corollary}
+
+\begin{proof}
+Multiplying the diagonal and off-diagonal Hilbert
+factors gives $(\prod_i a_i,\prod_j b_j)_K$,
+proving \eqref{eq:det-difference}.
+The two restrictions to $\SL_r(K)$ agree.
+Since $\SL_r(K)$ is perfect, the
+Hochschild--Serre sequence for
+\[
+ 1\longrightarrow\SL_r(K)\longrightarrow
+ \GL_r(K)\xrightarrow{\det}K^\times\longrightarrow1
+\]
+identifies the kernel of restriction on
+$H^2(-,\C^\times)$ with the image of inflation
+from $K^\times$.
+This proves the assertion about the difference
+class.  For an abelian group, central extensions
+by the divisible group $\C^\times$ are
+classified by their alternating commutator;
+the possible additional $\operatorname{Ext}^1$
+term is zero.  Equation \eqref{eq:det-difference}
+therefore specifies that determinant extension.
+\end{proof}
+
+For example, take $A=D_1(\varpi)$ and
+$B=D_1(-1)$.  Their commutator is $-1$ in
+$E_r$ and $+1$ in $E_r^{\rm BD}$.
+Pulling back along the homomorphism
+$\Z^2\to\GL_r(K)$ defined by these commuting
+matrices gives a nontrivial difference class
+on a two-torus.
+A square of a degree-one $\F_2$ class vanishes
+on this torus.  Thus the distinction between
+these two particular general-linear extensions
+cannot simply be discarded as a degree-one
+Bockstein correction.
+This is a comparison of extensions on a matrix
+group; it is not a spectral counterexample.
+
+The special-linear test in \cite{Wall} is
+unchanged.  Namely, for $r\ge3$,
+\[
+ D=D_1(\varpi),\qquad
+ H=\diag(-1,-1,1,\ldots,1)
+\]
+give
+\begin{equation}\label{eq:old-test}
+ [\widetilde D,s(H)]=-1
+\end{equation}
+in either extension, since $\det H=1$.
+Thus the general-linear distinction does not
+invalidate that note's correctly scoped
+common-endpoint obstruction.
+
+\section{The one-wall unit character is not the third-layer action}
+
+Consider a regular wall $D_i(\varpi)$ and a
+unit $u\in A^\times=\Z_2^\times$ on its
+active coordinate.
+Proposition~\ref{prop:torus} gives the unit
+commutator character
+\[
+ \chi_\pi(u)=(\varpi,u)_K.
+\]
+A unit on an inactive coordinate commutes
+with this wall in $E_r$.
+For the scalar matrix $uI_r$, the same wall
+character is $\chi_\pi(u)$, independently
+of $r$.
+
+\begin{proposition}\label{prop:units}
+For $u\in\Z_2^\times$,
+\begin{equation}\label{eq:norm}
+ \chi_\pi(u)=(-2,u)_{\Q_2}
+ =(-1)^{(u-1)/2+(u^2-1)/8}.
+\end{equation}
+The natural scalar action on the actual
+third-layer microstalk $O/(\varpi^3)$ is
+instead
+\begin{equation}\label{eq:coefficient}
+ \chi_3(u)=(-1)^{(u-1)/2}.
+\end{equation}
+In particular
+\[
+ \chi_\pi(3)=+1,\qquad\chi_3(3)=-1.
+\]
+The ratio of the two characters is
+$\chi_2(u)=(2,u)_{\Q_2}=(-1)^{(u^2-1)/8}$.
+\end{proposition}
+
+\begin{proof}
+The norm is
+$N_{K/\Q_2}(\varpi)=(1+\sqrt3)(1-\sqrt3)=-2$.
+Norm compatibility of local reciprocity
+\cite[Proposition 9.2.7]{Sharifi}, followed by
+the definition of the norm-residue symbol
+\cite[Definition 9.3.2]{Sharifi}, gives
+\[
+ (u,\varpi)_K=(u,N_{K/\Q_2}\varpi)_{\Q_2}.
+\]
+The quadratic symbol is symmetric, which
+proves the first equality of \eqref{eq:norm}.
+The formulas of \cite[Proposition 9.3.6]{Sharifi}
+for $(-1,u)_{\Q_2}$ and $(2,u)_{\Q_2}$
+give the second equality.
+Independently, $3$ is a square in $K$, so
+$(\varpi,3)_K=1$ directly.
+
+Since $v_O(2)=2$, the image of $A^\times$
+in $(O/(\varpi^3))^\times$ factors through
+$(\Z/4)^\times$ and sends $3$ to $-1$.
+The element $2$ is nonzero in this quotient,
+so that action is different from the identity.
+This proves \eqref{eq:coefficient} and the
+remaining assertions.
+\end{proof}
+
+The discrepancy is already visible for an
+actual regular wall, including one in the
+constant-norm rank-one compact example.
+It persists in regular Morse charts of
+the actual rank-two fold and degree-three
+cusp, whose integral models are described
+in \cite{Milnor}.
+It is a mismatch between two \emph{specified}
+characters, not an obstruction to every
+comparison: on the rank-one unit group it
+can be corrected by the explicit character
+$\chi_2$.  Whether such corrections extend
+compatibly over all model changes is a
+separate question.
+
+\section{Local fold and cusp tests, with different endpoint splittings}
+
+At a regular Morse parameter of either model,
+the integral Morse-tree basis identifies
+the refined jumps with $D_i(\varpi)$.
+Two distinct such jumps have commutator
+$-1$ in $E_r$, consistent with interchanging
+two graded lines of degree one.
+Original $\Q_2$-basis changes, including
+integral Morse basis changes and congruence
+automorphisms, admit coherent lifts through
+the splitting in \cite{Refinement}.
+These checks verify specific elementary
+comparisons; they do not verify the complete
+microlocal chart-compositor diagram.
+
+For the fold, the congruence automorphism
+$H=\diag(-1,1)$ fixes the entire original
+norm model.  On a regular split chart its
+wall commutators in $E_2$ are $(-1,+1)$.
+For the cusp, the analogous
+$H=\diag(-1,-1,1)$ gives $(-1,-1,+1)$.
+These are raw commutators, not yet an action
+on a line over the connected smooth spectral
+germ.  In particular they must not be
+identified automatically with the action
+of $H$ on such a line.
+
+To see the endpoint distinction explicitly,
+let $D$ be one wall frame and $s$ a splitting
+on the original group.  The transported
+splitting in the other frame is
+\[
+ s_D(D^{-1}gD)=\widetilde D^{-1}s(g)\widetilde D.
+\]
+When $g$ commutes with $D$, this becomes
+\[
+ s_D(g)=[\widetilde D,s(g)]^{-1}s(g).
+\]
+It can therefore differ from $s(g)$ by
+exactly the displayed wall sign.
+Allowing these two endpoint splittings makes
+the corresponding transport square commute;
+there is no contradiction to the extension's
+splitting on the original group.
+The individual congruence lifts constructed
+in \cite{Congruence} likewise have identity
+microlocal action, but that fact does not
+identify their compositors with these
+arithmetic endpoint choices.
+
+The remaining problem is to compare the
+actual changes of Milnor presentations,
+including block splitting and the genuine
+microlocal compositors, with these choices.
+The torus calculation and the unit correction
+above do not prove that their discrepancy
+is a Bockstein, and no global representation
+or parity theorem is produced here.
+
+\section{A quartic determinant correction and its exact scope}
+
+Write $F=\Q_2$, $A=\Z_2$, and
+\[
+ U_3=(O/(\varpi^3))^\times,
+ \qquad \zeta=[1+\varpi]\in U_3,
+ \qquad \omega:O^\times\longrightarrow U_3.
+\]
+The group $U_3$ is cyclic of order four:
+$\zeta^2=-1\ne1$.  Its sign subgroup is
+identified with the Hilbert-symbol values.
+For comparison with complex-line extensions,
+fix the embedding $U_3\hookrightarrow\C^\times$
+which sends $\zeta$ to $i$.  The construction
+with values in $U_3$ itself needs no such choice.
+
+For $a\in K^\times$ put
+$a^\circ=a\varpi^{-v(a)}\in O^\times$ and define
+\begin{equation}\label{eq:quartic-character}
+ \psi(a)=\omega(a^\circ)(\varpi,a^\circ)_K^{-1}
+       \in U_3.
+\end{equation}
+The angular-component map is multiplicative,
+so $\psi$ is a character.  It satisfies
+\begin{equation}\label{eq:quartic-values}
+ \psi(\varpi)=1,\qquad
+ \psi(u)=\chi_2(u)\quad(u\in A^\times),\qquad
+ \psi(2)=\zeta^{-1}.
+\end{equation}
+Indeed, the unit assertion follows from
+Proposition~\ref{prop:units}.  For the last
+assertion use
+\[
+ 2=c\varpi^2,\qquad c=(1+\varpi)^{-1},\qquad
+ (\varpi,c)_K=(\varpi,2)_K=(-2,2)_F=1.
+\]
+The last equality is the identity $(a,-a)_F=1$.
+Consequently
+\begin{equation}\label{eq:quartic-rational}
+ \psi(2^n u)=\zeta^{-n}\chi_2(u)
+       \qquad(n\in\Z,\ u\in A^\times).
+\end{equation}
+Quartic values are necessary for this kind of
+extension of the unit correction: no
+$\{\pm1\}$-valued character of $K^\times$ can
+restrict to $\chi_2$ on $A^\times$, since $3$
+is a square in $K$ but $\chi_2(3)=-1$.
+
+Fix an odd rank $r$ and let $\psi_r=\psi^{1/r}$,
+where the root is unique in the group $U_3$.
+Equivalently, $\psi_r=\psi^{s_r}$ for
+$rs_r\equiv1\pmod4$.  Define
+\begin{equation}\label{eq:determinant-cocycle}
+ \Delta_r(a,b)=\psi_r(b)^{v(a)}
+       \qquad(a,b\in K^\times).
+\end{equation}
+This is a normalized two-cocycle: it is
+multiplicative in both arguments.
+Let $E'_r$ be the product of $E_r$ with the
+determinant pullback of this extension.
+
+\begin{proposition}\label{prop:quartic-correction}
+The following statements hold for this fixed
+odd rank.
+\begin{enumerate}
+\item The correction extension splits on
+$F^\times$.  Explicitly, if $a=2^n u$ and
+$b=2^m w$ with $u,w\in A^\times$, then
+\begin{equation}\label{eq:rational-coboundary}
+ \Delta_r(a,b)=(-1)^{nm},\qquad
+ q(a)=(-1)^{n(n-1)/2},\qquad
+ q(a)q(b)\Delta_r(a,b)=q(ab).
+\end{equation}
+Thus the correction preserves the existence of
+a splitting on the original group $\GL_r(F)$.
+\item For every $u\in O^\times$, the ordinary
+wall commutator with the scalar matrix is
+\begin{equation}\label{eq:corrected-scalar}
+ [\widetilde{D_i(\varpi)},\widetilde{uI_r}]_{E'_r}
+       =\omega(u).
+\end{equation}
+For $r=1$ this repairs the entire one-wall unit
+character.  For general odd $r$ it repairs the
+scalar unit action.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first assertion, $v(a)=2n$, and
+\eqref{eq:quartic-rational} gives
+\[
+ \Delta_r(a,b)
+   =\bigl(\zeta^{-m}\chi_2(w)\bigr)^{2ns_r}
+   =(-1)^{nm}.
+\]
+The formula for $q$ then follows by expanding
+$(n+m)(n+m-1)/2$.
+Multiplying an original-group splitting of
+$E_r$ by the split lift $(q(\det g),\det g)$
+therefore gives one for $E'_r$.
+
+The commutator contributed by \eqref{eq:determinant-cocycle}
+at $(a,b)$ is
+\[
+ C_{\Delta_r}(a,b)
+   =\psi_r(b)^{v(a)}\psi_r(a)^{-v(b)}.
+\]
+For $a=\varpi$ and $b=u^r$, this is $\psi(u)$.
+The old wall commutator is $(\varpi,u)_K$,
+so \eqref{eq:quartic-character} gives
+\eqref{eq:corrected-scalar}.
+\end{proof}
+
+\subsection*{Coherent transported splittings on a framed groupoid}
+
+Here the correction has an explicit composition
+law, not just a scalar-character test.  Let
+the objects be chosen frames
+$D_i\in\GL_r(K)$, and let an arrow $g:i\to j$
+be an original rational matrix $g\in\GL_r(F)$.
+Its matrix in these frames is
+\[
+ A_{ji}(g)=D_j^{-1}gD_i.
+\]
+Composition is multiplication of the original
+matrices, so
+$A_{kj}(h)A_{ji}(g)=A_{ki}(hg)$.
+The same calculation applies to any subgroupoid
+of actual rational model comparisons expressed
+in such frames.
+
+Put $d_i=\det D_i$, $k_i=v(d_i)$, and
+$a=\det g$.  Write the correction extension
+with multiplication
+\[
+ (z,a)(w,b)=(zw\Delta_r(a,b),ab).
+\]
+Choose frame lifts $\widehat d_i=(1,d_i)$ and
+the split original lifts $s_0(a)=(q(a),a)$.
+The transported arrow lift
+$\widehat d_j^{-1}s_0(a)\widehat d_i$
+has central factor
+\begin{equation}\label{eq:transport-cochain}
+ z_{ji}(a)=q(a)\,
+   \psi_r(d_j)^{k_j}\psi_r(a)^{-k_j}
+   \psi_r(d_i)^{v(a)-k_j}.
+\end{equation}
+This follows by multiplying the three displayed
+lifts; in particular,
+$\widehat d_j^{-1}=(\psi_r(d_j)^{k_j},d_j^{-1})$.
+For $g:i\to j$ and $h:j\to k$, putting
+$b=\det h$ gives the exact identity
+\begin{align}
+ &z_{kj}(b)z_{ji}(a)
+  \Delta_r(d_k^{-1}bd_j,d_j^{-1}ad_i)
+       =z_{ki}(ba).\label{eq:transport-composition}
+\end{align}
+Indeed, the intermediate frame lifts cancel,
+and $s_0(b)s_0(a)=s_0(ba)$ by
+\eqref{eq:rational-coboundary}.
+For pure uniformizer determinant frames
+$d_i=\varpi^{k_i}$, the formula simplifies to
+\begin{equation}\label{eq:pure-frame-cochain}
+ z_{ji}(a)=q(a)\psi_r(a)^{-k_j}.
+\end{equation}
+Thus the correction class is explicitly
+trivialized on this framed original-group
+comparison groupoid.  Endpoint splittings are
+transported and need not coincide.  For
+example, on an original scalar $uI_r$,
+changing a pure uniformizer endpoint frame by
+one step changes the splitting by
+$\psi_r(u^r)^{-1}=\chi_2(u)$.
+Equations \eqref{eq:transport-cochain}--\eqref{eq:transport-composition}
+do not identify the genuine microlocal
+compositors with the arithmetic ones.
+
+\subsection*{Spectators and the direct-sum limitation}
+
+Let $g$ be a diagonal original unit matrix,
+with diagonal entries $u_1,\ldots,u_r$.
+The corrected wall commutator is
+\begin{equation}\label{eq:corrected-diagonal}
+ C'_i(g)=\chi_\pi(u_i)\chi_2(\det g).
+\end{equation}
+On the active coordinate $D_i(u)$ this is
+$\chi_3(u)$.  On an inactive coordinate
+$D_j(u)$, $j\ne i$, it is $\chi_2(u)$,
+whereas the old value was $1$.
+The odd-total-rank determinant-normalized
+polynomial lift in \cite[Appendix A]{Congruence}
+has instead, on every microcomponent,
+\begin{equation}\label{eq:det-normalized-target}
+ \mu_i T_3(g)=(\det g)^{1/r}
+       =\chi_3(\det g).
+\end{equation}
+Here the root is taken in $U_3$, and the last
+equality uses $\det g\in A^\times$ and odd $r$.
+The ratio of this target action to
+\eqref{eq:corrected-diagonal} is
+\begin{equation}\label{eq:spectator-residue}
+ \chi_\pi\left(\prod_{j\ne i}u_j\right).
+\end{equation}
+Thus $D_j(3)$ now agrees with
+\eqref{eq:det-normalized-target} at every
+wall, but $D_j(-1)$ still disagrees at each
+inactive wall.  For
+$H=\diag(-1,-1,1,\ldots,1)$, the correction
+is trivial because $\det H=1$:
+the wall values remain $(-1,-1,+1,\ldots,+1)$,
+whereas \eqref{eq:det-normalized-target}
+is $+1$ everywhere.  This preserves the
+special-linear test \eqref{eq:old-test}.
+These are discrepancies between specified
+actions, not a gauge-invariant obstruction
+on a spectral two-cycle.
+
+\begin{proposition}\label{prop:not-additive-correction}
+For odd $r\ge3$, this particular correction
+does not come from a map of $K$-theory spectra
+with the original additive valuation grading
+and graded direct-sum rule.
+\end{proposition}
+
+\begin{proof}
+Take $i\ne j$.  Equation
+\eqref{eq:corrected-diagonal} gives
+\[
+ [\widetilde{D_i(\varpi)},\widetilde{D_j(3)}]_{E'_r}
+       =\chi_2(3)=-1.
+\]
+But the graded direct sum of two distinct
+coordinate characters has ordinary
+commutator
+\[
+ (-1)^{v(\varpi)v(3)}=1,
+\]
+as in \eqref{eq:blocks}.  The two values
+contradict that direct-sum rule.
+\end{proof}
+
+The correction is consequently a coherent
+\emph{fixed-rank} determinant extension and
+frame-groupoid construction, not a repair
+of the full-spectrum character.  It fixes
+the scalar-unit mismatch without proving
+compatibility with all Milnor changes of
+presentation or their microlocal compositors.
+Neither the remaining spectator character
+nor the failure of this direct-sum rule
+disproves a different, representation-specific
+comparison or proves a spectral parity
+obstruction.
+
+\section{An exact limitation on natural raw wall commutators}
+
+The unit $3$ gives a stronger limitation than
+the failure of one particular quadratic
+Hilbert character.  Write $K_2(K)$ additively.
+Since $(\varpi-1)^2=3$, the Steinberg relation
+gives the exact identity
+\begin{equation}\label{eq:exact-steinberg-unit}
+ \{\varpi,3\}
+ =2\{\varpi,\varpi-1\}
+ =2\{\varpi,-1\}
+ =\{\varpi,1\}=0
+ \qquad\text{in }K_2(K).
+\end{equation}
+Here $\{\varpi,1-\varpi\}=0$ was used in
+the second equality.  In particular, enlarging
+the target of a character of $K_2(K)$ cannot
+make this symbol detect the coefficient
+action of $3$.
+
+\begin{proposition}\label{prop:any-extension-unit}
+Let $r\ge3$; the rank need not be odd.
+In every central extension of $\GL_r(K)$
+by $\C^\times$, one has
+\begin{equation}\label{eq:universal-unit-commutator}
+ [\widetilde{D_1(\varpi)},
+   \widetilde{\diag(3,3^{-1},1,\ldots,1)}]=1.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:active-inactive-equality}
+ [\widetilde{D_1(\varpi)},\widetilde{D_1(3)}]
+ =
+ [\widetilde{D_1(\varpi)},\widetilde{D_2(3)}].
+\end{equation}
+Consequently the natural coefficient prescription
+which assigns $-1$ to the active coordinate
+$D_1(3)$ and $+1$ to the inactive coordinate
+$D_2(3)$ cannot be given by these raw
+commutators.
+\end{proposition}
+
+\begin{proof}
+Put
+\begin{gather*}
+ A=D_1(\varpi),\qquad
+ H=\diag(3,3^{-1},1,\ldots,1),\\
+ C=\diag(\varpi,1,\varpi^{-1},1,\ldots,1),
+ \qquad D=D_3(\varpi).
+\end{gather*}
+Then $A=CD$, and $D$ centralizes the copy of
+$\SL_2(K)$ on coordinates $1,2$.
+For a fixed lift $\widetilde D$, commutation
+with lifts of this $\SL_2(K)$ defines a
+character $\SL_2(K)\to\C^\times$.
+It is well defined because the kernel is
+central, and is multiplicative because these
+commutators are central.  The group $\SL_2(K)$
+is perfect: it is generated by elementary
+unipotents, each of which is a commutator
+with $\diag(t,t^{-1})$ for any $t$ with
+$t^2\ne1$.  Hence $\widetilde D$ commutes
+with a lift of $H$, and
+\[
+ [\widetilde A,\widetilde H]
+   =[\widetilde C,\widetilde H].
+\]
+
+Both $C$ and $H$ belong to $\SL_r(K)$.
+For this infinite field and $r\ge3$, every
+central extension of $\SL_r(K)$ is a pushout
+of its universal Steinberg extension by a
+character $K_2(K)\to\C^\times$; see
+\cite[Introduction, (0.1)--(0.2)]{BD}.
+The torus commutator for the coroots
+$e_1-e_3$ and $e_1-e_2$ is the image of
+$\{\varpi,3\}$, up to the harmless choice
+of inverse normalization: their standard
+bilinear pairing is $1$.
+This is the commutator formula and
+Matsumoto normalization of
+\cite[Corollary 3.14 and Proposition 4.15]{BD}.
+Equation \eqref{eq:exact-steinberg-unit}
+makes the commutator trivial.
+Finally $H=D_1(3)D_2(3)^{-1}$, and ordinary
+central-extension commutators are
+bimultiplicative on this commuting torus.
+This proves \eqref{eq:active-inactive-equality}.
+\end{proof}
+
+For the more limited family of determinant
+twists of the fixed extension $E_r$, the
+same impossibility already holds for every
+$r\ge2$ without using the proposition:
+the old active and inactive commutators
+at $3$ are both $1$, and both are multiplied
+by the same determinant commutator at
+$(\varpi,3)$.
+
+This proposition rules out an explicitly
+specified raw-commutator prescription.
+It does not rule out the determinant-normalized
+lift \eqref{eq:det-normalized-target}, which
+assigns $-1$ to $D_j(3)$ on every front and
+therefore satisfies
+\eqref{eq:active-inactive-equality}.
+Nor does it rule out transported endpoint
+splittings, congruence-corrected model maps,
+or a different identification of the actual
+microlocal compositors.  No parity obstruction
+for a spectral surface follows from it.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BD}
+J.-L.~Brylinski and P.~Deligne,
+\emph{Central extensions of reductive groups by $K_2$},
+Publ. Math. IHES \textbf{94} (2001), 5--85,
+\href{https://www.numdam.org/item/PMIHES_2001__94__5_0.pdf}{primary text}.
+\bibitem{Congruence}
+Companion note,
+\emph{Congruence corrections to local polynomial lattice lifts},
+\path{congruence_overlap_lifts.tex}.
+\bibitem{Milnor}
+Companion note,
+\emph{Polynomial lattice lifts at explicit harmonic cusps},
+\path{cusp_polynomial_lattice_lifts.tex}.
+\bibitem{OZ}
+D.~Osipov and X.~Zhu,
+\emph{A categorical proof of the Parshin reciprocity laws
+on algebraic surfaces},
+Algebra Number Theory \textbf{5} (2011), 289--337,
+\href{https://msp.org/ant/2011/5-3/ant-v5-n3-p01-s.pdf}{primary text}.
+\bibitem{Refinement}
+Companion note,
+\emph{A ramified repair of the odd-valuation Hopf obstruction},
+\path{ramified_odd_valuation_refinement.tex}.
+\bibitem{Sharifi}
+R.~Sharifi, \emph{Algebraic Number Theory},
+Propositions 9.2.7 and 9.3.6 and Definition 9.3.2,
+\href{https://www.math.ucla.edu/~sharifi/algnum.pdf}{author's text}.
+\bibitem{Wall}
+Companion note,
+\emph{A wall-character obstruction to common endpoint lifts},
+\path{ramified_wall_character_obstruction.tex}.
+\end{thebibliography}
+\end{document}

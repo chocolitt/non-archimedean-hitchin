@@ -1,0 +1,112 @@
+Recall Hitchin map construction
+===============================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-11-30 11:03 EST ──
+
+In this repo we're studying an analogue of the Hitchin map for K-local systems on a complex variety X, where X is smooth and projective and K is non-archimedean and algebraically closed. We let M=M_B(X,r)_K^{an} be the Berkovich analytification of the character variety of X; Gromov-Shoen's theory equips it with a Hitchin map h: M\to B, where B is the Hitchin base (a complex vector space). IIRC we found some collection of regular functions whose valuations determine the Hitchin map. Is that right? Can you remind me about the construction thereof and its nature, and what choices it depends on?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 11:03 EST ──
+
+I’ll look for the precise statement in the repo and trace through the construction to see which choices enter the functions and which enter the map.
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 11:05 EST ──
+
+I found the theorem and its positive-characteristic counterpart. The functions come from eliminating the auxiliary apartment frames. That explains both why their valuations suffice and why the proof gives no preferred list of traces.
+
+
+── ASSISTANT   ·   2026-11-30 11:05 EST ──
+
+Yes. For fixed \(X\) and \(r\), the Hitchin map factors through the valuations of **finitely many regular functions on the character variety**. In characteristic zero these can be chosen as \(g_1,\ldots,g_N\in\mathbf Q[M_B(X,r)_{\mathrm{red}}]\). Write \(v_x(g)=-\log|g(x)|\), allowing \(+\infty\) at a zero. The statement is slightly stronger than determination of \(h\). For \(s>0\),
+\[
+v_{x'}(g_j)=s\,v_x(g_j)\quad\text{for every }j
+\qquad\Longrightarrow\qquad
+h_i(x')=s^i h_i(x)\quad\text{for every }i,
+\]
+where \(h_i\) is the degree-\(i\) Hitchin coefficient. Taking \(s=1\) gives the assertion you remember. It holds on the full Berkovich space, and the same characteristic-zero list works across residue primes. [Finite tropicalization theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/definability_of_the_fixed_prime_hitchin_image.tex:132)
+
+**Where the functions come from.** Choose a smooth complete-intersection curve \(C\subset X\) such that \(\pi_1(C)\to\pi_1(X)\) is surjective and restriction is injective on the Hitchin base. Thus the spectrum on \(C\) determines the spectrum on \(X\). The geometric input is a uniform bound on the number of apartments needed to cover the image of a fundamental patch in \(\widetilde C\), valid for every harmonic map in the given rank. An apartment is described by a frame. If we record the frames and their translates by the finitely many words that glue the patch, the valuations of the minors of the change-of-frame matrices determine the vector distances between points in these apartments. [Detecting curve](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:155) · [Uniform apartment bound](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/uniform_apartment_covers_and_large_prime_hitchin_images.tex:32) · [Transition minors](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/finite_apartment_covers_and_fixed_prime_hitchin_rays.tex:188)
+
+The step that produces functions **on the character variety itself** is to eliminate the frames. Fix affine character coordinates \(t\). For each pattern of vanishing minors, ask whether there exist a representation of character \(t\) and frames whose nonzero recorded entries and minors have prescribed valuations \(w_i=v(u_i)\). Quantifier elimination for algebraically closed valued fields expresses this condition by finitely many polynomial comparisons in \(t,u\). Write each polynomial occurring in those comparisons as
+\[
+P(t,u)=\sum_\nu g_{P,\nu}(t)\,u^\nu.
+\]
+**The \(g_j\) are precisely these coefficient functions**, collected over the comparisons and zero patterns. To see why their valuations suffice, vary the auxiliary \(u_i\) by generic units. This leaves the question unchanged and makes
+\[
+v(P(t,u))=\min_\nu\bigl(v(g_{P,\nu}(t))+\langle\nu,w\rangle\bigr)
+\]
+hold simultaneously for all the polynomials. Equal valuation lists therefore allow the same apartment data over the second character. Transferring the harmonic map on the patch preserves its sheet differentials. Scaling all the valuations by \(s\) scales the sheet differentials by \(s\), which explains the exponent \(i\) above. [Elimination and transfer argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/definability_of_the_fixed_prime_hitchin_image.tex:152) · [Valued-field quantifier elimination](https://webusers.imj-prg.fr/~francois.loeser/HL1sep21.pdf#page=16)
+
+**What depends on choices.** The list is noncanonical. Its construction uses the detecting curve, the lifted charts and overlap words, the bound on the number of frames, affine coordinates on the character variety, and a choice of elimination formulas. The complex geometry of \(X\) enters in obtaining the finite apartment description. Once that description is fixed, the elimination is algebraic over \(\mathbf Q\). In trace coordinates its outputs can be *polynomials in word traces*, and cancellation inside such a polynomial matters when taking its valuation. The list is chosen once for all characters and all Hitchin values of the fixed \(X,r\). The frames of an individual harmonic map are quantified variables. The resulting \(h(x)\) is intrinsic once the valuation scale is fixed. After adjoining affine generators to the list, the induced map on the tropicalization is continuous and definable in \(\mathbf R_{\mathrm{an},\exp}\). [Independence of the harmonic spectrum](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:124) · [The induced map on the tropicalization](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/persistent_spectral_periods_and_finite_tropical_coordinates.tex:14)
+
+Two conventions matter for your formulation. In **characteristic \(p>0\)**, the notes run the same elimination on the actual reduced GIT quotient in characteristic \(p\), giving a list for that characteristic. For **\(\mathrm{GL}_r\)**, the written theorem uses \(\mathrm{SL}_r\), but there is a direct reduction. Pull back the rank-\((r+1)\) functions along \(\rho\mapsto\rho\oplus(\det\rho)^{-1}\), and adjoin \(\det\rho(\gamma_j)\) for loops giving a basis of \(H_1(X,\mathbf Z)\) modulo torsion. Their valuations determine the determinant one-form by its real periods. Removing the known inverse-determinant sheet from the enlarged spectrum recovers \(h(\rho)\), with multiplicities. [Positive-characteristic construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/local_period_polyhedra_in_equal_characteristic.tex:60) · [Direct sums and the determinant coordinate](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:105)
+
+
+── USER  2   ·   2026-11-30 11:12 EST ──
+
+Is there a reasonably canonical *vector space* of such functions?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 11:12 EST ──
+
+I’ll check whether the notes give an intrinsic filtration of the character ring, and whether one of its finite-dimensional pieces suffices.
+
+
+── ASSISTANT   ·   2026-11-30 11:16 EST ──
+
+**Yes, canonically for a curve, and canonically after choosing a polarization in higher dimension.** For an arbitrary unpolarized \(X\), there is an obstruction even to choosing a finite-dimensional determining space invariant under \(\operatorname{Aut}(X)\).
+
+Here is a construction I would use. It is a consequence of the results in the notes. Write \(k=\mathbf Q\) in characteristic zero, let \(A=k[M_B(X,r)_{\mathrm{red}}]\), and let \(h_0\) be the Hitchin map over \(k\) with its **trivial** absolute value. Choose an ample class \(\omega\) on \(X\). A spectral datum \(b\) with local sheets \(\lambda_1,\ldots,\lambda_r\) has a natural size
+\[
+s_\omega(b)^2
+=\int_X i\sum_{j=1}^r\lambda_j\wedge\overline{\lambda_j}
+                 \wedge\omega^{\dim X-1}.
+\]
+The sum includes multiplicities and defines a global closed current, so the integral depends only on the class of \(\omega\). On a curve the factor involving \(\omega\) disappears. [Spectral energy and its dependence on the polarization](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/expanding_correspondences_and_fixed_scale_hitchin_images.tex:45)
+
+Now take the regular functions bounded by \(e^n\) on the unit energy ball:
+\[
+W_n=\left\{f\in A:\ 
+  \sup_{s_\omega(h_0(x))\le 1}|f(x)|\le e^n\right\},
+  \qquad n=0,1,2,\ldots .
+\]
+These are \(k\)-vector spaces by the ultrametric inequality and the trivial valuation on \(k\). They exhaust \(A\), since the unit energy ball is compact by properness of \(h_0\). Each \(W_n\) is **finite-dimensional**. Indeed, take a normalized projective compactification of each irreducible component. For every boundary prime divisor \(D\), a sufficiently small positive multiple of \(\operatorname{ord}_D\) lies in the unit energy ball, by homogeneity of \(h_0\). Testing \(f\in W_n\) at that one valuation bounds its pole order along \(D\), uniformly in \(f\). Thus \(W_n\) lies in a space of global sections with bounded poles on a projective variety. [Properness](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:55) · [Homogeneity over trivially valued constants](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_scale_hitchin_image_by_compactly_supported_degree.tex:84) · [Finiteness of coherent cohomology](https://stacks.math.columbia.edu/tag/0BEI)
+
+The finite determination theorem now says that **some \(W_n\) determines \(h\)**, since the finitely many functions produced by elimination all belong to one \(W_n\). One can therefore take the *least* such integer \(n\). This gives a space intrinsic to the polarized \(X\) and the rank, with the valuation scale fixed. It characterizes the space without giving an effective cutoff. The datum at a Berkovich point \(x\) is the **restricted seminorm** \(f\mapsto |f(x)|\) on \(W_n\). Values on a basis alone can lose information through cancellation. The same construction uses the constant-field model in fixed positive characteristic. [Finite determination](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/definability_of_the_fixed_prime_hitchin_image.tex:143) · [Positive-characteristic version](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/local_period_polyhedra_in_equal_characteristic.tex:60)
+
+**Why the polarization matters.** Take \(X=E\times E\) for an elliptic curve \(E\), already in rank one. The character ring is the Laurent group algebra \(k[H_1(X,\mathbf Z)]\). The group \(\mathrm{GL}_2(\mathbf Z)\) acts on \(X\) by algebraic automorphisms, and every nonzero exponent in \(H_1(X,\mathbf Z)\) has infinite orbit. For any finite-dimensional invariant space of Laurent polynomials, the union of the monomial supports of a basis is finite and invariant. It can therefore contain only the zero exponent. Such a space consists of constants, whereas the rank-one Hitchin map records the real periods \(v\circ\chi\). The same obstruction applies in determinant-one rank two by restriction to \(\chi\oplus\chi^{-1}\). So the distinction between curves and arbitrary projective varieties here is genuine.
+
+
+── USER  3   ·   2026-11-30 11:16 EST ──
+
+What about when one works with the p-adic absolute value?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 11:17 EST ──
+
+I’ll check how to formulate the filtration directly over \(\mathbf Q_p\), where scalar multiplication changes the size of a function on the unit energy ball.
+
+
+── ASSISTANT   ·   2026-11-30 11:19 EST ──
+
+Yes. With \(|p|_p=p^{-1}\), the same rational determining functions work. There is also a direct \(p\)-adic description of the vector space from my previous answer. The change is to measure **growth on energy balls of increasing radius**. On a single compact ball, every regular function is bounded, so multiplying it by a sufficiently high power of \(p\) puts it under any prescribed positive bound. The resulting \(\mathbf Z_p\)-module spans the entire coordinate ring over \(\mathbf Q_p\).
+
+Let \(K=\mathbf C_p\), write \(h_p\) for the Hitchin map on the full Berkovich space, and let \(s_\omega\) be the spectral energy radius associated to a polarization, intrinsic on a curve. For \(f\in K[M_B]\), set
+\[
+d_p(f)=\limsup_{R\to\infty}\frac1R
+\log^+\!\sup_{\,s_\omega(h_p(x))\le R}|f(x)|_p,
+\qquad
+W_{n,p}=\{f:d_p(f)\le n\}.
+\]
+Multiplying \(f\) by a nonzero scalar leaves \(d_p(f)\) unchanged, and the ultrametric inequality gives \(d_p(f+g)\le\max(d_p(f),d_p(g))\). Thus \(W_{n,p}\) is a \(K\)-vector space. It is finite-dimensional. Indeed, the notes show that \(s_\omega(h_p(x))\) is comparable near infinity to the logarithmic height of an affine embedding. A bound on \(d_p(f)\) therefore bounds the pole orders of \(f\) along the boundary of the normalized projective closure. The same height comparison shows that these spaces exhaust the coordinate ring, so some \(W_{n,p}\) contains all the determining functions. [Height comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_scale_hitchin_image_by_compactly_supported_degree.tex:171) · [Pole bound](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/algebraic_automorphisms_descending_through_the_harmonic_hitchin_map.tex:321)
+
+For **rational functions \(f\in\mathbf Q[M_B]\) that are regular on \(M_B\)**, one can say more. The results in the repo imply the exact identity
+\[
+d_p(f)=\log^+\!\sup_{\,s_\omega(h_0(y))\le1}|f(y)|_{\mathrm{triv}}.
+\]
+The reason is that taking \(R\)-th roots of \(p\)-adic seminorms makes their restriction to \(\mathbf Q^\times\) converge to the trivial norm. A limit of points of energy at most \(R\), rescaled in this way, has limiting energy at most one. Conversely, every trivially valued point of energy strictly less than one admits \(p\)-adic approximants at scales tending to infinity. Radial homogeneity then recovers the closed unit ball. [Convergence of rescaled spectra](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_scale_hitchin_image_by_compactly_supported_degree.tex:84) · [Approximation at a fixed prime](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/asymptotic_complex_and_building_hitchin_images.tex:178)
+
+In particular, **\(W_{n,p}\cap\mathbf Q[M_B]=W_n\) for every \(p\)**. Thus the rational determining space can be recovered using the ordinary \(p\)-adic absolute value at any single prime. The supremum uses all Berkovich points, including characters over extensions of \(\mathbf Q_p\).

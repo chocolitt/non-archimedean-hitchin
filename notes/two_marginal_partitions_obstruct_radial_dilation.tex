@@ -1,0 +1,280 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\HH}{\mathcal H}
+\title{Two coordinate fiber partitions obstruct ordinary radial dilation}
+\date{}
+\begin{document}\raggedbottom\maketitle
+
+Let $K=\mathbf C_p$ with $v(p)=1$ and $|u|=\exp(-v(u))$.
+For an open interval $I$ write $S_I=\{v(X)\in I\}$ for the
+Berkovich annulus and take the analytic product over $K$.
+
+\begin{theorem}\label{main}
+Let $I,J$ be nonempty open intervals and let $F$ be an ordinary
+homeomorphism
+\[
+  S_I\times_K S_J\ \longrightarrow\ S_{aI}\times_K S_{aJ}
+\]
+covering $(w_1,w_2)\mapsto(a w_1,a w_2)$ for a real $a>0$.
+Suppose $F$ permutes the fibers of each of the two marginal
+projections onto the corresponding marginal fibers. Then $a=1$.
+The same conclusion holds if the two partitions are interchanged,
+after permuting target coordinates and the target intervals.
+\end{theorem}
+
+Nothing in the hypotheses specifies the functions induced on
+classical points, their group laws, or a map over any field
+extension. The proof uses a conjugate of multiplication by a
+primitive $p$th root of unity, followed by a one-variable
+completed-field calculation.
+
+\begin{lemma}\label{classical}
+The marginal maps of $F$ induce bijections of classical points,
+and on classical tuples $F$ acts coordinatewise.
+\end{lemma}
+\begin{proof}
+The two projections are quotient maps since they have continuous
+sections obtained by fixing a classical point of the other annulus.
+Thus $F$ induces homeomorphisms $f,g$ on the marginals. A point
+$x\in S_I$ is classical precisely when projection of the full
+fiber of $x$ onto the second marginal is injective. For a classical
+point this projection is the identity on $S_J$. For a nonclassical
+point $E=\HH(x)$ contains some $\alpha\notin K$. Multiply $\alpha$
+by an element of $K^\times$ to put its weight in $J$, using the
+density of the value group of $K$. The distance of this element
+from $K$ is positive, since $K$ is complete. Evaluation at this
+element and the Gauss point of a disc about it of positive radius
+strictly less than this distance have the same norms on all
+$Y-b$, $b\in K$, hence on $K[Y]$, but are different points in
+the relative $E$-annulus. Both lie in the projection fiber by
+the theorem on analytic fibers. This proves the characterization,
+which is invariant under both partition bijections. The argument
+applies to the other marginal and to $F^{-1}$. Classical tuples
+are determined by the two marginal points.
+\end{proof}
+
+We invoke the coordinatewise similarity theorem
+\cite[coordinatewise classical theorem]{crossing}. Under the
+hypotheses now proved it gives $a\in\Q_{>0}$ and
+\[
+     v(f(x)-f(y))=a\,v(x-y)
+       \qquad(x,y\in S_I(K),\ x\ne y).
+\]
+That theorem uses the rational straight-line germs in translated
+coordinates and tropical balancing, and does not require $f$ or
+$g$ to be multiplicative.
+
+\section*{A field action associated with a finite-order marginal}
+Fix a primitive $p$th root of unity $\zeta$ and conjugate the
+analytic torus map $(x,y)\mapsto(\zeta x,y)$ by $F$. The resulting
+ordinary homeomorphism $P$ of the target product induces
+$h=f\circ m_\zeta\circ f^{-1}$ and the identity on its two
+marginals. Thus $P^p=h^p=1$ and on classical points of $S_{aI}$
+\begin{equation}\label{displacement}
+         v(h(x)-x)=v(x)+\frac{a}{p-1}.
+\end{equation}
+Every Gauss point $\eta$ on the first annulus skeleton is fixed
+by $h$. Indeed $f$ carries skeleton points to skeleton points
+at the scaled weights: irrational weights have singleton shells
+and the Gauss section is continuous. Multiplication by $\zeta$
+fixes the skeleton pointwise.
+
+Choose any such $\eta$ of weight $w$. Shrink the first annulus
+to a slab neighborhood of this weight and choose $c\in K^\times$
+so that $v(c)+w$ belongs to the second annulus; arrange the same
+strict inclusion throughout the smaller open weight interval.
+All maps preserve first-coordinate weight except $f$, which
+will no longer be needed. Put $H=\HH(\eta)$, the completion of
+$K(X)$ in its Gauss norm at $w$. The graph section
+\[
+    \gamma(x)=P^{-1}\bigl(\operatorname{graph}_{Y=cX}(h(x))\bigr)
+\]
+is continuous, has first marginal $x$, and at classical $x$ has
+second coordinate $c h(x)$. In $z=\gamma(\eta)$ the value
+$\beta=Y(z)/c$ belongs to the embedded field $H$ in $\HH(z)$.
+This is the auxiliary-coordinate graph lemma
+\cite[graph-neighborhood lemma]{graph}. We recall its short proof.
+Choose nested basic neighborhoods $U_j$ of $z$ in the inverse
+image under $P$ of $|Y-cX|<|p|^j$. On classical points at a
+given first coordinate all second coordinates in $U_j$ are at
+distance $<|p|^j$ from each other, since $P$ induces $(h,1)$.
+This diameter assertion, using only the finitely many polynomial
+norm tests defining $U_j$, passes by existential closedness to
+every algebraically closed valued extension of $K$. In an
+algebraically closed field containing $\HH(z)$, the tuple
+$(X(\eta),Y(z))$ satisfies the tests. Existential closedness
+applied to an algebraic closure of $H$ provides $y_j$ algebraic
+over $H$ satisfying the same tests at $X(\eta)$. Its $H$-conjugates
+also satisfy them since $H$ is henselian. Thus $y_j\to Y(z)$ and
+$\sup_\sigma|y_j-\sigma y_j|\to0$. Ax's fixed-field theorem for
+complete rank-one fields of mixed characteristic identifies
+$\widehat{\overline H}^{\operatorname{Gal}(\overline H/H)}=H$
+\cite[p.~417]{Ax}, proving the claim.
+
+Here is the composition step, for which mere equality of completed
+value groups would not suffice. Use germs of locally bounded
+classical functions near $\eta$: two functions defined on the
+classical part of possibly different neighborhoods can be
+restricted to their intersection. Give this algebra of germs
+the seminorm
+\[
+  \|u\|_\eta =
+     \inf_{V\ni\eta}\ \sup_{x\in V(K)} |u(x)| .
+\]
+Quotient by its null ideal and complete, obtaining a normed
+$K$-algebra $\mathcal B$. Rational functions give germs here:
+denominators are nonzero at the faithful Gauss point, and one
+can shrink to bound numerator and inverse denominator. Their
+germ norm is exactly the Gauss norm, by ordinary continuity of
+evaluations and classical density in neighborhoods of $\eta$.
+Consequently $H\hookrightarrow\mathcal B$ is a closed isometric
+subalgebra. Pullback on classical functions by $h$ is an isometric
+$K$-algebra automorphism $U$ of $\mathcal B$: $h$ and its inverse
+fix $\eta$, preserve classical points, and carry its neighborhoods
+onto neighborhoods. In particular $U^p=1$.
+
+Choose rational functions $r_j\to\beta$ in $H$. Continuity of
+$\gamma$ and of $|Y/c-r_j(X)|$ on a neighborhood of $z$ give
+\[
+        \|h(X)-r_j(X)\|_\eta=|\beta-r_j(X(\eta))|.
+\]
+Indeed the evaluations on classical points are exactly the
+absolute differences on the left, and they converge along the
+neighborhood filter of $\eta$ to the number on the right.
+This proves $U(X)=\beta\in H$. Since $U$ fixes $K$, it carries
+$K(X)$ into $H$: each nonzero polynomial in $X$ has nonzero
+$U$-image by isometry, with inverse in $H$. Closure yields
+$U(H)\subset H$, and $U^p=1$ gives equality. Set $\sigma=U|_H$.
+It is a $K$-linear isometric field automorphism with $\sigma^p=1$.
+By \eqref{displacement} and the norm formula on classical germs,
+\[
+    \frac{|\sigma(X)-X|}{|X|}=\exp\!\left(-\frac{a}{p-1}\right)
+       =:\varepsilon>0 .
+\]
+In particular $\sigma$ is nontrivial.
+
+\section*{The norm of the finite-order operator}
+For any nonnegative integer $i$, factoring the difference of
+the $i$th powers and using $|\sigma X|=|X|$ gives
+$|\sigma(X^i)-X^i|\le\varepsilon |X^i|$. The Gauss norm formula
+yields $|\sigma P-P|\le\varepsilon |P|$ for every $P\in K[X]$.
+In a quotient $P/Q$ use the difference numerator
+$(\sigma P-P)Q-P(\sigma Q-Q)$ and $|\sigma Q|=|Q|$ to obtain the
+same relative bound. By density it holds on $H$. Evaluating
+at $X$ gives equality for the operator norm
+$\|\sigma-1\|=\varepsilon$ on the non-Archimedean Banach
+$K$-space $H$.
+
+An operator $1+D$ of order dividing $p$ with $D\ne0$ satisfies
+$\|D\|\ge |p|^{1/(p-1)}$. Otherwise $0=(1+D)^p-1$ equals $pD$
+plus terms strictly smaller in norm: the middle binomial
+coefficients are divisible by $p$, $\|D\|<1$, and
+$\|D^p\|\le\|D\|^p<|p|\|D\|$. The ultrametric inequality
+contradicts this equality. Applied to $\sigma$ this gives $a\le1$.
+Applying the argument to $F^{-1}$ gives $a^{-1}\le1$, proving
+Theorem \ref{main}.
+
+In a saturated conical rank-two Hitchin chart, a hypothetical
+nonidentity rational lift cannot preserve the full collection of
+coordinate marginal partitions, even up to a permutation.
+Here are details for a box in dimension $d>2$ before cutting down
+to a surface. At each index $j$ the set $G_j$ of source classical
+points whose marginal image is classical is comeager in the
+classical annulus. Indeed the classical endpoints in the
+Berkovich annulus form a dense $G_\delta$: for each $n$ take
+the union of ordinary $K$-centered open discs of radius less
+than $|p|^n$ contained in the annulus. A point in all these
+unions is classical by completeness of $K$. Both these unions
+and their inverse images under the marginal homeomorphism
+are open dense in the ambient annulus, hence relatively open
+dense in its dense classical subspace. This classical subspace
+is Polish, so Baire's theorem gives density of $G_j$.
+Fix the marginal coordinates outside a chosen pair at points of
+their $G_j$. Both source and target slices identify with ordinary
+two-dimensional analytic annulus products by the theorem on
+analytic fibers. The partition bijections carry the source slice
+onto the target slice, with the induced bijections of the two
+remaining marginal partitions. Apply Theorem \ref{main}. This
+test is additional structure on a torus chart. The weight map
+alone does not specify how a homeomorphism acts on these
+marginal partitions.
+
+\section*{One marginal and a cyclotomic symmetry}
+\begin{theorem}\label{one}
+In the two-dimensional box of Theorem \ref{main}, suppose only
+the first marginal partition is carried to the first marginal
+partition. Write $f$ for the resulting annular homeomorphism.
+Then $f$ preserves classical points and multiplies all additive
+disc depths by $a$. In particular it is a similarity on the
+classical points as in the formula following Lemma \ref{classical}.
+If the single conjugate
+$F(m_\zeta,1)F^{-1}$ fixes the second marginal projection, then
+$a\le1$. If $F^{-1}(m_\zeta,1)F$ does so as well, then $a=1$.
+\end{theorem}
+\begin{proof}
+We check what is used in the translated-disc argument of
+\cite[coordinatewise classical theorem]{crossing}. The marginal
+map $f$ exists since the projection is a quotient. Its skeleton
+is preserved: whenever both $t$ and $at$ are irrational, each
+corresponding one-variable shell is a singleton Gauss point.
+These $t$ are dense for every $a>0$. Rationality of $a$ follows
+separately because the ambient fiber interiors occur exactly at
+rational weight tuples (classical points have open plateaux and
+are dense). On the spine $f$ sends depths $t$ to $at$.
+Orientation along the spine fixes the nesting order on the
+subtrees branching off it.
+
+Take a compact nested arc between type-II discs on an off-spine
+branch, extended back towards the spine to include a spine
+segment. Its image is also a nested arc of discs with type-II
+endpoints. Choose classical centers $b,b'$ in its innermost
+source and target discs. Retraction to the open arc is measured
+by $u=v(X-b)$, and on the image by $u'=v(X'-b')=h(u)$ for an
+increasing homeomorphism $h$ of depth intervals. This is a pure
+tree identity on the inverse image of the interior of the arc;
+it uses only the first marginal partition. For any interior
+$u_0$, choose $c\in K^\times$ with $u_0+v(c)\in J$.
+On the graph $Y=c(X-b)$ take the Gauss point of $X-b$ of
+depth $u_0$. Its local image in $(v(X-b),v(Y))$ is exactly the
+line $t=u+v(c)$ as a germ, by the graph Gauss path and the open
+inequality $|Y/(c(X-b))-1|<1$. The raw radial hypothesis already
+gives $v(Y')=a v(Y)$, even though the second marginal need not
+factor. Thus the target local image in $(v(X'-b'),v(Y'))$ is the
+graph of $(h(u),a(u+v(c)))$. These are ordinary translated
+analytic torus coordinates, so local tropicalization is rational
+polyhedral. At rational $u_0$ the target weights are rational
+and the two incident rays in this graph are the complete fan of
+an irreducible residual curve, hence opposite by balancing. At
+irrational $u_0$ distinct rational affine pieces cannot meet:
+their intercepts are rational since at rational nearby source
+depths the two target coordinates are rational. It follows that
+$h$ is affine throughout the arc. Its spine segment forces
+$h(u)=au$ throughout. Such arcs exhaust all finite disc depths.
+Rays to classical endpoints have unbounded disc depth, whereas
+type-IV ends have finite limiting depth since $K$ is complete.
+The same depth identity in both directions therefore preserves
+classical points. Applying it to joins gives the similarity.
+For the second assertion use \eqref{displacement} and the
+completed-field proof above for $P=F(m_\zeta,1)F^{-1}$. This
+gives $a\le1$. Applying it to the inverse under the second
+conjugation hypothesis gives $a^{-1}\le1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Ax} J. Ax,
+\href{https://math.bu.edu/people/jsweinst/AWS/Files/AxZerosOfPolynomialsOverLocalFields.pdf}
+{Zeros of polynomials over local fields---the Galois action}.
+\bibitem{graph} \emph{Continuity and completed residue fields of
+marginal graphs}, project note,
+\nolinkurl{continuity_and_completed_fields_of_marginal_graphs.tex}.
+\bibitem{crossing} \emph{The dendrite of higher-rank attachments
+at a tropical crossing}, project note,
+\nolinkurl{dendrite_of_attachments_at_a_corank_two_crossing.tex}.
+\end{thebibliography}
+\end{document}

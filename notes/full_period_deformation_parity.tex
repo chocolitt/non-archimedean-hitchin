@@ -1,0 +1,676 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{Full-period continuation and a deformation-theoretic parity criterion}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For an actual $\Q_2$-representation with full smooth connected
+spectral surface, single-phase continuation identifies the
+microlocal endomorphism complex with the derived reduction modulo
+two of the ambient endomorphism complex.  Its degree-one
+consequence gives a new sufficient criterion for ramification
+parity.  In particular the criterion applies when the spectral
+surface has the smallest possible increase of irregularity and
+its first integral homology has no $2$-torsion.
+The branch curve need not be smooth or have normal crossings.
+The numerical criterion is an extra hypothesis;
+this is not the unrestricted smooth-spectral theorem.
+
+\section{The original single-phase lattice sheaf}
+
+Let $X$ be a connected smooth projective complex surface, and let
+\[
+ \rho:\pi_1(X)\longrightarrow\mathrm{GL}_r(\Q_2)
+\]
+be semisimple.  Assume its \emph{full} degree-$r$ harmonic spectral
+cycle is reduced, with a smooth connected closed embedding
+$S\hookrightarrow T^*X$ finite over $X$.  Write
+\[
+ \pi:S\longrightarrow X,\qquad
+ \OO_S(R)=\omega_{S/X},\qquad
+ \alpha=c_1(\omega_{S/X})\bmod2\in H^2(S,\F_2).
+\]
+The finite map $\pi$ is flat, since its source is Cohen--Macaulay
+and its target is smooth of the same dimension.
+Set $A=\Z_2$, $k=\F_2$, and $N=X_{\mathbb R}\times S^1$.
+
+We use the original, unramified strict norm-lattice sheaf
+$\cP_0$ on $N$, not its two-front ramified refinement.  The
+following are the clean microlocal inputs from the lattice-sheaf
+construction; see \cite{Micro} for the actual harmonic sheaf
+and \cite{Converse,Bockstein} for the conventions.
+\begin{enumerate}
+\item The sheaf $\cP_0$ is constructible for a finite subanalytic
+stratification, is concentrated in degree zero, and has finite
+free $A$-stalks.  Its rationalization is the local system whose
+restriction in the $X$ direction is $\rho$ and whose time
+monodromy is scalar $2$ or $2^{-1}$, depending on the holonomy
+convention.  The endomorphism local system has trivial time
+monodromy in either convention.
+\item Its nonzero microsupport is the cone on a smooth compact
+single-phase Legendrian $\Lambda\simeq S$ in the positive
+time-covector chart of $S^*N$.  In normalized coordinates its
+covector and phase at $s\in S$ are
+\[
+ (\pi(s),\varphi(s),-\operatorname{Re}(s):1),
+ \qquad \varphi:S\longrightarrow\mathbb R/\Z.
+\]
+Here $s$ in the third entry denotes its cotangent covector in
+$T^*_{\pi(s)}X$, and locally $d\varphi$ is the real part of
+the tautological one-form on $S$.
+\item With the complex Maslov normalization, the microlocal
+object $m=\mu_A\cP_0$ is locally $k$.  Its category of descent
+is the sign-twisted category with class $\alpha$: on a good
+cover of $S$, comparison functors compose with the scalars
+$(-1)^{a_{ijk}}$, for a cocycle $a$ representing $\alpha$.
+In particular the local derived endomorphism sheaves are
+$k_S$ in degrees zero and one, and zero in other degrees.
+\end{enumerate}
+The geometric identification of the sign class with
+$c_1(\omega_{S/X})\bmod2$ is part of this established clean
+microlocal input.  We do not infer it from rational trace maps
+or from a choice of coefficient-field embedding.
+
+Use the translation convention
+\[
+ T_uF(x,t)=F(x,t-u).
+\]
+Strict lattices decrease with $t$ and satisfy
+$L_x(t+1)=2L_x(t)$.  Thus inclusions of lattices give continuation
+maps $c_{u,v}:T_u\cP_0\to T_v\cP_0$ for $u\le v$.
+They compose in the expected way.  Under the time-deck
+identification $T_1\cP_0=\cP_0$,
+\begin{equation}\label{eq:period}
+ c_{0,1}=2\id_{\cP_0}.
+\end{equation}
+Indeed the inclusion $L_x(t)\subset L_x(t-1)$ is followed by
+the time-deck multiplier $2$.  This is an equality of actual
+sheaf maps.
+
+\section{A full-period Sato triangle}
+
+Define $A$-complexes
+\[
+ C_0=\RHom_{A_N}(\cP_0,\cP_0),\qquad
+ M_0=R\Gamma(\Lambda,\mu\mathrm{hom}_A(\cP_0,\cP_0)).
+\]
+Thus $M_0$ is the global microlocal endomorphism complex of $m$;
+it is not the microlocal object $m$ itself.
+
+\begin{proposition}\label{prop:triangle}
+There is a distinguished triangle of perfect $A$-complexes
+\begin{equation}\label{eq:triangle}
+ C_0\xrightarrow{\;2\;}C_0\longrightarrow M_0
+      \longrightarrow C_0[1].
+\end{equation}
+The second arrow is the ordinary microlocalization map.
+In particular
+\[
+ M_0\simeq C_0\otimes_A^L k
+\]
+as $A$-complexes.  No identification of endomorphism algebras
+or of their products is asserted.
+\end{proposition}
+
+\begin{proof}
+Embeddedness of $S$ implies
+\begin{equation}\label{eq:gap}
+ \Lambda\cap T_u\Lambda=\varnothing\qquad(0<u<1).
+\end{equation}
+In fact equality of the base point and normalized cotangent
+covector forces the two points of $S$ to coincide; their phases
+then agree, so a time shift fixing them is integral.
+
+Fix a sufficiently small $\delta>0$ and put
+$C_u=\RHom(\cP_0,T_u\cP_0)$.
+Here is a normalization-sensitive application of the positive
+noncharacteristic deformation theorem.  On $N\times[0,a]$,
+where $a<1$, take the constant family $F$ with fiber $\cP_0$
+and the actual translated family $G$ with fiber $T_u\cP_0$.
+The lattice inclusions define a sheaf map $i:F\to G$,
+with $i_0=\id$.  Both the pair $(F,F)$ and the pair $(F,G)$
+are positively gapped: any additional positive shift less
+than $1-a$ keeps their Legendrians disjoint, by
+\eqref{eq:gap}.  They are also noncharacteristic over the
+parameter interval.  Choose a globally positive contact
+Hamiltonian agreeing with the time Hamiltonian $\tau$ near
+the entire compact time-translation orbit of $\Lambda$;
+this is possible since that orbit lies in $\tau>0$.
+Proposition 3.11 of \cite{KL}, whose positive perturbation
+input is its Proposition 3.10, identifies the Hom complexes
+of these families with their endpoint Hom complexes.
+Postcomposition by $i$ is an equivalence because its
+restriction at zero is the identity.  At the endpoint $a$
+it is therefore exactly the continuation equivalence
+$C_0\to C_a$.  In particular
+\begin{equation}\label{eq:positive}
+ c_{0,1-\delta,*}:C_0\xrightarrow{\sim}C_{1-\delta}.
+\end{equation}
+
+The negative Sato--Sabloff triangle
+\cite[Theorem 3.15]{KL} is
+\[
+ C_{-\delta}\xrightarrow{c_{-\delta,0,*}}C_0
+ \longrightarrow M_0\longrightarrow C_{-\delta}[1].
+\]
+Its arrow has the stated lattice normalization.  Indeed,
+initial-value uniqueness of sheaf quantization
+\cite[Theorem 3.6]{KL} identifies the quantized family for
+the chosen Hamiltonian with the literal translated family:
+their contact movies agree near the nonzero microsupport.
+The canonical short continuation rationalizes to isotopy
+parallel transport, which is the identity in the lifted
+rational trivialization.  A map between the ordinary
+torsion-free lattice sheaves is determined by its
+rationalization, so it is precisely the lattice inclusion.
+Translations by $1-\delta$ and $-\delta$ are the same
+translation of the circle.  After that identification,
+composition of its first arrow with \eqref{eq:positive} is
+postcomposition by $c_{0,1}$.  Equation \eqref{eq:period}
+makes this precisely multiplication by two on $C_0$.
+Replacing the first term by the equivalent complex $C_0$
+gives \eqref{eq:triangle}.
+
+For completeness, finite constructibility on the compact
+triangulable space $N$, with finite free stalks over $A$,
+makes $C_0$ a bounded complex with finitely generated
+$A$-cohomology.  One may compute it using a finite
+constructible cellular model.  Since $A$ is a regular
+discrete valuation ring, this complex is perfect.  The
+triangle then proves perfectness of $M_0$ as well.
+\end{proof}
+
+\begin{remark}
+The proof uses the scalar-period equality only for the
+specific object $\cP_0$.  It does not assert that time-one
+continuation remains the scalar two on all its deformations.
+For example an ambient self-extension can deform the scalar
+time monodromy.  In particular \eqref{eq:triangle} is not a
+claim that the microlocal Yoneda algebra is a formal reduction
+of the ambient algebra.
+\end{remark}
+
+\section{The transgression and the exact dimension identity}
+
+The sign model gives the local-to-global spectral sequence
+\begin{equation}\label{eq:spectral-sequence}
+ E_2^{p,q}=H^p(S,k),\quad q=0,1,
+ \qquad E_2^{p,q}=0\quad(q\ne0,1),
+ \qquad E_2\Longrightarrow H^{p+q}(M_0).
+\end{equation}
+All the abutment groups are $k$-vector spaces, since
+$2\id_m=0$.
+
+\begin{lemma}\label{lem:transgression}
+In \eqref{eq:spectral-sequence}, $d_2^{0,1}(1)=\alpha$.
+Consequently
+\begin{equation}\label{eq:mic-one}
+ H^0(M_0)=k,\qquad
+ \dim_k H^1(M_0)=b_1(S;k)+\mathbf 1_{\alpha=0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The generator of the local group $\Ext_A^1(k,k)$ is
+\[
+ 0\longrightarrow k\longrightarrow A/(4)
+      \longrightarrow k\longrightarrow0.
+\]
+Its automorphisms preserving the end terms are $1+2k$.
+On a triple overlap the sign twist acts on its middle module
+by $(-1)^{a_{ijk}}=1+2a_{ijk}$ modulo four.
+The obstruction to descending the local generator is
+therefore exactly $[a]=\alpha$.  This obstruction is the
+transgression $d_2^{0,1}$; equivalently use the explicit
+two-term-resolution computation in \cite[Section 4]{Bockstein}.
+The five-term exact sequence now gives
+\[
+ 0\longrightarrow H^1(S,k)\longrightarrow H^1(M_0)
+ \longrightarrow k\xrightarrow{\,1\mapsto\alpha\,}H^2(S,k).
+\]
+Connectedness of $S$ proves both assertions.
+\end{proof}
+
+Write
+\[
+ a=h^1(X,\End\rho),\qquad
+ t_2=\dim_k\bigl(H^2(C_0)[2]\bigr),
+\]
+where dimensions involving $\rho$ are over $\Q_2$ and $[2]$
+denotes the subgroup annihilated by two.
+
+\begin{theorem}\label{thm:dimension}
+Under the hypotheses above,
+\begin{equation}\label{eq:dimension}
+ \boxed{\quad b_1(S;k)+\mathbf 1_{\alpha=0}
+          =a+1+t_2.\quad}
+\end{equation}
+Moreover $\End_{\pi_1(X)}(\rho)=\Q_2$ and $H^1(C_0)$ is
+torsion-free over $A$.  In particular $\rho$ is absolutely
+irreducible.
+If $b_1(S;k)\le a$, then $\alpha=0$.
+If $H_1(S,\Z)$ has no $2$-torsion and $\alpha\ne0$, then
+\begin{equation}\label{eq:gap-dimension}
+ b_1(S;\Q)\ge a+2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:triangle} gives universal-coefficient
+exact sequences
+\begin{equation}\label{eq:uct}
+ 0\longrightarrow H^j(C_0)/2H^j(C_0)
+ \longrightarrow H^j(M_0)
+ \longrightarrow H^{j+1}(C_0)[2]\longrightarrow0.
+\end{equation}
+The group $H^0(C_0)=\End(\cP_0)$ is torsion-free: it embeds
+in the product of the endomorphism modules of finitely many
+free stalks.  It contains the identity, so its rank is at
+least one.  Taking $j=0$ and using $H^0(M_0)=k$ shows that
+its rank is exactly one and $H^1(C_0)[2]=0$.  Finite generation
+then implies that $H^1(C_0)$ is torsion-free.
+
+Rationalization commutes with this constructible derived Hom.
+Because scalar time monodromy cancels in the endomorphism
+local system, it yields
+\begin{equation}\label{eq:rational}
+ C_0\otimes_A\Q_2\simeq
+ R\Gamma(X,\End\rho)\otimes_{\Q_2}R\Gamma(S^1,\Q_2).
+\end{equation}
+Thus $h^0(X,\End\rho)=1$ and
+$\operatorname{rank}_A H^1(C_0)=a+1$.
+For a semisimple representation in characteristic zero,
+the first equality implies absolute irreducibility: it is
+preserved by coefficient extension, whereas a decomposable
+semisimple representation has at least two independent
+endomorphisms.
+Taking $j=1$ in \eqref{eq:uct} and using
+Lemma~\ref{lem:transgression} proves \eqref{eq:dimension}.
+If $\alpha\ne0$, that equality gives $b_1(S;k)=a+1+t_2>a$,
+which proves the criterion without any torsion assumption.
+
+The trace pairing, cup product with an ample class, Poincare
+duality, and Hard Lefschetz for semisimple local systems
+\cite[Lemma 2.6]{Simpson} give a nondegenerate alternating
+pairing on $H^1(X,\End\rho)$.  Hence $a$ is even.  This
+complex-coefficient theorem applies over $\Q_2$ by choosing
+a finitely generated coefficient field, embedding it into
+$\C$, and descending the nonzero determinant of the
+cup-product pairing; this does not compare harmonic spectra.
+If $H_1(S,\Z)$ has no $2$-torsion, then
+$b_1(S;k)=b_1(S;\Q)=2q(S)$ is even as well.
+For $\alpha\ne0$, \eqref{eq:dimension} makes $t_2$ odd,
+so $t_2\ge1$, proving \eqref{eq:gap-dimension}.
+\end{proof}
+
+\section{The minimal-irregularity case in every rank}
+
+\begin{corollary}\label{cor:irregularity}
+Suppose $r>1$ and, in addition to the full smooth connected
+spectral hypotheses,
+\[
+ q(S)=q(X)+1,\qquad H_1(S,\Z)[2]=0.
+\]
+Then $\alpha=0$.  In fact
+\[
+ h^1(X,\End^0\rho)=2,\qquad H^2(C_0)[2]=0.
+\]
+The line bundle $\omega_{S/X}$ has an actual holomorphic
+square root.  The spectral point of $\rho$ is in the image
+of the Hitchin map on stable Higgs bundles with vanishing
+rational Chern classes, for every polarization on $X$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:dimension} makes $\rho$ absolutely irreducible.
+Its projective image is unbounded: if it were bounded, its
+projective building map could be chosen constant, and its
+harmonic spectrum would consist only of the scalar form
+with multiplicity $r$.  This contradicts the full reduced
+degree-$r$ spectrum.
+
+The integrality theorem of Esnault--Groechenig
+\cite[Theorem 1.1]{EG}, with the determinant-twist and
+trace/Burnside argument of \cite[Section 2]{Arithmetic}, gives
+\[
+ H^1(X,\End^0\rho)\ne0.
+\]
+Here is the role of the determinant twist.  After a finite
+coefficient extension, take $r$th roots of the determinant
+values on generators of the free part of $H_1(X,\Z)$.
+Twisting by that character makes the determinant finite
+without changing $\End^0\rho$ or the projective image.
+If its $H^1$ vanished, a complex coefficient realization
+would be cohomologically rigid and integral.  All its
+traces, hence all traces in the original local-field
+realization, would be algebraic integers.  Burnside and
+the nondegenerate trace pairing then bound the image in
+a lattice, contradicting projective unboundedness.
+
+The same alternating Hard Lefschetz pairing as above
+applies to $\End^0\rho$.  Its nonzero first cohomology has
+dimension at least two.  Since the trace splits in
+characteristic zero,
+\[
+ a=2q(X)+h^1(X,\End^0\rho)
+      \ge2q(X)+2=2q(S)=b_1(S;k).
+\]
+Theorem~\ref{thm:dimension} gives $\alpha=0$.
+The dimension identity forces equality throughout, proving
+the additional two assertions.
+
+Vanishing of $\alpha$ means that
+$c_1(\omega_{S/X})=2u$ in \emph{integral} cohomology, not
+just modulo torsion.  This follows from the coefficient
+sequence for multiplication by two on $\Z$.
+The integral class $u$ is of type $(1,1)$, so choose a
+holomorphic line bundle $L_0$ with $c_1(L_0)=u$.
+The line $\omega_{S/X}\otimes L_0^{-2}$ is in
+$\operatorname{Pic}^0(S)$, where multiplication by two is
+surjective.  After twisting $L_0$ by an appropriate element
+of $\operatorname{Pic}^0(S)$, obtain a line bundle $L$ with
+\[
+ L^{\otimes2}\simeq\omega_{S/X}.
+\]
+This is also the holomorphic Kummer criterion for the square root.
+
+For clarity we recall the final Higgs construction.
+The smooth spectral surface is Lagrangian, and its normal
+bundle is $T^*S$.  Thus
+\[
+ [TS]+[T^*S]=\pi^*([TX]+[T^*X]),\qquad
+ \frac{\Td(TS)}{\pi^*\Td(TX)}=\exp(-[R]/2).
+\]
+Finite flatness and Grothendieck--Riemann--Roch give
+\[
+ E=\pi_*L,\qquad
+ \ch(E)=\pi_*\exp\bigl(c_1(L)-[R]/2\bigr)=r.
+\]
+Multiplication by the tautological cotangent coordinates
+defines an integrable Higgs field on $E$.
+Connected smooth $S$ is integral, and its generic Higgs
+module is one-dimensional over $\C(S)$.  Since the spectral
+embedding makes the coordinate algebra generated by the
+cotangent coordinates, a Higgs-invariant generic subspace
+is a $\C(S)$-submodule.  There are no nonzero proper such
+subspaces.  This proves stability for every polarization.
+The displayed Chern character gives the required vanishing
+of rational Chern classes.
+\end{proof}
+
+The square-root and Higgs construction in the last two paragraphs
+uses only $\alpha=0$.  Hence the same conclusion holds under the
+general criterion $b_1(S;k)\le h^1(X,\End\rho)$ of
+Theorem~\ref{thm:dimension}, without the additional irregularity
+or integral-homology hypotheses of Corollary~\ref{cor:irregularity}.
+
+\begin{remark}[Why this is the smallest irregularity increase]
+For any full smooth connected spectral cover of degree $r>1$,
+let $\lambda$ be its tautological holomorphic one-form and
+let $\tr\lambda\in H^0(X,\Omega_X^1)$ be the sum of its
+spectral covectors.  The form
+\[
+ \lambda_0=\lambda-\pi^*(\tr\lambda/r)
+\]
+is nonzero: otherwise all spectral roots agree on the etale
+locus, contradicting reducedness.  It has trace zero and
+therefore is not in $\pi^*H^0(X,\Omega_X^1)$.
+Consequently $q(S)\ge q(X)+1$.
+Thus Corollary~\ref{cor:irregularity} treats the extremal
+nontrivial value of this elementary inequality.  It does
+not establish that value for an arbitrary representation.
+\end{remark}
+
+\begin{remark}[Coefficient and deformation limitations]
+The transgression here specifically uses
+$-1=1+2$ in $\Z/4$.  Over a ramified extension with
+uniformizer $\varpi$ and $v(2)\ge2$, the ring
+$O/(\varpi^2)$ already has characteristic two; its first
+local extension does not detect the sign class in this way.
+We make no extension of this criterion to those coefficients.
+Also $h^1(X,\End^0\rho)=2$ is a statement about infinitesimal
+deformations; neither it nor the parity argument asserts
+that the representation moduli germ is reduced or contains
+a nonconstant actual family.
+\end{remark}
+
+\appendix
+\section{The full-degree torsion constraints and their limitation}
+
+This appendix records what all cohomological degrees of
+\eqref{eq:triangle} imply.  The compatible model below tests
+these constraints; it is explicitly \emph{not} a spectral-cover
+or representation example with odd ramification.
+
+Write $e(Y)=\chi_{\mathrm{top}}(Y)$ and set
+\[
+ b=b_1(S;k),\quad c=b_2(S;k),\quad
+ z=h^2(X,\End\rho),
+\]
+\[
+ \delta=\mathbf1_{\alpha\ne0},\quad
+ t=\operatorname{rank}(\alpha\smile-:H^1(S,k)\to H^3(S,k)).
+\]
+Keep $a=h^1(X,\End\rho)$, and put
+$u_i=\dim_k H^i(C_0)[2]$.
+
+\begin{proposition}\label{prop:all-degrees}
+The full-degree constraints are
+\begin{equation}\label{eq:torsion-table}
+ u_0=u_1=u_5=0,\qquad
+ u_2=u_4=b-a-\delta,\qquad
+ u_3=c-t-z=2(b-a)-t.
+\end{equation}
+There is no cohomology outside degrees zero through five.
+Moreover $t$ is even, including when $H_1(S,\Z)$ has
+$2$-torsion.  Thus the necessary inequalities include
+$b-a\ge\delta$ and $t\le2(b-a)$; the middle torsion has
+even dimension automatically.
+\end{proposition}
+
+\begin{proof}
+The spectral sequence \eqref{eq:spectral-sequence} is a module
+over $H^*(S,k)$.  Its sole possible differential is therefore
+$d_2=\alpha\smile-$ from the degree-one row to the
+degree-zero row.  Poincare duality on $S$ makes its ranks
+in columns zero, one, two respectively $\delta,t,\delta$.
+Consequently the dimensions of $H^j(M_0)$ are
+\[
+ (1,\ b+1-\delta,\ c+b-\delta-t,
+        \ c+b-\delta-t,\ b+1-\delta,\ 1).
+\]
+The rational ranks of $H^j(C_0)$, by \eqref{eq:rational}, are
+\[
+ (1,\ a+1,\ z+a,\ z+a,\ a+1,\ 1),
+ \qquad z=r^2e(X)+2a-2.
+\]
+The last equality is the Euler-characteristic identity for
+$\End\rho$, using $h^0=h^4=1$ and $h^1=h^3=a$.
+Universal coefficients \eqref{eq:uct} say that the first
+list equals the second list plus $u_j+u_{j+1}$ in degree
+$j$.  Nakayama's lemma first excludes $H^j(C_0)$ for $j>5$;
+negative degrees vanish since $\cP_0$ is an ordinary sheaf.
+The endpoint equations then give $u_0=u_1=u_5=0$, and
+the remaining equations give the first expressions in
+\eqref{eq:torsion-table}.
+
+The compact-cycle class of $S$ in $T^*X$ is $r$ times
+the zero-section class.  Its self-intersection is both
+$r^2c_2(X)$ and $c_2(T^*S)=e(S)$, so
+\begin{equation}\label{eq:euler-cover}
+ e(S)=r^2e(X),\qquad c=r^2e(X)+2b-2.
+\end{equation}
+This proves $c-z=2(b-a)$ and hence the last expression
+in \eqref{eq:torsion-table}.
+
+Finally the form $(x,y)\mapsto\int_S\alpha xy$ on $H^1(S,k)$
+is alternating.  If $\beta:H^1(S,k)\to H^2(S,\Z)$ is
+the integral Bockstein, then $x^2=\operatorname{red}_2\beta(x)$.
+The product $[R]\beta(x)$ is torsion and hence zero in
+$H^4(S,\Z)=\Z$.  Therefore $\int_S\alpha x^2=0$.
+An alternating form over $k$ has even rank, proving the
+assertion about $t$ and $u_3$.
+\end{proof}
+
+\subsection*{A compatible perfect-complex pattern}
+Consider the numerical data
+\begin{equation}\label{eq:model-data}
+ r=4,\quad e(X)=4,\quad K_X^2=8,\quad q(X)=1,\quad a=4,
+ \qquad q(S)=3,\quad H_1(S,\Z)[2]=0.
+\end{equation}
+Then $e(S)=64$, $b=6$, $c=74$, and $z=70$.
+For $\alpha\ne0$ with $t=4$, the torsion table permits
+\begin{equation}\label{eq:model-complex}
+ H^\bullet(C_0)=
+ (A,\ A^5,\ A^{74}\oplus k,\ A^{74},\ A^5\oplus k,\ A).
+\end{equation}
+Indeed its derived reduction has dimensions
+$(1,6,75,75,6,1)$, exactly the microlocal dimensions above.
+
+There is an explicit perfect $A$-complex with these groups:
+take the direct sum of the indicated free modules in their
+degrees and $k[-2]\oplus k[-4]$, resolving each $k$ by
+$[A\xrightarrow{2}A]$.  The free part is hyperbolically
+self-dual with shift five, and the two torsion terms pair
+perfectly with one another under that same derived duality.
+Thus the model satisfies the perfect-complex consequence
+$C_0\simeq\RHom_A(C_0,A)[-5]$ of Sabloff--Serre duality
+\cite[Theorem 3.16]{KL} and the full-period equivalence.
+Its rational part can be written as $V\otimes H^*(S^1,\Q_2)$,
+where the graded dimensions of $V$ are $(1,4,70,4,1)$;
+these admit Poincare duality and a Hard Lefschetz operator.
+The trace-zero dimensions $(0,2,64,2,0)$ are also consistent
+with the Euler identity and nonrigidity lower bound for
+an actual almost-simple group of type $\mathrm{SL}_4$.
+No such representation is being constructed.
+
+In particular integral perfect duality and rational Hard
+Lefschetz do not themselves contradict the torsion table
+when $\alpha$ evaluates nontrivially on a free integral
+two-cycle.  This model asserts no endomorphism-algebra
+realization or compatibility of all cup products with an
+ambient sheaf; those would be additional inputs.
+
+\subsection*{The surface and the odd class can be projective}
+The $S,\alpha$ portion of this model is not merely a formal
+list of Betti numbers.  Let $C\to B$ be a connected etale
+cyclic triple cover of a genus-two curve, so $g(C)=4$.
+Let $D\to E$ be a cyclic triple cover of an elliptic curve
+branched fully at sixteen points, so $g(D)=17$.
+For example choose eight branch exponents equal to one and
+eight equal to two; their weighted divisor has degree
+twenty-four and has a cubic root in $\operatorname{Pic}(E)$.
+Normalize the resulting cyclic cover to obtain $D$.
+The diagonal cyclic action on $C\times D$ is free because
+its action on $C$ is free.  Set
+\[
+ S=(C\times D)/(\Z/3),\qquad
+ f_B:S\to B,\quad f_E:S\to E.
+\]
+This is a smooth projective surface with
+\[
+ q(S)=3,\qquad e(S)=64,\qquad K_S^2=128.
+\]
+At the prime two, transfer and averaging identify
+$H^1(S,k)$ with the invariants of $H^1(C\times D,k)$,
+namely $H^1(B,k)\oplus H^1(E,k)$, of dimension six.
+The same invariant calculation over $\Q$ gives $b_1(S;\Q)=6$.
+Thus $H_1(S,\Z)$ has no $2$-torsion.
+
+Take $F=f_E^*[\mathrm{point}]$ and $\alpha=F\bmod2$.
+The image of $\{c\}\times D$ is an embedded curve mapping
+to $E$ with degree three, so $F$ evaluates oddly on it.
+In particular $\alpha$ is nonzero on a free integral
+two-cycle, and $F^2=0$.
+The map $(f_B,f_E):S\to B\times E$ has degree three.
+Therefore cup product with $\alpha$ is nondegenerate on
+the four-dimensional $H^1(B,k)$ summand and zero on the
+$H^1(E,k)$ summand, giving $t=4$ as required.
+
+For comparison with the geometric Chern identities, a
+smooth degree-$r$ spectral embedding also satisfies
+\[
+ K_S^2=rK_X^2+2r(r-1)e(X).
+\]
+This follows by taking degree four in
+$[TS]+[T^*S]=\pi^*([TX]+[T^*X])$ and using
+\eqref{eq:euler-cover}.  The values in \eqref{eq:model-data}
+give $128=4\cdot8+96$, so the displayed surface invariants
+are consistent with that necessary numerical identity.
+Actual spectral ramification further satisfies $R^2\in4\Z$:
+degree-one GRR makes $\pi_*[R]$ even, and expansion of
+$K_S=\pi^*K_X+R$ in the preceding identity proves the assertion.
+Our test lift has $F^2=0$.  If an ample test lift is desired,
+replace $F$ by $F+2nH$, where $H$ is ample and $n\ge1$.
+It is ample, represents the same $\alpha$, and its square
+is divisible by four.
+
+\emph{None of these test lifts is asserted to be a
+ramification divisor.}  No finite map $\pi:S\to X$, no
+cotangent embedding, and no representation realizing this
+pattern have been constructed.  In particular replacing
+$F$ by an ample lift does not establish the other
+intersection identities required of actual ramification.
+The example only shows that the full-degree cohomological
+and duality tests above do not supply the missing parity
+theorem.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KL}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization---
+An approach by contact isotopies},
+\href{https://arxiv.org/html/2408.04085v1}{arXiv:2408.04085v1},
+Theorems 3.6 and 3.8, Propositions 3.10--3.11, and
+Theorems 3.15--3.16.
+\bibitem{EG}
+H.~Esnault and M.~Groechenig,
+\emph{Cohomologically rigid local systems and integrality},
+Selecta Math. (N.S.) \textbf{24} (2018), 4279--4292,
+\href{https://arxiv.org/pdf/1711.06436}{arXiv:1711.06436},
+Theorem 1.1.
+\bibitem{Simpson}
+C.~T.~Simpson, \emph{Higgs bundles and local systems},
+Publ. Math. IHES \textbf{75} (1992), 5--95,
+\href{https://pmihes.centre-mersenne.org/articles/10.1007/BF02699491/}
+{primary publication}, Lemma 2.6.
+\bibitem{Converse}
+\emph{From clean positive lattice sheaves to harmonic building maps}.
+Companion note \path{clean_lattice_sheaf_harmonic_converse.tex}.
+\bibitem{Micro}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf}.
+Companion note \path{harmonic_lattice_microsupport.tex}.
+\bibitem{Bockstein}
+\emph{The integral microlocal Bockstein and its coefficient obstruction}.
+Companion note \path{integral_microlocal_bockstein_obstruction.tex}.
+\bibitem{Arithmetic}
+\emph{Global restriction and rigidity tests for smooth spectral surfaces}.
+Companion note \path{global_arithmetic_restriction_tests.tex}.
+\end{thebibliography}
+\end{document}

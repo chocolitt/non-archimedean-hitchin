@@ -1,0 +1,510 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\im}{\operatorname{im}}
+
+\title{Low-index ramification in a smooth spectral tensor product}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+Over a minimal surface of general type, a factor of a full smooth
+spectral tensor product cannot have a corank-two point if all
+its generic divisorial ramification indices are at most three.
+Its ramification divisor may be singular, reducible, or have
+multiplicity two along some components; several ramified points
+over one general branch point are allowed.  The argument uses
+intrinsic second and third differentials and an unramified map
+of a possibly singular curve into a line bundle.
+When the ramification divisor is reduced, the corank-one theorem
+of \cite{Relations} then makes it a disjoint union of smooth
+square-zero curves immersed into the base.  That additional
+conclusion is not asserted for index-three components
+by the corank theorem alone.  The companion note
+\cite{Mixed} now supplies it using a mixed nilradical
+filtration, with cyclic index-three germs in place of folds.
+No simple-normal-crossing conclusion for their branch images in
+arbitrary degree is asserted, and this note does not prove the
+general mixed-characteristic ramification-parity theorem.
+
+\section{Statement and intersection identities}
+
+Let $X$ be a connected smooth projective minimal complex surface
+of general type.  Thus $K_X$ is nef and $K_X^2>0$.
+Let
+\[
+ T_i\subset T^*X,\qquad p_i:T_i\longrightarrow X
+ \quad(i=1,2)
+\]
+be full smooth finite spectral surfaces of degrees $a,b>1$.
+Assume that all $ab$ generic sum covectors are distinct and that
+their sum map identifies
+\begin{equation}\label{eq:fiber-product}
+ S=T_1\times_XT_2
+\end{equation}
+with a smooth embedded surface in $T^*X$.
+If one starts instead with the reduced closures of the two
+generic root sets and assumes only that their full embedded
+sum spectrum is smooth, the factor theorem
+\cite[Theorem 1]{Tensor} supplies exactly these hypotheses.
+All finite maps here are flat by miracle flatness.
+The tautological one-forms on these projective surfaces are
+closed, so the embeddings are Lagrangian.
+
+Put
+\[
+ R_i=\operatorname{Ram}(p_i),\qquad B_i=(p_i)_*R_i,
+ \qquad c_X=c_2(X).
+\]
+The $B_i$ include their pushforward multiplicities.
+
+\begin{theorem}\label{thm:corank}
+Suppose every generic divisorial ramification index of
+$p_1$ is two or three; equivalently, every nonzero
+coefficient of $R_1$ is one or two.  Then $dp_1$ has
+rank one at every point of the support of $R_1$.
+In particular $p_1$ has no corank-two points.
+No ramification or branch hypothesis is imposed on $p_2$.
+\end{theorem}
+
+We record the two identities used in the proof:
+\begin{equation}\label{eq:chern}
+ 2K_XB_i+R_i^2=2d_i(d_i-1)c_X,
+ \qquad (d_1,d_2)=(a,b),
+\end{equation}
+\begin{equation}\label{eq:pair}
+ B_1B_2=ab(a-1)(b-1)c_X.
+\end{equation}
+Here and below products of divisor classes denote intersection
+numbers on their indicated surfaces.
+For completeness, if $T\subset T^*X$ is a smooth degree-$d$
+Lagrangian spectral surface, its normal bundle is $\Omega_T^1$.
+The compact cycle $[T]$ is homologous to $d[X]$ in $T^*X$,
+by fiberwise contraction.  Self-intersection therefore gives
+$c_2(T)=d^2c_X$.  The tangent and normal exact sequence gives
+\[
+ K_T^2-2c_2(T)=d(K_X^2-2c_X),\qquad
+ K_T^2=dK_X^2+2d(d-1)c_X.
+\]
+Substitute $K_T=p^*K_X+R$ to obtain \eqref{eq:chern}.
+For the fiber product, relative dualizing bundles multiply,
+so $R_S=q_1^*R_1+q_2^*R_2$.  Its square is
+\[
+ R_S^2=bR_1^2+aR_2^2+2B_1B_2.
+\]
+Applying \eqref{eq:chern} to $S$ and to its two factors
+gives \eqref{eq:pair}.  These arguments and the required
+flat projection formulas are also recorded in \cite{Tensor}.
+
+\section{Kernel and image lines on normalized ramification}
+
+Write $T=T_1$, $p=p_1$, and
+\[
+ R=R_1=\sum_j w_jR_j,\qquad w_j\in\{1,2\},
+\]
+where the $R_j$ are the distinct reduced irreducible components.
+For each irreducible component take its normalization
+\[
+ \nu_j:C_j\longrightarrow R_j\subset T,
+ \qquad f_j=p\nu_j:C_j\longrightarrow X,
+ \qquad \Gamma_j=p_*R_j.
+\]
+Thus $B_1=\sum_jw_j\Gamma_j$; the cycle $\Gamma_j$
+includes the degree of $R_j$ over its image, but not the
+ramification weight $w_j$.
+For a moment omit the index $j$.  On the smooth curve $C$
+let $K$ be the kernel line of $\nu^*dp$, and let
+$I\subset f^*T_X$ be its saturated image line.  There is
+a uniquely determined effective divisor $A$ such that
+\begin{equation}\label{eq:tangent}
+ 0\longrightarrow K\longrightarrow\nu^*T_T
+       \longrightarrow I(-A)\longrightarrow0.
+\end{equation}
+Indeed the generic rank is one, and submodules of a line
+bundle on a smooth curve are given by effective divisors.
+The divisor $A$ is supported exactly at preimages of points
+where $dp$ has rank zero: rank one supplies a unit matrix
+entry, whereas at rank zero every entry vanishes.
+
+Let $W=f^*\Omega_X^1$.  The vertical derivative of the
+spectral embedding maps $K$ into $W$.  It never vanishes,
+because a vector in $\ker(dp)$ killed by the vertical
+derivative would be killed by the full embedding derivative.
+The Lagrangian condition identifies its generic image with
+$\Ann(I)$.  Both are line subbundles, so the identification
+extends across every point of $C$:
+\begin{equation}\label{eq:ann}
+ K\simeq\Ann(I)=f^*\omega_X\otimes I.
+\end{equation}
+In particular, writing $M=I^\vee$, there is an exact sequence
+\begin{equation}\label{eq:cotangent}
+ 0\longrightarrow K\longrightarrow W\longrightarrow M
+       \longrightarrow0.
+\end{equation}
+Taking determinants in \eqref{eq:tangent}, using
+$\omega_T=p^*\omega_X\otimes\OO_T(R)$, and then using
+\eqref{eq:ann}, gives the exact line-bundle identity
+\begin{equation}\label{eq:K-square}
+ K^{\otimes2}
+       \simeq\nu^*\OO_T(-R)\otimes\OO_C(A).
+\end{equation}
+
+\begin{lemma}\label{lem:second}
+On a normalized ramification component of generic index two
+there is a generically nonzero intrinsic differential
+\[
+ q_2:K^{\otimes2}\longrightarrow f^*T_X/I\simeq K^\vee.
+\]
+On a component of generic index three there is instead a
+generically nonzero intrinsic differential
+\[
+ q_3:K^{\otimes3}\longrightarrow f^*T_X/I\simeq K^\vee.
+\]
+Thus the respective line bundles $K^{-3}$ and $K^{-4}$
+have nonzero sections.  In both cases $\deg K\le0$.
+\end{lemma}
+\begin{proof}
+First construct the mixed Hessian
+\begin{equation}\label{eq:mixed-hessian}
+ B:K\otimes\nu^*T_T\longrightarrow f^*T_X/I.
+\end{equation}
+In local source and target coordinates, take the Hessian
+of the coordinate functions of $p$, with one input in
+$K$, and project to $f^*T_X/I$.
+Under a source coordinate change, the extra term lies
+in the image of $dp$, hence in $I$.  Under a target
+coordinate change, the extra term is its Hessian
+evaluated on $dp(v),dp(w)$; it vanishes because
+$v\in K$.  The mixed Hessians therefore glue.
+This remains valid at rank-zero points: the saturated
+line $I$ is still defined and contains the actual image.
+Dualizing $K=\Ann(I)$ identifies $f^*T_X/I$ with $K^\vee$.
+
+At generic index two the local model is
+$(z,w)\mapsto(z,w^2)$.  Restricting \eqref{eq:mixed-hessian}
+to $K^{\otimes2}$ gives $q_2$, whose value on
+$\partial_w^{\otimes2}$ is twice a nonzero normal target
+vector.  It is generically nonzero.
+
+At generic index three use the local model
+$(z,w)\mapsto(z,w^3)$.  The entire mixed Hessian
+\eqref{eq:mixed-hessian} vanishes at a general point
+of the ramification curve, including when its second
+input is arbitrary.  It therefore vanishes identically
+as a bundle homomorphism on $C$.
+Now take the pure third coordinate derivative of $p$
+on three vectors in $K$, modulo $I$.
+For a source coordinate change, its additional terms
+on a repeated input $v\in K$ have the form
+\[
+ 3\,d^2p(v,a)+dp(b),
+\]
+where $a,b$ are the corresponding higher coordinate
+derivatives.  The first term vanishes modulo $I$
+by $B=0$, and the second lies in $I$.
+For a target coordinate change, every extra term
+contains $dp(v)$ and is zero.  Polarization gives
+the same assertion on $K^{\otimes3}$, so these pure
+third derivatives glue to $q_3$ without choosing a
+connection or dividing by a vanishing differential.
+In the generic local model its value on
+$\partial_w^{\otimes3}$ is six times a nonzero normal
+target vector.  It is generically nonzero.
+
+The maps $q_2,q_3$ are respectively sections of
+$K^{-3},K^{-4}$.  Their nonvanishing proves the
+degree assertion in characteristic zero.
+\end{proof}
+
+\section{Positivity of the projected covector line}
+
+Return to the indices $j$, and write
+\[
+ k_j=\deg K_j,\quad a_j=\deg A_j,\quad
+ t_j=R\cdot R_j,\quad s_j=R_j^2.
+\]
+Equations~\eqref{eq:K-square} and \eqref{eq:cotangent} give
+\begin{equation}\label{eq:degrees}
+ 2k_j=a_j-t_j,\qquad
+ \deg M_j=K_X\Gamma_j-k_j
+       =K_X\Gamma_j+\frac{t_j-a_j}{2}.
+\end{equation}
+
+\begin{lemma}\label{lem:positive}
+For every component, $\deg M_j>0$.
+\end{lemma}
+\begin{proof}
+Nefness of $K_X$ and Lemma~\ref{lem:second} give
+$\deg M_j\ge0$.  If $k_j<0$, the inequality is strict.
+It remains to treat $k_j=0$.
+
+Let $E_j$ be the zero divisor of
+$df_j:T_{C_j}\to I_j$.  Factoring this map through
+$I_j(-A_j)$ shows that
+\[
+ E_j=A_j+T_j\quad\text{for an effective divisor }T_j.
+\]
+Let $\Delta_j$ be the conductor divisor of the integral
+Cartier curve $R_j$ in the smooth surface $T$, so
+\[
+ \nu_j^*\omega_{R_j}=\omega_{C_j}(\Delta_j),
+ \qquad \deg\Delta_j=2\delta_j.
+\]
+Adjunction and $I_j=T_{C_j}(E_j)$ give
+\[
+ K_j\simeq\nu_j^*\OO_T(-R-R_j)
+           \otimes\OO_{C_j}(\Delta_j+E_j).
+\]
+Its degree, together with $2k_j=a_j-t_j$, shows that
+when $k_j=0$,
+\begin{equation}\label{eq:zero-k}
+ t_j=a_j,\qquad s_j=2\delta_j+\deg T_j\ge0.
+\end{equation}
+
+Write $\Gamma_j=m_j\Gamma_j^{\mathrm{red}}$, where $m_j$ is the
+degree of $R_j$ over its reduced branch image.  At its
+generic point the ramification index is $w_j+1$, so
+$p^*\Gamma_j$ has coefficient $(w_j+1)m_j$ along
+$R_j$.  All its other components are effective and
+distinct from $R_j$.  Hence
+\[
+ \Gamma_j^2=R_j\cdot p^*\Gamma_j
+       \ge(w_j+1)m_j s_j\ge0.
+\]
+If $K_X\Gamma_j=0$, Hodge index for the positive-square class
+$K_X$ would instead give $\Gamma_j^2<0$: $\Gamma_j$ is a nonzero
+effective class and is therefore not numerically zero.
+This contradiction proves $K_X\Gamma_j>0$ in the remaining
+case, and hence $\deg M_j>0$.
+\end{proof}
+
+\section{A normal-line inequality for a singular curve}
+
+\begin{lemma}\label{lem:normal}
+Let $C$ be a smooth projective complex curve, $M$ a line
+bundle, and $g:D\to C$ a reduced finite flat curve of
+degree $b$.  Suppose an over-$C$ morphism
+\[
+ j:D\longrightarrow Y=\Tot(M)
+\]
+is unramified.  Let $Z$ be its reduced image and let
+$e=\deg(Z/C)\le b$.  Then $D$ has a normal line $N_j$
+for this immersion, with
+\begin{equation}\label{eq:normal-line}
+ N_j\simeq\omega_{D/C}\otimes g^*M,
+ \qquad \deg N_j\le be\deg M.
+\end{equation}
+Equivalently,
+\[
+ \deg\omega_{D/C}\le b(e-1)\deg M.
+\]
+If $\deg M>0$, the last bound is at most
+$b(b-1)\deg M$.
+The curve $D$ need not be smooth, and $j$ need not be
+globally injective.
+\end{lemma}
+\begin{proof}
+The morphism $j$ is finite, since $D$ is finite over
+$C$ and $Y$ is affine over $C$.  An unramified map is
+locally a closed embedding in the complex analytic
+topology.  Its reduced one-dimensional image germ in
+the smooth surface $Y$ is Cartier.  The resulting
+normal lines glue to $N_j$; equivalently this is the
+dual conormal line of the unramified local complete
+intersection morphism.  Adjunction gives
+\[
+ N_j=\omega_D\otimes j^*\omega_Y^{-1}
+     =\omega_{D/C}\otimes g^*M.
+\]
+
+The finite curve $Z$ is reduced with every component
+dominating $C$, so it is flat of degree $e$.  Its algebra
+is generated by the line-bundle coordinate.  Locally
+that coordinate has a monic equation of degree $e$,
+and $1,z,\ldots,z^{e-1}$ are a basis: the characteristic
+polynomial gives generation, and equal ranks give
+independence.  These equations transform as sections
+of $M^e$, whence
+\[
+ \OO_Y(Z)\simeq\operatorname{pr}^*M^e.
+\]
+
+The defining equation of $Z$ induces a global homomorphism
+\begin{equation}\label{eq:normal-map}
+ N_j\longrightarrow j^*\OO_Y(Z)=g^*M^e.
+\end{equation}
+Locally, if $Q=0$ defines the image germ at the chosen
+source point and $P=0$ defines the whole image, write
+$P=QH$.  The map is multiplication by $H|_D$ on the
+normal line.  At every generic point of $D$ it is
+nonzero, since $Z$ is reduced.  Thus it is injective
+with finite-length cokernel, even if $D$ is singular
+or reducible.  Taking degrees gives
+$\deg N_j\le\deg g^*M^e=be\deg M$.
+Here the degree of an invertible sheaf on $D$ may be
+defined as its Euler characteristic minus
+$\chi(\OO_D)$; the same degree is obtained on the
+normalization.  This proves the inequality without
+assuming that $D$ is smooth.
+\end{proof}
+
+\section{The second factor supplies the unramified curve map}
+
+For each $j$ form
+\[
+ D_j=C_j\times_XT_2,\qquad
+ g_j:D_j\to C_j,\qquad q_j:D_j\to T_2.
+\]
+The two factors have no common branch component.
+Otherwise over a general point of that component
+both differential images would be its tangent line,
+and the fiber product would have a three-dimensional
+tangent space, contradicting \eqref{eq:fiber-product}.
+Consequently $D_j$ is generically etale over $C_j$.
+It is finite flat of degree $b$, hence reduced:
+a nilpotent section vanishes generically and would
+be torsion over the smooth curve $C_j$.
+Finite flat base change also gives
+\begin{equation}\label{eq:dualizing-degree}
+ \omega_{D_j/C_j}=q_j^*\omega_{T_2/X},\qquad
+ \deg\omega_{D_j/C_j}=\Gamma_jB_2.
+\end{equation}
+The degree equality follows by the flat projection
+formula, since $\omega_{T_2/X}=\OO_{T_2}(R_2)$.
+
+Project the second factor's tautological covector by
+$f_j^*\Omega_X^1\to M_j=I_j^\vee$.  This defines
+\[
+ j_j:D_j\longrightarrow\Tot(M_j).
+\]
+We claim that it is unramified everywhere.
+At a point represented by $(c,t_2)$, a tangent vector
+to $D_j$ is a pair $(v,w)$ satisfying
+$df_j(v)=dp_2(w)$.  A vector killed by $dj_j$ must
+have $v=0$, because $j_j$ is over $C_j$.  Thus
+$w\in\ker(dp_2)$.
+If $p_2$ is etale, then $w=0$.
+
+If $p_2$ is ramified, smoothness of the full fiber
+product forces both $dp_1$ and $dp_2$ to have rank one,
+with distinct image lines $I_1,I_2$ at their respective
+source points.  Indeed their images must together
+span $T_X$; in particular a rank-zero point of $p_1$
+can meet only an etale point of $p_2$.
+The vertical derivative of the second spectral
+embedding maps its one-dimensional kernel
+isomorphically onto $\Ann(I_2)\subset\Omega_X^1$.
+Its projection to $I_1^\vee=M_j|_c$ is nonzero since
+$I_1\ne I_2$.  Hence $dj_j(v,w)=0$ again implies
+$w=0$.  This tangent calculation is valid even when
+$df_j=0$ and $D_j$ is singular.  It proves the claim.
+
+Apply Lemmas~\ref{lem:positive} and \ref{lem:normal},
+using \eqref{eq:dualizing-degree}.  For every component,
+\begin{equation}\label{eq:component-bound}
+ \Gamma_jB_2\le b(b-1)\deg M_j.
+\end{equation}
+This did not require projected roots to be generically
+distinct: the reduced image may have any degree
+$e_j\le b$.
+
+\section{Summing eliminates every rank-zero defect}
+
+Multiply \eqref{eq:degrees} by the ramification weights
+$w_j$ and sum.  Since $R_1=\sum_jw_jR_j$ and
+$B_1=\sum_jw_j\Gamma_j$, equation~\eqref{eq:chern} gives
+\[
+ \sum_jw_j\deg M_j
+   =K_XB_1+\frac{R_1^2-\sum_jw_j a_j}{2}
+   =a(a-1)c_X-\frac12\sum_jw_j a_j.
+\]
+Likewise multiply the component inequalities
+\eqref{eq:component-bound} by $w_j$ and sum.
+Together with \eqref{eq:pair}, this yields
+\[
+ ab(a-1)(b-1)c_X=B_1B_2
+ \le b(b-1)\left(a(a-1)c_X-\frac12\sum_jw_j a_j\right).
+\]
+Every $w_j$ is positive and every $a_j$ is nonnegative,
+so all $a_j$ are zero.  The
+description following \eqref{eq:tangent} now excludes
+every rank-zero point of $dp_1$.  This proves
+Theorem~\ref{thm:corank}.
+
+\begin{corollary}\label{cor:ramification}
+Under the hypotheses of Theorem~\ref{thm:corank}, assume
+in addition that $R_1$ is reduced.  Then the
+irreducible components of $R_1$ are disjoint smooth
+curves of self-intersection zero, and their maps to
+$X$ are immersions.  In particular every ramification
+germ of $p_1$ is an ordinary fold.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:corank} supplies constant rank one
+along the entire reduced ramification divisor.
+Apply the corank-one theorem of \cite{Relations},
+which allows singular and reducible ramification and
+several generic folds over a branch component.
+It gives the stated geometry and the vanishing of
+the normalization contact divisors.  At a smooth
+ramification curve, reducedness and this
+transversality of the kernel give the ordinary
+fold local model.
+\end{proof}
+
+\begin{remark}
+The conclusion concerns the ramification in the
+source.  Several folds may lie above the same
+branch point, and distinct immersed branch images
+can have additional global intersections.
+No normal-crossing or product-quotient conclusion
+for arbitrary degree follows here without a
+further argument.  Theorem~\ref{thm:corank} allows
+index-three components, but does not on its own give
+the analogous smoothness and cyclic-source conclusion;
+that additional step is proved in \cite{Mixed}.
+The minimal-general-type
+hypothesis was used specifically to prove
+$\deg M_j>0$; it was not replaced by an unproved
+global nefness assertion for $\Omega_X^1$.
+\end{remark}
+
+\begin{remark}[Why the jet argument stops at index three]
+The mixed-Hessian vanishing is sufficient to make the
+pure third derivative intrinsic.  It does not by itself
+make the pure fourth derivative intrinsic: source
+coordinate changes can contribute a term $d^2p(a,a)$
+with neither input in $K$.  The vanishing of
+\eqref{eq:mixed-hessian} does not remove this term.
+No extension to generic ramification indices at least
+four is asserted.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Mixed}
+Companion working note,
+\emph{Nefness for mixed double and triple ramification relations},
+\nolinkurl{notes/low_index_ramification_relation_nefness.tex}.
+\bibitem{Tensor}
+Companion working note,
+\emph{Tensor factors of smooth embedded spectral surfaces},
+\nolinkurl{notes/smooth_tensor_factor_bound.tex}.
+\bibitem{Relations}
+Companion working note,
+\emph{Ramified-point relations and nefness for spectral tensor factors},
+\nolinkurl{notes/ramification_relation_nefness.tex}.
+\end{thebibliography}
+\end{document}

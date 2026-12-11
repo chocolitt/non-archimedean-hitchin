@@ -1,0 +1,426 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{The tame cubic coefficient tower and its three bands}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+An explicit tame cubic coefficient extension supplies two
+canonical self-extensions of the refined harmonic lattice
+sheaf and genuine third layers for both.  Their microlocal
+generator vectors are nonzero on all three phase components,
+but span only the augmentation-zero hyperplane.
+The third layers still have characteristic-two microlocal
+coefficients.  A fourth layer is not constructed.
+Keeping the full time period equal to two obstructs such a
+fourth lift already on a three-front circle; this local
+polynomial obstruction is distinct from the global
+ramification sign obstruction.  No parity theorem is
+proved by this coefficient construction.
+
+\section{Coefficients and the actual three-lattice decomposition}
+
+Put
+\[
+ A'=\Z_2[\zeta],\qquad \zeta^2+\zeta+1=0,\qquad
+ O=A'[\varpi]/(\varpi^3-2),\qquad k=O/(\varpi)=\F_4.
+\]
+The degree-three extension is tame, with coefficient
+automorphism $\sigma(\varpi)=\zeta\varpi$ fixing $A'$.
+In particular $\zeta-1$ and $\zeta^2-1$ are units.
+
+Use the original $\Z_2$ lattice sheaf of a semisimple
+$\Q_2$-representation on a smooth projective complex
+surface $X$.  Suppose its full reduced spectral surface
+$S\hookrightarrow T^*X$ is smooth, connected, embedded,
+and finite over $X$.
+Let $P_0$ denote the original sheaf after extending
+coefficients to $A'$, and let $P$ be its cubic refined
+$O$-lattice sheaf on $N=X_{\mathbb R}\times\R/\Z$.
+Time is kept in the original normalization:
+\[
+ T_sF(x,t)=F(x,t-s),\qquad L(t+1)=2L(t),
+ \qquad z_P=2\id.
+\]
+Here $z$ is positive full-period continuation; parallel
+transport conventions can invert the scalar holonomy.
+Set $P_j=T_{j/3}P_0$ for $j=0,1,2$.
+
+The coefficient expansion gives an actual decomposition
+\begin{equation}\label{eq:decomposition}
+ \Res_{A'}P=P_0\oplus P_1\oplus P_2,
+ \qquad(v_0,v_1,v_2)\longmapsto
+ v_0+\varpi v_1+\varpi^2v_2.
+\end{equation}
+For example, on one apartment line with phase $f$, the
+refined lattice is
+$\varpi^{\lfloor3(t-f)\rfloor+1}O$.
+Its three $A'$-coefficients are exactly the lattices of
+$P_0$, $T_{1/3}P_0$, and $T_{2/3}P_0$.
+This calculation respects the original rational transition
+maps, so the decomposition is global.
+
+Write the positive third-period maps as
+\[
+ P_0\xrightarrow{a}P_1\xrightarrow{b}P_2\xrightarrow{c}P_0.
+\]
+Every cyclic product is multiplication by two.
+On \eqref{eq:decomposition}, multiplication by $\varpi$
+and coefficient conjugation are
+\begin{equation}\label{eq:JT}
+ J=\begin{pmatrix}0&0&c\\a&0&0\\0&b&0\end{pmatrix},
+ \qquad T=\operatorname{diag}(1,\zeta,\zeta^2),
+ \qquad J^3=2,\quad T^3=1,\quad TJ=\zeta JT.
+\end{equation}
+The refined nonzero microsupport has three disjoint
+components $\Lambda_j=T_{j/3}\Lambda_0\simeq S$.
+On each the normalized microstalk is $k$, in the sign
+category with class
+\[
+ \alpha=c_1(\omega_{S/X})\bmod2.
+\]
+These are the clean inputs of \cite{Micro,Period}; the
+coefficient subdivision does not change the sign class.
+
+\section{Bands and canonical conjugate self-extensions}
+
+The residue has a canonical decomposition
+\begin{equation}\label{eq:bands}
+ F=P/\varpi P=B_0\oplus B_1\oplus B_2,
+ \qquad
+ B_0=P_0/cP_2,\quad B_1=P_1/aP_0,\quad B_2=P_2/bP_1.
+\end{equation}
+Indeed $J(P_0\oplus P_1\oplus P_2)
+=cP_2\oplus aP_0\oplus bP_1$.
+All three quotients are killed by two and have their
+$O$-action through $k$.
+Let $e_j$ be the residue projector and use the coefficient
+triangle
+\[
+ P\xrightarrow{\varpi}P\xrightarrow{q}F
+   \xrightarrow{\beta}P[1].
+\]
+The actual ambient band classes
+\begin{equation}\label{eq:band-classes}
+ h_j=\beta e_jq\in\Ext_O^1(P,P)
+ \quad\text{satisfy}\quad
+ \varpi h_j=0,\qquad h_0+h_1+h_2=0.
+\end{equation}
+This is the three-band version of the construction in
+\cite{Band}; no splitting of coefficient endomorphism
+algebras is asserted.
+
+Put
+\[
+ E=O\otimes_{A'}\Res_{A'}P,\qquad
+ x=1\otimes J,\qquad \mathcal T=1\otimes T.
+\]
+These are $O$-linear operators, with
+$x^3=\varpi^3$ and $\mathcal T x=\zeta x\mathcal T$.
+For $i=1,2$ set
+\[
+ E_i=E/(x-\varpi)(x-\zeta^i\varpi)E.
+\]
+
+\begin{proposition}\label{prop:extensions}
+There is an ordinary free-stalk self-extension
+\begin{equation}\label{eq:selfextension}
+ 0\longrightarrow P\xrightarrow{j_i}E_i
+ \xrightarrow{m}P\longrightarrow0,\qquad
+ j_i(p)=(x-\varpi)(1\otimes T^{-i}p),
+ \quad m(d\otimes p)=dp.
+\end{equation}
+Its class $\epsilon_i$ is
+\begin{equation}\label{eq:factorization}
+ \epsilon_i=\beta\overline D_iq
+ =\sum_{j=0}^2\frac{\zeta^{ij}}{\zeta^i-1}h_j,\qquad
+ D_i=\frac{T^i}{\zeta^i-1}.
+\end{equation}
+In particular $\varpi\epsilon_i=0$.
+\end{proposition}
+\begin{proof}
+At a stalk, $E$ is a sum of copies of
+$O[x]/(x^3-\varpi^3)$.
+The monic quadratic quotient defining $E_i$ is free of
+rank two over $O$.  Its evaluation at $x=\varpi$ has
+kernel generated by $x-\varpi$, on which right $x$ acts
+by $\zeta^i\varpi$.
+The factor $T^{-i}$ makes the displayed kernel map
+$O$-linear, proving \eqref{eq:selfextension}.
+
+The $O$-linear map on $E$ defined by
+$f_i(d\otimes p)=dD_i(p)$ descends to $E_i$.
+Indeed $D_iJ=\zeta^i JD_i$, and the quadratic relation
+is sent to
+\[
+ \bigl(\zeta^{2i}-(1+\zeta^i)\zeta^i+\zeta^i\bigr)J^2D_i=0.
+\]
+Moreover
+\[
+ f_ij_i=[D_i,J]T^{-i}=J=\varpi\id_P.
+\]
+The operator $D_i$ preserves $JP$, so it induces an
+$O$-linear endomorphism $\overline D_i$ of $F$.
+The identity $qf_i=\overline D_iqm$ identifies the
+self-extension with the pullback of the coefficient
+extension along $\overline D_iq$, exactly as in
+\cite[Section 2]{Band}.
+On $B_j$, $\overline D_i$ is the scalar
+$\zeta^{ij}/(\zeta^i-1)$, giving
+\eqref{eq:factorization}.
+\end{proof}
+
+\begin{proposition}\label{prop:vectors}
+The local DVR-extension vectors of the band classes are
+$e_j-e_{j-1}$, with indices modulo three.
+Their $k$-span, and the span of the two conjugate classes,
+is exactly
+\[
+ H=\{(v_0,v_1,v_2)\in k^3:v_0+v_1+v_2=0\}.
+\]
+The vectors of $\epsilon_1,\epsilon_2$ are respectively
+\begin{equation}\label{eq:fourier}
+ (1,\zeta,\zeta^2),\qquad(1,\zeta^2,\zeta).
+\end{equation}
+\end{proposition}
+\begin{proof}
+On $\Lambda_j$, microlocalization of $E$ is
+$O\otimes_{A'}k=O/(2)=O/(\varpi^3)$; right $x$ acts
+by zero and $\mathcal T$ by $\zeta^j$.
+The omitted factor gives an exact sequence $P\to E\to E_i$,
+whose first map is
+$(x-\varpi)(x-\zeta^i\varpi)(1\otimes T^i)$.
+Its microlocal map is a unit times $\varpi^2$.
+Thus the microlocal middle module of
+\eqref{eq:selfextension} is $O/(\varpi^2)$.
+Its injection is $-\zeta^{-ij}\varpi$ and its quotient
+is ordinary reduction to $k$.
+Relative to the standard injection $\varpi$, the
+extension coefficient is $-\zeta^{ij}=\zeta^{ij}$ in $k$.
+This proves \eqref{eq:fourier}.
+
+Equivalently, the two endpoints of $B_j$ give coefficients
+$1$ on $\Lambda_j$ and $-1$ on $\Lambda_{j-1}$.
+One can also recover these three band vectors uniquely
+from \eqref{eq:band-classes}, \eqref{eq:factorization},
+and \eqref{eq:fourier}; the resulting Fourier matrix
+is invertible because three is a unit.
+The two displayed vectors are independent and have sum
+of coordinates zero, proving the span assertion.
+\end{proof}
+
+All entries in \eqref{eq:fourier} are nonzero: these
+classes do have a local generator on every component.
+Nevertheless neither $(1,1,1)$ nor any single-component
+generator belongs to their span, since $3=1$ in $k$.
+Here ``augmentation zero'' means the sum of the three
+coordinates, not the field trace $\F_4\to\F_2$.
+The assertion concerns only the constructed band and
+conjugate classes, not the image of all of
+$\Ext_O^1(P,P)$.
+
+\section{A canonical third layer}
+
+\begin{proposition}\label{prop:third}
+For each $i=1,2$, the operator
+\[
+ N_i=(x-\varpi)\mathcal T^{-i}
+\]
+makes $E$ a free-stalk $O[\eta]/(\eta^3)$-deformation of
+$P$, with $\eta=N_i$ and second layer $E_i$.
+In particular $\epsilon_i^2=0$ in $\Ext_O^2(P,P)$.
+Its full period remains exactly two.
+\end{proposition}
+\begin{proof}
+The commutation relation gives
+\begin{equation}\label{eq:cube}
+ N_i^3=(x-\varpi)(\zeta^{-i}x-\varpi)
+                  (\zeta^{-2i}x-\varpi)
+       =x^3-\varpi^3=0.
+\end{equation}
+Modulo $\varpi$, the images of $N_i$ and $N_i^2$ are
+the images of $x$ and $x^2$ on
+$(k[x]/x^3)^r$.
+Thus $N_i$ has $r$ regular nilpotent blocks of size
+three.  Lift cyclic generators; the vectors obtained
+by applying $1,N_i,N_i^2$ form an $O$-basis by Nakayama.
+They identify each stalk with
+$(O[\eta]/\eta^3)^r$.
+Also
+\[
+ E/N_iE=P,\qquad E/N_i^2E=E_i,
+\]
+because $N_i^2$ is a unit times
+$(x-\varpi)(x-\zeta^i\varpi)\mathcal T^{-2i}$.
+The induced first-layer nilpotent action on $E_i$ is
+$j_im$, so it is the specified extension.
+A third layer makes its Yoneda square zero.
+Full-period continuation on $E$ is the scalar two
+inherited from the $A'$-sheaf, and commutes with $N_i$.
+\end{proof}
+
+On $\Lambda_j$ the third-layer microlocal module is
+\begin{equation}\label{eq:third-micro}
+ O/(\varpi^3),\qquad \eta=-\zeta^{-ij}\varpi.
+\end{equation}
+This module has characteristic two.  Consequently the
+existence of this actual third layer does not detect
+the ramification sign.
+
+\section{Two different fourth-layer issues}
+
+\subsection*{The fixed-period obstruction is already local}
+Choose a regular base point whose original phases are
+distinct modulo $1/3$, so all the refined fronts are
+separated.  Such points exist by the distinct local
+spectral differentials.
+On one rank-one apartment branch, the third-layer jump
+factors can be normalized to
+\[
+ \varpi+\eta,\qquad
+ \varpi+\zeta^i\eta,\qquad
+ \varpi+\zeta^{2i}\eta.
+\]
+Indeed \eqref{eq:third-micro} determines their principal
+ideals; each jump differs by a unit from the displayed
+factor.  Bases on consecutive intervals absorb the units.
+The remaining seam unit is one because the product and
+the actual period are both two over $O[\eta]/\eta^3$,
+where multiplication by two is injective.
+The exact polynomial identity is
+\begin{equation}\label{eq:product}
+ (\varpi+\eta)(\varpi+\zeta^i\eta)
+                   (\varpi+\zeta^{2i}\eta)
+    =\varpi^3+\eta^3=2+\eta^3.
+\end{equation}
+
+In a fourth lift, third-order corrections to the three
+jumps have the form $d_j\eta^3$, and a seam correction
+has the form $v\eta^3$.
+The third-order coefficient of the full period is
+\[
+ 1+\varpi^2(d_0+d_1+d_2)+2v,
+\]
+which is a unit of $O$.
+It cannot vanish.  In higher rank the original apartment
+branches are diagonal through order two; off-diagonal
+third-order corrections cannot alter this diagonal
+calculation, and other-front corrections contribute
+only multiples of two.
+Thus the specified canonical third layer has no fourth
+lift with full period fixed at two, even locally.
+Allowing the period $2+\eta^3$ removes this local
+obstruction on the isolated three-front circle.
+
+\subsection*{The global sign obstruction is separate}
+A genuine global free-stalk fourth lift, with its period
+allowed to change, would have local microlocal module
+$O/(\varpi^4)$ on each component: its two-term differential
+is $\varpi+\zeta^{ij}\eta$ up to higher terms and a unit,
+so the ordinary $O$-cokernel is cyclic of length four.
+Now $-1\ne1$ in $O/(\varpi^4)$.
+The resulting sign-twisted lines would trivialize the
+image of $\alpha$ in
+\[
+ H^2\bigl(S,(O/(\varpi^4))^\times\bigr).
+\]
+Evaluation on integral two-cycles would therefore prove
+numerical ramification parity.
+The first nontrivial sign appears precisely at order
+$\eta^3$: modulo $\varpi^4$ it is $1+\varpi^3$, and
+\eqref{eq:third-micro} has
+$(\zeta^{ij})^3=1$ on all three components.
+No fourth lift or trivialization of this sign class is
+provided by \eqref{eq:cube}.
+
+\begin{proposition}\label{prop:fixed-fourth}
+A fourth lift compatible with the specified third-layer
+object of Proposition~\ref{prop:third} would force the
+full vanishing $\alpha=0$, not merely numerical parity.
+\end{proposition}
+\begin{proof}
+On each phase component, the third-layer line in
+\eqref{eq:third-micro} is globally trivial as an
+$O/(\varpi^3)$-line.
+Indeed the original microlocal $\F_2$-line has trivial
+monodromy, and this line is obtained by the flat
+coefficient extension
+$O\otimes_{A'}k=O/(2)$.
+The chosen third-layer object therefore supplies a
+trivialization of the reduction of a compatible fourth
+line modulo $\varpi^3$; here $\eta^3$ generates the
+same ideal as $\varpi^3$ in the fourth microstalk.
+Choose local frames lifting that trivialization.
+Their transition units are $1+\varpi^3 c_{uv}$,
+with $c_{uv}\in k$.
+Since $-1=1+\varpi^3$ modulo $\varpi^4$, the
+sign-twisted triple-overlap equation reads
+$\delta c=\alpha\otimes1$ in $k$-valued cochains.
+Thus $\alpha\otimes1=0$ in $H^2(S,k)$.
+Scalar extension from $\F_2$ to $k$ is faithful, so
+$\alpha=0$.
+This uses compatibility with the fixed trivial third
+line; an unrigidified fourth line need only give the
+numerical implication above.
+\end{proof}
+
+These are logically different issues.
+Equation \eqref{eq:product} obstructs preserving a
+specified period even when $S$ is a point and the sign
+class is zero.  The sign obstruction concerns gluing a
+period-varying fourth lift over the whole spectral
+surface.  Neither obstruction is removed by observing
+that the extension degree three is odd.
+
+\begin{remark}[Not the single-uniformizer-period normalization]
+Throughout the time circle has period one with scalar
+two, and the refined microsupport has three phase
+components.  The identity
+$L(t+1/3)=\varpi L(t)$ does not change this convention.
+Reparametrizing by $u=3t$ and using the extra third-period
+equivariance to descend to a circle of $u$-length one is
+a different normalization, with scalar
+$\varpi$ period and a single component; its covectors
+and Liouville periods are rescaled.
+The three-component vectors and the full-period identity
+\eqref{eq:product} must not be interpreted as a deformation
+calculation for that single-component object.
+In particular an $\eta$-fixed descent of the specified
+tower is not asserted: its three microlocal parameter
+actions in \eqref{eq:third-micro} have different unit
+coefficients.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Band}
+\emph{The canonical ramified extension factors through an
+actual band sheaf}.
+Companion note \path{ramified_band_factorization.tex}.
+\bibitem{Period}
+\emph{Full-period continuation and a deformation-theoretic
+parity criterion}.
+Companion note \path{full_period_deformation_parity.tex}.
+\bibitem{Micro}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf}.
+Companion note \path{harmonic_lattice_microsupport.tex}.
+\end{thebibliography}
+\end{document}

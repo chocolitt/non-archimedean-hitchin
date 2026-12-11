@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbf R}\newcommand{\C}{\mathbf C}\newcommand{\SL}{\mathrm{SL}}
+\title{Uniform Cartan energy estimates and relative Hitchin images}
+\date{}\begin{document}\maketitle\raggedbottom
+
+For a fixed representation, continuity in the marked complex structure of a
+projective source was established in \cite{Var,Spec}. Here the comparison
+is uniform in the representation and the finite coefficient extension. It
+also works for approximate minimizers. In particular each of the two
+fixed-scale image inclusions is separately closed in smooth projective
+families, including for specified closed subsets of the two parameter spaces.
+
+\section*{Convexity for two pairs of norms}
+Let $\mathcal B$ be an $\SL_r$ Bruhat--Tits building over a local field or
+the symmetric space $\SL_r(\C)/\mathrm{SU}(r)$. Write $\delta(x,y)$ for the
+ordered logarithmic singular values of the identity between the two norms,
+in decreasing order and with sum zero. Choose the Euclidean metric so
+$d(x,y)=|\delta(x,y)|$. The dominance order $a\preceq b$ compares all
+initial partial sums of two such vectors.
+
+\begin{lemma}\label{conv}
+If $x_t,y_t$ are constant-speed geodesics parametrized by $0\le t\le1$,
+then
+\[
+ \delta(x_t,y_t)\preceq(1-t)\delta(x_0,y_0)+t\delta(x_1,y_1).
+\]
+In particular the squared distance at the midpoint is at most
+\[
+ \tfrac12(d(x_0,y_0)^2+d(x_1,y_1)^2)
+       -\tfrac14|\delta(x_0,y_0)-\delta(x_1,y_1)|^2 .               \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+The first $j$ coordinates sum to the logarithm of the operator norm of
+the identity from the exterior power of the first norm to that of the
+second. Choose a frame splitting both endpoints of $x_t$ and another
+splitting both endpoints of $y_t$. Use determinant-normalized representatives,
+so the log weights in each frame are affine in $t$. In the building case
+the logarithmic exterior operator norm is the maximum, over the nonzero
+minors of size $j$ of the change of frame, of their log absolute values
+plus the corresponding affine weight differences. This proves convexity.
+For Hermitian norms the exterior operator norm has the form
+$\|D_1(t) C D_2(t)\|_{\rm op}$ with fixed change-of-frame exterior matrix
+$C$ and diagonal matrices whose positive entries have real-affine logarithms.
+Extend the exponentials to a complex strip. Imaginary translations on its
+boundaries give unitary diagonal factors. Applying Hadamard's three-lines
+theorem to each matrix coefficient between unit vectors, and then taking
+the supremum, gives the same logarithmic convexity. Squared Euclidean norm
+is increasing in dominance order (by summation by parts or convexity on the
+Weyl orbit), which proves (1).
+\end{proof}
+
+Fix a compact oriented smooth surface $C$ with metric $g$. For a locally
+Lipschitz equivariant map $u$ from its universal cover let $a_u(x,v)$
+denote the dominant velocity vector in the oriented unit direction $v$;
+it is the positive-time derivative of $\delta(u(x),u(\exp_x(tv)))$ at
+$t=0$. In a Euclidean apartment it is the decreasing rearrangement of
+the real coordinate velocities. For a Hermitian norm it is the ordered
+spectrum of the Hermitian tangent vector. In the locally finite building
+case these descriptions hold for almost every $(x,v)$: use differentiability
+on density points of the preimages of the countably many faces, or
+restrict a Lipschitz map to almost every coordinate line and use metric
+differentiability. A chamber retraction is an affine Weyl isometry on
+each face. Use the directional normalization
+$E_g(u)=\int_C\int_{S_xC}|a_u(x,v)|^2\,d\sigma_x(v)\,d\mathrm{vol}_g(x)$
+with normalized angular measure. This is the Dirichlet energy up to a
+fixed normalization.
+
+\begin{corollary}\label{gap}
+If $u$ is a minimizing equivariant map and $w$ any locally Lipschitz
+equivariant competitor for the same action and domain, then
+\[
+      \int_{T^1C}|a_u-a_w|^2\le 2\bigl(E_g(w)-E_g(u)\bigr).          \tag{2}
+\]
+\end{corollary}
+\begin{proof}
+Apply (1) on a short oriented domain segment, using $u,w$ at its first
+endpoint for $x_0,x_1$ and at its second for $y_0,y_1$. Divide by the
+squared segment length and integrate the directional derivatives. The
+pointwise midpoint of $u,w$ is equivariant, locally Lipschitz and has
+energy at least $E_g(u)$. This gives (2). The same proof applies with
+fixed Dirichlet boundary data on a relatively compact domain.
+\end{proof}
+
+The same uniqueness argument applies to two minimizing harmonic maps for
+one action in a complete real-valued split-norm building, assuming the
+usual full-measure apartment regularity of those maps. Formula (1) only
+uses simultaneous splitting of each pair of endpoint norms. For the
+midpoint competitor one only needs existence of ordinary metric speed
+on almost every source line, which holds for Lipschitz maps. Thus (2)
+makes the two ordered real directional derivatives identical almost
+everywhere. The angular Fourier calculation below gives identical complex
+spectral coefficients, in arbitrary rank.
+
+\section*{A uniform estimate on a marked curve}
+Let $g_s$ be smoothly varying marked domain metrics inducing $J_s$ on $C$.
+On a relatively compact smooth parameter neighborhood write $\varepsilon$
+for a uniform $C^0$ bound on the relative difference of $g_s$ and $g_0$,
+using metrics from that neighborhood. For small $\varepsilon$, Dirichlet
+energy in either metric is at most $(1+c\varepsilon)$ times that in the
+other for every map. Let $A_s$ be the orientation-preserving positive
+bundle isometry $(TC,g_0)\to(TC,g_s)$ close to the identity; it intertwines
+the complex structures and identifies their coefficient line bundles.
+
+\begin{theorem}\label{uniform}
+For a single classical semisimple character in either geometry, let $u_s,u_0$
+be minimizing maps for $g_s,g_0$. With $H_{j,s}$ its degree-$j$ Hitchin
+coefficient on the marked curve, there are constants independent of the
+character and the local field such that
+\[
+ \int_{T^1_{g_0}C}|a_{u_s}-a_{u_0}|^2\le c\varepsilon E_{g_0}(u_0),
+ \qquad
+ \|A_s^*H_{j,s}-H_{j,0}\|_{L^2(g_0)}
+       \le c_j\sqrt{\varepsilon}\,E_{g_0}(u_0)^{j/2}.                 \tag{3}
+\]
+In the first estimate the directions of both maps are evaluated on the
+same $g_0$-unit vectors. In the building case (3) holds for all Berkovich
+characters, with energy read as the integral of the sum of squared sheet
+norms. For nonclassical characters the assertion refers to the coefficient
+estimate and the energy comparison.
+\end{theorem}
+\begin{proof}
+Minimization gives $E_{g_0}(u_s)\le(1+c\varepsilon)^2E_{g_0}(u_0)$.
+Apply (2). The energy-to-Lipschitz estimate for harmonic maps into CAT(0)
+spaces gives $\sup|du_s|+\sup|du_0|\le C\sqrt{E_{g_0}(u_0)}$ on a
+compact fundamental region. Use finitely many slightly larger domain
+disks, with uniformly controlled geometry. The constants are independent
+of the target; see \cite{KS}. The determinant-one normalization concerns
+the full building for the semisimple character, so the argument also allows
+reducible characters and repeated sheets.
+
+In a $g_0$-orthonormal oriented frame choose $v_0$ of angle zero and write
+$v_\theta$ for its rotates. Replacing $v_\theta$ by $A_s v_\theta$ in
+$a_{u_s}$ costs at most $C\varepsilon\sqrt{E_{g_0}(u_0)}$ almost everywhere:
+on regular apartment charts sorting is nonexpansive, and on the symmetric
+space use the Hermitian eigenvalue Lipschitz inequality. By the preceding
+bound, the elementary symmetric polynomial $e_j$ is Lipschitz on the
+resulting velocity vectors with constant at most $C_j E_{g_0}(u_0)^{(j-1)/2}$.
+
+For the building the components at angle $\theta$ are the sorted real
+parts of $e^{i\theta}\lambda_k$, in a common fixed sheet normalization.
+The highest angular Fourier coefficient of $e_j(a_{u_s}(x,A_s v_\theta))$
+is therefore $2^{-j}e_j(\lambda_1,\ldots,\lambda_r)$ in the convention
+of real-part velocities. For the symmetric space the Hermitian tangent
+at angle $\theta$ is a fixed normalization of
+$e^{i\theta}\Phi+e^{-i\theta}\Phi^\dagger$ in a harmonic frame. The
+top Fourier coefficient of its $j$th characteristic coefficient is the
+same normalization of $e_j(\Phi)$ by homogeneity, irrespective of
+commutators. The $g_0$ calculation is identical. Integration of the
+angular difference and (2) prove (3), absorbing the fixed conventions
+in the constants. These $L^2$ estimates compare the actual tensors,
+also when angular eigenvalues coincide. For varying holomorphic tensors
+on a smooth curve family, bounded energy gives a normal family in relative
+disk coordinates; thus $L^2$ convergence identifies the limit in the
+relative coefficient bundle.
+
+For the building the minimizing energy equals a fixed multiple of the
+integral of the sum of squared sheet norms. This is continuous in the
+coefficients, since unordered roots vary continuously, including at
+collisions. At the two fixed structures, both Hitchin maps are continuous
+in character by hypothesis. Approximate any given analytic character in the
+two neighborhoods simultaneously by classical characters over finite local
+extensions. The coefficient estimate and energy comparison pass to the
+limit, with no dependence on those extensions.
+\end{proof}
+
+\section*{Both inclusions under specialization}
+Over a smooth marked family of projective curves, the map
+$(s,x)\mapsto(s,h_{K,s}(x))$ from parameter times the full Berkovich
+character space to the relative coefficient bundle is continuous and proper
+locally over the base. Indeed (3) and fixed-domain continuity give joint
+continuity. Bounded spectra near $s_0$ bound the energies there, hence at
+$s_0$ by the two-sided comparison of minimizing energies. Properness of
+the fixed-domain arithmetic Hitchin map then confines the characters to
+one compact set \cite{Flat}. Closed subsets of the fixed character space have the
+same properness property. The complex analogue follows directly from
+the relative proper Hitchin map and relative nonabelian Hodge theory
+as in \cite{Spec}.
+
+\begin{corollary}\label{closed}
+Let $\mathcal X\to S$ be a smooth projective family of connected varieties.
+In locally marked smooth parameter neighborhoods, choose any closed
+subsets $Z_\C,Z_K$ of the corresponding fixed complex and full Berkovich
+character spaces. Each of the two loci
+\[
+ \{s:h_{\C,s}(Z_\C)\subseteq h_{K,s}(Z_K)\},\qquad
+ \{s:h_{K,s}(Z_K)\subseteq h_{\C,s}(Z_\C)\}
+\]
+is closed. The same holds when a single character in either subset is
+prescribed on the left. In particular a missing complex realization on
+a prescribed arithmetic component persists on a neighborhood of the
+domain complex structure, as does a missing arithmetic realization
+on a prescribed complex component.
+\end{corollary}
+\begin{proof}
+At a central fibre choose a smooth relative detecting complete-intersection
+curve as in \cite{Spec}. Its fundamental group maps onto the source group
+by a constant marked quotient. On either Betti space composition with that
+quotient gives a closed embedding of the character space (in characteristic
+zero this follows also by exactness of invariant functions on a closed
+invariant subvariety). Pullback commutes with both Hitchin maps. Injectivity
+of restriction on coefficient tensors is needed only on the central fibre.
+
+Take any convergent sequence of parameter points in the proposed inclusion,
+and hold a character on the left fixed. On the relative curve its spectra
+converge by joint continuity. Choose characters on the right realizing the
+same spectra. Local properness on the relative curve gives a convergent
+subnet of those characters. Their marked locus is closed, so the limit is
+in the specified right-hand subset. Joint continuity gives equal spectra
+on the central curve. By its detecting property these spectra agree on
+the original central fibre. This proves both assertions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KS} N. Korevaar and R. Schoen, \href{https://intlpress.com/site/pub/files/_fulltext/journals/cag/1993/0001/0004/CAG-1993-0001-0004-a004.pdf}{Sobolev spaces and harmonic maps for metric space targets}, Comm. Anal. Geom. 1 (1993), 561--659, Theorem 2.4.6.
+\bibitem{Var}\href{varying_complex_structure_and_periods_of_a_fixed_building_character.tex}{Real spectral periods of a fixed valued character under deformation of the domain}.
+\bibitem{Spec}\href{specialization_of_fixed_scale_hitchin_image_equality.tex}{Specialization of fixed-scale Hitchin image equality}.
+\bibitem{Flat}\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}{A compactly supported degree argument for fixed-scale Hitchin images}.
+\end{thebibliography}
+\end{document}

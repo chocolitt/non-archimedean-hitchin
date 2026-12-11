@@ -1,0 +1,317 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\red}{\operatorname{red}_2}
+
+\title{The integral microlocal Bockstein and its coefficient obstruction}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The actual free-stalk periodic lattice sheaf has a canonical
+integral Bockstein whose square is zero.  We compute it at a
+regular front and show that it is not a morphism in the
+$\F_2$-linear microlocal category, even for an actual rank-one
+harmonic example with unramified spectral graph.  Globally,
+derived reduction of the simple integral microlocal object has
+Postnikov class equal to the sign-gerbe class.  The existence of
+\emph{any} $\F_2$-linear replacement with the required local unit
+would split this Postnikov class.  The canonical integral
+Bockstein does not supply such a replacement.  This is a targeted
+failure of a proposed Bockstein-to-Wu argument, not a counterexample
+to numerical ramification parity or a proof of its vanishing.
+
+\section{The actual coefficient Bockstein}
+
+Put $O=\Z_2$ and $k=\F_2$.  Let $P$ be the ordinary periodic
+norm-lattice sheaf on $N=X_{\mathbb R}\times S^1$; in particular
+its ordinary stalks are free $O$-modules.  Set
+\[
+ Q=P\otimes_O^L k=P/2P.
+\]
+The equality on the right uses the free-stalk hypothesis.
+The coefficient extension
+\begin{equation}\label{eq:coefficient}
+ 0\longrightarrow k\longrightarrow O/(4)
+       \longrightarrow k\longrightarrow0
+\end{equation}
+defines $\delta\in\Hom_{D(O)}(k,k[1])$ and hence a canonical map
+\begin{equation}\label{eq:bockstein}
+ b_P=\id_P\otimes\delta:Q\longrightarrow Q[1]
+       \quad\hbox{in }D(O_N).
+\end{equation}
+Here and below complexes have cohomological grading.
+
+\begin{proposition}\label{prop:ambient}
+The integral morphism $b_P$ satisfies $b_P^2=0$.
+At every nonzero ordinary free stalk it is not the image of a
+morphism in $D(k)$ under restriction of coefficients.
+\end{proposition}
+\begin{proof}
+The resolution $[O\xrightarrow{2}O]$ of $k$ has length one,
+so $\Ext_O^2(k,k)=0$ and $\delta^2=0$.  Tensoring proves the
+first assertion.  At a rank-$r>0$ free stalk, the map is the
+nonzero class $\delta I_r\in\Ext_O^1(k^r,k^r)$, represented by
+the free $O/(4)$ middle module in \eqref{eq:coefficient}.
+But $\Ext_k^1(k^r,k^r)=0$.  Thus it is not $k$-linear in the
+derived sense asserted in the statement.
+\end{proof}
+
+Assume now that the positive microsupport is clean and smooth,
+with normalized integral microstalk $k$.  Coefficient restriction
+and derived extension commute with the local Morse complexes
+defining microlocalization.  If $M=\mu_O P$, write
+\[
+ F=\mu_k Q=M\otimes_O^L k.
+\]
+The last expression includes its \emph{right}, coefficient-induced
+$k$-action.  After forgetting that action there is a canonical
+integral morphism $b=\mu_O(b_P)$ on the underlying object of $F$.
+Its local cohomology map
+$H^{-1}(F)\to H^0(F)$ is the identity.  This does not make
+$b$ a $k$-linear morphism, as the following calculation shows.
+
+\section{Two coefficient actions at one regular front}
+
+Locally normalize $M=k$.  Let
+\[
+ C=[Oe\xrightarrow{\;2\;}O],\qquad |e|=-1,
+\]
+with its usual augmentation to $k$.  The degree-one chain map
+$\delta_C(e)=1$ represents $\delta$.
+The complex
+\[
+ F=C\otimes_O k=k[1]\oplus k
+\]
+computes $M\otimes_O^L k$ with its right $k$-action, by resolving
+the first factor.  A free $O$-resolution of this underlying
+complex is $D=C\otimes_O C$.  Write its basis as
+\[
+ D^{-2}=Oe_1e_2,\quad D^{-1}=Oe_1\oplus Oe_2,
+ \quad D^0=O,
+\]
+so that
+\[
+ d(e_1)=d(e_2)=2,\qquad
+ d(e_1e_2)=2e_2-2e_1.
+\]
+The augmentation of the second factor gives a quasi-isomorphism
+$q:D\to F$, with $q(e_1)=e$, $q(e_2)=q(e_1e_2)=0$.
+
+The only nonzero element of
+$\Hom_{D(k)}(F,F[1])=k$ is the local unit map $u:e\mapsto1$.
+It is represented on $D$ by
+$q[1](\delta_C\otimes\id_C)$.  In contrast the actual Bockstein
+is represented by $q[1](\id_C\otimes\delta_C)$.
+Graded tensor signs give the following table; entries in the
+last column lie in $F[1]^{-2}=ke$:
+\begin{equation}\label{eq:table}
+\begin{array}{c|ccc}
+ &e_1&e_2&e_1e_2\\ \hline
+ u&1&0&0\\
+ b&0&1&e
+\end{array}
+\end{equation}
+For the second row before reduction, the last entry is $-e_1$;
+it becomes $e$ over $k$.
+
+\begin{proposition}\label{prop:local}
+At a regular front the actual Bockstein $b$ is not $k$-linear.
+It nevertheless induces the local unit from $H^{-1}(F)$ to
+$H^0(F)$ and satisfies $b^2=0$.
+\end{proposition}
+\begin{proof}
+Every differential of $D$ is divisible by two and $F$ has zero
+differential.  Hence the complex $\Hom_O(D,F)$ has zero
+differential.  The two rows of \eqref{eq:table} are therefore
+distinct derived morphisms, not two representatives differing
+by a homotopy.  Since the nonzero $k$-linear map is exactly $u$,
+the map $b$ is not $k$-linear.
+
+The class of $e_1-e_2$ generates $H^{-1}(D)$.  Both rows send
+it to $1$ modulo two, proving the cohomology assertion.
+The square-zero assertion also follows directly from
+$(\id_C\otimes\delta_C)^2=0$.
+\end{proof}
+
+For another description, in the displayed splitting of $F$,
+let $d_0$ and $d_{-1}$ be the coefficient-Ext classes $\delta$
+on its degree-zero and degree-minus-one summands.  Their triples
+in \eqref{eq:table} are respectively $(1,1,0)$ and $(0,0,e)$.
+Consequently
+\begin{equation}\label{eq:diagonal}
+ b=u+d_0+d_{-1}.
+\end{equation}
+The two extra diagonal terms are invisible on cohomology but
+nonzero in the integral derived category.  Resolving the second
+factor instead gives the \emph{left} $k$-action; $b$ is linear
+for that action in this local model.  The two actions must not
+be silently identified while retaining the morphism $b$.
+
+\subsection*{A genuine compact harmonic example}
+
+Let $X=E\times E'$ be a product of elliptic curves and choose
+$0\ne\chi\in H^1(E,\Z)$.  Let $a$ be the affine harmonic
+function on $\widetilde E$ whose additive periods are $\chi$,
+pulled back to $\widetilde X$.  Set
+\[
+ \rho(\gamma)=2^{-\chi(\gamma)},\qquad
+ \nu_x(v)=v_2(v)+a(x).
+\]
+The signs are fixed by
+$\nu_{\gamma x}(\rho(\gamma)v)=\nu_x(v)$.
+The strict lattices are
+\[
+ L_x(t)=2^{\lfloor t-a(x)\rfloor+1}\Z_2.
+\]
+The descent convention is
+$(x,t,v)\mapsto(\gamma x,t+n,2^n\rho(\gamma)v)$.
+This is an actual rank-one pluriharmonic building map, with
+free-stalk periodic lattice sheaf and full smooth spectral
+graph of $\lambda=2\partial a$.  Its ramification is zero.
+The phase $a\bmod\Z$ is globally defined, and each regular
+front has the inclusion $O\xrightarrow{2}O$.
+Thus Proposition~\ref{prop:local} occurs in an actual compact
+harmonic example with $R=0$, not only in an abstract twisted
+category.
+
+\section{The global Postnikov class}
+
+We specify the global microlocal hypothesis used here.  On the
+smooth support $S$, assume a Maslov normalization identifies
+the integral microlocal category with the sign-twisted category
+$\mathscr C_\alpha$ for a cocycle
+$a_{ijk}\in Z^2(S,k)$, where $\alpha=[a]$ and local transition
+functors compose with scalar $(-1)^{a_{ijk}}$.
+Concretely this is the derived category of sign-twisted
+sheaves of $O$-modules with comparisons satisfying
+$g_{ij}g_{jk}=(-1)^{a_{ijk}}g_{ik}$.
+The normalized object $M$ is locally $k$ with identity
+comparisons.  Derived extension of coefficients to $k$
+trivializes the sign twist and produces $F\in D(k_S)$.
+For the smooth holomorphic spectral application the previously
+established identification is $\alpha=\red[R]$.
+We do not reprove that geometric identification or the clean
+microsupport theorem of \cite{Micro} here.
+
+\begin{theorem}\label{thm:postnikov}
+In this normalized sign model, $F$ has its canonical truncation
+triangle
+\begin{equation}\label{eq:triangle}
+ k_S[1]\xrightarrow{i}F\xrightarrow{p}k_S
+       \xrightarrow{\;\alpha\;}k_S[2].
+\end{equation}
+In particular its Postnikov class is exactly $\alpha$.
+\end{theorem}
+\begin{proof}
+Locally use $C=[O\xrightarrow{2}O]$ to resolve $M=k$.
+The two local cohomology sheaves after derived reduction are
+$k$ in degrees $-1,0$, with trivial monodromy.
+On a triple intersection, a sign $-1$ differs from $+1$ on
+$C$ by $2\id_C$.  The degree-minus-one map $h:C^0\to C^{-1}$
+equal to $1$ satisfies
+\[
+ dh+hd=2\id_C.
+\]
+It is the comparison homotopy resolving this sign.  After
+reduction modulo two, the differential of $C\otimes k$ is zero,
+whereas the comparison homotopy becomes
+$a_{ijk}h:k\to k[1]$.
+These triple-overlap comparisons are precisely the degree-two
+descent cocycle for the truncation triangle.  They give $[a]$;
+changing the comparisons changes it by a Cech coboundary.
+Only this two-stage descent data is needed for the Postnikov
+class.
+
+Equivalently, derived coefficient adjunction identifies
+$\operatorname{RHom}_{k_S}(F,k_S)$ with
+$\operatorname{RHom}_{\mathscr C_\alpha}(M,M)$.
+In the latter local-to-global Ext sequence, the local generator
+of $\Ext_O^1(k,k)$ is the extension with middle module $O/(4)$.
+Its triple-overlap descent failure is
+$-1=1+2$ in $O/(4)$, namely the cocycle $a_{ijk}$.
+Thus the transgression sends $1$ to $\alpha$.
+For the left side this transgression is exactly the Postnikov
+class in \eqref{eq:triangle}, confirming the same identification.
+\end{proof}
+
+\begin{corollary}\label{cor:unit}
+Assume $S$ is connected.  There exists a $k$-linear morphism
+$v:F\to F[1]$ inducing the identity
+$H^{-1}(F)\to H^0(F)$ if and only if $\alpha=0$.
+This is an existence statement for \emph{some} $v$, not a
+linearity assertion about the actual Bockstein $b$.
+\end{corollary}
+\begin{proof}
+If $v$ exists, the composite
+\[
+ k_S[1]\xrightarrow{i}F\xrightarrow{v}F[1]
+            \xrightarrow{p[1]}k_S[1]
+\]
+is the identity.  Thus $p[1]v$ retracts $i$, the truncation
+triangle splits, and $\alpha=0$.
+Conversely a splitting of \eqref{eq:triangle} gives the
+off-diagonal local-unit map on $k_S[1]\oplus k_S$.
+\end{proof}
+
+There is no contradiction with the canonical integral map $b$:
+the retraction argument takes place in $D(k_S)$, and $b$ is
+only supplied after forgetting to the integral microlocal
+category.  Proposition~\ref{prop:local} shows that even when
+$\alpha=0$, the actual $b$ need not be the $k$-linear map
+given by a splitting.  Subtracting its local coefficient-Ext
+diagonal terms in \eqref{eq:diagonal} is not an automatically
+available global construction.
+
+\section{Consequences and limits}
+
+The square-zero identity for the actual integral Bockstein
+is therefore not the vanishing of the ramified self-extension
+square of \cite{Square,Descent}.  Those are different morphisms
+on different objects.  In particular the identity $b^2=0$
+does not turn the local DVR generator into an ordinary
+degree-one $k$-cohomology class to which an alternating-cup or
+Wu argument could be applied.
+
+The numerical goal is weaker than $\alpha=0$: it asks
+\[
+ \langle\alpha,\red z\rangle=0
+       \qquad(z\in H_2(S,\Z)),
+\]
+when $\alpha=\red[R]$.  A torsion contribution can prevent
+$\alpha=0$ while all these evaluations vanish.
+Nothing here proves either vanishing.  The compact rank-one
+example only refutes the asserted coefficient-linearity of
+the actual Bockstein; its own ramification is zero.  Further
+unlocalized or representation-specific information is not
+excluded by this calculation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Micro} Companion note,
+\emph{Clean microsupport of a harmonic norm-lattice sheaf},
+\path{harmonic_lattice_microsupport.tex}.
+\bibitem{Square} Companion note,
+\emph{A ramified Yoneda square and numerical ramification parity},
+\path{ramified_yoneda_square_parity.tex}.
+\bibitem{Descent} Companion note,
+\emph{Ramified descent gives a microlocally nontrivial self-extension},
+\path{ramified_descent_self_extension.tex}.
+\end{thebibliography}
+\end{document}

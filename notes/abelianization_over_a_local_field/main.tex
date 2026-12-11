@@ -1,0 +1,1267 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=.94in,bottom=.94in,left=1.12in,right=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,tikz,enumitem}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,citecolor=teal!65!black,urlcolor=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Abelianization and nonabelianization over a non-archimedean local field},pdfsubject={Spectral networks, norm lattices, and the inverse problem}}
+\definecolor{net}{RGB}{24,94,98}
+\definecolor{ink}{RGB}{29,46,59}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\AB}{\mathsf A}
+\newcommand{\PT}{\operatorname{PT}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dual}{k[\epsilon]/(\epsilon^2)}
+\newcommand{\Real}{\operatorname{Re}}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Abelianization and nonabelianization}\\[3pt]
+{\Large\color{ink} over a non-archimedean local field}
+\end{center}
+\medskip
+
+A local system tells us how to transport a vector along a path. If its fibers are lines,
+transport around a loop is multiplication by a scalar. How can such scalars describe a system
+whose transports are noncommuting matrices? A degree-\(r\) cover offers \(r\) places for a
+lifted path to start. At certain crossings we allow the path to take a detour from one lift to
+another. The sum over these possibilities is rank-\(r\) transport. This operation is called
+\emph{nonabelianization}. The inverse problem, \emph{abelianization}, is to recover the line and
+its transports.
+
+There are two different inverse problems. If we keep track of the lines on each side of a
+crossing, projecting along one line recovers the transport of another.
+Theorem~\ref{thm:decorated} uses this observation to prove an inverse for a prescribed finite
+network. If all we know is the isomorphism class of a representation, we instead recover
+the spectral holonomies to successively higher precision from its harmonic norm.
+Theorem~\ref{thm:result} gives the resulting bijection in every rank over a finite extension
+of \(\Q_p\), for a smooth connected simply ramified cover with admissible real periods.
+With determinant fixed, the fiber is a torsor for the norm-one unit characters on the cover.
+The elementary lifting argument is in Section~\ref{sec:inverse}. The two geometric steps
+that make it work are the construction with a separate period variable in
+Section~\ref{sec:familyproof} and the identification of its first derivative in
+Section~\ref{sec:identify}. For a first example, Section~\ref{sec:elliptic} recovers a
+line directly from two commuting matrices.
+
+\section{The two sides of the correspondence}\label{sec:data}
+Let \(X\) be a compact connected Riemann surface. A rank-\(r\) \emph{\(F\)-local system} \(E\)
+assigns an \(r\)-dimensional \(F\)-vector space to each point \(x\) and a linear isomorphism to
+each path. Transport respects concatenation and depends only on homotopy with fixed endpoints.
+At a base point it gives a representation \(\rho:\pi_1(X)\to\GL_r(F)\). Changing a basis
+conjugates all the matrices simultaneously. We use isomorphism of local systems, or equivalently
+\(\GL_r(F)\)-conjugacy of actual representations. Semisimple means a direct sum of irreducible
+representations.
+
+The coefficient field \(F\) is complete for a discrete valuation \(v\), with finite residue
+field. Put \(A=\{a\in F:v(a)\geq0\}\), let \(\varpi\) generate its maximal ideal, and set
+\(k=A/\varpi A\), \(\delta=v(\varpi)>0\). Thus \(v(F^\times)=\delta\Z\). For \(F/\Q_p\) finite
+we may take \(v(p)=1\). For example, \(F=\Q_3\) then has \(\delta=1\), and the scalars \(1\) and
+\(4\) have the same valuation and residue. A successful inverse must distinguish their
+transports. The complex numbers enter through the geometry of \(X\), while \(F\) supplies the
+scalars of \(E\).
+
+\paragraph{The cover.}
+Write \(\omega_X=T^*X\) for the holomorphic cotangent line bundle. Take holomorphic
+differentials \(a_j\in H^0(X,\omega_X^{\otimes j})\), \(2\leq j\leq r\). They give a trace-free
+\emph{spectral curve}
+\[
+ Y=\bigl\{(x,\xi)\in T^*X:\ 
+ \xi^r+a_2(x)\xi^{r-2}+\cdots+a_r(x)=0\bigr\},
+ \qquad \pi(x,\xi)=x.
+\]
+Products here are tensor products in the cotangent line at \(x\). The tuple \((a_2,\ldots,a_r)\)
+belongs to the Hitchin base. Our branched case concerns a smooth connected \(Y\) with one
+index-two ramification point over each branch value and all other preimages unramified. Write
+\(R\subset Y\) for the ramification points, \(B=\pi(R)\), \(X^\circ=X\setminus B\), and
+\(Y^\circ=\pi^{-1}(X^\circ)\). There is a holomorphic one-form \(\lambda\) on \(Y\). At
+\(y=(x,\xi)\), its value on a tangent vector \(w\) is \(\xi(\dif\pi_y w)\).
+
+\paragraph{The input upstairs.}
+A \emph{signed spectral line} is a rank-one \(F\)-local system \(L\) on \(Y\setminus R\) such
+that, for loops \(\gamma\) and small meridians \(m_b\) of points \(b\in R\),
+\begin{equation}
+ v(\Hol_L(\gamma))=\Real\int_\gamma\lambda,\qquad \Hol_L(m_b)=-1.
+ \label{eq:sign}
+\end{equation}
+A meridian goes once around the missing point. The line is defined across each unramified point
+over \(B\), so its meridian there is trivial. We assume the real periods of \(\lambda\) belong
+to \(\delta\Z\). This is a restriction when \(F\) is fixed. It also suffices for the existence
+of \(L\). On lifts of a homology basis of the compact surface assign each loop \(\gamma\) the
+scalar \(\varpi^{\Real\int_\gamma\lambda/\delta}\). Give every missing-point meridian the
+additional sign \(-1\). Their product is \(1\), since Riemann--Hurwitz gives
+\(\#R=2g(Y)-2-r(2g(X)-2)\), an even number. This respects the sole meridian relation in
+abelianized surface homology. In characteristic two the sign equals \(1\). Over \(\Q_2\) it
+equals \(1\) modulo \(2\) but is visible modulo \(4\). Dividing two such lines cancels their
+signs and valuations. The ratio extends to \(Y\) and has holonomy in \(A^\times\). Conversely
+any such character can be tensored with \(L\). This makes the isomorphism classes of signed
+lines a \emph{torsor} for \(\Hom(H_1(Y,\Z),A^\times)\), meaning that any two differ by exactly
+one element of this group.
+
+\paragraph{The invariant downstairs.}
+An \emph{additive norm} on an \(F\)-line assigns a real number \(\nu(u)\) to every nonzero
+vector, with \(\nu(au)=v(a)+\nu(u)\) and \(\nu(0)=+\infty\). In higher dimension a split norm is
+the minimum of line norms in a direct sum decomposition. The space of such norms on \(F^r\) is
+the enlarged Bruhat--Tits building of \(\GL_r(F)\). Fixing the lines and varying their \(r\)
+heights describes a Euclidean flat called an apartment. A norm field on \(E\) is equivalently a
+field of norms on the universal cover compatible with the monodromy.
+
+A harmonic norm field locally minimizes the Dirichlet energy for the building metric. Call a
+point regular if some neighborhood maps into an apartment. On such a neighborhood the
+coordinates in a parallel frame are real harmonic functions \(h\). The differentials \(2\partial
+h\) are holomorphic with real parts \(\dif h\). The \emph{harmonic spectrum} records these
+cotangent vectors, with multiplicities, at regular points and takes their closure. Prescribing
+\(Y\) prescribes this unordered collection, including its embedding in \(T^*X\). Below, the
+harmonic fiber means the isomorphism classes of semisimple \(F\)-local systems with this
+spectrum in the chosen normalization. All statements concern this fixed coefficient field.
+Points of an analytification can have larger valued residue fields. For background on harmonic
+maps in this setting, see~\cite{DM}.
+
+\section{Transport along a spectral network}\label{sec:forward}
+Over \(X^\circ\) the cover is unramified. The ordinary direct image of \(L\) has fiber
+\[
+ V_x=\bigoplus_{y\in\pi^{-1}(x)}L_y.
+\]
+For a path \(\gamma\), lift it from each preimage of its starting point and take the sum of the
+line transports. Denote the resulting isomorphism by \(T^0_\gamma\). If we remember the
+summands, we can reverse the construction by restricting transport to the summand at the initial
+point of each lift. The sum of those restrictions recovers \(T^0_\gamma\). But a simple branch
+meridian exchanges two summands, so \(T^0\) by itself cannot extend across that point of \(X\).
+
+\paragraph{Detours and their directions.}
+An ordered pair of distinct points over \(x\) is a point of
+\[
+ D=(Y^\circ\times_{X^\circ}Y^\circ)\setminus\Delta.
+\]
+Here \(\Delta\) is the diagonal. Write \(s,t:D\to Y^\circ\) for the two projections. A
+\emph{detour} \(d\) is a homotopy class of paths in \(Y\setminus R\) from the first point to the
+second. The path distinguishes its source and target intrinsically. Its charge is
+\(Z_d=\int_d\lambda\). Continuing the endpoints and the path locally, differentiation gives
+\[
+ \dif Z_d=t^*\lambda-s^*\lambda.
+\]
+Choose a phase angle \(\theta\) with \(\cos\theta>0\). A positive wall follows an arc in
+\(X^\circ\) carrying a continued detour with \(Z_d=e^{i\theta}m\), \(m>0\). Give the arc an
+orientation toward increasing \(m\) where regular. Primary walls carry paths going toward a
+ramification point and returning on the other local lift, with a specified bypass of the deleted
+point. Composite detours can appear where walls meet. This description uses the path transport
+of spectral networks~\cite{GMN,IM}.
+
+\paragraph{What a crossing does.}
+Take a finite graph on \(X\) containing each branch value as a vertex.
+Subdivide intersecting arcs at their intersections. Each open edge (a wall) carries one ordered
+pair of endpoints, finitely many positive detours between them with signed multiplicities, and a
+choice of positive transverse crossing direction. The sign and transverse direction are part of
+one convention. On each wall set
+\[
+ C=\sum_d n_d\,\PT_d:L_s\longrightarrow L_t
+\]
+where \(s,t\) now denote the two actual points over \(x\), \(n_d\in\Z\) are prescribed signed
+multiplicities, and \(\PT_d\) is line transport. The finite sum varies by ordinary parallel
+transport along the wall. Detours of equal charge can have different unit holonomy, so one adds
+their actual maps. Write \(\iota_y:L_y\to V_x\) for inclusion of the summand over \(y\)
+and \(q_y:V_x\to L_y\) for projection onto it. The crossing inserts a \emph{shear}
+\begin{equation}
+ N(C)=\iota_t\, C\, q_s,\qquad S(C)=1+N(C),\qquad S(C)^{-1}=1-N(C).
+ \label{eq:shear}
+\end{equation}
+Indeed \(q_s\iota_t=0\). Insert \(S(C)\) at a positive crossing and \(S(C)^{-1}\) at a negative
+one. For two successive positive crossings and the three intervening path segments, transport is
+\begin{equation}
+ T^0_{\gamma_2}S(C_2)T^0_{\gamma_1}S(C_1)T^0_{\gamma_0}.
+ \label{eq:transport}
+\end{equation}
+The term using both detours is zero unless the lift after the first detour leads to the source
+of the second. This is how products of the resulting operators can depend on their order.
+\paragraph{Two local relations.}
+To fill a vertex one tests a small loop around it. Carry all its factors to one fiber using
+\(T^0\), and include the ordinary loop transport. Their ordered product must be \(1\).
+Figure~\ref{fig:network} shows the two basic tests.
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[scale=.89,>=stealth,font=\small]
+\begin{scope}[shift={(-2.5,0)}]
+\draw[net,line width=1pt,->] (0,0)--(1.26,0);
+\draw[net,line width=1pt,->] (0,0)--(-.63,1.09);
+\draw[net,line width=1pt,->] (0,0)--(-.63,-1.09);
+\draw[ink,dashed,->] (45:.58) arc[start angle=45,end angle=390,radius=.58];
+\fill[ink] (0,0) circle (2pt);
+\node[below] at (.08,-1.33) {Simple branch value};
+\end{scope}
+\begin{scope}[shift={(2.0,0)}]
+\draw[net,line width=1pt,->] (-1.22,-.86)--(-.09,-.06);
+\draw[net,line width=1pt,->] (-1.22,.86)--(-.09,.06);
+\draw[net,line width=1pt,->] (0,0)--(1.23,.86);
+\draw[net,line width=1pt,->] (0,0)--(1.23,-.86);
+\draw[ink,line width=1pt,->] (0,0)--(1.43,0);
+\node[left] at (-1.22,.86) {\(U\)};
+\node[left] at (-1.22,-.86) {\(V\)};
+\node[right] at (1.42,0) {\(UV\)};
+\fill[ink] (0,0) circle (2pt);
+\node[below] at (.16,-1.33) {Joint of composable detours};
+\end{scope}
+\end{tikzpicture}
+\caption{Arrows lie on \(X\) and follow increasing action. The dashed loop tests whether
+transport extends across the branch value. At the joint a third outgoing wall carries the
+composite.}\label{fig:network}
+\end{figure}
+
+At a simple branch the projection is locally \(z=w^2\) and the double cover has its involution
+\(\sigma\). For a primitive \(H\) of \(\lambda\) on the ramified disk, \(H-H\circ\sigma\)
+vanishes to order three. Indeed, writing the tautological covector as \(b(w)\dif z\),
+embeddedness gives \(b'(0)\ne0\), and pulling back gives \(\lambda=2wb(w)\dif w\). The cubic
+term in the difference is nonzero. A fixed phase of this difference, allowing the reversal of
+the two endpoints, gives three rays downstairs.
+
+Consider a branch value with just its three primary walls. Let \(J\) be ordinary meridian
+transport on the direct sum \(W\) of the two colliding lines. One circuit exchanges them.
+Two circuits lift to one meridian upstairs, so \eqref{eq:sign} gives \(J^2=-1_W\).
+The first wall selects a source and target. Let \(U\) be the
+restriction of \(J^{-1}\) from its source line to its target, extended by zero, and \(V\) the
+inverse between these lines, extended by zero in the other direction. Then \(U^2=V^2=0\),
+\(UV+VU=1_W\), \(UVU=U\), and \(J^{-1}=U-V\). In a common comparison fiber the signed primary
+factors have the convention
+\begin{equation}
+ (1+U)(1-V)(1+U)=U-V=J^{-1}.
+ \label{eq:branch}
+\end{equation}
+The first equality follows by expansion. This specifies the sign required of the three bypasses.
+Multiplying by \(J\) gives the identity on \(W\). All other summands have trivial meridian
+transport.
+
+At a joint, write \(U,V\) for the maps of two composable detours, with \(V\) traversed first and
+\(U\) second. Suppose their outer endpoints are different. Then \(U^2=V^2=VU=0\). Multiplication
+gives
+\begin{equation}
+ (1+U)(1+V)=(1+V)(1+UV)(1+U).
+ \label{eq:joint}
+\end{equation}
+The two sides describe crossings on opposite sides of the joint. For any other vertex we require
+the entire meridian product to be the identity. A prescribed network will be called
+\emph{consistent for \(L\)} if these tests hold with its detour coefficients evaluated on \(L\).
+
+\begin{proposition}\label{prop:flat}
+For a consistent finite network, formula~\eqref{eq:transport}, with as many factors as the path
+requires, defines a local system \(\NN(L)\) on \(X\).
+\end{proposition}
+\begin{proof}
+Cut the surface along the walls and use \(T^0\) on the resulting chambers. Glue the two sides of
+each open wall by its shear. The coefficient is parallel along the wall, so this glues local
+systems on rectangles crossing the wall. Equivalently, sliding a transverse crossing along an
+open wall preserves transport, and a pair of opposite crossings cancels. This gives a local
+system off the vertices. A punctured disk retracts to a circle, so a local system on it extends
+over the disk precisely when its meridian acts trivially. Consistency gives this at every
+vertex. These extensions are unique up to the unique isomorphism restricting to the specified
+identification off the vertex.
+\end{proof}
+
+\section{Undoing the crossings when the lines are given}\label{sec:decorated}
+Fix the network and its detour prescriptions. The chambers are the connected regions left after
+cutting along the walls. On each chamber the construction of Proposition~\ref{prop:flat} gives a
+direct sum of lines indexed by the points of the covering fiber. Parallel transport in the
+chamber carries the line for \(y\) to the one for the endpoint of the lift starting at \(y\).
+Within a chamber one can therefore transport an individual line. We now describe exactly what is
+needed to continue it across a wall. This gives an inverse one can perform using subspaces and
+projections.
+
+Take a short transverse interval and identify its two end fibers by the given downstairs
+transport. Denote the lines on its two sides, now in this one vector space, by \(D_y^-\) and
+\(D_y^+\), using path lifting to match the indices. Orient the crossing positively and write
+\(s,t\) for the wall's ordered endpoints. For the shear \eqref{eq:shear}, every line except the
+source agrees on both sides. In particular the receiving line \(T=D_t^-=D_t^+\) is common. The
+two source lines have the same image in the quotient by \(T\). Write \(q:E_x\to E_x/T\) for that
+quotient. The unique way to match the source lines while keeping this image fixed is
+\begin{equation}
+ p=(q|_{D_s^+})^{-1}q|_{D_s^-}:D_s^-\longrightarrow D_s^+,
+ \label{eq:project}
+\end{equation}
+where the inverse has domain the common image. Together with the identity on the common lines,
+this is the \emph{ordinary} crossing transport in the identified fiber. In other words, write
+\(u=a+b\) with \(a\in D_s^+\) and \(b\in T\). Then \(p(u)=a\), and \(u-p(u)=b\) is the part in
+the receiving line. The corrected transport is the identity in this identification, so its
+factor relative to the ordinary one sends \(p(u)\) to \(p(u)+(u-p(u))\). Thus the recovered
+coefficient sends \(p(u)\) to \(u-p(u)\). Crossing in the opposite direction inverts the
+construction.
+
+For precision, call a collection of chamber lines for \(E\) a \emph{compatible decoration} if it
+has the parallel-transport and projection properties just described and passes the following
+checks.
+\begin{enumerate}
+\item Use the restrictions inside chambers and \eqref{eq:project} at crossings to transport each
+lifted line along paths avoiding vertices. Around lifts of ordinary vertices the resulting
+meridians must be trivial. Over a branch value they must be trivial at the unramified points and
+equal to \(-1\) at the ramification point, going once around the latter \emph{upstairs}.
+\item For this reconstructed transport, the coefficient \(p(u)\mapsto u-p(u)\) at each positive
+crossing must equal the prescribed signed sum of detour transports. The holonomy of the
+reconstructed line must also have the valuations in \eqref{eq:sign}.
+\end{enumerate}
+These are tests on given subspaces and linear maps. In particular they do not assume that an
+undecorated \(E\) admits or determines such a collection.
+
+\begin{theorem}[Inverse with chamber lines]\label{thm:decorated}
+For a prescribed finite network, the isomorphism classes of signed lines for which the network
+is consistent correspond bijectively to the isomorphism classes of local systems with compatible
+decorations. Isomorphisms on the right carry each indexed line to the corresponding line. Both
+constructions commute with these isomorphisms.
+\end{theorem}
+\begin{proof}
+Starting with \(L\), retain its summands after gluing to form the decoration of \(\NN(L)\). A
+shear fixes the receiving line and induces the identity modulo that line. Consequently
+\eqref{eq:project} recovers exactly the original ordinary line transport. It recovers \(L\) on
+all chamber paths and transverse intervals, hence away from all lifted vertices. The upstairs
+meridian checks give the prescribed extensions to \(Y\setminus R\) and signs.
+
+Conversely, start with a decorated \(E\). The projection depends by parallel transport on the
+crossing point. Inverse crossings cancel, so it gives a line local system upstairs away from the
+lifts of vertices. The meridian checks extend it across the required points. Apply the forward
+construction to that line. On each chamber the addition map from the direct sum of its lines to
+\(E_x\) is an isomorphism. At a positive crossing ordinary transport sends a source vector \(u\)
+to \(p(u)\) and the prescribed shear adds \(u-p(u)\). The resulting map agrees with \(E\) there
+and on the common lines. Thus the addition maps intertwine all transports. They extend across
+the filled vertices and identify the decorations. This proves both inverse identities.
+\end{proof}
+
+\section{What a harmonic norm remembers}\label{sec:norm}
+We turn to the problem in which only \([E]\) is given. First we explain the arithmetic
+information already present in a line upstairs. Choose a norm on \(L_{y_0}\). For a path \(d\)
+from \(y_0\) to \(y\) put
+\begin{equation}
+ \nu_y(u)=\nu_{y_0}(\PT_d^{-1}u)+\Real\int_d\lambda,\qquad
+ \nu_x(w)=\min_{\pi y=x}\nu_y(q_yw)\quad(x\in X^\circ).
+ \label{eq:norm}
+\end{equation}
+If \(d\) is changed by a loop, the first term changes by the negative of the valuation of its
+holonomy, and the second changes by its real period. Equation~\eqref{eq:sign} cancels these
+changes. On connected \(Y\) a change of initial norm adds a common real constant. The height of
+a parallel line vector varies by \(\Real\lambda\), so its holomorphic differential is
+\(2\partial h=\lambda\) in a local parameter upstairs.
+
+A positive detour raises the height of a vector by \(\Real Z_d=m\cos\theta>0\). For
+\(C=\sum_dn_d\PT_d\), each nonzero term gains at least \(\Real Z_d\), since \(v(n_d)\geq0\) in
+\(F\). The non-archimedean inequality bounds the gain of the sum below by the smallest of these
+positive gains. If the sum vanishes, its output has height \(+\infty\). It follows that \(S(C)\)
+cannot lower the minimum in \eqref{eq:norm}. Applying the same argument to \(S(C)^{-1}\) shows
+that it preserves the norm. Thus the norms agree across the glued walls. In a regular chamber
+their coordinates are harmonic and their differentials are the roots prescribed by \(Y\).
+Flatness of the local system and harmonicity of its norm across the singular set are separate
+requirements. The criterion below includes the latter when identifying the harmonic fiber. For
+an infinite network it also requires a construction of the integral lattices at every precision.
+This requires compatible finite descriptions on neighborhoods and a proof that their inverse
+limits give actual transports.
+
+\paragraph{Cutting at a height.}
+Conversely, let a harmonic norm on \(E\) with spectrum \(Y\) be given. Define
+\begin{equation}
+ P_x(h)=\{w\in E_x:\nu_x(w)>h\},\qquad
+ P_x(h+\delta)=\varpi P_x(h).
+ \label{eq:lattice}
+\end{equation}
+An \(A\)-lattice in \(E_x\) is a finite free \(A\)-submodule spanning \(E_x\) over \(F\). Each
+\(P_x(h)\) is such a lattice. For a parallel vector \(u\) in one norm summand, put
+\(a=\nu_x(u)\). Then
+\[
+ P_x(h)\cap Fu=\varpi^{\lfloor(h-a)/\delta\rfloor+1}Au.
+\]
+As \(h\) passes through \(a\), this line lattice shrinks from \(Au\) to \(\varpi Au\). The
+quotient is one copy of \(k\). Nothing in this single quotient distinguishes a unit \(1\) from
+\(1+\varpi\).
+
+We keep the lattices at \emph{all} heights and the maps between them. More precisely, on
+\(X\times\R\) take the sheaf of locally flat sections of the pullback of \(E\) satisfying the
+strict inequality in \eqref{eq:lattice}. Use multiplication by \(\varpi\) to identify the
+lattice after one period with the translated lattice. This gives integral data on
+\(X\times(\R/\delta\Z)\), denoted by \(P\). Strict inequality and continuity of the norm give
+the indicated stalks. The inclusion \(P_x(h+\delta)\hookrightarrow P_x(h)\), after the
+identification in \eqref{eq:lattice}, is multiplication by \(\varpi\). We call it full-period
+continuation. Modulo \(\varpi\) it is zero. After inverting \(\varpi\), restriction to a
+constant-height slice recovers \(E\).
+
+\paragraph{Where the residue line is visible.}
+The real periods give a function \(f:Y\to\R/\delta\Z\), obtained by integrating \(\Real\lambda\)
+from a base point modulo \(\delta\). Fix its additive constant. Align the common translation of
+heights with \(f\). The image of \(y\mapsto(\pi y,f(y))\) is called the \emph{front}. It
+predicts the locus of jumps of the lattice. At a regular point \(y=(x,\xi)\) it has normal
+covector \(\dif h-\Real\xi\), since the jump height varies by \(\Real\xi\). If two jump heights
+coincide downstairs, the two different cotangent vectors still distinguish the directions.
+
+One can isolate these jumps by taking the quotient
+\(P_x(h)/P_x(h+\delta/2)\). It is killed by \(\varpi\). It can be computed from \(Q=P/\varpi P\)
+as the cokernel of the map from height \(h+\delta/2\) to height \(h\), since \(\varpi
+P_x(h)\subset P_x(h+\delta/2)\). This quotient also jumps at translates of the front. The
+position and normal together distinguish the original branch of the front from its translate.
+Indeed \(x\) and \(\xi\) determine \(y\), and the two heights for that \(y\) differ by
+\(\delta/2\). Other spectral points can contribute to the value of the half-period quotient. Its
+\emph{change} across an isolated regular branch is the single residue line. For sufficiently
+small \(\varepsilon>0\) the changing lattice contributes
+\(P_x(a-\varepsilon)/P_x(a+\varepsilon)\simeq k\) at an isolated jump height \(a\). Following
+this change in its specified direction through a crossing or a ramification point is a further
+comparison problem. Even successful recovery of a residual line leaves all of its principal-unit
+holonomies to determine.
+\section{Recovering the line from the representation alone}\label{sec:inverse}
+For the rest of the branched argument let \(Y\) be connected. We give a criterion that separates
+the geometric work at the front from the elementary lifting argument over \(A\). It applies to a
+fixed forward construction, with its angle, signs, and normalization of heights. The hypotheses
+concern integral diagrams, residual lines, and first-order changes. None requires an inverse to
+be given at positive \(\varpi\)-adic precision.
+
+\subsection*{The comparisons that have to be verified}
+A \emph{diagram} has finitely many vertices, each carrying a free module of specified rank. Each
+arrow carries a linear map. There are finitely many arrows, subject to relations, such as
+equality of two composites. Isomorphisms are invertible changes of basis at the vertices that
+commute with every arrow. For lattice sheaves one uses a subdivision adapted to the jumps. Its
+cells give the diagram vertices. The arrows record restriction, continuation, and
+identifications. We require a presentation recording all the maps needed to recover the sheaf
+and its morphisms. In particular it records full-period continuation. At period \(z\), the
+designated maps for full-period continuation equal \(z\) times the identity after the periodic
+identifications. We allow a presentation by matrix equations over \(A\) in the arrows and \(z\),
+invariant under these changes of basis. This makes the meaning of a first-order check precise.
+
+\begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.5em]
+\item\label{hyp:integral}\textbf{Integral construction and harmonic norms.}
+Each signed line gives, by the chosen gluing, a period-\(\varpi\) lattice diagram \(P(L)\) whose
+rational system is semisimple with harmonic spectrum \(Y\). Its lattice is the strict lattice of
+an aligned harmonic norm. Every \(E\) in the harmonic fiber admits an aligned harmonic norm. Its
+strict lattice \(P(E)\) and the lattices produced by gluing must be described on a common finite
+presentation, after refinement if necessary. Conditions~\ref{hyp:res} and~\ref{hyp:family} refer
+to this same presentation. Over \(F\) these diagrams are the pullbacks of the respective systems
+on the real height cover, with the period identification \(\varpi\). Thus an isomorphism of
+rational systems identifies the ambient fibers and rational arrows at every cell.
+
+\item\label{hyp:res}\textbf{Identification at residue precision.}
+Fix a reference signed line \(L_*\). Index residual characters by
+\(\ell\in\Hom(H_1(Y,\Z),k^\times)\). The label of an upstairs line \(L\) is the reduction of the
+unit character \(L\otimes L_*^{-1}\). For each label there is a reduced diagram \(Q_\ell\) over
+\(k\). We require that \(P(L)/\varpi P(L)\) have this label, i.e.\ be isomorphic to \(Q_\ell\),
+and that every \(P(E)/\varpi P(E)\) be isomorphic to one of them. Require
+\[
+ \Hom(Q_\ell,Q_{\ell'})=0\quad(\ell\ne\ell'),\qquad
+ \End(Q_\ell)=k\cdot\id.
+\]
+With the \(Q_\ell\) known, one can read the label from matrices. There are finitely many labels
+because \(k\) is finite. For each candidate solve the linear equations for a morphism from
+\(P(E)/\varpi P(E)\) to \(Q_\ell\). Exactly one label admits a nonzero morphism. This is the
+comparison suggested by the directional jumps in Section~\ref{sec:norm}. The condition on
+morphisms says that these diagrams have the same maps as lines on the connected surface \(Y\).
+The use of \(L_*\) divides out the common sign and the prescribed valuations. A spectral line
+itself need not have unit monodromy, so it cannot simply be reduced as a character.
+
+\item\label{hyp:family}\textbf{Construction in families and its first derivative.}
+For each \(\ell\), choose a signed lift \(L_0\) with that residual label. Such lifts exist since
+\(H_1(Y,\Z)\) is free abelian and \(A^\times\to k^\times\) is onto. Let \(b=2g(Y)\) and choose a
+basis of \(H_1(Y,\Z)\). A unit character trivial modulo \(\varpi\) is specified by values
+\(1+u_1,\ldots,1+u_b\), with \(u_j\in\varpi A\). Write \(S=A[[u_1,\ldots,u_b]]\).
+
+We require a diagram \(\Phi_\ell\) over \(S\), with free stalks and period \(\varpi\),
+satisfying the same equations. At each such tuple in \((\varpi A)^b\) it specializes to
+\(P(L_0\otimes M)\), where \(M\) has the corresponding values. Its reduction at \(u=0,\
+\varpi=0\) is identified with \(Q_\ell\). This requirement on a family includes compatibility
+with coefficients before inverting \(\varpi\).
+
+To state the first-derivative test put \(Q=Q_\ell\) and \(k_\epsilon=\dual\). Denote by
+\(T^0(Q)\) the space of zero-period first-order changes of the arrow maps of \(Q\), up to
+infinitesimal changes of basis. Concretely, in chosen bases write the arrow \(e:i\to j\) as
+\(Q_e+\epsilon D_e\). Keep all terms of degree one in the diagram equations over \(k_\epsilon\),
+with \(z=0\), and impose those linear equations on \((D_e)\). Divide by the changes
+\[
+ D_e\longmapsto D_e+H_jQ_e-Q_eH_i,\qquad H_i\in\End_k(Q_i).
+\]
+Specializing \(\Phi_\ell\) at \(\varpi=0,\ u_j=\epsilon c_j\) defines its derivative. The
+required test is that this particular linear map be an isomorphism
+\begin{equation}
+ \dif\Phi_\ell:H^1(Y,k)=\Hom(H_1(Y,\Z),k)\longrightarrow T^0(Q).
+ \label{eq:derivative}
+\end{equation}
+Here \(k\) is an additive group, and \(c_j\) is the value of the character on the \(j\)-th
+homology generator. The test asks that every first-order lattice change come from exactly one
+first-order change of spectral holonomy. Equality of the dimensions alone would not identify the
+derivative of this construction.
+\end{enumerate}
+
+To apply the criterion to a representation one must first find an aligned harmonic norm,
+identify the residual diagrams, and construct \(\Phi_\ell\) with the stated derivative. These
+are the geometric inputs. The branch calculation proves extension over a puncture, while the
+family must also record what happens to every unit twist, including an infinitesimal twist
+\(1+\epsilon c\). We now prove that these inputs suffice to determine every higher digit.
+
+\subsection*{The relative calculation at one higher precision}
+Let \(A_n=A/\varpi^n A\) for \(n\geq1\), \(D=A_{n+1}\), and \(I=\varpi^nA/\varpi^{n+1}A\). The
+ideal \(I\) is one-dimensional over \(k\) and satisfies \(\varpi I=I^2=0\). Suppose an actual
+diagram and a trial diagram over \(D\) are identified over \(A_n\). At each vertex choose bases
+for the two modules lifting the same basis under this identification. The actual and trial
+matrices then differ by matrices with entries in \(I\). Their difference gives a class
+\begin{equation}
+ [\text{actual}-\text{trial}]\ \in T^0(Q)\otimes_k I .
+ \label{eq:difference}
+\end{equation}
+Here \(Q\) is their identified reduction over \(k\). To see why the period in this expression is
+zero, consider the ring of pairs agreeing to the known precision. There is a homomorphism
+\begin{equation}
+ D\times_{A_n}D\longrightarrow k\oplus I,\qquad
+ (a,b)\longmapsto(\bar b,a-b),\qquad
+ (c,i)(c',i')=(cc',ci'+c'i).
+ \label{eq:ring}
+\end{equation}
+Indeed \(aa'-bb'=\bar b(a'-b')+\bar b'(a-b)\) in \(I\). An element of \(A\) acting on both
+diagrams has zero difference, so the coefficient action on \(k\oplus I\) factors through \(k\).
+In particular \((\varpi,\varpi)\) is sent to zero. Apply this map entrywise to the pairs of
+arrow matrices. The equations hold over the ring of pairs and hence over \(k\oplus I\). This
+gives precisely the linearized equations used in \eqref{eq:derivative}. Different lifts of the
+matched bases change the differences by \(H_jQ_e-Q_eH_i\) with coefficients in \(I\). Thus the
+class in \eqref{eq:difference} is zero exactly when the given isomorphism over \(A_n\) lifts
+over \(A_{n+1}\).
+
+\begin{lemma}\label{lem:correction}
+Under \ref{hyp:res} and~\ref{hyp:family}, multiplying a trial character on the homology
+generators by \(1+\eta_j\), \(\eta_j\in I\), changes its diagram relative to its old value by
+\((\dif\Phi_\ell\otimes\id_I)(\eta)\). Here \(\eta\in H^1(Y,I)\) sends the \(j\)-th generator to
+\(\eta_j\). The class \eqref{eq:difference} for a comparison is independent of the chosen
+lower-order isomorphism once the residual label is fixed.
+\end{lemma}
+\begin{proof}
+If the old value on a generator is \(1+u_j\), the new parameter is
+\(u_j+(1+u_j)\eta_j=u_j+\eta_j\) in \(D\), since \(u_j\in\varpi D\). Apply \eqref{eq:ring} to
+the new and old evaluations of \(\Phi_\ell\). The pair of parameter values maps to
+\((0,\eta_j)\). Thus their difference is exactly the derivative in \eqref{eq:derivative},
+tensored with \(I\).
+
+It remains to check changes of the lower-order identification. Every endomorphism of a
+deformation of \(Q_\ell\) on free stalks over \(A_n\) is scalar. For \(n=1\) this is
+\ref{hyp:res}. Reduce an endomorphism modulo \(\varpi\), lift the resulting scalar, and subtract
+it. All its matrices are then divisible by \(\varpi\). Dividing by \(\varpi\) gives an
+endomorphism modulo \(\varpi^{n-1}\), because the original matrices commute with every arrow.
+Induction gives the assertion. Consequently any change of a lower-order isomorphism is
+multiplication by a scalar unit, which lifts to a scalar unit over \(D\). Scalar changes do not
+change the difference class.
+\end{proof}
+
+\begin{theorem}[Inverse for an undecorated harmonic fiber]\label{thm:inverse}
+Assume \ref{hyp:integral}, \ref{hyp:res}, and~\ref{hyp:family} for \(F,Y\) and the chosen
+construction. Then \(L\mapsto\NN(L)\) is a bijection from isomorphism classes of signed spectral
+lines satisfying \eqref{eq:sign} to the harmonic fiber over \(Y\). The inverse \(\AB([E])\) is
+obtained by taking the residual label of a norm lattice and repeatedly correcting a trial line
+by \eqref{eq:difference}.
+\end{theorem}
+\begin{proof}
+Choose an aligned lattice \(P=P(E)\). By \ref{hyp:res} its reduction has a unique label
+\(\ell\). Start with the reference lift \(L_0\) for that label and an isomorphism of reduced
+diagrams. Suppose the trial character and a matching of diagrams have been found through
+\(A_n\). Lift the character arbitrarily to \(A_{n+1}\), which one can do on a free homology
+basis. Compare the resulting trial diagram with \(P\) by \eqref{eq:difference}.
+Formula~\eqref{eq:derivative} gives a unique correction
+\[
+ \eta=(\dif\Phi_\ell\otimes\id_I)^{-1}
+      \bigl([\text{actual}-\text{trial}]\bigr)\ \in H^1(Y,I).
+\]
+Multiply the lifted trial character by \(1+\eta\). Lemma~\ref{lem:correction} subtracts
+precisely the discrepancy. The class now vanishes, so the isomorphism of diagrams can be lifted,
+extending the one already chosen. A different provisional lift differs by a character
+\(1+\eta'\) and subtracts \(\eta'\) from the correction, giving the same corrected lift. This
+also proves uniqueness at each precision.
+
+The compatible unit values converge in \(A\). They give one character \(M\), hence the line
+\(L=L_0\otimes M\). Evaluation of the power series defining \(\Phi_\ell\) commutes with this
+limit. The compatible diagram isomorphisms yield an isomorphism \(P(L)\simeq P\), since the
+modules are finite free over the complete ring \(A\). Inverting \(\varpi\) and restricting to a
+height slice gives \(\NN(L)\simeq E\). Conversely, if \(P=P(L')\) was obtained from a line, the
+character of \(L'\) solves the same problem at every step. Uniqueness of each correction gives
+\(L\simeq L'\).
+
+Finally suppose \(P\) and \(P'\) are two aligned lattices for isomorphic rational systems.
+Identify their rational diagrams using \ref{hyp:integral}. At each cell some power of \(\varpi\)
+carries the first lattice into the second. There are finitely many cells, so there is a least
+integer \(m\) with \(\varpi^mP\subset P'\) at all of them. The map \(P\to P'\) given by
+multiplication by \(\varpi^m\) is nonzero modulo \(\varpi\), by minimality. Its reduction is a
+morphism between diagrams in \ref{hyp:res}, hence is an isomorphism. At every cell these are
+maps of equal-rank free \(A\)-modules that are invertible modulo \(\varpi\), so their
+determinants are units. The map is therefore an isomorphism of integral diagrams. This proves
+independence of the aligned norm and of the representative of \([E]\). We have obtained both
+identities
+\[
+ \AB([\NN(L)])\simeq L,\qquad \NN(\AB([E]))\simeq E .
+ \qedhere
+\]
+\end{proof}
+
+For a numerical instance of the correction, work modulo \(9\) over \(\Z_3\). Suppose the actual
+and trial unit holonomies on one spectral loop are \(7\) and \(4\). Their common residue is
+\(1\). Their additive difference is \(3\), so the missing multiplicative factor is \(1+3\), and
+\(4(1+3)=7\bmod 9\). For a general representation only the downstairs lattice matrices are
+given. The role of \((\dif\Phi_\ell)^{-1}\) is to turn their differences into exactly these
+upstairs corrections.
+\section{The determinant and the group acting on the fiber}\label{sec:prym}
+A trace-free spectral polynomial fixes the sum of the differentials. For an
+\(\SL_r(F)\)-representation the determinant of every loop transport equals \(1\). This also
+fixes the \emph{unit part} of a character. We can see the condition on \(L\) without recovering
+any chamber lines downstairs.
+
+For a loop in \(X^\circ\) take its lifts from all points of its starting fiber. Their endpoints
+are permuted. In each permutation cycle, join the lifted paths end to end. The determinant of
+ordinary direct-image transport is the sign of the permutation times the product of line
+holonomies around these closed cycles. This follows by applying the transport to the top
+exterior power of the direct sum. Every correction \eqref{eq:shear} has determinant \(1\), so
+the same formula computes \(\det\NN(L)\). At a branch meridian the permutation has sign \(-1\)
+and the closed double lift has holonomy \(-1\). Their product is \(1\), as extension to \(X\)
+requires.
+
+In fact the determinant already has valuation zero. By \eqref{eq:sign} its valuation is the
+real part of the sum of the integrals of \(\lambda\) along the lifted paths. Downstairs the
+integrand is the sum of the cotangent roots, which vanishes because the coefficient of
+\(\xi^{r-1}\) in the spectral polynomial is zero. What remains to prescribe is therefore a
+unit-valued character.
+
+For an ordinary unit character \(M\) on \(Y\), define its norm \(\Nm M\) on \(X\) by taking the
+product of \emph{its} holonomies on the lifted cycles just described. Equivalently, evaluate
+\(M\) on the sum of the lifted paths, an integral cycle upstairs. This respects concatenation
+and homotopy. For a small branch meridian all the closed lifts are null-homologous after filling
+the points of \(Y\). Thus the product descends from \(X^\circ\) to \(X\). The determinant
+formula now gives
+\begin{equation}
+ \det\NN(L\otimes M)=\det\NN(L)\otimes\Nm M.
+ \label{eq:det}
+\end{equation}
+The same identity holds in a construction by limits if the finite crossing transports converge,
+by continuity of the determinant.
+
+Define the group
+\[
+ P_Y(F)=\ker\!\left(\Hom(H_1(Y,\Z),A^\times)
+             \xrightarrow{\ \Nm\ }\Hom(H_1(X,\Z),A^\times)\right).
+\]
+Under the hypotheses of Theorem~\ref{thm:inverse}, the determinant-one fiber, whenever nonempty,
+is a torsor for this group. Its action is
+\[
+ M\cdot[E]=[\NN(\AB([E])\otimes M)].
+\]
+Indeed \eqref{eq:det} shows that this stays in the fiber. Given two systems in it, their
+recovered lines have a unique unit ratio, and \eqref{eq:det} puts that ratio in \(P_Y(F)\). This
+proves freeness and transitivity. Our equivalence relation here is still \(F\)-linear
+isomorphism of systems whose determinant character is trivial. Equipping each with a specified
+determinant trivialization and requiring isomorphisms to preserve it is a different moduli
+question.
+
+\section{A split example with an explicit inverse}\label{sec:elliptic}
+Take \(X=\C/(\Z+i\Z)\), with horizontal and vertical loop generators \(a,b\). The graphs of
+\(\alpha=\delta\,\dif z\) and \(-\alpha\) in \(T^*X\) are disjoint. Their union is a smooth
+spectral curve with two components, both copies of \(X\). There are no branch points or walls.
+The real periods of \(\alpha\) are \(\delta\) on \(a\) and zero on \(b\). On its component take
+a character \(\chi\) with
+\[
+ \chi(a)=\varpi u,\qquad \chi(b)=w,\qquad u,w\in A^\times .
+\]
+On the other component take \(\chi^{-1}\). The direct sum of their transports is a
+determinant-one system. In a parallel frame on \(\C\) the heights are \(\delta\,\Real z\) and
+\(-\delta\,\Real z\), up to constants. They define an affine harmonic map into an apartment.
+Indeed, projecting a competitor onto this Euclidean flat does not increase energy, and the
+affine functions minimize energy for their boundary values there. Their holomorphic
+differentials give exactly the two graphs.
+
+Here is the inverse directly from two commuting matrices \(H=\rho(a)\), \(K=\rho(b)\). Consider
+determinant-one systems for which the eigenvalues of \(H\) have valuations \(+\delta,-\delta\)
+over an algebraic closure, and \(K\) acts by units on the corresponding eigenlines. The
+eigenvalues of \(H\) are distinct. They already belong to \(F\) because their splitting field is
+separable and its automorphisms preserve the unique extended valuation, fixing each root. The
+kernel of \(H-\lambda_a\id\) for the eigenvalue \(\lambda_a\) of valuation \(+\delta\) is
+intrinsically the line for \(\alpha\). Since \(K\) commutes with \(H\), it preserves this same
+line. Restriction of \(H,K\) to it recovers \(u=\lambda_a/\varpi\) and \(w\). The other line
+carries the inverse character by the determinant condition. The direct sum of the recovered
+lines is the original vector space and intertwines both generators. Starting instead with
+\(u,w\) returns precisely that pair. This proves both inverse identities on this class without
+any comparison hypothesis.
+
+For this cover the norm of a pair of unit characters is their product, so \(P_Y(F)\) consists of
+the pairs \((M,M^{-1})\). It acts by \(u\mapsto M(a)u,\ w\mapsto M(b)w\). The same argument
+works in any rank on a union of distinct constant graphs with admissible periods and pairwise
+distinct horizontal valuations. The horizontal monodromy then singles out every eigenline.
+Ramification removes this source of global eigenlines. The projection argument of
+Section~\ref{sec:decorated} then works with chamber data, and Theorem~\ref{thm:inverse} explains
+what is needed to recover the spectral transports from \([E]\) itself.
+
+\section{An independent period variable at simple ramification}\label{sec:familyproof}
+
+We now take \(F\) to be a finite extension of \(\Q_p\), in arbitrary rank. In this section
+and the next we prove the comparison needed in Theorem~\ref{thm:inverse} for a compact
+curve. We keep the hypotheses of Section~\ref{sec:data}: \(Y\) is smooth, connected and
+embedded, each branch value has one simple ramification point, and the real periods are
+admissible. We use action and height in units of \(\delta\), equivalently replacing
+\(\lambda\) by \(\lambda/\delta\) and \(v\) by \(v/\delta\) in all the estimates.
+Write \(h_y\) for a local real lift of \(f(y)/\delta\). Thus a full height period is
+one. We will specialize a formal variable \(T\) in two ways. Sending \(T\) to
+\(\varpi\) gives the desired integral system. Sending \(T\) to zero keeps all
+the coefficients of a character, even when those coefficients contain nilpotents.
+
+\subsection*{Why only finitely many detours enter a calculation}
+Rank one is immediate from line transport, so take \(r\geq2\). Choose a smooth
+conformal metric on \(X\). Off the branch values, multiply its length
+element by the minimum of the norms of the differences of two distinct spectral
+covectors (in the chosen units). Denote the new length element by \(\dif s_*\).
+Near a simple branch value it is comparable to \(|z|^{1/2}|\dif z|\), since
+the colliding covectors differ by a unit times \(\sqrt z\,\dif z\). Thus it gives a
+length metric with the usual topology, on \(X\) and, by pullback, on \(Y\).
+At a ramification point the pulled-back length element is comparable to
+\(|w|^2|\dif w|\). The universal cover of \(Y\) with this lifted metric is proper:
+it is a complete locally compact length space.
+
+One can organize successive detours in a tree. A leaf is a primary detour, an
+edge continues a detour along its oriented carrier, and a join concatenates composable
+detours. Its mass is the sum of the action gained on the edges, starting at zero at
+each leaf. At a join actions add, so this sum equals the action at the root.
+The associated path in the \emph{filled} surface \(Y\) traverses both lifts of each
+edge, with opposite traversals at the two ends of the moving detour. This follows
+inductively by concatenating at each join. Along an edge the absolute differential of
+its charge equals its action increment. In complex dimension one it also equals the
+norm of the covector difference times the base length element along the edge.
+Consequently the associated path has length at most twice the mass in the pulled-back
+metric.
+
+Fix an action cutoff \(M\) and subanalytic endpoint charts with compact closures in slightly
+larger charts. Lift these charts to the universal cover of \(Y\). Only finitely many
+deck translates of one selected compact chart can be within distance \(2M\) of another.
+There are therefore finitely many possible relative path classes with endpoints
+continued in the charts, hence finitely many charge germs for all trees of mass at
+most \(M\). Near a branch use charts on the normalization of the space of endpoint
+pairs. Meridians of the deleted points have zero charge. Their prescribed sign is
+retained in the transport calculation below. The same estimate puts every sufficiently
+small tree into a single source disk. Such a disk must contain a ramification point
+to supply a leaf. In its local double cover there are only two endpoints, so composing
+two nontrivial arrows with distinct outer endpoints is impossible. This proves
+small-mass localization at the primary detours.
+
+\paragraph{Choosing one angle.}
+Avoid rays containing a nonzero absolute period or a nonzero relative period
+between preimages of a branch value. There are only countably many to avoid.
+One can also arrange that noncommuting positive carriers meet transversely. Here are
+the details of this last choice. On the compact normalized Galois closure the
+distinct pulled-back tautological forms are one orbit of a finite group. For an
+invariant Hermitian inner product they have the same norm. No three are on a real
+affine line. For two composable roots with distinct outer endpoints, let \(A,B\) be
+locally continued holomorphic charges. The quotient \(B/A\) cannot be a constant
+positive real number: differentiating would put the three forms on a real affine
+line. At a simultaneous positive alignment consider the two real equations
+\(\operatorname{Im}(e^{-i\theta}A)=\operatorname{Im}(e^{-i\theta}B)=0\) in
+\((x,\theta)\). If their differentials are dependent, their angle derivatives give
+the proportionality factor \(B/A>0\), and the spatial derivatives then give
+\(\dif(B/A)=0\). Exclude the angles of these isolated critical points. For a
+nonreal constant ratio there is no positive alignment. On the remaining joint
+locus the two equations cut out a smooth real curve. A regular value of its
+projection to the angle gives a transverse intersection in \(X\). Sard's theorem
+and countably many charts and path classes give a single choice with \(\cos\theta>0\).
+Opposite arrows cannot be positively aligned since their charges would sum to a
+nonzero aligned period.
+
+At cutoff \(M\) take the portions \(0<m\leq M\) of these finitely many charge
+germs on their phase rays. They form a finite graph after subdivision. Indeed on
+relatively compact charts these are subanalytic arcs, including at the ends, where
+a holomorphic charge on the normalization has an ordinary convergent power series.
+Noncommuting intersections are transverse away from ramification. Commuting
+overlaps are subdivided and their factors commute. At a given point two aligned
+charges with the same ordered endpoints have the same value because their
+difference is an absolute period. They therefore give the same charge germ.
+They can still contribute different transports.
+
+\subsection*{Integral coefficients on this graph}
+Put \(H=H_1(Y,\Z)\) and \(D=\Z[H]\), the ring of finite integral sums of symbols
+\([c]\), with \([c][c']=[c+c']\). On \(Y\setminus R\) take a reference sign character
+with the meridians of \eqref{eq:sign} and multiply it by the universal unit character
+\(\gamma\mapsto[\bar\gamma]\), where \(\bar\gamma\in H\) is the class after filling.
+The resulting free \(D\)-lines will supply the unit coefficients. The formal
+valuation part is carried by \(T\). In local frames the transport coefficient for
+an aligned detour from \(s\) to \(t\) has the form
+\begin{equation}
+ T^e c,\qquad e+h_t-h_s=m\cos\theta,\qquad e\in\Z .
+ \label{eq:formalweight}
+\end{equation}
+Here \(c\) is a map between the unit lines. The integer \(e\) records the change
+of lifts of the circle-valued primitive along the detour. Changing the lifts
+changes the frames by corresponding powers of \(T\). Initially the coefficients
+are the signed primary transports with the convention \eqref{eq:branch}.
+
+At a joint, the endpoint arrows admit real potentials for which an arrow's action
+is the potential difference. Indeed a signed sum around any undirected cycle is
+an aligned period and is zero. In particular positive arrows cannot form a directed
+cycle. Take their transitive closure at the joint. There is a smooth local carrier
+for each resulting endpoint pair, obtained from the sum of the composable charges.
+Transport all the factors to one fiber and solve for the outgoing shear of each
+pair from the full meridian relation. In that entry of the product the outgoing
+coefficient occurs once with coefficient \(+1\) or \(-1\), according to the crossing
+convention. All nonlinear terms are compositions of arrows of strictly smaller
+action. This gives unique outgoing coefficients by induction, with just addition,
+negation and composition. Coincident commuting factors can be taken in either order.
+This is a calculation in maps of actual endpoint lines. If several histories give
+one outgoing arrow their coefficients are \emph{added in \(D\)} before any unit
+character is evaluated.
+
+Propagate the coefficients in increasing action on the finite graph. A propagation
+along a nonconstant edge strictly increases action. At an event, the incoming
+coefficient of the same root comes from an earlier event, and all other dependencies
+have smaller action. At a zero-action start use zero unless it is a primary. Near a
+branch value the only nonzero low-action starts are the primaries, by the length
+bound above. Positive-action germs cannot end at a branch value by the angle choice.
+Zero-charge germs there have finitely many outgoing arcs, with action increasing
+outward, by the local power series. Thus the finite recursion has no missing
+initial condition. A nonzero new term is a concatenation of previous histories;
+its continuation to any action \(\le M\) is already among the candidate carriers
+by the length bound. Terms born above \(M\) may be discarded immediately.
+No later operation lowers their action. The same reasoning shows that increasing
+the cutoff preserves every coefficient at smaller action. Overlaps of endpoint
+charts preserve the recursion because they conjugate its equations by the ordinary
+line transport.
+
+\paragraph{The model at a branch.}
+On the ramified disk normalize the two height lifts to agree at the central point.
+The three primary coefficients have exponent zero in this normalization, so the
+positive gain sends the lower-height line toward the higher one. In a chamber basis the
+signed meridian calculation \eqref{eq:branch} works over \(D\), since the primary
+coefficients are units. More explicitly, transport the ambient rank-two module
+around the puncture using the three shears. The meridian relation identifies it with
+a constant module. After subtracting the common height, the real parts of the odd
+primitive \(H-H\circ\sigma\) divide the disk into three sectors between successive
+equal-height rays. Each contains one primary ray. On that ray the source has lower
+height than the target, so its shear fixes the high line. The high line is therefore
+fixed throughout each sector. On crossing an equal-height ray the two lines interchange
+the roles of high and low, in a common chamber basis. Thus the high lines of adjacent
+sectors are complementary. For three sectors this gives three pairwise complementary
+free lines in \(D^2\). After using the first two as summands, the two components of
+a generator of the third are units. This is the integral model with lines
+\(De,Df,D(e+f)\), in some basis. No choice of that basis enters a wall formula.
+
+For cuts between the two heights in a common phase window, the corresponding
+\(D[[T]]\)-lattice is the high line over \(D[[T]]\) plus \(T D[[T]]^2\).
+Below both heights it is the whole module and above both it is \(T\) times that
+module. At equal heights use the strict inequality of \eqref{eq:lattice}. This
+description fills the center and commutes with coefficient changes. The other
+summands on the disk are ordinary unramified graph models.
+
+\subsection*{Passing from the cutoffs to an ordinary family}
+On a sufficiently small spatial disk choose all real height lifts in one interval
+of width less than one. On one period the graph and branch lattice models \(J(h)\)
+in a constant free comparison module \(V_D[[T]]\), \(V_D\simeq D^r\), then satisfy, after choosing the
+start of that period,
+\[
+ T V_D[[T]]\subset J(h)\subset V_D[[T]].
+\]
+In these frames \eqref{eq:formalweight} gives \(e\geq0\) on every positive carrier.
+The shear and its inverse preserve the entire lattice in a neighborhood of the wall
+since the gain is strictly positive there. At an ordinary joint the same holds for
+all its factors on a sufficiently small disk. Use increasing mass cutoffs with
+\(M_n\cos\theta>n+2\). A discarded root then has \(e\geq n+1\) and acts
+trivially on \emph{every} \(J(h)/T^nJ(h)\). It also acts trivially on a collar
+of the cutoff endpoint. The exact joint equations therefore give the required
+punctured-disk relations on these modules even if a high outgoing factor was
+discarded. Cut-and-glue on the finite graph, including the integral branch disks,
+gives ordinary sheaves \(P_n\) at every order, compatibly on reduction.
+
+One must still realize the tower on fixed neighborhoods. Fix \(x\). At \(x\) there
+are finitely many ordered endpoint pairs, each with at most one aligned positive
+charge value. Choose a low cutoff exceeding \emph{all} these values and the
+threshold for \(e\geq1\). Around \(x\), shrink a disk away from the finitely many
+other low events and terminal points. Every factor required at a low joint at \(x\)
+was retained. Thus the low model is genuinely flat there before truncating.
+At a regular \(x\) it is isomorphic to the graph model, by its constant chamber
+gauges preserving the local norm filtration. At a branch use the three-sector
+model just described. Write \(J\) for this fixed local model.
+
+After absorbing the low factors, higher relative transitions are in the constant
+group \(C^1=1+T\operatorname{End}(V_D[[T]])\). In fact a change to a low chamber
+frame is integral with integral inverse, hence preserves \(C^1\). Along a retained low
+wall the low coefficient itself is unchanged. In adjacent low chamber gauges \(g_-,g_+\)
+the new relative crossing is \(g_+^{-1}S_{\rm new}g_-\), with
+\(g_+^{-1}S_{\rm low}g_-=1\). Products around a joint telescope to the conjugate of
+the truncated meridian. Erasing a factor with \(e\ge n+1\) changes that meridian
+by the identity modulo \(T^{n+1}\) in the common ambient matrix group.
+At order \(n\) one may take these relative labels modulo
+\(1+T^{n+1}\operatorname{End}(V_D[[T]])\). The exact joint products and the
+bounds on discarded terms show that they satisfy the identity around every vertex
+in this constant group quotient. At a branch there is a smaller disk with just
+the common primary model at that finite order. Thus the relative labels describe
+a locally constant torsor on the \emph{whole} fixed disk at each order.
+Trivialize at a base point and extend by transport. The quotient groups map onto
+one another and the labels reduce compatibly, so the choices at the base point
+and hence the trivializations can be made compatible. Finiteness of \(D\) is
+unnecessary.
+
+The resulting inverse limit is locally the fixed \(J\). To see this at the level of
+ordinary sheaves, triangulate the disk times the height circle along the finitely
+many graph and branch strata of \(J\). On an open star, sections are a finite limit
+of cell modules. Taking the inverse limit in \(n\) commutes with that finite limit
+and recovers each complete free \(D[[T]]\)-module. Compactness gives a finite
+global triangulation adapted to these local models. We have obtained a free-stalk
+integral diagram \(\mathcal P_D\) over \(D[[T]]\) of period \(T\).
+
+Choose a signed lift \(L_0\) in one residual sector. After dividing out the
+reference sign and the formal valuation character, its unit part can be evaluated
+on \(D\). Multiply its values on a homology basis by \(1+u_j\). This defines a map
+from \(D\) to \(S=A[[u_1,\ldots,u_b]]\) of Section~\ref{sec:inverse}. The map
+extends to \(D[[T]]\) by \(T\mapsto\varpi\), since \(S\) is complete for the
+maximal ideal. Apply it to the \emph{integral} cell matrices. This constructs
+\(\Phi_\ell\), including its specializations with \(T=0\) and \(u_j=\epsilon c_j\).
+The ambient Laurent series system by itself would not admit this specialization.
+
+\section{Identifying the character in the simply ramified case}\label{sec:identify}
+
+We need two facts about norm lattices. The first concerns a single representation.
+The second explains why the residue comparison detects every first-order error.
+We give the arguments since the second fact is precisely where reading just the
+individual jumps would lose information.
+
+\subsection*{The norm lattice of an actual system}
+On \(N=X\times(\R/\Z)\) let \(\Lambda\) be the set of positive conormal directions
+\((\pi y,f(y)/\delta;-\Real(\xi/\delta),1)\) up to positive scaling. The formula
+is read in the original valuation units for \(\xi\) and \(f\). The embedding of
+\(Y\) in the cotangent bundle makes \(\Lambda\) a smooth embedded Legendrian
+(a surface tangent to the contact planes in the cosphere bundle), including
+where its projection has a branch. For clarity, the \emph{microsupport} of a sheaf
+records the directions in which its sections can change across a test level.
+The local complex measuring that change is its Morse group or \emph{microstalk}.
+Along a smooth Legendrian the microstalks continue locally, up to the usual degree
+and orientation choices. We normalize by the degree of the jump on a single graph.
+Ratios of two lines in this same normalization are ordinary local systems on \(Y\).
+
+\begin{lemma}\label{lem:incoming}
+A harmonic norm of full smooth simply ramified spectrum \(Y\) has, after a common
+translation, strict lattice \(P\) with nonzero microsupport \(\Lambda\) and microstalk
+one copy of \(k\). It is constructible on a finite triangulation. The specialization
+of the family of Section~\ref{sec:familyproof} at any signed \(F\)-line is itself
+the strict lattice of a harmonic norm with that spectrum, and the underlying
+\(F\)-representation is irreducible.
+\end{lemma}
+\begin{proof}
+We detail the local geometry for the incoming norm. In an apartment the assertion
+is the calculation following \eqref{eq:lattice}. To see where an apartment suffices,
+use the local derivative splitting for harmonic maps into buildings
+\cite[Lemma 6.2, Theorems 6.3(ii) and 2.4]{GS}. On a small ball the image lies
+in the product associated to the flat spanned by the first derivative. The flat
+coordinates are harmonic, and the transverse factor has Lipschitz constant tending
+to zero on shrinking balls. In the building of norms the product splits the vector
+space into the groups of equal derivative weights. Here is the linear interpretation.
+In the residue flag spaces of the central norm, opposite generic directions
+in the derivative flat give opposite partial flags. Their intersections split each
+residue space according to the distinct weights. Nearby flags in apartments
+containing this flat respect these splittings. Lift bases of the intersections to
+the corresponding lattices. On a sufficiently small building ball the resulting
+decomposition splits the actual norms: different phase classes remain separated
+and at a given phase the leading residues in different blocks cannot cancel.
+The possible further flag in any one block affects only that block. If the derivative
+is zero there is one block and the same small-Lipschitz conclusion holds after
+subtracting its central coordinate. Comparing on the dense apartment-regular locus
+and taking limits identifies these weights, with multiplicity, with the cotangent
+roots at the center. In particular off \(B\) all blocks are lines.
+
+In each regular patch the height of the line for \(y\), modulo the value group, is
+intrinsic. This follows first where the phases differ, from the jumps of the norm
+filtration, and then across equalities by continuation of the distinct differentials.
+It varies by \(\Real\lambda/\delta\). The punctured spectral cover is connected,
+so its difference from the prescribed phase is a common constant. Translate to set
+that constant to zero. At a simple branch the preceding splitting leaves one
+two-dimensional block and the individual spectators. The two phases in the block
+coalesce at the center by the primitive on its connected ramified disk. Subtract
+their common harmonic mean height. The central projective norm is then a vertex
+of the rank-two tree (the two phases agree). In its small star the projective
+distance from the vertex is a fixed metric multiple of the absolute height
+difference. That difference, up to sign, is the real part of the odd primitive
+vanishing to order three upstairs. On each of its three nonzero sectors the
+image points along one fixed residue direction, by continuity. Across a separating
+ray away from the center the two roots are distinct and there is an apartment,
+so the two adjacent directions are different. This gives exactly the three-line
+local lattice description of Section~\ref{sec:familyproof}. Together with the
+spectators it proves constructibility on finitely many real subanalytic local
+strata. Compactness gives a finite triangulation.
+
+For the double block the support computation at the center needs one more argument.
+After subtracting the mean, the projective norm varies with Lipschitz bound
+\(O(|z|^{1/2})\) on a disk of radius \(|z|\), by integrating the bound on its
+regular derivatives along paths avoiding the center. For a norm varying with
+Lipschitz bound \(c\), directions of its strict lattice satisfy
+\(\tau\ge0,\ |\zeta|\le c\tau\) in space-height coordinates \((\zeta,\tau)\).
+Indeed, between two fixed bounding lattices the quotient is a finite module.
+The condition that a given submodule belongs to the stalk is the strict
+subgraph of the minimum of the heights of finitely many generators. Each such
+subgraph has the stated cone bound by the sheaf cone criterion
+\cite[\S2]{Schapira}. These bounds pass to the stalk diagram: resolve it by the
+augmented chain complex of nested submodules, extending each chain's smallest
+module by zero on the subgraph for its largest module. Stalkwise this resolution
+is exact by the terminal submodule at that stalk. Letting the disk shrink leaves
+only the positive time ray for the mean-subtracted block. Restoring the mean gives
+exactly the branch direction in \(\Lambda\). At other height phases this block is
+locally constant. Closure of the regular directions gives the reverse inclusion.
+Since \(\Lambda\) itself is smooth, microlocal continuation carries its single
+regular \(k\)-line through the branch
+\cite[\S3.1]{KL}. This computation also applies at a coincidence with a spectator,
+by the direct-sum decomposition.
+
+For the outgoing construction one can check harmonicity directly. Its local
+graphs give the minimum norm of harmonic heights. Where a positive wall is
+crossed, its constant shear preserves the norms throughout a collar, by strict
+gain. The finite low models and the compatible trivializations on fixed disks
+give these same local apartment maps, and give the continuous three-sector norm
+at a branch. Their derivatives are bounded, so the map is locally Lipschitz
+also across the center. An isolated point is removable here. Take the harmonic
+replacement on a disk. Its distance to the given map is weakly subharmonic off
+the center and has zero boundary values \cite[Lemma 5.3]{GS}. Logarithmic cutoffs
+with Dirichlet energy tending to zero extend the weak inequality over the center.
+The maximum principle gives distance zero. The root differentials on the regular
+patches give precisely \(Y\).
+
+We verify irreducibility, so that the system just constructed gives an actual
+point of the stated harmonic fiber. If a proper invariant subspace \(W\) of
+dimension \(m>0\) existed, take a nonzero parallel generator of \(\det W\) on
+the universal cover and let \(b\) be its norm height in \(\bigwedge^m E\).
+In a regular apartment write its coordinates in the exterior basis as \(p_I\).
+Then
+\[
+ b=\min_{|I|=m}\bigl\{v(p_I)/\delta+\textstyle\sum_{y\in I} h_y\bigr\},
+\]
+where the heights include the constants of the chosen parallel vectors.
+This minimum of harmonic functions is superharmonic. It is continuous across
+the finitely many branch values, hence superharmonic there as well. Its additive
+periods are those of the determinant on \(W\). Subtract a harmonic function
+on the universal cover with the same periods, obtained from a real harmonic
+one-form on \(X\). The difference descends to a superharmonic function on compact
+\(X\), hence a constant. Thus \(b\) is harmonic. Any subset attaining the
+minimum at one point of an apartment chart attains it throughout, by the
+minimum principle. Projection to those coordinates restricts to an isometry
+on \(W\) throughout the chart. Indeed Cramer's rule expresses an outside
+coordinate in terms of an inside one with coefficients
+\(\pm p_{I-\{i\}+\{j\}}/p_I\), whose valuations plus \(h_j-h_i\)
+are nonnegative in the chosen units. The outside coordinates cannot lower
+the minimum norm. The filtration jumps of the restricted norm consequently
+select exactly these \(m\) heights wherever all phases are distinct. This
+is a dense open set on each chart since the covector differences are nonzero.
+The selected differentials therefore agree on overlaps, including phase
+equalities by continuity. They define a proper subcover of
+\(Y^\circ\to X^\circ\), contradicting connectedness.
+\end{proof}
+
+\subsection*{Recovering zero-period changes}
+Write \(\mu_C\) for microlocalization on \(\Lambda\) for sheaves with coefficients
+in a ring \(C\), and \(G_C\) for its right adjoint. Thus maps from a sheaf \(H\)
+to \(G_C(m)\) are the same derived maps as those from \(\mu_C H\) to \(m\).
+This is the only adjunction used below. For a strict lattice \(P\), put
+\(Q=P/\varpi P\). Write \(P_1\) for its lattice shifted by half a period.
+There are positive continuation maps \(a:P\to P_1,\ b:P_1\to P\)
+with both composites equal to \(\varpi\), using the full-period identification.
+Put \(K=\operatorname{coker} b\) and \(m=\mu_k K|_\Lambda\).
+In a graph patch \(m\) is the line read by the directional jump. The translate
+of \(\Lambda\) by half a period is disjoint from \(\Lambda\), so
+\(\mu_A P\simeq\mu_A K|_\Lambda\), and \(m\) supplies its actual \(k\)-action.
+All gradings below are relative to this line.
+
+\begin{lemma}\label{lem:rescompare}
+For any such actual lattice, \(Q\simeq G_k(m)\) as a \(k\)-sheaf. For two actual
+lattices the ordinary maps of their reductions are precisely the maps of the
+corresponding lines. For a square-zero coefficient ring \(C=k\oplus I\) with
+\(I\) a finite-dimensional \(k\)-space, a marked free-stalk zero-period deformation
+of \(Q\) gives a line over \(C\) lifting \(m\). This line detects its marked
+isomorphism class, naturally in \(I\).
+\end{lemma}
+\begin{proof}
+We include the coefficient argument. Work in the category of sheaves on \(N\)
+with microsupport at infinity contained in \(\Lambda\). For \(0<s<1\) the
+height translate of \(\Lambda\) is disjoint from \(\Lambda\): a position
+and spatial covector fix \(y\), which has only one phase modulo one.
+The positive perturbation and gapped continuation theorems of Kuo--Li
+\cite[Propositions 3.10--3.11]{KL} thus identify
+\(\operatorname{RHom}(H,P)\to\operatorname{RHom}(H,P_1)\) for every such \(H\).
+Their negative Sato--Sabloff triangle
+\cite[Theorem 3.15]{KL}, continued up to a half-turn, identifies the cone of
+\(\operatorname{RHom}(H,P_1)\to\operatorname{RHom}(H,P)\)
+with \(\operatorname{RHom}(\mu_A H,\mu_A P)\).
+The hypotheses hold on the compact space \(N\). For the nonnegative flow take a
+homogeneous Hamiltonian agreeing with the time Hamiltonian near the entire
+translated orbit in \(\{\tau>0\}\), and cut it off nonnegatively outside this
+region. Its quantization acts there by literal time translation. On strict
+lattices the continuation is the stated lattice inclusion: after embedding into
+the rational local system it is ordinary transport on a time interval, and the
+target lattice injects into that system.
+
+The square \(ba=\varpi\), with the first of these Hom maps an isomorphism,
+identifies \(\operatorname{RHom}_A(H,Q)\to\operatorname{RHom}_A(H,K)\) as an
+isomorphism. The second identifies its target with
+\(\operatorname{RHom}(\mu_A H,m_A)\), where \(m_A\) denotes \(m\) viewed over
+\(A\). Thus \(Q\simeq G_A(m_A)\), with counit induced by the actual quotient
+\(Q\to K\). To descend this statement to \(k\), derived extension of scalars
+commutes with microlocalization (compute the local Morse complexes).
+Taking right adjoints shows that forgetting scalars after \(G_k\) is
+\(G_A\) after forgetting scalars. The \(k\)-linear adjoint of the map
+\(\mu_k Q\to\mu_k K|_\Lambda=m\) consequently becomes the isomorphism just
+proved on forgetting coefficients. It is an isomorphism over \(k\).
+Also \(\mu_k Q=(\mu_A P)\otimes_A^{\mathbf L}k\) has degrees \(-1,0\) with
+\(H^0=m\), and the displayed map is its degree-zero projection. By adjunction,
+ordinary maps \(Q\to G_k(m')\) are precisely maps \(m\to m'\).
+
+Now let \(J\) be a marked free \(C\)-deformation of \(Q\) of period zero.
+Its microsupport is contained in \(\Lambda\) since it is an extension of
+copies of \(Q\). Its two half-period maps have zero composites. Over \(k\) their
+kernels equal the complementary images: this follows by cancellation of
+\(\varpi\) in the free stalks of \(P\) with \(ab=ba=\varpi\). Over \(C\),
+eliminate an invertible minor of \(b_J\) to put it into blocks \(1,B\)
+with \(B\) zero on reduction. The two zero composites put \(a_J\) in the
+complementary block, where it is invertible modulo the maximal ideal, hence
+invertible. Thus \(B=0\). In particular \(K_J=\operatorname{coker} b_J\)
+is free at each stalk and its formation commutes with coefficient changes.
+Along \(\Lambda\) its finite free Morse complex reduces to a line in one degree.
+Eliminating contractible summands over the local ring shows it is a free
+\(C\)-line in that degree. Call it \(m_J\).
+
+The quotient \(J\to K_J\) gives by adjunction a map \(J\to G_C(m_J)\).
+For completeness, the latter is ordinary and reduces to \(Q\) with this
+map an isomorphism on reduction. Indeed after forgetting to \(k\) the
+sequence \(m\otimes I\to m_J\to m\) is a short exact sequence of twisted
+local systems. Its image under the exact derived functor \(G_k\) is a short
+exact sequence of ordinary sheaves with endpoints \(Q\otimes I,Q\).
+Multiplication by any \(i\in I\) on the middle factors as projection to
+\(m\), multiplication into \(m\otimes I\), and inclusion. These factorizations
+are preserved by \(G_k\), proving stalkwise freeness over \(C\) and identifying
+the reduction. The forgetful identification with \(G_C\) follows by the same
+adjunction for \(k\to C\). Naturality of the quotient gives on reduction
+the isomorphism \(Q\simeq G_k(m)\). Nakayama now proves \(J\simeq G_C(m_J)\).
+All the isomorphisms respect the given reductions. In particular equal marked
+lines give isomorphic marked diagrams. This proof only applies the right adjoint
+at a line supplied by an actual integral lattice.
+\end{proof}
+
+\paragraph{How a spectral twist changes that line.}
+Consider first the reduction of one of the constructed lattices, and then
+the specialization of its family \(T\mapsto0,\ u_j\mapsto\epsilon c_j\).
+Both have zero period. In a graph chamber the half-period jump carries the
+unit transport of the input line in the corresponding summand, up to the
+common degree, sign, and phase identifications. At a wall, transport across
+its shear induces the identity on this directional jump. One way to see this
+also for nilpotent coefficients is to work with the free cut lattices before
+specializing. The added term has strictly greater height than the source.
+Near an isolated jump it therefore lies in the smaller lattice after that
+jump. Equivalently in a graph model the off-diagonal term factors between
+two summands whose nonzero conormals are different, and localizing at the
+specified conormal kills that term. For the half-period band avoid translated
+branches in the cosphere; their directions are disjoint from the original
+\(\Lambda\). These calculations use free modules and inclusions and hence apply
+to the cut matrices when \(T=0\), also with coefficients \(k[\epsilon]/\epsilon^2\).
+
+Explicitly, compute the ratio of the line to the output for an input with
+the same fixed sign reference on a loop in \(Y\setminus\pi^{-1}B\).
+Choose the loop transverse to the finitely many effective walls at the required
+precision, avoiding their joints and the isolated intersections with phase
+crossings. At an ordinary phase equality the distinct conormals distinguish
+the two localized summands. If an arc coincides with a phase crossing, use
+the same conormal computation there. Inside chambers the ratio is the ordinary
+input unit transport. The shears supply the identity to the ratio and the
+changes of height lift cancel. The finite diagrams suffice for this calculation
+since the higher cutoffs act trivially on the whole reduction. Thus twisting
+the input by a unit character changes \(m\) by its reduction. In the infinitesimal
+specialization it changes \(m\) by the actual character \(1+\epsilon c\).
+Loops avoiding the finitely many preimages of \(B\) surject onto \(\pi_1(Y)\).
+Since the ratio of the two microlines extends over \(Y\), this calculation
+determines it everywhere, without guessing a sign for an individual Morse
+line at a branch.
+
+\begin{theorem}[Simply ramified harmonic fibers]\label{thm:result}
+Let \(X\) be a compact Riemann surface of genus at least two, let \(F/\Q_p\)
+be finite, and impose the smoothness, connectedness, simple branching and
+real-period conditions above. For the generic angle and fixed signed primary
+convention, the constructed map from signed spectral lines to the harmonic
+fiber over \(Y\) is a bijection for actual \(F\)-local systems up to \(F\)-linear
+isomorphism. For trace-free spectral data the determinant-one fiber is a
+torsor for \(P_Y(F)\).
+\end{theorem}
+\begin{proof}
+Choose one forward integral lattice as reference. Every actual norm gives a
+line \(m\) by Lemmas~\ref{lem:incoming} and~\ref{lem:rescompare}. Its ratio
+to the reference is an ordinary \(k^\times\)-character on \(Y\).
+Lift that character using a homology basis. The wall computation gives an
+actual trial lattice with precisely this microline, so Lemma~\ref{lem:rescompare}
+identifies its reduction with the actual reduction. It also gives zero Hom
+between distinct labels and scalar endomorphisms at a fixed label.
+
+At the next precision form the square-zero difference diagram \eqref{eq:ring}
+and take its half-period line by Lemma~\ref{lem:rescompare}. Its actual continuation
+is zero. Indeed the time-translation kernel and its continuation map commute with
+derived coefficient change. On the free stalks of the paired diagram ordinary
+base change computes derived base change, and \eqref{eq:ring} kills the common
+period. Dividing by the
+constant lift of the residual line gives an element of \(H^1(Y,I)\).
+This map on first-order diagram classes is linear. To see additivity, put two
+matrix variations in the two components of \(k\oplus(I\oplus I)\) and push out
+by addition \(I\oplus I\to I\). The half-period quotient is split on stalks
+and the Morse complexes compute its line compatibly with this change. On line
+holonomies the same operation adds the two corrections. The map is injective
+by the marked assertion in Lemma~\ref{lem:rescompare}; the constant line is
+realized by the constant diagram. Its composite with the derivative of the
+constructed family is the identity by the preceding wall computation. Hence
+the derivative is an isomorphism onto the zero-period changes. Here the diagram
+presentation is the cellular diagram of the ordinary sheaf, with full-period
+continuation its actual time map. Equivalently one can apply this reasoning
+directly to the successive difference diagrams, without choosing equations for
+a deformation space.
+
+The proof of Theorem~\ref{thm:inverse} now corrects the trial line uniquely at
+every precision. It proves both inverse identities and independence of the
+aligned norm by the minimal-scaling argument. The choices of angle and signed
+forward construction remain fixed in these identities.
+
+Finally the determinant formula \eqref{eq:det} gives the claimed action. In this
+setting nonemptiness of the determinant-one slice also follows. The map
+\(\pi_*:H_1(Y,\Z)\to H_1(X,\Z)\) is onto. Its image contains \(rH_1(X,\Z)\)
+by transfer. If its image were proper, some nontrivial finite cyclic character
+would vanish on it, making the pullback of the corresponding connected cyclic
+unramified cover of \(X\) disconnected over \(Y\). But for every connected finite
+unramified \(X'\to X\) the pullback \(Y'\to X'\) is connected: its algebra of
+functions over \(X'\), as an \(\mathcal O_{X'}\)-module, is the sum of
+\(\omega_{X'}^{-j}\), \(0\le j<r\), by the monic spectral equation. Hence
+\(H^0(Y',\mathcal O_{Y'})=\C\). Integral Poincar\'e duality identifies transfer
+with the adjoint of \(\pi_*\), so transfer is a split injection of free abelian
+groups. Any unit character on its image extends to \(H_1(Y,\Z)\). The norm map
+is therefore onto, and the unit-valued determinant of an initial line can be
+canceled. Section~\ref{sec:prym} proves freeness and transitivity.
+\end{proof}
+
+This proof gives a line from \([E]\) relative to a chosen scattering construction.
+Whether a change of angle preserves the resulting action, or changes the
+spectral coordinates, is a separate question. The local double-cover argument
+also explains the simple-branch restriction: a collision of three or more
+points needs a different starting model and its signed consistency equations.
+
+\renewcommand{\refname}{Further reading}
+\begin{thebibliography}{9}\small
+\bibitem{GMN}
+D.~Gaiotto, G.~W.~Moore and A.~Neitzke, \emph{Spectral networks}.
+Introduces detours and the local rules for path transport.
+\href{https://arxiv.org/abs/1204.4824}{arXiv:1204.4824}.
+\bibitem{IM}
+M.~Ionita and B.~Morrissey, \emph{Spectral Networks and Non-abelianization}.
+Gives a geometric construction for reductive groups on punctured Riemann surfaces.
+\href{https://arxiv.org/abs/2103.12285}{arXiv:2103.12285}.
+\bibitem{DM}
+Y.~Deng and C.~Mese, \emph{Existence and unicity of pluriharmonic maps to
+Euclidean buildings and applications}. Develops the harmonic-map background
+for Zariski-dense representations over local fields.
+\href{https://arxiv.org/abs/2410.07871}{arXiv:2410.07871}.
+\bibitem{GS}
+M.~Gromov and R.~Schoen, \emph{Harmonic maps into singular spaces and
+\(p\)-adic superrigidity for lattices in groups of rank one}.
+Local regularity and splitting for maps to buildings.
+\href{https://www.numdam.org/articles/10.1007/BF02699433/}{Publ. Math. IH\'ES 76 (1992)}.
+\bibitem{KL}
+C.~Kuo and W.~Li, \emph{Relative Calabi--Yau structure on microlocalization}.
+Section 3 gives the positive-gap comparison and the Sato--Sabloff fiber sequence.
+\href{https://arxiv.org/html/2408.04085v1}{arXiv:2408.04085}.
+\bibitem{Schapira}
+P.~Schapira, \emph{Topologies and sheaves on causal manifolds}.
+Cone criteria for the microsupport of an open subgraph.
+\href{https://arxiv.org/abs/2505.10364}{arXiv:2505.10364}.
+\end{thebibliography}
+\end{document}

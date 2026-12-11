@@ -1,0 +1,408 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\OO}{\mathbf Z_2}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\End}{\operatorname{End}}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{An obstruction for periodic finite Weil lattice models}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We test the finite Schr\"odinger space attached to the
+canonical periodic quotient $L/2L$ of a lattice.
+Its generic microlocal cohomology has even rank, but this
+observation alone is not an obstruction: a single wall has
+distinguished invariant lines.
+The substantive assertion is that no such line can be
+selected by a universal $\GL$-equivariant natural direct
+summand of this lattice functor.
+We also compute its failure to have clean microsupport
+in the standard harmonic fold model.
+This does not exclude a representation-specific derived
+quotient or a construction existing only after
+microlocalization, and it does not disprove ramification
+parity for an actual representation.
+
+\section{The precise lattice functor}
+
+Fix $V=\Q_2^r$, where $r\ge2$, and consider the category
+whose objects are all full $\OO$-lattices $L\subset V$
+and whose morphisms are their inclusions.
+It carries the action of $\GL(V)$.
+Define
+\[
+ W_L=L/2L,\qquad
+ H_L=\C[W_L].
+\]
+Here $\C[W_L]$ is the vector space with basis
+$\{\delta_v:v\in W_L\}$, not the complexification of
+the additive group $W_L$.
+An inclusion $L'\subseteq L$ induces a linear map
+$f:W_{L'}\to W_L$ and the map
+\[
+ H(f):H_{L'}\longrightarrow H_L,\qquad
+ \delta_v\longmapsto\delta_{f(v)}.
+ \tag{1}\label{eq:push}
+\]
+These are the maps of the functor under consideration.
+The action of $g\in\GL(V)$ sends
+$\delta_v\in H_L$ to $\delta_{gv}\in H_{gL}$.
+
+This is the standard finite Schr\"odinger space:
+translations by $W_L$ and multiplication by its
+characters act on $H_L$, with commutator the perfect
+pairing $W_L\times W_L^\vee\to\{\pm1\}$.
+For an additive character of $\Q_2$ trivial on $\OO$
+and nontrivial on $\frac12\OO$, this is the finite
+Heisenberg central character obtained from the
+hyperbolic space $V\oplus V^\vee$.
+One can enlarge the center to fourth roots of unity,
+as in the characteristic-two Weil formalism of
+\cite[Theorem 1.1 and \S2.1.2]{GH}, without changing
+this vector space.
+The Siegel Levi acts by the displayed permutations,
+up to the scalar normalization of its Weil action.
+Equation~\eqref{eq:push} specifies the additional
+operation for inclusions; it is not an assertion
+that a noninvertible linear map is a symplectic
+isomorphism or a Stone--von Neumann intertwiner.
+
+There is a natural splitting
+\[
+ H_L=\C\delta_0\oplus A_L,\qquad
+ A_L=\ker\bigl(\epsilon:H_L\to\C\bigr),\qquad
+ \epsilon(\delta_v)=1.
+ \tag{2}\label{eq:augmentation}
+\]
+For $v\ne0$ write $d_v=\delta_v-\delta_0$.
+The $d_v$ form a basis of $A_L$.
+The first summand in \eqref{eq:augmentation} is a
+constant functor.  The second is the reduced
+linearization, not a rank-$r$ additive lift of $W_L$.
+
+\section{Classification of natural endomorphisms}
+
+\begin{proposition}\label{prop:end}
+Every $\GL(V)$-equivariant natural endomorphism of
+$L\mapsto H_L$ is scalar on $\C\delta_0$ and scalar
+on $A_L$, with the two scalars independent of $L$.
+Consequently its endomorphism algebra is
+$\C\times\C$, and its only natural idempotents have
+images
+\[
+ 0,\qquad \C\delta_0,\qquad A_L,\qquad H_L.
+\]
+In particular there is no further universal
+$\GL(V)$-equivariant natural direct summand.
+\end{proposition}
+
+\begin{proof}
+Fix $L$.  Equivariance determines the endomorphism
+at every other lattice from the operator $T$ on
+$H_L$, and $T$ commutes with $\GL(L)$, hence with
+its quotient $\GL_r(\F_2)$.
+Use multiplication by two to identify $H_{2L}$
+with $H_L$.  The inclusion $2L\subset L$ induces
+the zero map of residue spaces, so its map in
+\eqref{eq:push} is
+\[
+ P_0(\delta_v)=\delta_0.
+\]
+Naturality and equivariance imply $TP_0=P_0T$.
+Thus $T$ preserves the two summands of
+\eqref{eq:augmentation}; it is scalar on the first.
+
+The action of $\GL_r(\F_2)$ on $W_L\setminus\{0\}$
+is two-transitive: two distinct nonzero vectors are
+linearly independent.  Therefore on the permutation
+basis $d_v$ every commuting endomorphism has the
+form
+\[
+ T|_{A_L}=aI+bJ,\qquad
+ J(d_v)=\sum_{w\ne0}d_w.
+\]
+Choose a basis of $L$ and put
+$L'=2\OO e_1\oplus\OO e_2\oplus\cdots\oplus\OO e_r$.
+Identify $H_{L'}$ with $H_L$ using the linear
+automorphism $\operatorname{diag}(2,1,\ldots,1)$.
+Then the inclusion $L'\subset L$ becomes the
+rank-$(r-1)$ residue map
+$f=\operatorname{diag}(0,1,\ldots,1)$.
+On augmentation spaces it acts by
+$d_v\mapsto d_{f(v)}$, with $d_0=0$.
+
+For the nonzero $v\in\ker f$ one has
+\[
+ JH(f)d_v=0,\qquad
+ H(f)Jd_v=2\sum_{u\in\operatorname{im}f,\ u\ne0}d_u.
+\]
+The latter vector is nonzero because $r\ge2$.
+Commutation therefore forces $b=0$.
+Conversely, independent scalars on the two natural
+summands commute with every map \eqref{eq:push}.
+This proves the algebra and the idempotent assertion.
+\end{proof}
+
+\begin{remark}\label{rem:scope}
+This proposition requires equivariance under the
+whole lattice group $\GL(V)$, not just the image
+of a particular representation.  It does not
+assert that a Zariski-dense subgroup is open, nor
+that every construction for one representation
+must be universal in this sense.
+Conjugating the functor by compatible Fourier
+changes of model leaves its endomorphism algebra
+unchanged.  Multiplying the inclusion maps by
+nonzero scalar normalizations does not change
+the commutation calculation either.
+\end{remark}
+
+\section{The ordinary-wall calculation and its limitation}
+
+Let $P$ be a periodic norm-lattice sheaf and apply
+\eqref{eq:push} to its stalk lattices, obtaining
+a constructible complex-vector-space sheaf $H(P)$.
+Locally a lattice can be bounded above and below
+by constant lattices, so the diagram is finite;
+the stalkwise description is equivalently its
+constructible sheafification.
+Multiplication by two identifies $H_L$ with
+$H_{2L}$, so the construction respects the
+periodic descent of $P$.
+At a generic simple front, choose coordinates
+so that the lattice is $L$ on $x<0$ and the
+index-two sublattice $L'$ on $x\ge0$, with
+inclusion as the generization toward $x<0$.
+The positive local Morse complex is
+\[
+ [\,H_{L'}\xrightarrow{H(f)}H_L\,]
+ \tag{3}\label{eq:wall}
+\]
+in degrees zero and one.
+The residue map $f$ has rank $r-1$, so $H(f)$
+has rank $2^{r-1}$.  Consequently
+\[
+ \dim H^0\eqref{eq:wall}
+ =\dim H^1\eqref{eq:wall}=2^{r-1}.
+ \tag{4}\label{eq:wallrank}
+\]
+The constant summand $\C\delta_0$ has zero
+Morse complex; $A(P)$ has the same nonzero
+Morse cohomology as $H(P)$.
+Thus neither nonconstant summand in
+Proposition~\ref{prop:end} gives an odd-rank
+microlocal object.
+
+Evenness in \eqref{eq:wallrank} is not, by itself,
+a no-go statement for other operations.
+Indeed the nonzero $k\in\ker f$ is unique and
+\[
+ \C(\delta_k-\delta_0)\subset\ker H(f)
+ \tag{5}\label{eq:wallline}
+\]
+is invariant under the entire stabilizer of
+the lattice inclusion.  Similarly the sum of
+the basis vectors outside $\operatorname{im}f$
+defines an invariant line in the cokernel.
+Full spectator-Heisenberg equivariance would
+force dimensions divisible by $2^{r-1}$, but
+that symmetry is stronger than lattice-stabilizer
+equivariance and cannot be silently imposed.
+Proposition~\ref{prop:end}, rather than rank
+alone, excludes selecting \eqref{eq:wallline}
+by a universal natural direct summand.
+
+\section{Failure of clean microsupport at a harmonic fold}
+
+We give a local calculation, not a global
+representation counterexample.
+Take the standard order-$3/2$ harmonic map
+from a complex disk to the three edges adjacent
+to a vertex of the $\SL_2(\Q_2)$ tree.
+Its quadratic differential has a simple zero,
+so its double spectral cover is smooth with
+an ordinary fold.
+Put $\Lambda=\OO^2$ and let
+$L_1,L_2,L_3$ be the inverse images of the
+three lines of $\Lambda/2\Lambda=\F_2^2$.
+
+Here is the relevant lattice description.
+On each of the three open sectors of the disk,
+let $a(z)>0$ be the distance from the vertex;
+it vanishes on the sector boundaries and has
+order $|z|^{3/2}$ at the origin.
+For example, on
+$2\pi j/3<\theta<2\pi(j+1)/3$ one can take a
+common positive multiple of
+\[
+ |z|^{3/2}\sin\bigl(3(\theta-2\pi j/3)/2\bigr).
+\]
+Label that edge by $i$.  In a sufficiently
+small neighborhood the strict lattice is
+\[
+ P_{z,t}=
+ \begin{cases}
+ \Lambda,&t<-a(z),\\
+ L_i,&-a(z)\le t<a(z),\\
+ 2\Lambda,&t\ge a(z).
+ \end{cases}
+ \tag{6}\label{eq:tripod}
+\]
+At $(z,t)=(0,0)$ its stalk is $2\Lambda$.
+The positive spectral covector there is $dt$.
+The local norm description is the rank-two
+harmonic fold, also obtainable from the
+generating-family construction discussed in
+\cite{Local}.
+
+\begin{proposition}\label{prop:fold}
+For $H(P)$ in \eqref{eq:tripod}, the local Morse
+complex at $(0,0;dt)$ has cohomology of dimension
+three in degrees one and two, and zero in other
+degrees.  At a generic point of its original
+smooth spectral microsupport the two nonzero
+cohomology groups instead have dimension two.
+Thus $H(P)$, and likewise $A(P)$, does not have
+clean microsupport equal to that original
+smooth conic Lagrangian.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+ H=\C[\Lambda/2\Lambda],\quad
+ H_i=\C[L_i/2L_i],\quad
+ H_o=\C[2\Lambda/4\Lambda].
+\]
+All these spaces have dimension four.
+In a small negative half-neighborhood $t<0$,
+the region with lattice $\Lambda$ is connected,
+and the three outer regions with lattices
+$L_i$ are disjoint.  Cover by this central
+region and three one-front collars of the
+outer regions.  Each collar has derived
+sections $H_i$; each intersection with the
+central region is contractible with constant
+value $H$.  There are no intersections
+between distinct outer collars.
+The resulting Cech complex for negative
+sections is
+\[
+ [\,H\oplus H_1\oplus H_2\oplus H_3
+       \longrightarrow H^{\oplus3}\,],
+ \qquad
+ (h,h_1,h_2,h_3)\longmapsto
+ (h-g_1h_1,h-g_2h_2,h-g_3h_3),
+ \tag{7}\label{eq:negative}
+\]
+where $g_i$ is induced by $L_i\subset\Lambda$.
+This description holds on arbitrarily small
+adapted neighborhoods and hence computes the
+stalk of the negative-side derived direct image.
+
+The image of $g_i$ is $\C[\ell_i]\subset H$,
+where $\ell_i\subset\F_2^2$ is the corresponding
+line.  These three images intersect in
+$\C\delta_0$, and each $g_i$ has kernel
+dimension two.  Thus \eqref{eq:negative} has
+$H^0$ of dimension $1+3\cdot2=7$.
+Its terms have dimensions $16$ and $12$,
+so $H^1$ has dimension three.
+
+The map from the origin stalk $H_o$ into
+these negative sections is injective on
+$H^0$.  To check this, the maps
+$H_o\to H_i$ are the delta-pushforwards for
+the three distinct nonzero linear forms
+$\F_2^2\to\F_2$, followed by their inclusions
+in $H_i$.  The three pushforwards together
+are injective on $\C[\F_2^2]$:
+under the finite Fourier transform, they
+detect the trivial character and all three
+nontrivial characters.
+
+The local-cohomology triangle for $t\ge0$
+is the cone of $H_o\to\eqref{eq:negative}$,
+shifted by minus one.
+It therefore has cohomology dimensions
+$7-4=3$ in degree one and $3$ in degree two,
+with no other cohomology.
+At a generic front the calculation is
+\eqref{eq:wallrank} with $r=2$.
+The test at the fold is nondegenerate for
+the original spectral Lagrangian: in a
+parameter $u$ with $z=u^2$ its spatial
+covector is a nonzero constant multiple
+of $u\,dz$.  Its derivative in $u$ is
+invertible, so the graph of $dt$ meets
+that conic Lagrangian transversely at
+the tested covector.
+
+For a sheaf with nonzero microsupport contained
+in a smooth conic Lagrangian, its microlocal
+complex is locally constant after the usual
+Morse-index normalization.  The total
+cohomology dimension cannot change from four
+to six.  This proves the clean-microsupport
+failure; it is not merely an upper bound on
+allowed microsupport.
+The constant summand in
+\eqref{eq:augmentation} has zero Morse complex,
+so the same failure holds for $A(P)$.
+\end{proof}
+
+The extra directions can also be seen where
+the two distinct fronts meet along a
+noncritical sector boundary: finite
+linearization is not additive in the two
+independent lattice jumps and introduces
+mixed conormals.
+These extra conormals meet the original
+spectral covector at the fold.
+Adding $r-2$ inactive lattice blocks
+multiplies the fold cohomology dimensions
+by $2^{r-2}$, giving
+$3\cdot2^{r-2}$ in each of the two degrees,
+instead of the generic $2^{r-1}$.
+
+\medskip
+The calculation leaves a precise remaining
+question: can the special single-wall lines
+be extended by a nonuniversal, genuinely
+microlocal derived construction that removes
+the additional directions and is compatible
+with the actual representation?
+Neither the finite Weil representation nor
+a natural projector of the periodic lattice
+functor supplies such a construction.
+
+\begin{thebibliography}{9}
+\bibitem{GH}
+S.~Gurevich and R.~Hadani,
+\emph{The Weil representation in characteristic two},
+Adv.~Math.~\textbf{230} (2012), 894--926.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gurevichhadani2.pdf}
+{Published PDF}.
+\bibitem{Local}
+\emph{A local ordinary cusp in the $\SL_3(\Q_2)$ building}.
+Companion note \path{local_cusp_building_model.tex};
+the two-critical-point specialization is the harmonic fold.
+\bibitem{SS}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf}.
+Companion note \path{harmonic_lattice_microsupport.tex}.
+\end{thebibliography}
+\end{document}

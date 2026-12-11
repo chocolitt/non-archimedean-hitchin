@@ -1,0 +1,659 @@
+# Different residue monodromy with the same normal local spectrum
+
+23 September 2026.
+
+## Statement and conventions
+
+There are two local pluriharmonic maps from a complex bidisc to the
+building of `SL_3(Q_7)` with identical holomorphic symmetric
+differentials and with the following properties:
+
+- their common reduced spectral surface is normal, irreducible, and
+  singular only at the central point;
+- the quotient of their rank-one residue local systems on the spectral
+  étale locus extends to the punctured spectral surface;
+- this quotient has nontrivial monodromy of order three.
+
+Thus everywhere unibranchness does not imply independence of the entire
+local residue character. Divisorial monodromy can agree while monodromy
+associated with a singular point differs. Pullback along a projection
+from a higher-dimensional polydisc gives the same conclusion in every
+complex dimension at least two.
+
+The construction works over any `F_p` containing primitive cube roots,
+so in particular for every prime `p = 1 mod 3`. It uses ordinary
+finite-field constructible sheaves and finite-field flags. No passage
+from formal deformation quantization to convergent operators, and no
+lifting of a diagram of flags to free direct summands over an Artin
+ring, is needed.
+
+We use `d(lambda)` as the symplectic form. Norm weights are the real
+parts of holomorphic primitives; hence the spectral one-form is
+`2 partial(weight)`. An overall alternative convention rescales both
+maps equally. The comparison of the two local systems is independent
+of the common sign or half-form convention.
+
+## 1. Two finite-field sheaves with precisely one characteristic component
+
+Let `k=F_7`, and consider
+
+\[
+ Z=\{at=b^3\}\subset\mathbb C^3,
+ \qquad g:\mathbb C^2\longrightarrow Z,
+ \quad (z,w)\longmapsto(z^3,zw,w^3).
+\]
+
+This is the quotient by the order-three transformation
+`(z,w) -> (omega z, omega^{-1} w)`, where `omega` is a complex
+primitive cube root. Distinguish this geometric root from the two
+coefficient characters with values `2,4 in F_7`.
+
+The finite direct image `g_* k[2]` splits by the three group
+idempotents. Denote its two nontrivial summands by `P_2,P_4`. On the
+smooth locus of `Z`, they are rank-one local systems shifted by two,
+with the indicated deck characters. They are the corresponding
+intersection-cohomology extensions. Finite direct image is perverse
+exact here, and the finite map is small.
+
+Their microsupport has no additional cotangent-fiber component over
+the origin. To check this, take a generic linear form
+
+\[
+ \ell=a+t+\kappa b,\qquad \kappa\ne0.
+\]
+
+Its pullback is `z^3+w^3+kappa zw`, a nondegenerate complex Morse
+germ. Its reduced integral Milnor cohomology is one copy of `Z` in
+degree one. The deck group acts trivially on it, since an order-three
+automorphism of `Z` is the identity. Proper direct image commutes
+with vanishing cycles. Consequently the two nontrivial idempotents
+annihilate the generic vanishing cycles over the origin.
+
+The only strata of `Z` needed are its smooth locus and the origin.
+For a perverse sheaf the multiplicity of the point conormal is the
+dimension of this generic Morse group. It is zero for both summands.
+Their sole nonzero characteristic component is therefore the closure
+of the conormal of `Z_reg`, with generic multiplicity one.
+
+This argument takes place directly with `F_7` coefficients. It does
+not use an assertion about allowed characters of an abstract singular
+microsheaf category.
+
+## 2. The cubic Legendrian and its two coefficient characters
+
+In the complex contact chart `tau=xi_t != 0`, write
+
+\[
+ d=\xi_a/\tau,\qquad c=-\xi_b/(3\tau).
+\]
+
+The conormal equations on `a != 0` are
+
+\[
+ c=b^2/a,\qquad d=b^3/a^2,\qquad t=ad.
+\]
+
+Their closure is parametrized by
+
+\[
+ (a,b,c,d,t)=(u^3,u^2v,uv^2,v^3,u^3v^3).
+\]
+
+Thus the underlying symplectic support is the normal twisted-cubic
+cone
+
+\[
+ Y=\operatorname{Spec}\mathbb C[u^3,u^2v,uv^2,v^3]
+   =\mathbb C^2/\mu_3,
+\]
+
+where `mu_3` acts by scalar multiplication on `(u,v)`. It has
+symplectic ambient form
+
+\[
+ \Omega=da\wedge dd-3\,db\wedge dc,
+ \qquad \lambda_0=-d\,da+3c\,db,
+ \qquad \lambda_0|_Y=d(ad).
+\]
+
+The smooth punctured surface has fundamental group `Z/3`.
+On `u != 0`, the covering coordinates used in Section 1 are
+`z=u,w=uv`. Their deck transformation becomes
+`(u,v) -> (omega u,omega v)`. The two coefficient characters on the
+cubic therefore differ by the nontrivial character `4/2=2`.
+
+To obtain real microsheaf germs without a coefficient-change or
+Riemann--Hilbert assertion, regard `P_j` as real constructible
+complexes and use
+
+\[
+ p:(a,b,t)\longmapsto(a,b,s=\operatorname{Re}t).
+\]
+
+First tensor by the constant sheaf of the closed strip
+`|Im(t)| <= epsilon`. The map `p` is proper on this support. Near
+the target covector `(0;ds)` the cutoff boundary creates no
+microsupport: above that covector its boundary points have
+`a=b=0,t=+/- i epsilon`; the surface conormal there is generated by
+`da`, and the cutoff adds only `d Im(t)`. Their sums cannot be
+`ds`. The proper direct-image microsupport estimate therefore gives
+a clean microlocal germ near `(0;ds)`.
+
+In that germ the relevant source covectors have `xi_t` real and
+positive. Their image is the real Legendrian lift with height
+`Re(ad)`. Over `a != 0`, the direct image is visibly the rank-one
+sheaf on the graph `s=Re(b^3/a)`, so generic rank and the two
+coefficient characters are preserved. The characteristic projection
+is injective: the missing `Im(t)` is recovered as `Im(ad)`.
+
+Only elementary proper microsupport calculus is used in this step;
+see [Guillermou--Kashiwara--Schapira, Theorem 1.5](https://webusers.imj-prg.fr/~pierre.schapira/ResPapers/KGSDuke.pdf).
+
+## 3. A finite, trace-zero cotangent projection
+
+Make the real-defined linear symplectic change of variables
+
+\[
+ x=a+d,\quad y=b-c,\qquad
+ P=(a-d)/2,\quad Q=3(b+c)/2.
+\]
+
+Then
+
+\[
+ d(P\,dx+Q\,dy)=\Omega.
+\]
+
+The projection `Y -> C^2_(x,y)` is finite: its zero fiber upstairs
+is cut out by
+
+\[
+ u^3+v^3=0,\qquad uv(u-v)=0,
+\]
+
+and hence consists only of `(0,0)`. The two cubics define a finite
+map of degree nine from `C^2_(u,v)`; division by the scalar group
+of order three gives degree three on `Y`.
+
+Its trace forms are
+
+\[
+ \operatorname{Tr}P=3y/2,\qquad
+ \operatorname{Tr}Q=3x/2.
+\]
+
+For example, homogeneity makes these linear, interchange of `u,v`
+determines their parities, and the fibers `x=0` and `y=0` determine
+the constants. Thus set
+
+\[
+ \xi=P-y/2,\qquad \eta=Q-x/2.
+\]
+
+This subtracts the same exact form `d(xy/2)` from all three sheets.
+The resulting spectral surface is explicitly
+
+\[
+\begin{split}
+ x&=u^3+v^3,\qquad y=u^2v-uv^2,\\
+ \xi&=(u^3-v^3-u^2v+uv^2)/2,\\
+ \eta&=(3u^2v+3uv^2-u^3-v^3)/2.
+\end{split}
+\]
+
+This is an invertible linear image of the normal cone `Y`, not
+merely a finite bijective nonnormal image. Its tautological form
+`lambda=xi dx+eta dy` is closed on the smooth locus, and
+
+\[
+ H=(x\xi+y\eta)/2,
+ \qquad dH=\lambda|_Y,
+ \qquad \operatorname{Tr}H=0.
+\]
+
+The last identity follows from trace zero and the normalization
+`H(0)=0`. The projection is generically étale, and normality makes
+the entire spectral surface unibranch.
+
+Local quantized contact transformations transport the two real
+microsheaf germs to this finite polarization, including the exact
+height adjustment. Their relative rank-one character is preserved.
+This is the usual contact invariance of microlocal sheaves; it is
+valid over `F_7`.
+
+## 4. Why these microsheaves give actual subspace filtrations
+
+This is the realization step; an abstract character of the punctured
+surface would not suffice.
+
+Let `B` be a sufficiently small base ball, and choose a height interval
+`I=(-epsilon,epsilon)` containing all the values `Re(H)` over `B`.
+The positive Legendrian front projection is finite-to-one. The refined
+microlocal cutoff theorem supplies a bounded constructible complex
+`G` on `B x I` with full microsupport contained in that positive
+Legendrian cone and the zero section. In particular there is no
+additional nonzero horizontal microsupport. The precise clean
+representative statement is
+
+\[
+ \mu Sh_\Lambda(\mathcal U)
+ \simeq Sh_\Lambda(B\times I)/\operatorname{Loc}(B\times I)
+\]
+
+on sufficiently small neighborhoods. See
+[Casals--Li, Remark 3.6](https://www.math.ucdavis.edu/~casals/CasalsLi24.pdf#page=15),
+which explicitly permits singular subanalytic Legendrians and cites
+Kashiwara--Schapira Proposition 6.1.4.
+
+Let `q:B x I -> B`. The positive one-dimensional propagation
+convention gives `Rq_*G` equal to its constant top complex. Replace
+`G` by
+
+\[
+ F=\operatorname{Cone}(q^{-1}Rq_*G\longrightarrow G).
+\]
+
+Then `F` vanishes above all the front heights and has the same
+nonzero microlocalization. The graph microstalks on the étale spectral
+locus lie in one common cohomological degree: that locus is connected,
+and the tangent spaces are complex Lagrangian graphs, whose space is
+contractible. Make one overall shift to put all vertical jumps in
+degree zero.
+
+At a generic base point the three heights are distinct. Starting
+from zero at the top, the three vertical Morse triangles now give
+ordinary vector spaces and injective future-to-past maps. This
+ordinariness holds everywhere. Indeed vertical restriction is
+noncharacteristic, since its conormal has height covector zero.
+Positive microsupport identifies the stalk at a front height with
+the future-side stalk before the next height. That point is off the
+front, in an open chamber meeting the generic locus. Equivalently,
+one can use stability under ordinary truncation and propagation for
+bounded-slope gamma-sheaves; see
+[Kashiwara--Schapira, Persistent homology and microlocal sheaf theory](https://arxiv.org/pdf/1705.00955).
+
+Extend by zero outside the height interval and set
+
+\[
+ W=Rq_!F[1].
+\]
+
+There are no nonzero horizontal microsupport covectors, including
+at the constant endpoint collars. Proper microsupport calculus
+makes `W` locally constant. The generic fiber calculation gives
+`W=k^3` in degree zero. Adjunction gives
+
+\[
+ F\longrightarrow q^!Rq_!F=q^{-1}W.
+\]
+
+On generic vertical fibers this is the inclusion of the filtration
+subspace in its bottom space. The same propagation argument shows
+it is injective everywhere. Thus, after shrinking the contractible
+base, we have an ordinary subsheaf
+
+\[
+ F\subset \underline{k^3},
+\]
+
+equal to `k^3` below all phases and zero above them, with exactly
+three one-dimensional jumps at a generic base point. This argument
+applies separately to the two constructed microsheaves.
+
+## 5. From the filtrations to pluriharmonic building maps
+
+Choose `Lambda=Z_7^3` with `Lambda/7Lambda=W`. On the small height
+window define
+
+\[
+ L_x(h)=\{v\in\Lambda:\bar v\in F_{(x,h)}\}.
+\]
+
+Continue the constant endpoint values through one unit height
+interval and impose `L_x(h+1)=7 L_x(h)`. The result is a periodic
+lattice filtration, hence a splittable norm and a point of the
+enlarged `GL_3(Q_7)` building. A flag in `F_7^3` always admits an
+adapted basis, which lifts to a basis of `Z_7^3`; no simultaneous
+lifting of all flags to a diagram of direct summands is required.
+
+The jump weights are the three numbers `Re(H_i(x))`. Their sum
+is zero, so the norm lies in the determinant-zero building for
+`SL_3(Q_7)`.
+
+Bounded-slope positive microsupport gives the usual filtration
+interleavings when the base point moves. Consequently the norm map
+is locally Lipschitz. At a generic real phase crossing, absence
+of additional microsupport forces opposite flags in the active
+quotient. For two weights this follows by testing a forbidden
+intermediate slope: the local Morse complex is
+
+\[
+ [\,A\oplus B\longrightarrow W_0\,],
+\]
+
+where `A,B` are the two side subspaces. Its acyclicity says they
+are complementary. In the three-dimensional space this supplies
+an adapted basis common to the two flags, and hence an apartment
+across the crossing.
+
+For this particular cubic, all triple crossings can be put into
+a set of real codimension at least two. Indeed, at `y=0,x != 0`
+the three cotangent vectors are
+
+\[
+ (-x/2,-x/2),\qquad (x/2,-x/2),\qquad (0,x).
+\]
+
+The two differences are complex linearly independent. Consequently,
+on the splitting cover the determinant of `d(H_1-H_2)` and
+`d(H_1-H_3)` is not identically zero. Away from its complex zero
+divisor and the branch divisor, the two real height-equality
+equations are independent, so their common zero set has real
+codimension two. The part on those divisors also has real
+codimension at least two. Thus only the two-weight calculation
+is needed outside the exceptional set.
+
+Thus the map locally lies in one apartment off a closed
+subanalytic exceptional set of real codimension at least two,
+with apartment coordinates `Re(H_i)`. It is harmonic there.
+The exceptional set has zero local `W^{1,2}` capacity; the
+Lipschitz map is harmonic across it by the standard removability
+argument for CAT(0) harmonic maps (compare with the Dirichlet
+minimizer and extend the subharmonic squared distance).
+
+The maps are harmonic on every holomorphic disc as well. For a
+disc `f`, approximate it on relatively compact subdiscs by generic
+small translations `f+epsilon`. Stratified transversality makes
+each translated disc meet the exceptional set discretely: it is
+transverse to the real codimension-two strata and avoids strata
+of higher codimension. Its composition with the norm map is
+harmonic off those points, since the apartment coordinates are
+pluriharmonic, and is harmonic across them by Lipschitz removability.
+
+These compositions converge locally uniformly, with uniform
+Lipschitz bounds, to the composition with `f`. Harmonicity passes
+to this limit by a direct Dirichlet argument. On a relatively
+compact round disc, let `v` be the CAT(0) energy minimizer with
+boundary equal to the limiting map `u`. For the approximating
+harmonic maps `u_j`, the squared distance to `v` is subharmonic,
+so
+
+\[
+ \sup d(u_j,v)\leq\sup_{\partial\Delta}d(u_j,u)\longrightarrow0.
+\]
+
+Thus `u=v`. This proves pluriharmonicity even for discs contained
+in the branch divisor, without needing a separate calculation
+for partial flags on such discs.
+
+Both maps have exactly the specified spectral form on `Y`, so
+they have the same symmetric differentials.
+
+## 6. The difference in monodromy
+
+Let `E` be the inverse image of the base étale locus, and let
+`L_2,L_4` denote the two lattice-quotient local systems obtained
+from the maps. These are the graph microstalk systems of the two
+filtration sheaves. All common orientation and contact-transport
+factors cancel in their ratio. Therefore
+
+\[
+ K=L_4\otimes L_2^{-1}
+\]
+
+is the restriction of the nontrivial order-three local system on
+`Y_reg` with character `4/2=2`.
+
+For a concrete loop take, upstairs,
+
+\[
+ u(s)=u_0 e^{2\pi i s/3},\qquad v(s)=0,
+ \qquad 0\le s\le1,\quad u_0\ne0.
+\]
+
+Its image in `Y` is closed and generates `pi_1(Y_reg)=Z/3`.
+Its base image is `x(s)=u_0^3 e^{2pi i s}, y(s)=0`.
+The finite projection is étale along this loop. In particular,
+on the chart `a != 0` it is
+
+\[
+ x=a+b^3/a^2,\qquad y=b-b^2/a,
+\]
+
+whose Jacobian is the identity at `b=0`. The other two points
+over `(x,0)`, corresponding to `u=0` and `u=v`, are also
+unramified for `x != 0`.
+
+For this loop, up to interchanging the names of the two maps,
+
+\[
+ \boxed{\operatorname{Mon}_{K}(\gamma)=2\in\mathbb F_7^\times.}
+\]
+
+In particular the two residue local systems are not isomorphic
+under the fixed identification of their spectral surfaces.
+Their divisorial monodromies still agree: `K` extends over the
+entire smooth locus, so it is trivial on every small meridian
+about a removed divisor.
+
+Finally, for `n>2`, take the maps independent of the last `n-2`
+coordinates. The spectral variety is `Y x Delta^{n-2}`, with zero
+extra cotangent coordinates. It remains normal and unibranch,
+and the same loop detects the same difference.
+
+## 7. A pointwise definition of the maps by relative homology
+
+The maps can be defined without leaving the flag data implicit in
+the contact transformation. For `q=(x,y)` introduce the polynomial
+
+\[
+ S_q(z,w)=w^3-\frac{(z^3-x)^2}{2}
+              -\frac{3(zw-y)^2}{2}
+              +\frac{x^2+3y^2-2xy}{4}.
+\]
+
+It is invariant under `T(z,w)=(omega z,omega^{-1}w)`.
+At `q=0` it is weighted homogeneous of degree six, with weights
+one and two on `z,w`, and has an isolated critical point of Milnor
+number `(6/1-1)(6/2-1)=10`.
+
+Choose a small closed ball `B_rho` in the `(z,w)` variables.
+There is a number `delta>0` such that `Re(S_0)` has no critical
+value on its boundary in `[-2delta,2delta]`. Indeed, weighted Euler
+shows that a boundary critical point with real value zero would
+have zero Lagrange multiplier and hence be an interior critical
+point, which is impossible on the sphere. Shrink the parameter
+bidisc so boundary transversality persists and every interior
+critical value has real part in `(-delta/2,delta/2)`.
+
+Set
+
+\[
+ A_q(t)=B_\rho\cap\{\operatorname{Re}S_q\leq t\},
+ \qquad
+ W_{j,q}=H_2(A_q(\delta),A_q(-\delta);\mathbb F_7)_{T_*=j},
+ \quad j\in\{2,4\}.
+\]
+
+The endpoint pairs are locally trivial over the entire parameter
+bidisc, including its discriminant, by equivariant isotopy. Their
+homology therefore gives fixed vector spaces `W_j`, after choosing
+an identification at one parameter. Each has dimension three.
+For a generic parameter the ten Morse critical points consist of
+the fixed origin and three free orbits of length three. The origin
+has trivial action on its vanishing line, and each free orbit
+contributes one line to each nontrivial eigenspace.
+
+Here are the actual flags, as subspaces of these fixed `W_j`:
+
+\[
+ F_{j,q}(t)=\operatorname{im}\left[
+ H_2(A_q(t),A_q(-\delta);\mathbb F_7)_{T_*=j}
+ \longrightarrow W_j\right],\qquad -\delta\leq t\leq\delta.
+\]
+
+Extend by zero below the interval and by `W_j` above it. For a
+nonzero vector `b in W_j` define its birth value
+
+\[
+ c_{j,q}(b)=\inf\{t:b\in F_{j,q}(t)\}.
+\]
+
+Fix an identification `Z_7^3/7Z_7^3 = W_j`. For a nonzero vector
+`v in Q_7^3` put `m=min_i v_7(v_i)` and
+`b=overline{7^{-m}v}`. The desired map is the following explicit norm:
+
+\[
+ \boxed{\quad
+ \Phi_j(q):\quad \|v\|_{j,q}=7^{\,c_{j,q}(b)-m},
+ \qquad \|0\|_{j,q}=0,\qquad j=2,4.
+ \quad}
+\]
+
+Shrink the parameter bidisc so all birth values have absolute value
+less than `1/4`. This formula is an ultrametric norm. In a lifted
+basis adapted to the increasing filtration, with birth values
+`h_1,h_2,h_3`, it is
+
+\[
+ \left\|\sum_i a_i e_i\right\|_{j,q}
+   =\max_i |a_i|_7\,7^{h_i}.
+\]
+
+In particular it is a point of the affine building. The choice of
+the fixed residue-space identification changes only the target
+coordinates. At the origin all birth values vanish, so both maps
+take the standard lattice vertex there.
+
+To identify the weights, at a critical point with `z != 0` set
+`u=z,v=w/z`. The critical equations become
+
+\[
+ x=u^3+v^3,\qquad y=u^2v-uv^2.
+\]
+
+Substitution gives `S_q(z,w)=H(u,v)` exactly, with the primitive
+from Section 3. The origin contributes no nontrivial eigenspace
+for generic parameters. Thus the three birth values for both maps
+are precisely `Re(H_1),Re(H_2),Re(H_3)`, whose sum is zero. This
+places the norms in the `SL_3` building. At special parameters,
+including `y=0`, the origin can be degenerate; the relative-homology
+definition and continuity account for the merging critical points.
+
+This description also gives a direct harmonicity check. All
+holomorphic Morse handles have real index two, so on generic
+parameters the relative homology filtration is injective and gains
+one dimension at each relevant critical orbit. At an ordinary real
+height crossing, disjoint Morse neighborhoods give a direct sum of
+the two active vanishing lines. Hence the two flags fit in a common
+apartment. Off a real codimension-two exceptional set, the apartment
+weights are the pluriharmonic functions `Re(H_i)`.
+
+Moreover, if `sup|S_q-S_q'|<=epsilon`, inclusions of sublevel sets
+give epsilon-interleavings of their image filtrations. Endpoint
+shifts induce isomorphisms, since all critical values remain in
+the inner height interval. These isomorphisms agree with the fixed
+homological continuation. Thus the birth values, and consequently
+the building maps, are locally Lipschitz. The removability and
+holomorphic-disc argument of Section 5 then proves pluriharmonicity
+everywhere. The Morse-theoretic input is the usual middle-index
+handle description; see [Nicolaescu, Chapter 4](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/nicolae2.pdf).
+
+Finally, around the detecting loop of Section 6 the three nonzero
+critical points `(z,w)=(u,0)` are cyclically permuted. If their
+vanishing thimbles are `e_0,e_1,e_2` with `T e_k=e_{k+1}`, the
+`j`-eigenline is generated by
+
+\[
+ e_0+j^{-1}e_1+j^{-2}e_2.
+\]
+
+Continuation acts on it by `j`, up to the common orientation
+factor. Therefore the ratio for the two maps again has monodromy
+`4/2=2`. This supplies the flag and norm data omitted by a
+description that specifies only their common spectral weights.
+
+## 8. The ambiguity is not generally limited to inversion
+
+On a product of two parameter bidiscs define
+
+\[
+ U(q_1,q_2)=\Phi_2(q_1)\otimes\Phi_2(q_2),\qquad
+ V(q_1,q_2)=\Phi_2(q_1)\otimes\Phi_4(q_2).
+\]
+
+Here tensor product means the tensor product of splittable norms
+on `Q_7^3 tensor Q_7^3 = Q_7^9`. If the factor bases have weights
+`h_i,k_j`, their tensor basis has weights `h_i+k_j`. The sum of the
+nine weights is zero, so these are `SL_9(Q_7)` building maps.
+
+The tensor construction is totally geodesic. Any two points in
+each factor building have a common splitting basis, and the two
+tensor norms then have a common tensor basis. Trace zero gives
+
+\[
+ d_9(A\otimes B,A'\otimes B')^2
+   =3d_3(A,A')^2+3d_3(B,B')^2
+\]
+
+with the usual apartment metric normalization. Thus the product
+building embeds isometrically after a common metric scaling; its
+image is convex. It follows that `U,V` are pluriharmonic.
+
+Their spectral variety is the product `Y x Y`, embedded in the
+cotangent bundle of the product base, with primitives
+`H_i(q_1)+H_j(q_2)`. It is normal, irreducible, and everywhere
+unibranch. Their lattice-quotient local systems are
+
+\[
+ L_U=L_2\boxtimes L_2,\qquad
+ L_V=L_2\boxtimes L_4.
+\]
+
+The external-product identity follows from the tensor-product
+identity for the associated graded residue lines. It holds on the
+spectral etale locus by continuation from distinct summed weights.
+
+These local systems are neither equal nor dual. More generally,
+if `A != B` are rank-one local systems on a connected space, then
+`A external A` cannot equal `A external B` or its dual. Equality
+contradicts restriction to the second factor. Equality with the
+dual first gives `A=A^{-1}` on the first factor and then
+`A=B^{-1}` on the second, which would also imply `A=B`.
+
+With the explicit thimble conventions of Section 7, the values
+on the two selected factor loops are `(2,2)` and `(2,4)`. Those
+loops project to generators of the punctured-normalization group
+`(Z/3)^2`. The full residue characters need not factor through
+that group: they also have the forced ramification meridian
+monodromies. On the diagonal loop their values are nevertheless
+`4` and `1` in `F_7^*`. Even for this single loop, the values have
+different orders and are not related by inversion.
+
+## 9. Fixed divisorial data and the question of full triviality
+
+The preceding examples do not show that triviality of the entire
+local character can vary. Both full characters are nontrivial.
+The order-three calculations measure their variation along chosen
+link loops; only their ratio extends to the smooth normalization.
+
+At a generic ramification divisor of index `e`, the residue
+monodromy on a spectral meridian is `(-1)^(e-1)`. This is the
+one-variable determinant constraint for the corresponding
+`e`-sheet block. Under the neighborhood-unibranch hypothesis this
+is fixed by the spectral cover. For odd residue characteristic,
+any even ramification index therefore forces every full residue
+character to be nontrivial. The cubic projection and its products
+have such ramification.
+
+If the local fundamental group of the spectral etale locus is
+normally generated by these meridians, their prescribed values
+determine the entire rank-one character. This includes a small
+neighborhood in a smooth normalization. For a singular normalization,
+additional link characters can remain, as the examples demonstrate.
+
+The arguments in this note do not resolve whether full triviality
+can vary when all divisorial meridian values are trivial and the
+normalization is singular. In particular, a value of one on the
+diagonal loop in Section 8 must not be mistaken for triviality of
+the full character.

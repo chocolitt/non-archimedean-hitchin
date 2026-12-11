@@ -1,0 +1,507 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\KS}{KS}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\title[Vertical spectral curves and mapping class group orbits]{Kodaira--Spencer bounds for vertical spectral curves\\
+and the Hitchin image of families with large monodromy}
+\date{}
+\begin{document}
+\maketitle
+
+Let $C$ be a smooth connected projective complex curve of genus $g\ge2$,
+and put $K=\omega_C$. A pointwise spectral datum of rank $r$ in a vector
+bundle $V$ on $C$ is a holomorphic unordered collection of $r$ covectors
+in its fibres, with multiplicities, i.e.\ a section of the relative
+symmetric product $\operatorname{Sym}^r_C(V)$. Both Hitchin maps supply
+such data in the cotangent bundle. The projective complex and local-field
+harmonic correspondences commute with restriction to a smooth subvariety
+when the restricted character is semisimple \cite{Sim,BBT}.
+
+\section{The normalization and the deformation directions}
+Suppose $f:Y\to B$ is smooth above $b$, with fibre $C$, and let
+\[
+  0\longrightarrow T_b^*B\otimes\OO_C\longrightarrow V=\Omega_Y^1|_C
+    \longrightarrow K\longrightarrow0.
+\]
+Let $A_b=\operatorname{im}(\KS_b)\subset H^1(C,T_C)$ and
+$c=\operatorname{codim} A_b$. Send an absolute spectral datum in $V$
+to $K$ by the quotient map. Choose one reduced irreducible factor
+$D\subset\mathrm{Tot}(K)$ of the resulting monic polynomial, with
+normalization $\pi:S\to C$, degree $e$, and tautological section
+$\eta\in H^0(S,\pi^*K)$. The coefficients of each monic factor over the
+function field extend on $C$ by integrality. The sheaves of algebras
+$A=(\pi_D)_*\OO_D$ and $A'=\pi_*\OO_S$ have the same generic fibre.
+Write $\delta(D)=\operatorname{length}(A'/A)$. Let $T$ be the minimal
+effective divisor on $C$ whose ideal kills $A'/A$.
+
+\begin{theorem}\label{bound}
+Every $\kappa\in A_b$ annihilates the subspace
+\[
+ J(\eta)=\Tr_\pi\big(\eta\,H^0(S,\omega_S)\big)\subset H^0(C,K^2)
+\]
+by Serre duality. If $e\ge2$, then
+\[
+ H^0(C,K^2(-T))\subset J(\eta),\qquad
+ \rk\KS_b\le\delta(D),\qquad c\ge g+1-e .
+\]
+If $e=1$ and $\eta\ne0$, then $c\ge g$. The assertions use the
+singularities of the one reduced factor $D$ and apply with arbitrary
+multiplicity in the original datum. In particular, $r+c\le g$ implies
+that every vertical covector is zero.
+\end{theorem}
+\begin{proof}
+Choose a component of the absolute support over $C$ dominating $D$,
+and normalize it to $q:U\to S$. Its tautological $V$-section lifts
+$q^*\eta$. Applying $\Tr_q/\deg(q)$ to that lift gives a lift of
+$\eta$ to $\pi^*V$. Thus $\eta\pi^*\kappa=0$ in $H^1(S,\OO_S)$.
+Duality gives the first assertion. When $e=1$ and $\eta\ne0$, multiplication
+by $\eta$ on $H^0(C,K)$ is injective.
+
+Suppose $e\ge2$. Finite duality gives $\pi_*\omega_S=(A')^\vee\otimes K$,
+a subbundle away from a torsion quotient of $A^\vee\otimes K$ of length
+$\delta(D)$. Evaluation at $\eta$ on the former realizes the indicated
+trace, including at ramification points. On $A^\vee\otimes K$ it is
+split surjective onto $K^2$ because
+$A=\bigoplus_{j=0}^{e-1}K^{-j}$ in the monomial basis and $\eta$ is the
+degree-one generator. It follows that $J(\eta)$ has codimension at most
+$\delta(D)$. Moreover $A^\vee\otimes K(-T)\subset (A')^\vee\otimes K$,
+which gives the stated inclusion.
+
+Write $A'=\OO_C\oplus E$ using the normalized trace. Every subbundle of
+$A'$ has nonpositive degree. Indeed, on the normalization of the Galois
+closure the pullback of $A'$ injects into the trivial bundle of rank $e$
+by all embeddings of the field extension. Consequently
+$F=E^\vee\otimes K$ has minimum Harder--Narasimhan slope at least $2g-2$.
+Evaluation at $\eta$ gives a nonzero sheaf map $F\to K^2$, since a
+degree-$e$ primitive element has nonzero trace-free part.
+
+For completeness, if $F$ has rank $n$, minimum slope at least $2g-2$,
+and $j:F\to L$ is a nonzero map to a line bundle, then
+\[
+    \dim\operatorname{im}H^0(j)\ge g-n .
+\]
+Take the first step of the Harder--Narasimhan filtration on which $j$
+is nonzero. Earlier steps have slopes strictly greater than $2g-2$,
+so their $H^1$ vanishes. It suffices to prove the assertion on the
+corresponding semistable graded piece $G$, of rank $m\le n$.
+Twist $G$ down by an effective divisor of degree
+$\lfloor\mu(G)-(2g-2)\rfloor$ to reduce to $\mu=\mu(G)\in[2g-2,2g-1)$.
+The image on sections for this subsheaf is contained in the original
+image. Saturate in $G$ the span of the sections of $\ker(j|_G)$.
+This gives $U\subset\ker(j|_G)$ of rank $k\le m-1$ with the same
+space of sections. Its Harder--Narasimhan slopes belong to $[0,\mu]$
+by generic generation and semistability of $G$. Applying the vector
+bundle Clifford inequality to its graded pieces gives
+$h^0(U)\le k(1+\mu/2)$. For a graded piece of slope $s>2g-2$ this
+bound follows instead from Riemann--Roch and $s<2g$. Hence
+\[
+ h^0(G)-h^0(U)\ge m(\mu+1-g)-(m-1)(1+\mu/2)
+  \ge g-m .
+\]
+This is the Clifford estimate of \cite[\S6.2--6.3]{LL}.
+Apply it with $n=e-1$ and use $A_b\subset J(\eta)^\perp$.
+\end{proof}
+
+By duality, the theorem places every Kodaira--Spencer class in the
+image of the boundary from principal parts $T_C(T)|_T$. In particular a
+smooth factor of degree at least two forces $\KS_b=0$. The argument can
+also be applied to the conormal sequence of a smooth embedded curve in a
+smooth variety, using the connecting image of sections of the normal bundle.
+
+If the same vertical polynomial occurs in several absolute data from
+different families through the same marked curve $C$, the sum of their
+Kodaira--Spencer images is still contained in $J(\eta)^\perp$. If the
+sum is $H^1(C,T_C)$, then for a nonzero $\eta$ the cover $S\to C$ must
+be Prill exceptional: $h^0(S,\OO_S(\pi^*x))\ge2$ for general $x\in C$.
+Indeed $J(\eta)=0$ prevents $\pi_*\omega_S$ from being generically
+globally generated. Riemann--Roch on $S$ identifies this nongeneration
+with the stated inequality \cite[Lemma~2.1]{Prill}.
+
+\begin{lemma}\label{endpoint}
+If the Kodaira--Spencer directions span $H^1(C,T_C)$, every nonzero
+vertical factor has degree at least $g+2$.
+\end{lemma}
+\begin{proof}
+Theorem~\ref{bound} leaves only the endpoint $e=g+1$ to exclude.
+The map $j:F\to K^2$ of its proof is nonzero but kills all global
+sections. Its first Harder--Narasimhan graded piece on which it is
+nonzero is consequently not generically generated by sections.
+By \cite[Proposition~6.3.1]{LL} this piece has rank at least $g$, and
+has rank strictly greater than $g$ if its slope is greater than $2g-2$.
+Since $\rk F=g$, the entire $F$ is semistable of slope $2g-2$.
+In particular $\deg(\pi_*\OO_S)=0$, so Riemann--Hurwitz implies that
+$\pi$ is \'etale. Therefore $K^{-1}\otimes F$ comes from a finite
+monodromy representation, and $F$ is polystable.
+
+Let $U\subset\ker j$ be the saturation of the global section span.
+Writing $k=\rk U\le g-1$, the Clifford and Riemann--Roch inequalities
+used above give
+\[
+  g(g-1)\le h^0(F)=h^0(U)\le k+\deg(U)/2\le kg\le(g-1)g .
+\]
+Equality forces $k=g-1$ and $\mu(U)=2g-2$. Polystability splits off
+a line quotient of $F$ of degree $2g-2$. This quotient has a section
+by Riemann--Roch, contradicting $H^0(U)=H^0(F)$.
+\end{proof}
+
+\section{Fixed surface characters}
+Write $\Sigma_g$ for a closed oriented surface, and let $\Mod_g$ be its
+mapping class group. All surface characters here are semisimple.
+
+\begin{lemma}\label{tests}
+Let $g\ge3$ and let an absolutely irreducible surface character $\rho$
+over $\CC$ or a finite extension of $\mathbb Q_p$ have finite
+$\Mod_g$-orbit. At a general marked smooth curve $C$ of genus $g$ its
+Hitchin polynomial occurs as the vertical polynomial of absolute data
+from smooth projective families whose Kodaira--Spencer images span
+$H^1(C,T_C)$.
+\end{lemma}
+\begin{proof}
+Pass to a fine level cover of $\mathcal M_g$ and then to its finite
+\'etale cover defined by the intersection with the character stabilizer.
+This last cover admits a normal projective compactification with boundary
+of codimension at least two: take the normalization of the level
+Torelli--Satake compactification in the finite function field
+extension \cite[\S5, following Lemma~5.5]{Ara}. At an interior
+point take smooth complete intersection curves through the point with
+prescribed tangent lines spanning the tangent space. High multiples of
+a very ample bundle separate first jets there, and Bertini with the
+imposed jets and the boundary codimension give complete intersections
+in the smooth open. Their universal families are smooth projective.
+The fine moduli Kodaira--Spencer map is an isomorphism on tangent spaces.
+
+Here are details ensuring actual linear representations and preservation
+of the tangent line. For each family take a smooth ample multisection
+unramified at a point over $C$ and pull the family back to it, thereby
+obtaining a section. Choose the multisection sufficiently ample to have
+positive genus. The total fundamental group is then
+$\pi_1(C)\rtimes\pi_1(B')$. The second factor acts on the given linear
+representation through intertwiners, since its mapping classes fix the
+linear character. Irreducibility makes their projectivizations a
+homomorphism $\pi_1(B')\to\mathrm{PGL}_r$. It lifts linearly after a
+finite \'etale cover of $B'$. In fact, the preimage of its image in
+$\SL_r$ is a finitely generated linear group with finite central kernel.
+Residual finiteness gives a finite-index subgroup meeting this kernel
+trivially. Pass to the inverse image of its projection in $\pi_1(B')$.
+All matrices used are defined over a common finite extension in the
+local-field case, since only finitely many generators and determinant
+roots are needed. The lifted intertwiners and $\rho$ give an irreducible
+linear representation of the semidirect product which restricts to
+exactly $\rho$. The base changes are unramified at our chosen point.
+The complex or building spectral restriction theorem on projective
+varieties now identifies the fibre polynomial in every test with that
+of the original $\rho$ on the fixed marked complex curve \cite{Sim,BBT}.
+\end{proof}
+
+\begin{theorem}\label{fixed}
+Suppose $g\ge3$ and $r\le g+1$. For any finite-index subgroup
+$D\subset\Mod_g$, its fixed locus in the $\GL_r$ surface character
+variety has finitely many geometric points in characteristic zero.
+Each complex fixed character is realizable over the ring of integers
+of a number field. Every semisimple characteristic-zero local-field
+character with finite $\Mod_g$-orbit has bounded image.
+\end{theorem}
+\begin{proof}
+For an absolutely irreducible local-field character with finite orbit,
+Lemmas~\ref{tests} and \ref{endpoint} with the sum of tangent
+directions give zero fibre spectrum. Its building map on the compact
+curve is constant: on the regular set all apartment-coordinate
+differentials vanish, and the map is locally Lipschitz with a
+measure-zero singular set. This applies to the enlarged general
+linear building, hence its image group is bounded. Each irreducible
+constituent of a semisimple finite-orbit character has finite orbit,
+so the same conclusion holds after splitting the representation.
+
+The reduced $D$-fixed locus is closed affine over $\mathbb Q$.
+If it had positive dimension, some trace of a word would be
+nonconstant on an irreducible component over $\overline{\mathbb Q}_p$,
+since word traces distinguish semisimple general linear characters.
+Its image contains a cofinite subset of the affine line. Choose a
+geometric point at which that trace has absolute value greater than
+one. The point and a semisimple representative are defined over a
+finite extension of $\mathbb Q_p$. Boundedness contradicts this trace
+value. Thus the fixed locus is finite and its geometric points and
+semisimple representatives are defined over number fields.
+
+Over a field of definition, choose an invariant local lattice at each
+finite place. Outside finitely many places one may take the standard
+lattice by finite generation. These lattices define an invariant
+projective module of full rank over the integers. After a finite
+extension its Steinitz class becomes principal, giving a free
+invariant lattice. This proves integrality.
+\end{proof}
+
+Theorem~\ref{fixed} proves the unpunctured range $r\le g+1$ of
+\cite[Conjecture~6.1.7]{Litt}. At arbitrary rank the same argument
+forces a nonzero local-field spectral factor of a finite-orbit
+irreducible character to be Prill exceptional on the marked general
+curve and to have $\delta(D)\ge3g-3$ if its degree is greater than one.
+
+\section{The fixed-scale comparison}
+\begin{corollary}\label{comparison}
+Let $f:X\to B$ be a smooth projective family over a smooth projective
+curve with connected fibres diffeomorphic to a product of closed
+surfaces $\prod_i\Sigma_{g_i}$, $g_i\ge2$. Suppose that monodromy
+preserves the surface factors and its projection to each $\Mod_{g_i}$
+has finite index, or has open closure in the congruence topology on
+outer automorphisms defined by finite characteristic quotients. Suppose
+that $r\ge2$ and, for each $i$, either $g_i\ge3$ and $r\le g_i+1$, or
+$g_i=r=2$. Then for every finite extension $L/\mathbb Q_p$
+the fixed-determinant images are
+\[
+ B_L(X,r)=B_{\CC}(X,r)
+   = f^*\!\bigoplus_{j=2}^{r}H^0(B,\omega_B^j).
+\]
+\end{corollary}
+\begin{proof}
+Let $\rho$ be any semisimple rank-$r$ determinant-one character of
+$\pi_1 X$ over $\CC$ or a local field. Each surface factor has normal
+image, hence semisimple restriction, since the unipotent radical
+of its Zariski closure is normal in the reductive ambient monodromy.
+The projected geometric monodromy fixes this restriction character.
+Its stabilizer is closed in the indicated congruence topology, by
+reducing any unequal word traces to a finite field \cite[Lemma~2]{Kod}.
+The fixed finite-index subgroup can thus be chosen independently of
+$\rho$ on each factor. For genus two the only additional case is
+$r=2$: its determinant has finite image since it is fixed by a
+finite-index symplectic group on surface homology (use powers of
+symplectic transvections). Twist by a finite character which is a
+square root of its inverse, possible as the surface abelianization is
+free, and use \cite[Theorem~A]{BGMW}. This gives finite image. For a
+fixed finite-index subgroup the genus-two fixed locus is finite by the
+same trace argument as in Theorem~\ref{fixed}.
+
+For local-field $\rho$, all the surface groups have bounded image by
+Theorem~\ref{fixed} and the genus-two observation. Their commuting
+product is bounded. Its spectrum on the fibre therefore vanishes.
+For complex $\rho$, there are only finitely many possible restricted
+semisimple characters on the product. Indeed there are finitely many
+on each factor and each irreducible representation of a direct product
+is an external tensor product of irreducibles. Scale the total Higgs
+field by $t\in\CC^\times$. Its restricted Betti character varies
+continuously in this finite set, so is constant. Its fibre spectra
+are simultaneously constant and scaled by $t$, hence vanish.
+
+At every point all spectral covectors now annihilate the fibre tangent
+space. The $j$-th coefficient lies in the line subbundle
+$f^*\omega_B^j\subset\operatorname{Sym}^j\Omega_X^1$ and descends to
+$B$ by connectedness. This linear subspace is closed, so density of
+classical points and continuity give the upper bound for the full
+Berkovich space. Conversely the ordinary curve Hitchin base is filled
+on both sides \cite[Corollary~2]{Degree}, and pullback of characters
+gives its pullback to $X$.
+\end{proof}
+
+\section{Finite kernels, towers of surface groups and the horizontal special fibre}
+In this section a local field $L$ can have either characteristic, and
+boundedness is understood in the given local topology. Passing to a
+finite coefficient extension does not affect it. The boundedness
+argument of Theorem~\ref{fixed} works in equal characteristic as well.
+Indeed the finite central kernel of the inverse image in $\SL_r$ can
+still be avoided by residual finiteness of finitely generated linear
+groups. All roots needed exist after finite, possibly inseparable,
+coefficient extension. The building and its spectral pullback and
+uniqueness statements in \cite[\S10]{BBT} apply in both characteristics.
+We use only the boundedness conclusion in equal characteristic.
+
+\begin{lemma}\label{pair}
+Let $g\ge3$, $P=\pi_1\Sigma_g$, let $P'\le P$ have index $l$, and let
+$\tau:P'\to\mathrm{PGL}_s(\overline L)$ be absolutely irreducible,
+defined over a finite local extension. Suppose a subgroup of finite
+index in the orientation-preserving automorphisms of $P$ preserves $P'$
+and the projective conjugacy class of $\tau$. If $ls\le g+1$, then
+$\tau(P')$ is bounded.
+\end{lemma}
+\begin{proof}
+For $s=1$ the result is immediate. The projective centralizer of $\tau$
+is finite. Conjugating determinant-one lifts by a representative
+centralizing them projectively defines a character $P'\to\mu_s$.
+It is independent of all choices, by scalar cancellation. Its kernel
+in the projective centralizer is trivial by absolute irreducibility,
+and there are only finitely many such characters.
+
+Use the compact tangent tests of Lemma~\ref{tests} at a single
+marked $C$, first taking multisections to have sectioned families.
+The based monodromy then acts by genuine automorphisms of $P$. A finite
+\'etale base change puts it inside the stabilizer in the hypothesis.
+The subgroup $P'\rtimes\pi_1 B'$ of the total fundamental group
+defines a degree-$l$ \'etale cover of the family with connected
+fibre $C'\to C$ and a section. Its base action preserves $[\tau]$.
+Pairs $(a,T)$ of a base element and a projective intertwiner of its
+action on $\tau$ form an extension of $\pi_1 B'$ by the finite
+centralizer. Projection to $\mathrm{PGL}_s$ is injective on this
+kernel. Its image is a finitely generated linear group. Residual
+finiteness thus splits the extension on a finite-index base subgroup
+without changing $C'$. We obtain an actual projective representation
+of this last total space.
+
+The trace-free rank-$s$ spectrum of an absolutely irreducible
+projective representation on a compact projective variety is
+intrinsic, commutes with \'etale descent, and restricts functorially
+here. To see this using only the general linear building theory,
+lift the projective image to its full preimage in $\SL_s$.
+Residual finiteness of this finitely generated linear group gives,
+on a finite normal \'etale cover, an $\SL_s$-lift. It is semisimple
+there by the normal-subgroup Clifford argument: the socle on a
+normal subgroup is nonzero and invariant under the full group,
+and hence fills an irreducible module. Conjugating the lift by a
+deck transformation changes it, after an intertwiner, by a finite
+scalar character. Such a twist acts trivially on the building.
+The lifted spectrum therefore descends by uniqueness, and passing to
+common covers gives independence and functoriality on the prescribed
+fibre, whose projective representation is irreducible.
+
+Push the resulting $s$ absolute sheets to the test family by union
+over the degree-$l$ \'etale cover. These $ls$ sheets have the same
+vertical polynomial on the original $C$ in every test: it is the
+union of the projective $\tau$-spectrum on the same marked $C'$ over
+the sheets of $C'\to C$. Lemma~\ref{endpoint} makes this multiset
+zero. The lifted projective fibre action is bounded since its
+harmonic map is constant. Finite index preserves boundedness.
+\end{proof}
+
+\begin{theorem}\label{propagate}
+Let $F\subset N$ be normal subgroups of a group $\Gamma$, with
+$N/F=P=\pi_1\Sigma_g$, $g\ge3$. Suppose conjugation by $\Gamma$
+induces a finite-index subgroup of the orientation-preserving mapping
+class group on $P$, allowing passage to an orientation-preserving
+subgroup of finite index first. For each semisimple local-field
+representation $\rho$ of $\Gamma$ of rank $r\le g+1$,
+boundedness of $\rho(F)$ implies boundedness of $\rho(N)$.
+\end{theorem}
+\begin{proof}
+Split the representation over a finite extension. The restriction
+to $N$ is semisimple by the socle argument. Fix an irreducible
+$N$-summand $V$. Its class is preserved by a finite-index subgroup
+of $\Gamma$ containing $N$. As an $F$-module $V$ is again semisimple
+with transitively permuted isotypes. Let $K\supset F$ be the
+stabilizer in $N$ of one isotype $W$, let $U$ be its irreducible
+$F$-type of dimension $m$, and put $T=\operatorname{Hom}_F(U,W)$,
+of dimension $s$. Then $W=U\otimes T$ is irreducible over $K$
+and $[N:K]ms=\dim V$. The two factors have projective $K$-actions.
+The multiplicity action is an irreducible projective representation
+$\tau$ of $P'=K/F$, of index $l=[N:K]$ in $P$. All subspaces,
+matrix algebras, and projective representations needed here are
+defined over a common finite extension (the relevant modules
+are finite-dimensional and $P'$ is finitely generated).
+
+After stabilizing the chosen isotype, the finite-index subgroup
+of $\Gamma$ stabilizing $V$ induces automorphisms of $P$ preserving
+$(P',[\tau])$. Indeed a linear intertwiner of the $N$-modules
+identifies the isotypes and their $F$-multiplicity spaces; the
+isomorphism between the corresponding simple $F$-types is unique
+up to scalar. The full image of $\Gamma$ in $\operatorname{Aut}(P)$
+contains all inner automorphisms, supplied by $N$, and has
+finite-index outer image. Passing to the two finite-index stabilizers
+therefore still gives a finite-index subgroup of
+$\operatorname{Aut}^+(P)$. Lemma~\ref{pair} bounds $\tau$.
+
+The projective action on $U$ is also bounded. It normalizes the
+$\OO_L$-span of the matrices of $F$ on $U$, which is bounded by
+hypothesis and spans $\operatorname{End}(U)$ by absolute irreducibility.
+Thus its adjoint action on $\operatorname{End}(U)$ preserves a
+full lattice. This bounds the elementary-divisor differences of its
+projective matrices, proving the assertion. Consequently the projective
+action on $W$ is bounded as well.
+
+The valuation of the determinant of $W$ vanishes on $F$ and descends to
+$P'$. Normalize this valuation to have value group $\mathbb Z$, pick a
+uniformizer $\varpi$, and let $\chi:P'\to L^\times$ be $\varpi$ raised
+to that additive character. The same finite-index stabilizer fixes
+$\chi$. The rank-$l$ linear character $\operatorname{Ind}_{P'}^P\chi$
+has finite mapping class orbit. Its semisimplification is bounded by
+Theorem~\ref{fixed} and its equal-characteristic boundedness version.
+This implies $v(\chi)=0$: on the normal core of $P'$ the induction is
+a direct sum of conjugate characters, one of them $\chi$. Its eigenvalues
+are unchanged by semisimplification, so $\chi$ has unit values on this
+finite-index subgroup of $P'$, hence on $P'$. Projective boundedness
+of $W$ together with this determinant bound gives linear boundedness.
+Apply this to the conjugate isotypes too and restrict to their common
+finite-index stabilizer. The whole action of $N$ on $V$ is bounded,
+as is its action on the original finite direct sum.
+\end{proof}
+
+\begin{corollary}\label{towers}
+Let $f:X\to B$ be a smooth projective family with connected fibres
+over a smooth projective curve. Put $\Gamma=\pi_1 X$ and assume that
+$\ker f_*$ has a finite ascending series of $\Gamma$-normal subgroups,
+starting with a finite group. Suppose every successive quotient is
+$\pi_1\Sigma_{g_i}$ with $g_i\ge3$ and finite-index mapping class
+action of $\Gamma$ as in Theorem~\ref{propagate}. For
+$r\le\min_i(g_i+1)$, the complex image, the full mixed-characteristic
+image at every finite place, the horizontal residual cone and the
+full equal-characteristic image all equal
+$f^*\bigoplus_{j=2}^r H^0(B,\omega_B^j)$.
+\end{corollary}
+\begin{proof}
+By induction in Theorem~\ref{propagate} every semisimple representation
+of $\Gamma$ over every local field in this rank is bounded on $\ker f_*$.
+Thus its spectrum restricts to zero on every fibre. The argument of
+Corollary~\ref{comparison} gives the stated upper bound in both local
+characteristics, including for Berkovich characters by closedness
+of the allowed linear subspace and density of classical points.
+
+For any word $w\in\ker f_*$, its regular trace function on the
+characteristic-zero character variety is constant on each geometric
+irreducible component. Otherwise its image over
+$\overline{\mathbb Q}_p$ contains a cofinite subset of $\mathbb A^1$,
+contradicting the boundedness just proved. Hence all complex restrictions
+to $\ker f_*$ take only finitely many semisimple character values
+(at most the number of components). Complex Higgs scaling gives
+the upper bound as in Corollary~\ref{comparison}. Pullback from $B$
+fills the entire stated space in complex and mixed characteristic.
+For the residual lower bound, its horizontal cone for $B$ fills
+the full curve base by the small-scale theorem \cite{Small} and the
+mixed-characteristic curve equality. Precomposition with $f_*$
+carries its horizontal residual representations to horizontal
+ones for $X$: the integral word map carries the generic framed
+representation variety into the corresponding variety for $X$, and
+hence carries its flat closure there too. The same pullback computes
+the spectra. The unrestricted equal-characteristic image contains the
+horizontal cone by properness of the projective-source building
+Hitchin map (equivalently the trace bound and compactness of
+coordinate polydisks) and density of classical points.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{Ara} D. Arapura,
+\href{https://doi.org/10.5802/jep.52}{Toward the structure of fibered
+fundamental groups of projective varieties}.
+\bibitem{BBT} B. Bakker, Y. Brunebarbe and J. Tsimerman,
+\href{https://benjamin-bakker.github.io/Shafarevich.pdf}{The linear Shafarevich
+conjecture for quasiprojective varieties and algebraicity of Shafarevich
+morphisms}, Propositions 10.37 and 10.42.
+\bibitem{BGMW} I. Biswas, S. Gupta, M. Mj and J. P. Whang,
+\href{https://arxiv.org/abs/1707.00071}{Surface group representations in
+$\SL_2(\CC)$ with finite mapping class orbits}.
+\bibitem{LL} A. Landesman and D. Litt,
+\href{https://arxiv.org/abs/2202.00039}{Geometric local systems on very
+general curves and isomonodromy}.
+\bibitem{Prill} A. Landesman and D. Litt,
+\href{https://doi.org/10.14231/AG-2024-009}{Prill's problem}.
+\bibitem{Litt} D. Litt,
+\href{https://arxiv.org/abs/2409.02234}{Motives, mapping class groups, and monodromy}.
+\bibitem{Sim} C. Simpson,
+\href{https://www.numdam.org/item/PMIHES_1992__75__5_0/}{Higgs bundles and local systems}.
+\bibitem{Kod} Accompanying note,
+\href{large_monodromy_kodaira_hitchin_images.tex}{Hitchin images of Kodaira fibrations with large monodromy}.
+\bibitem{Degree} Accompanying note,
+\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}
+{A compactly supported degree argument for fixed-scale Hitchin images}.
+\bibitem{Small} Accompanying note,
+\href{small_scale_mixed_characteristic_hitchin_image.tex}
+{The mixed-characteristic Hitchin image near zero}.
+\end{thebibliography}
+\end{document}

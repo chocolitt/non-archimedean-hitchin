@@ -1,0 +1,208 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Canonical pole bounds for wedges of closed spectral sheets}
+\date{}
+\begin{document}
+\maketitle
+
+Let $Y$ be a smooth projective complex $n$-fold, $n\ge2$, and
+$\mathcal Y$ its root stack along a simple normal crossings divisor
+$\sum_i D_i$, with orders $m_i\ge2$. Consider an unordered tuple of
+$r$ cotangent sheets on the generic locus, with holomorphic symmetric
+coefficients on the root stack. Assume the ordered sheets are closed.
+This includes the building spectra explained below. At a general point
+of $D_i$, denote by $s_i$ the rank of the tangential restrictions of
+the sheets on a local ordering cover of a root chart. A bound
+$s_i\le s$ concerns the ordinary cotangent space of the reduced
+divisor; ordering and taking a further finite cover give the same rank
+at general points. Write
+\[
+            L_j=jK_Y+\sum_i
+           \left\lfloor j\left(1-\frac{n-s_i}{m_i}\right)
+           \right\rfloor D_i.
+\]
+
+\begin{theorem}\label{wedges}
+For $r\ge n$, form the multiset of $n$-fold wedges
+$\omega_I=\lambda_{i_1}\wedge\cdots\wedge\lambda_{i_n}$ over
+all ordered $n$-tuples of distinct indices. Its $j$th elementary
+symmetric coefficient is a section of $\mathcal O_Y(L_j)$.
+Consequently, if all these spaces of sections vanish for
+$1\le j\le r!/(r-n)!$, the generic spectral rank is at most $n-1$.
+One may replace the $s_i$ by any upper bounds.
+\end{theorem}
+
+\begin{proof}
+Work near a general point of one component, after an unramified
+change in the coordinates along it. Write $x=t^m$ on the root chart
+and $t=u^e$ on an ordering cover; the other coordinates are
+$w=(w_2,\ldots,w_n)$. Such coordinates exist at general points
+of a divisor in a finite map of normal complex varieties, by
+generic separability on the divisor and extraction of a root of a
+holomorphic unit. In the pulled-back root-chart frame a sheet has
+the expression
+\[
+        A(u,w)\,dt+\sum_{k=2}^n B_k(u,w)\,dw_k ,
+\]
+with holomorphic coefficients, since evaluating any sheet on a
+frame vector gives a root of a monic holomorphic polynomial.
+Closedness as an actual form on the ordering cover gives
+\[
+    \partial_u B_k=e u^{e-1}\partial_{w_k} A,\qquad
+    B_k(u,w)=B_k(0,w)+O(u^e).
+\]
+The exponent $e$ here is essential when the spectrum itself branches
+along the divisor.
+
+Compute an $n$-fold wedge in the coarse frame
+$dx\wedge dw_2\wedge\cdots\wedge dw_n$. Its normal column has
+order at least $-e(m-1)$ in $u$, from $dt=dx/(m t^{m-1})$.
+The constant terms of the $n-1$ tangential columns span a space of
+dimension at most $s_i$ over the function field of the divisor.
+In expanding their minors, at least $n-1-s_i$ columns must
+contribute their order-$e$ remainder. Thus the coefficient of each
+wedge has order in $u$ at least $e(n-s_i-m)$.
+The symmetric coefficient of degree $j$ descends to a rational
+$j$-canonical section on $Y$. Its integer order in $x=u^{em}$ is
+at least $-\lfloor j(1-(n-s_i)/m)\rfloor$, as claimed.
+Away from the root divisors the coefficients are regular, by
+integrality in the ordinary cotangent frame. Regularity after the
+stated twist in codimension one suffices on smooth $Y$.
+If the symmetric coefficients all vanish, every wedge is zero
+over the splitting field by its monic polynomial, proving the
+rank bound.
+\end{proof}
+
+\section*{A criterion for surface groups}
+Now take $n=2$. Call $D_i$ spherical here if
+\[
+    2g(D_i)-2+
+      \sum_{j\ne i}\#(D_i\cap D_j)(1-1/m_j)<0 .
+\]
+Indeed the right hand side is the canonical degree on $D_i$ with
+the induced cone orders at its crossings. The restrictions of the
+symmetric coefficients to tangent vectors of $D_i$ give
+holomorphic pluricanonical sections on that orbicurve. In root
+coordinates this is just restriction of a holomorphic tensor to
+the divisor; the generic normal stabilizer acts trivially on its
+tangent line, so these restrictions descend through the normal
+gerbe. Negative degree forces all of them to vanish. Every sheet
+then vanishes tangentially, so $s_i=0$. On all other components
+we can take $s_i\le1$. Set
+\[
+   \Delta'=\sum_{D_i\ \mathrm{spherical}}(1-2/m_i)D_i
+        +\sum_{D_i\ \mathrm{otherwise}}(1-1/m_i)D_i .
+\]
+
+\begin{corollary}\label{surface}
+Let $f:X\to\mathcal Y$ be a morphism from a smooth connected
+projective complex variety, dominant on coarse spaces and inducing
+an isomorphism on fundamental groups. If
+\[
+    H^0\bigl(Y,\mathcal O_Y(jK_Y+\lfloor j\Delta'\rfloor)\bigr)=0
+              \qquad (1\le j\le r(r-1)),
+\]
+then the full Berkovich $\mathrm{SL}_r$ Hitchin image of $X$ is a
+weighted complex cone for every nonarchimedean local field. In
+mixed characteristic it equals the Dolbeault image. In particular
+the conclusion holds in all ranks if $K_Y+\Delta'$ is not
+pseudoeffective. If every order is two, every $D_i$ is rational
+and meets the rest of the divisor in at most three points, it
+suffices that $Y$ have Kodaira dimension $-\infty$.
+\end{corollary}
+
+\begin{proof}
+We justify the use of orbifold tensors for representations of this
+fundamental group. Start with an absolutely semisimple
+matrix representation over a finite local extension. Its finitely
+generated linear image is residually finite (reduce the finite type
+domain of matrix entries and inverse entries at closed points).
+Choose one finite quotient of this image injective on each image of
+a local stabilizer, up to conjugacy; there are only finitely many
+inertia strata. The associated finite orbifold cover has normal
+projective coarse surface $Z$ finite over $Y$. The restricted
+representation factors through $\pi_1 Z$, since the kernel of the
+orbifold-to-coarse map on fundamental groups is normally generated
+by its stabilizers \cite[Theorem 8.3]{Noohi}. On an equivariant
+resolution of $Z$ the resulting representation is semisimple
+(restriction to a finite-index normal subgroup preserves
+semisimplicity by the socle argument; resolution is surjective
+on fundamental groups by lifting loops in the smooth locus).
+Their spectral coefficients are invariant under the finite deck
+group. They compute the coefficients on $X$ by pluriharmonic
+pullback on the common cover and a resolution of the graph, as in
+\cite[section on a surface cover]{Root}.
+
+Over the generic point of $D_i$, the map $Z\to Y$ has ramification
+dividing $m_i$ and is dominated locally by the root chart. The
+spectral tensors thus pull back to regular tensors there. The same
+holds away from the root divisors. On the smooth crossing chart
+these tensors extend across the origin by Hartogs and remain
+invariant under the chart stabilizer. This gives the holomorphic
+symmetric coefficients on $\mathcal Y$ used above. Their ordered
+sheets are closed on the regular locus by pluriharmonicity; the
+identity persists on ordering covers. Theorem~\ref{wedges} now
+forces rank at most one. If $r=1$ the assertion is immediate.
+The rank bound passes to all Berkovich points by continuity and
+density of classical characters. For example, at any fixed
+ordinary cotangent fibre the condition that all pair wedges
+vanish is closed on the unordered tuple: the quotient of the
+ordered tuples by the permutation group is finite. Impose this
+condition at all points.
+
+In positive coefficient characteristic, every rank-at-most-one
+building spectrum admits every weighted rotation by \cite{Rotation}.
+In mixed characteristic the two images coincide on that locus
+by \cite{One}. Hence the full building image equals the intersection
+of the Dolbeault image with the rank-at-most-one locus, a weighted
+complex cone. The closed-set limit of its weighted dilates at
+infinity is the full Dolbeault image by \cite{Limits}; therefore
+the two coincide. Finally any nonzero section in the displayed
+range would make $K_Y+\Delta'$ effective as a rational divisor
+class after adding the effective fractional part and dividing by
+$j$. This proves the pseudoeffectivity test. For the indicated
+order-two configurations $\Delta'=0$.
+\end{proof}
+
+For any list of root orders the group of $\mathcal Y$ also has the
+smooth projective model $(\widetilde Z\times W)/Q$ of
+\cite[Theorem 1]{Model}, preserving every linear representation.
+The same conclusion holds for that particular $X$ even when its map
+to the coarse surface has no lift to $\mathcal Y$. Indeed that
+construction chooses a single $Q$ which detects every local inertia
+element detected in any linear representation. The construction in
+the proof therefore works with that very $Z$: on its resolution
+the representation is precisely the pullback from $X$ after
+projection $\widetilde Z\times W\to\widetilde Z$. The invariant
+spectral tensors extend to the root charts by the same argument.
+
+For instance on the blowup of $\mathbb P^2$ at four points in
+general position take the four exceptional curves and the strict
+transforms of the six joining lines, with order two on all ten
+components. Each meets three of the others, so the criterion gives
+$\Delta'=0$. In this example the usual orbifold canonical class
+is zero: the sum of the ten components is $-2K_Y$. Thus the
+improvement at a spherical boundary changes the canonical-section
+test even when the usual orbifold canonical bundle has a
+nonzero plurisection.
+
+\begin{thebibliography}{9}
+\bibitem{Noohi} B. Noohi, \href{https://arxiv.org/abs/0710.2615}
+{Fundamental groups of topological stacks with slice property}.
+\bibitem{Root}\emph{Ternary spectra on surfaces with prime-power roots},
+\nolinkurl{ternary_spectra_on_prime_power_root_surfaces.tex}.
+\bibitem{Model}\emph{Projective models for modular characters of open
+surfaces}, \nolinkurl{projective_models_for_modular_characters_of_open_surfaces.tex}.
+\bibitem{Rotation}\emph{Equal-characteristic rotations at spectral rank one},
+\nolinkurl{equal_characteristic_rotations_at_spectral_rank_one.tex}.
+\bibitem{One}\emph{The spectral-rank-one locus of the fixed-scale
+Hitchin images}, \nolinkurl{rank_one_locus_fixed_scale_hitchin_images.tex}.
+\bibitem{Limits}\emph{Limits of the complex and building Hitchin images},
+\nolinkurl{asymptotic_complex_and_building_hitchin_images.tex}.
+\end{thebibliography}
+\end{document}

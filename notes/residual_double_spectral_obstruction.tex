@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\Ram}{\operatorname{Ram}}
+
+\title{The residual double cover is not a smooth spectral surface}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For a smooth embedded triple spectral surface with ordinary folds
+and cusps, we examine the residual double cover obtained from the
+off-diagonal self-correspondence.  In the presence of a cusp this
+double cover admits no smooth spectral embedding over the original
+spectral surface, even with a different choice of covectors.
+We compute the natural image, its conductor, and its finite
+normalization defect.  This is a limitation of a proposed
+reduction, not an exclusion of global spectral cusps or a proof
+of ramification parity.
+
+\section{The residual cover and its line bundle}
+
+Let $X$ be a connected smooth projective complex surface and let
+\[
+ \pi:S\hookrightarrow T^*X\longrightarrow X
+\]
+be a full smooth connected reduced spectral surface of degree
+three.  Assume that the projection has only etale points,
+ordinary folds, and ordinary cusps.  A cusp has local form
+\[
+ (w,x)\longmapsto (x,y=-w^3-xw).
+\]
+Assume that the cusp number $c$ is positive, and put
+$\chi=c_2(X)$ (this notation denotes the second Chern number,
+not the holomorphic Euler characteristic).
+Write
+\[
+ \pi_*\OO_S=\OO_X\oplus E^\vee,\qquad e=c_1(E).
+\]
+We subtract the common trace form throughout.
+The tautological one-form on $S$ is denoted by $\lambda$.
+
+The geometric results of \cite[Theorem 1]{Global} give smooth
+irreducible curves $R,D_0\subset S$ and an irreducible reduced
+branch divisor $B\subset X$ such that
+\begin{equation}\label{eq:known}
+\begin{gathered}
+ R=\Ram(\pi),\qquad \pi^*B=2R+D_0,\qquad \pi_*R=B=2e,\\
+ R^2=\frac{2c}{3},\quad RD_0=2c,\quad D_0^2=-\frac{2c}{3},
+ \quad e^2=\frac{5c}{6},\quad K_Xe=3\chi-\frac c6,\\
+ c_2(S)=9\chi,\qquad K_S=\pi^*K_X+R,\qquad
+ 0<c\le3\chi,\qquad 2g(R)-2=6\chi+c.
+\end{gathered}
+\end{equation}
+Equalities involving $e$ are divisor-class equalities.
+The two curves $R,D_0$ meet only at cusps, with multiplicity
+two there.  Both are isomorphic to the normalization of $B$.
+In particular $R$ is nef and big.
+
+Let $q:Y\to S$ be the normalization of the off-diagonal part
+of $S\times_XS$, with the first projection.  Equivalently,
+$Y$ is the Galois closure, with an ordering of the two residual
+sheets over the chosen sheet of $S$.
+The monodromy is $S_3$: it is transitive and contains a fold
+transposition.  The local fold and cusp models show that $Y$
+is smooth and that $q$ is a double cover branched precisely
+on $D_0$.
+
+\begin{lemma}\label{lem:line}
+Put
+\[
+ L=\pi^*\det E\otimes\OO_S(-R).
+\]
+Then
+\[
+ q_*\OO_Y=\OO_S\oplus L^{-1},
+\]
+with multiplication on the odd summand defined by a section
+$s\in H^0(S,L^2)$ whose divisor is $D_0$.
+If $F=\Ram(q)$, then $q^*D_0=2F$ and $F^2=-c/3$.
+\end{lemma}
+
+\begin{proof}
+The discriminant of the trace pairing is a section of
+$(\det E)^2$, with divisor $B$.
+Its double cover is the sign cover of the degree-three
+monodromy.  After pullback to $S$, its normalization is $Y$.
+The pulled-back discriminant vanishes on $2R+D_0$.
+Dividing its local square-root generator by a local equation
+of $R$ therefore replaces the odd line
+$\pi^*(\det E)^{-1}$ by $L^{-1}$ and gives the smooth
+double cover with branch $D_0$.
+This also verifies the asserted algebra, without an
+undetermined two-torsion twist.
+Finally, intersection under the degree-two map gives
+$4F^2=2D_0^2=-4c/3$.
+\end{proof}
+
+\section{An obstruction independent of the choice of covectors}
+
+\begin{theorem}\label{thm:no-embedding}
+There is no closed immersion $Y\hookrightarrow T^*S$ whose
+composition with the projection is $q$.
+In particular no change of the natural residual covectors
+can turn this same double cover into a full smooth spectral
+surface over $S$.
+\end{theorem}
+
+\begin{proof}
+Suppose that such an immersion exists.  Its tautological
+holomorphic one-form is closed because $Y$ is projective;
+the embedded surface is therefore Lagrangian.
+The double cover has smooth branch $D_0$ and only ordinary
+folds.  Let $N=N_{F/Y}$.  Along $F$, the kernel of $dq$ is
+transverse to $TF$ and hence is $N$.
+The vertical derivative of the immersion, together with
+the Lagrangian condition, identifies
+\[
+ N\simeq(q|_F)^*N_{D_0/S}^{\vee}.
+\]
+On the other hand, $q^*D_0=2F$ gives
+$N^2\simeq(q|_F)^*N_{D_0/S}$.
+Thus $N^3\simeq\OO_F$ and $F^2=0$, contradicting
+Lemma~\ref{lem:line}.
+This is the degree-two case of the normal-bundle argument
+in \cite[Lemma 1]{Fold}.
+\end{proof}
+
+\begin{remark}\label{rem:chern}
+There is also a direct Chern-class obstruction.
+After subtracting its trace, any holomorphic covector on
+$Y$ over $S$ is determined by
+\[
+ \beta'\in H^0(S,\Omega_S^1\otimes L^{-1}),
+ \qquad\text{equivalently }\beta':L\longrightarrow\Omega_S^1.
+\]
+An embedding requires $\beta'$ to be nowhere zero: off
+$D_0$ a zero identifies the two points of the fiber, while
+on $D_0$ it kills the derivative in the ramification
+direction.  However, writing $l=c_1(L)=\pi^*e-R$,
+\eqref{eq:known} gives
+\begin{equation}\label{eq:chern}
+ l^2=-\frac c6,\qquad K_Sl=3\chi+\frac{5c}{6},\qquad
+ c_2(\Omega_S^1\otimes L^{-1})=6\chi-c>0.
+\end{equation}
+A nowhere-zero section of this rank-two bundle is
+therefore impossible.  This proof does not even need to
+impose closedness on the proposed covector.
+\end{remark}
+
+\section{The natural image and its local algebras}
+
+On $Y$, label the original three covectors by
+$\ell_1,\ell_2,\ell_3$, where the first sheet is the chosen
+point of $S$.  Pull back by $d\pi$ and take
+\[
+ a=\frac12d\pi^*(\ell_2-\ell_3)\in
+          H^0(Y,q^*\Omega_S^1).
+\]
+This is the centered residual pair; subtracting the common
+root first gives the same pair after centering.
+It is anti-invariant under the deck involution.
+Its image $\alpha$ in $\Omega_Y^1$ is closed.
+We distinguish the covector $a$ from the one-form $\alpha$,
+since $q^*\Omega_S^1\to\Omega_Y^1$ is not an isomorphism
+on the branch.
+
+The covector $a$ defines a map
+$\beta:L\to\Omega_S^1$.
+Let $Z$ be its zero scheme, so the image of the dual map
+$T_S\to L^{-1}$ is $I_ZL^{-1}$.
+Let $\mathcal A$ be the algebra of the schematic image of
+$Y$ in $T^*S$, and let $\mathcal B=q_*\OO_Y$.
+
+\begin{proposition}\label{prop:algebra}
+The scheme $Z$ is finite, and
+\begin{equation}\label{eq:algebra}
+\begin{gathered}
+ \mathcal A=\OO_S\oplus I_ZL^{-1}
+       \ \subset\ \mathcal B=\OO_S\oplus L^{-1},\\
+ \mathcal B/\mathcal A\simeq\OO_Z\otimes L^{-1},
+ \qquad
+ \operatorname{Ann}_{\mathcal A}(\mathcal B/\mathcal A)
+       =I_Z\mathcal B.
+\end{gathered}
+\end{equation}
+Here the last ideal is the conductor, and $Y$ is the
+normalization of the image.  At a cusp,
+$I_Z$ is the maximal ideal of the cusp point on $S$.
+At an ordinary fold where $\lambda|_R$ has a zero of order
+$m$, one has $I_Z=(z,u^m)$ in coordinates with $R=\{z=0\}$.
+There are no other points of $Z$.
+\end{proposition}
+
+\begin{proof}[The algebra and conductor]
+Locally trivialize $L$ and write
+$\mathcal B=\OO_S[z]/(z^2-s)$.
+The two cotangent coordinates of $a$ are $z$ times the
+two coefficients of $\beta$.  They generate precisely
+$I_Zz$ over the base, and products of odd elements are
+in $\OO_S$.  This proves the formula for $\mathcal A$.
+An element $b=b_0+b_1z$ belongs to the conductor exactly
+when both $b$ and $bz$ lie in $\mathcal A$, which is
+equivalent to $b_0,b_1\in I_Z$.
+The extension to $\mathcal B$ is integral and is an
+isomorphism generically.  Since $Y$ is normal, it is the
+normalization.  The remaining local assertions are proved
+next.
+\end{proof}
+
+\subsection{At an ordinary cusp}
+
+First consider the trace-free model
+\[
+ \ell(w)=\left(\frac{w^2}{2}+\frac x3\right)dx+w\,dy,
+ \qquad y=-w^3-xw.
+\]
+Put
+\[
+ d=x+\frac34w^2,\qquad z=\frac{u-v}{2},
+\]
+where $u,v$ are the two residual roots.
+Then $u+v=-w$, $z^2=-d$, and
+\begin{equation}\label{eq:cusp}
+ a=-z\left(d\,dw+\frac32w\,dd\right),\qquad
+ \alpha=d(wz^3)\quad\text{on }Y.
+\end{equation}
+The derivative $d$ in $d(wz^3)$ is exterior differentiation;
+the italic $d$ elsewhere is the chosen coordinate on $S$.
+Thus, with $\mathfrak m=(w,d)$,
+\[
+ \mathcal A=\OO_S\oplus\mathfrak m z,\qquad
+ \mathcal B/\mathcal A\simeq\C,\qquad
+ \text{conductor}=\mathfrak m\mathcal B.
+\]
+On $Y$, this conductor is $(w,z^2)$.
+The map to $T^*S$ has differential of rank one at the
+cusp: the base map is $(w,z)\mapsto(w,-z^2)$ and the
+two covector coefficients have no linear terms.
+The image fiber has length three, since its algebra is
+$\C\oplus(\mathfrak m/\mathfrak m^2)z$, although the
+generic degree is two.
+
+This image algebra is valid for every embedded
+Lagrangian ordinary cusp, not merely the displayed model.
+Indeed \cite[Proposition 3]{Cusp} proves that $\alpha$
+vanishes to order two on the reflection curve $\{z=0\}$
+and that its leading conormal coefficient has a simple
+zero at the cusp.  Choose an odd local primitive for the
+closed odd one-form $\alpha$.
+It is necessarily of the form $z^3H(w,z^2)$.
+The simple zero says $H(0,0)=0$ and $H_w(0,0)\ne0$.
+Replacing the base coordinate $w$ by $H(w,-d)$ therefore
+puts $\alpha$ in exactly the form $d(wz^3)$.
+The covector $a$ is then forced to be the one in
+\eqref{eq:cusp}, because
+$q^*\Omega_S^1\to\Omega_Y^1$ is injective as a sheaf.
+In particular its coefficient ideal is $\mathfrak m$.
+
+\subsection{At an ordinary fold of the original cover}
+
+Choose coordinates $\pi(u,z)=(u,y=z^2)$ on the ramified
+sheet.  A local primitive of $\lambda$ is of the form
+\[
+ P(u,z)=H(u,z^2)+z^3G(u,z^2),
+\]
+where $G(u,0)$ is a unit.
+The absence of a linear odd term follows from the fact
+that $\lambda$ is a covector over $X$.
+The unit condition is the immersion condition in the
+kernel direction.
+Trace freeness gives primitives
+$H-z^3G$ and $-2H$ for the two residual sheets.
+The cover $q$ is etale here, and the centered pair is
+the two graphs of the one-form
+\[
+ a_0=d\left(\frac32H(u,z^2)-\frac12z^3G(u,z^2)\right).
+\]
+On $R=\{z=0\}$, this restricts to
+$\frac32H_u(u,0)\,du$, whereas
+$\lambda|_R=H_u(u,0)\,du$.
+If the latter vanishes at a fold, then $H_y(u,0)\ne0$:
+otherwise the original double root and the distinct
+third root would both be the zero covector over the
+same point of $X$, contrary to embeddedness.
+Consequently the $dz$ coefficient of $a_0$ is $z$
+times a unit.  If $H_u(u,0)$ has a zero of order $m$,
+its two coefficients generate $(z,u^m)$.
+Writing the etale algebra as $\OO_S\oplus\OO_S e$,
+$e^2=1$, the image algebra is therefore
+\[
+ \OO_S\oplus(z,u^m)e.
+\]
+Its normalization defect has length $m$.
+
+At a point of $D_0$ away from the cusps, the original
+projection $\pi$ is etale and the residual two sheets
+form an ordinary embedded spectral fold.  Away from
+$R\cup D_0$, distinct original covectors remain distinct
+under the invertible differential of $\pi$.
+This proves the remaining support assertions in
+Proposition~\ref{prop:algebra}, once
+$\lambda|_R\not\equiv0$ is verified below.
+
+\section{The total defect and the failure of scalar repairs}
+
+\begin{proposition}\label{prop:length}
+Let $C$ be the reduced cusp divisor on $R$.
+There is an effective divisor $Z_{\mathrm{fold}}$ on $R$,
+supported at folds, such that
+\[
+ \operatorname{div}(\lambda|_R)=3C+Z_{\mathrm{fold}},
+ \qquad
+ \deg Z_{\mathrm{fold}}=6\chi-2c.
+\]
+The natural spectral image has total normalization defect
+\[
+ \length(\mathcal B/\mathcal A)=\length Z=6\chi-c>0.
+\]
+It is nonflat over $S$ and non-Cohen--Macaulay at every
+point of $Z$.
+\end{proposition}
+
+\begin{proof}
+First $\lambda|_R$ is not identically zero.
+If a holomorphic one-form $\theta$ on $S$ restricts to
+zero on $R$, the real $(1,1)$ class
+$i\theta\wedge\overline\theta$ has square zero and is
+orthogonal to $R$.  Since $R^2>0$, Hodge index forces
+this class to vanish; pairing with a K\"ahler class
+then gives $\theta=0$.  But $\lambda$ cannot vanish
+identically for a reduced embedded cover of degree
+three.  Apply this to $\theta=\lambda$.
+
+To compute its cusp order, write the trace-free covector
+in the cusp coordinates as $P(w,x)\,dx+Q(w,x)\,dy$.
+In the free algebra with relation $w^3+xw+y=0$, its
+coefficients have the form
+\[
+ P=a(x,y)w+b(x,y)(w^2+2x/3),\qquad
+ Q=h(x,y)w+j(x,y)(w^2+2x/3).
+\]
+Closedness and embeddedness give
+$a(0)=0$, $h(0)\ne0$, and $2b(0)=h(0)$; these are
+$P_w(0)=0$, $Q_w(0)\ne0$, $P_{ww}(0)=Q_w(0)$.
+On $R$, one has $x=-3w^2$, $y=2w^3$, and hence
+\[
+ \lambda|_R=
+ \bigl(9h(0)w^3+O(w^4)\bigr)\,dw.
+\]
+Its order is exactly three.
+The genus identity in \eqref{eq:known} now gives the
+degree of $Z_{\mathrm{fold}}$.
+Each cusp contributes length one to $Z$, while each
+fold contributes its zero order, by
+Proposition~\ref{prop:algebra}.
+Thus $\length Z=c+(6\chi-2c)=6\chi-c$.
+This also agrees with the top Chern number
+in \eqref{eq:chern}.
+
+Locally at a point of $Z$, the ideal $I_Z$ has finite
+positive colength in a regular two-dimensional local
+ring.  It has depth one and is not free.
+The decomposition $\mathcal A=\OO_S\oplus I_ZL^{-1}$
+therefore proves both nonflatness and failure of the
+Cohen--Macaulay property.
+\end{proof}
+
+An ordinary line twist does not remove the cusp defect:
+locally it is trivial, while the ideal $(w,d)$ has an
+essential codimension-two zero and no common divisorial
+factor.  More precisely, an invariant meromorphic scalar
+on $Y$ is a meromorphic function on $S$.
+If multiplying $a$ by it still gives a holomorphic
+$q^*\Omega_S^1$-valued covector in the cusp model, that
+scalar has no poles.  Away from $d=0$ this follows from
+the absence of a divisorial common zero; along $d=0$
+the generic covector coefficient has order one in $z$,
+whereas a base pole has even order in $z$.
+Normality of $S$ then gives holomorphy.
+Such multiplication cannot remove the zero at the cusp.
+
+There is a related distinction between covectors over
+$S$ and ordinary forms on $Y$.
+Dividing the form in \eqref{eq:cusp} by $z^2$ gives
+$z\,dw+3w\,dz$, which is holomorphic on $Y$, but
+\[
+ d(z\,dw+3w\,dz)=2\,dw\wedge dz\ne0.
+\]
+It is also not a holomorphic covector over $S$: its
+$dd$ coefficient has a pole at $z=0$.
+The local replacement $d(z^3)$ does give an embedded
+spectral double germ.  Theorem~\ref{thm:no-embedding}
+shows why no choice of such local repairs can glue
+over the same compact double cover.
+Blowing up the base $S$ does not provide a compact
+smooth spectral double either: the resulting base is
+nonminimal, and the nonminimal-base obstruction of
+\cite[Theorem 3]{Tri} applies.
+No assertion is made here about twisted or logarithmic
+cotangent bundles.
+
+The line $L$ and its square $L^2=\OO_S(D_0)$ are already
+present in the residual cover.  This is a square root
+of the residual branch divisor, not a square root of
+$\OO_S(R)$, even modulo torsion.
+
+\section{There is no induced rank-two representation}
+
+Suppose in addition that the original spectrum comes
+from an actual semisimple $p$-adic representation $\rho$.
+The construction of a residual spectral pair does not
+construct a rank-two subrepresentation or quotient of
+$\rho|_{\pi_1(S)}$.
+Indeed $\chi>0$, and
+\cite[Proposition 1]{Restriction} gives a surjection
+$\pi_1(S)\to\pi_1(X)$.
+Thus an absolutely irreducible $\rho$ remains absolutely
+irreducible after this restriction.
+Its pulled-back spectral polynomial does have the
+globally selected root $\lambda$ and a residual factor,
+but such a factorization of differentials does not
+split the representation.
+In the full smooth spectral situation with $\chi\ne0$,
+absolute irreducibility itself follows from
+\cite[Theorem 1]{Monodromy}.
+This arithmetic issue is separate from, and additional
+to, the geometric nonembedding obstruction above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Global}
+\emph{Global constraints in the ordinary spectral-cusp case},
+project note \texttt{global\_cusp\_constraints.tex}.
+\bibitem{Cusp}
+\emph{The normal-bundle correction at a spectral cusp},
+project note \texttt{cusp\_ramification\_normal\_bundles.tex}.
+\bibitem{Fold}
+\emph{Odd-degree spectral covers with smooth branch support},
+project note \texttt{smooth\_fold\_spectral\_parity.tex}.
+\bibitem{Tri}
+\emph{Geometric constraints on smooth triple spectral surfaces},
+project note \texttt{smooth\_triple\_spectral\_constraints.tex}.
+\bibitem{Restriction}
+\emph{Global restriction and rigidity tests for smooth spectral surfaces},
+project note \texttt{global\_arithmetic\_restriction\_tests.tex}.
+\bibitem{Monodromy}
+\emph{Monodromy and limits of functorial reduction for smooth spectra},
+project note \texttt{smooth\_spectral\_monodromy.tex}.
+\end{thebibliography}
+\end{document}

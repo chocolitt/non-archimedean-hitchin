@@ -1,0 +1,927 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\RHom}{R\mathcal Hom}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\End}{\operatorname{End}}
+
+\title{An actual lattice wall obstructs an integral derived trace}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+An ordinary lattice sheaf has free coefficient stalks,
+but this does not provide a sheaf morphism from its
+derived endomorphisms to the constant coefficient sheaf
+extending the ordinary trace on every smooth stratum.
+We exhibit the precise obstruction at one actual
+rank-one wall.  It also proves that the internal
+derived endomorphism complex is not formal as a sheaf
+of integral complexes.  The example occurs on a
+compact projective base with smooth spectrum and
+$R=0$.
+After pushforward around the whole time circle,
+scalar traces do exist locally by choosing a gap.
+Their choice is not unique integrally, and an
+actual fold still excludes a sheetwise integral
+trace with the natural regular-block normalization.
+We also prove integral acyclicity of the actual
+lattice sheaf around the time circle, an obstruction
+to unit-normalized degree-one circle integration,
+and the occurrence of torsion in global ambient
+$\Ext^2$ for an actual compact example.
+These results do not rule out all global numerical
+pairings, and do not disprove ramification parity.
+
+\section{The internal endomorphisms at a wall}
+
+Let $O$ be a discrete valuation ring with uniformizer
+$\pi_0$, fraction field $K$, and residue field $k$.
+Let $I=(-1,1)$ with coordinate $t$, and let $P$
+be the ordinary subsheaf of the constant sheaf $K_I$
+whose stalks are
+\[
+ P_t=\begin{cases}
+ O,&t<0,\\
+ \pi_0 O,&t\ge0.
+ \end{cases}
+\]
+The front-to-past generization is inclusion and
+the front-to-future generization is an isomorphism.
+Using $\pi_0$ as basis at the front and on the
+future side gives the diagram
+\[
+ O\xleftarrow{\ \pi_0\ }O\xrightarrow{\ 1\ }O.
+\]
+Set $\cH=\RHom_{O_I}(P,P)$.
+
+\begin{lemma}\label{lem:local}
+The stalk of $\cH$ at zero has the model
+\begin{equation}\label{eq:complex}
+ C=[\,O^2\xrightarrow{\ (u,v)\mapsto\pi_0(u-v)\ }O\,]
+\end{equation}
+in cohomological degrees zero and one.
+Its derived generizations to the two regular
+intervals are the projections
+\[
+ r_-=v,\qquad r_+=u:C\longrightarrow O.
+\]
+Their difference is a nonzero element of order
+$\pi_0$ in $\Hom_{D(O)}(C,O)$.
+\end{lemma}
+
+\begin{proof}
+For sheaves constructible with respect to the point
+and the two intervals, the local diagram has three
+vertices and its two outgoing arrows.  Since the
+three coefficient modules of $P$ are free, the
+derived Hom is computed by the two-term complex
+\[
+ O^3\longrightarrow O^2,\qquad
+ (a_0,a_-,a_+)\longmapsto
+       (\pi_0(a_0-a_-),a_0-a_+).
+\]
+This is the usual vertex--arrow resolution of a
+diagram: there are no composable pairs of arrows
+and no higher vertex Ext groups.
+On sufficiently small intervals it also computes
+the stalk of internal derived Hom.
+Canceling the second, invertible-arrow component
+gives \eqref{eq:complex}, with $u=a_0=a_+$
+and $v=a_-$.
+The restriction maps retain exactly the indicated
+vertex components.
+
+All chain maps $C\to O$ are linear functionals
+on $O^2$.  A null homotopy changes such a functional
+by a multiple of $\pi_0(u-v)$.
+Consequently
+\[
+ \Hom_{D(O)}(C,O)
+    =O^2/O\,\pi_0(1,-1),
+\]
+and $u-v$ is nonzero and annihilated by $\pi_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:trace}
+There is no derived sheaf morphism
+\begin{equation}\label{eq:trace}
+ \tau:\RHom_{O_I}(P,P)\longrightarrow O_I
+\end{equation}
+whose restriction to each regular interval is
+the ordinary rank-one trace.
+More precisely, a morphism restricting on both
+sides to $a\id_O$ can exist only if
+$a\in\pi_0 O$; every such multiple does occur.
+\end{proposition}
+
+\begin{proof}
+Naturality of a derived sheaf map with respect to
+the two generizations forces its zero-stalk map
+to equal both $a r_-$ and $a r_+$ in $D(O)$,
+since the generizations of $O_I$ are identities.
+Lemma~\ref{lem:local} therefore forces
+$a(u-v)=0$, equivalently $a\in\pi_0O$.
+In particular $a=1$ is impossible.
+
+For completeness, the existence of all the allowed
+multiples follows from the Postnikov calculation
+below, which identifies the image of
+$\Hom_{D(O_I)}(\cH,O_I)$ in $O$ with exactly
+$\pi_0O$.
+\end{proof}
+
+The obstruction is not a denominator in a chosen
+formula for trace.  The two required maps are
+distinct morphisms in the derived category.
+Multiplying the trace by the uniformizer removes
+the obstruction but also destroys its residue-field
+normalization, which is essential for detecting
+mod-two parity.
+
+\section{The nonzero integral Postnikov class}
+
+Let $i:\{0\}\hookrightarrow I$.
+Lemma~\ref{lem:local} shows
+\[
+ \cH^0(\cH)=O_I,\qquad
+ \cH^1(\cH)=i_*k,
+\]
+with no other cohomology sheaves.
+The unit map $O_I\to\cH$ identifies the first
+of these sheaves.  There is a canonical triangle
+\begin{equation}\label{eq:triangle}
+ O_I\longrightarrow\cH\longrightarrow i_*k[-1]
+       \xrightarrow{\ \delta\ }O_I[1].
+\end{equation}
+
+\begin{proposition}\label{prop:postnikov}
+The Postnikov class
+\[
+ \delta\in\Ext^2_{O_I}(i_*k,O_I)\simeq k
+\]
+is nonzero.  Thus $\cH$ is not isomorphic to
+$O_I\oplus i_*k[-1]$ in $D(O_I)$.
+In particular it is not formal as a sheaf of
+integral complexes, nor as a sheaf of differential
+graded algebras.
+After rationalization it becomes the constant
+complex $K_I$ in degree zero.
+\end{proposition}
+
+\begin{proof}
+For the oriented codimension-one inclusion $i$,
+local cohomology gives $i^!O_I=O[-1]$.
+Adjunction and the two-term DVR resolution give
+\[
+ R\Hom_{O_I}(i_*k,O_I)
+   =R\Hom_O(k,O[-1])=k[-2].
+\]
+This proves the Ext identification.
+If $\delta=0$, triangle \eqref{eq:triangle}
+would split and its projection to $O_I$ would
+give a retraction of the unit.
+Such a retraction restricts to the rank-one
+trace on both regular intervals, contradicting
+Proposition~\ref{prop:trace}.
+Hence $\delta$ is a generator of the displayed
+one-dimensional $k$-space.
+
+Applying $R\Hom(-,O_I)$ to \eqref{eq:triangle}
+now gives
+\[
+ 0\longrightarrow\Hom_{D(O_I)}(\cH,O_I)
+   \longrightarrow O\xrightarrow{\ a\mapsto a\delta\ }k.
+\]
+The middle map records the scalar induced on
+$\cH^0(\cH)=O_I$.
+Its kernel is $\pi_0O$, proving the existence
+assertion in Proposition~\ref{prop:trace}.
+The rational statement follows either by killing
+$i_*k$ in \eqref{eq:triangle} or because $P_K$
+is a rank-one local system.
+\end{proof}
+
+Nonformality here is a sheaf statement: each
+individual stalk complex over a DVR may split
+noncanonically into its cohomology.  The splittings
+do not respect both generizations.
+We make no assertion that this local calculation
+alone implies nonformality of the global algebra
+$R\Hom(P,P)$ on a compact base.
+
+\section{Occurrence for the actual harmonic sheaf}
+
+Let $X$ be any smooth projective complex surface,
+and take the trivial rank-one representation
+with its constant harmonic norm.
+Over $O=\Z_2$ its actual periodic sheaf is
+\[
+ \cP_{(x,t)}=2^{\lfloor t\rfloor+1}\Z_2,
+ \qquad (x,t,v)\sim(x,t+1,2v).
+\]
+The full spectral surface is the zero section
+$S=X$, so it is smooth and $R=0$.
+Near its front this is the external product of
+the wall model above with a constant sheaf on
+the spatial coordinates.  The local diagram
+calculation is therefore unchanged by these
+spectator coordinates.  A supposed derived
+trace on $X\times S^1$ extending ordinary traces
+would give the forbidden local trace.
+This uses the explicit product model, not an
+unproved base-change identity for internal Hom.
+The same calculation applies after ramified
+coefficient refinement, with $\pi_0$ the refined
+wall uniformizer.
+
+More generally, near a regular front of a
+higher-rank actual sheaf, the wall block is a
+direct summand and all inactive blocks are
+locally constant.  Composing a supposed trace
+with the inclusion of the active block's
+endomorphisms would give the rank-one trace
+excluded above.  Thus adding rank does not
+repair this particular construction.
+
+The projectivity of $S$ does not alter this
+local integral obstruction.
+K\"ahler formality over a field of characteristic
+zero, applied to the rationalized local system,
+cannot detect the canonical ramified extension:
+that extension is killed by two, and its
+rationalization is already split by
+\cite{Extension}.
+
+This does not exclude an integrated trace.
+In fact, for the same one-front circle the
+global endomorphism complex is
+\[
+ [\,O^2\xrightarrow{\ (u,v)\mapsto
+       (\pi_0(u-v),u-v)\ }O^2\,].
+\]
+Canceling the invertible-arrow component gives
+$O\oplus O[-1]$ as an $O$-complex.
+Thus the local nonformality does not persist
+automatically after integrating around the
+whole time circle.  We make no assertion about
+multiplicative formality of this global complex.
+
+\section{Traces after pushforward around the time circle}
+
+Now take the actual rank-two fold model of
+\cite{Congruence}, over a small contractible
+base neighborhood $U$, with refined coefficient
+ring
+\[
+ O=\Z_2[\varpi],\qquad \varpi=1+\sqrt3,
+ \qquad b=2/\varpi=\varpi-2.
+\]
+Its two clusters of fronts are close to time
+zero and time $1/2$.  On the constant gaps
+the refined lattices are $L_O$, $\varpi L_O$,
+and $2L_O$, where $L=\Z_2^2$.
+Put
+\[
+ q:U\times S^1\longrightarrow U,
+ \qquad
+ \mathscr A=Rq_*\RHom_O(\cP,\cP).
+\]
+
+\begin{proposition}\label{prop:gap-trace}
+Choosing a time section in a common constant gap
+gives an integral derived morphism
+\[
+ \operatorname{tr}_{t_0}:\mathscr A\longrightarrow O_U
+\]
+which rationalizes to ordinary matrix trace on
+degree-zero endomorphisms.
+On a regular base chart where the actual norm
+splits into rank-one blocks, it is the sum of
+the block traces obtained by evaluating at the
+same time section.
+\end{proposition}
+
+\begin{proof}
+Choose a section $s(x)=(x,t_0)$ whose image
+lies in a common constant gap.  The adjunction
+counit, followed by pullback along $s$, gives
+\[
+ Rq_*\RHom(\cP,\cP)
+       \longrightarrow s^{-1}\RHom(\cP,\cP).
+\]
+Near the whole section, $\cP$ is a constant
+free lattice.  The target is therefore the
+constant matrix algebra $\End_O(\cP_{t_0})_U$
+in degree zero; compose with its ordinary
+matrix trace.
+After inverting $\varpi$, the construction
+is evaluation of the endomorphism local
+system at $t_0$ followed by trace.
+The assertion for direct-sum blocks follows
+from additivity of ordinary matrix trace.
+We have used local constancy near the section,
+not a general internal-Hom base-change formula
+on a vertical circle.
+\end{proof}
+
+The gap is a choice.  Already for the actual
+refined rank-one constant-norm circle, the
+two interval evaluations differ integrally.
+Its derived global endomorphisms have the model
+\begin{equation}\label{eq:refined-circle}
+ D=[\,O^2\xrightarrow{d}O^2\,],\qquad
+ d(a_0,a_1)=
+ \bigl(\varpi(a_1-a_0),b(a_0-a_1)\bigr)
+\end{equation}
+in degrees zero and one, by the vertex--arrow
+resolution of \cite[Section 3]{Relative}.
+The two gap traces are the projections $a_0$
+and $a_1$.
+Their difference represents a nonzero element
+annihilated by $\varpi$ in
+$\Hom_{D(O)}(D,O)$: null homotopies give
+precisely the multiples of $a_1-a_0$ by the
+ideal $(\varpi,b)=\varpi O$.
+Thus both traces have the same rationalization,
+but rational normalization does not identify
+them integrally.
+
+Let $\pi:S_U\to U$ be the smooth double
+spectral germ of the fold.  In the following
+statement $O_{S_U}$ is the \emph{constant
+coefficient sheaf}, not the holomorphic
+structure sheaf.
+
+\begin{proposition}\label{prop:sheet-trace}
+There is no derived sheaf morphism
+\[
+ \mathscr A\longrightarrow\pi_*O_{S_U}
+\]
+which, on a regular base chart with a fixed
+integral rank-one splitting of the fold model,
+sends diagonal block endomorphisms to their
+two individual rank-one traces.
+The obstruction already occurs on the
+degree-zero cohomology sheaves.
+\end{proposition}
+
+\begin{proof}
+Choose a regular base patch on which the
+integral Milnor filtration is the constant
+flag $L\supset\Z_2e_1\supset0$ between its
+two fronts.  There the actual periodic
+sheaf splits into the norm lines $e_1,e_2$.
+The matrix
+\[
+ \gamma=\operatorname{diag}(-1,1)
+\]
+is an automorphism of the actual refined
+sheaf on the whole fold neighborhood:
+it is congruent to the identity modulo two,
+so it preserves the original lattices and
+their coefficient refinement.
+This is the explicit automorphism used in
+\cite[Section 3]{Congruence}.
+It defines a section of $\cH^0(\mathscr A)$
+over $U$.
+
+Its image under a proposed morphism would
+be a section of $\pi_*O_{S_U}$, hence a
+locally constant $O$-valued function on
+the connected surface germ $S_U$.
+That function has one common value on
+the two sheets above the chosen regular
+patch.  The prescribed individual traces
+instead give $(-1,+1)$, a contradiction.
+Equivalently, the central stalk of the
+target is $O$ and its generization is
+the diagonal map $O\to O^2$.
+Since $2\ne0$ in $O$, it cannot produce
+the required pair.
+\end{proof}
+
+The proposition does not require a
+multiplicative trace, conjugation invariance,
+or a choice of the canonical self-extension.
+It is an obstruction to the specified
+sheetwise trace map itself.
+It is compatible with the scalar trace
+of Proposition~\ref{prop:gap-trace}:
+the sum of the two values of $\gamma$ is
+zero and extends across the fold.
+Neither statement excludes a different
+relative or integrated numerical pairing.
+
+\section{Global time-circle tests and a shifted pairing}
+
+These tests concern ordinary cohomology and derived
+self-endomorphisms of the actual ambient sheaf.
+They do not identify a functional on the microlocal
+ramification class, and do not replace numerical
+parity by vanishing of that entire mod-two class.
+
+\subsection{The lattice sheaf itself is integrally acyclic}
+
+\begin{proposition}\label{prop:acyclic}
+Let $\cP$ be an actual ordinary norm-lattice sheaf
+on $X\times S^1$, over a discrete valuation ring
+$O$ of residue characteristic two, retaining scalar
+$2$ time deck period.  This includes the original
+$\Z_2$ sheaf and its refined ramified lattice sheaf.
+For $q:X\times S^1\to X$ one has
+\[
+ Rq_*\cP=0.
+\]
+The same holds for $\cP\otimes_O\mathcal U$ when
+$\mathcal U$ is a finite free integral local system
+on $X\times S^1$, and after arbitrary base change
+on $X$.
+\end{proposition}
+
+\begin{proof}
+Fix a vertical circle and list its finitely many
+fronts in cyclic order.  At each front the stalk
+is the future-side lattice; the future generization
+is an isomorphism and the past generization is a
+lattice inclusion.  The cellular complex for circle
+cohomology has a copy of each front and interval
+stalk in degree zero and a copy of each incident
+interval stalk in degree one.  Cancel the terms
+corresponding to the future isomorphisms.  If
+$L_1,\ldots,L_N$ are the successive interval
+lattices, the remaining complex is
+\begin{equation}\label{eq:acyclic-complex}
+ [\,W\xrightarrow{\,1-B\,}W\,],\qquad
+ W=\bigoplus_{i=1}^N L_i,
+\end{equation}
+where $B$ cycles the backward lattice maps,
+including the period seam.
+
+Their cyclic product on every interval is exactly
+$2\id$.  Indeed it is the scalar-$2$ deck operator
+on the rational space, and the integral maps are
+inclusions in that space.  Thus $B^N=2\id_W$ and
+\[
+ (1-B)^{-1}=-(1+B+\cdots+B^{N-1}).
+\]
+This is an integral inverse, not merely a rational
+contraction.  It proves acyclicity on every fiber.
+Proper base change proves $Rq_*\cP=0$.
+
+With the local-system twist, the corresponding
+cyclic product is $2\id\otimes U_i$ on the $i$th
+summand, where $U_i$ is its backward circle
+transport and belongs to an integral general
+linear group.  Each $1-2U_i$ is invertible: its
+reduction modulo the maximal ideal is the identity.
+Consequently $1-B^N$ is invertible, and
+\[
+ (1-B)^{-1}
+   =(1+B+\cdots+B^{N-1})(1-B^N)^{-1}
+\]
+contracts the twisted complex.  Proper base change
+again proves the assertion, including its
+compatibility with base change on $X$.
+\end{proof}
+
+In particular, for a map from a closed oriented
+surface $\Sigma\to S\to X$, the ordinary pullback
+of $\cP$ to $\Sigma\times S^1$ has zero integral
+cohomology, not just torsion-free cohomology.
+Every iterated extension of $\cP$ is also killed
+by $Rq_*$, by its exactness as a derived functor;
+this includes the canonical first extension.
+The resulting action on the cohomology of $\cP$
+therefore cannot itself detect its microlocal
+Yoneda square.  The twist qualification in the
+proposition is important: it concerns finite free
+integral local systems, not arbitrary constructible
+microlocal kernels.  Nor does the proposition say
+that $Rq_*\RHom(\cP,\cP)$ is zero.
+
+\subsection{The normalization of degree-one circle integration}
+
+Return to $O=\Z_2[\varpi]$,
+$\varpi=1+\sqrt3$, and set
+$b=2/\varpi=c\varpi$ with $c\in O^\times$.
+For the actual refined constant rank-one circle,
+let $D$ be the free complex in
+\eqref{eq:refined-circle}.  Fix the rational
+orientation normalization
+\begin{equation}\label{eq:orientation-trace}
+ I:H^1(D\otimes_OK)\longrightarrow K,
+ \qquad
+ I([(d_1,d_2)])=\frac{d_1}{\varpi}+\frac{d_2}{b}.
+\end{equation}
+This is ordinary circle integration of the
+rational endomorphism local system.  One way to
+check the normalization is to perturb the two
+arrows to $\varpi+\eta d_1$ and $b+\eta d_2$.
+Their period becomes
+$2+\eta(bd_1+\varpi d_2)$; division by the
+original period $2$ gives \eqref{eq:orientation-trace}.
+Reversing orientation changes only the overall sign.
+
+\begin{proposition}\label{prop:degree-one-trace}
+The rational normalizations of integral derived
+maps $D\to O[-1]$ are precisely
+\[
+ \{\lambda I:\lambda\in\varpi O\}.
+\]
+In particular no such map induces $I$ itself.
+Thus even on a compact projective base with its
+actual constant-norm rank-one sheaf there is no
+integral morphism
+\[
+ Rq_*\RHom(\cP,\cP)\longrightarrow O_X[-1]
+\]
+which rationalizes to unit-normalized ordinary
+circle integration followed by matrix trace.
+\end{proposition}
+
+\begin{proof}
+Since $D$ is a two-term free complex, a derived
+map to $O[-1]$ is a row $(\ell_1,\ell_2)$ on
+$D^1=O^2$ annihilating its differential.  Thus
+\[
+ \varpi\ell_1=b\ell_2,\qquad
+ \ell_1=c\ell_2.
+\]
+Its value is
+\[
+ \ell_2(cd_1+d_2)=b\ell_2\,I(d_1,d_2).
+\]
+All $\ell_2\in O$ occur, so the ideal of
+normalizations is $bO=\varpi O$.
+There are no additional maps hidden by the
+chosen free model.  A sheaf morphism on the
+base with the asserted normalization would
+restrict at any stalk to the excluded map.
+\end{proof}
+
+More generally, for a rank-one cyclic lattice
+diagram with nonzero arrow factors $a_1,\ldots,a_N$,
+the rational normalization is
+$\sum_i d_i/a_i$.  An integral row annihilates
+the vertex differential exactly when
+$\ell_i a_i$ is independent of $i$.  Thus the
+possible normalizations form the ideal
+$\bigcap_i a_iO$.  For the original unrefined
+one-front $\Z_2$ circle this ideal is $2\Z_2$.
+
+This degree-one obstruction is distinct from the
+degree-zero gap traces constructed earlier.
+It concerns self-endomorphisms with their usual
+rational orientation normalization; it does not
+address Hom complexes to a Reeb translate.
+
+\subsection{An actual compact example with global Ext torsion}
+
+\begin{proposition}\label{prop:global-torsion}
+Let $X=E\times\mathbf P^1$, with $E$ an elliptic
+curve, and let $\cP$ be the refined actual sheaf
+of the trivial rank-one representation with
+constant harmonic norm.  Then
+\[
+ \Ext^2_{O_{X\times S^1}}(\cP,\cP)
+                  \simeq O^4\oplus k^2,
+ \qquad k=O/(\varpi).
+\]
+Here the spectral surface is the zero section,
+$R=0$, and the canonical ambient self-extension
+has square zero.
+\end{proposition}
+
+\begin{proof}
+The sheaf is an external product with the
+constant spatial sheaf.  The same finite
+vertex--arrow calculation, now with constant
+coefficient sheaves on $X$, gives
+\[
+ Rq_*\RHom(\cP,\cP)=D_X.
+\]
+The differential of $D$ has rank one and its
+only nonzero Smith invariant is $\varpi$.
+Consequently, as an $O$-complex,
+\[
+ D\simeq O\oplus O[-1]\oplus k[-1].
+\]
+This is not an assertion of multiplicative
+formality.  Taking derived global sections gives
+\[
+ \Ext^2(\cP,\cP)
+   \simeq H^2(X;O)\oplus H^1(X;O)\oplus H^1(X;k).
+\]
+The three groups have respectively ranks two,
+two, and two over their indicated coefficients,
+proving the formula.  The canonical extension
+is itself pulled back from the time circle,
+where $\Ext^2$ is zero by the two-term complex;
+its square therefore remains zero on the product.
+\end{proof}
+
+The same product calculation on a closed
+oriented surface of genus $g$ gives
+$O^{2g+1}\oplus k^{2g}$ in degree two.
+Thus ordinary free lattice stalks and compact
+projective spatial geometry do not imply
+torsion-free global ambient $\Ext^2$.
+The example is not a counterexample to parity:
+its ramification class vanishes.  It rules out
+that particular source of a torsion-free target
+for the actual square.
+
+\subsection{Small Reeb translations in the circle model}
+
+Here there is an integral shifted pairing, despite
+Proposition~\ref{prop:degree-one-trace}.  We give
+the calculation to distinguish these two questions.
+Work only with the actual refined rank-one
+constant-norm circle, whose fronts are at $0$
+and $1/2$ and whose backward factors are
+$a_1=\varpi$ and $a_2=b$.
+On the time cover fix the translation convention
+\[
+ (T_sP)(t)=P(t-s),\qquad 0<\delta<1/2.
+\]
+Thus a positive translation moves each front to
+larger time.  The scalar-$2$ deck identification
+is retained.  In this subsection Hom denotes
+derived global Hom on the circle.
+
+\begin{proposition}\label{prop:reeb-circle}
+Put
+\[
+ A=\begin{pmatrix}-\varpi&\varpi\\ b&-b\end{pmatrix},
+ \qquad C=[\,O^2\xrightarrow{A}O^2\,],
+ \qquad E_-=[\,O^2\xrightarrow{A^t}O^2\,].
+\]
+All these complexes have degrees zero and one.
+Then
+\[
+ \begin{split}
+ R\Hom(P,P)&\simeq R\Hom(P,T_\delta P)\simeq C,\\
+ R\Hom(P,T_{-\delta}P)&\simeq E_-.
+ \end{split}
+\]
+There is an explicit perfect pairing
+\[
+ C\otimes_O E_-\longrightarrow O[-1],
+ \qquad E_-\simeq C^\vee[-1].
+\]
+Pairing with the identity of $P$ gives the
+unit-normalized integral negative-translate trace
+\[
+ E_-\longrightarrow O[-1],\qquad
+ (z_1,z_2)\longmapsto z_1+z_2
+ \quad\text{in degree one}.
+\]
+Under the fixed rational-background identification,
+$H^0(E_-)$ consists of comparison scalars in
+$\varpi O$, not all of $O$.
+\end{proposition}
+
+\begin{proof}
+Use the common stratification by the four fronts
+of $P$ and its translate, and cancel the future
+isomorphisms in the vertex--arrow Hom resolution.
+For a $P$ front of factor $a_i$, the corresponding
+positive-translated front occurs immediately
+afterward.  If $u_{i-1},u_i$ are the Hom coordinates
+on the common plateaus and $y_i$ is the coordinate
+between those two fronts, the two differentials are
+\[
+ y_i-a_i u_{i-1},\qquad a_i u_i-y_i.
+\]
+Cancel $y_i$ using its unit coefficient.  The
+remaining differential is $a_i(u_i-u_{i-1})$.
+For the two cyclic fronts this is exactly $A$.
+The continuation inclusion $P\to T_\delta P$
+induces the indicated comparison with self-Hom.
+
+For the negative translate its front occurs first.
+The corresponding two differentials are now
+\[
+ a_i y_i-u_{i-1},\qquad u_i-a_i y_i.
+\]
+Eliminate $u_i$ between the $i$th $P$ front and
+the next translated front.  The residual
+differentials are
+$a_{i+1}y_{i+1}-a_i y_i$.
+For $a_1=\varpi,a_2=b$ they give $A^t$.
+These cancellations use only unit coefficients
+and are valid integrally, including the period seam.
+
+Write $C^0=(u_0,u_1)$, $C^1=(d_1,d_2)$,
+$E_-^0=(y_0,y_1)$, and $E_-^1=(z_1,z_2)$.
+Define the pairing in its two nonzero bidegrees by
+\[
+ \begin{split}
+ B_{0,1}(u,z)&=u_1z_1+u_0z_2,\\
+ B_{1,0}(d,y)&=d_1y_0+d_2y_1.
+ \end{split}
+\]
+The chain-map condition is
+$B_{1,0}(Au,y)+B_{0,1}(u,A^ty)=0$;
+substitution verifies it exactly, with no
+characteristic-two simplification.  The two
+pairing matrices are the identity and the swap
+matrix.  They are unimodular, proving the
+perfect derived pairing with the stated shift.
+The identity in $C^0$ is $(1,1)$, giving the
+displayed trace on $E_-^1$.
+
+On a negative-translated front window the ratio
+of the target's past lattice generator to the
+source's future generator is $1$.  Rational
+circle integration is therefore the sum of
+the residual degree-one coordinates, namely
+$z_1+z_2$.  This verifies its unit normalization.
+Finally, an element of $H^0(E_-)$ satisfies
+\[
+ \varpi y_0=by_1=\lambda.
+\]
+Here $\lambda$ is its rational comparison scalar.
+Its possible values are
+$\varpi O\cap bO=\varpi O$.
+\end{proof}
+
+This is a circle calculation, not a claimed
+global identification of relative Calabi--Yau
+structures.  It agrees with the shifted form of
+Sabloff--Serre duality in \cite[Theorem~3.16]{CY}.
+It also explains why that duality does not
+contradict Proposition~\ref{prop:degree-one-trace}:
+converting the shifted trace to a self-Hom trace
+by a degree-zero comparison $P\to T_{-\delta}P$
+multiplies its rational normalization by
+$\lambda\in\varpi O$.
+Thus the shifted pairing exists with unit
+normalization, while this conversion cannot
+retain that normalization.  No vanishing of
+the canonical square or of its numerical
+ramification pairings follows from this model.
+
+\subsection{The canonical extension acts nontrivially on the translate}
+
+The shifted pairing does not come with annihilation
+by the canonical first extension.  This already
+fails on cohomology in the same circle model.
+
+\begin{proposition}\label{prop:reeb-action}
+Let $\epsilon\in H^1(C)$ be the canonical
+ramified-descent self-extension of $P$.
+Precomposition by $\epsilon$ induces a nonzero map
+\[
+ H^0(E_-)\longrightarrow H^1(E_-).
+\]
+Its image is exactly the torsion subgroup
+$H^1(E_-)_{\mathrm{tors}}\simeq k$.
+In particular, this action has no derived
+nullhomotopy, even for the actual constant-norm
+circle.
+\end{proposition}
+
+\begin{proof}
+The canonical first extension has arrow factors
+$\varpi-\eta$ and $b+c\eta$ modulo $\eta^2$;
+see \cite[Section~3]{Relative}.  Thus it is
+represented in $C^1$ by
+\[
+ e=(-1,c).
+\]
+Indeed the image of the differential of $C$ is
+$\varpi O(-1,c)$, so this class is nonzero and
+annihilated by $\varpi$.
+
+Use the negative four-front calculation in the
+proof of Proposition~\ref{prop:reeb-circle}.
+At the $i$th $P$ front, pushing an extension
+along a morphism $f:P\to T_{-\delta}P$ multiplies
+its arrow variation by the target-vertex value
+$f_{\mathrm{past}}=y_i$.  At the translated
+front the source $P$ has an identity arrow and
+zero variation.  After the same unit cancellations,
+precomposition by $e$ is represented by
+\[
+ E_-^0\longrightarrow E_-^1,\qquad
+ (y_0,y_1)\longmapsto(-y_0,cy_1).
+\]
+This is also the usual explicit Yoneda pushout
+formula: an extension arrow with off-diagonal
+entry $d$ has pushed-out entry $f_{\mathrm{past}}d$.
+
+The kernel of $A^t$ is generated by $(c,1)$,
+whose rational comparison scalar is $b$.
+Its image under the displayed map is
+\[
+ (-c,c)=c(-1,1).
+\]
+But
+\[
+ \operatorname{im}(A^t)=\varpi O(-1,1),
+ \qquad
+ H^1(E_-)_{\mathrm{tors}}
+     =O(-1,1)/\varpi O(-1,1).
+\]
+Since $c$ is a unit, this is a nonzero torsion
+generator.  The corresponding left action,
+using the translated extension, gives its
+negative and is likewise nonzero.
+\end{proof}
+
+There is a useful chain-level refinement.  Set
+\[
+ u=-y_0+cy_1,\quad v=y_1,\qquad
+ w=z_1,\quad q=z_1+z_2.
+\]
+Then the differential and the right extension
+action become respectively
+\[
+ d(u,v)=(\varpi u,0),\qquad
+ e(u,v)=(u-cv,u)
+ \quad\text{in the coordinates }(w,q).
+\]
+Thus $E_-$ is the direct sum of
+$[O_u\xrightarrow{\varpi}O_w]$, $O_v$,
+and $O_q[-1]$.  On the displayed torsion
+summand $k[-1]$, the action has nonzero
+$\Ext^1_O(k,k)$ and $\Ext^1_O(k,O)$ components.
+Although it cannot raise $H^1(E_-)$ to a
+nonexistent $H^2(E_-)$, that degree observation
+is not a coherent annihilation of the torsion
+complex.
+
+The tempting argument from
+$H^0(E_-)\subset\varpi O$ and
+$\varpi\epsilon=0$ is therefore invalid:
+the comparison morphism with rational scalar
+$\varpi$ is not $\varpi$ times an integral
+comparison with scalar one.
+This proposition only rules out annihilation
+of the whole negative-Reeb Hom complex.
+It does not decide whether the extension
+annihilates the particular boundary classes
+arising from integral cycle classes in a
+global Sato--Sabloff sequence.
+
+\section{Limits of the trace calculation}
+
+Relative Calabi--Yau and Sabloff--Serre duality
+use a different construction.  In particular
+the duality in \cite[Theorem 3.16]{CY} involves
+the Hom complex to a Reeb translate and a
+dualizing twist; the functorial formulation
+uses the wrap-once functor.
+It is neither the integral sheaf trace
+\eqref{eq:trace} nor the self-endomorphism
+circle-integration map excluded by
+Proposition~\ref{prop:degree-one-trace}.
+Our calculations do not contradict those theorems.
+An application to ramification parity would
+still need to identify a numerical functional
+on the actual microlocal square and prove
+its vanishing.  Bare perfect linking duality
+does not do this, as \cite{Linking} shows.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Extension}
+\emph{Ramified descent gives a microlocally nontrivial
+self-extension}, companion note
+\path{ramified_descent_self_extension.tex}.
+\bibitem{Linking}
+\emph{Linking duality does not annihilate the
+microlocal square}, companion note
+\path{microlocal_linking_duality_no_go.tex}.
+\bibitem{Congruence}
+\emph{Congruence corrections to local polynomial
+lattice lifts}, companion note
+\path{congruence_overlap_lifts.tex}.
+\bibitem{Relative}
+\emph{Relative rational deformations of periodic
+lattice sheaves}, companion note
+\path{relative_rational_deformation_obstruction.tex}.
+\bibitem{CY}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization},
+\href{https://arxiv.org/html/2408.04085v1}{arXiv:2408.04085},
+Theorem 3.16 and Section 4.3.
+\end{thebibliography}
+\end{document}

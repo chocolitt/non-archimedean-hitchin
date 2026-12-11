@@ -1,0 +1,335 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbf C}\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}\newcommand{\Z}{\mathbf Z}
+\DeclareMathOperator{\End}{End}
+\title{Tensor rank and absolute periods of elliptic spectral directions}
+\date{}
+\begin{document}\maketitle
+
+Let $X$ be smooth connected complex projective. Fix a centered spectrum
+$b$ with $m\ge2$ distinct sheets on a smooth projective ordering
+$f:Y\to X$, a proper generically finite dominant morphism. Suppose its
+sheets on $Y$ are $a^*\mu_i$, where $a:Y\to A$ is surjective and $A$
+is the minimal abelian quotient supporting their differences. Centering
+means $\sum_i n_i\mu_i=0$ for the positive sheet multiplicities $n_i$.
+Assume $A$ is isogenous to $E^q$ for an elliptic curve $E$, and a graph
+on the $m$ sheets has the following properties. Every edge difference
+is a multiple of the pullback of an elliptic quotient differential,
+and for each nontrivial cut the crossing differences span
+$H^0(A,\Omega^1)$. These are conclusions of \cite[Theorem~1]{Cut}
+for an actual irreducible system with connected adjoint-simple projective
+monodromy in either theory. We work with the spectrum of that factor.
+A scalar translation of a general-linear spectrum can contribute its own
+periods and must be centered before applying the bound.
+
+Fix an isogeny $A\to E^q$, an invariant differential $dz$ on $E$,
+and its period lattice $\Lambda\subset\C$. These give a frame of
+invariant differentials on $A$. Put $k=\End^0(E)\subset\C$ by its action
+on $dz$. The normal of every elliptic quotient has a representative
+$v_e\in k^q\setminus\{0\}$ in this frame, since the quotient is isogenous
+to $E$ and the isogeny $A\to E^q$ has an inverse up to isogeny. Write
+the oriented edge difference as $c_ev_e$, $c_e\in\C^\times$, and put
+$t=\dim_k\langle c_e\rangle_k$. This dimension is independent of
+rescaling each representative by $k^\times$.
+
+\begin{theorem}\label{main}
+One has $t\le m-q$. For any smooth projective curve $C\to X$, let $L_C(b)$
+be the rational span in $\C$ of the complex absolute periods of the
+tautological differentials on all normalized reduced components of the
+curve spectrum. Then
+\[
+                   \dim_{\Q} L_C(b)\le 2t\le 2(m-q).
+\]
+If $q\ge2$ and $2q>m$, then $t=1$. In this case any curve with a
+nonzero restricted sheet has $\dim_{\Q}L_C(b)=2$.
+\end{theorem}
+
+\begin{proof}
+Choose a $k$-basis $s_1,\ldots,s_t$ of the edge scalars and express
+$c_e=\sum_\ell (w_e)_\ell s_\ell$, where $w_e\in k^t$. Put
+$T_e=v_e\otimes w_e\in k^q\otimes_k k^t$. The cut property makes the
+graph connected. Around each oriented graph cycle the signed sum of its
+edge differences is zero. Comparing the coefficients of the independent
+$s_\ell$ in each coordinate gives a zero signed sum of its $T_e$.
+Thus these tensors are differences of vertex potentials, and their span
+has dimension at most $m-1$.
+
+Split the multiset of nonzero $T_e$ into its connected vector-matroid
+blocks $B$. Their spans form a direct sum. Project all vertex potentials
+onto the span of one block. The projected potentials are nonconstant,
+since some edge in that block has nonzero difference. They are constant
+on every edge outside the block. A nonempty proper level set of the
+projected potentials therefore gives a cut with all its crossing edges
+in $B$. Consequently $\{v_e:e\in B\}$ spans $k^q$. Write
+$t_B=\dim_k\langle w_e:e\in B\rangle$. The two-factor splitting theorem
+of Lovitz and Petrov \cite[Theorem~6]{LP} gives
+$\dim_k\langle T_e:e\in B\rangle\ge q+t_B-1$. For a singleton block
+this is the identity $1=1+1-1$. With $s$ blocks, addition gives the
+stronger inequality
+\[
+             m-1\ \ge\ s(q-1)+\sum_B t_B\ \ge\ s(q-1)+t.
+\]
+
+All coordinate entries of all the $\mu_i$ lie in $\sum_\ell s_\ell k$.
+Indeed this holds first for differences by connectedness, then for the
+sheets by their weighted centering. A single positive integer clears
+denominators for the finitely many coefficients in $k=\End(E)\otimes\Q$.
+Endomorphisms preserve $\Lambda$. The absolute periods of all the
+$a^*\mu_i$ on $Y$ therefore lie in $N^{-1}\sum_\ell s_\ell\Lambda$ for
+one $N\ge1$. Its rational span has dimension at most $2t$, including
+when $E$ has complex multiplication.
+
+For the passage to a curve, let $\Sigma$ be any normalized reduced
+spectral component above $C$, with tautological form $\eta$. There
+exists a smooth projective curve $D$ mapping to $Y\times_X\Sigma$
+and finite surjectively to $\Sigma$. Take the closure of a closed point
+of the nonempty fibre over the generic point of $\Sigma$ and normalize.
+All the roots split on $D$ by pullback from $Y$, and the tautological
+form there is one of the $a^*\mu_i$ pulled back to $D$. Indeed in the
+one-dimensional cotangent space at the generic point it is a root of
+the split characteristic polynomial, and the equality extends along
+the smooth curve. This also covers repeated roots and coincidence upon
+restriction. Represent loops on $\Sigma$ away from the finitely many
+branch values of $D\to\Sigma$. For degree $d$ their $d!$-th powers lift
+to closed loops on $D$, from any starting lift. Their integrals thus
+belong to $(d!N)^{-1}\sum_\ell s_\ell\Lambda$. Taking a common multiple
+over the finitely many $\Sigma$ gives the asserted period bound.
+
+For $2q>m$, all pair directions, including missing edges, are $k$-lines.
+Here is the argument of \cite[corollary on finitely many configurations]{Cut}.
+If a pair $i,j$ is missing and its $c$ common neighbours lie with both
+endpoints in an affine plane, each endpoint needs at least
+$q-\min(c,2)$ exclusive neighbours by its singleton cut. Hence
+$m\ge 2+c+2(q-\min(c,2))\ge 2q$. Otherwise choose two common
+neighbours so that the four vertices are affinely independent. The
+two planes of edge directions to these neighbours intersect in precisely
+the line of $\mu_i-\mu_j$, a $k$-line. Fix a noncollinear triangle,
+translate one vertex to zero and rescale a side to a $k$-vector. The
+other two side directions determine its third vertex by an intersection
+of two nonparallel affine $k$-lines. Every further vertex is determined
+in the same way from two of its directions to the triangle. The entire
+configuration is therefore a scalar multiple of a $k$-configuration
+up to translation. This proves $t=1$. A nonzero holomorphic differential
+on a compact curve has periods spanning $\C$ over $\R$, since otherwise
+a rotation would have exact, hence zero, harmonic real part. This gives
+the asserted equality of rational dimensions.
+\end{proof}
+
+\begin{corollary}\label{lattice}
+When $q=m-1$, the ordered differences $\mu_i-\mu_m$ for $i<m$ have a
+full joint real-period lattice on $Y$ at a dense set of unit phases.
+At each such phase all real absolute periods on any fixed finite list of
+normalized curve spectra are integral multiples of a common positive
+real number.
+\end{corollary}
+\begin{proof}
+Here $t=1$ also for $m=2$, by the first bound. Write $s_1=c$.
+Choose $z\in S^1$ such that $\operatorname{Re}(zc u)=0$ for some
+primitive $u\in\Lambda$. These phases are dense since primitive lattice
+directions are dense in the circle modulo sign. Completing $u$ to a
+lattice basis shows $\operatorname{Re}(zc\Lambda)=h\Z$ with $h>0$.
+The uniform denominator in the proof on $Y$ and the curve denominators
+give the common mesh. The $q$ holomorphic differences are independent
+on $A$ and on $Y$ since $a$ is surjective. Their rotated real parts
+are independent in $H^1(Y,\R)$ by harmonicity and the injectivity of
+the real-part map on holomorphic one-forms. Their joint period group
+has real span $\R^q$ and lies in $(h/N)\Z^q$, giving full rank.
+Integration from any base point therefore defines a map to the joint
+real torus. For paths with specified endpoints the integrals are defined
+modulo its period lattice. An open path with varying endpoints has
+continuously varying integral. The mesh assertion concerns absolute
+periods, including arbitrary closed loops on the normalized curve with
+starting lifts permuted in the ordering.
+\end{proof}
+
+\section*{Families and comparison on an open set of directions}
+Fix a smooth projective detecting curve $C\to X$ on which restriction
+of the Hitchin coefficients is injective. On the smooth spectral strata
+with simultaneous normalizations, mark integral homology locally. The
+vector of all real absolute periods is locally immersive by
+\cite[proof of Theorem~1]{Period}. Concretely its derivative is the real
+period class of a holomorphic one-form on each normalized component.
+Zero class forces the form to vanish, so all ordinary distinct sheets
+and their coefficients have zero first variation on the stratum.
+
+\begin{corollary}\label{family}
+Let $W$ be an irreducible complex analytic subset of the centered
+Hitchin coefficient space. Suppose every point of a nonempty relatively
+open subset admits the graph and Albanese data above with $t\le h$.
+Then $\dim_\C W\le h$. In particular one may take $h$ to be a uniform
+bound for $m-q$, or $h=1$ if $2q>m$ and $q\ge2$ everywhere on that
+open subset. If $W$ is the complex Hitchin image of a geometric Betti
+component $V$, then $\dim_\C V\le2h$. The ordering maps and elliptic
+curves may vary arbitrarily.
+\end{corollary}
+\begin{proof}
+Take a smooth patch of full dimension on a normalization stratum
+meeting the given open set. By Theorem~\ref{main} its real-period
+vectors lie in the countable union of rational planes of dimension
+at most $2h$ in the finite real marking space: the rank over $\Q$ of
+their coordinates is at most $2h$. In an immersive period chart a
+larger-dimensional real ball cannot lie in this union by Baire. Thus
+$2\dim_\C W\le 2h$. Apply the component dimension identity
+$2\dim_\C W=\dim_\C V$ in \cite[Lemma~2]{Period} for the last claim.
+\end{proof}
+
+Here is a fixed-prime application. Take a positive-dimensional geometric
+Betti component $V$, a finite extension of $\Q_p$, and the corresponding
+full Berkovich and complex images $J,B$ of the component. A direction
+is an orbit for weighted $\C^\times$-dilation $D_z$. Let $U$ be the
+inverse image of a definable open set of directions, excluding the vertex.
+Use the definable dense subset $J^\circ$ of the fixed-prime image
+arising from the torus chart of the finite determining functions.
+Its points admit witnesses over the scheme generic point of $V$, as
+shown in \cite[corollary on a local angular criterion]{Cut}.
+
+\begin{corollary}\label{local}
+Suppose each point of $J^\circ\cap U$ satisfies the hypotheses of
+Theorem~\ref{main} with $t\le h$. If $d=\dim_\C V\ge 2h$, then
+$J\cap U=B\cap U$. If $d>2h$, both intersections are empty.
+If $h=1$ and either intersection is nonempty, $J=B$ and this image
+is a single complex scaling line, including its vertex.
+\end{corollary}
+\begin{proof}
+The $\C^\times$-saturation of $J^\circ\cap U$ is definable and has
+real dimension at most $2h$. In fact complex dilation multiplies the
+entire space of complex absolute periods by $z$, so its rational
+dimension stays bounded by $2h$. Apply the same Baire argument on a
+smooth real piece of maximum dimension in a normalization stratum.
+Relative closure preserves definable dimension. Since $J^\circ$ is
+dense in $J$, the relative closure in $U$ of the positive saturation
+of $J\cap U$ also has real dimension at most $2h$.
+
+If $J\cap U$ is nonempty its local real dimension is $d$ by
+\cite[Theorem~1]{Local}. This excludes $d>2h$. For $d=2h$ the
+relative positive-saturation lemma of \cite{Phase}, applied with the
+closed cone complementary to $U$, makes $J\cap U$ positively conical.
+Every such point is its own rescaled limit at infinity. Conversely,
+if a nonzero limit at infinity belongs to $U$, the approximating
+points eventually belong to $U$ after and before rescaling. Relative
+closedness and conicality now give the equality with $B\cap U$ by
+componentwise comparison at infinity \cite{Zoom}. That comparison
+also gives $B\cap U=\varnothing$ when $J\cap U=\varnothing$.
+
+For $h=1$ the definable $\C^\times$-saturation in $U$ has finitely
+many directions, as every nonzero orbit has real dimension two.
+Density gives the same assertion for $J\cap U$. Its directions are
+isolated in the projectivization of $J\setminus\{0\}$, which is
+connected by the connected-superlevel theorem \cite{Escape}.
+Thus the entire nonzero $J$ has one direction if it meets $U$. It lies
+on the corresponding complex line. Its recession is the whole line
+by unboundedness, componentwise comparison and complex scaling of $B$.
+The compactly supported degree comparison \cite{Degree} gives $B=J$.
+\end{proof}
+
+\begin{corollary}\label{failureall}
+Let $V$ have positive complex dimension $d$ and geometrically generic
+connected adjoint-simple projective monodromy acting irreducibly. If
+$J$ contains a point outside the full complex image in rank $r$, it
+contains such a point, with a witness over the scheme generic point,
+at which either the ordered map to the minimal spectral Albanese
+quotient has proper image, or its dimension $q$ and number $m$ of
+distinct sheets satisfy
+\[
+               2\le q,\qquad 2q\le m,\qquad q<m-d/2 .
+\]
+Consequently $d\ge2(r-2)$ forces the proper-image alternative
+somewhere in the discrepancy.
+\end{corollary}
+\begin{proof}
+Take $U$ complementary to the full complex image. As in the proof
+of Corollary~\ref{local}, the period-chart dimension bound, relative
+positive saturation and zoom force some $b\in J^\circ\cap U$ to have
+$\dim_\Q L_C(b)>d$. If the ordered map is onto, Theorem~\ref{main}
+gives $2(m-q)>d$. Moreover $2q>m$ and $q\ge2$ would give period
+rank at most two, whereas $d$ is a positive even integer. Rank-one
+comparison \cite{One} excludes $q\le1$ since the datum is outside the
+full complex image.
+\end{proof}
+
+\begin{corollary}\label{failure3}
+Let $X$ be a surface and $r=3$. If the building image of a geometric
+Betti component $V$ of complex dimension $d>0$ meets the complement of
+the entire complex image, there is a building spectrum $b$ in that
+complement whose minimal joint spectral Albanese quotient on its smooth
+ordering resolution $Y$ is isogenous to $P^2$, with
+\[
+                  \dim P\ge d/2+1,\qquad
+                  h^{1,0}(Y)\ge d+2 .
+\]
+One may take a witness over the scheme generic point of $V$. In
+particular the ordered map from $Y$ has proper surface image in $P^2$
+up to isogeny. The bound concerns this analytic witness.
+\end{corollary}
+\begin{proof}
+Let $U$ be the complement of the entire complex Hitchin image, a
+definable open invariant under all nonzero complex dilations.
+There is a point of $J^\circ\cap U$ with
+$\dim_\Q L_C(b)>d$ for the fixed detecting curve $C$. Indeed if all
+had complex absolute period rank at most $d$, their
+$\C^\times$-saturation would have real dimension at most $d$, by
+the immersive-period-chart and Baire argument in the preceding
+proof. The relative positive-saturation lemma would make $J\cap U$
+positively conical, placing each of its points in the complex image
+of $V$ by comparison at infinity. This contradicts $J\cap U\ne
+\varnothing$. The generic-witness property holds on $J^\circ$.
+
+Every spectrum in $U$ that occurs at this prime has generic
+cotangent span at least two by rank-one comparison \cite{One}. In
+rank three and trace zero it therefore has three distinct affinely
+independent sheets at the generic point. The three-difference
+theorem \cite[Theorem 1]{Three} applies: its alternative giving
+pointwise comparison is impossible in $U$. Thus up to an isogeny
+$P^2\to A_0$ the three root differences are
+$-\omega(y),\omega(x),\omega(y-x)$ for one invariant differential
+$\omega$ on $P$. The rational span of their periods lies in the
+rational span of the periods of $\omega$, also after passage through
+the isogeny in either direction. Since the sheets are trace-free,
+each sheet is a rational combination of those differences. The
+curve-lifting argument of Theorem~\ref{main} then gives
+$\dim_\Q L_C(b)\le2\dim P$. Now $d=2\dim_\C B$ is even and
+$2\dim P>d$. Finally $Y\to A_0$ has surface image by generic
+cotangent independence, and $A_0$ is its Albanese quotient.
+\end{proof}
+
+In particular, suppose every smooth splitting resolution of a
+rank-three datum of generic cotangent span two on $X$ has irregularity
+at most three. Then every positive-dimensional Betti component
+contributes only complex-realizable building spectra at every mixed
+prime. At a prime where all isolated characters are bounded, the two
+full rank-three images on $X$ coincide: the isolated points contribute
+zero and the unmarked degree implication \cite{Degree} gives the
+reverse inclusion. The dimension bound by itself leaves the isolated
+components open.
+
+\begin{thebibliography}{9}
+\bibitem{Cut}\href{elliptic_quotient_directions_for_simple_spectral_systems.tex}
+{Elliptic quotient directions for simple spectral systems}.
+\bibitem{LP}B. Lovitz and F. Petrov,
+\href{https://doi.org/10.1017/fms.2023.20}{A generalization of Kruskal's
+theorem on tensor decomposition}, Forum Math. Sigma \textbf{11} (2023), e27.
+\bibitem{Period}\href{period_rank_and_the_dimension_of_arithmetic_hitchin_rays.tex}
+{The dimension of the positive rays of a fixed-prime Hitchin image}.
+\bibitem{Local}\href{local_dimension_and_exact_fixed_scale_period_rank_criterion.tex}
+{Local dimension and an exact fixed-scale period-rank criterion}.
+\bibitem{Phase}\href{phase_rotations_and_fixed_prime_hitchin_images.tex}
+{A rotation criterion for equality of the full Hitchin images}.
+\bibitem{Zoom}\href{asymptotic_complex_and_building_hitchin_images.tex}
+{Asymptotic comparison of complex and building Hitchin images}.
+\bibitem{Escape}\href{escape_of_spectral_superlevels_and_two_dimensional_betti_components.tex}
+{Escape and connectedness of arithmetic spectral superlevels}.
+\bibitem{Degree}\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}
+{A compactly supported degree argument for fixed-scale Hitchin images}.
+\bibitem{One}\href{rank_one_locus_fixed_scale_hitchin_images.tex}
+{Fixed-scale comparison on the rank-one locus}.
+\bibitem{Three}\href{three_spectral_differences_and_repeated_albanese_factors.tex}
+{Three spectral differences and repeated Albanese factors}.
+\end{thebibliography}
+\end{document}

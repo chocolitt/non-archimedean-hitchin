@@ -1,0 +1,386 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{Residual period deformations detect the full ramification sign class}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For the original $\Q_2$ lattice sheaf with full smooth connected
+spectral surface, the vanishing of the full mod-two ramification
+class is equivalent to a nonzero first-order period derivative
+of its ordinary residual sheaf.  This includes residual Ext
+classes supplied by torsion in integral degree two.  The proof
+uses an explicit global push--pull comparison through the
+half-period band; it does not restrict a global Hom equivalence
+to noncompact open subsets and does not require a strictification
+of the Hochschild central period class.
+We do not prove that the residual derivative is always nonzero.
+
+\section{The actual quotient and band maps}
+
+Use the hypotheses and clean microlocal inputs of \cite{Period}.
+Thus $A=\Z_2$, $k=\F_2$, $N=X_{\mathbb R}\times S^1$, and
+$P_0$ is the original ordinary lattice sheaf, with finite free
+$A$-stalks and scalar-two full-period continuation.  Its full
+spectral cycle is a smooth connected reduced surface
+$S\hookrightarrow T^*X$, finite over $X$; its single-phase
+Legendrian is $\Lambda_0\simeq S$.  Put
+\[
+ \alpha=c_1(\omega_{S/X})\bmod2\in H^2(S,k),\qquad
+ B=\RHom_{A_N}(P_0,P_0),
+\]
+\[
+ m=\mu_A P_0,\qquad M=R\Gamma(S,\RHom_{\mu\mathrm{sh}_A}(m,m)).
+\]
+The integral microlocal object is locally $k$ in the sign
+category of class $\alpha$.  In particular
+\begin{equation}\label{eq:edge}
+ 0\longrightarrow H^1(S,k)\longrightarrow H^1(M)
+ \xrightarrow{q}k\xrightarrow{1\mapsto\alpha}H^2(S,k),
+ \qquad H^0(M)=k.
+\end{equation}
+
+Write $T_uF(x,t)=F(x,t-u)$, and let
+\[
+ P_1=T_{1/2}P_0,\qquad a:P_0\longrightarrow P_1,
+ \qquad b:P_1\longrightarrow P_0
+\]
+be positive half-period continuation, using the time-deck
+identification at the endpoint.  Then
+\[
+ ba=2\id_{P_0},\qquad ab=2\id_{P_1}.
+\]
+Both maps are injective lattice maps.  Define ordinary
+$k$-sheaves and quotient maps
+\begin{equation}\label{eq:quotients}
+ Q=P_0/2P_0,\qquad K=P_0/bP_1,\qquad
+ p:P_0\to Q,\quad f:Q\to K,\quad q_0=fp:P_0\to K.
+\end{equation}
+The map $f$ exists because $2P_0=baP_0\subset bP_1$.
+The notation $K$ denotes a sheaf, not a coefficient field.
+
+\begin{proposition}\label{prop:comparison}
+There is a canonical comparison of $A$-complexes
+\begin{equation}\label{eq:Phi}
+ \Phi:\RHom_k(Q,Q)\xrightarrow{\sim}M.
+\end{equation}
+For $x:Q\to Q[n]$, it is characterized as follows.  There
+is a unique derived class $x_K:K\to K[n]$ satisfying
+\begin{equation}\label{eq:explicit}
+ x_Kq_0=f[n]xp.
+\end{equation}
+Then $\Phi(x)$ is the actual microlocal restriction of $x_K$
+to $\Lambda_0$, identified with an endomorphism of $m$ by
+$\mu_Aq_0:m\xrightarrow{\sim}\mu_AK$.
+The comparison agrees with the normalized full-period cone
+comparison.  No equivalence of endomorphism algebras is asserted
+for \eqref{eq:Phi}.
+\end{proposition}
+
+\begin{proof}
+The full smooth embedded spectrum has no positive time chords
+of length strictly between zero and one.  Positive continuation
+therefore makes both maps
+\begin{gather*}
+ \RHom_A(P_0,P_0)\xrightarrow{a\circ-}\RHom_A(P_0,P_1),\\
+ \RHom_A(P_1,P_1)\xrightarrow{b\circ-}\RHom_A(P_1,P_0)
+\end{gather*}
+equivalences, with their actual lattice normalizations.
+All Hom complexes here are global on the compact space $N$.
+The second equivalence gives $\RHom_A(P_1,K)=0$, and hence
+\[
+ q_0^*:\RHom_A(K,K)\xrightarrow{\sim}\RHom_A(P_0,K).
+\]
+The cone square
+\[
+ \begin{array}{ccc}
+ P_0&\xrightarrow{2}&P_0\\
+ a\downarrow&&\downarrow\id\\
+ P_1&\xrightarrow{b}&P_0
+ \end{array}
+\]
+induces precisely $f:Q\to K$.  Applying
+$\RHom_A(P_0,-)$ and using the first positive equivalence
+proves
+\[
+ f_*:\RHom_A(P_0,Q)\xrightarrow{\sim}\RHom_A(P_0,K).
+\]
+Since $P_0$ has free coefficient stalks,
+$Q=k\otimes_A^LP_0$ with its actual $k$-structure.
+Coefficient adjunction gives
+\[
+ \RHom_k(Q,Q)\xrightarrow{\sim}\RHom_A(P_0,Q),
+ \qquad x\longmapsto xp.
+\]
+Here the $k$-linear morphism $x$ is forgotten to $A$
+coefficients before composition with $p$.
+These are the first three comparisons defining \eqref{eq:Phi}.
+
+Finally actual microlocal restriction gives
+$\RHom_A(K,K)\simeq M$, as in \cite[Section 3]{Band}.
+This follows also by continuing the negative Sato triangle
+from a small negative translate to $-1/2$: its first arrow
+is exactly $b$, so its cone is $\RHom_A(P_0,K)$.
+On $\Lambda_0$ the map $q_0$ is a microlocal equivalence,
+since $P_1$ has no microsupport there.  Thus this is the
+actual restriction map, not an abstract isomorphism of
+complexes with the same ranks.  The displayed cone square
+also proves the claimed full-period normalization and
+\eqref{eq:explicit}.
+\end{proof}
+
+\section{The residual derivative and the edge map}
+
+Let $z$ denote full-period continuation on sheaves with the
+indicated positive microsupport.  It is natural in the sheaf.
+The original equality $z_{P_0}=2\id$ reduces to $z_Q=0$.
+Proposition~\ref{prop:comparison} and \eqref{eq:edge} give
+$\End_k(Q)=k$.  For an ordinary residual self-extension
+\[
+ 0\longrightarrow Q\xrightarrow{i}E\xrightarrow{p_E}Q
+       \longrightarrow0,
+\]
+naturality gives a unique scalar $D_{\mathrm{res}}(E)\in k$
+such that
+\begin{equation}\label{eq:res-derivative}
+ z_E=iD_{\mathrm{res}}(E)p_E.
+\end{equation}
+This defines a $k$-linear map
+\[
+ D_{\mathrm{res}}:\Ext_k^1(Q,Q)\longrightarrow k
+\]
+by the usual Baer-sum and scalar-pushout constructions.
+
+\begin{theorem}\label{thm:bridge}
+Under the comparison \eqref{eq:Phi},
+\begin{equation}\label{eq:bridge}
+ q\Phi=D_{\mathrm{res}}:\Ext_k^1(Q,Q)\longrightarrow k.
+\end{equation}
+Consequently
+\[
+ \boxed{\quad\alpha=0\quad\Longleftrightarrow\quad
+               D_{\mathrm{res}}\ne0.\quad}
+\]
+There is no hypothesis on $H^2(B)[2]$.
+\end{theorem}
+
+\begin{proof}
+We localize the explicit identity \eqref{eq:explicit}, not
+a global Hom equivalence.  Choose a point of the unramified
+spectral locus where the phases are distinct and no two
+differ by $1/2$.  The excluded equalities are finitely many
+proper real-analytic loci: equality on an open set would
+force the corresponding spectral covectors to agree.
+Thus such a point exists.
+
+At a chosen front, the active ordinary sheaf models, in
+bases compatible with the strict lattices, are
+\[
+ P_0:\ A\xrightarrow{2}A,\qquad
+ Q:\ k\xrightarrow{0}k,\qquad
+ K:\ 0\longrightarrow k.
+\]
+The first module in each displayed arrow is on the future
+side and the second on the past side.  The corresponding
+microlocal complexes are the arrows in degrees $-1,0$,
+up to a common Morse normalization.  Write
+\[
+ V=[A\xrightarrow{2}A],\qquad
+ W=[k\xrightarrow{0}k].
+\]
+Here $\mu_Ap:V\to W$ reduces both terms modulo two, and
+$\mu_kf:W\to k$ is projection onto degree zero.
+
+For $x\in\Ext_k^1(Q,Q)$, the local $k$-linear map
+$\mu_kx:W\to W[1]$ has exactly one possible block, a scalar
+$\lambda:k\to k$ from the source term in degree $-1$ to
+the shifted degree-zero term.  Microlocalizing
+\eqref{eq:explicit} gives
+\[
+ (\mu_Ax_K)(\mu_Aq_0)
+       =(\mu_Af)[1](\mu_Ax)(\mu_Ap).
+\]
+Coefficient compatibility identifies $\mu_Ax$ here with
+the underlying $A$-linear map of $\mu_kx$.
+The right side is the chain map $V\to k[1]$ given by
+$\lambda$ modulo two in degree $-1$.  It represents
+$\lambda$ times the generator of $\Ext_A^1(k,k)$.
+Inverting the actual equivalence $\mu_Aq_0$ proves that
+the edge value $q\Phi(x)$ is $\lambda$.
+
+The same scalar is the residual period derivative.
+Along the time circle at the chosen base point, an apartment
+basis gives the original jumps as diagonal matrices with
+one entry $2$ and all other entries $1$.  Write their
+reductions as $\bar A_j$; the $j$th diagonal entry of
+$\bar A_j$ is zero.  A residual self-extension has jump
+matrices $\bar A_j+\epsilon U_j$ over
+$k[\epsilon]/(\epsilon^2)$.  In the first variation of
+their full product, diagonal position $j$ is exactly
+$(U_j)_{jj}$.  Every other contribution contains the zero
+$j$th jump; a possible seam correction likewise multiplies
+the zero full product.  Microlocalization at that front
+gives precisely $\lambda=(U_j)_{jj}$.
+By \eqref{eq:res-derivative} the full variation is the
+scalar $D_{\mathrm{res}}(E)$ on every coordinate.
+This proves \eqref{eq:bridge}.  The edge sequence
+\eqref{eq:edge} and surjectivity of \eqref{eq:Phi} in
+degree one prove the equivalence.
+\end{proof}
+
+\section{The secondary operation and the torsion contribution}
+
+The edge map also has an intrinsic description on the actual
+endomorphism algebra $M$.  Choose a DGA model and
+$h\in M^{-1}$ with $dh=2\id$.  Such an $h$ exists because
+$H^0(M)=k$.  Since $H^{-1}(M)=0$, the operation
+\[
+ \theta_2:H^1(M)\longrightarrow H^0(M)=k,
+ \qquad [x]\longmapsto[xh+hx]
+\]
+is independent of the choices and is invariant under
+quasi-isomorphism; see \cite[Section 4]{Central} for its direct
+chain-level verification.  On a microlocal chart the
+endomorphism algebra is $\RHom_A(k,k)$, where $\theta_2$
+sends the degree-one DVR
+extension generator to $1$.  Restriction on $H^0(M)=k$ is
+injective.  Therefore $\theta_2=q$ globally, and
+Theorem~\ref{thm:bridge} identifies it with the residual
+period derivative under the normalized comparison.
+
+The coefficient triangle and adjunction give
+\begin{equation}\label{eq:Tor}
+ 0\longrightarrow H^1(B)/2H^1(B)
+ \longrightarrow\Ext_k^1(Q,Q)
+ \longrightarrow H^2(B)[2]\longrightarrow0.
+\end{equation}
+On the first term, $D_{\mathrm{res}}$ is the reduction of
+the integral period derivative of \cite{Central}.
+Equation \eqref{eq:bridge} applies to the whole middle
+term, including classes not lifting through the first
+term.  In particular $\alpha=0$ need not, on the basis of
+this argument, produce a primitive \emph{integral} period
+derivative when $H^2(B)[2]\ne0$.
+
+\begin{corollary}
+The condition $\alpha=0$ is equivalent to the existence of
+an ordinary $k[\epsilon]/(\epsilon^2)$-free deformation of
+$Q$ whose full-period continuation is $\epsilon\id$.
+When it holds, $\omega_{S/X}$ has a holomorphic square root
+and the given spectral point is in the Hitchin image with
+vanishing rational Chern classes, by \cite{Period}.
+\end{corollary}
+
+\begin{proof}
+For a residual self-extension, let $\epsilon=ip_E$ on its
+middle sheaf.  This makes its stalks free over the dual
+numbers, since the two end stalks are finite-dimensional
+$k$-vector spaces.  The derivative is $1$ exactly when
+\eqref{eq:res-derivative} is $z_E=\epsilon\id$.
+The remaining statements are the smooth spectral parity
+construction of \cite{Period}.
+\end{proof}
+
+This is a criterion on ordinary residual sheaf deformations,
+not a proof that such a deformation always exists.  It
+detects the full class $\alpha$, which is stronger than its
+vanishing on free integral two-cycles alone.
+
+\section{A finite linear test on the residual sheaf}
+
+Given a finite cellular model of $Q$, the criterion is an
+explicit affine linear feasibility problem over $k$.
+Choose a compatible finite triangulation of $N$ that also
+contains one regular time circle with the separated phases
+used in Theorem~\ref{thm:bridge}.  Alternatively compute the
+restriction of the cellular sheaf to such a circle explicitly;
+arbitrary ambient incidence arrows must not simply be treated
+as its time-jump matrices.
+
+Write $V_v$ for the stalk on a cell and
+$M_e:V_v\to V_w$ for a face map $e:v\to w$, with the usual
+composition relations.  Introduce a matrix variable
+$U_e\in\operatorname{Hom}_k(V_v,V_w)$ for every face map.
+The equations
+\begin{equation}\label{eq:cell-equations}
+ U_{\id}=0,\qquad
+ U_{fe}=M_fU_e+U_fM_e
+\end{equation}
+for composable pairs are precisely the conditions that
+$M_e+\epsilon U_e$ define a free dual-number deformation.
+One may instead impose all relations between Hasse paths.
+Every ordinary self-extension is constructible for the same
+cell stratification and is of this form after splitting its
+stalks.  Conversely every solution gives a self-extension of
+$Q$, so its microsupport is automatically contained in that
+of $Q$; no separate harmonicity or positivity equations are
+needed at this stage.
+
+To calculate the period derivative, recover each time jump
+from the actual restricted incidence diagram.  For example,
+if its maps from a front stalk to the past and future are
+$M_-$ and an invertible $M_+$, respectively, the jump and
+its first variation are
+\[
+ J=M_-M_+^{-1},\qquad
+ \delta J=U_-M_+^{-1}-J U_+M_+^{-1}.
+\]
+The inverses remain defined for every dual-number lift.
+Include seam transports in the same manner.  If the ordered
+full-period product is $Z=J_s\cdots J_1=0$, its derivative is
+\begin{equation}\label{eq:period-linear}
+ \delta Z=\sum_{j=1}^{s}
+ J_s\cdots J_{j+1}\,\delta J_j\,J_{j-1}\cdots J_1.
+\end{equation}
+This is a linear expression in the variables $U_e$.
+By $\End_k(Q)=k$, it equals $D_{\mathrm{res}}(E)I_r$.
+
+\begin{corollary}
+The affine system consisting of \eqref{eq:cell-equations}
+and $\delta Z=I_r$ in \eqref{eq:period-linear} is solvable
+if and only if $\alpha=0$.
+\end{corollary}
+
+Changing stalk splittings gives the gauge change
+\[
+ U_e\longmapsto U_e+H_wM_e-M_eH_v,
+ \qquad H_v\in\operatorname{End}_k(V_v).
+\]
+It changes $\delta Z$ by a commutator with $Z=0$, hence
+does not change the period derivative.  Quotienting by
+gauge is unnecessary when only feasibility is being tested.
+This is a finite test \emph{given the actual cellular sheaf};
+it is not an algorithm for constructing its harmonic map
+from an arbitrary presentation of the representation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Period}
+\emph{Full-period continuation and a deformation-theoretic parity
+criterion}. Companion note
+\path{full_period_deformation_parity.tex}.
+\bibitem{Band}
+\emph{The canonical ramified extension factors through an actual
+band sheaf}. Companion note \path{ramified_band_factorization.tex}.
+\bibitem{Central}
+\emph{The central period derivative and a phase-cohomology parity
+criterion}. Companion note \path{central_period_derivative.tex}.
+\end{thebibliography}
+\end{document}

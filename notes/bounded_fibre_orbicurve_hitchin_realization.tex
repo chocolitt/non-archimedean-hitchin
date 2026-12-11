@@ -1,0 +1,538 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ind}{Ind}
+\title{Hitchin realization for representations with bounded fibre monodromy}
+\date{}
+\begin{document}
+\maketitle
+
+Let $K/\Q_p$ be finite and $X$ connected, smooth, and complex projective.
+Let $f:X\to\cC$ be a surjective holomorphic map to a smooth compact
+effective orbicurve, inducing the exact sequence
+\[
+  1\longrightarrow N\longrightarrow\Gamma=\pi_1(X)
+   \longrightarrow\Pi=\pi_1^{\mathrm{orb}}(\cC)\longrightarrow1.
+\]
+A pencil with connected general fibres and its orbifold of actual
+fibre multiplicities gives this sequence with $N$ the image of the
+fundamental group of a smooth general fibre \cite[Lemma 4.2]{Cat}.
+A smooth projective modification of $X$ is also allowed, by invariance
+of $\pi_1$ and functoriality of the spectral differentials.
+Use compatible rank-one log-norm conventions in the two Hitchin maps.
+
+\begin{theorem}\label{main}
+Suppose the coarse curve of $\cC$ has genus at least two, or $\Pi$ is
+virtually abelian. Every semisimple $\SL_r$-representation over a
+finite extension of $K$ with bounded image of $N$ has its full
+building Hitchin datum realized by a complex $\SL_r$ local system
+on $X$. There are no restrictions on the prime, the rank, or
+spectral multiplicities. If $N$ is finitely generated, the same
+holds for each Berkovich character admitting a bounded-$N$
+representative over a valued extension.
+\end{theorem}
+
+We also give a checkable criterion in the other coarse genera.
+The bounded action of $N$ may be infinite and nonscalar. We work
+first with classical representations and allow $\GL_r$ throughout;
+formula \eqref{det} keeps track of the resulting flat determinant.
+
+\section{The compact factor and its central extension}
+
+For a projective representation $a:G\to\PGL_s$ over an algebraically
+closed field, write $\widehat G_a=G\times_{\PGL_s}\SL_s$. Its
+central $\mu_s$ comes with the indicated identification. After a
+coefficient embedding $\sigma$ into $\C$, equality of two such
+extension classes means an isomorphism of extensions inducing the
+identity on $G$ and $\sigma$ on $\mu_s$. Equivalently there is a
+determinant-one lift of the replacement on the original extension
+acting on its centre by the indicated scalars.
+
+\begin{lemma}\label{zero}
+If $Y$ is smooth projective and $a:\pi_1(Y)\to\PGL_s$ is reductive
+over a characteristic-zero coefficient field embedded in $\C$, there is
+a reductive complex projective representation with zero trace-free
+Hitchin datum and the same central extension class as $\sigma a$.
+\end{lemma}
+\begin{proof}
+The class is constant on connected components of the Betti moduli.
+Indeed, fix a finite presentation and lift its generator matrices to
+$\SL_s$. The tuple of relator values is in a finite power of $\mu_s$.
+Changing generator lifts changes this tuple by a fixed finite group
+of central adjustments. Two tuples equivalent in this way determine
+isomorphic extensions: the chosen generator lifts and the central
+scalars present the extension, with the specified lifted relators.
+Each possible tuple cuts out a closed set of lifted generator
+matrices. Its image under the finite product covering
+$\SL_s^k\to\PGL_s^k$ is closed. A union for one extension class and
+its complementary union are therefore invariant closed sets. Both
+descend to closed sets in the reductive character quotient and are
+disjoint there, since every orbit closure stays in its prescribed set.
+
+Scale the nonabelian Hodge Higgs field of $\sigma a$ by $u>0$. This
+path keeps the same class. Its Hitchin coefficients tend to zero as
+$u\to0$; properness of the principal $\PGL_s$ Hitchin morphism
+and the nonabelian Hodge homeomorphism supply the desired point
+in this closed locus \cite[\S9]{Sim}, \cite[\S2]{Dec}. Zero characteristic
+coefficients suffice; a limiting nilpotent field is allowed.
+\end{proof}
+
+\section{Clifford decomposition and the harmonic differential}
+
+Decompose a classical representation over an algebraic closure of its
+coefficient field. All decompositions, generator matrices and
+determinant-normalized projective lifts used below are defined over
+some finite extension. For each irreducible summand $V$, its
+restriction to $N$ is semisimple: the translates of any simple
+$N$-submodule span $V$. The $N$-isotypes form one finite orbit.
+For a chosen isotype $W$, let $G$ be its stabilizer in $\Gamma$;
+then $N\subset G$, $W$ is $G$-irreducible, and $V=\Ind_G^\Gamma W$.
+The corresponding cover $X'\to X$ is the pullback of the connected
+finite orbifold cover $\cC'\to\cC$ for $\Pi'=G/N$. Write
+$W=U\otimes M$ as an $N$-module, with $N$ acting irreducibly on
+$U$ and trivially on $M$, and put $s=\dim U$, $t=\dim M$.
+Conjugation by $G$ preserves the $N$-algebra
+$\operatorname{End}(U)\otimes1$ by Burnside. Innerness of its
+automorphisms and its commutant give homomorphisms
+\[
+ \alpha:G\to\PGL_s,\qquad \tau:\Pi'\to\PGL_t,
+ \qquad \mathbf PW=\alpha\otimes(\tau\circ f'_*).
+\]
+Both projective representations act irreducibly on their standard
+spaces: for $\alpha$ use $N$, and for $\tau$ use irreducibility of
+$W$ on $G$. In particular the images are reductive. Rank one
+projective groups mean the trivial group.
+
+The image of $\alpha$ is bounded. To see this, $N$ on $U$ is a
+bounded irreducible linear group, and $G$ normalizes its image
+through the projective intertwiners. In fact if $A$ represents
+$\alpha(g)$, then $A\rho_U(n)A^{-1}=\rho_U(gng^{-1})$ exactly.
+Choose a basis of $\operatorname{End}(U)$ consisting of elements
+of $\rho_U(N)$. The matrices of $\operatorname{Ad}A$ and of their
+inverses in this basis are uniformly bounded. The differences of
+the elementary divisor exponents of $A$ are consequently bounded,
+which bounds its orbit in the reduced building.
+
+There is thus a constant equivariant map for $\alpha$. Take an
+orbifold harmonic building map for $\tau$, pull it back to $X'$,
+and take the tensor norm with the fixed norm for $\alpha$.
+The trace-free spectrum of $W$ is the trace-free spectrum of
+$\tau$ repeated $s$ times. Indeed the tensor-norm map on reduced
+apartments takes $(x_i),(y_j)$ to $(x_i+y_j)_{ij}$ with each input
+of sum zero. The squared norm is $t\sum x_i^2+s\sum y_j^2$.
+Simultaneous splitting of pairs of norms gives an isometric
+embedding with these product weights and closed convex image.
+This proves harmonicity of the constructed map by convex projection.
+Adjoin the real determinant height of $W$. Uniqueness of the spectral
+differential identifies the result with the actual building datum
+\cite[Theorems A and B]{DM}. On Euclidean or hyperbolic orbicurves
+one obtains the equivariant harmonic map by minimizing on a finite
+smooth Galois cover and taking the circumcenter of a finite orbit
+in the closed convex CAT(0) space of minimizing sections. The details
+of this descent and harmonic pullback are in \cite[\S2]{Orb}. Finite
+projective images use a fixed point. Orthogonal sums give union of
+spectra. For an induced representation this rule on a finite
+normal cover gives the union of the translates of the spectrum of
+$W$, and equality there descends to $X$.
+
+\section{Realization in the prescribed projective class}\label{sec:curve}
+
+For a hyperbolic $\cC'$ and $t\ge2$ we use the following
+fixed-class criterion. At a cone of order $m$ use $w=z^m$ and write
+the degree-$k$ coefficient as $b_k(w)(dw/w)^k$. Choose a
+topological $\mathrm U(t)$ lift of the reference projective
+orbibundle for $\sigma\tau$ and write $A_x\in\Z/m$ for its
+determinant exponent in the quotient-fibre convention. Such a
+lift exists since $H^3(\cC',\Z)=0$ (the higher local
+cohomology of a finite cyclic stabilizer is supported in positive
+even degrees). At $m\mid t$, set $T$ to contain $x$ precisely if
+$A_x\ne (t/m)m(m-1)/2\pmod m$. Put
+\[
+ \gamma_k(x)=\lceil k/m\rceil+
+       \mathbf1_{k=t}\mathbf1_{x\in T},\qquad
+ \mathcal W=\bigoplus_{k=2}^t
+ H^0\!\left(C',K_{C'}^k\big(\textstyle\sum_x(k-\gamma_k(x))x\big)\right)
+\]
+on the coarse curve $C'$.
+
+The actual datum of $\tau$ belongs to $\mathcal W$. Orbifold
+invariance gives the ceiling bound. For the remaining case the
+project's nonzero spectral cluster theorem \cite{Inertia} says
+that if every value over the cone centre is nonzero, a finite-order
+linear inertia lift is a sum of regular cyclic representations.
+Their determinant exponent is the indicated regular one, unchanged
+by scalar twisting when $m\mid t$. Thus the determinant vanishes
+at each $x\in T$ in the uniformizing chart. Its invariant coefficient
+is a function of $z^m$, giving the extra unit of logarithmic order.
+For an ordinary curve this uses only holomorphicity.
+
+If $\mathcal W$ contains one polynomial irreducible over $\C(C')$,
+a dense open set of data therein has projective realizations in the
+\emph{specified} extension class of $\sigma\tau$. For clarity,
+choose the balanced inertia multiplicities ($\lfloor t/m\rfloor$
+or $\lceil t/m\rceil$) at each cone outside $T$, with determinant
+exponent equal to $A_x$ modulo $\gcd(t,m)$. For $m\nmid t$,
+sums of subsets of $t\bmod m$ distinct exponents attain all
+residues. At $x\in T$, move one copy between two characters of the
+regular multiplicity vector to match $A_x$. The conjugate
+partitions give exactly the orders $\gamma_k(x)$. The relations
+$m[D_x]=[\text{coarse point}]$ for root divisors imply that a suitable
+choice of coarse determinant degree makes the new orbifold
+determinant congruent to the reference modulo $t$:
+write each difference as $t u_x+m v_x$ and subtract $\sum v_x$
+from the coarse degree. This gives the same central lifting class.
+The group cohomology class agrees with the topological orbifold
+class since the hyperbolic universal orbifold cover is contractible.
+
+The weighted companion construction \cite[\S\S1--4]{Comp} realizes
+every integral point of this linear base by a stable strongly
+parabolic Higgs bundle with these exact weights and arbitrary
+specified coarse determinant. Its flag-compatible companion
+lattices globalize, and generic irreducibility precludes a proper
+invariant subbundle. Modifying its spectral line module at an
+unmarked smooth point changes the determinant degree by one;
+pullback of a coarse Jacobian root corrects the degree-zero part.
+Parabolic nonabelian Hodge theory gives a flat projective orbifold
+representation in the matched class, since strong parabolicity
+makes the graded residue zero \cite[Prop.~7.7, Thm.~7.8]{Par}.
+Integrality is open in the proper flat family of monic spectral
+curves, which proves the density assertion. We take nongeneric
+limits only after assembling the linear bundles on $X$.
+
+In particular, the criterion always holds for coarse genus $g'\ge2$.
+The determinant coefficient line has degree at least $t(2g'-2)\ge2g'$
+because $t-\gamma_t(x)\ge0$. A general section has a simple zero
+away from the markings, and $\lambda^t+b_t$ is Eisenstein there.
+The same argument works for $g'=1$ if the determinant line has
+degree at least two, and for $g'=0$ if it has degree at least one:
+these degrees give a nonconstant base-point-free linear system.
+When $\tau$ is bounded its zero spectrum can instead be realized
+in the exact pullback class directly on $X'$ by Lemma~\ref{zero}.
+
+\section{Linear assembly and the determinant}
+
+Choose a common embedding $\sigma$ into $\C$ of a finitely generated
+coefficient field containing the original generator entries, their
+decompositions, determinant-normalized generator lifts, and all
+finite central scalars. Enlarge it finitely as necessary. On its
+multiplicative group take the homomorphism
+\[
+    \Phi(a)=\frac{\sigma(a)}{|\sigma(a)|}\,|a|_K^c .
+\]
+Here the fixed real constant $c$ matches the two rank-one spectral
+conventions: a real log-modulus character produces the harmonic
+representative of its period homomorphism and the conversion to
+a holomorphic differential has the same fixed normalization for
+every character. Equivalently fix the apartment and archimedean
+log-modulus normalizations first so that $c=1$. This character
+map is $\sigma$ on roots of unity and hence fixes the permutation
+signs.
+
+Work on the simultaneous pullback extension
+\[
+ \widetilde G=\{(g,A,B):g\in G,\ A\in\SL_s,\ B\in\SL_t,\
+          [A]=\alpha(g),\ [B]=\tau(f'_*(g))\}.
+\]
+All such lifts are in the chosen field once generator lifts and
+the central roots are included. There is a scalar character $\chi$
+of $\widetilde G$ determined by $W(g)=\chi(g,A,B)(A\otimes B)$.
+On the kernel $(z,z')\in\mu_s\times\mu_t$ it is $(zz')^{-1}$, and
+$\chi^{st}$ is the pullback of $\det W$.
+
+Apply Lemma~\ref{zero} to $\alpha$ on $X'$ and lift its complex
+replacement to $\widehat G_\alpha$ with tautological central
+action. For $\tau$ use a projective realization with registered class
+as in Section~\ref{sec:curve}, then lift on the original
+$\widehat\Pi'_\tau$ and pull back. A bounded $\tau$ uses
+Lemma~\ref{zero} on $X'$ and the corresponding pullback extension
+instead. Write the resulting determinant-one matrices on
+$\widetilde G$ as $A',B'$. Then
+\[
+        W'(g)=(\Phi\circ\chi)(g,A,B)(A'\otimes B')
+\]
+is independent of the lifts and is a genuine complex representation.
+For each $g$ it has the exact determinant
+\begin{equation}\label{det}
+               \det W'(g)=\Phi(\det W(g)).
+\end{equation}
+Semisimplicity follows because the joint Zariski closure of the
+two semisimple factors and the character is reductive: its unipotent
+radical projects trivially to each factor. Tensor spectra add
+pointwise, and the first projective factor has only zero eigenforms.
+The scalar contribution is the one of $\chi$ by the rank-one formula.
+These statements may all be checked on a finite etale cover on which
+the central extension splits: in the finitely generated linear image
+of $(A,B)$ choose a torsion-free subgroup of finite index by Selberg's
+lemma. Its inverse image meets the finite kernel trivially and projects
+isomorphically to a subgroup of finite index of $G$.
+
+Induce each replacement to $\Gamma$ and take their direct sum. For
+$g\in\Gamma$, on the coset blocks the determinant of the induced
+action is its permutation sign to the power $st$ times the product
+of the determinants of the corresponding $G$-transporters.
+Consequently \eqref{det} remains true of the whole representation.
+Finite-index induction preserves semisimplicity in characteristic
+zero (restrict to the normal core and average an equivariant
+complement projection over its finite quotient). In particular the
+result is determinant one whenever the original representation was.
+For nongeneric $\tau$-data take simultaneous sequences in the indicated
+dense opens. The union and tensor-sum operations on spectral cycles
+are polynomial on symmetric coefficients, so the resulting spectra
+converge to the required full spectrum. The complex determinant-one
+Hitchin image is closed by properness. In the linear version one
+can take the same limit in the fibre of the continuous flat determinant
+map, which is closed under the nonabelian Hodge homeomorphism.
+For a coarse base of genus at least two, every $\cC'$ has coarse genus
+at least two by Riemann--Hurwitz. This proves the classical assertion
+of Theorem~\ref{main} in that case.
+
+\begin{corollary}\label{other}
+For an arbitrary compact hyperbolic orbicurve the same classical
+conclusion holds if, for every Clifford orbit, $t=1$, $\tau$ is
+bounded, or its near-balanced space $\mathcal W$ contains an integral
+spectral curve. The condition can be imposed separately on the
+different orbifold covers and multiplicity representations.
+\end{corollary}
+\begin{proof}
+Apply the construction above. An unmarked orbifold realization
+whose central obstruction changes does not by itself supply $B'$.
+The criterion leaves open some elliptic one-cone and genus-zero
+composed-pencil cases.
+\end{proof}
+
+\begin{corollary}\label{oddmult}
+On any compact orbicurve pencil, a classical bounded-fibre
+$\SL_r$ system has its spectrum realized by a complex $\SL_r$
+system whenever every Clifford multiplicity $t$ is odd. This
+includes every irreducible odd-rank system. The conclusion extends
+to the analytic closure of the indicated classical locus.
+\end{corollary}
+\begin{proof}
+For each isotype $W$ discard the projectively bounded factor
+$\alpha$. The odd-rank orbifold Hitchin construction
+\cite{Odd} gives an actual complex $\SL_t$-system on the orbifold
+cover for the trace-free datum of $\tau$. For $t=1$ this is the
+trivial system. Take $s$ copies and pull back to the stabilizer
+cover of $X$. Multiply all copies by the positive real character
+$|\det W|_K^{c/(st)}$. This restores the scalar differential since
+the trace-free part of $W$ consists of $s$ copies of that of
+$\tau$. Only unitary determinant information remains.
+
+Choose an abstract group retraction $u:U(1)\to\mu_{2^\infty}$,
+which exists because the divisible abelian subgroup
+$\mu_{2^\infty}$ is injective. Thus $u(-1)=-1$. Write
+$\delta(g)=u(\sigma(\det W(g))/|\sigma(\det W(g))|)$.
+Twist just one of the $s$ copies by the unitary character
+$\delta^{1/t}$, using that $t$-th power is an automorphism of
+$\mu_{2^\infty}$. The new determinant is exactly
+$\delta |\det W|_K^c$. This is the value on $\det W$ of the
+same multiplicative map in every orbit, and the map fixes all
+permutation signs. Induction and direct sum therefore give
+determinant one and the prescribed sheets, as in the proof of
+\eqref{det}. No central extension needs to be identified in
+this construction. Closedness of the complex image gives the
+assertion about closure.
+\end{proof}
+
+\section{Virtually abelian quotients and analytic characters}
+
+Suppose $\Pi$ is virtually abelian. Choose a normal finite-index
+$G_0\subset\Gamma$ with abelian image in $\Pi$ and connected reductive
+Zariski closure $H$ of its image. One obtains $H$ by intersecting
+the preimage of the identity component of the original reductive
+closure with the preimage of a normal abelian finite-index subgroup
+of $\Pi$; a finite-index subgroup of a connected dense subgroup
+remains dense. The image of $[G_0,G_0]$ is bounded, since this
+subgroup is contained in $N$, and is Zariski dense in $H^{\rm der}$
+by density of $G_0$ and the commutator morphism. On each simple
+$H$-constituent, $H^{\rm der}$ acts irreducibly since the connected
+central torus acts by scalars and $H=Z(H)^\circ H^{\rm der}$.
+The normalizer argument above thus makes the projective action of
+$G_0$ bounded on that constituent, and on its whole isotype in
+each initial irreducible summand. The stabilizer of such an isotype
+in $\Gamma$ is a finite union of $G_0$-cosets, so its projective
+action on the isotype is also bounded. Run the induction construction
+with this actual linear stabilizer module $W$, $\alpha=\mathbf PW$
+and $t=1$. Its projective spectrum is zero, its scalar character is
+retained, and \eqref{det} gives the asserted determinant.
+
+Finally suppose $N$ is finitely generated and $x$ is as in the
+theorem. Over a complete valued extension where its representative
+has bounded $N$-image there is, after further extension, a basis
+in which generators of $N$ and their inverses are integral.
+Indeed enlarge to a spherically complete valued field of value group
+$\R$ (first adjoin monomials for missing rationally independent values
+after algebraic closure, then take a maximal immediate extension).
+The invariant norm $v\mapsto\sup_{n\in N}\|\rho(n)v\|$ is equivalent
+to the standard norm by boundedness and splits over a spherically
+complete field. One can see the splitting by successively choosing
+best approximations in a split subspace: a descending chain of the
+balls cut out there has nonempty intersection by spherical
+completeness. The full value group normalizes its basis weights.
+The resulting framed representation defines a point in the
+strict analytic domain in the representation variety specified by
+$|\rho(n_i)_{ab}|,|\rho(n_i^{-1})_{ab}|\le1$ for the chosen
+generators. It is covered by strict affinoid domains obtained also
+by bounding the ambient generator coordinates by powers of a
+uniformizer. Rigid finite-extension points are dense in each such
+domain. Their $N$-images preserve the standard lattice; if a
+specialized representation is reducible, take its semisimplification.
+Restriction and quotient of a stable lattice on successive invariant
+subspaces are again stable lattices over a finite local field.
+The quotient morphism to the character variety and $h_K$ are
+continuous, so closedness of the complex image gives the conclusion
+at $x$. The same argument applies to the closure of any set of
+classical characters covered by Corollary~\ref{other}.
+
+\begin{corollary}
+For any compact hyperbolic orbicurve pencil there is a positive
+integer $d$, depending only on the orbicurve, for which $d$ copies
+of every bounded-fibre $\SL_r$ building spectrum are realized by a
+complex $\SL_{dr}$ local system on $X$. The Berkovich assertion has the finite-generation
+hypothesis of Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+Choose a normal finite-index surface subgroup $P\triangleleft\Pi$.
+Its genus is at least two. The kernel $P_1$ of $P\to H_1(P,\Z/2)$
+is normal in $\Pi$; set $Q=\Pi/P_1$ and $d=|Q|$. The Sylow
+$2$-subgroups of $Q$ are noncyclic since $Q$ contains the elementary
+abelian $2$-group $P/P_1$ of rank at least four. In the regular action
+every group element therefore has an even number of cycles, since its
+order has smaller $2$-part than $d$. Its permutation sign is $+1$.
+Pull the smooth cover for $P_1$ back to a finite etale cover of $X$ and
+apply Theorem~\ref{main} to the restricted representation. Inducing
+back gives $d$ copies of the original spectrum, because the original
+datum descended from $X$ and the coset translates yield the same
+pullback on the normal cover. The induced determinant is the
+regular permutation sign to the $r$th power and hence is trivial.
+In the general analytic case use
+the strict-domain density argument above and properness in the
+indicated enlarged rank.
+\end{proof}
+
+\section{Rank-one spectra and the rank-four case}
+
+Assume $X$ has no nonzero symmetric quadratic differential of generic
+rank one; in particular $H^0(X,\Omega_X^1)=0$. Every nonzero classical
+building spectrum of generic rank one yields an orbicurve pencil with
+bounded fibre kernel. To see this, resolve its Galois splitting cover
+$Y\to X$ and denote its sheets as holomorphic one-forms on $Y$, with
+their multiplicities. They are pairwise proportional over $\C(Y)$
+and closed. Their squared sum descends to a quadratic of rank at most
+one, so is zero. If two sheets are linearly independent over $\C$,
+Castelnuovo--de Franchis gives a connected pencil on $Y$ whose general
+fibres are the leaves of their common kernel. Every other sheet
+annihilates the same general fibres.
+
+Otherwise the sheets are $a_i\eta$ with $a_i\in\C$, and
+$\sum_i a_i^2=0$ counting multiplicities. Two nonzero coefficients
+have nonreal ratio, since the sum of squares of nonzero real numbers
+is positive. Real periods of each sheet of a classical local-field
+building character lie in a discrete subgroup of $\R$. Indeed a
+simple sheet labels a local norm height modulo the discrete value
+group; for a sheet of multiplicity $m$ sum its $m$ height phases.
+Continuation labels by distinct differentials, and loops can be
+perturbed off the codimension-two exceptional sets; see
+\href{dense_rational_absolute_spectral_periods.tex}{the absolute-period
+argument}. The two independent real period constraints put the
+periods of $\eta$ in a lattice in $\C$. Integration and Stein
+factorization give the connected pencil on $Y$. In either case the
+deck group preserves the foliation, acts on the Stein base, and gives
+a connected pencil by quotient and modification on $X$, as in
+\href{spectral_rank_geometric_restriction_and_companions.tex}{the
+rank-one factorization argument}. The restricted spectral forms vanish
+on a general fibre (check after its generically finite upstairs cover).
+The image $N$ of its fundamental group is normal by the orbifold exact
+sequence. It has bounded image by the vanishing restricted building
+differential, or by the unit eigenvalues of its words and the trace
+pairing on its semisimple restriction.
+
+The orbicurve $\cC$ of the actual fibre multiplicities has
+$H^0(\cC,K_{\cC}^2)=0$: pullback is injective on the general locus
+and gives a regular quadratic on the modification, hence on $X$.
+Consequently a hyperbolic such $\cC$ has coarse curve $\mathbf P^1$
+and precisely three cone points, by the formula for orbifold
+differentials on a curve.
+
+\begin{corollary}\label{lowfour}
+Under this quadratic hypothesis, every classical $\SL_4$ building
+datum of generic rank at most one on $X$ is a complex $\SL_4$ datum.
+If every nonzero global quadratic has generic rank at least four,
+the full complex and Berkovich $\SL_4$ Hitchin images coincide.
+\end{corollary}
+\begin{proof}
+The zero case is trivial. Use the pencil just constructed. If the
+orbifold group is virtually abelian, apply Theorem~\ref{main}.
+Otherwise the base is a hyperbolic triangle. An irreducible
+rank-two global summand has zero spectrum: its trace is a global
+one-form and its quadratic is rank at most one. A rank-one summand
+also has zero spectrum. Thus a nonzero reducible case consists of a
+rank-three summand plus a line. In the rank-three block the Clifford
+multiplicity is $1$ or $3$. For $t=1$ the determinant-preserving
+construction \eqref{det} works in both blocks. For $t=3$ the
+projective rank-three datum descends from $\cC$, since $N$ acts by
+scalars. Its genuine determinant-one odd-rank orbifold Hitchin
+realization, plus a trivial line, gives all four sheets. The scalar
+trace of the block vanishes on $X$.
+
+For an irreducible rank-four input the equation $st[\Gamma:G]=4$
+gives $t=1,2,4$. The case $t=1$ is covered by \eqref{det}. If $t=2$
+and $s=2$, there are two equal copies of a trace-free pair and the
+scalar trace of the whole representation is zero. The vanishing of
+the sum of the squares forces both sheets to be zero. If $t=2$ and
+$[\Gamma:G]=2$, the coarse curve of the degree-two orbifold cover is
+again $\mathbf P^1$: its branched cover of $\mathbf P^1$ has degree
+two and at most three branch values, so Riemann--Hurwitz applies.
+If $\tau$ is bounded the original construction applies. Otherwise
+its actual coefficient $b_2\ne0$ belongs to the near-balanced space.
+The polynomial $z^2+b_2$ is integral over the orbicurve: any rational
+square root would extend in every uniformizing chart to a holomorphic
+orbifold one-form, and there are none. Corollary~\ref{other} now applies.
+
+If $t=4$ then $N$ is scalar and the projective datum descends from the
+original orbicurve. If its near-balanced space has a nonzero fourth
+coefficient $b_4$, the allowed polynomial $z^4+b_4$ is irreducible.
+Indeed over a field containing $\mu_4$ this only requires that $b_4$
+is not a square in a rational cotangent trivialization. A rational
+square root would extend by integrality to an orbifold quadratic,
+which vanishes here. Again apply Corollary~\ref{other}. Otherwise
+the actual polynomial is $z(z^3+b_3)$, with its cubic coefficient
+orbifold holomorphic. The genuine rank-three odd-rank construction
+plus a trivial line realizes it with determinant one.
+
+Finally, for four trace-free cotangent sheets the sum of the squares
+has rank at most three. Under the stronger hypothesis it is zero,
+and the sheets map the tangent space into a totally isotropic
+subspace of the nondegenerate three-dimensional trace-zero diagonal
+space. Such a subspace has dimension at most one. All classical
+data are thus covered and the building-to-complex inclusion extends
+by density and closedness. The
+\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}{compactly
+supported degree implication} gives the other inclusion.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Cat} F. Catanese, \href{https://arxiv.org/abs/math/0307065}{Fibred K\"ahler and quasiprojective groups}.
+\bibitem{Sim} C. Simpson, \href{https://doi.org/10.1007/BF02698895}{Moduli of representations of the fundamental group of a smooth projective variety II}.
+\bibitem{Dec} M. A. de Cataldo, \href{https://doi.org/10.1093/imrn/rnaa069}{Projective compactification of Dolbeault moduli spaces}, \S2.
+\bibitem{DM} Y. Deng and C. Mese, \href{https://arxiv.org/abs/2410.07871}{Existence and unicity of pluriharmonic maps to Euclidean buildings and applications}.
+\bibitem{Par} O. Biquard, O. Garc\'ia-Prada and I. Mundet i Riera, \href{https://arxiv.org/abs/1510.04207}{Parabolic Higgs bundles and representations of the fundamental group of a punctured surface into a real group}.
+\bibitem{Orb} Project note, \href{orbicurve_factorization_spectral_realization.md}{Spectral realization for every compact-orbicurve factorization}.
+\bibitem{Odd} Project note, \href{odd_rank_orbicurve_hitchin_section.md}{The odd-rank orbifold Hitchin construction}.
+\bibitem{Inertia} Project note, \href{nonzero_spectral_cluster_inertia_bound.md}{Nonzero spectral clusters force regular inertia summands}.
+\bibitem{Comp} Project note, \href{weighted_companion_parabolic_realization.md}{Weighted companion matrices and parabolic spectral realization}.
+\end{thebibliography}
+\end{document}

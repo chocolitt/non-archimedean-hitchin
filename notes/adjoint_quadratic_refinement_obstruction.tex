@@ -1,0 +1,304 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\OO}{\mathbf Z_2}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\sll}{\mathfrak{sl}}
+
+\title{Limits of the canonical adjoint quadratic refinement}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For odd rank, the adjoint lattice has a canonical integral quadratic
+refinement, stronger than ordinary self-duality.  We verify this
+structure and distinguish it from the actual filtered adjoint norm.
+We compute the root-pair quadratic data and prove an obstruction to
+extracting an odd-rank object from the canonical partial-spinor module.
+In rank three the ordinary half-spin functors reproduce the adjoint
+spectrum itself, with its repeated zero weights and singular root
+collisions.  These are limitations of specified direct adjoint and
+Clifford constructions.  They do not rule out every quadratic
+microlocal operation, construct a harmonic counterexample, or settle
+ramification parity for a smooth original spectral surface.
+
+\section{Unimodular lattices versus the induced norm}
+
+Fix an odd integer $r\ge3$, put $V=\Q_2^r$, and let $L\subset V$
+be a full $\OO$-lattice.  On $\sll(V)$ consider
+\[
+ B(A,B)=\tr(AB),\qquad q(A)=\frac12\tr(A^2).
+\]
+
+\begin{lemma}\label{lem:integral}
+The lattice $\sll(L)$ is even and unimodular for $B$, and
+$q:\sll(L)\to\OO$ is an integral quadratic form with polar form $B$.
+Its reduction has nondegenerate alternating polar form over $\F_2$.
+\end{lemma}
+\begin{proof}
+The trace pairing is perfect on $\End(L)$.  Since $r$ is a unit,
+\[
+ \End(L)=\OO I\mathbin{\perp}\sll(L),\qquad B(I,I)=r,
+\]
+so its restriction to $\sll(L)$ is perfect.  If $c_2(A)$ is the
+degree-two coefficient of the characteristic polynomial, the identity
+$2c_2(A)=(\tr A)^2-\tr(A^2)$ gives $q(A)=-c_2(A)\in\OO$.
+Polarization gives $q(A+B)-q(A)-q(B)=\tr(AB)$, and
+$B(A,A)=2q(A)$ is even.  Reduction proves the last assertion.
+\end{proof}
+
+This does not make $L\mapsto\sll(L)$ a covariant lattice-inclusion
+functor.  For
+\[
+ L'=2\OO e_1\oplus\bigoplus_{j>1}\OO e_j,\qquad L=\OO^r,
+\]
+the lattice $\sll(L')$ contains $2E_{1j}$ and $\frac12E_{j1}$.
+Neither $\sll(L')\subset\sll(L)$ nor the reverse inclusion holds.
+Thus the inclusion generizations of the original lattice sheaf
+cannot simply be passed through this operation.  An internal sheaf
+of endomorphisms is a different construction; its stalks cannot
+silently be identified with these endomorphism lattices.
+
+The genuine adjoint norm is also different.  If a split norm has
+$\nu(e_i)=a_i$, then
+\[
+ \nu_{\rm ad}(E_{ij})=a_i-a_j\quad(i\ne j),
+ \qquad \nu_{\rm ad}|_{\text{diagonal}}\text{ has weight }0.
+\]
+For $a_1=s\in(0,1)$ and $a_2=\cdots=a_r=0$, its non-strict
+degree-zero lattice has active root summands
+\[
+ \bigoplus_{j>1}\bigl(\OO E_{1j}\oplus2\OO E_{j1}\bigr).
+\]
+Each such pair has Gram matrix
+$\left(\begin{smallmatrix}0&2\\2&0\end{smallmatrix}\right)$.
+Consequently the induced norm does not give a family of unimodular
+degree-zero lattices.  It gives a \emph{filtered} self-dual quadratic
+space, with opposite root weights paired against each other.
+Strict rather than non-strict lattices change the boundary convention,
+not this distinction on an open facet.
+
+For the usual periodic sheaf of this adjoint norm, rational circle
+monodromy is multiplication by two.  Since $q(2A)=4q(A)$, its
+rational quadratic values have circle monodromy four.  This is not
+an ordinary constant-valued unimodular quadratic pairing on the
+periodic sheaf.
+
+\section{Root lines and a single lattice modification}
+
+In an apartment the off-diagonal root summands satisfy
+\[
+ q(xE_{ij})=0,\qquad B(E_{ij},E_{kl})=\delta_{il}\delta_{jk}.
+\]
+At a regular isolated root front, the corresponding quotient of two
+consecutive root lattices is $\F_2$.  The quadratic polynomial
+vanishes identically on that root summand.  Its nonzero polar pairing
+is with the opposite root, whose spectral covector and front phase
+are negated.  Restriction therefore supplies no nonsingular quadratic
+form on that individual microlocal line.  This assertion concerns
+restriction of $q$, not an unconstructed derived cross-effect operation.
+
+There is nevertheless a canonical finite quadratic module associated
+with the preceding modification $L'\subset L$.
+Put $A=\sll(L)$, $A'=\sll(L')$, $N=A\cap A'$, and let $N^\#$
+be the trace-dual lattice.
+
+\begin{proposition}\label{prop:relative}
+One has $N^\#=A+A'$, and $N^\#/N$ with its linking quadratic
+form $q\bmod\OO$ is the hyperbolic space $H^{r-1}$ over $\F_2$,
+with values identified through $\frac12\OO/\OO\simeq\F_2$.
+The subspaces $A/N$ and $A'/N$ are complementary Lagrangians.
+\end{proposition}
+\begin{proof}
+Only the pairs involving index one change.  On each such pair,
+$N$ is generated by $2E_{1j},E_{j1}$ and its dual by
+$E_{1j},\frac12E_{j1}$.  The other summands are unchanged and
+unimodular.  Representatives of the quotient consequently have
+the form
+\[
+ \sum_{j>1}\left(x_jE_{1j}+\frac{y_j}{2}E_{j1}\right),
+ \qquad x_j,y_j\in\{0,1\},
+\]
+with quadratic value $\frac12\sum_{j>1}x_jy_j\bmod\OO$.
+This is precisely $H^{r-1}$, and the two indicated lattice
+quotients are its two coordinate Lagrangians.
+\end{proof}
+
+Its Witt class is zero, and its normalized finite Gauss sum is
+\[
+ 2^{-(r-1)}\sum_{x,y\in\F_2^{r-1}}(-1)^{x\cdot y}=1.
+\]
+This calculation does not compute all coherence data for a sequence
+of modifications or exclude a secondary Maslov-type construction.
+
+For comparison, in rank three the \emph{whole} unimodular quadratic
+lattice has decomposition
+\[
+ (\sll_3(\OO),q)=H^3\mathbin{\perp}
+                  (\OO^2,x^2+xy+y^2).
+\]
+The last summand is the diagonal matrix
+$\operatorname{diag}(x,y,-x-y)$; its reduction is the anisotropic
+plane of Arf invariant one.  This invariant is the same for every
+lattice $L$ by conjugation.  It is not a varying ramification sign.
+
+\section{The Clifford computation}
+
+For this representation-theoretic test extend scalars to an
+algebraically closed characteristic-zero field.  Write $r=2k+1$
+and let $\mathbb S^+,\mathbb S^-$ be the two half-spin modules
+of the quadratic space $(\sll_r,q)$.  Its dimension is
+$r^2-1=4k(k+1)$.
+The adjoint homomorphism from $\SL_r$ lifts to its spin group.
+For a diagonal torus let $\alpha_{ij}=\varepsilon_i-\varepsilon_j$;
+the orthogonal weights are the pairs $\pm\alpha_{ij}$, $i<j$,
+and $2k$ zero weights.
+
+Choose a maximal isotropic subspace of the diagonal part, and append
+the positive root spaces.  The exterior-algebra model of spinors
+shows that each half-spin has character
+\begin{equation}\label{eq:half}
+ \operatorname{ch}\mathbb S^\pm
+   =2^{k-1}\prod_{i<j}
+              (e^{\alpha_{ij}/2}+e^{-\alpha_{ij}/2})
+   =2^{k-1}\operatorname{ch}V_{\varrho_r}.
+\end{equation}
+Here $\varrho_m$ denotes half the sum of the positive roots of
+$\SL_m$, and $V_{\varrho_m}$ its irreducible highest-weight module.
+The factor $2^{k-1}$ comes from the zero-weight isotropic space,
+whose even and odd exterior algebras have this common dimension.
+The last equality is the Weyl character formula:
+\[
+ \operatorname{ch}V_{\varrho_m}
+ =\frac{e^{2\varrho_m}\prod_{\alpha>0}(1-e^{-2\alpha})}
+        {e^{\varrho_m}\prod_{\alpha>0}(1-e^{-\alpha})}
+ =e^{\varrho_m}\prod_{\alpha>0}(1+e^{-\alpha}).
+\]
+Thus no separate spin-character theorem is needed here.
+
+Selecting one original standard-weight line, say $e_1$, supplies
+the canonical isotropic outgoing space
+\[
+ U_1=\bigoplus_{j>1}\langle E_{1j}\rangle.
+\]
+Let $\mathbb A_1^\pm\subset\mathbb S^\pm$ be its Clifford
+annihilator: the vectors killed by multiplication by every element
+of $U_1$.  This space is invariant under the complementary Levi
+$G_0=\SL(\langle e_2,\ldots,e_r\rangle)$.
+
+\begin{proposition}\label{prop:no-odd}
+As a $G_0\simeq\SL_{2k}$-module,
+\[
+ \mathbb A_1^\pm\simeq
+       V_{\varrho_{2k}}^{\oplus 2^{k-1}},
+ \qquad \dim\mathbb A_1^\pm=2^{2k^2-1}.
+\]
+Every nonzero $G_0$-equivariant subquotient has even dimension.
+In particular this partial polarization has no equivariantly
+selectable line or odd-rank subquotient.
+\end{proposition}
+\begin{proof}
+In the exterior model, annihilation by $U_1$ fixes the signs of
+the outgoing roots in \eqref{eq:half}.  The remaining nonzero
+weights are the positive roots of $\SL_{2k}$.  Restriction of
+$\varrho_r$ to its torus is $\varrho_{2k}$: their coordinate
+representatives differ only by a common constant on the last
+$2k$ entries.  The same character calculation therefore gives
+$2^{k-1}\operatorname{ch}V_{\varrho_{2k}}$.
+Its dimension follows by putting all torus variables equal to one.
+
+Put $m=2k$ and choose a primitive $m$th root $\zeta$.
+The central character of $V_{\varrho_m}$ at $\zeta I_m$ is
+\[
+ \zeta^{1+2+\cdots+(m-1)}
+       =\zeta^{m(m-1)/2}=-1.
+\]
+Hence this central element acts as $-I$ on every subquotient in
+question.  The determinant of an algebraic representation of
+$\SL_m$ is a trivial character.  Its dimension $d$ must therefore
+satisfy $(-1)^d=1$, proving the assertion.
+\end{proof}
+
+This is an equivariance obstruction to the indicated partial-spinor
+extraction, not a statement that even-dimensional ambient modules
+can never have odd microlocal multiplicities.  Additional spectral
+flags or representation-specific operations can break the Levi
+symmetry and are not excluded by Proposition~\ref{prop:no-odd}.
+
+For $r=3$, each half-spin is the eight-dimensional adjoint module
+itself: its weights are all six roots and zero twice.
+The space $\mathbb A_1^\pm$ has weights $\alpha_{12},\alpha_{13}$
+and is the standard two-dimensional representation of the
+complementary $\SL_2$.
+
+\section{Rank-three fold and cusp supports}
+
+In the standard trace-free fold model take
+\[
+ (\lambda_1,\lambda_2,\lambda_3)
+       =(\mu+\delta,\mu-\delta,-2\mu),
+ \qquad \delta=\sqrt z\,dz.
+\]
+The adjoint weights are
+\[
+ \pm2\delta,\qquad 3\mu\pm\delta,\qquad
+        -3\mu\pm\delta,\qquad 0,0.
+\]
+The first pair meets the doubled zero-weight sector on the branch.
+The two outer folded blocks are paired \emph{with each other} by
+$B$; neither has a nondegenerate restriction of $q$.
+Locally separating an outer block does not give a quadratic
+self-pairing on the original spectral double sheet.
+
+For the cubic cusp write
+\[
+ t_i^3+xt_i+y=0,\qquad
+ \ell_i=\frac{t_i^2}{2}\,dx+t_i\,dy.
+\]
+Subtracting the common trace does not change the differences
+\[
+ \ell_i-\ell_j=(t_i-t_j)
+              \left(\frac{t_i+t_j}{2}\,dx+dy\right).
+\]
+On the cameral chart with roots $a,b,-a-b$, put $u=a-b$, $v=a+b$.
+Then
+\[
+ x=-\frac{3v^2+u^2}{4},\qquad
+ y=\frac{v(v^2-u^2)}4,\qquad
+ \omega_a-\omega_b=-\frac14d(u^3v),
+\]
+where $\omega_i$ is the pulled-back one-form.
+After removing its divisorial factor $u^2$, the last form is
+$-\frac14(3v\,du+u\,dv)$ and has an isolated zero at the cusp.
+All six root covectors meet the zero-weight sector there.
+The direct adjoint and, by \eqref{eq:half}, rank-three half-spin
+constructions therefore leave the smooth full reduced spectral
+category, even though the original cubic spectral surface is smooth.
+
+Finally, in odd rank the flat adjoint spin obstruction is already
+zero for group-theoretic reasons.  The lift from simply connected
+$\SL_r$ kills its odd-order center $\mu_r$, since its image lies in
+the spin-cover kernel $\mu_2$.  It thus descends to $\mathrm{PGL}_r$.
+Uniqueness gives descent of the lift to $\Q_2$ itself.
+Identifying this identically vanishing obstruction with a primitive
+ramification class on the original spectral surface would require
+a new comparison theorem.  None of the lattice, root-pair, or
+Clifford calculations above supplies that comparison.
+
+\end{document}

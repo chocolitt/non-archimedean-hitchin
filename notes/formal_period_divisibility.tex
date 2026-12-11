@@ -1,0 +1,482 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\mss}{\operatorname{SS}}
+
+\title{Numerical ramification and the full formal period map}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The clean sign-gerbe calculation constrains the whole formal
+deformation space of the original $\Z_2$ lattice sheaf, not only
+its first-order period derivative.  If the ramification class
+has an odd pairing with an integral two-cycle, every free-stalk
+formal deformation has scalar time period equal to two times
+a unit.  The zero-period formal locus is consequently exactly
+the characteristic-two locus.
+A nonzero residual first-order period forces the full
+sign class to vanish, and an explicit unit-group test
+gives a higher-order refinement.
+This is a conditional restriction, not a proof of parity:
+smooth characteristic-zero deformation geometry and the
+weight-one scalar-time action are compatible with it.
+
+\section{Setup and the meaning of a deformation}
+
+Use the setup and clean microlocal inputs of \cite{Period}.
+Thus $A=\Z_2$, $k=\F_2$, $N=X_{\mathbb R}\times S^1$, and
+$\cP_0$ is the original ordinary free-stalk lattice sheaf of
+a semisimple $\Q_2$-representation on a connected smooth
+projective complex surface $X$.
+Its full reduced spectral surface $\pi:S\to X$ is smooth,
+connected, and closed embedded in $T^*X$.
+Put
+\[
+ \alpha=c_1(\omega_{S/X})\bmod2\in H^2(S,k),\qquad
+ \overline{\cP}=\cP_0\otimes_A k.
+\]
+The positive single-phase Legendrian is $\Lambda\simeq S$.
+After the complex Maslov normalization, the microlocal
+category on $S$ is the sign-twisted category with cocycle
+$(-1)^{a_{ijk}}$ representing $\alpha$.
+The local microlocal complex of $\cP_0$ is
+$[A\xrightarrow{2}A]$ in degrees $(-1,0)$.
+
+Fix a finite compatible triangulation of $N$.
+A coefficient ring $B$ below is a commutative complete
+Noetherian local $A$-algebra with residue field $k$;
+Artin local $A$-algebras are included.
+A deformation $\cP_B$ means an ordinary cellular sheaf
+whose stalks are finite free $B$-modules, together with
+$\cP_B\otimes_B k\simeq\overline{\cP}$.
+In particular its stalk rank is the original rank $r$.
+All reductions and microlocalizations use the finite
+cellular perfect complexes.
+This convention distinguishes an Artin deformation of
+$\overline{\cP}$ from a nilpotent thickening over $A$
+whose quotient is the whole integral sheaf $\cP_0$;
+the latter is also covered when its coefficient ring is
+complete Noetherian as above.
+
+For such a deformation $\mss(\cP_B)$ is contained in
+the cone on $\Lambda$, together with the zero section.
+For Artin $B$, use its maximal-ideal filtration: every
+successive sheaf quotient is a sum of copies of
+$\overline{\cP}$, whose microsupport is contained there.
+For complete $B$, local finite perfect Morse complexes
+and derived Nakayama give the same assertion.
+Thus the normalized microlocal object is defined in the
+same sign category, with coefficients changed to $B$.
+The sign and Morse kernels are integral, so this coefficient
+change does not introduce a new geometric twist.
+
+There is a coefficient-compatible natural full-period
+continuation $z$ on this positive-microsupport category.
+We use the normalization $z_{\cP_0}=2\id$.
+Its functorial construction is recalled in \cite{Derivative},
+using the no-short-chord continuation and the functorial
+Sato--Sabloff sequence \cite[Proposition 4.18]{KL}.
+On a time circle with separated fronts it is the cyclic
+product of the ordinary positive jump maps, including
+the seam identification.
+
+\section{Scalarity and the exact local period ideal}
+
+\begin{lemma}\label{lem:schur}
+For every deformation above,
+\[
+ \End_B(\cP_B)=B.
+\]
+Consequently there is a unique $t_B\in B$ such that
+$z_{\cP_B}=t_B\id$.  It lies in the maximal ideal of
+$B$ and commutes with coefficient change.
+\end{lemma}
+\begin{proof}
+Let $C=\RHom_A(\cP_0,\cP_0)$.
+The full-period calculation of \cite{Period} gives
+$H^0(C)=A$, $H^1(C)$ torsion-free, and
+$H^0(C\otimes_A^L k)=k$.
+Finite projective cellular resolutions give the actual
+derived-Hom base change
+\[
+ C\otimes_A^L k\simeq
+ \RHom_k(\overline{\cP},\overline{\cP}).
+\]
+Hence $\End_k(\overline{\cP})=k$.
+
+For Artin $B$, induct through small extensions.
+Suppose $J\subset B$ is annihilated by the maximal ideal
+and $f\in\End_B(\cP_B)$ is scalar modulo $J$.
+Subtract a lift of that scalar.
+The resulting morphism has image in
+$J\cP_B\simeq J\otimes_k\overline{\cP}$ and factors
+through $\overline{\cP}$, so it is a scalar in
+$J\otimes_k\End_k(\overline{\cP})=J$.
+Induction proves surjectivity of the scalar map.
+Injectivity follows from any nonzero free stalk.
+For complete $B$, finite cellular diagrams identify
+endomorphisms with the inverse limit of their reductions
+modulo powers of the maximal ideal; the Artin result
+therefore gives $B$ again.
+Apply this to the natural endomorphism $z$.
+Its residual value is zero because $z_{\cP_0}=2\id$.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+The degree-zero cohomology of the normalized microlocal
+object of $\cP_B$ is a rank-one local system over
+$B/(t_B)$ in the sign-twisted category of class $\alpha$.
+This assertion does not require $t_B$ to be a
+non-zero-divisor.
+\end{proposition}
+\begin{proof}
+At $s\in S$, its local perfect Morse complex reduces
+over $k$ to $[k\xrightarrow{0}k]$ in degrees $(-1,0)$.
+A minimal finite free complex over the local ring $B$
+therefore writes it as
+\[
+ [B\xrightarrow{g_s}B],\qquad g_s\in\mathfrak m_B.
+\]
+Its degree-zero cohomology is $B/(g_s)$.
+On overlapping normalized microlocal charts, the
+$B$-linear comparison maps induce isomorphisms on this
+cohomology.  Their annihilator ideals $(g_s)$ agree.
+Since $S$ is connected, it suffices to identify that ideal
+at one regular separated phase.
+
+Choose a base point where $S\to X$ is etale and its time
+phases are distinct.  Such points exist: two distinct
+local spectral covectors have distinct phase differentials,
+so their phases cannot agree on an open set.
+On the time circle over this point the original apartment
+basis gives $r$ jumps, each multiplying one different
+coordinate by two and leaving the others unchanged.
+For a chosen jump of $\cP_B$, let $J$ be its matrix and
+$K$ the remaining cyclic product, starting at the next
+interval.  Include any seam map in $K$.
+The scalar-period identity gives
+\[
+ KJ=t_B I_r.
+\]
+In the chosen residual bases,
+\[
+ \overline J=\operatorname{diag}(0,I_{r-1}),\qquad
+ \overline K=\operatorname{diag}(1,0_{r-1}).
+\]
+Row and column operations congruent to the identity
+modulo $\mathfrak m_B$ give
+$J'=\operatorname{diag}(g,I_{r-1})$.
+Changing $K$ compatibly gives $K'J'=t_BI_r$, and
+$K'_{11}$ is a unit since its residue is one.
+The $(1,1)$ entry is
+\[
+ K'_{11}g=t_B.
+\]
+Thus $(g)=(t_B)$, and the local jump Morse complex has
+degree-zero cohomology $B/(t_B)$.
+Connected microlocal continuation now proves this at
+every $s\in S$.
+
+Taking degree-zero cohomology of the comparison maps
+preserves their sign-twisted triple-overlap relation.
+It gives the asserted rank-one local system.
+When $t_B$ is a zero divisor, the microlocal complex
+can also have degree-minus-one cohomology; this does
+not affect the degree-zero descent just used.
+\end{proof}
+
+\section{Odd numerical ramification constrains the whole period}
+
+\begin{theorem}\label{thm:divisibility}
+Suppose there is $c\in H_2(S,\Z)$ with
+\[
+ \langle\alpha,c\bmod2\rangle=1.
+\]
+For every $\cP_B$ as above,
+\begin{equation}\label{eq:weak}
+ 2\in(t_B)\subset B.
+\end{equation}
+In fact the existence of the original integral sheaf
+$\cP_0$ strengthens this to
+\begin{equation}\label{eq:strong}
+ (t_B)=(2),\qquad t_B=2u_B\quad\text{for some }u_B\in B^\times.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $D=B/(t_B)$.
+The rank-one object of Proposition~\ref{prop:local}
+has unit-valued transition functions trivializing
+the image of the sign cocycle in
+\[
+ H^2(S,D^\times).
+\]
+Evaluation of this class on the integral cycle $c$
+is $(-1)^{\langle\alpha,c\bmod2\rangle}$.
+It must be one, so $-1=1$ in $D$.
+Equivalently $2=0$ in $D$, proving \eqref{eq:weak}.
+This uses numerical oddness, not merely $\alpha\ne0$;
+a nonzero class invisible to integral two-cycles would
+not give the same evaluation argument.
+
+First suppose $B$ has an $A$-algebra map to $A$ under
+which $\cP_B$ specializes to $\cP_0$.
+Write $2=t_Bq$ using \eqref{eq:weak}.
+Specialization gives $2=2q_A$, hence $q_A=1$.
+Thus $q$ has residue one, is a unit, and
+$t_B=2q^{-1}$.
+
+For arbitrary $B$, form the complete Noetherian local
+fiber product
+\[
+ B'=A\times_k B.
+\]
+Glue the two cellular free-stalk sheaves $\cP_0$ and
+$\cP_B$ along their specified common reduction
+$\overline{\cP}$.
+Explicitly, the fiber product sheaf has at every cell
+the pairs of stalk sections with the same residue.
+Compatible bases identify this stalk with $(B')^r$;
+the cellular maps are the corresponding pairs of maps.
+This is a deformation $\cP_{B'}$ of the same type, and
+coefficient compatibility makes its scalar period
+\[
+ t_{B'}=(2,t_B).
+\]
+Apply the preceding case to $B'\to A$ and then specialize
+to $B$.  This proves \eqref{eq:strong} without requiring
+an $A$-valued specialization of the original $B$.
+\end{proof}
+
+\begin{corollary}\label{cor:formal}
+If the ramification class is odd modulo integral torsion,
+then on every complete local framed cellular deformation
+chart of $\overline{\cP}$ the period function $t$ generates
+the ideal $(2)$.
+The zero-period formal subscheme is exactly the special
+fiber, with its full scheme structure.
+In particular every characteristic-two deformation has
+zero full-period continuation.
+\end{corollary}
+\begin{proof}
+Choose bases of the finitely many cell stalks, lifting
+fixed residual bases.  The finitely many cellular maps
+and their composition relations define a finite-type
+matrix scheme over $A$; complete it at the given residual
+point.  Its universal cellular sheaf has free stalks,
+so Theorem~\ref{thm:divisibility} applies to its complete
+local ring.  No smoothness or reducedness of this ring
+is assumed.  Its $A$-point defined by $\cP_0$ is another
+way to obtain the strengthening \eqref{eq:strong}.
+\end{proof}
+
+\begin{corollary}\label{cor:criterion}
+If one finds a free-stalk residual deformation for which
+$t_B$ is not two times a unit, then
+\[
+ [R]\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+This supplies the stable Higgs realization with vanishing
+rational Chern classes by the spectral construction
+of \cite{Period}.
+\end{corollary}
+\begin{proof}
+The integral first Chern class $[R]$ fails the displayed
+divisibility exactly when it has an odd pairing with
+an integral two-cycle, by the universal coefficient
+theorem and the unimodular free integral pairing.
+Apply the contrapositive of Theorem~\ref{thm:divisibility}.
+The integral $(1,1)$ theorem then supplies a line with
+rational first Chern class $[R]/2$; its spectral
+pushforward has the claimed Chern classes and stability.
+\end{proof}
+
+\section{First-order and higher residual periods}
+
+\begin{proposition}\label{prop:first-order}
+If a residual first-order deformation over
+$B=k[\epsilon]/(\epsilon^2)$ has nonzero full period,
+then $\alpha=0$ in $H^2(S,k)$.
+In particular $\omega_{S/X}$ has an actual holomorphic
+square root.  No hypothesis about an odd integral
+two-cycle is needed.
+\end{proposition}
+\begin{proof}
+The period reduces to zero, so a nonzero period is
+$t_B=\epsilon$ after normalizing the parameter
+(over $k=\F_2$ the nonzero coefficient is already one).
+Glue the deformation with $\cP_0$ as above, over
+\[
+ B'=A\times_k B
+    =A[\epsilon]/(2\epsilon,\epsilon^2).
+\]
+Its period is $2+\epsilon$.  Proposition~\ref{prop:local}
+gives a rank-one object in the sign category over
+\[
+ B'/(2+\epsilon)\simeq\Z/4.
+\]
+Its transition functions trivialize the image of
+$\alpha$ in $H^2(S,(\Z/4)^\times)$.
+But the sign map $k\to(\Z/4)^\times=\{1,-1\}$
+is an isomorphism of abelian groups.
+Thus $\alpha=0$, not merely its integral evaluations.
+The integral $(1,1)$ theorem and divisibility of
+$\operatorname{Pic}^0(S)$ give the square root as in
+\cite{Period}.
+\end{proof}
+
+There is a useful higher-order version, with a precise
+limitation.  Let $B$ be Artin of characteristic two,
+with maximal ideal $\mathfrak m$, and suppose $t=t_B\ne0$.
+Put
+\[
+ D=(A\times_k B)/\bigl((2,t)\bigr).
+\]
+The same gluing gives a sign-twisted rank-one $D$-object.
+Writing $A\times_k B=A\oplus\mathfrak m$ as additive
+groups shows
+\[
+ \bigl((2,t)\bigr)\cap\mathfrak m=\mathfrak m t.
+\]
+Moreover $t\notin\mathfrak m t$, by Nakayama applied
+to the nonzero principal ideal $(t)$ of $B$.
+Consequently $D$ has characteristic exactly four,
+$\mathfrak m_D=\mathfrak m/(\mathfrak m t)$, and
+$2\mathfrak m_D=0$; the image of $t$ is $2$.
+Thus $-1\ne1$ in $D$, and evaluation on integral cycles
+always proves numerical ramification parity.
+
+\begin{proposition}\label{prop:higher-order}
+With this notation, the same coefficient descent proves
+the full vanishing $\alpha=0$ whenever $-1$ is not a
+square in $D^\times$.
+Equivalently, a sufficient condition is
+\[
+ t\notin\{x^2:x\in\mathfrak m\}+\mathfrak m t.
+\]
+For $B=k[\epsilon]/(\epsilon^n)$ and a period whose
+first nonzero term has order $d<n$, this condition
+holds exactly when $d$ is odd.
+\end{proposition}
+\begin{proof}
+The finite abelian group $D^\times$ is a two-group.
+If $-1$ is not a square, a linear functional on
+$D^\times/(D^\times)^2$ detecting its class gives
+a retraction $D^\times\to\{1,-1\}$ of the sign inclusion.
+The induced map on $H^2$ is therefore split injective,
+so the vanishing of the image of $\alpha$ implies
+$\alpha=0$.
+Every unit is $1+x$ for $x\in\mathfrak m_D$, and
+$2\mathfrak m_D=0$ gives $(1+x)^2=1+x^2$.
+Since $-1=1+2$ and $2$ is the image of $t$, this proves
+the stated square criterion.
+
+In the one-parameter case the quotient is
+\[
+ D\simeq(\Z/4)[\epsilon]/(2\epsilon,\epsilon^d-2).
+\]
+Indeed $\mathfrak m t=(\epsilon^{d+1})$, so all higher
+terms of $t$ disappear in $D$.
+The square of an element of $\mathfrak m_D$ has only
+even powers of $\epsilon$.
+It can equal $2=\epsilon^d$ exactly when $d$ is even,
+in which case $\epsilon^{d/2}$ is a square root.
+\end{proof}
+
+\begin{remark}[Why an arbitrary higher period does not give the same proof]
+For $B=k[\epsilon]/(\epsilon^3)$ and $t=\epsilon^2$,
+the quotient is
+\[
+ D=(\Z/4)[\epsilon]/(2\epsilon,\epsilon^2-2).
+\]
+Its unit group is cyclic of order four, generated by
+$1+\epsilon$, and $(1+\epsilon)^2=-1$.
+The sign coefficient map is consequently the inclusion
+$\Z/2\xrightarrow{\,2\,}\Z/4$.
+The kernel of its map on $H^2(S,-)$ is the image of the
+Bockstein
+\[
+ H^1(S,\Z/2)\longrightarrow H^2(S,\Z/2),
+\]
+which can contain nonzero reductions of integral
+two-torsion classes.
+Thus descent over this coefficient ring need not
+detect the entire class $\alpha$, although it detects
+all its integral two-cycle evaluations.
+This is a coefficient-group limitation, not a claim
+that such a deformation with nonzero $\alpha$ occurs
+for an actual spectral surface.
+\end{remark}
+
+\section{Why rational geometry and the time action do not contradict it}
+
+The scalar-time action tensors a deformation with a
+rank-one local system pulled back from $S^1$.
+For a unit $v$ congruent to one, its effect on the period
+is $t\mapsto vt$, with the chosen holonomy convention.
+This preserves the ideal $(t)=(2)$.
+
+More explicitly the complete smooth formal model
+\[
+ \mathcal R=A[[x_1,\ldots,x_d,u]],\qquad t=2(1+u)
+\]
+has the weight-one action
+\[
+ 1+u\longmapsto(1+w)(1+u),\qquad x_i\longmapsto x_i.
+\]
+At the $A$-valued origin the period is two.
+The special fiber has $t=0$ identically.
+After inverting two, the characteristic-zero formal
+germ is smooth and the period is an independent smooth
+coordinate near its value two, since $dt=2\,du$.
+Its scalar direction is precisely the usual
+one-dimensional time-unit factor.
+Thus even integral formal smoothness, arbitrary spatial
+deformation directions, rational formal smoothness, and
+a weight-one time action are all compatible with
+\eqref{eq:strong}.
+
+This model is not asserted to arise from a spectral
+surface or from an actual lattice sheaf with odd
+ramification.  It shows exactly why the listed formal
+geometric facts alone do not contradict the restriction.
+What is still needed is a geometric source of a period
+deformation that is not a unit multiple of two, or a
+different argument excluding the resulting entirely
+vertical zero-period locus.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KL}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization---
+An approach by contact isotopies},
+\href{https://arxiv.org/html/2408.04085v1}{arXiv:2408.04085v1},
+Section 1.2 (general coefficient categories),
+Proposition 3.11, Theorem 3.15, and Proposition 4.18.
+\bibitem{Period}
+\emph{Full-period continuation and a deformation-theoretic
+parity criterion}.
+Companion note \path{full_period_deformation_parity.tex}.
+\bibitem{Derivative}
+\emph{The central period derivative and a phase-cohomology
+parity criterion}.
+Companion note \path{central_period_derivative.tex}.
+\end{thebibliography}
+\end{document}

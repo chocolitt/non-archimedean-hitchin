@@ -1,0 +1,421 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\title{Flatness of the integral deformation ring suffices for ramification parity}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For a full smooth connected embedded spectral surface arising from a
+semisimple $\Q_2$-representation, flatness of the actual unframed integral
+deformation ring of the residual lattice sheaf implies numerical
+ramification parity.  No condition on two-torsion in first homology,
+generic reducedness, or characteristic-zero formal smoothness is needed.
+The additional input is even-dimensionality of every reduced
+irreducible character-space component of a projective group, not just
+even-dimensionality of a tangent space.
+Even without flatness, numerical parity follows if the
+characteristic-zero spatial character germ has dimension at least
+$2q(S)$; failure of parity forces its dimension to be at most
+$2q(S)-2$.
+We do \emph{not} prove the required integral flatness.
+
+\section{Even-dimensional reduced character components}
+
+For a connected smooth projective complex variety $X$, let
+$M_B^{\mathrm{irr}}(X,r)$ be the open subscheme of the
+$\mathrm{GL}_r$ character scheme parametrizing irreducible
+representations.
+
+\begin{proposition}\label{prop:even}
+Every irreducible component of the reduced complex analytic germ of
+$M_B^{\mathrm{irr}}(X,r)$ at any of its points has even complex
+dimension.  This statement allows the corresponding components of
+the full scheme to be generically nonreduced.
+\end{proposition}
+
+\begin{proof}
+If $X$ is zero-dimensional or is a curve of genus zero or one,
+its fundamental group is abelian.  The irreducible complex
+representations have rank one, and their character spaces
+have dimension zero or two; the higher-rank irreducible loci
+are empty.  If $X$ is a curve of genus at least two, take $C=X$.
+Otherwise choose a smooth sufficiently ample complete-intersection
+curve $C\subset X$ of genus at least two.
+The Lefschetz theorem gives
+$\pi_1(C)\twoheadrightarrow\pi_1(X)$.
+The induced map of representation schemes is a closed immersion:
+its equations require the kernel of this surjection to act trivially.
+Taking invariants is exact for $\mathrm{GL}_r$ over $\C$, so the
+induced map
+\[
+ M_B(X,r)\longrightarrow M_B(C,r)
+\]
+is also a closed immersion of schemes, including their possible
+nilpotents.  Surjectivity of the group homomorphism preserves
+irreducibility in both directions.
+
+Work therefore in the smooth irreducible curve moduli space
+$M=M_B^{\mathrm{irr}}(C,r)$.
+Its underlying real manifold has the usual hyperk\"ahler structures:
+$J$ is the Betti/de Rham complex structure and $I$ is the Higgs
+complex structure, with $IJ=-JI$.
+Smoothness of the irreducible curve representation locus is
+\cite[Lemma 11.2]{SimpsonII}; quotienting by the free
+$\mathrm{PGL}_r$ action gives the smooth character locus.
+The hyperk\"ahler structures and restriction maps used here are
+described in \cite[Sections 3.2--3.3]{BHS}.
+
+Let $Y\subset M$ be the reduced image of the restriction map.
+It is a closed $J$-algebraic subset.
+Restriction of Higgs bundles gives an algebraic map
+\[
+ M_{\mathrm{Dol}}^{\mathrm{st}}(X,r)
+       \longrightarrow M_{\mathrm{Dol}}^{\mathrm{st}}(C,r)
+\]
+on the zero-rational-Chern-class moduli.
+Restriction of the harmonic metric shows that this map commutes,
+on points, with nonabelian Hodge correspondence
+\cite[Lemma 3.1 and Section 3.2]{BHS}.
+The correspondence is a homeomorphism
+\cite[Proposition 7.8 and Theorem 7.18]{SimpsonII}.
+Consequently its image, viewed in $(M,I)$, is the same subset $Y$,
+and is Euclidean closed.  It is also algebraically constructible
+by Chevalley's theorem.  A Euclidean-closed constructible subset
+of a complex algebraic variety is Zariski closed: it contains a
+dense Zariski-open subset of each component of its Zariski
+closure, whose Euclidean closure is that component.
+Thus $Y$ is reduced complex analytic for both $I$ and $J$.
+This recovers the aspect of
+\cite[Theorem 3.2 and Corollary 3.4]{BHS} needed here without
+treating a singular or nonreduced source moduli space as a
+smooth manifold.
+
+Consider one irreducible $J$-analytic branch of $Y$ in a small
+neighborhood of the specified point.  Its $J$-smooth locus,
+after removing the other branches, contains a nonempty relatively
+Euclidean-open subset of $Y$.  The regular locus of the reduced
+$I$-analytic space $Y$ is Euclidean open and dense in the same
+underlying space, so it meets that subset.
+At a point of intersection, $Y$ is an embedded smooth real
+submanifold for both descriptions, with the same real tangent
+space.  This tangent is invariant under both $I$ and $J$, hence
+is a quaternionic vector space.  Its real dimension is divisible
+by four and its $J$-complex dimension is even.  The dimension
+of the chosen branch is this dimension.
+Nothing in this argument removes, or makes an assertion about,
+nilpotents in the full character scheme.
+\end{proof}
+
+\begin{remark}\label{rem:framed}
+The proposition concerns \emph{unframed character} spaces.
+At an irreducible representation, passage to the framed
+representation scheme adds $r^2-1$ smooth orbit directions.
+Its component dimensions need not be even.
+The integral deformation ring used below is unframed.
+\end{remark}
+
+\section{Coefficient fields and full formal germs}
+
+\begin{corollary}\label{cor:coeff}
+Let $K$ be a field of characteristic zero and let
+$\rho:\pi_1(X)\to\mathrm{GL}_r(K)$ be absolutely irreducible.
+The full unframed characteristic-zero deformation ring at
+$\rho$ has even Krull dimension.  Its product with one
+scalar-time formal coordinate has odd Krull dimension.
+\end{corollary}
+
+\begin{proof}
+The finitely many matrices on generators of $\pi_1(X)$ are
+defined over a finitely generated subfield $F\subset K$.
+They give an absolutely irreducible $F$-representation.
+Choose an embedding $F\hookrightarrow\C$.
+The character scheme is defined by a finite presentation over
+$\Q$, and the chosen character is an $F$-rational point after
+base change to $F$.  Local dimension at this point is unchanged
+by either field extension $F\subset K$ or $F\hookrightarrow\C$,
+and by completion of the local ring.
+Thus Proposition~\ref{prop:even} applies to its dimension.
+This coefficient comparison is used only for the dimension of
+a finite-type algebraic germ; it compares no harmonic maps,
+Liouville periods, or spectral points between coefficient fields.
+
+For clarity, let $d_j$ be the dimensions of all the reduced
+irreducible branches of the resulting complex character germ.
+Each $d_j$ is even, so its local dimension $\max_j d_j$ is even.
+Nilpotents do not change Krull dimension, and completion
+preserves local dimension.  Adding one formal variable gives
+dimension
+\[
+ \max_j(d_j+1),
+\]
+which is odd.  No equidimensionality or generic reducedness
+assumption is involved.
+Residual Schur and the smooth $\mathrm{PGL}_r$ orbit identify
+the unframed deformation ring with the completed character
+local ring.
+\end{proof}
+
+\section{The strengthened parity criterion}
+
+Retain the actual lattice-sheaf construction and the full smooth
+spectral hypotheses of \cite{Period,Zero}.
+Thus $X$ is a smooth projective complex surface,
+$\rho:\pi_1(X)\to\mathrm{GL}_r(\Q_2)$ is semisimple, and its
+full spectral surface
+\[
+ \pi:S\hookrightarrow T^*X\longrightarrow X
+\]
+is smooth, connected, reduced, embedded, and finite over $X$.
+Let $R$ be its ramification divisor, so
+$\mathcal O_S(R)=\omega_{S/X}$, and write
+\[
+ \alpha=[R]\bmod2,\qquad
+ \Lambda_S=H^2(S,\Z)/\tors.
+\]
+Put $A=\Z_2$ and $k=\F_2$.
+The original ordinary lattice sheaf $P_0$ on
+$X_{\mathbb R}\times S^1$ has finite free $A$-stalks
+and actual full-period continuation $2\operatorname{id}$.
+Set $Q=P_0/2P_0$.
+Let $\mathcal R_Q$ be its complete Noetherian unframed
+Schur deformation ring, parametrizing all ordinary
+free-stalk cellular deformations, with no fixed-period
+condition.  The integral sheaf $P_0$ gives a distinguished
+$A$-valued point.  The full-period comparison gives
+$\End_k(Q)=k$ and, using semisimplicity, absolute
+irreducibility of $\rho$ \cite{Period,Zero}.
+
+\begin{theorem}\label{thm:flat}
+If $\mathcal R_Q$ is flat over $A$, then
+\[
+ [R]\in2\Lambda_S.
+\]
+Consequently the spectral point is realized by a stable
+Higgs bundle on $X$ with vanishing rational Chern classes.
+No assumption on $H_1(S,\Z)[2]$, generic reducedness,
+or characteristic-zero formal smoothness is required.
+\end{theorem}
+
+\begin{proof}
+Suppose instead that numerical ramification parity fails.
+Write
+\[
+ H_1(S,\Z)=
+ \Z^b\oplus\bigoplus_{i=1}^s\Z/2^{n_i}
+            \oplus T_{\mathrm{odd}},
+ \qquad b=2q(S),\quad n_i\geq1.
+\]
+The full nonlinear zero-period theorem and formal
+period divisibility identify the \emph{whole} special
+fiber deformation ring as
+\begin{equation}\label{eq:special}
+ \mathcal R_Q/2\mathcal R_Q
+ \simeq
+ k[[x_1,\ldots,x_b,y_1,\ldots,y_s]]/
+             (y_1^{2^{n_1}},\ldots,y_s^{2^{n_s}}).
+\end{equation}
+Here it is failure of numerical parity that makes every
+characteristic-two period zero; see \cite[Sections 3--4]{Zero}.
+We retain the nonreduced factors in \eqref{eq:special}.
+
+The flat-special-fiber proposition of \cite[Section 5]{Zero}
+now applies:
+\[
+ \mathcal R_Q
+ \simeq A[[x_1,\ldots,x_b,y_1,\ldots,y_s]]/(f_1,\ldots,f_s),
+ \qquad \bar f_i=y_i^{2^{n_i}}.
+\]
+Indeed, flatness makes reduction of the defining ideal exact;
+lifts of the displayed special-fiber equations generate that
+ideal by Nakayama.  Their reductions are a regular sequence,
+so the lifts give a relative complete intersection.
+Invert two, localize at the point induced by the distinguished
+$A$-section, and complete.  Denote the resulting
+characteristic-zero formal ring by $\mathcal R_\eta$.
+The same regular sequence gives
+\begin{equation}\label{eq:even-dimension}
+ \dim\mathcal R_\eta=b+s-s=b=2q(S).
+\end{equation}
+
+At the distinguished rational point, all cellular
+generization maps are invertible, and they remain so
+in any Artin $\Q_2$-deformation.
+Thus this \emph{full} rational deformation germ is the
+germ of the corresponding local system on $X\times S^1$.
+Its spatial representation is $\rho$, and its time
+monodromy is a scalar unit (two in the deck convention).
+Absolute irreducibility implies Schur's lemma over every
+Artin deformation: by induction through small ideals,
+every endomorphism of a spatial lift is scalar.
+Consequently the commuting time monodromy supplies
+exactly one independent scalar formal coordinate.
+If $\mathcal R_\rho$ is the full unframed spatial
+characteristic-zero deformation ring, this proves
+\[
+ \mathcal R_\eta\simeq\mathcal R_\rho[[u]].
+\]
+Corollary~\ref{cor:coeff} makes its dimension odd.
+Equivalently, all spatial reduced component dimensions
+are even and the dimensions after adding time are all
+odd; their maximum is odd.  This contradicts
+\eqref{eq:even-dimension}, without a smoothness or
+reducedness assumption on either full rational ring.
+
+Finally choose an integral lift of $[R]/2$ modulo torsion.
+It is of Hodge type $(1,1)$, hence is the first Chern
+class of a holomorphic line bundle $L$ on $S$.
+Thus $c_1(L)=[R]/2$ in rational cohomology; an actual
+isomorphism $L^{\otimes2}\simeq\omega_{S/X}$ is not
+asserted here.
+The smooth Lagrangian spectral calculation of
+\cite[Section 4]{Period} then gives
+\[
+ E=\pi_*L,\qquad
+ \ch(E)=\pi_*\exp\bigl(c_1(L)-[R]/2\bigr)=r.
+\]
+The tautological cotangent coordinates define the
+integrable Higgs field.
+Since $S$ is integral and spectrally embedded, its
+generic Higgs module is one-dimensional over the
+field $\C(S)$ and has no proper nonzero invariant
+subspace.  Thus it is stable for every polarization,
+with the required rational Chern-class vanishing.
+\end{proof}
+
+\begin{remark}
+This theorem subsumes both flatness criteria in
+\cite[Section 5]{Zero}.
+If $H_1(S,\Z)$ has no two-primary torsion, numerical
+parity further gives $\alpha=0$ and an actual
+holomorphic square root of $\omega_{S/X}$.
+Without that extra hypothesis, the conclusion here is
+numerical parity, which is sufficient for the Higgs
+construction.
+Integral flatness remains an additional, unproved
+hypothesis; the even-dimensionality argument establishes
+no integral comparison with the curve representation
+scheme and removes no vertical components by itself.
+\end{remark}
+
+\section{A criterion without flatness}
+
+Let $\mathcal R_\rho$ denote the full unframed
+characteristic-zero spatial deformation ring at $\rho$, as above,
+and put
+\[
+ d=\dim\mathcal R_\rho,\qquad b=b_1(S,\Q)=2q(S).
+\]
+Here $d$ is the Krull dimension of the full formal germ, not
+the dimension of its Zariski tangent space.
+
+\begin{theorem}\label{thm:dimension}
+Under the same full smooth spectral hypotheses, failure of
+numerical ramification parity implies
+\[
+ d\leq b-2.
+\]
+In particular, $d\geq 2q(S)$ suffices for the stable
+zero-rational-Chern-class Higgs realization.
+This criterion requires no integral flatness, reducedness,
+equidimensionality, first-homology-torsion condition, or
+characteristic-zero formal smoothness.
+\end{theorem}
+
+\begin{proof}
+Suppose numerical parity fails, and put $T=\mathcal R_Q$.
+Equation~\eqref{eq:special} gives
+\[
+ \dim(T/2T)=b,
+\]
+including when this special fiber is nonreduced.
+Let $\mathfrak q$ be the kernel of the distinguished
+section $T\longrightarrow A$ furnished by $P_0$.
+This map is surjective as an $A$-algebra map, so
+$T/\mathfrak q=A$.  Consequently $\mathfrak q$ is prime,
+$2\notin\mathfrak q$, and
+$\mathfrak q\subsetneq\mathfrak m_T$.
+Concatenating a chain of primes below $\mathfrak q$ with
+this strict inclusion gives
+\[
+ \operatorname{ht}(\mathfrak q)+1\leq\dim T.
+\]
+For completeness the other dimension inequality needed here
+holds without any catenarity assumption:
+lift a system of $b$ parameters of $T/2T$ and adjoin $2$.
+These $b+1$ elements generate a $\mathfrak m_T$-primary
+ideal; Krull's height theorem therefore gives
+\[
+ \dim T\leq b+1.
+\]
+Completion of $T_{\mathfrak q}$ is the full generic
+deformation germ at the distinguished point and preserves
+dimension.  The spatial--time splitting used above yields
+\[
+ d+1
+ =\dim\widehat{T_{\mathfrak q}}
+ =\operatorname{ht}(\mathfrak q)
+ \leq b.
+\]
+Corollary~\ref{cor:coeff} makes $d$ even, and $b=2q(S)$
+is even.  Thus the displayed inequality strengthens to
+$d\leq b-2$.
+The contrapositive, followed by the spectral line-bundle
+construction in Theorem~\ref{thm:flat}, proves the last assertion.
+\end{proof}
+
+\begin{remark}
+The lower bound $d\geq2q(S)$ is not proved in general.
+It is independent of first-homology torsion and does not
+replace Krull dimension by tangent dimension.
+In particular, nonzero infinitesimal deformations of
+$\rho$ alone do not establish this hypothesis: they could
+belong to a nonreduced zero-dimensional germ.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BHS}
+I.~Biswas, S.~Heller, and L.~P.~Schaposnik,
+\emph{Branes and moduli spaces of Higgs bundles on smooth
+projective varieties}, Res. Math. Sci. \textbf{8} (2021),
+Paper No.~52.
+\href{https://arxiv.org/pdf/2005.02564}{arXiv:2005.02564v2},
+Lemma 3.1, Sections 3.2--3.3, Theorem 3.2.
+\bibitem{SimpsonII}
+C.~T.~Simpson,
+\emph{Moduli of representations of the fundamental group
+of a smooth projective variety II},
+Publ. Math. IH\'ES \textbf{80} (1994), 5--79.
+\href{https://www.numdam.org/item/PMIHES_1994__80__5_0.pdf}
+{Primary text}, Proposition 7.8, Theorem 7.18, Lemma 11.2.
+\bibitem{Zero}
+Companion note,
+\emph{Zero-period residual deformations are rank-one
+microlocal local systems},
+\texttt{zero\_period\_abelianization.tex}, Sections 3--5.
+\bibitem{Period}
+Companion note,
+\emph{Full-period continuation and a deformation-theoretic
+parity criterion},
+\texttt{full\_period\_deformation\_parity.tex}, Sections 3--4.
+\end{thebibliography}
+\end{document}

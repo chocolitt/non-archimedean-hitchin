@@ -1,0 +1,351 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\End}{\mathcal End}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Spec}{\operatorname{Spec}}
+
+\title{The adjoint root correspondence and its missing determinant correction}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We calculate the root part of the adjoint Higgs bundle associated
+with an arbitrary spectral line bundle on a smooth triple
+spectral surface with ordinary folds and cusps.
+The normalized ordered-pair cover need not embed in the
+cotangent bundle.  Its root line has an odd norm equal to the
+original ramification line, but that identity is already
+automatic for the trivial spectral line.
+The root/Cartan exact sequence and the degenerating trace
+pairing identify the corrections that cannot be discarded.
+These calculations neither construct a microlocal
+characteristic-zero lift for a $2$-adic representation nor
+prove ramification parity.
+
+\section{Covers and reflection divisors}
+
+Let $X$ be a connected smooth projective complex surface and
+let $\pi:S\hookrightarrow T^*X\to X$ be a full smooth connected
+reduced spectral surface of degree three.
+Assume that its projection has only etale points, ordinary
+folds, and ordinary cusps, with at least one cusp.
+The distinct residual double-cover construction over $S$
+is analyzed in \cite{Residual}; here the root differences
+are regarded as covectors over $X$.
+Write
+\[
+ R=\operatorname{Ram}(\pi),\qquad
+ \pi_*\OO_S=\OO_X\oplus E^\vee,\qquad e=c_1(E).
+\]
+The trace-free convention is used for the spectral covectors.
+Let $p:Y\to X$ be the smooth $S_3$-Galois closure, and let
+$q_i:Y\to S$ select the $i$th sheet.
+The curve $F_{ij}=F_{ji}$ is the fixed curve of the
+transposition $(ij)$.  Put
+\[
+ D=F_{12}+F_{13}+F_{23}.
+\]
+The following are actual divisor or line-bundle identities:
+\begin{equation}\label{eq:divisors}
+\begin{gathered}
+ \omega_{Y/X}=\OO_Y(D),\qquad
+ \OO_Y(D)=p^*\det E,\\
+ q_i^*R=F_{ij}+F_{ik}\quad(\{i,j,k\}=\{1,2,3\}).
+\end{gathered}
+\end{equation}
+These follow from the ordinary reflection models and the
+Vandermonde determinant; see \cite[Section 4]{Global}.
+
+Fix distinct $i,j,k$, put $q=q_k$, and let
+$\tau=(ij)$ be its deck involution.
+The residual branch curve on $S$ is denoted by $D_0$.
+Then
+\begin{equation}\label{eq:q}
+\begin{gathered}
+ q^*D_0=2F_{ij},\qquad q^*R=F_{ik}+F_{jk},\\
+ q_*F_{ij}=D_0,\qquad q_*F_{ik}=q_*F_{jk}=R,\\
+ D_0=\pi^*B-2R,\qquad
+ \OO_X(B)=(\det E)^2.
+\end{gathered}
+\end{equation}
+Here $B$ is the reduced branch divisor of $\pi$.
+In particular $[D_0]=2(\pi^*e-[R])$.
+The pushforwards in \eqref{eq:q} have coefficient one:
+the maps on the indicated curves have degree one.
+
+\section{The exact root/Cartan sequence}
+
+Let $M$ be \emph{any} holomorphic line bundle on $S$.
+Put $\mathcal H=\pi_*M$, with its tautological Higgs field
+$\theta$.  No flatness or vanishing Chern-class condition
+is imposed on $\mathcal H$.
+The endomorphism bundle has Higgs field $[\theta,-]$.
+
+\begin{proposition}\label{prop:sequence}
+There is a line bundle on the ordered-pair cover $Y$,
+\begin{equation}\label{eq:N}
+ N_{ij}=q_i^*M\otimes q_j^*M^{-1}\otimes\OO_Y(F_{jk}),
+\end{equation}
+and an exact sequence of Higgs bundles on $X$,
+\begin{equation}\label{eq:sequence}
+ 0\longrightarrow p_*N_{ij}
+ \longrightarrow \End^0(\mathcal H)
+ \longrightarrow E\longrightarrow0.
+\end{equation}
+The Higgs field on $E$ is zero.
+The rank-six first term has generically the six ordered
+root differences, and
+\begin{equation}\label{eq:det}
+ \det(p_*N_{ij})=(\det E)^{-1}.
+\end{equation}
+The formula is independent of $M$.
+\end{proposition}
+
+\begin{proof}
+Use the self-product
+$Z=S\times_X S$ with its diagonal $\Delta$ and projections
+$\operatorname{pr}_1,\operatorname{pr}_2$.
+Finite duality identifies $\End(\mathcal H)$ with the
+pushforward from $Z$ of the invertible sheaf
+\[
+ \mathscr M=
+ \operatorname{pr}_1^*M\otimes
+ \operatorname{pr}_2^*(M^{-1}\otimes\omega_{S/X}).
+\]
+The off-diagonal reduced component is $Y$, with the
+two projections $q_i,q_j$.
+The ideal $I_\Delta\subset\OO_Z$ is a line bundle on
+this component, identified by restriction with
+$\OO_Y(-F_{ij})$.
+
+Here is a local check including the cusp.
+Choose a local generator $t$ for the degree-three algebra,
+with monic equation $f(t)=0$, and let $u$ be the second
+coordinate on $Z$.  Over $S$,
+\[
+ f(u)=(u-t)Q(u,t),\qquad
+ \OO_Z=\OO_S[u]/((u-t)Q).
+\]
+The ideal $(u-t)$ is annihilated by $Q$.
+Multiplication by $u-t$ identifies it, as a module,
+with $\OO_S[u]/(Q)$; restricting to the residual component
+identifies it with the divisor ideal $(u-t)\OO_Y$.
+Its zero divisor is $F_{ij}$ with multiplicity one.
+At a cusp one has explicitly
+\[
+ f(t)=t^3+xt+y,\qquad Q(u,t)=u^2+ut+t^2+x.
+\]
+The residual surface is smooth, and $u-t$ remains an
+equation for the smooth reflection curve, including
+the cusp point.  At an ordinary fold the same calculation
+applies, and off the diagonal the ideal is the unit ideal.
+The local identifications are intrinsic restriction maps,
+so they glue.
+
+Tensor the diagonal exact sequence by $\mathscr M$ and
+push forward to $X$.  Its first term is the pushforward
+from $Y$ of
+\[
+ q_i^*M\otimes q_j^*M^{-1}\otimes
+ q_j^*\omega_{S/X}\otimes\OO_Y(-F_{ij})
+       =N_{ij},
+\]
+where \eqref{eq:divisors} gives
+$q_j^*R-F_{ij}=F_{jk}$.
+The quotient is $\pi_*\omega_{S/X}=(\pi_*\OO_S)^\vee$.
+The quotient map on endomorphisms is
+\[
+ T\longmapsto\bigl(a\longmapsto
+             \operatorname{tr}(T\,m_a)\bigr),
+\]
+where $m_a$ denotes multiplication by $a$ on $\mathcal H$.
+This description is immediate over the etale locus and
+then holds everywhere by equality of morphisms between
+vector bundles.
+Evaluation at $a=1$ is ordinary trace.
+Taking its kernel gives \eqref{eq:sequence}, since
+$E=(\pi_*\OO_S/\OO_X)^\vee$.
+The quotient Higgs field is zero because
+$[\theta,m_a]=0$ and trace is cyclic.
+Finally $\det\End^0(\mathcal H)$ is trivial, so the exact
+sequence gives \eqref{eq:det}.
+\end{proof}
+
+Thus the Cartan-zero part is not harmless determinant
+bookkeeping.  The full adjoint determinant is trivial,
+but the root part alone has first Chern class $-e$,
+cancelled by the zero-Higgs quotient $E$.
+
+\section{The norm identity and the trace pairing}
+
+\begin{proposition}\label{prop:norm}
+The line in \eqref{eq:N} satisfies
+\begin{equation}\label{eq:norm}
+ N_{ij}\otimes\tau^*N_{ij}=q^*\OO_S(R),
+ \qquad \Nm_q(N_{ij})=\OO_S(R).
+\end{equation}
+The trace pairing on $\End^0(\mathcal H)$ induces a
+generically perfect pairing of root lines
+\begin{equation}\label{eq:pairing}
+ N_{ij}\otimes\tau^*N_{ij}\longrightarrow\omega_{Y/X}
+\end{equation}
+whose zero divisor is exactly $F_{ij}$, with multiplicity
+one.  In particular it is not a nondegenerate pairing of
+line bundles on all of $Y$.
+\end{proposition}
+
+\begin{proof}
+The involution exchanges $q_i,q_j$ and $F_{jk},F_{ik}$.
+The $M$ factors therefore cancel in the tensor product.
+This proves the first identity using \eqref{eq:q}.
+For the norm, $\Nm_q(q_i^*M)=\Nm_q(q_j^*M)$, and
+$\Nm_q\OO_Y(F_{jk})=\OO_S(q_*F_{jk})=\OO_S(R)$.
+This proves the second identity exactly, not merely
+after pullback or modulo two-torsion.
+
+Write $W=p_*N_{ij}$.
+Finite duality gives
+$W^\vee=p_*(N_{ij}^{-1}\otimes\omega_{Y/X})$.
+Generically the trace pairing pairs a root $(i,j)$
+only with its opposite $(j,i)$.
+Consequently its map $W\to W^\vee$ respects the
+$p_*\OO_Y$-actions after twisting one action by $\tau$.
+This compatibility holds everywhere: each failure of
+compatibility would be a morphism between vector bundles
+vanishing generically, and hence would be zero.
+It follows that the pairing is induced by
+\eqref{eq:pairing}.
+
+By \eqref{eq:divisors} and \eqref{eq:norm}, the line
+bundle of possible maps in \eqref{eq:pairing} is
+\[
+ \omega_{Y/X}\otimes
+ (N_{ij}\otimes\tau^*N_{ij})^{-1}
+       =\OO_Y(F_{ij}).
+\]
+The map is generically nonzero.  Its divisor is $F_{ij}$:
+the latter is an irreducible curve of negative square
+$-c/3$ by \cite[Section 4]{Global}, so it is the unique
+effective divisor in its linear-equivalence class.
+Indeed any effective equivalent divisor must contain
+$F_{ij}$ by negative intersection, and an ample
+intersection then forces multiplicity one and no
+remaining component.
+
+One can also check the multiplicity at a generic fold
+directly.  In a monogenic chart the root eigensublines
+inside $p^*\mathcal H$ are generated by
+$f(t)/(t-t_i)$.  Their trace contraction has coefficient
+$f'(t_i)f'(t_j)$.
+Finite-duality normalization divides by the
+Vandermonde, up to a unit, leaving a unit times
+$t_i-t_j$.  This gives the same simple zero on $F_{ij}$.
+\end{proof}
+
+The odd norm transfer in \eqref{eq:norm} is real, but is
+already present when $M=\OO_S$:
+\[
+ N_{ij}=\OO_Y(F_{jk}),\qquad
+ \Nm_q\OO_Y(F_{jk})=\OO_S(R).
+\]
+It therefore does not supply a half-ramification line.
+Nor can one discard the degeneracy of
+\eqref{eq:pairing}.  Twisting $N_{ij}$ by a line $T$
+to make its opposite-root pairing nondegenerate would
+at least require the additional norm equation
+\[
+ T\otimes\tau^*T\simeq\OO_Y(F_{ij}).
+\]
+No solution to this equation is provided by the
+nondegenerate trace form on the full adjoint.
+
+\section{The ordinary-cusp image defect and even symmetric transfers}
+
+At a cusp, the map defined by a single ordered root
+difference is itself nonnormal.
+This can be computed without normalizing the
+Lagrangian generating function.
+The trace-free algebra has basis
+$t,t^2+2x/3$.
+The associated map $E\to\Omega_X^1$ is invertible at
+the cusp by \cite[Lemma 4]{Global}, so these basis
+coefficients form an invertible local cotangent frame.
+Put
+\[
+ z=t_i-t_j,\quad w=t_k,\quad
+ x=-\frac{z^2+3w^2}{4},\quad
+ y=\frac{wz^2-w^3}{4}.
+\]
+In this frame the two root-difference coefficients
+are $z$ and $-wz$.
+The analytic algebra of the cotangent image is therefore
+\[
+ A=\C\{z,w^2,wz,w^3\}\ \subset\
+ B=\C\{w,z\}.
+\]
+The normalization quotient $B/A$ has length one,
+represented by $w$, and the conductor in $B$ is
+$(z,w^2)B$.
+In particular the normalization is not an immersion
+at the cusp.
+This is a codimension-two correction and affects
+degree-four Chern data, not the first Chern class.
+It does not change \eqref{eq:divisors},
+\eqref{eq:sequence}, or \eqref{eq:norm}.
+No assertion is made that these are the only possible
+identifications in the root image away from the cusp.
+
+\begin{proposition}\label{prop:even}
+Every $\tau$-invariant integral combination of the three
+reflection divisors has even pushforward to $S$ modulo
+integral torsion.
+Explicitly,
+\begin{align*}
+ q_*\bigl(aF_{ij}+b(F_{ik}+F_{jk})\bigr)
+   &=aD_0+2bR\\
+   &=2\bigl(a\pi^*e+(b-a)R\bigr).
+\end{align*}
+The anti-invariant difference $F_{ik}-F_{jk}$ has zero
+pushforward.  In particular $q_*D=2\pi^*e$.
+\end{proposition}
+\begin{proof}
+These are precisely the pushforward and discriminant
+identities in \eqref{eq:q}.  Cusps are codimension two
+and introduce no additional divisor coefficients.
+\end{proof}
+
+An individual reflection does push to the odd multiple
+$R$, as the norm calculation already exhibits.
+Thus the conclusion is not that every conceivable
+root correspondence loses $R$.  Rather, the
+canonical relative-canonical and symmetric integral
+reflection transfers are even, while the available
+odd norm identity is automatic and its trace pairing
+has the explicit missing reflection factor.
+An argument using the actual adjoint lattice sheaf
+would still have to construct additional microlocal
+data controlling these corrections.
+The perfect trace form on the original representation,
+and the displayed algebraic identities alone, do not
+construct the required half-ramification class.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Global}
+\emph{Global constraints in the ordinary spectral-cusp case},
+project note \texttt{global\_cusp\_constraints.tex}.
+\bibitem{Residual}
+\emph{The residual double cover is not a smooth spectral surface},
+project note \texttt{residual\_double\_spectral\_obstruction.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,319 @@
+\section{From a singular microsheaf to a monodromy relation}
+\label{comp:section}
+
+The construction from a harmonic map gives a sheaf near the singular
+spectral variety, whereas the disk calculation concerns the link of a
+homogeneous cone. We explain the passage between these two settings.
+The point is to retain the action of paths on microstalks: an abstract
+identification of two algebras would not be sufficient.
+We first extend the germ along radial dilation, then identify the
+algebra acting on its microstalk, and finally compare the orientation
+normalization with the half-canonical line.
+
+Continue the notation of \S\ref{disk:section}: $C\subset W=\mathbb C^4$
+is the cubic cone, $U=C\setminus\{0\}$, and $\Lambda$ is its
+Legendrian link. The real symplectic form is $\operatorname{Re}\Omega$.
+Put
+\[
+ E=a\partial_a+b\partial_b+c\partial_c+d\partial_d,
+ \qquad \lambda=\iota_{E/2}\Omega.
+\]
+Then $d\lambda=\Omega$ and $\lambda|_U=0$. Consequently
+$C\times\{0\}$ is a singular Legendrian subset of the real
+contactification
+\[
+ \bigl(W\times\mathbb R_t,\ dt-\operatorname{Re}\lambda\bigr).
+\]
+Let $k$ be a field of characteristic different from two. We use the
+microsheaves and microstalks defined in \S\ref{arith:sheaf}. A rank-one
+microstalk means one copy of $k$ in a single degree; it makes no
+assertion about the dimensions of ordinary sheaf stalks.
+
+\subsection{Extending a germ along the cone}
+\label{comp:radial-subsection}
+
+The Liouville vector field of $\operatorname{Re}\lambda$ is $E/2$.
+Its flow is radial dilation. On the contactification it lifts to
+\[
+ \varphi_s(z,t)=(e^{s/2}z,e^st).
+\]
+This flow preserves $C\times\{0\}$, including its vertex.
+
+\begin{lemma}\label{comp:radial}
+Let $\mathcal F$ be a microsheaf germ near $(0,0)$ with support
+contained in $C\times\{0\}$. It extends to a microsheaf supported
+on the entire cone in the radial contactification. The extension
+identifies its microstalk local system on a small link with that on
+any larger link.
+\end{lemma}
+
+\begin{proof}
+We use the conicity argument of \cite[Remark~9.23]{NS}. Quantization
+of the contact isotopy $\varphi_s$ transports microsheaves and gives
+a family depending on $s$. The generating contact vector field is
+$E/2+t\partial_t$, and its contact Hamiltonian is
+\[
+ (dt-\operatorname{Re}\lambda)(E/2+t\partial_t)=t.
+\]
+This vanishes on $C\times\{0\}$. The cotangent coordinate in the
+isotopy-parameter direction is the negative of this Hamiltonian,
+so it is zero on the transported support.
+A sheaf with this property is locally constant in that direction.
+Thus the transported object is identified with the original one
+wherever both are defined. This argument concerns conic microsupport,
+and does not require it to be smooth.
+
+Represent $\mathcal F$ on a sufficiently small radial neighborhood
+$B$ of the vertex. Transport it to $\varphi_s(B)$ for $s\geq0$.
+For $s\leq s'$, the preceding argument gives an identification on
+$\varphi_s(B)$ of the two transported objects. These identifications
+are coherent under composition, since they come from quantization of
+the same isotopy. Descent on the increasing cover
+$\{\varphi_s(B)\}_{s\geq0}$ gives the extension.
+
+All comparisons use a finite interval of flow parameters. Equivalently,
+one may work on $B$ with the contracting flow, which stays in $B$.
+In particular, the proof retains the given object near the vertex;
+it does not extend by zero across a boundary sphere. The parameter
+space is contractible, so transport introduces no new monodromy.
+\end{proof}
+
+\subsection{The algebra of the link}
+\label{comp:algebra-subsection}
+
+Fix $x\in\Lambda$. Write
+\[
+ A=CE_*(\Lambda;W;k)
+\]
+for the ordinary based-loop Chekanov--Eliashberg algebra of
+\S\ref{disk:section}. Thus $A$ includes the chains on the based loop
+space and there is a unital homomorphism
+\begin{equation}\label{comp:coefficient-map}
+ k[\pi_1(\Lambda,x)]\longrightarrow H_0(A).
+\end{equation}
+We do not assume this map is injective. The disk calculation is
+precisely what supplies a relation in its kernel.
+We keep the homological grading used there; putting $A^i=A_{-i}$
+gives the cohomological convention used for derived categories.
+
+\begin{proposition}\label{comp:action}
+Let $\mathcal F$ be a microsheaf on the radial contactification
+supported on $C\times\{0\}$. Its microstalk at $x$ carries a
+derived action of $A$. Under this action, the image of a loop in
+\eqref{comp:coefficient-map} acts on microstalk cohomology by
+microlocal transport around that loop, up to replacing every loop by
+its inverse according to opposite-category conventions.
+\end{proposition}
+
+We recall the comparison theorems used in the proof. A
+\emph{stopped wrapped Fukaya category} of $(W,\Lambda)$ is a category
+of exact Lagrangian submanifolds: the Liouville one-form restricts to
+an exact one-form on each such submanifold. The \emph{stop} is the
+Legendrian $\Lambda$ at infinity, which the wrapping used to define
+morphisms is forbidden to cross. Its morphisms
+are Floer complexes; holomorphic polygons supply their compositions
+and higher associativity homotopies. Such a category is called an
+$A_\infty$ category. Near $x\in\Lambda$ there is a small exact
+Lagrangian disk linking the stop; denote its object by $D_x^{\rm Fuk}$.
+Only this object and its endomorphism algebra are needed here.
+A Weinstein manifold is an exact symplectic manifold whose Liouville
+flow is adapted to an exhausting Morse function. In our example the
+flow is radial and the function is the squared norm, with its sole
+critical point at zero.
+A \emph{compact object} of a sheaf category is one for which
+$\operatorname{RHom}$ out of that object commutes with arbitrary
+direct sums, or equivalently here with filtered colimits. This is
+categorical compactness, rather than a condition on ordinary support.
+
+\begin{proof}[Proof of Proposition~\ref{comp:action}]
+The relative core of the stopped pair $(W,\Lambda)$ is $C$: it is
+the union of the ordinary core $\{0\}$ and the inward radial
+trajectories from the stop. The ambient manifold is Weinstein and its
+core is subanalytic. A \emph{stable polarization} is a Lagrangian
+subbundle of the tangent bundle after adding trivial symplectic
+directions. Here a constant real Lagrangian plane in each tangent
+space gives such a choice without adding directions. The comparison
+theorem \cite[Theorem~1.4, Corollary~7.22]{GPS} gives a fully faithful
+functor from the stopped wrapped Fukaya category, with an opposite
+category as appropriate, to compact microsheaves on the relative
+core. It sends $D_x^{\rm Fuk}$ to an object $D_x$ which
+\emph{corepresents the microstalk}: there is an identification
+\[
+ \operatorname{RHom}(D_x,\mathcal F)\simeq \mathcal F_x^{\rm micro}.
+\]
+The surgery comparison \cite[Theorems~1.1--1.2]{AE} identifies the
+endomorphism algebra of $D_x^{\rm Fuk}$ with $A$. Hence the displayed
+complex has the required algebra action. This applies whether or not
+$\mathcal F$ is compact: the compact corepresentative $D_x$ defines
+the same $\operatorname{RHom}$ functor on the entire microsheaf category.
+
+We must still identify the coefficient action. In the AE construction,
+thicken $\Lambda$ to a small cotangent disk bundle and choose a handle
+decomposition with one top handle. The coefficient algebra comes
+from a cotangent fiber in this thickening. In
+\cite[Lemma~4.2]{AE}, the comparison on that algebra satisfies
+$\alpha=\psi\circ\beta$, where $\alpha$ is the usual
+cotangent-fiber-to-based-loop comparison and $\beta$ is the surgery
+map. Thus this is a comparison retaining the specified loop map.
+It is valid for the lens space $\Lambda$; simple connectedness of
+$\Lambda$ is not a hypothesis.
+
+Compatibility with paths whose endpoints vary is given by
+\cite[Theorem~86 and equations~(41)--(42)]{ELDuality}. Those equations
+compare distinct cotangent fibers and identify composition, on
+cohomology, with concatenation of the resulting paths. Under the
+sheaf comparison, short cotangent-fiber continuation is ordinary
+microstalk continuation. This follows from its construction by local
+Morse tests: see \cite[Theorems~3.6, 4.28, 5.36]{GPS}, together with
+the continuation maps of Proposition~5.14 and Corollary~5.30 there.
+The compatibility with the ambient microlocal embedding is
+\cite[Proposition~7.24]{GPS}.
+
+Concretely, subdivide a loop into paths in small charts on the smooth
+support. In each chart a linking disk is a cotangent fiber times a
+fixed normal factor, and its continuation is the local integral
+generator. Both comparisons carry that generator to continuation of
+the microstalk. Composing the paths proves the assertion. This is
+the extra compatibility that would be absent from an abstract
+algebra isomorphism.
+\end{proof}
+
+\begin{remark}\label{comp:coefficients}
+The comparison in Proposition~\ref{comp:action} works over $k$ in
+positive characteristic. This merits explanation: it must not be
+deduced by reducing an unspecified complex equivalence modulo $p$.
+EL use an arbitrary coefficient field and oriented chains in their
+based-loop construction. A potential source of denominators is
+multiple covering of the holomorphic planes used to compactify disk
+moduli spaces. The analytic input \cite[Theorem~1.1 and
+\S2.1]{EkholmSurgery} uses asymptotic markers to remove these
+symmetries; it explicitly produces integer counts. Relative spin
+structures give coherent orientations for the disk counts
+\cite[Appendix~A]{ELDuality}.
+
+The surgery quasi-isomorphism is triangular for an action filtration,
+with diagonal counts $\pm1$; see
+\cite[Theorem~1.3(1)]{EkholmSurgery} and \cite[Remark~3.3]{AE}.
+The proof of \cite[Theorem~1.2]{AE} has the same property after its
+coefficient comparison. These units stay invertible in every field,
+and tensor products of coefficient quasi-isomorphisms remain
+quasi-isomorphisms over a field. Thus the positive-characteristic
+statement is extracted from the oriented chain constructions and their
+proofs; no semisimplicity or division by a group order is used.
+All algebras here are ordinary based-loop algebras. A relation proved
+only in a completed algebra would require a separate comparison.
+\end{remark}
+
+\subsection{The normalization of the coefficient line}
+\label{comp:normalization-subsection}
+
+Recall the grading and orientation data of \S\ref{arith:transport},
+often called \emph{brane data}. The grading fixes the degree of a
+microstalk; the orientation data fix the signs in its continuation
+and in disk counts. A complex symplectic manifold has canonical
+ambient data, and an ordinary spin structure on a smooth complex
+Lagrangian supplies the remaining choices
+\cite[Theorem~1.1 and Corollary~1.2]{CKNS}.
+
+In the present case $U$ retracts onto $S^3/\mu_3$. Hence
+\[
+ H^1(U,\mathbb Z/2)=H^2(U,\mathbb Z/2)=0.
+\]
+The spin structure exists and is unique. Fix this \emph{integral}
+choice and extend coefficients to $k$. This specifies the ordinary
+local system on $U$ associated to a microsheaf with rank-one
+microstalks. We call it the \emph{normalized coefficient line}.
+
+\begin{remark}\label{comp:kspin}
+The terminology ``$k$-spin structure'' in \cite{CKNS} allows more
+choices: its trivializations form a torsor for $H^1(U,k^\times)$.
+An arbitrary such choice could multiply the normalized monodromy by
+a cubic character. We always use the image of the unique ordinary
+spin structure, rather than choose a new coefficient-dependent
+trivialization.
+\end{remark}
+
+This convention is also the one needed for the coherent spectral
+line. Recall the quotient-character modules $M_0,M_1,M_2$ of
+\S\ref{sec:cubic}. By Lemma~\ref{num:half}, one has
+$\omega_U\simeq M_1|_U$, and its square root is $S=M_2|_U$.
+Square roots with their square identifications form a
+torsor for $H^1(U,\mu_2)$, so this root is unique. A \emph{symbol} here
+means the leading coherent line of a filtered quantization of a
+simple microlocal generator. Its transition functions include the
+square root of the canonical Jacobian
+\cite[Theorem~6.1, equation~(6.1), Theorem~9.1]{DS}. Thus, if
+$\ell$ is a normalized complex coefficient line, the corresponding
+coherent line is
+\begin{equation}\label{comp:half-form}
+ S\otimes_{\mathcal O_U}(\ell\otimes_{\mathbb C}\mathcal O_U).
+\end{equation}
+Locally, replacing $\omega_U$ by a relative canonical bundle makes
+no difference after trivializing the canonical bundle of the base.
+
+These data are preserved under the holomorphic symplectic germ
+isomorphism used to put a spectral singularity in cubic form.
+Indeed, an exact change of Liouville primitive lifts it to a real
+contact transformation; quantization of that transformation transports
+microsheaves \cite[Theorem~4.10]{CKNS}. Its differential on the
+contact distribution is complex symplectic and preserves the
+canonical ambient data. The spin structure transports to the unique
+one on $U$. A quantizing kernel is defined along its graph on a
+contractible ambient neighborhood containing the vertex, so its
+rank-one ambiguity is constant there. It cannot introduce a cubic
+character solely on the punctured support.
+
+\subsection{Applying a relation in the algebra}
+\label{comp:consequence-subsection}
+
+Identify $\pi_1(U)=\pi_1(\Lambda)=\mu_3$, and let $r$ be a
+generator. Proposition~\ref{disk:norm-relation} gives
+\begin{equation}\label{comp:norm-boundary}
+ [1+r+r^2]=0\qquad\text{in }H_0(CE_*(\Lambda;W;k)).
+\end{equation}
+Here the three terms are images under the coefficient map
+\eqref{comp:coefficient-map}.
+
+\begin{corollary}\label{comp:monodromy}
+Let $\mathcal F$ be a microsheaf
+germ at the cubic vertex supported on the full cubic lift, with a
+rank-one microstalk. If $T\in k^\times$ is the monodromy of its
+normalized coefficient line around $r$, then
+\[
+ T^3=1,\qquad 1+T+T^2=0.
+\]
+If $\operatorname{char}k>3$, then $T$ has order exactly three.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{comp:radial} extends the germ to the cone, and
+Proposition~\ref{comp:action} identifies the coefficient action with
+microstalk transport. Apply Corollary~\ref{disk:module-monodromy}
+to this module. In particular, the unit of the algebra acts as the
+identity of the microstalk, so the boundary relation gives precisely
+the asserted polynomial in $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{geom:classification} identifies the embedded spectral
+germ at $y$ with the cubic. The arithmetic construction in
+\S\ref{arith:section} supplies a microsheaf germ with full cubic
+support and rank-one microstalk; the preceding normalization discussion
+identifies its coefficient with $L_k$. Hence
+Corollary~\ref{comp:monodromy} shows that $T$ has order three.
+
+For any multiplicative character $\chi:k^\times\to\mathbb C^\times$,
+the element $\chi(T)$ is either a nontrivial cubic root or one. In the
+first case \eqref{comp:half-form} has class $M_0|_U$ or $M_1|_U$;
+in the second it has class $M_2|_U$. Proposition~\ref{num:cubic}
+gives respectively $0$ or $1/3$. A faithful character
+preserves the order of $T$, proving its stated vanishing. Finally,
+if $k=\mathbb F_p$, the existence of an element of order three in
+$k^\times$ implies $3\mid(p-1)$.
+\end{proof}
+
+\begin{remark}
+Applying $\chi$ in this proof is an operation on the rank-one local
+system on $U$. It is not extension of scalars of the singular
+microsheaf from $k$ to $\mathbb C$.
+\end{remark}

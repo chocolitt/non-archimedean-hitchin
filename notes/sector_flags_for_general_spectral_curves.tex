@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=1.12in,vmargin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sector flags for a general spectral curve}}
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\OO}{\mathcal O}
+\title{Sector flags for a general spectral curve}
+\date{}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Given flags on the edges of sectors around a collision of spectral covectors, we give a formula for the microlocal sheaf that uses only intersections and sums of these flags. The flags need not be opposite. For a cubic we describe a horizontal foliation on each distinguished sheet that puts it between the other two along suitable trajectories. We also show that the germ of a harmonic norm cannot functorially recover the full coefficient line, even for a globally diagonal system.
+\end{abstract}
+\maketitle
+
+\section{From flags to a sheaf}
+Let $X$ be a compact Riemann surface, $E$ a local system over a complete, real-valued non-archimedean field $K$, and $\nu$ its harmonic norm. Assume its spectral curve is generically reduced. Off the discriminant its sheets are distinct covectors $\lambda_i$ on $X$. In an ordinary parallel frame adapted to the norm, they are the differentials of the real heights in the sense that $dh_i=\Rea\lambda_i$. On a labelling cover $p:Z\to X$ we use the same notation for the one-forms obtained by pullback along $dp$.
+
+Consider one cluster of $r$ colliding covectors on a disk with coordinate $u$ on which the sheets are labelled. Fix the primitives $h_i=\Rea\int_0^u\lambda_i$ and subtract a common primitive so that $h_i(0)=0$ and $dh_i(0)=0$. Assume the covectors are distinct off the center. Work in a common $r$-dimensional $K$-space $W$ for this cluster. If other sheets have distinct limiting covectors, their microlocal neighborhoods are separate. Constructing the coefficient space for a cluster from $E$ is part of the geometric problem.
+
+Suppose a sector $C$ has two edges on which the heights are pairwise distinct off the center and have constant order. Let $a_i$ and $b_i$ be the positions of the $i$th sheet in the decreasing orders on the two edges, starting with position one. Assume that whenever $i$ precedes $j$ on both edges, $h_i\ge h_j$ throughout $C$. Let $F_\bullet,G_\bullet$ be the full flags prescribed on the two edges in their respective height orders. A full flag has one subspace of each dimension from zero to $r$.
+
+\begin{proposition}\label{sector}
+Suppose
+\[
+   \dim(F_a\cap G_b)=\#\{i:a_i\le a,\ b_i\le b\}
+       \qquad(0\le a,b\le r).
+\]
+Then the subspace at $(u,t)$ is given intrinsically by
+\[
+                W_C(u,t)=\sum_{i:\ h_i(u)>t}\bigl(F_{a_i}\cap G_{b_i}\bigr),       \tag{1}
+\]
+where the sum is taken over the indicated intersections. On either edge it is the corresponding step of the prescribed flag. If a cyclic family of sectors shares one flag on each common edge, (1) gives a constructible subsheaf of the constant sheaf $\underline W$ on the disk times $\R$, taking $W$ at $(0,t)$ for $t<0$ and zero for $t\ge0$. Its smooth microstalks on the positive conormals of $t=h_i$ have rank one, in degree zero after shifting the sheaf by $[1]$. At the centered collision the only nonzero covectors of its microsupport are the positive multiples of $dt$.
+\end{proposition}
+\begin{proof}
+Put $H_{ab}=F_a\cap G_b$. The intersection of $H_{a-1,b}$ and $H_{a,b-1}$ is $H_{a-1,b-1}$. Taking second differences in the dimension formula therefore gives
+\[
+  \dim H_{ab}/(H_{a-1,b}+H_{a,b-1})
+      =\#\{i:(a_i,b_i)=(a,b)\}.
+\]
+Where this dimension is one, choose a line $M_i$ of representatives in $H_{ab}$. Induction on $a+b$, followed by the dimension count, gives
+$H_{ab}=\bigoplus_{a_i\le a,\,b_i\le b}M_i$.
+The set $I=\{i:h_i(u)>t\}$ contains every predecessor of each of its elements for the order defined by the two edge orders. Hence (1) equals $\bigoplus_{i\in I}M_i$ for every such choice of representatives. On an edge this sum is the required flag step. The sector sheaf theorem of \cite[Theorem 2.1]{micro} applies to the locally constant $W$-valued sections satisfying these stalk conditions. In a sector its summands are the $M_i$ on $t<h_i$, extended by zero. Across an edge the coefficient of the $k$th branch is the common quotient $F_k/F_{k-1}$. The theorem's estimate at a collision applies since the centered gradients tend to zero.
+\end{proof}
+
+For example, take a cubic sector with edge orders $123$ and $213$, with sheet $3$ lowest throughout. The hypothesis asks for two distinct first lines in one common plane $V$. At heights between the first two sheets the stalk is the line for the higher sheet. Below both and above the third the stalk is $V$. The third microline is canonically $W/V$. Thus even inside the disk no complement to $V$ has to be selected.
+
+The condition on the height functions is local and finite. After labelling, each nonzero primitive difference has the form $\Rea(Au^m+O(u^{m+1}))$ with $A\ne0$. On a sufficiently small circle each sign change lies near one of the simple angular zeros of $\Rea(Ae^{im\vartheta})$, with exactly one change near each such zero by the implicit function theorem. Angular sectors with boundaries avoiding those finitely many leading directions and with at most one such direction in each sector satisfy the condition after shrinking. This observation determines where heights can exchange order. It supplies no new jump operators. To use (1) one must produce the flags from the local system and verify their relative positions on the sectors being used.
+
+\section{Which flows produce the flags?}
+On the labelled curve there is a complete construction when
+\[
+                       \lambda_i=\alpha+c_i\eta
+\]
+for one-forms $\alpha,\eta$ and distinct complex constants $c_i$. Choose a direction with distinct $\Rea(c_ie^{i\phi})$ and no saddle connections through the marked points. After subtracting the $\alpha$ height, a complete trajectory of $\eta(\dot\gamma)=e^{i\phi}$ maps to a building geodesic with constant ordered velocities. The two endpoint flags are opposite. Their intersection lines, the transverse products, and the sector identifications yield the microlocal lines and recover the pulled-back system \cite{flags,micro}. In rank two the construction works over $X$ itself, with the signs exchanged on passing around an odd zero. In higher rank assembly downstairs requires compatible transport under sheet permutations if the construction used an auxiliary labelling cover. Orthogonal flat direct sums of already constructed blocks can also be treated block by block, even if their combined sheet differences are not proportional.
+
+There is a direct obstruction to extending the same foliation argument to all spectra. Suppose on a connected compact labelling curve minus finitely many points there were a continuous nonzero field $V$ for which all $\Rea\lambda_i(V)$ were distinct. Relabel in their constant decreasing order and set $\omega_j=\lambda_j-\lambda_{j+1}$. All $\Rea\omega_j(V)$ are positive. A nonconstant meromorphic function $\omega_j/\omega_1$ would take a negative real value away from all the deleted points and zeros of the forms. At such a point the two evaluations have opposite signs. Thus every ratio is constant, so all differences are proportional. An unoriented line field with distinct projections is oriented by the sign of $\Rea(\lambda_1-\lambda_2)$ and satisfies the same obstruction \cite{flags}. A simple collision of two sheets of a cubic with the third distinct suffices to violate proportionality. The ratio of the colliding difference to a noncolliding difference vanishes at the collision and is nonzero generically; the common factor from $dp$ cancels in this ratio.
+
+\newpage
+\subsection*{A partial construction intrinsic to a cubic}
+Fix a point of the étale spectral cubic carrying sheet $i$, and write $P(\xi)=\prod_\ell(\xi-\lambda_\ell)$ locally. There is a quadratic differential on the smooth étale cover
+\[
+        q_i=-P'(\lambda_i)
+         =(\lambda_j-\lambda_i)(\lambda_i-\lambda_k)=\alpha\beta ,
+         \qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Here a product means a tensor product of one-forms, equivalently a quadratic differential on a curve. This expression is invariant under interchanging the two unmarked sheets. On a local labelling put $R=\beta/\alpha$. Where $R\notin\R_{<0}$ choose the principal square root and set $\vartheta=\alpha\sqrt R$. Interchanging the two outer labels sends $\vartheta$ to $-\vartheta$. The unoriented horizontal foliation of $q_i$ is thus defined directly on the distinguished sheet. On the oriented tangent $V$ with $\vartheta(V)=1$,
+\[
+              \alpha(V)=1/\sqrt R,\qquad \beta(V)=\sqrt R .
+\]
+Both real parts are positive. This puts sheet $i$ strictly between $j$ and $k$ in the order of projected velocities. When $R$ is nonconstant this is a dense open region for the ordinary topology. The excluded real locus is precisely where the three distinct covectors are collinear and the distinguished one is extreme.
+
+Consequently a complete two-sided horizontal leaf staying in that region, on which the integrals of both positive adjacent gaps diverge in each time direction (using positive elapsed time), gives the middle $K$-line as the intersection of the two endpoint planes. This follows from the finite noncritical apartment theorem of \cite[Proposition 3.18]{knps} and the integrated-gap flag estimate of \cite{flags}. Labels and the orientation can be continued along the parametrized leaf. The quadratic differential gives a path candidate even for an irreducible cubic. Its trajectories can, however, cross the excluded real locus at a regular point. For instance, take $\lambda_j=dz,\lambda_i=0,\lambda_k=-z\,dz$ near $z=-2$. Then $R=z$ and $q_i=z\,dz^2$. Its horizontal trajectory through $-2$ is tangent to the imaginary direction, transverse to the excluded locus. Thus dense openness of the order condition alone gives neither completeness within that region nor transverse continuation. This construction singles out horizontal trajectories of $q_i$; it makes no assertion about the outgoing trajectories of each sheet difference at a prescribed phase.
+
+\section{Why the local norm cannot supply a full coefficient line}
+Ordinary parallel frames for the harmonic norm give some coefficient data on the entire étale locus $Y^\circ$. Matching their diagonal entries according to the sheet gives transition scalars in $K^\times/(1+\mathfrak m_K)$, where $\mathfrak m_K$ is the maximal ideal of $\OO_K$. Indeed an off-diagonal term in a change of adapted frame has strictly larger height than the matching diagonal term: their height difference is nonnegative and has nonzero differential wherever the sheet covectors differ. Hence the leading diagonal terms multiply modulo principal units. On each component of $Y^\circ$ the resulting character lifts to $K^\times$ since its integral first homology is free. The set of lifts is a torsor under principal-unit characters \cite{micro}. A choice of lift supplies a coefficient local system on the smooth sheet. Determining the lift and the collision attachments that recover $E$ is an additional problem.
+
+\begin{proposition}\label{germ}
+Even for diagonal systems on a curve there is no functor of the germ of the flat system with its harmonic norm and labelled sheets that produces a $K$-line at an ordinary point and agrees on global diagonal systems and their diagonal automorphisms with the ordinary sheet line. The obstruction already occurs over $\C_5$ and persists if the entire periodic norm sheaf above that germ is retained.
+\end{proposition}
+\begin{proof}
+Use the square torus and the diagonal system with horizontal holonomy $\operatorname{diag}(5,5^{-1})$ and trivial vertical holonomy. Take the harmonic norm with local heights $\pm\Rea z$ in a parallel basis near $z=0$, and mark the first sheet. A hypothetical functor gives a character of the group of automorphisms of this germ on its one-dimensional coefficient space.
+
+Let $U(x)=1+xE_{12}$ and $L(y)=1+yE_{21}$. For $x,y$ of positive valuation these matrices and their inverses preserve the norm on a sufficiently small disk: the two heights agree at zero and their difference can be made smaller than $v(x),v(y)$. They preserve all of its height cuts and the period identifications. The constant matrix $D=\operatorname{diag}(2,1)$ does likewise. Conjugating by $D$ multiplies the upper parameter by $2$ and the lower parameter by $1/2$. Thus $U(x)=[D,U(x)]$ and $L(y)=[D,L(-2y)]$ are commutators, with convention $[g,h]=ghg^{-1}h^{-1}$.
+
+Take $x=y=5$ and $d=1+xy$. Direct multiplication gives
+\[
+       U(x)L(y)U(-x/d)L(-yd)=\operatorname{diag}(d,d^{-1}).
+\]
+All four factors are commutators of norm-preserving germ automorphisms. Their product must act trivially on the output of the functor. But that product is also a global diagonal automorphism, acting by $d\ne1$ on the first sheet line. This is a contradiction.
+\end{proof}
+
+The obstruction concerns a functor of a base germ. It permits an input that uses global parallel transport, as does the two-ended construction. In arbitrary rank the remaining problem is to obtain boundary flags or their graded identifications by such a global rule, to prove the sector conditions and transverse transport identities, and to establish descent when labels have been introduced. The example in \cite{slit} shows that intersecting the independent outgoing sheet-difference rays already fails at the first of these steps.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{flags} Project notes, \emph{Abelianization by flags for spectral curves with proportional differences}.
+\bibitem{micro} Project notes, \emph{Microlocal sheaves from flags at infinity}.
+\bibitem{slit} Project notes, \emph{Two sheet-difference rays in rank three}.
+\bibitem{knps} L. Katzarkov, A. Noll, P. Pandit and C. Simpson, \href{https://arxiv.org/abs/1311.7101}{\emph{Harmonic maps to buildings and singular perturbation theory}}, Comm. Math. Phys. \textbf{336} (2015), 853--903.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1311 @@
+Explore singular spectral abelianization
+========================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-11-27 10:18 EST ──
+
+In this repo we're studying an analogue of the Hitchin map for K-local systems on a complex variety X, where X is smooth and projective and K is non-archimedean and algebraically closed. We let M=M_B(X,r)_K^{an} be the Berkovich analytification of the character variety of X; Gromov-Shoen's theory equips it with a Hitchin map h: M\to B, where B is the Hitchin base (a complex vector space). I would like to pursue the analogy with non-abelian Hodge theory further.
+
+In particular, in NAHT there is a scaling action on the Higgs moduli over the Hitchin base, which implies the image of the Hitchin map is conical. I'd like an analogue of that here. The following seems to work on the locus of smooth spectral varieties Y (after picking a generic phase)--use abelianization to realize local systems on X as rank 1 local systems on Y\ramification. Choose a splitting of the valuation on K. Then scaling the "valuation" part of the rank 1 local system gives some scaling, at least by rational parameters.
+
+I would like to understand what happens when Y is not smooth. It seems like we need to generalize the notion of abelianization/non-abelianization and develop spectral networks for singular Y, e.g. produce rank 1 local systems on the locus where Y/X is étale. Do you think this is doable?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:18 EST ──
+
+I’ll look at how the repo formulates abelianization and the Hitchin map, then check what singular spectral covers tell us about scaling.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:21 EST ──
+
+The repo has an obstruction to extending the proposed scaling continuously, even from smooth rank-two inputs. At an ordinary spectral node, there’s also a concrete calculation of which gluing data a line on the punctured normalization records.
+
+
+── ASSISTANT   ·   2026-11-27 10:23 EST ──
+
+Yes. I think a singular abelianization is doable for **reduced spectral curves with ordinary nodes**, and there is a concrete local calculation to build on. I would aim first to recover a line on the punctured normalization together with gluing data at each node. Extending the unit-preserving scaling to a continuous action on the whole Berkovich space is a stronger goal, and the repo already gives a counterexample to that extension.
+
+### A singular case where your scaling works
+
+Let \(p:S\to X\) be a connected étale double cover of smooth projective curves, and let \(\eta\) be a nonzero anti-invariant holomorphic one-form on \(S\). Write \(p^*q=\eta^2\). The normalization of the spectral curve of \(q\) is \(S\), but the two local sheets meet over the zeros of \(\eta\). A simple zero gives an ordinary node.
+
+Suppose \(w(\gamma)=\operatorname{Re}\int_\gamma\eta\) takes values in \(v(K^\times)\). Choose a valuation section \(s\) and a unit character \(u\) on \(S\). Then
+\[
+\rho_t=p_*\bigl(u\cdot s(tw)\bigr),\qquad t\in\mathbf Q_{>0},
+\]
+has quadratic differential \(t^2q\). Indeed, after pullback to \(S\), the induced system splits into the character and its deck conjugate, with spectral forms \(t\eta\) and \(-t\eta\). This gives an entire rational ray of actual \(K\)-local systems through a singular spectral value. In this family one can also recover the inducing character up to deck transformation from the downstairs traces. [Induced-character calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/recovering_spectral_unit_characters_from_traces.tex:109)
+
+### What an ordinary node remembers
+
+Consider the local model \(q=z^2\,dz^2\). The normalization has two branches, with forms \(\pm z\,dz\). The primitive \(z^2/2\) gives four sectors. In the rank-two building, the harmonic map can fold opposite sectors together. Choosing a generic phase rotates the sectors and still leaves this four-pronged local problem. [Daskalopoulos–Dostoglou–Wentworth, §§2–3](https://www.math.umd.edu/~raw/papers/MorganShalen.pdf)
+
+There is a precise answer to how much of that folding the spectral line sees. In the local residue model, write the four cyclic directions as lines \(\ell_i=kv_i\subset k^2\), with adjacent lines distinct, and set \(D_i=\det(v_i,v_{i+1})\) cyclically. Following the natural subspace-to-quotient maps around the two punctures of the normalization gives meridian holonomies
+\[
+T=\frac{D_0D_2}{D_1D_3},\qquad T^{-1}.
+\]
+Thus the residue line **already records the cross-ratio** when the four directions are distinct. But if \(\ell_0=\ell_2\), then \(T=1\) both when \(\ell_1=\ell_3\) and when \(\ell_1\ne\ell_3\). The same puncture character is compatible with a two-direction fold and a three-direction fold. This is a local reason to retain the sector lines and their identifications when reconstructing the harmonic data. [Boundary monodromy calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rank_two_gallery_fixed_boundary_monodromy.md:89)
+
+For a representation supplied at the outset, the repo gets partway to the proposed abelianization. Over a characteristic-zero **local field**, in complex dimensions one and two, the harmonic norm filtration gives a residue-field line on a multiplicity-one étale sheet. On a repeated sheet the graded pieces have total rank equal to its multiplicity. Recovering the full valued-field holonomies is a further step. At an irreducible node there is also a global gluing parameter to account for: in a smoothing, the exterior cycles miss one generator \(\beta\) crossing the vanishing neck. The repo’s one-sided limiting construction recovers that holonomy from a detour. **The first theorem I would pursue is whether every character over a quadratic differential with one double zero and otherwise simple zeros admits such a description**, including the folded cases. The available construction covers characters approachable from a chosen side. [Norm-filtration result](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/clean_harmonic_norm_microsupport_arbitrary_spectra.md:92) · [One-sided recovery at a node](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/resolving_sharpening_at_an_isolated_node.tex:166)
+
+### What this implies for conicity
+
+The distinction between moving a **value** and moving a **specified character** matters here. For a closed curve of genus at least two over \(\mathbf C_p\), the repo proves that, for all but countably many fixed phases, every valuation section and every rational \(t>0\), \(t\ne1\), the unit-preserving prescription on smooth simply ramified classical inputs has **no continuous extension** to the full \(\mathrm{SL}_2\) Berkovich character variety. Yet on that same curve the full image is conical. Even the finite-extension classical quadratic image is rationally conical through singular values, by the criterion using absolute real periods on the normalization. [Fixed-phase obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:474) · [Image and period theorems](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:65)
+
+For the broader image question, in **equal characteristic** positive real conicity of the full Berkovich image follows directly: revalue a field of definition of the matrices over the trivially valued prime field, then take a common valued extension with \(K\). This scales all apartment coordinates by \(t\), hence \(b_j\) by \(t^j\). In **mixed characteristic**, the fixed value of \(v(p)\) prevents that argument. There the repo’s \(\mathrm{SL}_r\) comparison gives conicity for curves, for rank two on every smooth projective \(X\), and for fixed \(X,r\) away from finitely many residue primes. At the remaining primes, a singular reconstruction theorem that produces *some* character over each scaled value would already advance the image question, even if the choice cannot be made continuously. [Revaluation argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/equal_characteristic_angular_saturation_and_parity.tex:62) · [Mixed-characteristic comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:67)
+
+
+── USER  2   ·   2026-11-27 10:24 EST ──
+
+What about general generically reduced spectral covers?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:24 EST ──
+
+I’ll check what generic reducedness gives on the étale locus and which parts of reconstruction still depend on the singularities.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:27 EST ──
+
+There’s a stronger statement on the whole distinct-sheet locus. The harmonic norm determines the leading term of each sheet holonomy, and over an algebraically closed field that character lifts to an actual line local system. The choice of lift is exactly where principal-unit information enters.
+
+
+── ASSISTANT   ·   2026-11-27 10:29 EST ──
+
+**Generic reducedness is enough to construct a rank-one local system on the étale locus with the leading holonomies prescribed by the original representation.** There is also a rational scaling action on these leading holonomies. The open step is to reconstruct a downstairs local system with the scaled data when the normalization ramifies over \(X\).
+
+Let \(U\subset X\) be the open set where the \(r\) spectral covectors are distinct, and put \(Y^\circ=Y\times_X U\). Write \(\lambda\) for the tautological form. For a \(K\)-valued representation, the harmonic norm gives, on each component, a character
+\[
+\bar\chi_\rho:\pi_1(Y^\circ)\longrightarrow
+\operatorname{RV}(K)^\times:=K^\times/(1+\mathfrak m_K),
+\qquad
+v\bigl(\bar\chi_\rho(\gamma)\bigr)=\operatorname{Re}\int_\gamma\lambda.
+\]
+This retains both valuation and leading residue. It requires no generic phase. For a nonclassical Berkovich point one uses a valued field realizing the point. For a classical point, a spherically complete immediate extension can be used to split norms, since it preserves \(\operatorname{RV}(K)^\times\).
+
+**Why the character exists.** Near a point of \(U\), take an apartment frame for the harmonic norm and label its vectors by the sheets. On an overlap, write one frame in the other. The same-sheet coefficient has the full norm of the vector. Every off-sheet term has strictly smaller norm: equality at an interior point would give a local minimum for the difference of two harmonic heights and force their covectors to agree. Consequently, on a triple overlap the same-sheet coefficients multiply exactly modulo \(1+\mathfrak m_K\). This gives the character, and the heights telescope to give the period formula. The argument takes place entirely over \(U\), so the singularities of \(Y\) elsewhere can be arbitrary. [Apartment criterion](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/the_nonarchimedean_hitchin_map/companion/smooth_spectral_hitchin_odd_residue.tex:226) · [Overlap and period calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/analytic_units_for_periods_of_reduced_building_spectra.tex:160) · [Katzarkov–Noll–Pandit–Simpson, §3.2](https://arxiv.org/abs/1311.7101)
+
+Since \(K\) is algebraically closed, \(\bar\chi_\rho\) **lifts to an honest rank-one \(K\)-local system** on \(Y^\circ\). Indeed, \(1+\mathfrak m_K\) is a divisible abelian group, so the quotient \(K^\times\to\operatorname{RV}(K)^\times\) splits abstractly. The choices of lift form a torsor under \(\operatorname{Hom}(H_1(Y^\circ,\mathbf Z),1+\mathfrak m_K)\). This ambiguity matters even on a contractible apartment patch: the repo exhibits three adapted frames whose raw same-sheet transition coefficients multiply to \(1-\varpi\). [Three-frame calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/the_nonarchimedean_hitchin_map/companion/smooth_spectral_hitchin_odd_residue.tex:792)
+
+Your valuation section \(s\) already gives an exact scaling operation on this invariant. Identifying the covers by cotangent dilation, set
+\[
+\bar\chi_{\rho,t}(\gamma)=\bar\chi_\rho(\gamma)\,
+\operatorname{rv}\!\left(s\!\left((t-1)\operatorname{Re}\int_\gamma\lambda\right)\right).
+\]
+These operations compose multiplicatively in \(t\in\mathbf Q_{>0}\). They scale all periods and fix the leading holonomy of every zero-period loop. The remaining question is whether \(\bar\chi_{\rho,t}\) occurs for a representation with spectral forms \(t\lambda_i\).
+
+Two cases indicate how much that last step asks.
+
+- **If the normalization \(p:\widetilde Y\to X\) is finite étale**, the whole weighted ray is realizable for \(\mathrm{GL}_r\), in any dimension and rank, even when the embedded sheets have arbitrary self-intersections. On each normalization component take the character \(\gamma\mapsto s(t\operatorname{Re}\int_\gamma\lambda)\) and push it forward along \(p\). On a common ordering cover this is a sum of characters with the required forms. This proves conicity through the given **value**. The induced representation at \(t=1\) can differ from the original \(\rho\). [Étale-normalization geometry](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/arbitrary_spectral_geometry_reduction.md:318)
+- **Already at the cusp \(\xi^2=z^3\)**, the punctured normalization has one meridian. In the rank-two harmonic model there are five cyclic sector directions in \(\mathbf P^1(k)\), where \(k\) is the residue field. Five distinct ordered directions have two moduli up to \(\mathrm{PGL}_2(k)\), yet following the single normalized branch gives raw meridian holonomy \(-1\) for every such configuration. Thus even for a reduced, unibranch singularity with all directions distinct, the leading line forgets two local parameters of the harmonic germ. [Odd-prong meridian calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rank_two_gallery_fixed_boundary_monodromy.md:103)
+
+I would formulate the general singular-network problem as **lifting the scaled leading character together with the flags at sheet collisions**. The repo already constructs the ordered sequence of residue flags on a transverse disk at a general collision divisor, for arbitrary rank and pairwise contact orders. The missing theorem would turn those flags and the upstairs character into compatible \(K\)-valued wall transports on \(U\), with the prescribed harmonic norm. Once those transports are flat, descent to smooth \(X\) has a concrete test: the corrected monodromy around a generic meridian of every discriminant divisor must be trivial. [Transverse collision construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/puiseux_full_twist_actual_norm_residue_lifts.md:72)
+
+
+── USER  3   ·   2026-11-27 10:31 EST ──
+
+Great. Let's try to develop abelianization/non-abelianization in this setting. Can we produce K-valued characters on the smooth locus of Y/X from a local system on X, and non-abelianize them to reconstruct the local system?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:31 EST ──
+
+I’ll work on the inverse problem directly: which \(K\)-valued sheet transports can be extracted from \(\rho\), and what data are needed to glue them back across a singularity. I’ll test the construction on a cusp and look for a case where reconstruction can be proved.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:36 EST ──
+
+I found a global dimension obstruction on an irreducible spectral curve, even when the normalization is étale. I’m writing it up alongside a reconstruction that keeps the missing transition data and identifies which equations they satisfy.
+
+
+── ASSISTANT   ·   2026-11-27 10:41 EST ──
+
+**We can produce a \(K\)-valued character on the distinct-sheet locus \(Y^\circ\). In general, that character alone cannot reconstruct the local system.** There is a dimension obstruction even for an irreducible rank-two spectral curve with just two ordinary nodes. I wrote up the obstruction and a reconstruction using additional gluing data. [Research note (PDF)](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/characters_and_filtered_gluing_on_singular_spectral_covers.pdf) · [TeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex)
+
+**Why a line alone is insufficient.** Over \(K=\mathbf C_p\), there is a genus-two curve and an irreducible \(\mathrm{GL}_2\) representation \(\rho\) whose spectral curve has two nodes. Its normalization has genus three, and \(Y^\circ\) is that normalization minus four points. Thus *all* rank-one characters on \(Y^\circ\), even allowing arbitrary puncture holonomies, form a **nine-dimensional** torus. Yet the fixed Hitchin fibre contains a **ten-dimensional** analytic polydisc around \([\rho]\). Small changes to the representation preserve the harmonic differential because the changes in its transition matrices fix the original local norm maps pointwise. Consequently, no continuous Berkovich assignment to the line-character torus can have a reconstruction inverse on this neighbourhood. The central representation itself is induced from a line on the normalization. The obstruction appears when one asks to recover its neighbours too. [Two-node example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:324) · [Berkovich’s dimension bound, §2(7)](https://www.wisdom.weizmann.ac.il/~vova/ICM98_1998.pdf)
+
+**What does reconstruct \(\rho\).** Choose a \(K\)-line \(L\) lifting the leading-term character extracted from the harmonic norm. On ordinary charts, let \(D_{ab}\) be the monomial transitions of \(\pi_*L\). The missing datum is a collection of matrices \(J_{ab}\) for which \(J_{ab}-I\) strictly increases the additive norm of every nonzero vector. They satisfy
+\[
+J_{ab}\bigl(D_{ab}J_{bc}D_{ab}^{-1}\bigr)=J_{ac}.
+\]
+The original representation supplies these matrices in adapted frames. Conversely, the products \(G_{ab}=J_{ab}D_{ab}\) reconstruct the flat transport on \(U\). It extends over \(X\) precisely when the corrected monodromy around every generic discriminant meridian is trivial. In that case the harmonic norm extends as well. This gives an exact reconstruction up to change of adapted frames. [Gluing and extension proofs](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:101)
+
+There is a useful target for a smaller spectral-network description. For a nonsquare quadratic differential \(q\) realized over a finite extension of \(\mathbf Q_p\), let \(m_j\) be its zero orders. In determinant-one rank two, unipotent wall factors fix the norm character of \(L\). The dimension missing from the resulting line-character torus is exactly
+\[
+\sum_j(m_j-1),
+\]
+the **total Milnor number** of the spectral curve. An ordinary node costs one parameter and a cusp costs two. This gives a lower bound on what a singular network must record. The remaining problem is to identify those parameters as explicit transports through the singularities and use them to compute the \(J_{ab}\). [Milnor-number calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:289)
+
+
+── USER  4   ·   2026-11-27 10:44 EST ──
+
+OK, it seems like we want something more than a line on the smooth locus of Y/X. Is there a natural candidate object?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:44 EST ──
+
+I’ll look for an object that keeps the sheet lines and the missing singular transports together, and check what can be constructed from the harmonic local system itself.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 10:48 EST ──
+
+At a rank-two node, the four directions of the harmonic map give exactly the two maps in the Bezrukavnikov–Kapranov model of a nodal microlocal sheaf. I’ll add that calculation to the note, including how to extract the maps over the valued field.
+
+
+── ASSISTANT   ·   2026-11-27 10:52 EST ──
+
+Yes. I would look for a **microlocal sheaf of generic rank one on the singular spectral Lagrangian \(Y\), equipped with a valuation filtration**. On a smooth sheet it should give the spectral line. Where sheets meet, it also records maps between the branch fibres. At an ordinary node, we can extract those maps directly from the harmonic local system.
+
+Take a rank-two system on a compact curve, with trace-free quadratic differential \(q\). A double zero of \(q\) gives an ordinary node of \(Y\). Choose a saddle-free phase transverse to the collapsed foliation. The four outgoing trajectories at the zero map to geodesic rays in the Bruhat–Tits tree. Their ends give four cyclically ordered lines \(\ell_0,\ldots,\ell_3\) in the original two-dimensional fibre, with adjacent lines distinct. These lines are defined over the complete field realizing the representation. For a fixed phase, they are independent of the harmonic minimizer. [Harmonic maps to trees and the local folding criterion](https://arxiv.org/abs/math/9810034)
+
+Choose a starting ray and put \(P=\ell_0\), \(Q=\ell_1\). In \(P\oplus Q\), the other two lines are the graphs of maps \(a:P\to Q\) and \(-b:Q\to P\). The two branch meridians in this model are
+\[
+T_P=1+ba,\qquad T_Q=(1+ab)^{-1}.
+\]
+This is precisely the two-arrow description of a nodal microlocal sheaf due to Bezrukavnikov and Kapranov. The harmonic construction supplies something further: the norm at the zero filters \(P\) and \(Q\), both arrows preserve those filtrations, and the meridians act isometrically. Even when both meridians are trivial, the arrows distinguish three configurations: both vanish, only \(a\) survives, or only \(b\) survives. A line on the punctured normalization loses that distinction. [Bezrukavnikov–Kapranov, §§4 and 6](https://afst.centre-mersenne.org/articles/10.5802/afst.1502/)
+
+For a **general generically reduced cover**, there is already a global object against which to test this proposal. A harmonic norm \(\nu\) gives the sheaf of strict norm cuts on \(X_{\mathbb R}\times\mathbb R\),
+\[
+\mathcal P_{\nu,(x,t)}=\{e\in E_x:\nu_x(e)>t\}.
+\]
+Taking the union over decreasing heights recovers the original local system, including its parallel transport. The open problem is to describe this filtered sheaf intrinsically by data on \(Y\). Even for a nodal curve, the remaining step is to glue the node arrows above to a valued line on the punctured normalization and prove that the resulting transport recovers \(\rho\). That gives a concrete first case of singular non-abelianization.
+
+I added the construction and the filtration argument to the [research note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:435) and rebuilt the [PDF](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/characters_and_filtered_gluing_on_singular_spectral_covers.pdf).
+
+
+── USER  5   ·   2026-11-27 14:11 EST ──
+
+OK, please construct such.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:11 EST ──
+
+I’ll work from the nodal construction in the note and check whether the branch maps can be glued into an object whose transport recovers the original local system.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:14 EST ──
+
+For rank two on a compact curve, I found a way to glue the node data to an actual spectral line. The key estimate is that a shear gains valuation in proportion to the distance traveled from its zero. That makes the ordered product converge even when the phase trajectories are dense. I’ll write out the inverse and check the behavior at each puncture.
+
+
+── ASSISTANT   ·   2026-11-27 14:20 EST ──
+
+I constructed the object and a reconstruction map for **rank two on a compact complex curve**, allowing a generically reduced spectral cover with zeros of arbitrary order. For a fixed saddle-free phase, the construction sends a harmonic local system \(E\) to a normed line \(L\) on the étale locus of \(Y/X\), together with local data at each zero. Applying the inverse recovers \(E\), including its parallel transport. This is Theorem 5.1 in the [research note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:646) and the [compiled PDF](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/characters_and_filtered_gluing_on_singular_spectral_covers.pdf).
+
+**At an ordinary node**, the extra data are two maps \(a:P\to Q\) and \(b:Q\to P\) between the nearby branch fibres of \(L\). They preserve the valuation filtrations, and the branch monodromies are \(1+ba\) and \((1+ab)^{-1}\). This constructs the proposed filtered version of the Bezrukavnikov–Kapranov nodal object directly from \(E\). At a zero of order \(m\), the corresponding datum is a cyclic configuration of \(m+2\) lines, attached to the exterior line. [Nodal attachment proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:683) · [Bezrukavnikov–Kapranov](https://afst.centre-mersenne.org/articles/10.5802/afst.1502/)
+
+**The inverse uses only the spectral data.** Each attachment specifies a shear at the start of an outgoing phase trajectory. Transport that shear along the trajectory using \(L\), then insert it whenever a path crosses the trajectory. At flat distance \(s\) from the zero, the shear differs from the identity by an operator of valuation gain at least \(2s\cos\theta\). Thus only finitely many crossings matter at any fixed precision, even when the trajectories are dense. The ordered product recovers the original holonomy. In the genus-two example, the fixed spectral fibre actually contains systems with a nonzero node arrow. [Reconstruction proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:746) · [Genus-two example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:807)
+
+For **arbitrary rank and dimension**, I also gave a finite reconstruction using a spectral line and maps between its sheet fibres on an auxiliary graph. An intrinsic construction concentrating those maps at the singularities of a general \(Y\) remains open. All field-valued constructions use a complete field realizing the representation, which can be an extension of \(K\) at a nonclassical Berkovich point. [All-rank construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:222)
+
+
+── USER  6   ·   2026-11-27 14:31 EST ──
+
+Can you explain the arbitrary rank/dimension construction?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:31 EST ──
+
+I’ll check the construction in the note and unpack how the maps between sheet fibres recover the holonomy of a loop.
+
+
+── ASSISTANT   ·   2026-11-27 14:32 EST ──
+
+The arbitrary-rank construction describes **how local splittings of the harmonic norm fail to glue**. A line on the spectral cover supplies transport along each sheet. The extra data say how much a vector on one sheet mixes into the other sheets when we pass between two local splittings. Keeping those corrections recovers the original local system.
+
+**1. What the harmonic norm gives upstairs.** Let \(U\subset X\) be the locus where the \(r\) spectral covectors are distinct, and write \(\pi:Y^\circ\to U\) for the resulting cover. Work over a complete algebraically closed field \(F\) realizing the representation. On a small ordinary chart we can choose a parallel basis \(e_1,\ldots,e_r\), indexed by the sheets, in which
+\[
+N_x\Bigl(\sum c_i e_i\Bigr)=\min_i\{v(c_i)+a_i(x)\},
+\qquad da_i=\operatorname{Re}\lambda_i.
+\]
+Two such bases can give different lines in \(E_x\) for the same sheet. They agree, however, to *leading order*: in the change of basis, every contribution from another sheet has strictly higher valuation after accounting for the heights \(a_i(x)\). The same-sheet coefficients therefore glue modulo \(1+\mathfrak m_F\). This gives a canonical \(F^\times/(1+\mathfrak m_F)\)-valued character on \(Y^\circ\) for the chosen norm. It admits a noncanonical lift to an \(F\)-line local system \(L\). [Construction of the leading character](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:27)
+
+**2. What we keep in addition to \(L\).** Form \(V=\pi_*L\), whose fibre at \(x\) is \(\bigoplus_{y\mid x}L_y\). Its transport \(D_{ab}\) carries each summand to the corresponding summand, allowing a permutation of the sheets. In compatible local frames, the actual transition of \(E\) has the form
+\[
+G_{ab}=J_{ab}D_{ab},\qquad
+N_x\bigl((J_{ab}-I)w\bigr)>N_x(w)\quad(w\ne0).
+\]
+The extra object is the collection of corrections \(J_{ab}\), subject to the overlap cocycle identity and up to changes of local frames. Equivalently, it is a torsor for the sheaf of flat automorphisms acting trivially on the associated graded of the norm.
+
+Why keep the whole correction? Even in two sheets, multiplying the shears \(I+uE_{12}\) and \(I+vE_{21}\) produces the diagonal entry \(1+uv\). Mixing out of a sheet and back into it changes its exact holonomy while leaving its leading character unchanged. [Filtered descent and its inverse](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:79)
+
+**3. Why a finite graph suffices to recover the representation.** Choose loops in \(U\) generating \(\pi_1(X)\), and subdivide them into a graph so each edge lies in one splitting chart. At each incidence of a vertex \(v\) and an edge \(e\), record the change \(C_{ve}\) from the edge splitting to the vertex splitting. Gaussian elimination expresses it as finitely many maps \(L_{y_j}\to L_{y_i}\) and diagonal principal units. For an edge \(e:v\to w\), the reconstruction formula is
+\[
+\operatorname{PT}_E(e)
+= C_{we}\,\operatorname{PT}_{\pi_*L}(e)\,C_{ve}^{-1}
+\]
+in the chosen vertex frames. Reading from right to left, enter the edge splitting, transport along each lifted sheet using \(L\), then return to the vertex splitting. Multiplication around the chosen loops gives \(\rho\) up to simultaneous conjugacy. For independently proposed graph data, these products must also satisfy the relations of \(\pi_1(X)\) to define a representation. [Finite graph construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:222)
+
+The limitation is geometric. In arbitrary rank and dimension, we **extract the corrections from \(E\)** and can place them at auxiliary chart boundaries entirely inside the étale locus. The full overlap data recover the normed system, while the finite graph recovers its flat representation. What remains open is a rule that concentrates those corrections at the singularities of \(Y\) and propagates them from there, as the phase construction does in rank two on a curve.
+
+
+── USER  7   ·   2026-11-27 14:43 EST ──
+
+Please rewrite this explanation to be aimed at a graduate student unfamiliar with the context and notation being used.
+
+
+── ASSISTANT   ·   2026-11-27 14:44 EST ──
+
+A **rank-\(r\) local system** on a space \(X\) assigns an \(r\)-dimensional vector space to each point and lets us transport vectors along paths. If we go around a loop, we return to the same vector space, but the vector may have changed. That change is an invertible matrix called the **holonomy** of the loop. Our goal is to recover those matrices from simpler pieces.
+
+**Why a spectral cover helps.** In this problem, the vector spaces have coefficients in a non-archimedean field, such as the completed algebraic closure of the \(p\)-adic numbers. The local system comes with a harmonic norm that measures the sizes of vectors. On a small open set, we can choose a basis in which the norm is described by \(r\) separate weights. The *spectral cover* \(Y\to X\) keeps track of how those weights vary. Away from points where two spectral values coincide, \(Y\) has \(r\) distinct sheets, one for each local basis direction.
+
+The difficulty is that two equally good bases can choose slightly different directions for the same sheet. For example, one basis might use \(e_1\) where another uses \(e_1+\varepsilon e_2\), with the second term smaller than the first in the harmonic norm. The two choices agree to leading order. That agreement gives rank-one transport on the sheets to leading order, and we can choose a lift of it to an actual **line local system** \(L\). Transport in \(L\) around a closed loop is just multiplication by a scalar.
+
+**What the line misses.** The term \(\varepsilon e_2\) still matters for exact transport. If a later change of basis adds a small multiple of \(e_1\) back into \(e_2\), the two changes together alter the coefficient of \(e_1\). So we record how the chosen bases differ on overlaps. These **corrections** consist of maps from one sheet’s line to another and small rescalings of individual lines.
+
+**How to recover a loop matrix.** Cut the loop into short segments, each lying in a region with one chosen basis. On each segment, lift the path to all \(r\) sheets and transport along each lift using \(L\). At the end of the segment, apply the recorded correction to express the answer in the basis for the next segment. Composing these operations gives the original holonomy matrix. A finite collection of loops generating the fundamental group of \(X\) suffices to recover the whole representation, up to a change of basis at the starting point.
+
+This explains both the scope and the limitation of the construction. It works in every rank and dimension because it uses local bases along paths. But we obtain the corrections by comparing bases **in the original local system**. The stronger geometric goal is to read the necessary corrections from data at the singularities of \(Y\) and specify how they propagate. The rank-two construction on a curve does this. The general construction still uses auxiliary choices of paths and bases.
+
+
+── USER  8   ·   2026-11-27 14:44 EST ──
+
+Sorry, please still give a complete rigorous description. Write it as if in one of my papers.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:44 EST ──
+
+I’ll write this as a proposition with proof, making the local splitting hypothesis, the choices in the construction, and the inverse statement explicit.
+
+
+── ASSISTANT   ·   2026-11-27 14:49 EST ──
+
+## Filtered descent on the étale spectral locus
+
+Let \(X\) be a connected smooth projective complex variety, let \(F\) be a complete algebraically closed non-archimedean field with real additive valuation \(v\), and let \(E\) be a semisimple \(F\)-local system of rank \(r\) on \(X\). Fix a harmonic norm \(\nu\) on \(E\). At a nonclassical Berkovich point, we take \(F\) to be a complete algebraically closed valued extension of the completed residue field over which the representation and the apartment frames are realized.
+
+Suppose the spectral cover \(Y\subset T^*X\) is generically reduced of degree \(r\). Let \(U\subset X\) be the open set where the \(r\) spectral covectors are pairwise distinct, let \(\pi:Y^\circ\to U\) be the resulting étale cover, and let \(\lambda\) denote its tautological one-form. All local systems are taken in the classical topology.
+
+The analytic input is the following local apartment description. On a sufficiently small simply connected open \(W\subset U\), label the sheets by \(\lambda_1,\ldots,\lambda_r\). There is a parallel basis \(e_1,\ldots,e_r\) of \(E|_W\) such that, writing \(a_i(x)=\nu_x(e_i)\), one has
+\[
+\nu_x\!\left(\sum_i c_i e_i\right)=\min_i\{v(c_i)+a_i(x)\},
+\qquad da_i=\operatorname{Re}\lambda_i.
+\tag{1}
+\]
+We call such a basis *adapted*. The construction below uses only (1), and imposes no further restriction on \(r\) or \(\dim X\). For the local apartment criterion in dimension one, see [Katzarkov–Noll–Pandit–Simpson, Proposition 3.23](https://arxiv.org/pdf/1311.7101).
+
+### 1. The leading-term local system
+
+Put \(\mathfrak m_F=\{c\in F:v(c)>0\}\) and \(R_F=F^\times/(1+\mathfrak m_F)\). Write \(\operatorname{rv}:F^\times\to R_F\) for the quotient map.
+
+**Proposition 1.** The pair \((E,\nu)\) canonically determines a local system \(\mathcal R\) of \(R_F\)-torsors on \(Y^\circ\). Its fibres carry height functions \(h_y\) satisfying
+\[
+h_y(su)=h_y(s)+v(u),\qquad d h(s)=\operatorname{Re}\lambda
+\]
+for \(u\in R_F\) and for every local parallel section \(s\). There exists a rank-one \(F\)-local system \(L\) together with an identification
+\[
+\iota:L^\times/(1+\mathfrak m_F)\xrightarrow{\sim}\mathcal R.
+\]
+Each such choice gives \(L\) an additive norm \(n_y(\ell)=h_y(\iota[\ell])\) for \(\ell\ne0\).
+
+*Proof.* Let \(e_i\) and \(f_j\) be adapted bases on two charts, with labels matched on a connected overlap. Write \(f_j=\sum_i C_{ij}e_i\) and \(b_j=\nu(f_j)\). The entries of \(C\) are constant, and (1) gives
+\[
+v(C_{ij})+a_i-b_j\ge0.
+\]
+For \(i\ne j\) and \(C_{ij}\ne0\), the differential of the left side is \(\operatorname{Re}(\lambda_i-\lambda_j)\), which is nonzero at every point of the overlap. The inequality is therefore strict. Since the minimum in (1) is attained, \(C_{jj}\ne0\) and \(v(C_{jj})+a_j=b_j\).
+
+Now let \(B\) be a second change of adapted basis. In the expression \((CB)_{jj}=\sum_i C_{ji}B_{ij}\), every summand with \(i\ne j\) has strictly larger valuation than \(C_{jj}B_{jj}\), by applying the preceding inequalities twice. Hence
+\[
+\operatorname{rv}((CB)_{jj})
+=\operatorname{rv}(C_{jj})\operatorname{rv}(B_{jj}).
+\]
+Thus the rule \([f_j]=[e_j]\operatorname{rv}(C_{jj})\) glues the local frame torsors on the sheets. The same calculation on a common refinement proves independence of the adapted bases. The formula \(h_y([e_i]u)=a_i(\pi(y))+v(u)\) is compatible with these transitions.
+
+It remains to lift the torsor. The abelian group \(1+\mathfrak m_F\) is divisible. Indeed, if \(u\in1+\mathfrak m_F\), write \(T^n-u=\prod_i(T-z_i)\). Each \(z_i\) has valuation zero, and \(\prod_i(1-z_i)=1-u\in\mathfrak m_F\), so some \(z_i\) belongs to \(1+\mathfrak m_F\). Divisible abelian groups are injective, whence \(\operatorname{rv}\) admits an abstract group section. Extending the structure group of \(\mathcal R\) along such a section gives the desired lift. \(\square\)
+
+### 2. The correction torsor and its inverse
+
+Fix a marked lift \((L,\iota)\) as above. Set \(V=\pi_*L\), with fibre and norm
+\[
+V_x=\bigoplus_{y\in\pi^{-1}(x)}L_y,\qquad
+N_x((w_y)_y)=\min_y n_y(w_y).
+\]
+For \(W\subset U\) open, define
+\[
+\mathcal G_N(W)=
+\left\{g\in\operatorname{Aut}_{\mathrm{flat}}(V|_W):
+N_x((g-1)w)>N_x(w)\text{ for all }x\in W,\ w\ne0\right\},
+\]
+where \(N_x(0)=+\infty\). These are precisely the parallel isometries inducing the identity on every quotient
+\[
+\operatorname{gr}^t_N V_x=
+\{w:N_x(w)\ge t\}/\{w:N_x(w)>t\}.
+\]
+In particular, \(\mathcal G_N\) is a sheaf of groups defined from the normed spectral line alone.
+
+**Proposition 2.** Right \(\mathcal G_N\)-torsors on \(U\) are equivalent to normed flat systems \((E',\nu')\) equipped with a marking
+\[
+\eta_x:\operatorname{gr}_N V_x\xrightarrow{\sim}
+              \operatorname{gr}_{\nu'}E'_x
+\]
+which is locally induced by a parallel isometry. Morphisms are parallel isometries preserving the marking. The choice \((L,\iota)\) canonically marks \((E,\nu)|_U\). Consequently, its correction torsor together with the normed line \(L\) recovers \((E,\nu)|_U\).
+
+*Proof.* On an adapted chart choose parallel generators \(\ell_i\) of the sheet lines with \(\iota[\ell_i]=[e_i]\). The map \(\phi(\ell_i)=e_i\) is a parallel isometry by (1) and the definition of \(n\). For two such choices, the diagonal coefficients of the comparison agree with the line transitions modulo \(1+\mathfrak m_F\), and all off-diagonal terms have strictly positive norm gain by Proposition 1. Thus \(\phi_a^{-1}\phi_b\in\mathcal G_N\) on each overlap. In particular, the maps \(\operatorname{gr}(\phi_a)\) agree, giving the asserted marking.
+
+For any marked system, its sheaf of parallel isometries from \((V,N)\) inducing \(\eta\) is a right \(\mathcal G_N\)-torsor under precomposition. Conversely, a torsor glues local copies of \((V,N)\) by parallel isometries acting trivially on the associated graded. The descended system therefore inherits both its norm and its marking. Local sections of the original torsor are exactly marked trivializations of the descended system, so the two constructions are inverse. \(\square\)
+
+In particular, the additional datum is a class in the nonabelian pointed set \(H^1(U,\mathcal G_N)\), once the marked lift is fixed. For a class supplied independently, the resulting flat system on \(U\) extends to \(X\) precisely when its monodromy about a general meridian of every divisorial component of \(X\setminus U\) is trivial. Indeed, \(\pi_1(U)\to\pi_1(X)\) is surjective, and its kernel is normally generated by these meridians: a null-homotopy in \(X\) can be made transverse to the smooth divisorial strata and disjoint from the strata of real codimension at least four. The meridian condition is imposed on the **corrected** transport.
+
+### 3. A finite presentation of the underlying representation
+
+Choose a finite connected based graph \(\Gamma\to U\) such that \(\pi_1(\Gamma)\to\pi_1(X)\) is surjective. Such a graph exists by finite generation and the surjectivity just noted. Subdivide it so that every closed edge lies in an adapted chart. Choose a marked parallel isometry \(\phi_e:V\to E\) on a chart containing each edge and an isometry \(\phi_v\) on a chart at each vertex. For each incidence put
+\[
+C_{ve}=\phi_v(v)^{-1}\phi_e(v)\in\operatorname{Aut}(V_v).
+\]
+
+Each \(C_{ve}\) can be recorded by maps between individual sheet fibres. Indeed, \(C_{ve}-I\) strictly increases the norm filtration. In sheet bases of heights \(a_i\), this says
+\[
+v((C_{ve})_{ii}-1)>0,\qquad
+v((C_{ve})_{ij})+a_i-a_j>0\quad(i\ne j).
+\]
+Gaussian elimination in any fixed sheet order therefore has all pivots in \(1+\mathfrak m_F\). At each step the correction to entry \((i,j)\) is a product of entries \((i,k)\) and \((k,j)\) divided by a pivot of valuation zero. Their norm gains add, so the inequalities persist. This factors \(C_{ve}\) into diagonal principal units and elementary shears \(I+h_{ij}\), with \(h_{ij}:L_{y_j}\to L_{y_i}\).
+
+For an oriented edge \(e:v\to w\), let \(P_V(e)\) be the direct sum of the line transports along the lifts of \(e\). The reconstruction formula is
+\[
+\boxed{\quad C_{we}\,P_V(e)\,C_{ve}^{-1}
+       =\phi_w(w)^{-1}P_E(e)\phi_v(v).\quad}
+\]
+The equality follows from parallelism of \(\phi_e\). On multiplying around a based loop, the intermediate vertex identifications cancel. Since \(\pi_1(\Gamma)\to\pi_1(X)\) is surjective, the resulting products recover the original representation up to a single conjugation.
+
+The distinction between the two inverse statements is important. The correction torsor on \(U\) recovers the **marked normed system**. Its finite presentation on \(\Gamma\) recovers the **underlying representation**. For independently prescribed graph factors, triviality on \(\ker(\pi_1(\Gamma)\to\pi_1(X))\) gives a representation of \(\pi_1(X)\). Realizing that representation with the prescribed harmonic spectrum is the additional compatibility expressed by the normed descent on \(U\). The graph factors are extracted from \(E\) at chosen points of the étale locus. Describing them intrinsically at the singularities of a general \(Y\) remains open.
+
+I incorporated this formulation as Propositions 1.1, 2.1, and 2.4 of the [research note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:27) and rebuilt the [PDF](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/characters_and_filtered_gluing_on_singular_spectral_covers.pdf).
+
+
+── USER  9   ·   2026-11-27 14:49 EST ──
+
+But in rank 2 you were able to get a microlocal sheaf, right?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:50 EST ──
+
+I’ll check the precise rank-two statement, including what happens at a smooth ramification point.
+
+
+── ASSISTANT   ·   2026-11-27 14:50 EST ──
+
+Yes. **For a rank-two local system on a smooth projective curve whose spectral curve \(Y\) has only ordinary nodes, the phase construction gives a microlocal sheaf of generic rank one in the sense of Bezrukavnikov–Kapranov**, with smooth ramification points treated as marked punctures. The harmonic norm also gives a valuation filtration on its branch fibres.
+
+Concretely, each node has two preimages in the normalization of \(Y\). Let \(P\) and \(Q\) be the nearby fibres of the exterior spectral line at those preimages. After choosing a saddle-free phase and a starting sector, the harmonic map determines two arrows
+\[
+P\xrightarrow{a}Q,\qquad Q\xrightarrow{b}P.
+\]
+The monodromies of the exterior line around the two punctures are \(1+ba\) and \((1+ab)^{-1}\), respectively. These are exactly the boundary identifications needed to glue the exterior line to the Bezrukavnikov–Kapranov object at the node. With the phase fixed, the resulting data recover the original local system. At a smooth simple ramification point the upstairs meridian is \(-1\), which accounts for the marked-point convention. [Bezrukavnikov–Kapranov, §§4 and 6](https://www.numdam.org/item/10.5802/afst.1502.pdf) · [Construction and inverse, Theorem 5.1](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:717)
+
+For a zero of order \(m\ge 3\), we still constructed a cyclic diagram of \(m+2\) lines and proved reconstruction. Its identification with a microlocal-sheaf category for that singularity remains open. Thus it is **the nodal rank-two result** that gives the precise microlocal analogue one would like to generalize to higher rank.
+
+
+── USER  10   ·   2026-11-27 14:52 EST ──
+
+We earlier had a microlocal construction in rank 2 by taking a "microlocal sheaf at infinity" obtained by flowing along the foliation of a quadratic differential. IIRC this didn't work perfectly in higher rank yet. Does it work for a generic phase at least?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:52 EST ──
+
+I’ll check the earlier construction to see which steps use the choice of phase and which use the fact that the rank-two building is a tree.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:55 EST ──
+
+I found a rank-three example where the chosen sheet and a second sheet have exactly the same growth rate for almost every phase. I’ll add the proof to the growth note, since it also tests the proposed repair of taking only the fastest-growing vectors.
+
+
+── ASSISTANT   ·   2026-11-27 14:56 EST ──
+
+**A generic phase does not suffice in higher rank for the construction that extracts a spectral line from growth along the tautological flow.** The failure occurs both for the positive-growth space and for the refinement that takes the fastest-growing vectors.
+
+In trace-free rank two, write the spectral forms as \(\pm\sqrt q\). On the chosen sheet, parametrize a phase trajectory by \(\sqrt q(\dot y)=e^{i\theta}\). Along a complete regular trajectory the two additive norm slopes are \(\cos\theta\) and \(-\cos\theta\). For \(\cos\theta>0\), the positive-growth space is therefore a line, and it is the line belonging to the chosen sheet. These two facts separate in higher rank.
+
+**Even a smooth connected spectral curve gives a counterexample.** In the rank-four example in the repo, the four spectral forms along the chosen sheet are \(\lambda,i\lambda,-\lambda,-i\lambda\). Along \(\lambda(\dot y)=e^{i\theta}\), their slopes are
+\[
+\cos\theta,\qquad -\sin\theta,\qquad -\cos\theta,\qquad \sin\theta.
+\]
+Thus the positive-growth space has dimension two whenever \(\sin\theta\cos\theta\ne0\), including at saddle-free phases arbitrarily close to zero. Taking the fastest line works for the chosen sheet when \(0<\theta<\pi/4\). On the equally open interval \(\pi/4<\theta<\pi/2\), the fastest line has slope \(\sin\theta\), while the tautological sheet has slope \(\cos\theta\). The phase can therefore be generic and the fastest line can be unique, yet belong to a different sheet. [Quartic calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:195)
+
+**For a generically reduced cover, even the tautological exponent can have multiplicity two for almost every phase.** Take a genus-two double cover of an elliptic curve and choose invariant and anti-invariant holomorphic forms \(\omega,\beta\) with integral real periods. The three forms
+\[
+\omega,\qquad \omega+\beta,\qquad -2\omega-\beta
+\]
+are the spectral forms of a diagonal \(\mathrm{SL}_3(\mathbf Q_p)\)-local system, by taking the character of each summand to be \(\gamma\mapsto p^{\operatorname{Re}\int_\gamma\lambda_j}\). On the \(\omega\)-sheet, the function \(\beta/\omega\) is integrable for flat area and has mean zero by the involution. For almost every phase the flow is ergodic, so the time average of \(\beta/\omega\) vanishes on almost every trajectory. The three growth rates are consequently
+\[
+\cos\theta,\qquad \cos\theta,\qquad -2\cos\theta.
+\]
+For \(\cos\theta>0\), every nonzero vector in the plane spanned by the first two summands has the fastest rate. The backward rates also agree on those two summands. I added this example, which persists after extension to \(\mathbf C_p\), as Proposition 4 in the [note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:213) and [PDF](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/positive_growth_on_tautological_leaves.pdf). [Kerckhoff–Masur–Smillie](https://annals.math.princeton.edu/1986/124-2/p04)
+
+For a **smooth connected, simply ramified** spectral curve, the question is sharper and remains open in general. Over a finite extension of \(\mathbf Q_p\), our result says that for almost every phase, **if the top two additive exponents are distinct**, their gap is uniform along regular trajectories. This gives a fastest line and, under the stated return-map hypotheses, a character on the punctured spectral curve. We prove the gap for a family of simply ramified cubics. Identifying that character with the spectral line still requires its prescribed valuations and ramification signs, together with compatibility with non-abelianization. [Uniform gap](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:509) · [Character construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:655) · [Cubic family](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:817)
+
+The geometric distinction is that in trace-free rank two the sheet form \(\sqrt q\) and the sheet difference \(2\sqrt q\) define the same foliation. In higher rank, the flow of \(\lambda_i\) and the wall foliations of \(\lambda_i-\lambda_j\) generally differ. The counterexamples concern extraction from the single tautological flow. A microlocal construction using the pairwise difference foliations remains a separate possibility.
+
+
+── USER  11   ·   2026-11-27 14:57 EST ──
+
+Do you think there's a different line one can flow along? Or a different construction of a microlocal sheaf?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 14:57 EST ──
+
+I’ll check two possibilities: flowing along the difference of two sheets, and extracting the sheet from the harmonic norm without choosing a flow.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 15:00 EST ──
+
+The preceding counterexample has a concrete repair: compare sheet \(i\) with each sheet \(j\) along the flow of \(\lambda_i-\lambda_j\). For systems that split into flat sheet lines on a finite cover, this recovers each line exactly. I’ll record the proof and distinguish it from the microlocal construction that works directly with the norm.
+
+
+── ASSISTANT   ·   2026-11-27 15:02 EST ──
+
+Yes. On a curve, the natural alternative is to flow along the **difference of two sheets**, \(\lambda_i-\lambda_j\). There is also a construction that uses no flow: microlocalize the sheaf of lattices defined by the harmonic norm. The two approaches give different information.
+
+### Flows of sheet differences
+
+Pass to a cover on which the spectral forms are labelled. To distinguish sheet \(i\) from sheet \(j\), follow the trajectory \(\gamma_{ij}\) given by
+\[
+(\lambda_i-\lambda_j)(\dot\gamma_{ij})=e^{i\theta},
+\qquad \cos\theta>0.
+\]
+The advantage is that the relative height gain of \(i\) over \(j\) is **exactly \(T\cos\theta\)** after time \(T\). In the preceding rank-three counterexample, the two sheets whose tautological growth rates agreed were \(\omega\) and \(\omega+\beta\). Their difference is \(-\beta\), so this flow separates precisely the pair that the \(\omega\)-flow could not distinguish. These are also the directions used for walls in spectral networks. [Gaiotto–Moore–Neitzke](https://arxiv.org/abs/1204.4824) · [Ionita–Morrissey](https://arxiv.org/abs/2103.12285)
+
+Here is an exact recovery statement. Suppose that after a finite cover \(E\) splits into flat lines \(M_1,\ldots,M_r\) which split the harmonic norm \(\nu\), with height differentials \(\operatorname{Re}\lambda_i\). Write \(P_{ij,T}\) for parallel transport along \(\gamma_{ij}\), and put
+\[
+B_{ij}(x)=\left\{v\in E_x:
+\inf_{T\ge0}\left[
+\nu_{\gamma_{ij}(T)}(P_{ij,T}v)
+-\operatorname{Re}\int_{\gamma_{ij}|[0,T]}\lambda_i
+\right]>-\infty\right\}.
+\]
+Then, wherever the indicated forward trajectories are complete,
+\[
+\boxed{\displaystyle M_{i,x}=\bigcap_{j\ne i}B_{ij}(x).}
+\]
+Indeed, for \(v\in M_{i,x}\) the expression in brackets is constant. If the \(M_j\)-component \(v_j\) of \(v\) is nonzero, the minimum formula for the norm bounds that expression above by \(\nu_x(v_j)-T\cos\theta\). Thus the \(ij\)-trajectory excludes \(v\). This recovers even a sheet which is never the fastest in any single direction, and requires no ergodicity assumption. The flat splitting is essential to this proof: it lets us follow \(v_j\) for the entire trajectory. [Proposition and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:301)
+
+There is also a repair for the **cyclic quartic example**, where the fastest sheet changes with the phase. For a realized cyclic spectrum \(\xi^r+q=0\) with \(q\) having simple zeros, the slopes along a regular leaf are distinct at almost every phase. Take the fastest line in each \(\bigwedge^k E\). It is the determinant of the first \(k\) steps of the growth flag. Dividing successive determinant characters recovers the character of each graded line, including the tautological one wherever it occurs in the ordering. Over a finite extension of \(\mathbf Q_p\), under the marked return-map hypotheses, the tautological character obtained this way has valuation \(\operatorname{Re}\int\lambda\) on **every** loop. Its ramification monodromy and the inverse nonabelianization still require a comparison. [Proposition and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:837)
+
+### A microlocal construction without a flow
+
+For a general nonsplit system, I would start from the sheaf
+\[
+\mathcal P_{\nu,(x,t)}=\{v\in E_x:\nu_x(v)>t\}
+\quad\text{on }X_{\mathbf R}\times\mathbf R.
+\]
+The additional height coordinate lets us test each sheet separately. On an ordinary chart, write \(H_i(z)=\operatorname{Re}\int_x^z\lambda_i\). Test a flat vector \(v\) by requiring
+\[
+\nu_z(P_{xz}v)\ge t+H_i(z)
+\qquad\text{throughout a neighborhood of }x.
+\]
+In an adapted frame, a component on sheet \(j\ne i\) that has height exactly \(t\) at \(x\) fails this test on one side of \(x\), because \(d(H_i-H_j)_x\ne0\). The image of the vectors passing the test in \(\operatorname{gr}^t_\nu E_x\) is therefore precisely the residue line of sheet \(i\), whenever that sheet has a jump at \(t\). This works over a dense value group as well. On a fixed testing neighborhood the argument even isolates the line to a positive, explicitly bounded valuation precision. [Local construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:113)
+
+Over a finite extension of \(\mathbf Q_p\), the repo proves a clean microsupport statement for this sheaf on curves and surfaces, allowing singular spectral support. Its generic microstalk on a multiplicity-one sheet is a **residue-field line**. The local-field manuscript goes further for a smooth connected simply ramified spectral curve with admissible real periods: its proposed inverse lifts the residual spectral holonomy one power of the uniformizer at a time, using difference walls for nonabelianization. This is a separate approach to the open question about fastest exponents. [Microsupport theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/clean_harmonic_norm_microsupport_arbitrary_spectra.md:60) · [Local-field inverse](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172)
+
+For the original problem of **singular \(Y\) over general \(K\)**, I would focus first on a rank-three ordinary node with the third covector distinct. The concrete question is whether the norm sheaf determines the two \(K\)-valued arrows at the node independently of the local splitting used to separate the third sheet. The residue line on each ordinary branch is already accessible. Recovering those two arrows would give the first singular comparison beyond rank two.
+
+
+── USER  12   ·   2026-11-27 15:44 EST ──
+
+Can you explain the first construction rigorously, as if in one of my papers, aimed at a mathematician unfamiliar with the general context?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 15:45 EST ──
+
+I’ll write the difference-flow construction as a proposition and proof, including how the recovered lines descend from a cover where the sheets are labelled.
+
+
+── ASSISTANT   ·   2026-11-27 15:48 EST ──
+
+## Recovering flat summands by flows of sheet differences
+
+Let \(X\) be a smooth projective complex curve, and let \(E\) be a local system of rank \(r\) over a non-archimedean field \(F\). Suppose that \(E\) is equipped with a harmonic norm and that its spectral cover \(Y\subset T^*X\) is generically reduced. Away from finitely many points of \(X\), the fibre of \(Y\) consists of \(r\) distinct covectors. After passing to a finite cover \(p:Z\to X\) and taking its smooth compactification, we may label the sheets. Their pullbacks give holomorphic one-forms
+\[
+\lambda_1,\ldots,\lambda_r\in H^0(Z,K_Z).
+\]
+
+The result below is a recognition theorem. Its hypothesis is that \(p^*E\) admits a decomposition into flat lines compatible with these forms. Its conclusion is that each line can be recovered by a formula involving only parallel transport, the norm, and the labelled forms. Labelling the spectral sheets and splitting the local system are separate hypotheses.
+
+Write \(V=p^*E\), and use additive notation for its norm. Thus \(\nu_x(0)=+\infty\), \(\nu_x(cu)=v_F(c)+\nu_x(u)\), and
+\[
+\nu_x(u+w)\ge \min\{\nu_x(u),\nu_x(w)\}.
+\]
+Write \(P_\eta:V_x\to V_y\) for parallel transport along a path \(\eta:x\to y\).
+
+### Construction
+
+Fix \(i\). We will test for membership in the \(i\)-th line by comparing it with each of the other sheets separately. For \(j\ne i\), put
+\[
+\alpha_{ij}=\lambda_i-\lambda_j.
+\]
+Choose \(\theta\) with \(\cos\theta>0\). Starting at \(x\in Z\), follow the trajectory \(\gamma_{ij}\) determined by
+\[
+\gamma_{ij}(0)=x,\qquad \alpha_{ij}(\dot\gamma_{ij})=e^{i\theta}.
+\]
+In a local coordinate \(w=\int\alpha_{ij}\), this is the straight line \(w(x)+Te^{i\theta}\). Its defining property is the exact identity
+\[
+\operatorname{Re}\int_{\gamma_{ij}|[0,T]}(\lambda_i-\lambda_j)
+=T\cos\theta. \tag{1}
+\]
+
+We take \(x\) such that all the required forward trajectories exist for all \(T\ge0\) and avoid the sheet collisions. For **every fixed** \(\theta\), this holds for almost every \(x\). Indeed, on the compact flat surface defined by \(|\alpha_{ij}|\), a trajectory that stops in finite time must reach a zero or a deleted point. Each such point has only finitely many incoming trajectories of the prescribed direction. Their union has area zero, and there are only finitely many pairs of sheets.
+
+Abbreviate \(P_{ij,T}=P_{\gamma_{ij}|[0,T]}\). Define
+\[
+B_{ij}(x)=
+\left\{u\in V_x:
+\inf_{T\ge0}
+\left(
+\nu_{\gamma_{ij}(T)}(P_{ij,T}u)
+-\operatorname{Re}\int_{\gamma_{ij}|[0,T]}\lambda_i
+\right)>-\infty
+\right\}. \tag{2}
+\]
+Thus \(u\) passes the test if its transported height stays above the height predicted for sheet \(i\), up to a constant depending on \(u\). The ultrametric inequality shows that \(B_{ij}(x)\) is an \(F\)-subspace.
+
+**Proposition.** Suppose \(V=\bigoplus_{k=1}^r M_k\) is a direct sum of rank-one local systems satisfying the following two conditions.
+
+1. For \(u_k\in M_{k,x}\), one has \(\nu_x(\sum_k u_k)=\min_k\nu_x(u_k)\).
+2. For every piecewise smooth path \(\eta:x\to y\) and every nonzero \(u_k\in M_{k,x}\), one has
+   \[
+   \nu_y(P_\eta u_k)-\nu_x(u_k)=\operatorname{Re}\int_\eta\lambda_k.
+   \]
+
+Then
+\[
+\boxed{\displaystyle M_{i,x}=\bigcap_{j\ne i} B_{ij}(x).} \tag{3}
+\]
+
+*Proof.* If \(0\ne u\in M_{i,x}\), condition 2 says that the expression inside the infimum in (2) is identically \(\nu_x(u)\). Thus \(M_{i,x}\) lies in every \(B_{ij}(x)\).
+
+Conversely, write \(u=\sum_k u_k\) and suppose \(u_j\ne0\) for some \(j\ne i\). Follow the trajectory for this particular pair \((i,j)\). Because the summands are flat, \(P_{ij,T}u_j\) remains the \(j\)-th component of \(P_{ij,T}u\). Condition 1 therefore gives
+\[
+\begin{aligned}
+\nu_{\gamma_{ij}(T)}(P_{ij,T}u)
+-\operatorname{Re}\int_{\gamma_{ij}|[0,T]}\lambda_i
+&\le \nu_x(u_j)
++\operatorname{Re}\int_{\gamma_{ij}|[0,T]}(\lambda_j-\lambda_i)\\
+&=\nu_x(u_j)-T\cos\theta.
+\end{aligned}
+\]
+This tends to \(-\infty\), so \(u\notin B_{ij}(x)\). Every vector outside \(M_{i,x}\) is excluded by at least one test. \(\square\)
+
+In particular, the formula requires neither ergodicity nor the existence of asymptotic growth rates. It also proves uniqueness of the compatible decomposition: a flat sub-local system on a connected base is determined by its fibre at one point.
+
+### An example
+
+On the square elliptic curve \(\mathbb C/(\mathbb Z+i\mathbb Z)\), take the diagonal \(\mathbb Q_p\)-local system with characters
+\[
+m+in\longmapsto p^{cm},\qquad c=-3,1,2.
+\]
+Its three spectral forms are \(-3\,dz,dz,2\,dz\). Consider the middle sheet, with form \(dz\), and take \(\theta=0\).
+
+For the comparison with the first sheet, \(\alpha_{21}=4\,dz\), so the trajectory has velocity \(1/4\). After subtracting the height gain of the middle sheet, the three slopes are \((-1,0,1/4)\). Hence \(B_{21}=M_2\oplus M_3\). For the comparison with the third sheet, \(\alpha_{23}=-dz\), so the velocity is \(-1\) and the relative slopes are \((4,0,-1)\). Hence \(B_{23}=M_1\oplus M_2\). Their intersection is \(M_2\). Both test trajectories are periodic.
+
+### Descent and scope
+
+Take \(p\) Galois. A deck transformation carries the test for \((i,j)\) to the test for the corresponding permuted pair. Formula (3) therefore recovers the lines equivariantly. On the open set \(U\subset X\) where the covers are unramified and the sheets are distinct, the \(M_i\) descend to a line local system \(L\) on \(Y^\circ=Y\times_X U\). Taking the direct sum over the sheets gives
+\[
+\pi_*L\simeq E|_U.
+\]
+
+There is a useful limitation implicit in this conclusion. A small loop about a point of \(X\setminus U\) acts trivially on \(E\), since \(E\) is defined across that point. On \(\pi_*L\), its action permutes the line summands according to the permutation of the sheets. It must therefore fix each sheet and act trivially on its line. Consequently the **normalization** \(\widetilde Y\to X\) is unramified, \(L\) extends across the deleted points, and \(\widetilde\pi_*\widetilde L\simeq E\). Distinct sheets may still intersect in \(T^*X\).
+
+Thus the construction applies, for example, when monodromy preserves an unordered collection of lines and permutes them nontrivially. At a genuine branch point, the step in the proof that needs a replacement is precisely the assertion that \(P_{ij,T}u_j\) remains the \(j\)-th component along the entire trajectory.
+
+The expanded statement, proof, and example are in the [research note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:274) and [compiled PDF](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/positive_growth_on_tautological_leaves.pdf).
+
+
+── USER  13   ·   2026-11-27 15:49 EST ──
+
+The assumption that the pullback splits into lines is way too strong. What about a more general construction?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 15:49 EST ──
+
+I’ll look for a construction that works with genuinely nonabelian monodromy and identify exactly what it recovers from the harmonic norm.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 15:52 EST ──
+
+There is a broader case where the flow argument works: on the cover labelling the sheets, suppose their differences are constant complex multiples of one holomorphic form. This is a condition on the spectral curve. Along each complete trajectory, the harmonic map then produces two opposite flags. I’m checking how their jumps glue and whether the resulting data reconstruct the original transport.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 15:57 EST ──
+
+The reconstruction now works on the labelled curve. I also found an example where the spectral curve is singular and the monodromy is Zariski dense in \(\mathrm{SL}_r\). I’ll include it in the note so one can see explicitly why the construction applies beyond systems that split on a finite cover.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 15:57 EST ──
+
+The example works in every rank \(r\ge 2\). Its sheets are globally labelled, yet the representation stays irreducible on every finite cover. I’m checking the paper’s formulas and layout with the PDF skill.
+
+
+── ASSISTANT   ·   2026-11-27 16:00 EST ──
+
+Yes. One can let the harmonic norm determine a splitting **along each complete trajectory** and use the changes between those splittings to construct new flat line systems. The original local system can have Zariski-dense monodromy. I worked this out in arbitrary rank for a class of spectral curves that includes singular cyclic covers.
+
+**Theorem.** Let \(Z\) be a compact Riemann surface on which the spectral one-forms are labelled. Suppose they have the form
+\[
+\lambda_i=\alpha+c_i\eta,\qquad 1\le i\le r,
+\]
+where \(\alpha,\eta\) are holomorphic one-forms, \(\eta\ne0\), and the \(c_i\) are distinct complex constants. Assume the usual local apartment description of the harmonic norm away from a finite set \(D\) containing the zeros of \(\eta\). Then a generic phase determines rank-one \(K\)-local systems \(L_i\) on \(Z\setminus D\), together with a finite configuration of flags and attachment maps at each point of \(D\). **These data reconstruct the original local system and its harmonic norm on \(Z\).** [Theorem and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/flag_abelianization_on_translation_spectral_covers.tex:40)
+
+Here is how the flags arise. Choose a phase \(\theta\) for which the velocities \(s_i=\operatorname{Re}(e^{i\theta}c_i)\) are distinct and no trajectory joins two marked points. Subtract the common height \(\operatorname{Re}\int\alpha\) from the norm. Along a complete trajectory of \(\eta\), the resulting path of norms is a geodesic in the building. Parallel vectors whose heights grow at rate at least \(s_i\) form the \(i\)-th step of a flag \(P\), with the slopes ordered decreasingly. Running the trajectory backward gives an opposite flag \(Q\). Thus the trajectory itself singles out the \(r\) lines
+\[
+M_i=P_i\cap Q_{r+1-i}.
+\]
+They are parallel along that trajectory. The issue is how they vary *across* trajectories.
+
+At a zero of order \(m\), there are \(2(m+1)\) outgoing half-trajectories and hence that many flags in the fibre at the zero. Adjacent flags are opposite. When one crosses a half-trajectory, the decompositions on the two sides share its outgoing flag \(P\). There is a unique unipotent operator \(J\) that carries one decomposition to the other and acts trivially on each successive quotient of \(P\). The crucial estimate, at distance \(a\) from the zero, is
+\[
+\nu\bigl((J-I)w\bigr)\ \ge\ \nu(w)+a\min_{i\ne j}|s_i-s_j|.
+\]
+Consequently the ordered product of the crossings converges, even when infinitely many cross a compact transversal. Correcting transport by these products makes the \(M_i\) into flat lines \(L_i\). The sector attachment maps identify their limiting fibres with the adjacent flag decompositions. Inserting the inverse jumps then recovers the original transport.
+
+Two examples indicate the scope. For a cyclic spectrum \(\xi^r=q\), the forms on the normalization are \(\zeta^j\eta\), so the theorem applies even at higher-order zeros of \(q\). A realized cusp \(y^3=x^2\), for instance, has \(y\,dx=3t^4\,dt\) on its normalization and contributes **ten flags**. A totally ramified point also makes \(\pi_1(Z)\to\pi_1(X)\) surjective, so reconstruction upstairs determines the representation downstairs. Separately, in every rank \(r\ge2\) there is a genus-two example with singular, globally labelled spectrum and monodromy Zariski dense in \(\mathrm{SL}_r\), even after restriction to any finite-index subgroup. [Dense-monodromy example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/flag_abelianization_on_translation_spectral_covers.tex:104)
+
+For a **general generically reduced spectrum**, the remaining difficulty is already visible on a curve. If \((\lambda_i-\lambda_j)/\eta\) is nonconstant, it is a surjective meromorphic function on \(Z\). For every phase, the real velocity difference therefore takes both signs at ordinary points. A generic phase alone cannot supply the ordering used in the convergence estimate. In that generality the harmonic norm still gives a canonical character valued in \(K^\times/(1+\mathfrak m_K)\) on the distinct-sheet locus, and retaining its full filtration recovers the local system. Replacing that filtration by intrinsic \(K\)-valued microlocal data on an arbitrary singular \(Y\) remains open here. [General construction and its scope](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/flag_abelianization_on_translation_spectral_covers.tex:134)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/flag_abelianization_on_translation_spectral_covers.pdf" purpose="output"}
+
+
+── USER  14   ·   2026-11-27 21:46 EST ──
+
+Here are you working on the cameral cover, sort of? And I think condition (2) of the note seems very restrictive...
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 21:46 EST ──
+
+I’ll check exactly which cover the proof uses and where condition (2) enters. That distinction matters for whether the construction can apply to a general spectral curve.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 21:48 EST ──
+
+On the minimal cover that labels the sheets, condition (2) has an exact consequence. For an irreducible spectral curve, it forces the trace-centered equation to be \(\xi^r=q\). Even an ordinary simple branch with a third, distinct sheet violates it. I’ll add the proof and clarify the distinction between the cameral and spectral covers in the note.
+
+
+── ASSISTANT   ·   2026-11-27 21:50 EST ──
+
+Yes. Over the distinct-sheet locus, a point of the **spectral cover** chooses one sheet, while a point of the **cameral cover** orders all \(r\) sheets. The natural choice of \(Z\) in the note is the normalization of one connected component of the cameral cover. The construction produces \(r\) lines on the punctured \(Z\). Getting a single line on the spectral cover requires descent, and a deck transformation can change the phase used to construct the lines.
+
+Your concern about the displayed equation (2), \(\lambda_i=\alpha+c_i\eta\), is justified. **For an irreducible spectral curve, (2) holds if and only if the spectral equation downstairs has the form**
+\[
+(\xi-\beta)^r=q,\qquad q\in H^0(X,K_X^{\otimes r}),
+\]
+where \(\beta\) is the mean of the sheets. Thus the condition is automatic in rank two. In higher rank the irreducible case covered by the note is precisely the cyclic case after subtracting the trace. In that case the normalized spectral cover already labels every sheet, which is why the distinction between the two covers was easy to miss. [Proof in the revised note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/flag_abelianization_on_translation_spectral_covers.tex:97)
+
+The proof is short. After centering, write the sheets as \(d_i\eta\) with distinct constants \(d_i\). Every deck transformation permutes the sheets, so it multiplies \(\eta\) by a scalar and acts on the \(d_i\) by that same scalar. Irreducibility makes this action transitive. The \(d_i\) therefore form one orbit of the \(r\)-th roots of unity, giving the displayed equation. There is also a local test. At a simple branch where sheets 1 and 2 meet and sheet 3 stays distinct, the ratio \((\lambda_1-\lambda_2)/(\lambda_1-\lambda_3)\) tends to zero and is generically nonzero. Condition (2) would make it constant. No further finite cover fixes this.
+
+There is a way to keep part of the construction for general spectra. **Work along individual paths.** On any compact ordinary path where the real evaluations \(\operatorname{Re}\lambda_i(\dot\gamma)\) are pairwise distinct, the harmonic image lies in one apartment. On an infinite such path, order the evaluations decreasingly. If every adjacent gap has divergent integral, the path determines a full flag over \(K\). A two-sided path satisfying this condition at both ends gives opposite flags and hence lines. This requires no proportionality. [Katzarkov–Noll–Pandit–Simpson, Proposition 3.18](https://arxiv.org/pdf/1311.7101#page=42) · [Pathwise flag argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/flag_abelianization_on_translation_spectral_covers.tex:132)
+
+The missing step is **comparing the flags when the ordering changes**. Even allowing an arbitrary continuous tangent direction on the punctured cameral curve, a strict ordering *everywhere* forces (2) again. Indeed, all successive differences would have positive real evaluation on that direction, whereas a nonconstant ratio of two such differences must take a negative real value somewhere. This points toward using trajectories for individual differences \(\lambda_i-\lambda_j\) on the cover of ordered pairs of sheets. Recovering the transition operators at their junctions from the harmonic norm is the part still open for general singular spectra.
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/flag_abelianization_on_translation_spectral_covers.pdf" purpose="output"}
+
+
+── USER  15   ·   2026-11-27 21:52 EST ──
+
+Isn't the point that the paths are going off to infinity in the affine building? So what we're really getting at each point is a point of the boundary of the affine building. Can these be assembled into a microlocal sheaf?
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 21:52 EST ──
+
+I’ll check what the endpoint at infinity determines in the fibre, then compare it with the local data and gluing maps a microlocal sheaf would need.
+
+
+── ASSISTANT UPDATE   ·   2026-11-27 21:55 EST ──
+
+The flags do give an actual \(K\)-sheaf near a collision. Two adjacent endpoint flags split the fibre into lines. Taking the span of the lines above a variable height gives the stalks, and the shared flag makes them agree across each sector boundary. I’ve checked that the collision introduces no extra microsupport directions.
+
+
+── ASSISTANT   ·   2026-11-27 21:59 EST ──
+
+Yes. **The endpoint flags can be assembled into a \(K\)-valued microlocal sheaf when the flags from neighboring trajectories satisfy a precise compatibility condition.** This works on the original curve in rank two, including at zeros of arbitrary order. It also works in arbitrary rank on the labelled curve under condition (2). [Construction and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/microlocal_sheaves_from_building_flags.tex:38)
+
+The endpoint belongs to an **oriented trajectory** through \(x\). For a regular geodesic ray, its visual boundary point specifies a full flag in \(E_x\) together with the relative slopes. Several rays issuing from the same \(x\) can give different flags. At a collision, it is precisely this collection of flags in one fibre that supplies the gluing data.
+
+Here is the local construction. Let \(z\) be a collision, put \(W=E_z\), and take a small disk about \(z\). The outgoing trajectories divide the disk into sectors. In a sector \(S\), its two bounding endpoint flags \(P,Q\) are opposite, so they give lines
+\[
+M_{S,i}=P_i\cap Q_{r+1-i}.
+\]
+Label these lines by the spectral sheets in that sector. Write \(h_i(x)=\operatorname{Re}\int_z^x\lambda_i\) for their heights. Introduce a real variable \(t\) and prescribe the stalk
+\[
+\mathcal F_{x,t}=\sum_{h_i(x)>t}M_{S,i}\ \subset W.
+\]
+At \(z\) itself take \(W\) for \(t<0\) and zero for \(t\ge0\).
+
+The reason this glues is that **the two sectors touching a ray share its outgoing flag**. Along that ray, summing the lines in decreasing height order gives exactly the steps of the shared flag, from either side. The individual lines can change across the ray while every threshold subspace agrees. Moreover, the microlines on its two sides are identified through the same quotient \(P_i/P_{i-1}\). This is exactly the continuation map for the exterior spectral line.
+
+The resulting sheaf has a one-dimensional microstalk on each smooth sheet. Its nonzero microsupport is the closure of the positive conormals \(\tau(dt-dh_i)\), \(\tau>0\), even at the collision. The point requiring proof is the last one. After subtracting the common covector, the gradients \(dh_i\) tend to zero at \(z\). A finite resolution by sheaves on open subgraphs then bounds every microsupport direction over \(z\) by the positive vertical ray. This rules out extra directions introduced by the sector cuts. [Sheaf cone estimate](https://arxiv.org/pdf/2505.10364#page=5)
+
+For general generically reduced spectra, this gives a concrete criterion for assembly. One needs compatible flags or splittings around each collision and agreement of their quotient maps with exterior line transport. A bare map to the building boundary loses some of that information: twisting \(E\) by a scalar unit-valued character leaves the entire building action unchanged while twisting the spectral lines. The construction uses the flags **inside the actual flat fibres**, together with that linear transport. Deriving these compatible data from arbitrary higher-rank trajectories is the remaining problem. [Global gluing and scope](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/microlocal_sheaves_from_building_flags.tex:84)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/microlocal_sheaves_from_building_flags.pdf" purpose="output"}
+
+
+── USER  16   ·   2026-11-28 16:36 EST ──
+
+Does it work on a dense open subset of the curve in general rank?
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 16:36 EST ──
+
+I’ll distinguish the local statement near a point with distinct spectral sheets from the global question of whether the microlines glue on the complement of finitely many points. Those have different hypotheses.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 16:38 EST ──
+
+There’s a rank-three example where the tautological flow reaches the building boundary but gives the same weight to two distinct sheets at almost every starting point. I’ll add it to the note alongside the positive result: a rank-one microlocal sheaf does exist on the full étale locus once one chooses a lift of the leading character.
+
+
+── ASSISTANT   ·   2026-11-28 16:41 EST ──
+
+**A rank-one \(K\)-microlocal sheaf exists on the entire étale locus in every rank. The building-endpoint construction can fail there, even after shrinking to a dense open.**
+
+Let \(U\subset X\) be the complement of the finite discriminant and \(Y^\circ=Y\times_X U\). On \(Y^\circ\) the harmonic norm canonically determines a character
+\[
+\bar\chi:\pi_1(Y^\circ)\longrightarrow K^\times/(1+\mathfrak m_K)
+\]
+on each component. It lifts to a \(K^\times\)-character because \(H_1(Y^\circ,\mathbb Z)\) is free abelian. Each lift gives a line \(L\) and hence a microlocal sheaf: on a sheet with \(dh=\operatorname{Re}\lambda\), take \(L\) on \(\{t<h\}\), extended by zero. The lifts differ by principal-unit characters. Thus the norm specifies the leading character, while this construction leaves a choice of \(K\)-linear transport. [Dense-open theorem and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/microlocal_sheaves_from_building_flags.tex:100)
+
+For the **endpoint prescription**, the obstruction already appears in rank three. There is a genus-two example with three generically distinct spectral forms for which the tautological flow on the first sheet has limiting apartment displacement
+\[
+(\cos\theta,\ \cos\theta,\ -2\cos\theta)
+\]
+per unit time, for almost every phase and almost every starting point. The path really does reach a point of the visual boundary. But that point lies on a Weyl wall: for \(\cos\theta>0\), its flag picks out the plane of the first two sheets and cannot distinguish their lines. Every nonempty open subset of that sheet contains such starting points. [Rank-three example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/microlocal_sheaves_from_building_flags.tex:114)
+
+Allowing the path to vary also has a limit. I added a higher-rank example in which **every path whose real sheet velocities stay pairwise distinct has bounded harmonic image**, wherever it starts. The spectral forms force the tangent direction of such a path to stay in so small a region of the genus-two canonical map that the path is trapped in a coordinate disk with bounded spectral primitives. In this example a construction using infinity would have to allow the ordering to change along a path, or compare several paths. [Proof of the obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/microlocal_sheaves_from_building_flags.tex:130)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/microlocal_sheaves_from_building_flags.pdf" purpose="output"}
+
+
+── USER  17   ·   2026-11-28 16:42 EST ──
+
+Can we find an "intrinsic" description of the rank one microlocal sheaf in terms of the spectral network, without searching for it iteratively as in our existing construction?
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 16:43 EST ──
+
+I’ll check what the network already determines at a wall and around a loop, and whether those data give the spectral holonomy directly from the original local system.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 16:45 EST ──
+
+There’s a direct algebraic construction under the hypotheses of the existing inverse. Keep the unit holonomies as variables in the network’s detour matrices and compare those matrices with the harmonic lattice of \(E\). The resulting module is a line, and the variables act on it by the desired holonomies. I’ll write out the rank-one proof and the simpler geometric formula available on loops where detours cannot leave the chosen sheet.
+
+
+── ASSISTANT   ·   2026-11-28 16:49 EST ──
+
+Yes, under the hypotheses of the existing integral inverse. **The spectral line can be read from a single linear comparison between \(E\) and the universal detour transports of the network.** This uses the original local system, requires no choice of chamber lines, and recovers the principal-unit part of the holonomy. [Theorem and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/reading_spectral_holonomy_from_the_network.tex:58)
+
+Fix the phase and signs. Read the residual spectral character from the harmonic lattice of \(E\), and choose a reference line \(L_0\) with that residue. For a basis \(\gamma_1,\dots,\gamma_b\) of spectral homology, introduce variables \(1+u_i\) for the unknown unit factors. Evaluate the network’s forward detour rules **once with these variables left formal**. This gives matrices \(\Phi_e\) over \(S=A[[u_1,\dots,u_b]]\), where \(A\) is the valuation ring. Write \(P_e\) for the corresponding matrices of the actual harmonic lattice.
+
+For each arrow \(e:v\to w\), form the linear intertwining equation and take the indicated cokernel:
+\[
+d_E((a_v))_e=\Phi_ea_v-a_wP_e,
+\qquad
+C_E=\operatorname{coker}(d_E^\vee).
+\]
+The transpose matters because its cokernel retains intertwiners that appear upon specialization. If the residual diagram has only scalar endomorphisms and the forward family induces an isomorphism on first-order deformations, **\(C_E\) is a free \(A\)-line**. Its \(S\)-action gives the answer:
+\[
+\operatorname{hol}_{L_E}(\gamma_i)
+=
+\operatorname{hol}_{L_0}(\gamma_i)\,
+\bigl(\text{scalar by which }1+u_i\text{ acts on }C_E\bigr).
+\]
+Changing \(L_0\) changes the two factors inversely. The resulting \(L_E\) is the coefficient line of the microlocal sheaf on each smooth spectral sheet.
+
+This also gives a practical distinction from successive lifting. Over a discrete valuation ring, to obtain the answer modulo \(\varpi^N\), form the same cokernel directly over \(S/(\varpi,u_1,\ldots,u_b)^N\). The result is a free \(A/\varpi^N\)-line. Reading the coordinate actions on it requires no spectral character computed at any previous precision. [Finite-precision formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/reading_spectral_holonomy_from_the_network.tex:85)
+
+There is a more geometric answer for some networks. Suppose a loop \(g\) returns every sheet to itself and its allowed detours all point forward in one ordering of the sheets. Every wall crossing is then triangular with diagonal entries one, so
+\[
+\det(T-E(g))=\prod_i\bigl(T-\operatorname{hol}_{L_E}(\widetilde g_i)\bigr).
+\]
+When the known sheet periods distinguish the roots by valuation, the eigenvalues of \(E(g)\) are the individual spectral holonomies, with their labels. If such lifts generate spectral homology, this recovers the whole line directly from ordinary monodromy. [Geometric criterion](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/reading_spectral_holonomy_from_the_network.tex:109)
+
+For arbitrary singular spectra, the remaining question is whether the network supplies the requisite integral family and first-order comparison, including the attachment data at the singularities. The cokernel construction removes the iterative inversion once those geometric inputs are available.
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/reading_spectral_holonomy_from_the_network.pdf" purpose="output"}
+
+
+── USER  18   ·   2026-11-28 16:53 EST ──
+
+This still seems like it's not really intrinsic, in that it depends on a bunch of choices. I want a really intrinsic recipe.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 16:53 EST ──
+
+I’ll check which choices disappear at the level of the spectral line itself, and whether the fixed network and local system determine its fibre and transport directly.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 16:57 EST ──
+
+There is a direct way to define the fibre at a spectral point \(z\). Take vectors in \(E\) together with spectral paths ending at \(z\), and impose the network’s transport identities as linear relations. Appending a path then gives parallel transport. I’ll write out when this quotient is a line and give a compact-curve example where its fibre can also be recognized by growth alone.
+
+
+── ASSISTANT   ·   2026-11-28 17:02 EST ──
+
+There is a fibrewise recipe that uses only \(E\) and the signed spectral network. It characterizes the line on a sheet by the growth of vectors under **all** loops. It recovers the actual \(K\)-line in some singular examples in every rank. The open question is whether it always singles out a line.
+
+Let \(U\subset X\) be the locus over which the spectral cover is étale. Fix a chamber point \(x\in U\) and a sheet \(a\) over \(x\). For each loop \(g\) at \(x\), take all the lifts of \(g\) prescribed by the network that start at \(a\), including detours. Collect equal signed path classes, and write \(c_d\) for the coefficient of the resulting path \(d\). Define
+\[
+m_a(g)=\min_{c_d\ne 0}
+\left(v(c_d)+\int_d\operatorname{Re}\lambda\right).
+\]
+Here \(\lambda\) is the tautological form, with the convention that its real periods give valuations of spectral holonomies. This minimum is defined for a finite, homotopy-invariant detour rule. The formal path transport is the one used in [Gaiotto–Moore–Neitzke, Appendix B](https://arxiv.org/html/1204.4824).
+
+Now define a subspace of the **given** fibre by
+\[
+\boxed{\displaystyle
+ B_a(E)=\left\{u\in E_x:
+       \inf_{g\in\pi_1(U,x)}
+       \bigl(\nu_x(E(g)u)-m_a(g)\bigr)>-\infty
+       \right\}.}
+\]
+One may use any split additive norm \(\nu_x\) on \(E_x\). Two such norms differ by a bounded amount, so they give literally the same subspace.
+
+**Every compatible abelianization places its \(a\)-line inside \(B_a(E)\).** Indeed, for a vector on that line, \(E(g)u\) is the sum of its transports along the prescribed lifts. Each summand has height at least the initial height plus \(m_a(g)\). The ultrametric inequality preserves this lower bound under summation. Thus whenever \(B_a(E)\) is one-dimensional, it is the desired embedded line. This also recovers its transport. In a chamber one restricts \(E\)-transport. At an elementary wall \(s\to t\), the two source lines have the same image modulo the common receiving line \(B_t\), so the crossing is the unique map inducing the identity in that quotient.
+
+There is a compact example where one can prove this gives the whole answer **without choosing even a phase**. Let \(p:S\to X\) be a finite étale Galois cover and let \(E=p_*\chi\) for a line character whose holomorphic spectral form on \(S\) has pairwise distinct deck translates. The spectral curve is the image of \(S\to T^*X\) and can have singularities where those translates meet. Use ordinary path lifting on its étale locus. For two distinct sheets \(a,b\), the difference of their forms has a nonzero real period, since an exact harmonic form on a compact curve vanishes. Hence there is a loop fixing all sheets whose periods on \(a\) and \(b\) differ. Applying the displayed bound to its positive and negative powers forces the \(b\)-component of \(u\) to vanish. Doing this for every \(b\ne a\) leaves exactly the \(a\)-line. Restricting the actual transports of \(E\) to those lines recovers \(\chi\), including its unit holonomies. These examples can have irreducible downstairs monodromy in every rank.
+
+For a general generically reduced cover, the missing theorem is now precise. One needs a consistent detour rule and a proof that the bounds isolate one line per sheet with the prescribed wall crossings. Generic reducedness alone establishes neither assertion. The note also gives a choice-free quotient by path relations that constructs the abstract spectral fibre directly and proves reconstruction for irreducible \(E\) when its reduced support is a single admissible character. [LaTeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_from_path_relations.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/spectral_lines_from_path_relations.pdf" purpose="output"}
+
+
+── USER  19   ·   2026-11-28 17:07 EST ──
+
+So we already have an abelianization, right? Can we find an example where this rule doesn't pick out a line and see how it compares to the abelianization we already have?
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 17:07 EST ──
+
+I’ll compare the growth rule with the existing abelianization on the same local system and network. The key calculation is whether a vector on a second sheet can satisfy every loop bound for the first sheet.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 17:10 EST ──
+
+I found a compact rank-two example where the formal growth rule gives the whole fibre, although the period-compatible abelianization is unique. It uses two detours that are distinct as path classes and cancel on the actual spectral character. There is also a useful distinction for the original phase construction: on a complete regular leaf, positive WKB detours give a way to prove that the growth rule does recover the endpoint line.
+
+
+── ASSISTANT   ·   2026-11-28 17:13 EST ──
+
+Yes. In rank two, the phase-flow construction already gives a spectral line. Comparing it with the growth rule gives two results. **For the actual phase network, the growth rule recovers the known line on every complete regular leaf**, assuming the positive formal detour transport is defined. **For the broader class of formal detour rules in the last note, the growth space can be the whole plane even when the abelianization is unique.**
+
+Here is a compact example of the failure. Take a connected étale double cover \(p:S\to X\) of a genus-two curve, with involution \(\sigma\). Choose a nonzero integral class \(h\in H^1(S,\mathbb Z)\) with \(\sigma^*h=-h\), and put
+\[
+\chi(c)=\ell^{h(c)},\qquad E=p_*K_\chi,\qquad K=\mathbb C_\ell.
+\]
+The cover can be chosen so that the spectral curve has exactly two ordinary nodes and normalization \(S\). The abelianization of \(E\) is \(K_\chi\). Indeed, restricting \(E\) to the covering subgroup gives \(\chi\oplus\sigma^*\chi\), and the prescribed valuation periods \(h\) distinguish \(\chi\) from its conjugate, whose periods are \(-h\).
+
+Now take a disk with sheets \(a,b\). Insert an auxiliary formal wall around it with two signed detours from \(a\) to \(b\),
+\[
+F=[d]-[dc],
+\]
+where \(c\) is nonzero in spectral homology, \(\chi(c)=1\), and \(d:a\to b\) has real period \(\kappa>0\). The two paths are distinct and have equal weight. **On the actual spectral line their transports cancel exactly.** Thus the wall acts as the identity on \(E\), and the known abelianization gives exactly its original embedded lines in the disk.
+
+What changes is the minimum taken *before* evaluating at \(\chi\). Write \(A_g,B_g\) for the periods of the two ordinary lifts of a loop \(g\). The modified formal rule gives, for every loop,
+\[
+m_a(g)=\min\{A_g,\kappa+B_g\},\qquad m_b(g)=B_g.
+\]
+The first bound admits vectors from both sheets. An \(a\)-vector has height gain \(A_g\), and a \(b\)-vector has gain \(B_g\ge m_a(g)-\kappa\). Hence
+\[
+\boxed{B_a(E)=E_x,\qquad B_b(E)=(K_\chi)_b.}
+\]
+The abelianization still picks out \((K_\chi)_a\) on the first sheet. The discrepancy comes precisely from the two terms that survive in formal path homology and cancel on \(\chi\).
+
+For the **original rank-two phase network**, there is a geometric reason this failure cannot occur on a complete regular leaf. Follow the leaf for time \(T\) in the direction in which sheet \(a\) is faster, then close it by a path of uniformly bounded length. The leaf segment has a single lift starting on \(a\). Positivity of detour action on the closing path gives \(m_a(g_T)\ge H_a(T)-O(1)\), where \(H_a(T)\) is the height gain on that sheet. Any vector outside the known \(a\)-endpoint line has height at most \(H_b(T)+O(1)\). Since \(H_a(T)-H_b(T)=2|\cos\theta|T\), that vector fails the growth test. Reversing the leaf recovers the other line.
+
+So the counterexample identifies exactly what the formal axioms lose, while the comparison proves agreement for the geometric rank-two construction. A failure for an unmodified higher-rank phase network remains open here. [Example and proofs, §§4–5](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_from_path_relations.tex:130)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/spectral_lines_from_path_relations.pdf" purpose="output"}
+
+
+── USER  20   ·   2026-11-28 17:15 EST ──
+
+Can you explain what you mean by a "detour rule"? Write this in the style of one of my papers, explained as if to a mathematician unfamiliar with our context here.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 17:15 EST ──
+
+I’ll check how the notes use “detour” and write a self-contained definition, including how the rule acts at a single wall and what makes the resulting transport well defined.
+
+
+── ASSISTANT   ·   2026-11-28 17:17 EST ──
+
+A **detour rule** specifies how to transport a vector across a path on the base of a spectral cover by taking a signed sum of transports along paths upstairs. The simplest way to define it is to consider a path that crosses a single wall.
+
+Let \(\pi:Y\to X\) be a spectral cover of degree \(r\). Remove the branch and singular values to obtain an open set \(U\subset X\) over which \(V=\pi^{-1}(U)\to U\) is a covering space. Let \(L\) be a rank-one \(K\)-local system on \(V\). The fibre of its ordinary direct image at \(x\in U\) is
+\[
+(\pi_*L)_x=\bigoplus_{a\in\pi^{-1}(x)}L_a.
+\]
+Given a path \(\gamma:x\to x'\), a vector in \(L_a\) travels along the unique lift of \(\gamma\) starting at \(a\). It arrives in a single summand over \(x'\).
+
+**Definition.** A *wall* is an arc in \(U\) along which we prescribe an additional contribution to this transport. At a point \(z\) of the wall, specify two distinct points \(s,t\in\pi^{-1}(z)\). A *detour* at \(z\) is a path \(d\) in \(V\) from \(s\) to \(t\). Its projection is a loop based at \(z\).
+
+Suppose \(\gamma\) crosses the wall at \(z\) in the designated positive direction, and the wall carries one detour \(d\) with multiplicity \(+1\). We retain every ordinary lift of \(\gamma\) and add one more path. Follow the lift of the first part of \(\gamma\) that arrives at \(s\), traverse \(d\) to \(t\), and then follow the lift of the remaining part of \(\gamma\) starting at \(t\). Thus, at the crossing, the operation on the two summands is
+\[
+(u_s,u_t)\longmapsto \bigl(u_s,\;u_t+T_L(d)u_s\bigr),
+\]
+where \(T_L(d):L_s\to L_t\) denotes parallel transport. Crossing in the opposite direction subtracts the same term.
+
+**Example.** Take the double cover \(w^2=z\) near a simple branch value, with tautological form \(\lambda=w\,dz\). At \(z_0>0\), start on the sheet \(w=-\sqrt{z_0}\) and follow the radial interval towards the branch value. Go once around \(z=0\) on a small circle downstairs. Its lift ends on the other sheet, so returning along the radial interval brings us to \(w=+\sqrt{z_0}\). This gives a detour between the two points over \(z_0\). Since \(\lambda=d(2w^3/3)\) upstairs, its integral is \(4z_0^{3/2}/3\). As \(z_0\) varies along the positive real ray, this integral has constant argument zero. This is how a wall arises geometrically after fixing a phase. [Gaiotto–Moore–Neitzke, §4.4](https://arxiv.org/html/1204.4824#S4.SS4)
+
+In general a wall carries a finite signed sum \(F_z=\sum_d n_d[d]\), continued along the wall as \(z\) moves. A *formal detour rule* specifies these sums, their source and target sheets, and the positive crossing directions. For a path crossing several walls, one composes the ordinary transports and crossing operations in the order encountered. The rule is *consistent* if homotopic paths with fixed endpoints give the same formal sum of upstairs paths. Evaluating such a rule on \(L\) gives a rank-\(r\) local system on \(U\). Extension across a deleted point requires that the corrected transport around a small loop about that point be the identity.
+
+In the preceding counterexample, the distinction is that the extra wall was **inserted by hand**. It carried the formal sum \([d]-[dc]\), where \(dc\) means first traversing a loop \(c\) at \(s\) and then traversing \(d\). On a spectral line with character \(\chi\), its contribution is
+\[
+T_L(d)-T_L(dc)=(1-\chi(c))T_L(d).
+\]
+When \(\chi(c)=1\), the crossing acts as the identity on the actual local system. The growth rule still sees the two distinct formal paths. That distinction between the prescribed paths and their evaluation on \(L\) is precisely what the example uses. [Revised exposition in §1](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_from_path_relations.tex:27)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/spectral_lines_from_path_relations.pdf" purpose="output"}
+
+
+── USER  21   ·   2026-11-28 17:18 EST ──
+
+OK, why are you inserting random walls? Don't we want to use the walls specified by our Liouville form and the phase?
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 17:19 EST ──
+
+Yes. I introduced the circular wall to test a broader formal definition, and that changed the question. I’ll revise the note to fix the Liouville form and phase from the outset and state what the comparison actually proves for their walls.
+
+
+── ASSISTANT   ·   2026-11-28 17:20 EST ──
+
+Yes. The network should be fixed by the Liouville form \(\lambda\) and the phase \(\theta\). I inserted a circular wall to test whether homotopy invariance alone forces the growth space to be a line. That changed the problem. I retract that example as a counterexample to the geometric construction.
+
+Concretely, write \(\lambda_i,\lambda_j\) for the forms on two local sheets. An oriented wall carrying a detour from sheet \(i\) to sheet \(j\) satisfies
+\[
+e^{-i\theta}(\lambda_j-\lambda_i)(\dot\gamma)\in\mathbb R_{>0}.
+\]
+At a simple branch point, the primary walls are the critical trajectories issuing from that point. In higher rank, the joint rules determine when two incoming detours give a composite contribution. For more general singularities, one also needs the local rule specifying which detours the outgoing trajectories carry. [Gaiotto–Moore–Neitzke, §§5.1–5.2](https://arxiv.org/html/1204.4824#S5.SS1)
+
+The circle in my example fails even the displayed equation. It lies in a disk where the sheets are distinct, so \(\lambda_j-\lambda_i=dF\) for a single-valued holomorphic function \(F\). If the circle were an oriented wall, the integral of \(e^{-i\theta}dF\) around it would be strictly positive. Exactness makes that integral zero.
+
+I removed the auxiliary wall from the note. **For the actual rank-two phase network, the growth rule recovers the known abelianization on complete regular leaves**, assuming the compatible positive detour transport is defined and its sums converge. The reason is that a regular leaf can be followed arbitrarily far without crossing a critical trajectory, while the two sheet heights separate linearly. In higher rank, a trajectory for one pair of sheets can cross walls belonging to another pair. That is where the proof stops. I do not have an example of failure for the genuine higher-rank phase network. [Revised note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_from_path_relations.tex:27)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/spectral_lines_from_path_relations.pdf" purpose="output"}
+
+
+── USER  22   ·   2026-11-28 17:24 EST ──
+
+Great. Can you add "Write in the style of one of my papers, explained as if to a mathematician unfamiliar with our context here." to an agents.md so you always do it? What remains to prove in higher rank?
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 17:24 EST ──
+
+I’ll add that sentence to the repository instructions, then check which higher-rank results already follow from the notes and state the remaining claim precisely.
+
+
+── ASSISTANT   ·   2026-11-28 17:25 EST ──
+
+I added your sentence verbatim to the repository-root [AGENTS.md](/Users/daniellitt/Documents/GitHub/esbt-p-adic/AGENTS.md). It applies throughout this repository.
+
+**The main question in higher rank is whether the growth bound distinguishes one sheet from all the others.** This question already makes sense when we know the abelianization independently. Fix the network determined by the Liouville form \(\lambda\) and the phase \(\theta\). Let \(a\) be a sheet over a regular point \(x\), and let \(L_a\subset E_x\) be the line supplied by a compatible abelianization. For a loop \(g\) at \(x\), write \(m_a^\theta(g)\) for the minimum weight of the formal lifts of \(g\) starting on \(a\). We know that every vector in \(L_a\) satisfies the growth bound. The missing assertion is the converse: **for every \(u\in E_x\setminus L_a\), there exist loops \(g_n\) such that**
+\[
+m_a^\theta(g_n)-\nu_x\!\left(E(g_n)u\right)\longrightarrow+\infty.
+\]
+Here \(\nu_x\) is an additive norm on the fibre. This assertion is exactly what would prove \(B_a(E)=L_a\). [Growth criterion and rank-two proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_from_path_relations.tex:122)
+
+The difficulty first appears in rank three. Suppose a long test path starts on sheet \(a\) and encounters a genuine wall carrying a detour \(d\) from \(a\) to \(b\). If the lift takes that detour and then continues ordinarily, the difference between its real period and that of the ordinary \(a\)-lift is
+\[
+\int_d\operatorname{Re}\lambda
++\int_{\text{remaining path}}\operatorname{Re}(\lambda_b-\lambda_a).
+\]
+The first term is positive. The second can be negative and grow in magnitude with the length of the remaining path. In rank two, a complete regular phase leaf supplies arbitrarily long segments with no such crossing. In rank three, a trajectory for one pair of sheets can cross a wall for another pair. What we need is a family of test paths on which the possible losses from changing sheets are smaller than the growth gap that excludes \(u\). [Phase trajectories and joints](https://arxiv.org/html/1204.4824#S5.SS1)
+
+For a **general generically reduced spectral curve**, there is also an existence question. At each singularity one must determine which critical trajectories carry detours and with what multiplicities, prove that their transports are consistent and converge, and identify the data that attach the lines across the singularity. When an abelianization is already available, one can study the growth estimate on its own. In particular, a precise first case is a smooth, simply branched rank-three cover with known abelianization: prove that the geometric growth bound recovers each of its three chamber lines. [Simply ramified comparison in the local-field setting](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172)
+
+
+── USER  23   ·   2026-11-28 20:24 EST ──
+
+Look for completely different constructions of the abelianization which might generalize to the singular case.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 20:24 EST ──
+
+I’ll look for constructions that start directly from the local system or its harmonic norm, and test what each one produces at a singular point of the spectral curve.
+
+
+── ASSISTANT UPDATE   ·   2026-11-28 20:30 EST ──
+
+At a local system induced from a line on the normalization, I found a first-order construction that applies to every deformation, including those that cease to split into lines. In the nodal case, its extra data have two generators per node. I’m comparing those generators with the two maps in the microlocal model of a node and with the data retained when a smooth spectral curve degenerates.
+
+
+── ASSISTANT   ·   2026-11-28 22:14 EST ──
+
+The most promising alternative I found is to **deform a known abelianization at a singular spectral curve**. This gives a canonical first-order construction in arbitrary rank. It also explains why two pieces of data should be attached to each ordinary node.
+
+### 1. Deform the line and recover what it misses
+
+Let \(p:S\to X\) be a finite étale cover, let \(L\) be a rank-one \(K\)-local system on \(S\), and put \(E_0=p_*L\). Suppose the spectral forms of \(E_0\) are generically distinct. Then \(S\) is the normalization of the spectral curve \(Y\), and \(Y\) can have nodes where two sheets give the same covector.
+
+Now take **any** first-order deformation \(E_\epsilon\) of \(E_0\), over \(K[\epsilon]/(\epsilon^2)\). There is a canonical way to extract a deformation \(L_\epsilon\) of \(L\). Regard \(E_\epsilon\) as a self-extension of \(E_0\) and pull it back to \(S\). At \(a\in S\), the special fibre has a distinguished summand
+\[
+L_a\subset (p^*E_0)_a=\bigoplus_{b\mid p(a)}L_b.
+\]
+Pull back the quotient of the extension along the inclusion of this summand, and push out the kernel along the projection onto it. The result is a self-extension of \(L\), hence a rank-one local system over the dual numbers. This works even when the deformed system no longer admits a flat splitting.
+
+One can identify exactly what is required to reconstruct \(E_\epsilon\) from \(L_\epsilon\). Let \(Q=(S\times_X S)\setminus\Delta\) be the space of ordered pairs of distinct sheets, with projections \(p_1,p_2\). Taking the diagonal and off-diagonal entries of an endomorphism gives
+\[
+H^1(X,\operatorname{End}E_0)
+\simeq
+H^1(S,K)\ \oplus\
+H^1\!\left(Q,\operatorname{Hom}(p_1^*L,p_2^*L)\right).
+\]
+The first class is \(L_\epsilon\). The two classes together recover the original marked deformation.
+
+**If \(Y\) has \(\delta\) ordinary nodes and no other singularities, the second summand has dimension \(2\delta\).** More precisely, let \(\omega\) be the spectral form on \(S\). The difference \(p_2^*\omega-p_1^*\omega\) has a simple zero at each ordered pair of branches of a node. Its real part has a saddle there. Morse–Novikov theory gives a complex for the off-diagonal cohomology with one generator at each saddle and zero differential, since every generator has degree one. The decomposition above is canonical; the individual saddle coordinates depend on Morse choices. In our genus-two example this gives six parameters for the line on the normalization and four for the two nodes. [Schütz, *Controlled connectivity of closed 1-forms*](https://msp.org/agt/2002/2-1/agt-v2-n1-p09-p.pdf)
+
+### 2. Read the singular data from the harmonic norm
+
+There is an approach starting directly from \(E\), without an induced reference system. Trivialize \(E\) on a disk about a collision and compare its harmonic norm at the centre with its norm around a small circle. At a split reference, this gives a filtration over the residue field. If two smooth branches have contact order \(m\), the height of the second exceeds that of the first on \(m+1\) disjoint arcs. Each arc supplies one additive first-order gluing parameter. Trivial downstairs monodromy imposes their sum to be zero, leaving **\(m\) parameters for that ordering of the branches**.
+
+At a transverse node this gives one parameter in each direction, independently recovering the count above. The limitation is precise: this construction sees residue-field data. Recovering the full \(K\)-valued maps, including principal units, is the lifting problem. [Boalch, *Topology of the Stokes phenomenon*](https://arxiv.org/abs/1903.12612)
+
+### 3. Specialize an abelianization from a smoothing
+
+A smoothing replaces a node by an annulus. Write \(m\) for its core holonomy and \(A:P\to Q'\) for transport across a marked arc between its two boundary fibres. The formulas
+\[
+a=A,\qquad b=(m-1)A^{-1}
+\]
+give the two arrows of a nodal microlocal sheaf: the two boundary holonomies are \(1+ba=m\) and \((1+ab)^{-1}=m^{-1}\). This identifies marked annular data with the chart where \(a\) is invertible. It misses the point \(a=b=0\), which is exactly where our induced example lies. There is a second obstruction in that example: the singular harmonic fibre contains a neighbourhood of \([E_0]\), so downstairs systems with smooth spectra cannot converge to \([E_0]\) in the fixed-field topology. [Bezrukavnikov–Kapranov, *Microlocal sheaves and quiver varieties*](https://www.numdam.org/articles/10.5802/afst.1502/) · [The compact example](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex:508)
+
+I would pursue the **deformation construction** first. It already gives an inverse on marked first-order deformation classes. The next comparison is concrete: at second order, matrices carrying one sheet to another and back contribute to diagonal monodromy. The nodal microlocal model predicts that the corresponding peripheral holonomy is \(1+ba\). Identifying these two products geometrically would go beyond agreement of dimensions and test whether the construction extends to an intrinsic nonlinear abelianization. [Full note and proofs](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/singular_spectral_deformation_and_specialization.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/singular_spectral_deformation_and_specialization.pdf" purpose="output"}
+
+
+── USER  24   ·   2026-11-29 12:04 EST ──
+
+I wonder if there's a good construction (or at least a way to recast the construction given by flowing along the foliation) in terms of the sheaf on X\times S^1 (where we descend the norm sheaf on X\times R to X\times S^1 via multiplication by a uniformizer). The phase seems related to S^1. To get the residue line we fix the coordinate on S^1 and move in the X direction; maybe there's a way to get the abelianization by moving in both X and S^1?
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:04 EST ──
+
+I’ll check how the circle coordinate changes along a phase trajectory and what the norm sheaf remembers along the lifted path. The point to settle is whether that information recovers a line over \(K\), including its principal-unit holonomy.
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:09 EST ──
+
+The lifted path gives an exact formula: take sections of the integral norm sheaf along the entire trajectory, then invert the period element. On a complete rank-two phase leaf this recovers the endpoint line. There is also a finite-length version that recovers its reduction modulo any prescribed power of the period element.
+
+
+── ASSISTANT   ·   2026-11-29 12:14 EST ──
+
+Yes. On a complete regular rank-two leaf, one can recover the endpoint line over \(K\) by taking sections of the integral norm sheaf along a path in \(X\times S^1\). The phase determines how to move in \(X\). The spectral sheet then determines how fast to move around the circle.
+
+Let \(\gamma:[0,\infty)\to X\) be a phase trajectory starting at \(x\), and let \(\lambda_i\) be the spectral one-form on a sheet continued along \(\gamma\). Choose \(\varpi\in K\) with \(\delta=v(\varpi)>0\), and write the height circle as \(\mathbb R/\delta\mathbb Z\). For any initial height \(c\), lift the trajectory by
+\[
+H_i(t)=\int_{\gamma|_{[0,t]}}\operatorname{Re}\lambda_i,
+\qquad
+\ell_{i,c}(t)=\bigl(\gamma(t),[c+H_i(t)]\bigr).
+\]
+This makes the relation between the two circles precise. The phase chooses \(\dot\gamma\), and the angular velocity in the height circle is \(\operatorname{Re}\lambda_i(\dot\gamma)\). The lift exists along each trajectory without any integrality assumption on the periods of \(\lambda_i\).
+
+Write \(\overline{\mathcal P}\) for the descended integral norm sheaf. Its sections along the lifted ray, evaluated at \(x\) using the real lift of the height, give the subspace
+\[
+\begin{aligned}
+B_i(\gamma)
+&=H^0\!\left([0,\infty),\ell_{i,c}^{-1}\overline{\mathcal P}\right)[1/\varpi]\\
+&=\left\{u\in E_x:
+  \inf_{t\ge0}\bigl(\nu_{\gamma(t)}(\mathrm{PT}_{0,t}u)-H_i(t)\bigr)>-\infty\right\}.
+\end{aligned}
+\]
+Indeed, a vector gives an integral section precisely when its transported height stays above \(c+H_i(t)\) for every \(t\). Multiplying by a single power of \(\varpi\) makes this possible exactly when the displayed difference is bounded below. In particular \(B_i(\gamma)\) is independent of \(c\). The order of operations matters. Inverting \(\varpi\) on each finite segment first would give all of \(E_x\) on every segment.
+
+**In rank two this formula gives the abelianization line.** Write the sheet forms as \(\alpha\pm dw\), and parametrize a complete regular leaf by \(dw/dt=e^{i\theta}\), with \(\cos\theta>0\). The two endpoint lines \(L_+,L_-\) split the norm along the leaf. Relative to the lifted height \(H_+\), a vector in \(L_+\) keeps its initial height, while a vector in \(L_-\) loses \(2t\cos\theta\). Hence \(B_+(\gamma)=L_+\). There is also a finite-length statement. If \(P_x(c)=\{u:\nu_x(u)>c\}\), then length
+\[
+T\ge \frac{n\delta}{2\cos\theta}
+\]
+already recovers the image of \(L_+\cap P_x(c)\) in \(P_x(c)/\varpi^nP_x(c)\).
+
+This explains how moving in both variables retains principal-unit information. If the leaf closes on the same sheet and its height winds \(m\) times, the return on the recovered line in the periodic sheaf is \(\varpi^{-m}\chi(\gamma)\), where \(\chi(\gamma)\) is its spectral holonomy. Thus a normalized return of \(1+\varpi\) is visible on this line. At a saddle-free rank-two zero, the same calculation on each outgoing prong recovers its endpoint line in the common fibre. The existing transverse jump maps can then be formed from these lines, giving the transports needed for the rank-one local system.
+
+**In higher rank the construction gives a precise separation criterion.** Suppose that on each finite segment there is a parallel splitting realizing the sheet heights \(H_j\). The splittings may vary with the segment. If, for every \(j\ne i\), the difference \(H_i-H_j\) is unbounded above along the path, then \(B_i(\gamma)\) is a \(K\)-line. The different competitors may be separated at different times. When two sheets have identical real gains along a trajectory, changing the height profile on that trajectory cannot distinguish them in a split system. The note gives a rank-three example where a second trajectory, selected by another sheet difference at the **same phase**, separates the two. What remains open for a general generically reduced cover is to produce enough such trajectories and prove that the lines they select admit compatible transverse transport.
+
+[LaTeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/lines_from_the_periodic_norm_sheaf.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/lines_from_the_periodic_norm_sheaf.pdf" purpose="output"}
+
+
+── USER  25   ·   2026-11-29 12:17 EST ──
+
+Can one move along these paths and rescale the lattices one gets so that their intersections give a line?
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:17 EST ──
+
+I’ll check which rescaling puts all the lattices in the initial fibre, and when their intersection spans a single \(K\)-line. The distinction matters for an intermediate sheet in higher rank.
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:18 EST ──
+
+The rescaling can use integer powers of \(\varpi\), even when the integrated sheet height is outside the value group. I also found a criterion for higher rank that uses only the intersections themselves. It detects a line when some vectors survive at a fixed size while every pair of surviving vectors has exterior product tending to zero. I’ll add both statements to the note.
+
+
+── ASSISTANT   ·   2026-11-29 12:20 EST ──
+
+Yes. On a complete regular rank-two phase leaf, the intersection of the rescaled lattices is exactly the initial norm cut on the endpoint line. Taking its \(K\)-span gives the line itself.
+
+Let \(\gamma\) be the forward ray starting at \(x\), and let \(T_t:E_x\to E_{\gamma(t)}\) be parallel transport. Fix a height \(c\), write \(P_y(c)=\{u:\nu_y(u)>c\}\), and choose \(\varpi\in K\) with \(\delta=v(\varpi)>0\). For sheet \(i\), put
+\[
+H_i(t)=\int_{\gamma|_{[0,t]}}\operatorname{Re}\lambda_i.
+\]
+The proposed intersection, taken entirely in \(E_x\), is
+\[
+D_i=\bigcap_{t\ge0}
+\varpi^{\lfloor H_i(t)/\delta\rfloor}\,T_t^{-1}P_{\gamma(t)}(c).
+\]
+The positive sign comes from the convention that multiplication by \(\varpi\) raises the additive norm by \(\delta\). Rounding down allows us to use actual scalars of \(K\), even when \(H_i(t)\) lies outside its value group.
+
+To see why this gives a line, write the rank-two sheet forms as \(\alpha\pm dw\) and parametrize the ray by \(dw/dt=e^{i\theta}\), with \(\cos\theta>0\). Take \(i=+\). Every vector on the fast endpoint line \(L_+\) gains exactly \(H_+(t)\), so every vector of \(L_+\cap P_x(c)\) survives every cut. Now write \(u=u_++u_-\) in the endpoint splitting. If \(u\) survives through time \(t\), its slow component must satisfy
+\[
+\nu_x(u_-)>c+2t\cos\theta-\delta.
+\]
+Letting \(t\to\infty\) forces \(u_-=0\). The cut at \(t=0\) then gives the exact equality
+\[
+D_+=L_+\cap P_x(c),\qquad K D_+=L_+.
+\]
+
+**In higher rank, one can test the same construction without assuming a splitting.** Let \(D_n\) be the intersection through time \(n\), along one or several specified rays from \(x\). Choose a free reference lattice containing \(P_x(c)\) and use its coordinate supremum norm. Suppose every \(D_n\) contains a vector of norm at least some fixed \(b>0\), and
+\[
+\sup_{u,w\in D_n}\|u\wedge w\|\longrightarrow0.
+\]
+Then, over complete \(K\), \(\bigcap_nD_n\) spans a line. The first condition keeps a nonzero vector in the limit. The second makes the surviving direction unique. For general spectral covers, the remaining geometric question is whether the phase trajectories attached to a given sheet satisfy these two estimates.
+
+I added the proofs and a periodic example to the [LaTeX note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/lines_from_the_periodic_norm_sheaf.tex). In that example the two-sided intersection at successive returns is exactly the sum of the generalized eigenspaces whose eigenvalue valuation equals the real period of the sheet.
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/lines_from_the_periodic_norm_sheaf.pdf" purpose="output"}
+
+
+── USER  26   ·   2026-11-29 12:22 EST ──
+
+Can we prove those two estimates for the rays defined by the sheet differences at a generic phase, at least on a dense open subset of the curve in rank 3?
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:22 EST ──
+
+I’ll start with the two difference rays from a single sheet in rank three. Each ray separates that sheet from one competitor. The question is whether the harmonic norm forces the directions that survive the two tests to agree.
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:25 EST ──
+
+I found a counterexample on a genus-two curve. Near the endpoint of a slit joining two flat tori, the two prescribed difference rays leave along different branches of the harmonic tree. Their surviving lines are distinct. I’ll write out the harmonic map and the decay estimate, since the example has to rule out a dense open set of starting points, as well as a generic choice of phase.
+
+
+── ASSISTANT   ·   2026-11-29 12:28 EST ──
+
+No. For a general reduced spectral cubic, the **noncollapse estimate can fail on a full-measure subset of a nonempty open set**, for every phase in an open interval. In the example below, the joint intersection of the rescaled lattices is zero.
+
+Let \(X\) be the genus-two curve obtained by joining two square tori crosswise along a vertical slit, and let \(\eta=dz\) be the induced holomorphic differential. There is a semisimple \(\mathbb C_5\)-local system
+\[
+E=W\oplus S
+\]
+whose rank-two summand \(W\) has spectral forms \(\eta,-\eta\), and whose rank-one summand \(S\) has spectral form \(i\eta\). The harmonic tree for \(W\) has a concrete description. Collapsing each connected vertical level of \(X\) gives a graph with two loops, one for each torus. Its universal cover embeds equivariantly in the Bruhat–Tits tree. The three spectral sheets are distinct away from the two slit endpoints.
+
+Consider the sheet \(\eta\). At phase zero its two difference rays have velocities
+\[
+\frac{1}{2}
+\qquad\text{and}\qquad
+\frac{1}{1-i}=\frac{1+i}{2}
+\]
+in the \(z\)-coordinate. Start just to the left of the upper slit endpoint. There is an open wedge of starting points for which the horizontal ray crosses the slit into the second torus, while the diagonal ray passes above it and stays in the first. In the tree, the two rays reach the same vertex and leave along distinct edges. Both continue as geodesics for almost every starting point in the wedge. Their forward ends therefore determine **distinct lines in \(W_x\)**.
+
+This gives a quantitative failure. The lattice condition along the first ray forces the component along the second endpoint line to decay exponentially. The second ray forces the component along the first endpoint line to decay exponentially. It also forces the component in \(S_x\) to decay, since the integrated gap against \(i\eta\) is \(T\cos\theta\). Thus the joint intersection \(D_T\) through time \(T\) satisfies
+\[
+\sup_{u\in D_T}\|u\|\le C_x e^{-a_\theta T},\qquad a_\theta>0.
+\]
+The exterior-square estimate holds because every vector shrinks.
+
+For the fixed sheet \(\eta\), the same slit argument works throughout \(-\pi/2<\theta<\pi/4\). For \(-\eta\) it works throughout \(-\pi/4<\theta<\pi/2\). Hence **no phase with \(\cos\theta>0\) works for all three sheets on a dense open subset** of this example. The obstruction is compatibility between the two forward ends, even though each ray has the prescribed positive gap against its own competitor. The spectral cubic here is reducible. The question for an irreducible spectral cubic remains open in this analysis.
+
+[LaTeX source with the construction and proof](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/two_difference_rays_in_rank_three.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/two_difference_rays_in_rank_three.pdf" purpose="output"}
+
+
+── USER  27   ·   2026-11-29 12:30 EST ──
+
+Do you see a microlocal description of the abelianization in this case?
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:30 EST ──
+
+I’ll check what the periodic norm sheaf sees at the slit, where the two difference rays select different lines, and whether the rank-two abelianization gives a microlocal object that also records the third sheet.
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:33 EST ──
+
+The three forms are all multiples of \(\eta\), so one common \(\eta\)-trajectory gives both endpoint flags. At each slit endpoint these flags give an explicit sheaf on a disk times the height line. Its branching is detectable: the two microlines from the rank-two summand have nontrivial meridian even after reduction modulo \(5\), while the \(i\eta\) line extends across the point.
+
+
+── ASSISTANT   ·   2026-11-29 12:35 EST ──
+
+Yes. In the slit-torus example, the abelianization has a microlocal description through both triple points. It uses **both ends of one trajectory of \(\eta\)**. The two difference rays in the counterexample followed different directions of \(\eta\), which is how they could reach incompatible ends.
+
+Write \(E=W\oplus S\), where \(W\) has spectral forms \(\pm\eta\) and \(S\) has spectral form \(i\eta\). Choose a saddle-free direction \(0<\phi<\pi/4\) and follow \(\eta(\dot\gamma)=e^{i\phi}\). On a complete regular trajectory, let \(P,Q\subset W_x\) be the lines given by its forward and backward tree ends. The corresponding flags in \(E_x\) are
+\[
+P\subset P\oplus S_x\subset E_x,\qquad
+Q\subset Q\oplus S_x\subset E_x.
+\]
+Both flags can be read from the integral norm sheaf by following the three sheet heights along this same trajectory. Their intersection lines are \(P,S_x,Q\). The rank-two transverse transports glue the first and last into the microlines on the \(\pm\eta\) sheets. The middle line carries the original transport of \(S\).
+
+**At a slit endpoint \(p\), one can write down the sheaf itself.** Choose \(u\) with \(\int_p^x\eta=u^2\). The three front heights are
+\[
+h_+=\operatorname{Re}(u^2),\qquad
+h_-=-\operatorname{Re}(u^2),\qquad
+h_0=-\operatorname{Im}(u^2).
+\]
+There are four outgoing phase prongs at \(p\). In each sector \(C\) between consecutive prongs, their two tree ends give complementary lines \(M_{C,+},M_{C,-}\subset W_p\). Put \(M_{C,0}=S_p\). On the disk times the real height line, take the sheaf of locally constant \(E_p\)-valued sections with stalks
+\[
+\mathcal F_{(u,t)}=\bigoplus_{j:\,h_j(u)>t}M_{C,j}.
+\]
+Across a prong the two sector decompositions induce the same flag, so the formula agrees on their common boundary. After the shift \([1]\), the microstalk on each smooth front is its spectral \(K\)-line in degree zero.
+
+The attachment has a detectable consequence. Across a prong with endpoint line \(\ell\), continuation fixes \(\ell\) and \(S_p\), and identifies the two complementary lines through \(W_p/\ell\). Going around the four prongs gives reciprocal meridians on the \(\pm\eta\) branches. **Both are nontrivial even modulo \(5\)**, because the four prongs give four distinct directions at the central lattice vertex. The \(i\eta\) branch has meridian \(1\) and extends across \(p\).
+
+This also gives a microlocal object on the height circle from your earlier question. Taking \(\sqrt5\) as period element gives a circle of length \(1/2\), on which the three fronts meet at both slit endpoints. The note gives the gluing and computes the local Morse group at the collision. [LaTeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/microlocal_abelianization_of_the_slit_example.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/microlocal_abelianization_of_the_slit_example.pdf" purpose="output"}
+
+
+── USER  28   ·   2026-11-29 12:41 EST ──
+
+Does an analogous recipe work in general?
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:41 EST ──
+
+I’ll check which parts of the slit-torus recipe use proportionality of the sheet differences. In particular, a local sheaf built from given flags and a rule that recovers those flags from the harmonic norm are two different assertions.
+
+
+── ASSISTANT UPDATE   ·   2026-11-29 12:44 EST ──
+
+There is a general sector formula that still works when the height orders on its two edges are only partly reversed. I also found an obstruction to extracting its coefficient lines from the local norm sheaf alone: even for a diagonal system, a principal unit that acts nontrivially on a spectral line can become a commutator among local norm-preserving automorphisms.
+
+
+── ASSISTANT   ·   2026-11-29 12:47 EST ──
+
+The microlocal sheaf construction extends to arbitrary rank **once one has compatible flags around each collision**. What remains open for a general generically reduced spectral curve is how to recover those flags, and their transverse transport, from the given \(K\)-local system.
+
+The local statement is stronger than in the slit example. Let \(F_\bullet,G_\bullet\) be the flags on the two edges of a sector, and let \(a_i,b_i\) be the positions of sheet \(i\) in the two decreasing height orders. If the flags have the relative position prescribed by those orders, and every pair ordered the same way on both edges keeps that order in the sector, then the sheaf has stalk
+\[
+\mathcal F_{(x,t)}
+=\sum_{i:\,h_i(x)>t}\bigl(F_{a_i}\cap G_{b_i}\bigr),
+\qquad h_i=\operatorname{Re}\int\lambda_i.
+\]
+This formula requires no choice of splitting. For example, suppose the orders in a cubic sector are \(123\) and \(213\), with sheet \(3\) lowest throughout. The two flags then give two distinct lines in a common plane \(V\subset W\). The third microline is canonically \(W/V\). This is how the construction can handle a sheet even when it has no distinguished representative inside \(W\).
+
+The **single-foliation argument** has a sharp limitation. On a compact labelled curve, suppose a continuous tangent field strictly orders all the real sheet velocities away from finitely many points. In that order, write \(\omega_j=\lambda_j-\lambda_{j+1}\). All \(\operatorname{Re}\omega_j(V)\) are positive. If \(\omega_j/\omega_1\) were nonconstant, it would take a negative real value at an ordinary point, contradicting positivity there. Thus all sheet differences must be proportional. Already a cubic in which two sheets collide and the third stays distinct lies outside this argument.
+
+There is nevertheless an intrinsic candidate for **individual cubic sheets**. If \(P\) is the spectral polynomial and \(i\) the chosen sheet, take the quadratic differential
+\[
+q_i=-P'(\lambda_i)
+=(\lambda_j-\lambda_i)(\lambda_i-\lambda_k).
+\]
+It is independent of how the other sheets are labelled. Where the ratio of the two displayed factors is not negative real, a horizontal tangent of \(q_i\) puts sheet \(i\) strictly between its neighbors in projected velocity. A complete two-sided trajectory staying in that region, with both adjacent integrated gaps diverging at each end, gives the desired \(K\)-line as the intersection of its two endpoint planes. Such a trajectory can also leave the region at an ordinary point. Completeness and comparison across those crossings are the missing steps. [Finite noncritical apartment theorem, Proposition 3.18](https://arxiv.org/pdf/1311.7101#page=42)
+
+There is also a reason to seek those comparisons globally. Even in a diagonal example, the germ of the periodic norm sheaf cannot functorially recover the full coefficient line with its usual scalar action. A diagonal principal unit acts nontrivially on the spectral line but is a product of commutators among local norm-preserving automorphisms. Any functorial one-dimensional output of that germ must kill it. The two-ended construction in rank two uses precisely the global transport that this local argument leaves out.
+
+[LaTeX source with the sector formula, cubic construction, and obstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/sector_flags_for_general_spectral_curves.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/sector_flags_for_general_spectral_curves.pdf" purpose="output"}

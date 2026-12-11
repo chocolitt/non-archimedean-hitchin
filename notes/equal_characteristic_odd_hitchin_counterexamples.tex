@@ -1,0 +1,269 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\title{Counterexamples to equality of Hitchin images in every odd positive characteristic}
+\date{}
+\begin{document}\raggedbottom\maketitle
+
+\begin{theorem}
+For each odd prime $p$ there is a smooth projective complex variety
+$X_p$ and an absolutely irreducible rank-eight representation defined
+over a finite extension of $\F_p((t))$ whose building Hitchin value
+does not occur for any complex $\SL_8$ representation of $\pi_1 X_p$.
+Its reduced spectral cover is smooth, connected, and of degree four,
+with generic multiplicity two.
+The inequality of the two images also occurs on a smooth projective
+surface.
+The same construction works over a finite unramified extension of
+each local field of characteristic $p$, and thus gives a point of
+the Berkovich character variety over the original field.
+\end{theorem}
+
+Here the characteristic-$p$ character variety parametrizes representations
+of the group in characteristic $p$. The example uses a representation
+supported in the special fibre of the integral character variety.
+
+\section*{A four-cone curve and a signed representation}
+Let $\mathcal B$ be the complex orbifold with coarse space $\mathbb P^1$
+and four distinct cone points of orders $(2,3,3,3)$.
+Its orbifold Euler characteristic is $-1/2$. Its orbifold
+fundamental group $\Delta$ acts on the disk, has a finite-index
+normal torsion-free surface subgroup, and has the presentation below
+with $z=1$. Consider its central extension
+\[
+ D=\langle a,b,c,d,z\mid z^2=1,\ z\text{ central},\
+             a^2=z,\ b^3=c^3=d^3=1,\ abcd=1\rangle .
+\]
+We call an action with $z=-I$ signed.
+
+\begin{lemma}\label{bending}
+The group $D$ admits a signed absolutely irreducible $\SL_2$
+representation over a finite constant extension $k((t))$ of
+$\F_p((t))$. Its action on the Bruhat--Tits tree is unbounded, and
+$z$ also survives in a finite quotient of $D$.
+\end{lemma}
+\begin{proof}
+Write $\beta=-1\in\F_p$. Every determinant-one trace-$\beta$ matrix
+$M$ satisfies $M^2+M+I=0$ and hence $M^3=I$, also at $p=3$. For
+$v\ne0,\pm1$, set $S(v)=\diag(v,v^{-1})$. To factor $S(v)=MN$ with
+$\tr M=x$, $\tr N=y$, put
+\[
+ u=\frac{y-xv}{v^{-1}-v},\qquad w=u(x-u)-1,\qquad
+ M=\begin{pmatrix}u&1\\ w&x-u\end{pmatrix},\qquad N=M^{-1}S(v).
+\]
+These matrices have determinant one and the claimed traces. If $w=0$,
+the matrices are upper triangular, so $v$ is the product of an
+eigenvalue of a determinant-one trace-$x$ matrix and an eigenvalue
+of a determinant-one trace-$y$ matrix. Thus only finitely many $v$
+are exceptional for fixed $x,y$.
+
+Choose $s$ in $\overline{\F}_p^\times$ so that $v=s$ with
+$(x,y)=(0,\beta)$ and $v=s^{-1}$ with $(x,y)=(\beta,\beta)$
+both avoid these exceptions and $v=\pm1$. Write the resulting
+factorizations as $AB=S(s)$ and $CD=S(s)^{-1}$. The matrices
+$A,C$ have both off-diagonal entries nonzero. All entries and
+$\F_{p^2}$ belong to a common finite field $k$. Put
+$R=\diag(t,t^{-1})$, and map
+\[
+ a\mapsto A,\quad b\mapsto B,\quad c\mapsto RCR^{-1},\quad
+ d\mapsto RDR^{-1},\quad z\mapsto-I .
+\]
+The two pair products are inverse since $R$ centralizes $S(s)$.
+Cayley--Hamilton gives $A^2=-I$. The other three matrices have
+order three: their upper-right entries are nonzero, which at $p=3$
+gives nonidentity unipotents. The element $AB$ has distinct coordinate eigenlines,
+and $A$ preserves neither. This proves absolute irreducibility.
+The trace of $ARCR^{-1}$ has valuation $-2$: its $t^{-2}$
+coefficient is $A_{12}C_{21}\ne0$. Thus this element acts by a
+nonzero translation on the tree. Replacing $R$ by the identity
+also gives a homomorphism to $\SL_2(k)$ detecting $z$.
+\end{proof}
+
+The scalar centre acts trivially on the tree. The rank-two building
+differential is therefore an orbifold quadratic differential $q$ on
+$\mathcal B$. Equivalently, compute it on a normal torsion-free
+curve cover: the deck-invariant quadratic descends to the orbifold.
+It is nonzero. Otherwise the real differential of a harmonic map to
+the tree vanishes almost everywhere on the cover, hence that map is
+constant. A power of the translating element from Lemma~\ref{bending}
+belongs to the covering subgroup, which excludes a constant
+equivariant map. This uses the rank-one target case of the harmonic map
+construction \cite{GS}. In coarse coordinates $q$ is a section of
+\[
+           K_{\mathbb P^1}^{\,2}(x_1+x_2+x_3+x_4)\simeq\mathcal O .
+\]
+Indeed an invariant regular quadratic in a cone chart of order
+$e\ge2$ has at most a simple coarse pole. The nonzero section has
+a simple pole at each cone, since the bundle with just three of
+these four poles has degree $-1$. At the order-two cone its
+uniformizing pullback has nonzero value: writing $x=w^2$ gives
+$(dx)^2/x=4(dw)^2$.
+
+\section*{The projective variety and the rank-eight point}
+Set $H=\SL_2(\F_{p^2})$ and $z_H=-I$, and take two copies
+$(D_i,z_i,\mathcal B_i)$ of $(D,z,\mathcal B)$. Identify the
+three central involutions in the product, obtaining
+\[
+ G=(H\times D_1\times D_2)/
+       \langle (z_H,z_1,1),(z_H,1,z_2)\rangle .
+\]
+For each $i$ take the intersection $N_i$ of the kernel of the finite
+representation from Lemma~\ref{bending} with the preimage of a
+normal torsion-free finite-index subgroup of $\Delta_i$. The map
+$N_i\to\Delta_i$ is injective since its kernel misses $z_i$.
+Its image is a normal torsion-free surface group of finite index.
+Write $C_i=\mathbb D/N_i$, a smooth projective curve. The product
+$N_1\times N_2$ embeds as a normal subgroup of finite index in $G$,
+and $F=G/(N_1\times N_2)$ acts on $C_1\times C_2$ through its
+orbifold deck actions.
+
+Choose a simply connected smooth complex projective surface $Z$
+with free $F$-action. For the Godeaux--Serre construction take
+enough copies of the regular representation that all nonidentity
+projective fixed loci have codimension greater than two. General
+invariant hypersurfaces of sufficiently divisible degree cut out a
+surface missing those loci: on the finite projective quotient use
+very ample hyperplanes. Their pullbacks are smooth along the free
+locus by Bertini, and Lefschetz gives simple connectivity.
+Then
+\[
+                X_p=(C_1\times C_2\times Z)/F
+\]
+is smooth projective. Its universal cover is $\mathbb D^2\times Z$
+with group $G$ acting through $\Delta_1\times\Delta_2$ on the disk
+factors and $F$ on $Z$. This action is free since an element fixing
+a point of $Z$ belongs to $N_1\times N_2$, which acts freely on the
+bidisk. The quotient by this action is exactly $X_p$.
+
+Take the external tensor product of the natural two-dimensional
+$H$-representation with the two representations of Lemma~\ref{bending}.
+All three are signed with determinant one. The tensor product
+descends to $\rho:G\to\SL_8(k((t)))$, and is absolutely irreducible.
+In fact each factor spans the full matrix algebra over the algebraic
+closure by irreducibility, so their external product does also.
+The natural representation is irreducible by the upper and lower
+unipotents.
+
+On the projective cover $C_1\times C_2\times Z$ the building sheets
+of $\rho$ are
+\[
+              \pm\sqrt{q_1}\ \pm\sqrt{q_2},
+                 \qquad\text{each with multiplicity two}.
+\]
+Here $q_i$ is the differential just computed on the $i$th factor.
+For this formula one can use the tensor product of determinant-normalized
+split norms. In splitting frames its weights are sums of the weights
+in the factors. Two points in each tree admit a common splitting
+frame, so this construction embeds the product of trees into the
+rank-eight building after a constant metric rescaling. The standard
+lattice norm on the $H$ factor is fixed. The embedded product is
+convex since the embedding preserves geodesics. The product of the
+two equivariant harmonic maps minimizes energy there and in the
+ambient building by nearest-point projection. Thus its weight
+differentials compute the claimed sheets. In particular, on each
+curve factor the restricted spectral polynomial is $(T^2-q_i)^4$.
+This latter fact alone suffices below.
+
+At every point of $C_i$ over an order-three cone, the pullback of
+$q_i$ has a simple zero since $(dx)^2/x=9w(dw)^2$ for $x=w^3$.
+There are no other zeros. The curves $S_i\subset T^*C_i$ defined
+by $\lambda^2=q_i$ are smooth and connected: simple zeros give
+smooth ramification and preclude a square in the function field.
+The reduced spectral support on the product cover is
+$S_1\times S_2\times Z$ with zero covector in the $Z$ direction.
+It descends under the free $F$-action to a smooth connected
+reduced support on $X_p$.
+
+\section*{Exclusion in characteristic zero}
+Suppose a semisimple complex representation of $G$ has these
+spectra. Each of its irreducible summands pulled back to the direct
+product is an external tensor product $U\boxtimes V_1\boxtimes V_2$.
+Indeed the algebra generated by one factor has nilpotent radical
+acting trivially on a simple module for the product (its radical
+commutes with the other factors and generates a nilpotent ideal).
+Its isotypic spaces are preserved by the other factors, giving
+the assertion by iteration. The three central involutions act
+on the three irreducible factors by the same sign.
+
+If the common sign is negative, $\dim U\ge(p^2-1)/2\ge4$.
+To see this, diagonal matrices $\diag(s,s^{-1})$ act on the upper
+unipotent group $(\F_{p^2},+)$ by multiplication by $s^2$.
+Every nontrivial complex character of this additive group has orbit
+of size $(p^2-1)/2$: stabilizing it requires the character to kill
+$(s^2-1)\F_{p^2}$. If no nontrivial character occurred, the upper
+unipotent group and its lower conjugate would both act trivially,
+whereas they generate $H$ and $z_H$ acts nontrivially. Each signed
+$V_i$ has even dimension. Indeed $\det a$ is of odd order by the
+product relation with $b,c,d$, whereas $(\det a)^2=(-1)^{\dim V_i}$.
+The summand therefore has dimension at least $4\cdot2\cdot2=16$.
+
+If the common sign is positive, $V_i$ is an ordinary local system
+on $\mathcal B_i$. On $C_i$ its Higgs spectrum, repeated
+$\dim U\,\dim V_{3-i}$ times, is a summand of the restricted datum.
+This is the direct-sum and tensor compatibility of nonabelian Hodge
+theory, applied on the smooth projective cover \cite{Sim}.
+Consequently its Higgs coefficient in the uniformizing coordinate at
+the order-two cone is invertible: the full restricted polynomial is
+$(T^2-q_i)^4$ with $q_i$ nonzero there.
+The deck-invariant harmonic correspondence on the cover gives the
+ordinary orbifold Higgs bundle. More explicitly a harmonic metric
+can be obtained equivariantly, or by the usual finite-group descent
+of its polystable harmonic bundle. The finite inertia action on the
+underlying smooth fibre is conjugate to the original local system
+inertia $a$. In the local coordinate $w\mapsto-w$, this involution
+anticommutes with the invertible Higgs coefficient. Its $+1$ and
+$-1$ eigenspaces therefore have the same dimension $m_i\ge1$.
+Now $\det a=(-1)^{m_i}$. As above $\det a$ has odd order, so $m_i$
+is even. Both $V_i$ have dimension at least four and this summand
+also has dimension at least sixteen.
+
+Neither sign can occur in dimension eight, which proves the exclusion.
+In fact the negative-sign dimension estimate is independent of the
+spectrum. Every semisimple rank-eight representation of $G$ in
+characteristic zero kills the common involution. The regular trace
+function $\tr(z)-8$ therefore vanishes on the closure of the
+characteristic-zero character variety. It takes the value $-16$
+at our characteristic-$p$ point, nonzero at each odd prime.
+
+For a characteristic-$p$ local field with any finite residue field,
+adjoin the finite constants $k$ and use any uniformizer for $t$.
+The same trace calculation and the same exclusion apply. A
+representation over that finite extension defines a classical point
+in the analytification over the given local field.
+
+Finally, take a smooth general complete intersection surface $Y$
+of two very ample divisors in $X_p$. Lefschetz gives
+$\pi_1Y\simeq G$. In the finite \'etale cover
+$C_1\times C_2\times Z$, its inverse image $Y'$ dominates
+$C_1\times C_2$: on each fibre $Z$ the two pulled-back divisors
+have positive intersection number, so their supports meet (and the
+claim remains true on a fibre contained in one of the divisors).
+The resulting map is generically finite and generically \'etale.
+Every complex semisimple representation on $Y$ extends under the
+fundamental group isomorphism to $X_p$. Its complex Higgs tensors
+upstairs come from $C_1\times C_2$, since $Z$ is simply connected;
+its tensors on $Y'$ are the pullbacks by functoriality. The explicit
+building tensors have the same pullback property by restriction of
+the pluriharmonic map. Pullback along the dominating generically
+\'etale map detects equality of all the tensors on $C_1\times C_2$.
+The exclusion on the fourfold therefore proves the exclusion on $Y$.
+
+\begin{thebibliography}{2}
+\bibitem{GS} M.~Gromov and R.~Schoen, \emph{Harmonic maps into singular
+spaces and $p$-adic superrigidity for lattices in groups of rank one},
+\href{https://doi.org/10.1007/BF02699433}{Publ. Math. IHES 76 (1992),
+165--246}.
+\bibitem{Sim} C.~Simpson, \emph{Higgs bundles and local systems},
+\href{https://doi.org/10.1007/BF02699491}{Publ. Math. IHES 75 (1992),
+5--95}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Period lattices and fixed factors of spectral families}
+\date{}
+\begin{document}
+\maketitle
+
+Let $X$ be smooth connected and projective over $\C$. Let $A$ be
+an abelian variety of dimension $d>0$, and put
+$H=H^0(A,\Omega_A^1)$. Give the underlying real vector space of
+$H$ the lattice identified with $H^1(A,\Z)$ by $u\mapsto[\Re u]$.
+Let $\Phi$ be a polynomial family of trace-free degree-$r$ spectral
+cycles in $T^*X$, parametrized by $H$. Its symmetric coefficient of
+weight $j$ is homogeneous of degree $j$. Suppose the general spectral
+cover is integral with $r$ distinct generic sheets and
+$\Phi^{-1}(0)=\{0\}$. Write $k=\C(X)$, $H_\eta=k(H)$, and $L$ for the
+degree-$r$ sheet field over $H_\eta$. Define $k_0$ to be the relative
+algebraic closure of $k$ in $L$. Thus $k_0$ depends on the whole
+family, and gives a single cover of $X$.
+
+Assume there is an integer $N>0$ and a nonempty conic Zariski open
+$U\subset H$ such that at every lattice point $u\in U$ all real
+absolute periods of the tautological form on a smooth projective
+model of its sheet cover belong to $N^{-1}\Z$. We use the same real
+normalization for the lattice and the periods.
+
+\begin{theorem}\label{main}
+Put $g_r=(r-1)(r-2)/2$ and $m=[k_0:k]$. Then $m$ divides $r$.
+If $d>g_r$, then $m>1$. If in addition $L/H_\eta$ is primitive
+(in particular if $r$ is prime), then $m=r$ and the entire spectral
+family is the pushforward of a linear family of holomorphic
+one-forms on a fixed smooth projective model of $k_0$.
+
+More generally, the same fixed-cover conclusion holds in any rank
+if $A$ has no nonzero abelian subvariety of dimension at most $g_r$.
+\end{theorem}
+
+The cover associated with $k_0$ can be ramified. The statement controls
+variation of sheet fields and imposes no smoothness hypothesis on
+the spectral supports over $X$.
+
+\section*{Recovering a fixed map to the abelian variety}
+Compactify the parameters to $\PP^d$ and the covectors as sections
+of $\Omega_X^1\boxtimes\mathcal O_{\PP^d}(1)$. Homogeneity extends
+the family there: on the hyperplane at infinity its value in a local
+trivialization is the spectral cycle in the corresponding direction.
+Take the integral total sheet closure, normalize and resolve it
+projectively, obtaining maps $a:Y\to X$, $p:Y\to\PP^d$.
+After shrinking $U$, the smooth proper fibres $Y_u$ are smooth
+projective models of the integral sheet covers. The smooth model
+can be chosen compatible with scaling over a conic dense open by
+first constructing it over a projective direction chart and pulling
+it back over the nonzero scalars there. Equivalently the smooth
+projective models have canonical birationally invariant $H^1$, and
+scaling identifies their $H^1$ and scales their tautological form.
+Write that form as $\lambda_u$. It is holomorphic since it is the
+pullback of the Liouville form on $T^*X$.
+
+\begin{proposition}\label{q}
+There exist an integer $M>0$ and a morphism $q:Y\to A$ such that,
+for all $u$ in a dense open,
+\[
+                  \lambda_u=M^{-1}q_u^*u,\qquad q_u=q|_{Y_u}.
+\]
+The map $q_u^*:H^0(A,\Omega_A^1)\to H^0(Y_u,\Omega_{Y_u}^1)$ is
+injective and its whole image has zero trace to $X$.
+\end{proposition}
+
+\begin{proof}
+Mark a cycle $\gamma$ in $H_1(Y_u,\Z)$ on a simply connected conic
+sector of regular parameters. Its period $P(u)=\int_\gamma\lambda_u$
+is holomorphic, and positive real scaling identifies
+$P(tu)=tP(u)$. Write $F=\Re P$. For any lattice basis vector $e$
+and rational vector $w$ in the sector, use positive integers $j$
+with $jw$ integral. For all sufficiently large such $j$, both $jw$
+and $jw+e$ are regular in the sector. Thus
+\[
+ dF_w(e)=\lim_j j\big(F(w+e/j)-F(w)\big)
+        =\lim_j\big(F(jw+e)-F(jw)\big)\in N^{-1}\Z .
+\]
+The rational vectors are dense. Continuity and discreteness make
+each lattice directional derivative constant on the sector.
+Homogeneity then makes $F$ real-linear, and holomorphy makes $P$
+complex-linear. Analytic continuation extends this linear formula
+in flat coordinates to the universal cover of $U$. Monodromy fixes
+each coefficient class separately, since the coefficients are
+constant and the period identity holds for an open set of $u$.
+
+In particular the flat map $\psi:H^1(A,\R)\to H^1(Y_u,\R)$ given
+by $[\Re u]\mapsto[\Re\lambda_u]$ in a common marking is rational.
+Its complexification carries $[u]$ to $[\lambda_u]$, by applying
+the real-part identity also to $iu$ in flat coordinates. Here the
+coefficient classes lie in the monodromy invariant subspace.
+The global invariant cycle theorem \cite[Th.~4.1.1]{Del} identifies
+that subspace with the image of $H^1(Y,\Q)$, with constant Hodge
+decomposition. The class of $\lambda_u$ has type $(1,0)$ throughout
+$U$, so $\psi$ is a morphism of rational Hodge structures.
+Semisimplicity of polarized rational Hodge structures lifts it to
+$H^1(Y,\Q)$. After clearing denominators, the Albanese construction
+realizes that lift by a morphism $q:Y\to A$. Equality of the
+holomorphic one-forms on each general fibre follows from equality
+of their cohomology classes.
+
+For injectivity, fix a K\"ahler form $h$ on $X$. The continuous
+function $\mathcal E(u)$ obtained by integrating the sum of the
+squared norms of all sheets over $X$ is homogeneous of real degree
+two under positive dilations, and vanishes exactly at $\Phi(u)=0$.
+Continuity follows locally from continuity of unordered roots,
+counted with multiplicity, and compactness. On the open family
+$\mathcal E$ is, up to a fixed positive metric constant, the pairing
+of $[\lambda_u]$ and $[\bar\lambda_u]$ against $a_u^*[h]^{\dim X-1}$.
+This follows by change of variables away from the branch locus.
+This pairing is flat. Its restriction to the fixed coefficient
+space gives one Hermitian quadratic form in $u$ on all of $H$,
+by continuity. A kernel vector of $\psi$ has zero $\mathcal E$,
+so is zero. Finally the cohomological traces $(a_u)_*$ form a
+morphism to the constant $H^1(X)$, by duality and pullback in the
+smooth proper family. They kill $[\lambda_u]$ for every $u$ by
+trace-freeness. Linearity and variation of $u$ through an open
+set imply that they kill the entire fixed image.
+\end{proof}
+
+\section*{Curves over a fixed cotangent fibre}
+\begin{proof}[Proof of Theorem \ref{main}]
+Take a general $x\in X$ and a general projective parameter line
+$\ell$ meeting $H$. Take the smooth projective models $F_i$ of
+the irreducible components of the resulting reduced spectral curve
+over $\ell$. The maps to $Y$ are understood by proper extension
+from the dense open ordinary locus. Each $F_i$ has a degree $e_i$
+map to $\ell$ and $\sum_i e_i=r$. Indeed general $x$ and $\ell$
+avoid any extra divisorial sheets, and the generic spectral cycle
+on $\{x\}\times\ell$ consists of $r$ distinct points. Evaluating
+the covectors on a general tangent vector to $X$ at $x$ separates
+these generic sheets. It sends each $F_i$ birationally to a plane
+curve of degree $e_i$. To see the degree, the scalar coordinate
+is a section of the pullback of $\mathcal O_\ell(1)$. Together
+with the two sections from $\ell$ it defines a base-point-free
+plane map whose pullback of a line has degree $e_i$. Hence
+\[
+             \sum_i g(F_i)\le
+             \sum_i (e_i-1)(e_i-2)/2\le g_r .
+\]
+
+The sum of the images of $H_1(F_i,\Q)$ in $H_1(A,\Q)$ is one
+fixed rational Hodge subspace as $(x,\ell)$ varies generally.
+For instance, normalize and resolve the total line incidence
+dominating $X\times\operatorname{Gr}(2,d+1)$, allowing a generically
+finite base change for simultaneous models. Over a connected smooth
+dense open, the curves form a smooth proper, possibly disconnected
+family mapping to $A$. The image of the map of local systems to
+the constant $H_1(A,\Q)$ is constant. The image is independent of
+labelling the components or of the model. It gives an abelian
+subvariety $B\subset A$ of dimension at most $g_r$. For $d=1$
+the Grassmannian consists of the single parameter line.
+
+The composite $q':Y\to A/B$ is constant on each such $F_i$.
+General parameter line tangents span the tangent space to a
+general $a$-fibre, because $(a,p)$ is generically finite and
+\'etale. Thus $dq'$ kills the vertical tangent at the generic
+point of $Y$. In characteristic zero the image of $(a,q')$
+has relative dimension zero over $X$, so $q'$ factors rationally
+through the normalization $Z_0$ of $X$ in $k_0$. The inclusion
+$k_0(H)\subset L$ gives $m\mid r$, since $k(H)/k$ is purely
+transcendental.
+
+If $d>g_r$ and $m=1$, then $A/B$ is positive-dimensional and $q'$
+factors rationally through $X$. On the smooth $X$ a rational map
+to an abelian variety extends to a morphism. Take any nonzero
+invariant differential on $A/B$. Its pullback to $Y_u$ is the
+pullback of a form on $X$, and is trace zero by Proposition~\ref{q}.
+The pullback-trace composition on $X$ is multiplication by $r$.
+The form on $Y_u$ is therefore zero, contrary to injectivity.
+This proves $m>1$. Primitivity then gives $L=k_0(H)$.
+The resulting model is birational to $Z_0\times\PP^d$ and
+$q$ factors through a smooth model of $Z_0$, since an abelian
+variety contains no rational curves. The formula for $\lambda_u$
+gives the linear fixed-cover description on a dense open.
+Equality of the symmetric coefficients, polynomial in the
+parameters over $k$, extends it everywhere.
+
+Under the last hypothesis on $A$ we have $B=0$, hence $q$ itself
+factors through $Z_0$. Relative to the parameters, every sheet
+coordinate of $M^{-1}q_u^*u$ belongs to $k_0(H)$: contract the
+descended form on a smooth model of $Z_0$ with lifts of a rational
+frame of $TX$ at its generically \'etale points. These coordinates
+generate $L$ over $k(H)$, so again $L=k_0(H)$. The same polynomial
+identity gives the conclusion.
+\end{proof}
+
+\begin{corollary}\label{etale}
+Assume a fixed-cover conclusion of Theorem~\ref{main} applies,
+and the normalization $\pi:Z_0\to X$ in $k_0$ is \'etale. Let
+$\varepsilon:H_1(X,\Z)\to\{\pm1\}$ be the sign of its permutation
+action. If $\varepsilon$ is trivial on the kernel of the transfer
+$v:H_1(X,\Z)\to H_1(Z_0,\Z)$, every $\Phi(u)$ belongs to the
+complex and to every mixed-characteristic Berkovich Hitchin image
+on $X$ in rank $r$. This condition holds if $r$ is odd, if
+$\varepsilon=1$, or if $H_1(X,\Z)$ is torsion-free.
+\end{corollary}
+\begin{proof}
+Write $\beta$ for the holomorphic sheet at $u$ on $Z_0$, using
+birational invariance of holomorphic one-forms on smooth projective
+varieties. In either theory its real periods, with the chosen
+rank-one normalization, give an additive homomorphism
+$f:H_1(Z_0,\Z)\to\R$. The transfer sums periods over lifted
+paths, so $f\circ v=0$ by trace-freeness. In the complex case
+use the positive character with these logarithms. In the valued
+case the image of $f$ is a finitely generated free abelian group:
+choose a basis of real values and elements with these values
+in a common valued extension of the coefficient field, for
+instance at a multivariable Gauss point. Taking integer powers in
+these elements gives a multiplicative character with the desired
+log-norm, trivial on the image of $v$.
+
+The sign descends to a finite character of $\operatorname{im} v$
+under the hypothesis. It extends to a finite character of
+$H_1(Z_0,\Z)$ by divisibility of the roots of unity and finite
+generation. Multiply the rank-one character just constructed by
+this finite character. Its induction from $\pi_1 Z_0$ to $\pi_1 X$
+has determinant one: the determinant of a monomial matrix is
+the permutation sign times the inducing character on the transfer.
+On an ordering \'etale cover its spectrum consists exactly of the
+conjugates of $\beta$. This gives $\Phi(u)$, including parameters
+where sheets coincide. If $r$ is odd, $\pi_*v=r$ on $H_1(X,\Z)$
+shows that $\varepsilon$ is trivial on $\ker v$. The same transfer
+identity implies $\ker v=0$ for torsion-free $H_1(X,\Z)$.
+\end{proof}
+
+\begin{corollary}\label{diff}
+Suppose Theorem~\ref{main} supplies a fixed cover and the general
+member of the family is complexly realized. Assume $\dim X\ge2$.
+Let $Y'$ be the normal Galois ordering cover and write $q_i$
+for the conjugates of its rational evaluation map to $A$.
+They are defined at every codimension-one point of $Y'$.
+For each $i\ne j$ assume the following for $f=q_i-q_j$.
+Its image has dimension at least two or is a translate of an
+elliptic curve, and the full differential $df$ is nonzero at the
+generic point of every divisor of $Y'$.
+Then $\Phi(H)$ belongs to the full Berkovich image at every
+mixed-characteristic place.
+\end{corollary}
+\begin{proof}
+Work on the smooth locus where all maps are defined; the omitted
+set has codimension at least two. On a stratum of codimension $c$
+where $df$ has rank $s$, the incidence $f^*u=0$ has codimension
+$c+s$ in $Y'\times H$. For image dimension at least two all such
+numbers are at least two, by the condition on divisors. For an
+elliptic image, a general $u$ is nonzero on its tangent line and
+its pullback can vanish only where $df=0$. It follows that for
+general $u$ the sheet differences have no divisorial zero as
+intrinsic one-forms, hence also none as ambient covectors.
+In particular all divisorial inertia fixes each label, because
+conjugate ambient covectors agree at a divisor fixed by inertia.
+Purity makes the ordering cover \'etale. Shrinking away from
+codimension two, all labels separate. On that open the Higgs
+bundle of a general complex realization splits into eigenlines
+after pullback. To see that this is a splitting of local systems,
+restrict to a general smooth ample complete-intersection curve in
+the ordering cover avoiding the omitted locus. The eigenprojections
+are holomorphic Higgs endomorphisms on that curve, so full
+faithfulness of nonabelian Hodge theory makes them flat. The curve
+surjects onto the fundamental group of the ordering cover. Equally
+one can extend the holomorphic projections by Hartogs before using
+full faithfulness. The deck group permutes the eigenlines, so the
+original system is induced from a character of the stabilizer of
+one label. Its determinant on $\ker v$ equals the permutation sign.
+Thus the determinant-one assumption gives exactly the sign test of
+Corollary~\ref{etale}, which now gives all the claimed values.
+\end{proof}
+
+\section*{Application to building limits}
+Suppose a normalized Betti torus has complex Hitchin map
+$y\mapsto\Phi(\ell(\log|y|))$, where $\ell$ identifies its
+cocharacter lattice with the real period lattice above up to
+commensurability and a common scale. The project comparison
+between complex one-parameter limits and the order building gives
+the required period condition after that scale is fixed.
+Indeed for an integral $n$ take $y_i=a_i t^{n_i}$ with independent
+constants and use the $t$-adic order, trivial on all constants.
+This gives the slope $\Phi(\ell(n))$ (reverse $n$ if the
+log convention requires). A generic matrix realization requires
+only a single finite extension of the generic torus field of
+degree $D$, independent of $n$. It can be pulled to the completed
+order field after the substitution, since the independent
+constants keep its generic field map injective. The ramification
+index at any chosen extension divides $D!$. The value group is
+therefore contained in $(D!)^{-1}\Z$. On ordinary apartment
+patches the norm height of a sheet returning to its label is
+defined modulo that value group, so the real period around a
+returning loop belongs to the same group. Absolute loops on a
+resolution may be moved into the ordinary locus for this period
+calculation, as in \cite{Periods}. Thus one denominator works
+for all regular lattice slopes.
+
+This application uses the order building, with residue
+characteristic zero. The theorem produces a fixed cover for the
+leading spectra. A fixed mixed-characteristic place brings an
+additional question, whether its unscaled building spectra are
+exactly the spectra of the same linear family.
+
+\begin{thebibliography}{9}
+\bibitem{Del} P. Deligne, \emph{Th\'eorie de Hodge II},
+Publ. Math. IH\'ES 40 (1971), 5--57,
+\href{https://doi.org/10.1007/BF02684692}{doi:10.1007/BF02684692}.
+\bibitem{Periods} Project notes, \emph{Density of rational absolute
+periods in the complex Hitchin image}, section on discrete value
+groups, and \emph{Unscaled periods on a meromorphic Betti arc},
+section on the order building.
+\end{thebibliography}
+\end{document}

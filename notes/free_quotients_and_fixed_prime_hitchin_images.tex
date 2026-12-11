@@ -1,0 +1,533 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\End}{End}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbb F}
+\title{Free quotients and fixed-prime Hitchin images}
+\date{}
+\begin{document}
+\raggedbottom
+\maketitle
+Let $X$ be smooth, connected, and projective over $\C$, with
+$\Gamma=\pi_1(X)$. Write $B_K$ and $B_{\C}$ for the building and complex
+Hitchin images in rank $r$ and determinant one, with $K/\Q_p$ finite.
+We use the marked tensor comparison of \cite{Tensor} and the fixed-scale
+degree theorem of \cite{Degree}. For a group $P$ put
+\[
+ R(P)=\bigcap_{u:P\to F_2}\ker u ,
+ \qquad P^{(0)}=P,\qquad P^{(j+1)}=[P^{(j)},P^{(j)}].
+\]
+Thus $P/R(P)$ is the maximal residually free quotient. Any subgroup
+$H\le P$ satisfies $R(H)\subset H\cap R(P)$, by restriction of maps.
+
+\begin{theorem}\label{main}
+Let $\rho:\Gamma\to\SL_r(L)$ be a classical semisimple representation
+over a finite extension $L/K$. If $h_K(\rho)\notin B_{\C}$, there is a
+single finitely generated subgroup $\Lambda\le R(\Gamma)$ such that
+\[
+ \sup_{\gamma\in\Lambda^{(j)}}|\tr\rho(\gamma)|_p=\infty
+ \qquad\text{for every }j\ge0.
+\]
+Moreover $\Lambda$ has an unbounded projective representation whose
+connected algebraic monodromy is adjoint simple of absolute rank at
+least two and acts irreducibly. Every $\Lambda^{(j)}$ has the same
+connected projective monodromy and contains a free subgroup of rank two.
+\end{theorem}
+
+\begin{corollary}\label{eq}
+If $R(\Gamma)$ contains no nonabelian free subgroup, then $B_K=B_{\C}$
+at every prime in every rank. This applies if $\Gamma$ is residually
+free, or if it is an extension of a residually free group by a group
+containing no nonabelian free subgroup. At a single prime and rank it
+also suffices that each classical semisimple $\rho$ have bounded traces
+on $R(\Gamma)^{(j)}$ for some $j$, allowed to depend on $\rho$.
+\end{corollary}
+
+There is also a sufficient condition involving complex representations
+alone, in the original rank. Restrictions in its statement are taken
+up to semisimplification, or equivalently as functions given by traces.
+
+\begin{theorem}\label{complex}
+Suppose that for some $j\ge0$ the rank-$r$ determinant-one complex
+representations of $\Gamma$ give only finitely many characters on
+$R(\Gamma)^{(j)}$. Then $B_K=B_{\C}$ in rank $r$ for every finite
+extension $K/\Q_p$ and every prime $p$. Consequently, if equality
+fails at a single prime, there is an irreducible component of
+$M_B(X,r)_{\C}$ on which, for every $j$, the trace of some word of
+$R(\Gamma)^{(j)}$ is nonconstant.
+\end{theorem}
+
+In fact the bounded-trace test of Corollary~\ref{eq} at a single
+auxiliary prime suffices for equality at every prime, even when the
+derived level depends on the representation; see Corollary~\ref{prime}.
+
+\section*{Free quotients of projective groups}
+For a smooth connected projective $Y$, put $P=\pi_1Y$. There are
+finitely many surjective holomorphic maps with connected fibres
+$g_i:Y\to C_i$ to smooth curves of genus at least two such that
+\[
+ R(P)=K_0\cap K_1\cap\cdots\cap K_s,
+ \qquad K_0=\ker(P\to H_1(Y,\Z)/\mathrm{tors}),\quad
+ K_i=\ker(g_{i,*}:P\to\pi_1 C_i).
+ \tag{1}
+\]
+Indeed the image of any $u:P\to F_2$ is finitely generated and
+free. For nonabelian image the epimorphism onto this image factors
+through an orbicurve epimorphism with finitely generated kernel,
+induced by a holomorphic pencil \cite[Theorem 6.2 and Remark 6.3]{LI}.
+Every cone meridian has finite order and maps to $1$ in a free group.
+Consequently $u$ factors through the coarse curve. Its genus is at least
+two since the image is nonabelian. The universal list of such pencils
+is finite \cite[Theorem 9.1]{LI}. Cyclic images factor through $P/K_0$.
+This gives $\bigcap_i K_i\subset R(P)$. The reverse inclusion follows
+because free abelian groups and closed orientable surface groups of
+genus at least two are residually free \cite[Section 2]{BGSS}.
+
+\begin{lemma}\label{slot}
+Let $a:P\to\PGL_d(L)$ have algebraic closure with identity component
+$S$ adjoint simple acting irreducibly on the projective standard space.
+Then $a$ factors through some $g_{i,*}$, $i>0$, or
+$\overline{a(R(P))}^{\rm Zar}$ contains $S$. In the latter case
+$\overline{a(R(P)^{(j)})}^{\rm Zar}$ contains $S$ for every $j$.
+If $a(P)$ is unbounded then all these latter images are unbounded.
+\end{lemma}
+\begin{proof}
+Take algebraic closures over an algebraic closure of $L$. A normal
+closed subgroup of $\overline{a(P)}$ which does not contain $S$
+centralizes $S$, since its intersection with $S$ is a proper normal
+subgroup of a connected adjoint simple group and hence trivial.
+The projective centralizer of $S$ is trivial: lift to its simply
+connected cover, which has no characters, and apply Schur's lemma.
+Thus every nontrivial normal algebraic subgroup contains $S$.
+The image of $K_0$ has closure containing $S$ because its quotient
+is abelian. If $a(K_i)=1$ for some $i>0$, we are done. Otherwise
+the closure of every $a(K_i)$ contains $S$. The iterated commutator
+$[\cdots[[K_0,K_1],K_2],\ldots,K_s]$ belongs to their intersection.
+Its image closure contains $S$: at every step the commutator morphism
+on the product of the two closures takes values in the closure of the
+image commutator subgroup, and $S$ is perfect. For $s=0$ use $K_0$.
+Equation (1) proves the assertion at $j=0$ and the same commutator
+argument gives every $j$.
+
+For the boundedness assertion, a bounded projective subgroup $D$ with
+closure containing $S$ has bounded normalizer. Indeed pass to a finite
+local extension over which determinants of representatives from
+$\PGL_d(L)$ have $d$th roots; $L^\times/(L^\times)^d$ is finite.
+The determinant-one inverse image of $D$ is bounded, since the
+central isogeny is finite and proper. These matrices act absolutely
+irreducibly and contain a basis of $\End(L^d)$ after scalar extension,
+by Burnside's theorem. Conjugation by the normalizer maps this fixed
+basis into a bounded set. The adjoint embedding into
+$\GL(\End(L^d))$ is closed and the same bound applies to inverses,
+so the projective normalizer is bounded. Apply this to each of the
+normal groups in the assertion.
+\end{proof}
+
+\section*{One subgroup and the original traces}
+We record two elementary facts about a finite extension $L/\Q_p$.
+First, a subgroup of $\GL_n(L)$ has a finitely generated subgroup with
+the same algebraic closure. Choose finitely many elements maximizing
+the dimension of their algebraic closure and write $J$ for its
+identity component. Adjoining any further element leaves $J$ unchanged,
+so $J$ is normal in the closure $A$ of the entire group. Each original
+element has finite order in $A/J$, a linear algebraic group over $L$.
+In a fixed faithful representation its torsion orders are bounded:
+all eigenvalues are roots of unity of bounded degree over a local field
+of characteristic zero, of which there are only finitely many, and
+finite-order matrices are semisimple. Thus $x^e=1$ on $A/J$ for a
+fixed $e$. Its tangent identity at $1$ gives $e\,\mathrm{Lie}(A/J)=0$,
+so $A/J$ is finite. Adjoin finitely many coset representatives.
+
+Second, for a semisimple subgroup of matrices boundedness of all of
+its traces implies boundedness of the subgroup. After a finite
+splitting extension the algebra spanned by the group is a product
+of matrix algebras. The trace form from the faithful representation
+is nondegenerate on it, being the sum of the usual trace pairings with
+positive multiplicities. Choose a basis $B_i$ from group elements.
+The quantities $\tr(g B_i)$ are bounded uniformly for all $g$, so
+the coordinates of $g$ in that basis are bounded, and likewise for
+inverses.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply the decomposition in \cite[section on projectively simple factors]{Tensor}
+to $\rho$. An irreducible
+constituent is induced from an isotypic block; this block is a
+projective tensor product of simple factors permuted by its stabilizer,
+with a projectively finite multiplicity factor. A simple factor is a
+homomorphism $a:H\to\PGL_d$ on a finite-index subgroup $H\le\Gamma$.
+Its identity component is adjoint simple and acts irreducibly.
+All these data are defined over a finite extension of $L$. Moreover
+$a$ is algebraic as a function of $\rho|_H$: conjugation by
+$\rho(H)$ on the block preserves the embedded matrix algebra of the
+chosen factor, and the automorphism group of that algebra is $\PGL_d$.
+In particular boundedness on a subgroup for $\rho$ implies
+boundedness there for $a$.
+
+If each unbounded factor admits a complex realization with the same
+standard spectrum and the same lifting class in $H^2(H,\mu_d)$ under
+a common embedding of roots of unity, the tensor and induction
+calculation gives a determinant-one complex realization of
+$h_K(\rho)$ \cite{Tensor}. Bounded factors admit such replacements
+at spectrum zero. Type $A_1$ factors admit them by the marked
+rank-two comparison and the symmetric-power construction
+\cite[corollary on type $A_1$]{Tensor}.
+
+A factor through an ordinary pencil $g:Y\to C$ of genus at least
+two admits such a replacement in every degree. To see this, first
+take the standard trace-free building polynomial on $C$, whose
+pullback is the polynomial on $Y$ by pluriharmonic functoriality.
+The complex projective Hitchin map on $C$ is surjective in each
+topological class. Indeed for a generic polynomial its smooth
+connected spectral curve carries lines of every degree. Their
+pushforwards are stable and their degrees vary by one, supplying
+all classes modulo $d$. Properness gives every polynomial in each
+class. Under projective nonabelian Hodge theory the topological
+class is the obstruction in $H^2(\pi_1 C,\mu_d)$, since $C$ is
+aspherical. Choose the original class under the root-of-unity embedding
+and pull back. This also explains why retaining the smooth coarse
+curve in (1) matters.
+
+It follows that some unbounded factor $a:H\to\PGL_d$ of absolute
+rank at least two fails to factor through every ordinary pencil in
+(1) on the smooth projective cover with group $H$. Take $N=R(H)$.
+Lemma~\ref{slot} gives an unbounded $a(N)$ with closure containing
+$S$. In the faithful adjoint embedding of $\PGL_d$, the restriction
+to $a(N)$ is semisimple because its algebraic closure is reductive.
+By the trace fact above an element has nonintegral adjoint trace,
+hence has an eigenvalue of absolute value greater than one. Its
+powers are unbounded. Choose a finite subset of $N$ whose
+$\rho$-images have the same closure as $\rho(N)$, and adjoin this
+element (choosing a preimage in $N$). Denote the group they generate
+by $\Lambda$. Then $a(\Lambda)$ is unbounded with closure containing
+$S$, by the algebraic dependence on $\rho|_H$. Each
+$a(\Lambda^{(j)})$ still has closure containing $S$ and is unbounded
+by the normalizer argument of Lemma~\ref{slot}.
+
+The group $\overline{\rho(H)}$ is reductive since $H$ has finite
+index. The closures of $\rho(N)$ and $\rho(N^{(j)})$ are reductive
+by normality: their unipotent radicals are normal unipotent subgroups
+of a reductive group. The commutator morphism shows inductively that
+$\rho(\Lambda^{(j)})$ and $\rho(N^{(j)})$ have the same closure.
+Thus the original standard representation is semisimple on each
+$\Lambda^{(j)}$ and is unbounded there by its projection to $a$.
+The trace fact gives the displayed supremum. Finally each
+$a(\Lambda^{(j)})$ has a finitely generated Zariski-dense subgroup
+by the local-field fact above. This subgroup is not virtually solvable,
+so contains a free pair by Tits' alternative \cite{Tits}. Lifts of a
+free pair are free. We have $\Lambda\le R(H)\le R(\Gamma)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{eq}]
+Theorem~\ref{main} gives $h_K(\rho)\in B_{\C}$ for each classical
+semisimple character under either hypothesis. Classical points over
+finite extensions are dense in the Berkovich space, $h_K$ is
+continuous, and $B_{\C}$ is closed by properness. Hence
+$B_K\subseteq B_{\C}$. The fixed-scale degree theorem
+\cite[Theorem 1]{Degree} applied with the common cone $B_{\C}$
+gives the reverse inclusion. For an extension with residually free
+quotient the kernel contains $R(\Gamma)$, giving the stated example.
+\end{proof}
+
+\begin{corollary}\label{virtual}
+Suppose a finite-index subgroup $P\le\Gamma$ has $R(P)$ containing
+no nonabelian free subgroup. Then $B_K=B_{\C}$ for $r\le11$ at every
+prime. In particular this holds for virtually residually free
+projective groups, including finite extensions which have no free
+quotient themselves.
+\end{corollary}
+\begin{proof}
+Given an unbounded simple factor $a$ with stabilizer $H$, restrict to
+$H'=H\cap P$. This is finite index in $H$, so the projective image
+is still unbounded with the same connected simple monodromy.
+If it does not factor through a smooth hyperbolic pencil on the
+$H'$-cover, Lemma~\ref{slot} makes $a(R(H'))$ Zariski dense in the
+identity component up to finite index. The finite-generation and
+Tits argument in Theorem~\ref{main} then supplies a free pair in
+$R(H')\subset R(P)$. Thus its building sheets come from a curve on
+the $H'$-cover. Their generic span in the cotangent space is at most
+one and finite \'etale pullback detects that bound on the $H$-cover.
+The rank-one differential factorization for simple projective
+monodromy gives a compact hyperbolic orbicurve pencil there
+\cite[proposition on rank-one descent]{Tensor}. The proposition
+on constituent dimensions of \cite{Tensor} realizes the original
+determinant-one spectrum whenever all constituent dimensions are
+at most eleven. Apply density and \cite[Theorem 1]{Degree}.
+\end{proof}
+
+\section*{Finite restrictions over the complex numbers}
+We prove Theorem~\ref{complex}. Suppose $\rho$ is a classical
+counterexample and retain its unbounded simple factor
+$a:H\to\PGL_d$ which has no complex replacement with its marked class.
+Write $Y$ for the cover with group $H$, and let $F_i$ be a smooth
+general fibre of each of the pencils in (1) on $Y$. Its group image
+$J_i$ is normal in $H$ and is the kernel of the epimorphism to the
+orbicurve group with the gcd fibre multiplicities. In particular
+$J_i\subset K_i$. The positive-coarse-genus marked comparison
+\cite[coarse genus at least two]{Mark,Bound} implies that $a$ cannot
+kill $J_i$. The argument with the projective centralizer in
+Lemma~\ref{slot} shows that the closure of each $a(J_i)$ contains $S$.
+
+Form the central extension $q:\widehat H\to H$ by pulling back
+$\SL_d\to\PGL_d$ under $a$. Its tautological determinant-one
+representation $\widehat a$ acts faithfully by scalars on the
+central $\mu_d$. There is a smooth projective fibre bundle
+$T\to Y$ realizing $q$ on fundamental groups. Indeed the image
+of $\widehat a$ is finitely generated, linear in characteristic zero,
+and residually finite. Choose a normal finite-index subgroup
+$J\triangleleft\widehat H$ meeting $\mu_d$ trivially, by separating
+the nontrivial central elements in finite quotients of this image.
+Put $E=\widehat H/J$. On the connected cover $Y_1$ with group $q(J)$,
+$E$ acts through its quotient $H/q(J)$. Choose a simply connected
+smooth projective variety $Z$ with a free $E$-action by the
+Godeaux--Serre construction. Then $T=(Y_1\times Z)/E$ has the
+asserted properties, as one sees on its universal cover
+$\widetilde Y\times Z$. Its fibre is $Z/\mu_d$. In particular each
+$T_i=T\times_Y F_i$ is smooth, projective, and connected, with
+fundamental group image $q^{-1}J_i$: it contains the vertical
+$\mu_d$ and maps onto $J_i$.
+
+Consider the locus $\mathcal T$ of determinant-one characters of
+$\widehat H$ of rank $d$ with the following two properties.
+The connected algebraic monodromy acts irreducibly on $T$ and on
+every $T_i$, and the central $\mu_d$ acts faithfully. These properties
+are finite tests on smooth projective varieties. Here are the details.
+For a group with a semisimple matrix representation of degree $d$,
+irreducibility of its identity component can be tested by irreducibility
+on all subgroups of index at most $C(d)$. Indeed first require
+irreducibility of the full group. If the identity component has
+several isotypic summands, the stabilizer of one has index at most $d$.
+If it has a single isotype $U\otimes M$ with $m=\dim M>1$, the
+projective action on $M$ has finite image. Apply Jordan's theorem to
+the finite inverse image of this group in $\SL_m$; an abelian subgroup
+of index bounded in terms of $m$ preserves a common line. The
+corresponding finite-index subgroup preserves the proper subspace
+$U\otimes\mathrm{line}$. This proves the test, including finite
+monodromy. Conversely a finite-index subgroup has the same identity
+component. Each testing group is finitely generated, hence has only
+finitely many such covers. Since the whole action is irreducible,
+the cyclic centre acts by scalars. Faithfulness means that, for
+each prime $l\mid d$, the invariant space of the pullback to
+$Z/C_l\to Z/\mu_d\hookrightarrow T$ is zero, where $C_l\subset\mu_d$
+has order $l$. The vertical restrictions factor through a finite cyclic
+group. Thus $\mathcal T$ is constructible over $\Q$: irreducibility
+on the finitely many covers is open and the central characters range
+over a finite set. It contains $\widehat a$ over an algebraic
+closure of the original coefficient field.
+
+For $\sigma\in\mathcal T(\C)$ write $M$ for the algebraic closure
+of $\sigma(\widehat H)$. Its identity component $M^0$ acts irreducibly,
+so is semisimple: its unipotent radical acts trivially and its connected
+centre acts by scalars of determinant one. The identity component of
+the closure on each $T_i$ is normal in $M^0$ and irreducible. It equals
+$M^0$, since any complementary connected semisimple factor commutes
+with it and must act by scalars. The closure on $q^{-1}K_0$ also
+contains $M^0$ by the abelian quotient. Applying the iterated
+commutator argument to the $q^{-1}K_i$, then taking successive
+derived subgroups, shows that the closure on $q^{-1}N$ contains
+$M^0$, where $N=R(H)^{(j)}$. Here
+$(q^{-1}R(H))^{(j)}\subset q^{-1}N$. In particular
+$\sigma|_{q^{-1}N}$ is irreducible.
+
+Each such $\sigma$ can now occur as a replacement of this one
+projective factor in a complex rank-$r$ determinant-one representation
+$V_\sigma$ of $\Gamma$. For this statement only the linear
+representation and its determinant are prescribed. Start with any
+coefficient embedding for the input $\rho$ and all its block data.
+Postcompose by a complex field automorphism so that the tautological
+character of $\mu_d$ agrees with the one on $\sigma$; all faithful
+characters are related this way. The projectivization of $\sigma$
+has the required lifting class because $\sigma$ is a determinant-one
+lift on precisely this central extension with the same central scalars.
+The group calculation of \cite{Tensor} now replaces the factor,
+retaining its conjugates in its permutation orbit and using the
+embedded input data for every other orbit. One may use the coefficient
+embedding itself as multiplicative scalar map in that group
+calculation. On the chosen isotypic block, $\End(\sigma)$ with its
+conjugation action of $H$ is an invariant matrix subalgebra of the
+endomorphisms of the block, acting on the selected tensor factor.
+The block has an $H$-invariant complement in $V_\sigma$ from the
+induction decomposition, so this gives an $H$-subrepresentation
+of $\End(V_\sigma)$.
+
+By hypothesis there are finitely many possible semisimple characters
+of $V_\sigma$ on $R(\Gamma)^{(j)}$. Since
+$N\subset R(\Gamma)^{(j)}$, for each $u\in q^{-1}N$ the eigenvalues
+of $V_\sigma(q(u))$ lie in a finite set independent of $\sigma$.
+Equivalently one can use its traces on the first $r$ powers of $q(u)$.
+Consequently the eigenvalues of $\End(\sigma)(q(u))$, which are
+the pairwise ratios of eigenvalues of $\sigma(u)$, also lie in a
+finite set. The determinant-one condition bounds the possibilities
+for the eigenvalues of $\sigma(u)$ to a finite set: fixing their
+ratios to one eigenvalue fixes its $d$th power. Thus
+$\tr\sigma(u)$ is constant on every irreducible locally closed
+piece of a finite decomposition of $\mathcal T$. The decomposition
+is fixed independently of $u$. On each piece all the restrictions
+to $q^{-1}N$ are isomorphic by irreducibility and equality of
+characters. Two extensions of one such irreducible restriction to
+$\widehat H$ differ, after conjugating, by a scalar character by
+normality and Schur's lemma. Their determinants are one, so the
+character takes values in $\mu_d$. There are finitely many such
+characters since $\widehat H$ is finitely generated. We have proved
+that $\mathcal T$ is finite.
+
+We explain why every member of this finite set is integral at every
+prime. This is the finite-set companion argument, with the vertical
+tests included. The geometric points of the constructible set are
+defined over number fields. At a good auxiliary prime $\ell\ne p$
+all their matrices can be taken integral in a common number-field
+completion. Spread out $T$ and all the finitely many smooth proper
+tests and their maps. Choose a common good closed fibre of
+characteristic $s\ne p,\ell$ prime to the orders of the residual
+matrix groups. Each compact $\ell$-adic image has pro-order prime
+to $s$ since its congruence kernel is pro-$\ell$. Prime-to-$s$
+specialization transports the geometric systems to this fibre.
+Absolute irreducibility on the tests, the vertical invariant
+dimensions and distinctness are retained. Frobenius preserves this
+finite list: construct the models over one finite residue field,
+pull back each Frobenius transform by specialization, and apply
+the same geometric tests. After extending constants all the systems
+are Frobenius invariant. They descend to arithmetic lisse sheaves
+of finite determinant. In detail, take a rational base point after
+enlarging constants and a determinant-one intertwiner for a lift of
+Frobenius after finite coefficient extension. It normalizes a bounded
+absolutely irreducible geometric image, so its conjugation powers are
+bounded by the matrix-basis argument of Lemma~\ref{slot}; its own
+powers are bounded since its determinant is one. This extends the
+action of $\Z$ continuously to $\widehat\Z$.
+
+Take $p$-adic \'etale companions on the same smooth variety over
+the finite field using a common identification of Frobenius
+coefficients \cite{Drinfeld}. These systems are pure of weight zero.
+For compatible pure systems the dimension of geometric $H^0$ on
+each smooth proper test is independent of the place: in the
+cohomological $L$-function the weight-zero factors come only from
+$H^0$ by purity \cite{Deligne}. Apply this to endomorphisms on the
+finite covers (geometric semisimplicity identifies endomorphism
+dimension one with irreducibility), to the standard system on
+$Z/C_l$ for each $l\mid d$ (faithfulness), and to the Hom between
+distinct systems on $T$ (distinctness). The determinant stays one by
+compatibility and Chebotarev. Pullback by specialization therefore
+supplies $|\mathcal T|$ distinct integral members at $p$, integral
+because the images of the profinite groups are compact. Constructibility
+in characteristic zero gives the same cardinality at $p$, so every
+member is integral. In particular $\widehat a$ is bounded, contradicting
+our choice of $a$. This proves the inclusion for classical
+representations; density and \cite[Theorem 1]{Degree} give equality.
+
+Finally, the irreducible components on which all traces from a given
+$R(\Gamma)^{(j)}$ are constant have finite restriction image.
+If every component had this property for some $j$, the maximum of
+these finitely many $j$ would work for the whole character variety.
+This proves the last assertion of Theorem~\ref{complex}.
+
+\begin{corollary}\label{prime}
+If equality fails in rank $r$ at one prime, there is a finitely
+generated $\Lambda\le R(\Gamma)$ with the following property at
+\emph{every} prime $l$. There exists an $\SL_r$ representation
+$V_l$ over a finite extension of $\Q_l$ such that for every $j$
+\[
+        \sup_{g\in\Lambda^{(j)}}|\tr V_l(g)|_l=\infty .
+\]
+In particular, if at one prime every classical rank-$r$ determinant-one
+representation has bounded traces on some $R(\Gamma)^{(j)}$, then
+the Hitchin images agree at all primes in that rank.
+\end{corollary}
+\begin{proof}
+For the bad factor above, the finite-set companion argument proves
+that $\mathcal T$ must be infinite, regardless of the finiteness
+hypothesis of Theorem~\ref{complex}. Choose a positive-dimensional
+irreducible locally closed subvariety $U\subset\mathcal T$ defined
+over a number field. At each of its points the subgroup
+$\widehat R=q^{-1}R(H)$ acts with irreducible identity component.
+Some $w\in\widehat R$ has nonconstant trace on $U$, since otherwise
+normality and Schur's lemma as above give only finitely many points
+on $U$. Fix an algebraic point on $U$, embed its matrices in a local
+field, and choose finitely many elements of $\widehat R$ whose images
+have the same algebraic closure there, by the finite-generation fact
+used for Theorem~\ref{main}. Let $D$ be the group generated by these
+elements and $w$. Irreducibility of the connected monodromy on $D$
+persists on an open neighbourhood in $U$, by the bounded-index
+test on this finitely generated group. Shrink $U$ accordingly and
+put $\Lambda=q(D)$. We may keep the central character constant on $U$.
+
+For any $l$, over $\overline{\Q}_l$ the nonconstant regular function
+$\tr(w)$ on $U$ takes all but finitely many values. Choose a point
+$\sigma_l$ with $|\tr\sigma_l(w)|_l>1$. The image of $D$ is
+unbounded, and its connected closure is semisimple and irreducible
+by the determinant condition. Its projective image is unbounded by
+finiteness of $\SL_d\to\PGL_d$. Every $D^{(j)}$ has projective
+closure containing this connected projective monodromy and unbounded
+projective image, by perfectness and the bounded-normalizer argument.
+Its linear restriction is semisimple. The trace-basis argument gives
+an element of $D^{(j)}$ with a nonunit eigenvalue and hence, by
+determinant one, a nonunit eigenvalue ratio.
+
+Assemble $V_l$ with this slot in the original rank by the same marked
+group calculation used for $V_\sigma$. The other original matrices
+and lifting data can be transported by an abstract characteristic-zero
+field embedding into $\overline{\Q}_l$ agreeing on the central scalars;
+the algebraically closed local coefficient fields at different primes
+have the same transcendence degree over $\Q$. The resulting finitely
+many generator matrices lie in a finite extension of $\Q_l$.
+The matrix subalgebra $\End(\sigma_l)$ gives the nonunit ratio as an
+eigenvalue of conjugation on $\End(V_l)$ for some $g\in\Lambda^{(j)}$.
+Thus $V_l(g)$ has an eigenvalue of absolute value greater than one.
+Its power traces are unbounded: divide by the corresponding power
+of an eigenvalue of maximum modulus and take positive powers along
+which all unit eigenvalue ratios tend to one. The normalized sum tends
+to the positive multiplicity of the largest-modulus terms, nonzero in
+characteristic zero. Semisimplifying $V_l$ retains all these traces.
+\end{proof}
+
+The finiteness hypothesis of Theorem~\ref{complex} is not automatic.
+For example take the group of the orbifold sphere with four cone
+points of order three. It is the fundamental group of a smooth
+projective variety: take a finite smooth normal curve cover of the
+orbicurve, take its product with a simply connected smooth projective
+variety on which the deck group acts freely, and divide by the diagonal
+action. Here $R(\Gamma)=\Gamma$ because the cone generators have
+finite order. Rank two admits tuples $(A,B,B^{-1},A^{-1})$, with
+$A$ and $B$ conjugate to $\mathrm{diag}(\zeta_3,\zeta_3^{-1})$.
+Varying the eigenlines of $B$ gives infinitely many values of
+$\tr(AB)$ and Zariski-dense representations: one can take eigenlines
+disjoint from those of $A$ and $\tr(AB)$ transcendental. This excludes
+triangular and finite groups; elements of order three in the
+normalizer of a torus belong to the torus, which excludes that case
+as well. Each derived subgroup then has dense image in $\SL_2$
+because $\SL_2$ is perfect. Its irreducible restriction determines
+the whole representation up to a finite determinant-one character
+twist. Thus infinitely many restriction characters occur at every
+derived level. This example itself satisfies Corollary~\ref{virtual}.
+
+\begin{thebibliography}{9}
+\bibitem{LI} C. Llosa Isenrich, \href{https://msp.org/gt/2020/24-2/gt-v24-n2-p06-p.pdf}{K\"ahler groups and subdirect products of surface groups},
+Geom. Topol. 24 (2020), 971--1017.
+\bibitem{BGSS} E. Breuillard, T. Gelander, J. Souto and P. Storm,
+\href{https://www.imo.universite-paris-saclay.fr/~emmanuel.breuillard/bgss11.pdf}{Dense embeddings of surface groups}.
+\bibitem{Tits} J. Tits, Free subgroups in linear groups, J. Algebra 20 (1972), 250--270.
+\bibitem{Tensor} \emph{Marked tensor induction for building Hitchin spectra},
+project note \nolinkurl{marked_tensor_induction_hitchin_transfer.tex}.
+\bibitem{Degree} \emph{A compactly supported degree argument for fixed-scale Hitchin images},
+project note \nolinkurl{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}.
+\bibitem{Mark} \emph{Orbicurve Hitchin spectra with prescribed projective lifting class},
+project note \nolinkurl{marked_low_rank_orbicurve_spectral_realization.tex}.
+\bibitem{Bound} \emph{Hitchin realization for representations with bounded fibre monodromy},
+project note \nolinkurl{bounded_fibre_orbicurve_hitchin_realization.tex}.
+\bibitem{Drinfeld} V. Drinfeld, \href{https://arxiv.org/abs/1007.4004}{On a conjecture of Deligne},
+Mosc. Math. J. 12 (2012), 515--542.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/articles/10.1007/BF02684780/}{La conjecture de Weil II},
+Publ. Math. IH\'ES 52 (1980), 137--252.
+\end{thebibliography}
+\end{document}

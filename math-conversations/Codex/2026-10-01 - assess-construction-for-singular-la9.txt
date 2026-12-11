@@ -1,0 +1,76 @@
+Assess construction for singular Lₐ₉
+====================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-10-01 20:34 EDT ──
+
+[Files: global_constructible_gluing.pdf]
+
+Does the attached construction work for singular Lagrangians?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 20:34 EDT ──
+
+I’ll read the construction and check where smoothness of the Lagrangian is used, then see what survives in the singular case. I’m using the PDF skill to inspect the attachment.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 20:35 EDT ──
+
+The note allows singularities of the branch divisor and front, but assumes that \(Y\) itself is smooth. The first issue for singular \(Y\) is local: the generating-function argument uses smooth coordinates on \(Y\). I’m checking whether normalization repairs that step and what microlocal data would be needed at a singular point.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 20:37 EDT ──
+
+Smoothness is used again in the comparison lemma: it identifies different phases through a common smooth Legendre chart. Normalization does not automatically restore that argument. For example, the cusp \((x,p)=(u^2,u^3)\) has smooth normalization, but its map into the cotangent bundle is not immersive at \(u=0\). Some singular examples still admit local lattices; the note does not yet supply a general way to compare and glue them.
+
+
+── ASSISTANT   ·   2026-10-01 20:39 EDT ──
+
+**Not for arbitrary singular \(Y\), as written.** The construction allows singularities of the **branch divisor and front**, while using smoothness of the Lagrangian itself essentially. There is already a local obstruction, before the global gluing problem.
+
+In :codex-file-citation{path="/Users/daniellitt/Downloads/global_constructible_gluing.pdf" purpose="source"}, the key dependencies are:
+
+- **§2.1, p. 5:** the generating function is constructed using smooth coordinates on \(Y\), and its Milnor number is identified with the local covering degree.
+- **Lemma 2.3, p. 6:** the rank-one microstalk calculation explicitly uses the smooth critical locus. For singular \(Y\), rank-one microstalks on \(Y_{\mathrm{reg}}\) do not by themselves specify an extension across \(Y_{\mathrm{sing}}\).
+- **§3.2, p. 8:** comparison of phases uses a common smooth Legendre chart and stabilization. This is not supplied for singular Lagrangian germs.
+- **§7.3.1, p. 19:** the strip construction uses \(p_u\ne0\) to invert the normal cotangent coordinate. That implication requires the smooth embedded source.
+
+There is a concrete example showing that the first issue requires more than an additional justification. Consider the local Lagrangian surface
+\[
+Y=\{p^2=x^3,\ q=0\}\subset T^*\mathbf C^2_{x,y}.
+\]
+Its normalization is
+\[
+(x,y;p,q)=(u^2,y;u^3,0),
+\]
+and
+\[
+\lambda_Y=2u^4\,du,\qquad H=\frac25u^5.
+\]
+Thus it is locally exact and finite of degree two, with critical-height primitives
+\[
+H_\pm(x)=\pm\frac25x^{5/2}.
+\]
+
+**The rank-two local recipe in §2 cannot realize this germ.** It would require an isolated auxiliary critical point of Milnor number two. After splitting off nondegenerate quadratic variables, such a family has the \(A_2\) form
+\[
+S(x,y;v)=\frac{v^3}{3}+a(x,y)v+b(x,y).
+\]
+This is the standard miniversal normal form; see [Mond–Schulze, p. 265](https://www.journalofsing.org/volume7/mond-schulze.pdf).
+
+Its two critical values satisfy
+\[
+(S_+-S_-)^2=-\frac{16}{9}a(x,y)^3.
+\]
+Restricting to \(y=0\), their squared difference therefore has vanishing order divisible by three. But the required primitives give
+\[
+(H_+-H_-)^2=\frac{16}{25}x^5,
+\]
+whose order is five. This is impossible. Two separate Morse critical points would instead produce two unramified graph germs, so they do not resolve the problem.
+
+The same example explains why **normalization is insufficient**: although its normalization is smooth, the map into \(T^*X\) is not immersive at the cusp, and \(p_u(0)=0\), defeating the inversion in §7.3.1.
+
+Some singular cases do work. A union of smooth graph components can be quantized by taking direct sums. Certain singular germs also admit suitable isolated-critical-point phases. But a general extension would need new local models, a specified microlocal extension across the singular locus, and replacements for the comparison and strip lemmas. The gain-filtration algebra and finite-matrix completion could then be reused.
+
+So the attachment does **not establish a singular-Lagrangian theorem**, and its local recipe genuinely fails for some singular germs. The cusp calculation concerns this recipe; it does not rule out a different quantization construction.

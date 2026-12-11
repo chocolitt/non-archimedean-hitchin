@@ -1,0 +1,259 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sym}{Sym}
+\title{Fixed-scale Hitchin images with minimal spaces of symmetric differentials}
+\date{}
+\begin{document}
+\maketitle
+
+Let $X$ be a smooth connected projective complex variety, $r\ge5$, and
+$W=\{(x_1,\ldots,x_r)\in\C^r:\sum x_i=0\}$. Put $d=r-1$. A
+trace-free pointwise spectral tuple is a holomorphic characteristic
+datum whose values are unordered multisets of covectors. Its
+\emph{spectral rank} is the generic rank of the map from the tangent
+space to $W$ given by its ordered sheets over a splitting field.
+Call a tuple maximal if this rank is $d$.
+
+\begin{theorem}\label{main}
+Suppose a maximal pointwise tuple exists and for
+$2\le j\le k=\lceil r/2\rceil$ one has
+\[
+       h^0(X,\Sym^j\Omega_X^1)
+       =\dim_\C\bigl(\Sym^j W^*\bigr)^{S_r}.
+\]
+Then the complex and full Berkovich $\SL_r$ Hitchin images of $X$ agree
+for every finite extension $K/\Q_p$ and every prime $p$. The maximal
+reference tuple is not required to come from a representation.
+\end{theorem}
+
+The numbers on the right are the coefficients of
+$\prod_{k=2}^r(1-u^k)^{-1}$. In rank five the condition requires just
+one quadratic and one cubic. We use the
+\href{rank_one_locus_fixed_scale_hitchin_images.tex}{fixed-scale
+comparison for spectra of rank at most one}, the
+\href{spectral_rank_geometric_restriction_and_companions.tex}{spectral-rank
+existence theorem}, and the
+\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}{compactly
+supported degree theorem}.
+
+\section{The ranks of all pointwise tuples}
+Fix the maximal tuple $\lambda$ and let
+$L=(\lambda_i):T\to W$ be its map at the geometric generic point.
+Every invariant polynomial $F$ on $W$ gives a global symmetric
+differential $F(L)$. In a local cotangent frame each coordinate of a
+sheet is integral, as it is a root of the monic polynomial evaluated
+on the corresponding dual tangent vector. The coefficients of the
+invariant polynomial evaluated at the sheets are integral and lie in
+the function field of $X$, hence are regular by normality. This
+argument also applies to invariants of the actual Galois permutation
+group of the sheets. Surjectivity of $L$ makes evaluation injective.
+The dimension hypothesis therefore identifies every global differential
+in the indicated degrees with an $S_r$-invariant polynomial in $L$.
+
+For a polynomial $F$ on a vector space, its directional annihilator is
+the subspace of $v$ such that the directional derivative $\partial_v F$
+vanishes identically. Each nonzero homogeneous $S_r$-invariant $F$
+on $W$ of positive degree has zero directional annihilator: the
+annihilator is proper in characteristic zero and $W$ is irreducible.
+It follows that the annihilator of $F(L)$ is $\ker L$. In particular
+it needs at least $d$ covector variables in any linear coordinates.
+This remains true at the geometric generic point over its algebraically
+closed function field.
+
+For any other tuple with sheet map $M$, write $p_j(x)=\sum_i x_i^j$.
+If $\operatorname{rank}M<d$, each $p_j(M)$ for $2\le j\le k$
+uses fewer than $d$ covector variables, and hence vanishes by the
+preceding paragraph. We also have $p_1(M)=0$.
+
+\begin{lemma}\label{plane}
+Over an algebraically closed field of characteristic zero, the
+simultaneous null set $p_1=\cdots=p_k=0$ in affine $r$-space
+contains no two-dimensional vector subspace if $k\ge\lceil r/2\rceil$.
+The stated bound on $k$ is optimal.
+\end{lemma}
+\begin{proof}
+Suppose a plane were contained in the null set. The $r$ coordinate
+functionals on the plane give covectors $v_i$ in its dual, whose
+linear span is two-dimensional. The identities $\sum_i v_i^j=0$
+for $1\le j\le k$, read in the symmetric algebra, imply
+$\sum_i F(v_i)=rF(0)$ for every polynomial $F$ of degree at most $k$:
+expand the powers in two variables and compare the coefficients.
+On the set $S$ consisting of the origin and the distinct nonzero
+$v_i$, this gives a linear relation among the evaluations of $F$.
+All coefficients in this relation are nonzero. They are the positive
+multiplicities at nonzero points and minus their total at the origin.
+Thus no degree-$k$ polynomial can separate a point of $S$ from the
+rest. On the other hand $S$ is noncollinear and $|S|\le r+1\le2k+1$.
+
+For any noncollinear set of at most $2k+1$ points in an affine plane,
+choose $p$ outside a line containing at least $k+2$ of them if such
+a line exists, and otherwise choose any $p$ of the set. A line through
+$p$ then contains at most $k$ other points: in the first case it
+meets the chosen line in at most one point. Partition the other $n$
+points into groups by their lines through $p$, and let $m$ be the
+largest group size. They can be covered by at most
+$\max(m,\lceil n/2\rceil)$ lines avoiding $p$. If $m>\lceil n/2\rceil$,
+pair each point outside the largest group with a different member
+of that group and use singletons for the rest. Otherwise list the
+groups consecutively and pair position $i$ with
+$i+\lceil n/2\rceil$ for $1\le i\le\lfloor n/2\rfloor$; each pair
+belongs to different groups. Any singleton can be covered by a line
+avoiding $p$. Since $m\le k$ and $n\le2k$, the product of these
+line equations separates $p$ in degree at most $k$, a contradiction.
+
+For sharpness take independent covectors $a,b$ on a plane, a primitive
+$r$-th root $\zeta$, and the forms
+$v_i=\zeta^i a+\zeta^{2i}b$ for $0\le i<r$. They span the dual plane.
+For $1\le j<\lceil r/2\rceil$ the exponents of $\zeta^i$ in the
+expansion of $v_i^j$ range from $j$ to $2j<r$; summation gives zero.
+\end{proof}
+
+Applying the lemma to $\operatorname{im}M$ shows that every nonmaximal
+pointwise spectrum has rank at most one. Under the stronger minimality
+assumption through degree $r-2$ there is an additional geometric
+description of the projectivized null set.
+
+\begin{lemma}\label{curve}
+The intersection $p_1=\cdots=p_{r-2}=0$ in $\mathbb P^{r-1}$ is a
+smooth geometrically irreducible curve of degree $(r-2)!$. In
+particular it contains no projective line.
+\end{lemma}
+\begin{proof}
+Newton's identities identify the ideal of these equations with that
+of the first $r-2$ elementary symmetric polynomials. The map of
+affine $r$-spaces defined by all elementary symmetric functions is
+finite surjective, so the common zero scheme has affine dimension
+two. The equations thus form a regular sequence in the polynomial
+ring and cut a projective complete-intersection curve.
+
+At any geometric point of this curve there are at least $r-1$
+distinct nonzero coordinate values. Indeed, if there were $k\le r-2$
+such values $a_1,\ldots,a_k$ with positive multiplicities $m_i$,
+the first $k$ equations would read $\sum_i(m_i a_i)a_i^j=0$ for
+$0\le j<k$. The Vandermonde matrix is invertible, a contradiction.
+The Jacobian of $p_1,\ldots,p_{r-2}$ has rows $(j x_i^{j-1})_i$;
+a Vandermonde minor has full rank. Thus the curve is smooth.
+
+Its Koszul resolution and the vanishing of the intermediate
+cohomology of line bundles on $\mathbb P^{r-1}$ give
+$H^0(\mathcal O)=\C$: the resolution has length $r-2$, strictly
+less than $r-1$. This also holds after extending the algebraically
+closed ground field. The curve is connected, and smoothness makes
+it irreducible. Its degree is the product of the equation degrees.
+An irreducible curve of this degree cannot contain a line, since
+$(r-2)!>1$.
+\end{proof}
+
+In that stronger case the projectivization of $\operatorname{im} M$
+for any nonzero nonmaximal tuple is a linear subspace of this curve
+after base change, giving another proof of the same rank bound.
+
+\section{The unique maximal line}
+Write $q(x)=p_2(x)$ and $c(x)=p_3(x)$ on $W$. Their spaces of
+$S_r$-invariants in these degrees are respectively $\C q,\C c$,
+by the elementary symmetric generators. If $M$ is maximal,
+$q(M)=a q(L)$ and $c(M)=b c(L)$ with $a,b\in\C^\times$.
+Rescale $M$ by $1/\sqrt a$ and rename the cubic constant $b$.
+The radicals of the equal quadratic forms are $\ker M=\ker L$.
+Thus $M=AL$ for a linear isometry of $W$ over the geometric generic
+field. Surjectivity gives $c\circ A=b c$. Contracting $c$ with
+itself using $q^{-1}$ gives a nonzero constant: $q$ is positive
+definite on the real trace-zero space and $c$ has nonzero real
+coefficients. Invariance of the contraction forces $b^2=1$.
+Changing the overall sign of $M$ if needed gives $c\circ A=c$.
+
+Polarizing $c$ and using the bilinear form
+$\langle x,y\rangle=\sum x_i y_i$ shows that $A$ preserves
+\[
+   (x,y)\longmapsto (x_i y_i)_i-
+                    \langle x,y\rangle{\bf1}/r .
+\]
+Extend $A$ by the identity on the line spanned by $\mathbf1$.
+The extension preserves coordinatewise multiplication on the full
+split algebra of dimension $r$: its scalar product term is
+$\langle x,y\rangle{\bf1}/r$, also preserved. An algebra
+automorphism permutes the primitive coordinate idempotents.
+Thus $M$ and $L$ differ only by a constant complex scalar and
+a permutation. Equality of the global spectral coefficients follows
+from equality at the geometric generic point. All maximal tuples
+are precisely the nonzero weighted multiples of $\lambda$.
+
+\section{The maximal building values}
+Let $G$ be the geometric permutation group of a maximal tuple.
+There are no global one-forms on $X$: the square of a nonzero form
+would have rank one, whereas every nonzero global quadratic has
+rank $d$. By invariant descent and injectivity as above, $W^G=0$,
+so $G$ is transitive. Its invariant quadratics on $\C^r$ have
+dimension one plus the number of orbits on unordered pairs of
+distinct letters. The decomposition $\C^r=\C{\bf1}\oplus W$ and
+$W^G=0$ show that the number of unordered-pair orbits equals
+$\dim(\Sym^2W^*)^G=1$, by the global quadratic hypothesis. In
+particular $G$ is primitive, as an intermediate block partition
+would distinguish pairs within and between blocks.
+
+Consider a classical maximal building value and realize its
+semisimple representation over a finite extension. Transitivity
+of its distinct sheets implies absolute irreducibility, since a
+proper summand would supply a proper invariant sheet subset.
+Let $H$ be its reductive algebraic monodromy group over the
+algebraic closure of its coefficient field. Pass to the finite
+étale cover with connected monodromy $H^\circ$ and split the
+group over a further finite coefficient extension. The apartment
+weight formula in
+\href{smooth_spectral_monodromy.tex}{the monodromy note, formula (2)}
+bounds the cotangent rank by the absolute rank of $H^\circ$: the
+sheet forms in an apartment are linear functions of the
+maximal-torus apartment differential. This bound only uses the
+regular locus. Hence $H^\circ$ contains a maximal torus of
+$\SL_r$. In a diagonalizing basis its Lie algebra is the trace-zero
+torus together with a collection of root spaces spanned by matrix
+units $E_{ij}$. Roots of a reductive group occur in opposite pairs,
+and brackets give transitivity of the index relation $i\sim j$.
+These are the blocks of a block Levi subgroup.
+
+The full monodromy group permutes its block subspaces. On the
+finite normal étale cover the corresponding partial spectra define
+distinct packets of sheets, permuted by deck transformations.
+Indeed each block characteristic polynomial is defined on that
+cover, and all the factors are pairwise coprime at the geometric
+generic point. The resulting partition of the original sheet set
+is therefore invariant under $G$. Primitivity leaves only singleton
+blocks or one block.
+
+For singleton blocks the representation is monomial. Induce its
+character from the stabilizer of one coordinate line. Under a
+complex coefficient embedding $\sigma$, replace that character by
+the composite with
+$a\mapsto \sigma(a)|\sigma(a)|^{-1}|a|_K^{c_0}$, where $c_0$
+matches the log-modulus conventions. Its harmonic line has the same
+spectral form. Inducing gives the original sheets on a common normal
+étale cover. The determinant formula commutes with the replacement,
+including its permutation sign. The resulting complex system has
+determinant one.
+
+For one block the algebraic monodromy is $\SL_r$. The
+\href{spectral_rank_geometric_restriction_and_companions.tex}{spectral-rank
+existence theorem} then gives a complex $\SL_r$ system of spectral
+rank at least two. By Lemma~\ref{plane} it is maximal. Complex
+Higgs scaling realizes the entire unique maximal weighted line,
+in particular the original building value.
+
+We have shown that all classical maximal building values are complex
+values, and the rank-one comparison gives the same assertion for
+every other classical value. Classical points are dense in the
+Berkovich character variety, its Hitchin map is continuous, and the
+complex image is closed by properness of the Dolbeault Hitchin map.
+Thus the full building image lies in the complex image. The latter
+is a closed algebraic weighted cone. Applying the
+\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}{compactly
+supported degree theorem} with that cone as target gives the reverse
+inclusion, proving Theorem~\ref{main}.
+\end{document}

@@ -1,0 +1,664 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\R}{\mathbf R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Bld}{\mathscr B}
+\newcommand{\Rea}{\operatorname{Re}}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{Milnor lattice models for arbitrary smooth local spectra}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+Every smooth finite embedded holomorphic Lagrangian surface germ
+has a local pluriharmonic realization in the enlarged
+$\mathrm{GL}_r(\Q_2)$ building.  The construction uses an
+integral cohomology subsheaf from a fixed Milnor tube, including
+at corank-two points.  It supplies the integral input for the
+full-circle polynomial lifting tower of \cite{Periodic}.
+The proof in this note is existential.  The separate
+Sato-triangle argument in \cite{Comparison} now identifies an
+arbitrary given harmonic lattice sheaf locally with these
+Milnor models, after matching the primitive phases and making
+a constant change of basis.
+No representation or compatible sheaf is constructed on a
+compact projective surface, and ramification parity there
+remains unresolved.
+
+\section{Statement and mixed generating families}
+
+Let $\pi:S\hookrightarrow T^*U\to U$ be a germ of a smooth
+embedded holomorphic Lagrangian surface, finite of degree $r$
+over a neighborhood $U$ of a point in a complex surface.
+We may shrink representatives throughout.  Every component
+under consideration dominates $U$; multiplicities in a fiber
+are included in its local covering degree.
+
+\begin{theorem}\label{thm:main}
+After shrinking $U$, there are a constant lattice
+$L\simeq\Z_2^r$ and an integral constructible subsheaf
+$\cW\subset L$ on a short time window such that:
+\begin{enumerate}
+\item $\cW$ and $L/\cW$ have finite free $\Z_2$-stalks;
+      on the two endpoint collars $\cW$ equals respectively
+      $L$ and $0$;
+\item its nonzero microsupport is the smooth positive
+      critical-value lift of $S$, with local normalized
+      microstalk $\Z_2$;
+\item the ordinary sheaf $\cP=\cW+2L$, extended with
+      $(b,t,v)\sim(b,t+1,2v)$, has free rank-$r$ stalks,
+      constant rationalization on the time cover, and clean
+      normalized microstalk $\F_2$;
+\item its strict lattices define a locally Lipschitz
+      pluriharmonic map
+      $U\to\Bld(\mathrm{GL}_r(\Q_2))$ with spectral germ
+      exactly $S$.
+\end{enumerate}
+For the corresponding ramified refinement over
+$O=\Z_2[1+\sqrt3]$, the compatible polynomial towers of
+\cite{Periodic} exist on all of $U\times S^1$.
+Their first self-extension is canonical, and their higher
+rational periods are allowed to deform as specified there.
+\end{theorem}
+
+First consider one point of $S$ over the base point, of local
+degree $e$, and put $m=\operatorname{corank}(d\pi)$ there.
+The case $m=0$ is a graph of a closed holomorphic one-form;
+a local primitive gives the rank-one model directly.
+For $m=1,2$ we give elementary generating families using
+exactly $m$ complex phase variables.
+
+In the corank-two case the cotangent coordinates $(u,v)$
+are coordinates on $S$.  Write the base coordinates as
+$(x(u,v),y(u,v))$.
+Lagrangianity says that $x\,du+y\,dv$ is closed, so it
+equals $-dG$ locally.  Then
+\begin{equation}\label{eq:m2}
+ F(x,y;u,v)=G(u,v)+xu+yv
+\end{equation}
+has critical equations $x=-G_u$, $y=-G_v$ and critical
+covector $u\,dx+v\,dy$, exactly the given surface.
+
+In the corank-one case choose a base coordinate $x$ and
+one cotangent coordinate $w$ so that $(x,w)$ are coordinates
+on $S$.  If the other base coordinate is $y$ and the other
+cotangent coefficient is $\xi$, the closed form
+$\xi\,dx-y\,dw$ has a primitive $G(x,w)$.
+Thus
+\begin{equation}\label{eq:m1}
+ F(x,y;w)=G(x,w)+yw
+\end{equation}
+has critical equations $G_w+y=0$ and critical covector
+$G_x\,dx+w\,dy$.
+
+In either case the central phase function
+$f_0(w)=F(0;w)$, after subtracting its constant, has an
+isolated critical point.  Indeed its Jacobian algebra is
+the scheme-theoretic fiber algebra of the finite map
+$S\to U$ at this point.  In particular
+\begin{equation}\label{eq:mu}
+ \mu(f_0)=\dim_\C\C\{w_1,\ldots,w_m\}/(\partial_w f_0)=e.
+\end{equation}
+The critical locus of $F$ is smooth and is the chosen
+spectral germ.  For generic $b\in U$ its $e$ critical
+points are holomorphic Morse points, because this is
+exactly the etale locus of the finite projection.
+On that locus two distinct critical primitives have
+differential equal to the difference of the two
+spectral covectors, which is nonzero by embeddedness.
+Equality of their real parts is therefore contained
+in a proper real-analytic hypersurface.  Parameters with all critical
+points Morse and all real critical heights distinct
+are dense in $U$.
+On the critical locus the function $F$ has differential
+equal to the tautological one-form.  Its real part
+therefore supplies the required phase.
+
+\section{A fixed tube and its sublevels}
+
+We recall the precise local singularity facts used below.
+For an isolated critical point of a holomorphic function
+in $m$ variables, a sufficiently small Milnor tube is
+contractible; its regular fiber has reduced integral
+homology $\Z^\mu$ in degree $m-1$ only.
+A small morsification has $\mu$ Morse points, each
+contributing one relative cell of real dimension $m$.
+Vanishing blocks are additive for disjoint isolated
+critical points, including under deformation.
+These are the Milnor bouquet and morsification statements
+reviewed, with the relative-cell argument, in
+\cite[Sections 1.3--1.6, pp.~2--4]{ST}; see also \cite{Milnor}.
+
+Choose Milnor radii $0<\epsilon\ll\delta$ for $f_0$ and
+the \emph{fixed} compact phase domain
+\begin{equation}\label{eq:tube}
+ D=\overline B_\delta\cap\{|f_0|\le\epsilon\}.
+\end{equation}
+This is a manifold with corners on its boundary; the
+function $f_0$ is a submersion on the spherical boundary
+over the small value disk.  Take $0<a<\epsilon/8$ and
+shrink $U$ so that all critical points are interior to
+$D$, all their real critical values lie in $(-a/4,a/4)$,
+and the boundary assertions in the next lemma hold.
+Also require $a<1/4$ for later periodization.
+Set
+\[
+ \Omega_b(t)=\{w\in D:\Rea F(b;w)\le t\},
+ \qquad -a\le t\le a.
+\]
+
+\begin{lemma}\label{lem:tube}
+For every sufficiently small $b$ and every $|t|\le a$,
+the level $\Rea F_b=t$ is transverse to every boundary
+stratum of $D$.  There are no boundary critical events
+in this time interval.  The bottom sublevel
+$\Omega_b(-a)$ has the homotopy type of the Milnor fiber
+of $f_0$, and $\Omega_b(a)$ is contractible.
+\end{lemma}
+\begin{proof}
+On the spherical boundary, the restriction of $f_0$ is
+a submersion over the relevant disk, by Milnor
+transversality.  On $|f_0|=\epsilon$, the real part has
+critical values only $\pm\epsilon$.  At the corner
+with the spherical boundary the argument coordinate of
+$f_0$ is still a submersion; its real part is therefore
+transverse to $t$ when $|t|\le a$.
+Compactness on these boundary strata makes all these
+conditions persist under a sufficiently small $C^1$
+perturbation from $F_0$ to $F_b$.
+For $m=1$ the chosen tube misses the outer sphere,
+so the spherical-face and corner assertions are vacuous.
+
+For $b=0$, the negative sublevel is the inverse image of
+the disk cap $\{|z|\le\epsilon,\Rea z\le-a\}$.
+This cap is contractible and avoids zero, so the Milnor
+fibration identifies its inverse image up to homotopy
+with a regular fiber.
+The positive cap $\Rea z\le a$ contains a neighborhood
+of zero.  The full value disk retracts onto this cap,
+moving points only in $\Rea z>a$, away from the critical
+value.  Lifting that deformation in the Milnor fibration
+shows that $D$ retracts onto $\Omega_0(a)$.
+Contractibility of the Milnor tube gives the assertion.
+Finally, the two endpoint levels have no interior or
+boundary critical points throughout the small parameter
+family.  Proper submersion isotopy, respecting boundary
+strata, preserves their sublevel topology for all $b$.
+\end{proof}
+
+We fix one lower comparison space rather than unrelated
+trivializations at different parameters:
+\[
+ K_-:=\Omega_0(-2a).
+\]
+After shrinking $U$ so that
+$\sup_D|\Rea F_b-\Rea F_0|<a/4$, this space lies inside
+every $\Omega_b(t)$ for $t\in(-a,a)$.
+Its inclusion into $\Omega_b(-a)$ induces an isomorphism
+on reduced integral homology and cohomology.
+For example, sandwich $\Omega_b(-a)$ between the central
+negative sublevels at $-a\pm a/4$.  All these negative
+sublevels have the Milnor-fiber homology, and the
+composite maps between the central ones are isomorphisms.
+The middle groups are free of the same ranks by
+Lemma~\ref{lem:tube}, so the intermediate maps are
+isomorphisms as well.
+
+\section{The integral primitive-submodule assertion}
+
+Use reduced homology in degree zero when $m=1$.
+
+\begin{lemma}\label{lem:primitive}
+For every $(b,t)$ the only possible nonzero reduced
+integral homology of $\Omega_b(t)$ is in degree $m-1$,
+and that group is free.  The map
+\begin{equation}\label{eq:quotient}
+ \widetilde H_{m-1}(K_-,\Z)\longrightarrow
+       \widetilde H_{m-1}(\Omega_b(t),\Z)
+\end{equation}
+is surjective with primitive kernel.
+Dually, reduced cohomology restriction has saturated
+image in the free lattice
+$\widetilde H^{m-1}(K_-,\Z)$.
+\end{lemma}
+\begin{proof}
+First suppose that $F_b$ has only Morse points with
+distinct real critical heights and that $t$ is a
+regular level.  The real part of a holomorphic Morse
+function in $m$ variables has index $m$.
+Lemma~\ref{lem:tube} excludes boundary handles.
+Thus $\Omega_b(a)$ is obtained from $\Omega_b(-a)$ by
+attaching exactly $e$ cells of dimension $m$.
+Its contractibility and the long exact sequence of
+the pair show that the total cellular boundary map is
+an integral isomorphism
+\begin{equation}\label{eq:unimodular}
+ \Z^e\xrightarrow{\;\sim\;}
+       \widetilde H_{m-1}(\Omega_b(-a),\Z).
+\end{equation}
+In a handle-compatible cellular model, passing to
+$\Omega_b(t)$ uses only the corresponding initial
+collection of these cells.  Their boundary vectors
+are a subset of the integral basis in
+\eqref{eq:unimodular}.  The partial boundary is
+injective with primitive image, and its cokernel is
+free.  The pair sequence proves all the assertions,
+using the comparison with $K_-$ above.
+
+Here is the justification at a degenerate or tied
+critical level.  A closed sublevel at a critical
+value includes the entire local vanishing block.
+More precisely, it is homotopy equivalent, relative
+to an earlier regular sublevel, to a sufficiently
+nearby sublevel just \emph{above} that critical
+value.  This is the closed-level deformation lemma
+for an isolated analytic critical point: a descending
+gradient field, with the usual analytic gradient
+inequality at the critical point, retracts the upper
+sublevel onto the closed critical sublevel.  The finite-length
+estimate and continuity of the limiting retraction are the
+analytic-gradient facts in \cite[Theorem 2(b) and
+Proposition 3]{Kurdyka}.  Boundary
+transversality permits the field to respect the
+boundary strata: it is chosen tangent and strictly descending
+on the regular boundary collars, and agrees with the analytic
+negative gradient near the interior critical points.  Equivalently this is the local
+Milnor collapse of the full vanishing block.
+
+Choose such a regular right-limit level $t+\varepsilon$
+below the next critical height.  Choose a nearby
+parameter $b'$ in the actual family with all critical
+points Morse and all real critical heights distinct.
+Such parameters are dense, as checked above.
+The levels $-a,t+\varepsilon,a$ remain regular
+throughout the small perturbation from $b$ to $b'$,
+including on boundary strata.
+Proper isotopy identifies the corresponding nested
+sublevel pairs, and it may be chosen fixed on the
+deeper comparison space $K_-$.
+The desired sublevel for $b'$ contains an initial
+collection of its $e$ Morse cells.  No versal
+deformation or extra phase parameters are required.
+Its total boundary is again \eqref{eq:unimodular},
+so the same primitive-subset argument applies.
+This uses the local vanishing-block and deformation
+facts in \cite[Sections 1.5--1.6]{ST}, not an assertion
+that independently chosen vanishing cycles are a basis.
+
+Finally the integral groups just obtained are free.
+Universal coefficients therefore identifies the
+cohomology restriction with the dual of the free
+quotient in \eqref{eq:quotient}, proving saturation.
+\end{proof}
+
+The closed inequality in $\Omega_b(t)$ is essential.
+At an ordinary Morse critical height the corresponding
+cohomology generator has already disappeared.  Replacing
+the closed sublevel by the open one would change the
+stalk at that height and give the wrong strict-lattice
+boundary convention.
+
+\section{An actual cohomology subsheaf and its full microsupport}
+
+Put $A=\Z_2$, $I=(-a,a)$, and let $p$ be the projection
+from $U\times I\times D$ to $U\times I$.  Define
+\[
+ Q=\{(b,t,w):w\in D,\ \Rea F_b(w)\le t\},
+ \qquad G=Rp_*A_Q,
+\]
+where $A_Q$ is the constant sheaf on the closed subset,
+extended by zero.  The map is proper on its support.
+By proper base change its stalks are the cohomology
+complexes of the sublevels above.
+
+Constants define a map $A\to G$.
+For $m=1$, let $\cW=H^0(G)/A$; for $m=2$, let
+$\cW=H^1(G)$.  Lemma~\ref{lem:primitive} gives, uniformly,
+\begin{equation}\label{eq:G}
+ \operatorname{Cone}(A\longrightarrow G)\simeq
+          \cW[-(m-1)].
+\end{equation}
+For $m=2$ this also uses connectedness of the bottom
+Milnor fiber and the fact that index-two attachments
+do not change connectedness.
+Restriction to the fixed included space $K_-$ gives
+a sheaf injection
+\begin{equation}\label{eq:W}
+ \cW\hookrightarrow
+ L:=\widetilde H^{m-1}(K_-,A)_{U\times I}\simeq A^e.
+\end{equation}
+It is an actual restriction morphism, not a collection
+of unrelated stalk embeddings.  Both $\cW$ and
+$L/\cW$ have free stalks by
+Lemma~\ref{lem:primitive}.  The endpoint values are
+$L$ and $0$ on uniform collars.  Increasing time
+decreases the submodule $W_b(t)\subset L$.
+All the objects are real-constructible, by the
+proper subanalytic construction.
+
+At the interior boundary of $Q$, the microsupport
+estimate for proper pushforward permits only
+projected nonzero covectors of the form
+\[
+ (-\tau\,d_b\Rea F,\tau),\qquad\tau>0,
+ \qquad d_wF=0.
+\]
+At a boundary stratum of $D$, vanishing of the phase
+covector modulo its boundary conormals would force
+a critical point of $\Rea F_b$ on that stratum at
+height $t$.  Lemma~\ref{lem:tube} excludes this,
+including at corners.  Pure boundary conormals
+project only to the zero covector.
+Thus \eqref{eq:G} and the microsupport estimate
+give no nonzero microsupport for $\cW$ outside
+\begin{equation}\label{eq:Lambda}
+ \Lambda=\{(b,\Rea F(b,w);-\tau\Rea d_bF(b,w),\tau):
+                  d_wF=0,\ \tau>0\}.
+\end{equation}
+This is a smooth embedded conic Lagrangian: its
+critical locus is the given smooth embedded spectral
+surface, and $dF$ there is the tautological form.
+
+At a simple critical point the disappearing
+cohomology generator is the extension by zero of
+$A$ from the open region below its critical height.
+Its normalized microstalk is $A$.
+These regular points are dense in \eqref{eq:Lambda}.
+Closedness of microsupport gives equality, and
+smooth-Lagrangian microlocal propagation gives
+the same normalized stalk everywhere on $\Lambda$,
+including at the central corank-two point.
+These are integral calculations; see \cite{KS}
+for the proper-pushforward estimate and propagation.
+
+\section{Strict lattices and harmonic realization}
+
+Define on the window
+\[
+ \cP=\cW+2L\subset L.
+\]
+Saturation gives the exact sequence of ordinary sheaves
+\[
+ 0\longrightarrow2L\longrightarrow\cP
+       \longrightarrow\cW/2\cW\longrightarrow0.
+\]
+All stalks are free of rank $e$ over $A$.
+They are $L$ on the lower collar and $2L$ on the upper
+collar, so constant extensions and the scalar-two
+deck action periodize them without introducing a
+new front.  The preceding integral microsupport
+calculation gives clean nonzero microsupport
+$\Lambda$ and normalized microstalk $\F_2$.
+
+For clarity, continuity and a local Lipschitz bound
+can also be read directly from this construction.
+On the fixed compact domain $D$,
+\[
+ \sup_D|\Rea F_b-\Rea F_{b'}|\le C|b-b'|.
+\]
+If the left side is at most $\delta$, sublevel
+inclusions give
+\[
+ \Omega_b(t-\delta)\subseteq\Omega_{b'}(t)
+       \subseteq\Omega_b(t+\delta).
+\]
+Their cohomology restrictions commute with the
+restrictions to the same fixed $K_-$.
+Consequently
+\[
+ W_b(t+\delta)\subseteq W_{b'}(t)
+       \subseteq W_b(t-\delta).
+\]
+The same inclusions hold for the lattices, extend
+across their constant collars, and persist under
+periodization.  Thus the associated split additive
+norms have $d_\infty$-distance at most $\delta$.
+The Euclidean building distance is at most
+$\sqrt e\,\delta$.
+
+We now apply the local argument of \cite{Converse}
+to this actual ordinary free-stalk sheaf.
+Its flag-Morse proof gives opposite flags at real
+phase collisions; its local-apartment and
+capacity-removability arguments give a harmonic
+building map with the prescribed spectral forms.
+Although that note states a global projective
+theorem, these steps take place on coordinate balls
+and use only the finite smooth spectral cover and
+the displayed integral sheaf hypotheses.  They
+apply on the present $U$; no compactness or
+representation-existence assertion is being used.
+
+The map is pluriharmonic as well.
+On the etale spectral locus the distinct first-order
+weights and the local harmonic splitting imply
+that the whole nearby image lies in one apartment
+\cite[local splitting and phase sections]{Forward}.
+Its weights are real parts of the holomorphic
+critical primitives.
+On a holomorphic disk not contained in the complex
+branch divisor, the isolated omitted points are
+removable by the Lipschitz CAT(0) harmonic
+removability argument.
+A disk contained in that divisor is approximated
+on compact subdisks by small translated holomorphic
+disks not contained in it.  Their harmonic maps
+converge uniformly with a uniform Lipschitz bound,
+so the limit is harmonic too; this is the same
+local argument used in \cite{Local}.
+
+For several spectral points over the base point,
+perform the construction separately on their finite
+germs, including the graph case.  Adjust constants
+of their primitives to put all fronts in one short
+window, and take the direct sum of their $L$ and
+$\cW$.  The spectral covectors remain distinct
+between the different source germs after shrinking.
+Thus the sum has the stated clean microsupport and
+ordinary rank $r=\sum e$, and the same local
+converse applies.  This proves
+Theorem~\ref{thm:main}.
+
+If the original spectral trace is zero, the sum of
+the critical primitives is constant on $U$.
+A constant determinant normalization then puts the
+map in the $\mathrm{SL}_r$ building without changing
+the spectral surface.
+
+Finally \eqref{eq:W} and its endpoint collars are
+exactly the hypotheses for the full-circle tower
+of \cite{Periodic}.  Its two refined phase factors
+are $\varpi-\eta$ and $(2/\varpi^2)(\varpi+\eta)$;
+its rational period is
+$2-(2/\varpi^2)\eta^2$.
+The canonical first extension therefore has an
+ordinary ambient third layer on this local base,
+with the allowed higher-order rational deformation.
+
+\section{A nonproduct degree-seven example}
+
+Take
+\begin{equation}\label{eq:seven}
+ G(u,v)=\frac{u^3}{3}+uv^3,
+ \qquad F=G+xu+yv.
+\end{equation}
+Its spectral surface has the explicit parametrization
+\begin{equation}\label{eq:S7}
+ (u,v)\longmapsto
+       (x,y;\xi_x,\xi_y)
+       =(-u^2-v^3,-3uv^2;u,v).
+\end{equation}
+The cotangent coordinates recover $(u,v)$, so it is
+a smooth embedded Lagrangian germ.
+Its local degree is seven: the fiber algebra at
+zero is
+\[
+ \C\{u,v\}/(u^2+v^3,uv^2),
+\]
+with basis $1,v,v^2,v^3,v^4,u,uv$.
+Indeed the relations imply $v^5=0$, and the leading
+monomials $u^2,uv^2,v^5$ give exactly this basis.
+
+The Jacobian determinant is
+\[
+ 3v(4u^2-3v^3).
+\]
+Thus source ramification is reduced but singular,
+with the line $v=0$ and the cusp $4u^2=3v^3$.
+The line maps with degree two to $y=0$, so a
+generic point of that branch has two distinct
+ordinary folds above it.
+On the cusp put $v=t^2$, $u=(\sqrt3/2)t^3$.
+Its branch image is
+\[
+ x=-\frac74t^6,\qquad
+ y=-\frac{3\sqrt3}{2}t^7,
+\]
+an irreducible cusp of type $(6,7)$, generically
+with one ordinary fold above it.
+
+The finite covering has full $S_7$ spectral
+monodromy on the branch complement.
+It is transitive because its source germ is
+irreducible and the complement of its analytic
+branch preimage is connected.
+Prime degree makes the action primitive, and
+the single-fold branch supplies a transposition.
+The normal closure of that transposition is
+generated by edge transpositions of a graph on
+the seven sheets.  Its connected components
+are blocks for the full monodromy; primitivity
+makes the graph connected, so these
+transpositions generate $S_7$.
+
+The covectors genuinely span two directions.
+For generic $y\ne0$, their coordinates satisfy
+$uv^2=-y/3$ and have seven distinct $v$-values.
+An affine line $u=av+b$ meets this curve in at
+most three such points, and a vertical line
+cannot contain them either.
+Also the prime degree excludes a nontrivial
+full tensor-product decomposition.
+In fact this example is trace-free.  For $y\ne0$
+eliminating $u$ gives
+\[
+ v^7+xv^4+y^2/9=0.
+\]
+Its root sum is zero.  The reciprocal roots satisfy
+$w^7+(9x/y^2)w^3+9/y^2=0$, whose first two Newton
+power sums vanish.  Since $u=-y/(3v^2)$, its root
+sum vanishes too.  These trace identities extend
+holomorphically across $y=0$.
+Theorem~\ref{thm:main} therefore supplies an actual
+local $\mathrm{SL}_7(\Q_2)$-building realization and
+its integral polynomial tower, without translating
+the displayed spectrum.
+Here $S_7$ is the monodromy of the finite
+spectral cover on the punctured base, not the
+image of a compact-surface representation.
+
+\section{What remains global}
+
+\begin{corollary}\label{cor:every-basepoint}
+Every full smooth finite holomorphic Lagrangian
+spectral surface is locally realizable over $\Q_2$
+near every base point, including all points of
+the finite fiber simultaneously.
+Thus no exclusion based solely on the existence
+of a local harmonic-building realization can
+explain the global obstruction: such local
+realizations exist everywhere even for the
+odd-ramification geometric example below.
+\end{corollary}
+\begin{proof}
+Use the direct-sum construction for the finitely
+many points in the fiber in
+Theorem~\ref{thm:main}.
+\end{proof}
+
+For example, the smooth geometric spectrum with
+ample primitive odd ramification in \cite{Odd}
+is locally realizable everywhere by this corollary.
+Nevertheless the product-quotient theorem
+\cite{Product} excludes a global semisimple
+$2$-adic representation with that spectral point.
+There is no contradiction: no compatibility of
+the local models is asserted.
+
+The construction proves existence of a suitable
+local harmonic lattice model for every smooth
+finite Lagrangian surface germ, including
+singular source ramification and corank two.
+The separate local comparison theorem of
+\cite{Comparison} upgrades this to a local
+identification of the actual lattice sheaf of
+any given harmonic map, after matching its
+primitive phases and making a constant change
+of basis.  This does not choose compatible
+integral identifications on different base charts.
+Gluing the integral cohomology models and their
+higher lifts around a compact surface is a
+separate problem.  No conclusion about the
+global sign class or numerical half-ramification
+follows from this local existence theorem.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ST} D.~Siersma and M.~Tib\u ar,
+\emph{Vanishing cycles of polynomials},
+notes for six lectures at the Kiev singularities school,
+Sections 1.3--1.6,
+\url{https://webspace.science.uu.nl/~siers101/Kiev_lecturesFINAL.pdf}.
+\bibitem{Milnor} J.~Milnor,
+\emph{Singular points of complex hypersurfaces},
+Annals of Mathematics Studies \textbf{61},
+Princeton University Press, 1968.
+\bibitem{Kurdyka} K.~Kurdyka,
+\emph{On gradients of functions definable in o-minimal structures},
+Ann. Inst. Fourier \textbf{48} (1998), 769--783,
+Section 3, Theorem 2(b) and Proposition 3.
+\url{https://aif.centre-mersenne.org/item/10.5802/aif.1638.pdf}.
+\bibitem{KS} M.~Kashiwara and P.~Schapira,
+\emph{Sheaves on manifolds}, Grundlehren
+\textbf{292}, Springer, 1990.
+\bibitem{Converse} Companion note,
+\emph{From clean positive lattice sheaves to harmonic building maps},
+\path{clean_lattice_sheaf_harmonic_converse.tex}.
+\bibitem{Forward} Companion note,
+\emph{Clean microsupport of a harmonic norm-lattice sheaf},
+\path{harmonic_lattice_microsupport.tex}.
+\bibitem{Local} Companion note,
+\emph{A local ordinary cusp in the $\mathrm{SL}_3(\Q_2)$ building},
+\path{local_cusp_building_model.tex}.
+\bibitem{Periodic} Companion note,
+\emph{Periodic polynomial lattice lifts with deformed rational monodromy},
+\path{periodic_polynomial_lattice_lifts.tex}.
+\bibitem{Comparison} Companion note,
+\emph{Local comparison of an actual harmonic lattice sheaf
+with an integral Milnor model},
+\path{actual_harmonic_milnor_local_comparison.tex}.
+\bibitem{Odd} Companion note,
+\emph{Ample primitive ramification of a smooth geometric spectrum},
+\path{ample_odd_spectral_ramification.tex}.
+\bibitem{Product} Companion note,
+\emph{Smooth spectral surfaces on quotients of products of curves},
+\path{smooth_spectral_product_quotients.tex}.
+\end{thebibliography}
+\end{document}

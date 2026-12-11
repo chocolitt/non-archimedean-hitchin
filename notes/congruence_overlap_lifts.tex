@@ -1,0 +1,893 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\F}{\mathbf F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\id}{\operatorname{id}}
+
+\title{Congruence corrections to local polynomial lattice lifts}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We compute corrections to automorphisms of one \emph{fixed}
+integral Milnor lattice model.  Every automorphism congruent
+to the identity modulo two has a lift through the whole
+polynomial tower.  These lifts need not compose as ambient
+maps, but their composition defect is microlocally zero.
+At the third layer one can normalize the lifts to agree
+with every scalar automorphism.  The resulting microlocal
+character depends on a choice of linear functional; no
+conjugation-invariant such character exists in even active
+rank.  In odd active rank a determinant normalization
+extends through every layer of the tower.
+The appendix extends it to ordered phase blocks of odd
+total rank, computes a regular-flag coboundary, and
+records the exact nested-block compatibility.
+An actual rank-two harmonic fold gives a sharper
+failure of a restriction-compatible normalization agreeing
+with all natural integral-model maps.
+
+None of these statements computes the obstruction for
+the transition maps of a particular global representation.
+In particular, they neither prove nor disprove numerical
+ramification parity.
+
+\section{The fixed model and its congruence automorphisms}
+
+Use the notation
+\[
+ A=\Z_2,\quad O=A[\varpi],\quad
+ \varpi=1+\sqrt3,\quad \varpi^2=2\varpi+2,\quad
+ K=\Q_2(\sqrt3),\quad c=2/\varpi^2\in O^\times.
+\]
+Let $L=A^d$ and let $\cW\subset L$ be an integral
+Milnor sheaf on one short phase window, or any sheaf
+satisfying the hypotheses of \cite{Periodic}: the stalks
+of $\cW$ and $L/\cW$ are free, the lower and upper
+collars are $L$ and zero, and its normalized microstalks
+along a smooth Lagrangian are $A$.
+Write $\cW^+$ for its half-period translate.
+
+For $B_n=O[\eta]/(\eta^n)$ set
+\begin{equation}\label{eq:fgh}
+ f=\varpi-\eta,\qquad
+ g=c(\varpi+\eta),\qquad
+ h=fg=2-c\eta^2.
+\end{equation}
+The two windows of the periodic polynomial lift are
+\begin{equation}\label{eq:E}
+ \cE_n=\cW_{B_n}+fL_{B_n},\qquad
+ \cE_n=f\cW^+_{B_n}+hL_{B_n}.
+\end{equation}
+Its intervening constant plateaus are $L_{B_n}$,
+$fL_{B_n}$ and $hL_{B_n}$, and its rational deck
+operator is multiplication by $h$.
+All displayed submodules lie in the constant rational
+module $L\otimes_A K[\eta]/(\eta^n)$ on the time cover.
+The normalized microstalk is $O/(\varpi^n)$ on either
+refined component, with $\eta$ acting as $\varpi$ on
+the first and $-\varpi$ on the second.
+
+The original unrefined sheaf is $\cW+2L$.
+Every element
+\[
+ \Gamma_d=1+2M_d(A)
+\]
+preserves this sheaf, since it acts trivially on $L/2L$.
+It also preserves the refined sheaf $\cP=\cE_1$.
+The element need not preserve $\cW$ itself.
+
+\begin{proposition}\label{prop:lift}
+For $\gamma=I+2B\in\Gamma_d$, the constant rational
+matrix
+\begin{equation}\label{eq:s}
+ s_n(\gamma)=I+hB
+\end{equation}
+is an automorphism of the ordinary periodic $B_n$-sheaf
+$\cE_n$.  These automorphisms are compatible as $n$
+varies.  Their reduction at $n=1$ is the given
+automorphism of $\cP$, and their reduction at $n=2$
+is the canonical ramified-descent action on the
+first self-extension.
+
+On both refined components,
+\begin{equation}\label{eq:mu-id}
+ \mu s_n(\gamma)=\id.
+\end{equation}
+For $\gamma_i=I+2B_i$, the ambient composition defect is
+\begin{equation}\label{eq:defect}
+ s_n(\gamma_1)s_n(\gamma_2)-s_n(\gamma_1\gamma_2)
+       =h(h-2)B_1B_2.
+\end{equation}
+It is microlocally zero on both components.
+\end{proposition}
+
+\begin{proof}
+On the first window, $\cE_n\subset L_{B_n}$ and
+$hL_{B_n}\subset fL_{B_n}\subset\cE_n$.
+Thus $hB$ maps $\cE_n$ to itself, by factorization
+through the constant sheaf $L_{B_n}$.
+On the second window, $\cE_n\subset fL_{B_n}$ and
+$hfL_{B_n}\subset hL_{B_n}\subset\cE_n$.
+Here the analogous factorization is through the constant
+sheaf $fL_{B_n}$.
+The matrix also preserves all constant plateaus and
+commutes with the scalar period $h$.
+This proves that it is an ambient endomorphism on the
+whole time circle.
+
+At each free $B_n$-stalk its reduction modulo $\eta$
+is $\gamma$, an automorphism of $\cP$.
+Since $(\eta)$ is nilpotent, that stalk endomorphism
+is invertible.  The inverses therefore give a sheaf
+automorphism.  Compatibility in $n$ is immediate from
+the same polynomial formula.
+
+We check the canonical second-layer assertion also
+for matrices which do not preserve $\cW$.
+The canonical extension is
+\[
+ O\otimes_A\operatorname{Res}_A\cP,
+\]
+with kernel map
+$j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p)$,
+where $T$ is coefficient conjugation.
+On the rational module, write $p=v+\varpi w$ with
+$v,w\in L\otimes_A\Q_2$.
+The coefficientwise map
+\begin{equation}\label{eq:psi}
+ \Psi\bigl(a\otimes(v+\varpi w)\bigr)
+       =a\bigl(v+(\varpi-\eta)w\bigr)
+\end{equation}
+is an isomorphism to the rational polynomial second
+layer.  It sends $j(p)$ to $\eta p$ and reduces modulo
+$\eta$ to the quotient map.
+On the two windows it sends the induced integral
+lattice respectively to
+$\cW_{B_2}+fL_{B_2}$ and
+$f\cW^+_{B_2}+2L_{B_2}$.
+For example, the first lattice is generated by
+$\cW$, $2L$ and $fL$; the term $2L$ is already in
+$fL$ because $2=fg$ in $B_2$.
+The second is generated by $f\cW^+$ and $2L$.
+The map \eqref{eq:psi} commutes with every original
+$A$-matrix, whether or not it preserves $\cW$.
+Since $h=2$ in $B_2$, its action there is precisely
+$s_2(\gamma)=\gamma$.
+This proves the asserted canonical identification,
+including the kernel and quotient.
+
+The constant factorizations above show that $s_n-I$
+has zero microlocalization away from the zero section,
+giving \eqref{eq:mu-id}.
+Notice that we have \emph{not} applied $\mu$ to $B$
+as an endomorphism of $\cE_n$: such an endomorphism
+need not exist.
+Finally,
+\[
+ \gamma_1\gamma_2
+ =I+2(B_1+B_2+2B_1B_2)
+\]
+gives \eqref{eq:defect} directly.
+The right side has the same constant factorizations
+as $hB$, so its microlocalization is zero.
+\end{proof}
+
+\begin{remark}
+The zero microlocal composition defect does not give
+an ambient group action: the right side of
+\eqref{eq:defect} need not be zero.
+The proposition concerns congruence corrections within
+one common model.  It does not compare two models
+with different integral $\cW$, central lattice chains,
+or phase windows.
+\end{remark}
+
+\section{Scalar normalization at the third layer}
+
+Fix an $A$-linear functional
+\[
+ \lambda:M_d(A)\longrightarrow A,
+ \qquad \lambda(I)=1.
+\]
+For instance, one may take a diagonal entry.
+At $n=3$ define
+\begin{equation}\label{eq:t}
+ t_\lambda(\gamma)=
+ \left(1+c\eta^2\lambda(B\gamma^{-1})\right)
+       s_3(\gamma),\qquad \gamma=I+2B.
+\end{equation}
+
+\begin{proposition}\label{prop:scalar}
+The map \eqref{eq:t} is an automorphism of $\cE_3$
+with the same prescribed second-layer reduction as
+$s_3(\gamma)$.  For every $u\in A^\times$, it satisfies
+\begin{equation}\label{eq:scalar}
+ t_\lambda(uI)=uI
+\end{equation}
+as an \emph{ambient} automorphism.
+Its microlocal action on either refined component is
+the scalar character
+\begin{equation}\label{eq:character}
+ \mu t_\lambda(\gamma)
+    =\chi_\lambda(\gamma)
+    :=(-1)^{\lambda(B)\bmod2}
+       \quad\text{in }(O/(\varpi^3))^\times.
+\end{equation}
+In particular the microlocal composition defect is zero.
+
+A character of the form \eqref{eq:character}, with
+$\lambda(I)=1$, can be invariant under conjugation
+by every element of $\GL_d(A)$ if and only if $d$ is odd.
+For odd $d$, one can take $\lambda=\tr/d$.
+For this choice the character is the mod-four unit
+character of the determinant:
+\begin{equation}\label{eq:det-character}
+ \chi_\lambda(\gamma)
+ =(-1)^{(\det\gamma-1)/2\bmod2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The prefactor in \eqref{eq:t} is a scalar unit and is
+one modulo $\eta^2$, proving the first assertion.
+Write $u=1+2a$.  Then
+$B=aI$ and $\lambda(B(uI)^{-1})=a/u$.
+Using $\eta^3=0$ gives
+\[
+ (1+c\eta^2a/u)(u-c\eta^2a)I=uI,
+\]
+which proves \eqref{eq:scalar}.
+
+On either microstalk $\eta^2=\varpi^2$, so the
+prefactor in \eqref{eq:t} becomes
+$1+2\lambda(B\gamma^{-1})$ modulo $\varpi^3$.
+Since $\gamma^{-1}\equiv I\pmod2$ and
+$v_O(2)=2$, this is exactly
+$(-1)^{\lambda(B)\bmod2}$.
+Proposition~\ref{prop:lift} gives
+$\mu s_3(\gamma)=\id$, establishing
+\eqref{eq:character}.
+The formula for $\gamma_1\gamma_2$ in the preceding
+proof implies
+\[
+ \lambda(B_1+B_2+2B_1B_2)
+       \equiv\lambda(B_1)+\lambda(B_2)\pmod2.
+\]
+Thus $\chi_\lambda$ is indeed a group character.
+
+For the last statement, the map
+\[
+ \Gamma_d\longrightarrow M_d(\F_2),\qquad
+ I+2B\longmapsto B\bmod2
+\]
+is a surjective homomorphism to an additive group,
+and conjugation is the usual matrix conjugation.
+The trace pairing identifies the dual of
+$M_d(\F_2)$ with $M_d(\F_2)$ equivariantly.
+The centralizer of $\GL_d(\F_2)$ in this matrix
+algebra consists of scalar matrices.  Hence every
+conjugation-invariant linear functional is a scalar
+multiple of trace.
+But $\bar\lambda(I)=1$ while $\tr(I)=d\bmod2$,
+excluding even $d$.
+For odd $d$, $d$ is an $A$-unit and $\tr/d$
+has all the required properties.
+Finally $\det(I+2B)\equiv1+2\tr(B)\pmod4$
+proves \eqref{eq:det-character}.
+\end{proof}
+
+\begin{remark}
+The even-rank assertion is about this specified
+first-congruence character, not a classification of
+all possible deformations or all characters of
+$1+2M_d(A)$.
+It also does not settle the problem in odd global
+rank: overlaps near a fold have an active block of
+rank two, and the central block decompositions vary.
+\end{remark}
+
+\begin{proposition}[Odd-rank normalization through the whole tower]
+\label{prop:odd-tower}
+Suppose $d$ is odd.  For $\gamma\in\Gamma_d$ set
+\begin{equation}\label{eq:odd-tower}
+ t_n(\gamma)=
+ \left(\frac{\det\gamma}{\det s_n(\gamma)}\right)^{1/d}
+ s_n(\gamma),
+\end{equation}
+where the root is the unique one congruent to $1$ modulo
+$\eta$.  This defines compatible integral automorphisms
+of $\cE_n$ for all $n$.  They have the canonical
+second-layer reduction, satisfy
+\[
+ \det t_n(\gamma)=\det\gamma,\qquad t_n(uI)=uI,
+\]
+and commute with simultaneous changes of integral basis
+and model.  Their microlocal actions on both components are
+the reductions of the genuine character
+\[
+ \chi_d:\Gamma_d\longrightarrow A^\times,
+ \qquad \chi_d(\gamma)=(\det\gamma)^{1/d}.
+\]
+In particular their microlocal composition defects vanish
+at every length.  At length three this is the normalization
+of Proposition~\ref{prop:scalar} with $\lambda=\tr/d$.
+\end{proposition}
+
+\begin{proof}
+The ratio in \eqref{eq:odd-tower} lies in
+$1+\eta^2B_n$: indeed $s_n(\gamma)=\gamma-c\eta^2B$.
+Since $d$ is a unit in $O$ and $(\eta)$ is nilpotent,
+raising to the $d$th power is an automorphism of
+$1+\eta B_n$.  This follows by successive lifting
+modulo powers of $\eta$, each step dividing only by $d$.
+The indicated root is therefore an integral scalar unit,
+lies in $1+\eta^2B_n$, and is compatible with every
+reduction in $n$.  Multiplying by it preserves the model,
+its second layer, and its scalar time descent.
+The determinant identity and invariance under simultaneous
+conjugation follow directly.
+
+If $u=1+2a$, then $s_n(uI)=(1+ha)I$.
+The root in \eqref{eq:odd-tower} is consequently
+$u/(1+ha)$, since this scalar is one modulo $\eta$.
+This proves the scalar normalization.
+
+On either microstalk $h=0$, so the determinant ratio
+specializes to $\det\gamma$.
+The $d$th-power map on $(O/(\varpi^n))^\times$
+is bijective: this is a finite abelian group of
+two-power order and $d$ is odd.
+Likewise it is an automorphism of $A^\times$.
+The specialized root is thus the reduction of
+$(\det\gamma)^{1/d}$.  Proposition~\ref{prop:lift}
+then gives the asserted microlocal character.
+The inverse of the $d$th-power map on the abelian
+unit group is a homomorphism, proving multiplicativity.
+
+Finally, modulo $\eta^3$,
+\[
+ \frac{\det\gamma}{\det s_3(\gamma)}
+   =1+c\eta^2\tr(B\gamma^{-1}),
+\]
+so its root is $1+(c/d)\eta^2\tr(B\gamma^{-1})$.
+This is exactly \eqref{eq:t} with $\lambda=\tr/d$.
+\end{proof}
+
+\begin{remark}
+Conjugation equivariance is not compatibility with a
+decomposition into smaller active blocks.  For example,
+in rank three the matrix $\operatorname{diag}(-1,1,1)$
+has $\chi_3=-1$, so \eqref{eq:odd-tower} acts by $-1$
+on every microstalk.  Applying the rank-one scalar
+normalizations separately instead gives $(-1,1,1)$.
+These are distinct as soon as $n\ge3$.
+Thus even the all-length odd-rank normalization does
+not resolve overlaps on which phase clusters split.
+\end{remark}
+
+\section{A failure of natural restriction at an actual fold}
+
+\begin{proposition}\label{prop:fold}
+There is no rule assigning lifts of all local
+congruence automorphisms of the actual rank-two fold
+sheaf to automorphisms of its polynomial third layer
+which has both of the following properties:
+\begin{enumerate}
+\item it commutes with restriction to smaller base
+      neighborhoods;
+\item when the original matrix preserves the integral
+      Milnor sheaf on such a neighborhood, its lift
+      is the natural action of that same matrix on
+      the polynomial model.
+\end{enumerate}
+The failure already appears in the microlocal action
+on one connected refined component.
+\end{proposition}
+
+\begin{proof}
+Use the integral Milnor model of
+\[
+ F_y(w)=w^3/3+yw,
+\]
+and take its product with an unused complex base
+coordinate.  Its critical surface is smooth and
+connected, with $y=-w^2$; its projection has an
+ordinary fold.  Its integral vanishing lattice has
+rank two.  The construction in \cite{Milnor,Periodic}
+gives an actual local harmonic $\GL_2(\Q_2)$ lattice
+sheaf with the required smooth full spectrum.
+
+Choose a regular base point with distinct critical
+heights.  After shrinking its neighborhood, the
+integral sublevel filtration is the constant flag
+\[
+ L\supset A e_1\supset0
+\]
+between the two moving fronts, for a suitable basis
+$e_1,e_2$ of $L$.
+Let
+\[
+ \gamma=\operatorname{diag}(-1,1).
+\]
+Since $\gamma\equiv I\pmod2$, it is an automorphism
+of the original and refined norm sheaves on the
+\emph{whole} fold neighborhood, including portions
+where it does not preserve the integral Milnor
+sheaf.  On the chosen regular neighborhood it does
+preserve that integral sheaf.
+Its natural action there has microstalk scalar $+1$
+at the jump corresponding to $L/Ae_1$ and scalar
+$-1$ at the jump corresponding to $Ae_1$.
+
+On a connected refined spectral component, the
+microlocal endomorphism sheaf of $\cE_3$ is the
+constant ring $O/(\varpi^3)$: locally the object
+is a rank-one module over that ring, and changes
+of trivialization commute with its scalar
+endomorphisms.
+Therefore every global automorphism of $\cE_3$
+on the fold neighborhood has one locally constant
+microlocal scalar on that connected component.
+The two generic sheets belong to the same connected
+component through the fold.
+They cannot carry the two different scalars $+1$
+and $-1$, since $2\ne0$ in $O/(\varpi^3)$.
+Properties (1) and (2) would require exactly these
+two scalars, giving the contradiction.
+\end{proof}
+
+The proposition is compatible with
+Proposition~\ref{prop:lift}: $s_3(\gamma)$ is an
+actual global lift on the fold neighborhood, but
+it restricts to a lift with microstalk scalar $+1$
+on both regular sheets.  It fails property (2).
+Likewise each $t_\lambda$ has one common scalar
+on both sheets.  Scalar normalization in one
+active block does not enforce compatibility when
+that block is refined into its regular rank-one
+pieces.
+
+\section{The exact effect on a sign cocycle}
+
+Choose a good cover $\{V_i\}$ of a smooth spectral
+component, and local third-layer microlocal lines
+$Q_i\simeq O/(\varpi^3)$ together with their
+prescribed second-layer identifications.
+On overlaps choose comparisons $\phi_{ij}$ inducing
+those identifications.  Write $T_{ij}$ for the
+microlocal chart-comparison functors, and
+$c_{ijk}:T_{ij}T_{jk}\xrightarrow{\sim}T_{ik}$
+for their fixed compositors.  The comparison
+$\phi_{ij}$ is a map $T_{ij}Q_j\to Q_i$.
+Its descent defect is
+\begin{equation}\label{eq:cech-defect}
+ \bigl(\phi_{ij}\,T_{ij}(\phi_{jk})\bigr)
+       \bigl(\phi_{ik}c_{ijk}\bigr)^{-1}
+      =(-1)^{a_{ijk}}\id_{Q_i},
+ \qquad a_{ijk}\in\F_2.
+\end{equation}
+The defect is a sign because it reduces to the
+identity on the prescribed second layer, and
+the kernel of $(O/(\varpi^3))^\times\to
+(O/(\varpi^2))^\times$ is $\{\pm1\}$.
+In coefficient-compatible sign charts with the
+canonical second layer, its class is the sign-gerbe
+class $\alpha$.  The compositors in
+\eqref{eq:cech-defect} must be retained: replacing
+them by identities would already assume away the
+possibly nontrivial gerbe.
+
+\begin{lemma}\label{lem:cech}
+If a comparison is changed by a congruence
+correction $s_3(\gamma_{ij})$ within a matched
+integral model, its microlocal comparison and
+the cocycle \eqref{eq:cech-defect} do not change.
+If it is changed by $t_{\lambda_{ij}}(\gamma_{ij})$,
+with $\gamma_{ij}=I+2B_{ij}$, then
+\begin{equation}\label{eq:cech-change}
+ a' = a+\delta b,\qquad
+ b_{ij}=\lambda_{ij}(B_{ij})\bmod2.
+\end{equation}
+Here the functional can vary with the matched
+overlap model.  In particular these corrections
+do not alter the class in $H^2(S,\F_2)$ or any
+of its pairings with integral two-cycles.
+\end{lemma}
+
+\begin{proof}
+For $s_3$, Proposition~\ref{prop:lift} gives the
+identity microlocal action, proving the first
+claim.  For $t_\lambda$,
+Proposition~\ref{prop:scalar} changes $\phi_{ij}$
+to $(-1)^{b_{ij}}\phi_{ij}$.
+Scalar automorphisms commute with all line
+comparisons.  Substitution in
+\eqref{eq:cech-defect} gives
+\[
+ a'_{ijk}=a_{ijk}+b_{ij}+b_{jk}-b_{ik},
+\]
+which is \eqref{eq:cech-change}.
+\end{proof}
+
+This is a coboundary formula, not an identity
+expressing $a$ itself as a Bockstein.
+Allowing a change of the prescribed first
+extension by $\beta\in H^1(S,\F_2)$ is a
+different operation.  The calculation in
+\cite{Square} changes the obstruction class
+by $\beta\smile\beta$, which equals the
+reduction of the integral two-torsion
+Bockstein $\delta_{\Z}\beta$.
+Neither calculation forces the original
+class to be the reduction of torsion.
+
+\begin{proposition}[Local-model hypotheses do not force torsion]
+\label{prop:local-only}
+There exists a smooth connected projective
+degree-six spectral surface $S\subset T^*X$
+with the following properties:
+\begin{enumerate}
+\item the real Liouville periods are integral,
+      so the primitive phases define a map
+      $S\to\R/\Z$;
+\item near every base point there is an actual
+      harmonic $\GL_6(\Q_2)$ Milnor lattice
+      model, matching those phases, and its
+      full polynomial lifting tower;
+\item any two such models are locally
+      isomorphic after phase matching, and
+      the congruence corrections of this
+      note are available in every matched
+      active block;
+\item for some $z\in H_2(S,\Z)$, the
+      ramification sign class satisfies
+      $\langle\alpha,\operatorname{red}_2z\rangle=1$.
+\end{enumerate}
+Thus properties (1)--(3) do not imply that
+$\alpha$ is the reduction of an integral
+torsion class.  No single global harmonic
+lattice sheaf or representation is asserted
+in (1)--(3).
+\end{proposition}
+
+\begin{proof}
+Start with the geometric degree-six example
+of \cite{Ample}.  It is a smooth finite
+embedded trace-free spectral surface over
+a fixed smooth projective product-quotient
+surface.  Its ramification divisor is ample
+and has components $V,H_1,\ldots,H_{12}$.
+The explicit curve $\Delta$ in that example
+satisfies
+\[
+ R\cdot H_1=4,\qquad R\cdot\Delta=15.
+\]
+Hence the integral class
+$z=4[H_1]-[\Delta]$ satisfies $R\cdot z=1$.
+
+By the period deformation theorem of
+\cite{Periods}, a small smooth finite
+spectral deformation followed by a positive
+integral cotangent scaling makes the real
+Liouville periods integral.  It preserves
+the integral ramification class and this
+pairing under the smooth topological marking.
+Use this deformed and scaled surface for
+$S$, and the transported class for $z$.
+Its Liouville form is closed, so integration
+of its real part modulo $\Z$ gives the phase
+map in (1).
+
+The local existence theorem of \cite{Milnor}
+gives (2), with additive constants chosen
+to match the phase map.  Direct sums treat
+all spectral points over a base point.
+Applying the local comparison theorem of
+\cite{Actual} to these actual local models
+gives local isomorphisms in (3); after
+matching a block, its integral ambiguity
+and corrections are those above.
+This assertion is local on overlaps: it
+does not supply transition maps satisfying
+an ordinary descent cocycle on the whole
+base.
+
+The preserved odd pairing proves (4),
+because $\alpha=[R]\bmod2$.
+Every integral torsion class pairs to zero
+with $z$, so (4) excludes its reduction
+being $\alpha$.
+\end{proof}
+
+\section{What is still needed globally}
+
+The local comparison theorem of \cite{Actual}
+puts the given harmonic lattice sheaf in these
+models over small base neighborhoods.
+The ambiguity in lifting one fixed residue
+comparison is $1+2M_d(A)$, so
+Proposition~\ref{prop:lift} addresses a real part
+of the overlap problem.
+But on an overlap the integral Milnor sheaves
+and their phase clusters also change.
+No global set of transition matrices for one
+fixed $\cW\subset L$ is supplied by that theorem.
+The failure in Proposition~\ref{prop:fold}
+prevents deriving such a descent rule merely
+by imposing all natural local normalizations.
+
+For the ramified canonical extension, the
+microlocal square is the sign class
+$\alpha=[R]\bmod2$ in the specified sign model
+of \cite{Square}.
+Changing its local-generator extension by
+$\beta\in H^1(S,\F_2)$ replaces the square by
+$\alpha+\beta\smile\beta$.
+The correction is the reduction of an integral
+two-torsion Bockstein, so it evaluates to zero
+on integral two-cycles.
+Consequently even an appropriate noncanonical
+third lift would prove the desired numerical
+parity.  The calculations here supply no
+identity showing that the actual global overlap
+class is such a Bockstein.
+Nor does a chosen rational monodromy correction
+alter the absolute square: it changes only the
+additional relative obstruction of \cite{Relative}.
+
+In particular, the fold automorphism above is
+not a counterexample to representation-specific
+global descent.  It disproves the two asserted
+universal compatibility requirements, not the
+existence of a suitable global lift for a
+particular representation.
+Likewise Proposition~\ref{prop:local-only}
+is a counterexample only to an implication
+from the explicitly listed local-model
+hypotheses.  It does not satisfy the missing
+global-representation hypothesis of the
+question.
+
+\appendix
+\section{Ordered phase blocks and a corrected flag calculation}
+
+The following checks concern automorphisms of specified local
+models.  They do not identify their chart-comparison compositors
+with those of the arithmetic extension in \cite{Torus}.
+
+First, the odd-rank determinant factors have an exact elementary
+compatibility.  Suppose $\gamma$ is block diagonal for nested
+partitions into odd-rank blocks.  For such a block $D$ put
+\[
+ a_D(\gamma)=
+ \left(\frac{\det\gamma_D}{\det s_n(\gamma_D)}\right)^{1/d_D},
+ \qquad \gamma_D\in\Gamma_{d_D}.
+\]
+On a child block $C\subset D$, multiplication by $a_D/a_C$
+changes the separately normalized lift into the normalization
+using $D$.  For $C\subset D\subset E$ these corrections satisfy
+\begin{equation}\label{eq:nested-blocks}
+ \frac{a_E}{a_D}\frac{a_D}{a_C}=\frac{a_E}{a_C}
+\end{equation}
+as actual scalar units in $B_n$, not just microlocally.
+They are one modulo $\eta^2$.  Thus nested odd-block refinements
+produce no additional composition defect on this common
+block-diagonal subgroup.  Equation~\eqref{eq:nested-blocks}
+does not by itself treat an intervening even-rank fold block.
+
+There is also a useful extension that allows such even blocks
+inside a fixed odd total rank.  Suppose
+\[
+ L=\bigoplus_{i=1}^m L_i,\qquad
+ \cW=\bigoplus_{i=1}^m\cW_i,
+\]
+where the active time windows of the $\cW_i$ are disjoint and
+ordered increasingly with $i$, inside the common short window
+of Section~1.  The second copy uses its half-period translate.
+Each $\cW_i$ equals $L_i$ below
+its window and zero above it.  Let $J$ consist of the integral
+block matrices $\gamma=(\gamma_{ij})$ satisfying
+\[
+ \gamma_{ii}\equiv I_{d_i}\pmod2,
+ \qquad \gamma_{ij}\equiv0\pmod2\quad(i<j).
+\]
+Their reductions are block lower unitriangular.  These matrices
+are actual automorphisms of the original and refined norm models.
+Write, uniquely,
+\[
+ \gamma=I+N(\gamma)+2B(\gamma),
+\]
+where $N(\gamma)$ consists of the strictly lower off-diagonal
+blocks of $\gamma$, and $B(\gamma)$ has zero blocks there.
+
+\begin{proposition}\label{prop:phase-blocks}
+For every $\gamma\in J$ the formula
+\[
+ S_n(\gamma)=I+N(\gamma)+hB(\gamma)
+\]
+defines an automorphism of the full periodic polynomial model.
+It has the prescribed canonical second-layer action and
+$\mu S_n(\gamma)=1$ on every refined component.
+If the total rank $r=\sum_i d_i$ is odd, then
+\begin{equation}\label{eq:phase-blocks}
+ T_n(\gamma)=
+ \left(\frac{\det\gamma}{\det S_n(\gamma)}\right)^{1/r}
+ S_n(\gamma)
+\end{equation}
+is integral, compatible in $n$, and satisfies
+\[
+ T_n(uI_r)=uI_r,\qquad
+ \mu T_n(\gamma)=(\det\gamma)^{1/r}.
+\]
+Its microlocal composition defect is zero.  No parity assumption
+on the individual $d_i$ is required.
+\end{proposition}
+
+\begin{proof}
+The phase ordering implies that $N(\gamma)$ preserves $\cW$:
+it maps an earlier summand into a later one, which is still
+constant whenever the earlier summand is nonzero.
+Its microlocalization is zero, since these off-diagonal maps
+join summands with disjoint nonzero microsupport.
+The term $hB(\gamma)$ preserves both windows and is microlocally
+zero by the constant factorizations used in
+Proposition~\ref{prop:lift}.
+Thus $S_n$ is an endomorphism.  Its reduction modulo $\eta$
+is $\gamma$, so it is invertible at every free stalk.
+At length two it is exactly $\gamma$; equation~\eqref{eq:psi}
+identifies this with the canonical action.
+
+The determinant ratio in \eqref{eq:phase-blocks} is in
+$1+\eta^2B_n$, and its indicated root exists uniquely as before.
+On either microcomponent $h=0$, and
+$\det(I+N(\gamma))=1$.  Hence the root specializes to
+$(\det\gamma)^{1/r}$.  This is a character of $J$.
+For a scalar matrix $N=0$, the same calculation as in
+Proposition~\ref{prop:odd-tower} gives the exact scalar action.
+\end{proof}
+
+In total rank three this treats the cluster types $(3)$,
+$(2,1)$ and $(1,1,1)$: respectively the quartic cusp, a fold
+with a separated spectator, and a regular flag, whenever their
+integral models are identified as above.  On a common restriction,
+different such presentations give the same microlocal action
+$(\det\gamma)^{1/3}$ on their common automorphisms.  It also
+commutes with any already chosen microlocal comparison under a
+simultaneous change of basis, since determinant is invariant
+under conjugation.  This verifies automorphism compatibility,
+not existence or coherence of those comparisons.
+The normalization is spectator-dependent: it is not the direct
+sum of separately scalar-normalized even and odd blocks.
+
+Here is an exact flag cocycle exhibiting the distinction.
+In the regular case $d_i=1$, let $R_n(\gamma)$ replace every
+upper entry $2b$ of $\gamma\in J$ by $hb$, while leaving the
+diagonal and lower entries unchanged.  This is also a genuine
+individual lift with canonical second-layer action.
+At length three its action at the $i$th front is
+\[
+ \mu_iR_3(\gamma)=(-1)^{\beta_i(\gamma)},\qquad
+ \beta_i(\gamma)=\frac{\gamma_{ii}-1}{2}\bmod2.
+\]
+Its microlocal multiplicative defect is the explicit cocycle
+\begin{align}
+ a_i(\gamma,\delta)
+  &=\beta_i(\gamma)+\beta_i(\delta)-\beta_i(\gamma\delta)
+       \label{eq:flag-cocycle}\\
+  &=\sum_{j<i}\overline{\gamma_{ij}}
+                    \overline{\delta_{ji}/2}
+    +\sum_{j>i}\overline{\gamma_{ij}/2}
+                    \overline{\delta_{ji}}\quad\in\F_2.
+       \nonumber
+\end{align}
+The equality follows by expanding the diagonal entry of
+$\gamma\delta$ modulo four.  In particular $a_i=\delta\beta_i$
+is a coboundary, not a new intrinsic obstruction class.
+Writing
+\[
+ \beta_{\det}(\gamma)=\frac{\det\gamma-1}{2}\bmod2,
+\]
+the correction $b_i=\beta_i+\beta_{\det}$ changes
+\eqref{eq:flag-cocycle} to zero.  For odd $r$ this corrected
+microlocal action is exactly that of \eqref{eq:phase-blocks}.
+On diagonal units, the arithmetic wall character corrected by
+$(2,u)_{\Q_2}$ is $(-1)^{\beta_i}$ by \cite{Torus}; the further
+correction here is the product of the spectator unit characters.
+
+For an explicit relation take the first two coordinates and put
+\[
+ u=I+2E_{12},\qquad v=I-E_{21},\qquad
+ H=(uv)^2=\operatorname{diag}(-1,-1),\qquad t=c\eta^2.
+\]
+At length three $t^2=0$ and $h=2-t$.  The specified flag lifts
+$u'=I+hE_{12}$, $v'=v$, and the \emph{natural} lift $H'=H$
+satisfy
+\begin{equation}\label{eq:corrected-relation}
+ (u'v')^2(H')^{-1}
+   =I+t\begin{pmatrix}1&-2\\1&-1\end{pmatrix}.
+\end{equation}
+Its microlocal value is $-1$ on each of these two fronts.
+Adding identity spectator coordinates gives the same actual
+calculation in rank three.  In contrast,
+$S_3(H)=\operatorname{diag}(1-h,1-h)$ has microlocal value $+1$;
+comparison with this congruence-corrected lift removes the
+microlocal relation defect.  The odd-total-rank normalization
+has the same effect, since $\det H=1$.
+Thus \eqref{eq:corrected-relation} records a defect for specified
+lifts, not a defect invariant under changing them.
+
+For completeness, strict block locality of a \emph{genuine}
+orientation character remains impossible on the full rank-three
+Iwahori.  It would send this $H$ to $-1$ at the first front,
+whereas $H\in[J,J]$: with
+$d=\operatorname{diag}(-1,1,-1)$, conjugation by $d$ inverts
+$u,v$, so $u^2,v^2\in[J,J]$ and $[H]=2[u]+2[v]=0$ in
+the abelianization.  This argument also excludes the specified
+projective defect $(-1)^{\beta(g)\beta(k)}$, since division by
+$i^{\beta(g)}$ makes the action a genuine character and
+$\beta(H)=0$.  It does \emph{not} exclude a defect merely
+cohomologous to that Bockstein: a general coboundary correction
+can change the value assigned to $H$.
+Neither this fixed-normalization obstruction nor the vanishing
+in \eqref{eq:flag-cocycle} computes the global spectral sign class.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Actual}
+Companion note,
+\emph{Local comparison of an actual harmonic lattice
+sheaf with an integral Milnor model},
+\path{actual_harmonic_milnor_local_comparison.tex}.
+\bibitem{Ample}
+Companion note,
+\emph{Ample primitive ramification of a smooth
+geometric spectrum},
+\path{ample_odd_spectral_ramification.tex}.
+\bibitem{Milnor}
+Companion note,
+\emph{Integral Milnor lattice models for arbitrary
+smooth finite spectral germs},
+\path{general_local_milnor_lattice_models.tex}.
+\bibitem{Periodic}
+Companion note,
+\emph{Periodic polynomial lattice lifts with deformed
+rational monodromy},
+\path{periodic_polynomial_lattice_lifts.tex}.
+\bibitem{Periods}
+Companion note,
+\emph{Integral real periods in smooth spectral
+deformation classes},
+\path{integral_period_deformations.tex}.
+\bibitem{Relative}
+Companion note,
+\emph{Relative rational deformations of periodic
+lattice sheaves},
+\path{relative_rational_deformation_obstruction.tex}.
+\bibitem{Square}
+Companion note,
+\emph{A ramified Yoneda square and numerical
+ramification parity},
+\path{ramified_yoneda_square_parity.tex}.
+\bibitem{Torus}
+Companion note,
+\emph{The stable graded character and its torus wall characters},
+\path{ramified_stable_torus_characters.tex}.
+\end{thebibliography}
+\end{document}

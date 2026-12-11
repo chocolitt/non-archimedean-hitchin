@@ -1,0 +1,522 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\mathcal Hom}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{Ramification of degree-four spectral tensor factors}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For a noncollinear degree-four factor of a full smooth spectral
+tensor product over a minimal surface of general type, we prove
+that the reduced ramification consists of disjoint smooth
+square-zero curves immersed into the base.  Each ramification
+germ is cyclic of index two or three.  No symplectic or negation
+symmetry is assumed.  The new point beyond the reduced case is
+an exact two-step filtration of the nilradical above a generic
+triple branch.  We do not conclude here that the branch images
+have simple normal crossings or that the factors are collinear,
+and we do not prove general ramification parity.
+
+\section{Statement and reduction to corank one}
+
+Let $X$ be a connected smooth projective minimal complex surface
+of general type.  Let $T_1,T_2\subset T^*X$ be the reduced
+closures of full generic root sets of degrees $4,b>1$.
+Assume that all $4b$ generic sums are distinct and their
+full embedded sum spectrum $S$ is smooth.
+Translate the first factor by minus its trace divided by four,
+and translate $S$ accordingly.  Suppose the resulting first
+factor is not collinear: its covectors span $T_x^*X$ at a
+general point $x$.
+
+\begin{theorem}\label{thm:main}
+The reduced ramification of $p_1:T_1\to X$ is a disjoint
+union of smooth curves $R_j$, each with $R_j^2=0$ and
+immersive projection to $X$.  At every ramified point
+there are holomorphic coordinates in which $p_1$ is
+\[
+ (x,z)\longmapsto(x,z^e),\qquad e\in\{2,3\}.
+\]
+The actual ramification divisor is
+$R_1=\sum_j(e_j-1)R_j$, where $e_j$ is constant along
+each component.  No branch hypothesis is imposed on $T_2$.
+\end{theorem}
+
+The factor theorem \cite[Theorem 1]{Tensor} makes both
+factors smooth and finite flat and identifies
+\begin{equation}\label{eq:product}
+ S=T_1\times_XT_2
+\end{equation}
+without normalizing the fiber product.  Since $c_2(X)>0$
+for a minimal surface of general type, the compact-cycle
+intersection argument of \cite{Tensor} makes the factors
+connected.  Their embeddings are Lagrangian.
+
+Write $T=T_1$, $p=p_1$, $R=\operatorname{Ram}(p)$, and
+$B=p_*R$.  A divisorial ramification index four would
+consume all four sheets.  The total-divisorial-ramification
+theorem \cite[Theorem 5]{Triple} excludes this for the
+noncollinear trace-free spectrum.  Therefore
+\begin{equation}\label{eq:weights}
+ R=\sum_j w_jR_j,\qquad w_j\in\{1,2\}.
+\end{equation}
+The low-index tensor theorem \cite[Theorem 1]{Low}
+then excludes every corank-two point of $p$.
+Thus $dp$ has rank one everywhere on $R_{\mathrm{red}}$.
+
+Let $K_R$ and $I_R$ be the kernel and image line bundles
+of $dp$ on the reduced support.  Constant rank makes
+these genuine line bundles, even before the support is
+known to be smooth.  The vertical derivative and the
+Lagrangian condition give
+\begin{equation}\label{eq:kernel}
+ K_R\simeq\Ann(I_R),\qquad
+ K_R^{\otimes2}\simeq\OO_T(-R)|_{R_{\mathrm{red}}}.
+\end{equation}
+The divisor in this identity is the \emph{full weighted}
+ramification divisor, not its reduced support.
+
+For each component set
+\[
+ \nu_j:C_j\longrightarrow R_j,\quad f_j=p\nu_j,
+ \quad K_j=\nu_j^*K_R,\quad I_j=\nu_j^*I_R,
+ \quad t_j=R\cdot R_j,\quad \Gamma_j=p_*R_j.
+\]
+In particular
+\begin{equation}\label{eq:kdegree}
+ \deg K_j=-t_j/2,\qquad B=\sum_jw_j\Gamma_j.
+\end{equation}
+
+\section{Zero degree detects a smooth cyclic ramification curve}
+
+\begin{lemma}\label{lem:zero}
+Every $t_j$ is nonnegative.  If $t_j=0$, then $R_j$ is
+smooth, disjoint from every other ramification component,
+has square zero, and maps immersively to $X$.  The local
+model along it is $(x,z)\mapsto(x,z^{w_j+1})$.
+\end{lemma}
+\begin{proof}
+At a component of weight one, the intrinsic second
+differential gives a generically nonzero section
+\[
+ q_2\in H^0(C_j,K_j^{-3}).
+\]
+At a component of weight two, the intrinsic third
+differential gives a generically nonzero section
+\[
+ q_3\in H^0(C_j,K_j^{-4}).
+\]
+These constructions, including the coordinate-change
+check for $q_3$, are in \cite[Lemma 2]{Low}.
+The mixed Hessian with one input in $K_j$ vanishes
+identically on an index-three component, which makes
+the pure third derivative intrinsic.
+In corank-one coordinates
+\begin{equation}\label{eq:coordinates}
+ p(z,x)=(x,F(z,x)),
+\end{equation}
+their coefficients are respectively $F_{zz}$ and
+$F_{zzz}$, up to nowhere-zero factors.
+Together with \eqref{eq:kdegree}, nonzero sections
+imply $t_j\ge0$.
+
+If $t_j=0$, the relevant section is nowhere zero.
+Near a point of $R_j$, write
+\[
+ F_z=U g^{w_j}H,
+\]
+where $U$ is a unit, $g$ is a reduced equation of
+$R_j$, and $H$ collects all the other ramification
+components with their multiplicities.  On $g=0$,
+the relevant derivative has value
+\[
+ F_{zz}=U g_zH\quad(w_j=1),\qquad
+ F_{zzz}=2U g_z^2H\quad(w_j=2).
+\]
+Nonvanishing forces $g_z\ne0$ and $H\ne0$.
+Thus $R_j$ is smooth at the point, no other
+ramification component meets it, and the kernel is
+transverse to it.  The projection of $R_j$ is
+therefore an immersion.  Moreover
+$0=t_j=w_jR_j^2$, giving square zero.
+
+For the local model, express $g=0$ as $z=a(x)$.
+Integrating the displayed expression for $F_z$
+gives
+\[
+ F(z,x)-F(a(x),x)=(z-a(x))^{w_j+1}V(z,x)
+\]
+with $V$ a unit.  Absorb a local $(w_j+1)$st root
+of $V$ into the source coordinate and subtract
+$F(a(x),x)$ from the second target coordinate.
+This gives the asserted cyclic model.
+\end{proof}
+
+In particular $R^2=\sum_jw_jt_j\ge0$.
+If $R^2>0$, every $t_j$ is strictly positive.
+Indeed a component with $t_j=0$ would be a nonzero
+effective square-zero class orthogonal to the
+positive-square class $R$, contrary to Hodge index.
+
+\section{The nilradical over a double branch}
+
+We will use the following elementary nefness criterion
+from \cite[Lemma 3]{Relations}: if $q:D\to C$ is a
+reduced finite flat curve over a smooth projective curve
+and a line bundle $L$ on $D$ has nonpositive degree on
+each normalized component, then $(q_*L)^\vee$ is nef.
+This follows after every finite curve base change by
+adjunction: a positive line subbundle would map
+nontrivially, after normalization, to a line bundle
+of nonpositive degree.  In particular the dual of
+a reduced finite flat curve algebra is nef.
+
+Fix $C=C_j$ above a branch whose generic ramification
+has index two, and put
+\[
+ A=f_j^*(p_*\OO_T),\qquad J=\sqrt0\subset A.
+\]
+In degree four the generic algebra above this branch
+contains only double nilpotent blocks and separable
+blocks: a simultaneous triple block would require
+at least five sheets.  There can be two double blocks.
+
+The ramified-point-relation construction of
+\cite{Relations} therefore applies to this algebra.
+Here we verify why nonreduced ramification elsewhere
+does not change its conclusion.  Set
+\[
+ I=\Ann_A(J),\qquad B'=A/I,\qquad
+ D=\Spec_C B',\quad q:D\to C,
+\]
+and let $v:D\to T$ be the second projection.
+Locally in coordinates \eqref{eq:coordinates},
+the polynomial for $C\times_XT$ has the form
+\[
+ P=Q^2H,
+\]
+where $Q$ collects the generic doubled roots and
+$QH$ is generically square-free.  Its monic factors
+have holomorphic coefficients because their roots
+are integral over the normal base curve.  Cancellation
+in the polynomial ring gives
+\[
+ J=(QH)/(Q^2H),\qquad I=(Q)/(Q^2H),
+ \qquad B'=\OO_C[z]/Q.
+\]
+Consequently $D$ is reduced, finite flat, and
+Gorenstein, and $J$ is the pushforward of a line
+bundle $\mathcal J$ on $D$.
+
+Finite Gorenstein duality gives its exact identification
+\begin{equation}\label{eq:double-duality}
+ \mathcal J=\omega_{D/C}\otimes v^*\OO_T(-R).
+\end{equation}
+Indeed the dualizing $A$-module is the pullback of
+$\omega_{T/X}=\OO_T(R)$, and
+$J=\Hom_A(B',A)$; finite adjunction then gives
+\eqref{eq:double-duality}.  The full divisor $R$
+must be retained in this formula.
+Each normalized component of $D$ maps to a
+normalization $C_k$ of an index-two ramification
+component: this is true generically by degree four,
+and hence for its entire reduced image.
+
+The canonical trace section of $\omega_{D/C}$ has
+coefficient $Q_z$ in a monic chart.  On $D$,
+\[
+ P_{zz}=2Q_z^2H.
+\]
+Replacing $P$ by its Weierstrass unit multiplies
+this expression by a unit, since $P=P_z=0$ on $D$.
+It therefore computes the pullback of the intrinsic
+second differential $q_2$.  If $D_0$ is a normalized
+component of $D$ and
+$L_0=(v|_{D_0})^*\OO_T(R)$, the trace divisor gives
+\[
+ 2\deg(\omega_{D/C}|_{D_0})
+       \le\frac32\deg L_0.
+\]
+Here $\deg L_0$ is a positive multiple of some
+$t_k\ge0$ by Lemma~\ref{lem:zero}.  Thus
+\[
+ \deg(\mathcal J|_{D_0})
+       \le-\frac14\deg L_0\le0.
+\]
+The nefness criterion proves that $J^\vee$ is nef.
+This argument includes collisions of the relation
+curves at special points; it does not replace $D$
+by disjoint generic sections or assume it is smooth.
+
+\section{The exact filtration over a triple branch}
+
+Now take $C=C_j$ for an index-three component.
+It is the unique generically ramified point above
+its branch, because a triple block leaves only one
+sheet.  In particular $C$ maps with degree one to
+the normalization of that branch.  Again put
+\[
+ A=f_j^*(p_*\OO_T),\qquad J=\sqrt0\subset A,
+\]
+and let $\mathfrak a=\ker(A\to\OO_C)$ be the
+diagonal-section ideal.  All nilradicals here are
+nilradicals of the curve algebras themselves, not
+fiberwise nilradicals.
+
+\begin{proposition}\label{prop:triple-filtration}
+The rank-two vector bundle $J$ has a canonical saturated
+socle line $F_1=\Ann_A(\mathfrak a)$ and an exact sequence
+\begin{equation}\label{eq:triple-filtration}
+ 0\longrightarrow K_j^2\longrightarrow J
+       \longrightarrow K_j^3\longrightarrow0.
+\end{equation}
+In particular $J^\vee$ is nef, since $\deg K_j\le0$.
+\end{proposition}
+\begin{proof}
+Near the diagonal point choose the corank-one coordinates
+\eqref{eq:coordinates} and let its source coordinate
+along $C$ be $z=z_0(t)$.  Put $v=z-z_0(t)$.
+The diagonal root has generic multiplicity three;
+its first and second derivative equations vanish
+identically along $C$.  A local Weierstrass polynomial
+for the fiber product therefore has the form
+\begin{equation}\label{eq:triple-local}
+ P(v,t)=v^3H(v,t),
+\end{equation}
+where $H$ is a unit or accounts for the one remaining
+generic sheet.  Generically $H(0,t)\ne0$.
+The quotient by $vH$ is flat and generically reduced,
+hence reduced.  In this block direct cancellation gives
+\begin{equation}\label{eq:triple-ideals}
+ J=(vH)/(v^3H),\qquad
+ F_1=\Ann(v)=(v^2H)/(v^3H).
+\end{equation}
+Other generic blocks are reduced and contribute no
+nilradical or socle.  These formulas also show that
+$J$ has rank two, $F_1$ has rank one, and $J/F_1$
+has rank one over $\OO_C$, including where the fourth
+sheet meets the triple block.
+
+The socle identification is global.  Write
+$\mathcal L=\Hom_{\OO_C}(A,\OO_C)$ for the invertible
+$A$-dualizing module.  Its restriction to the diagonal
+is $\nu_j^*\omega_{T/X}=\nu_j^*\OO_T(R)$.
+Finite adjunction gives
+\[
+ \Hom_A(\OO_C,\mathcal L)=\OO_C.
+\]
+Tensoring out the invertible module yields
+\begin{equation}\label{eq:socle}
+ F_1=\Hom_A(\OO_C,A)
+       \simeq\nu_j^*\OO_T(-R)=K_j^2.
+\end{equation}
+Annihilators are saturated in the locally free
+$\OO_C$-module $A$, so this is the saturated socle,
+not an unsaturated power of $J$.
+
+There is also a canonical conormal map
+\[
+ J/F_1\longrightarrow\mathfrak a/\mathfrak a^2
+       \simeq K_j^\vee.
+\]
+The conormal identification is the relative
+cotangent sequence of the diagonal section; constant
+rank one identifies its tangent with $K_j$.
+In \eqref{eq:triple-ideals}, the map sends the class
+of $vH$ to $H(0,t)v$.  It is injective, because
+$H(0,t)$ is not identically zero on the smooth base
+curve.  Its zero divisor is precisely the divisor
+of the intrinsic third differential $q_3$: in these
+coordinates the latter has coefficient
+\[
+ P_{vvv}|_{v=0}=6H(0,t),
+\]
+up to a unit.  Weierstrass unit changes introduce
+no extra terms, since $P,P_v,P_{vv}$ vanish on the
+diagonal.  Since $q_3$ is a section of $K_j^{-4}$,
+its divisor has associated line bundle $K_j^{-4}$.
+Consequently
+\[
+ J/F_1\simeq K_j^\vee(-\operatorname{div}(q_3))
+       \simeq K_j^3.
+\]
+Together with \eqref{eq:socle} this proves
+\eqref{eq:triple-filtration} as an equality of line
+bundles, not merely of degrees.  Dualizing gives
+an extension of the nonnegative-degree line bundles
+$K_j^{-3}$ and $K_j^{-2}$, proving nefness.
+\end{proof}
+
+\begin{remark}[The saturated socle matters]
+The local family $P(v,t)=v^3(v+t)$ has
+\[
+ J=(v(v+t)),\qquad F_1=(v^2(v+t)),\qquad
+ J^2=(v^2(v+t)^2).
+\]
+Thus $J^2$ is not the saturated line $F_1$ at $t=0$.
+The conormal coefficient is $t$, and $q_3$ has
+coefficient $6t$, exactly as in the proof.
+For example this fiber algebra is obtained along
+the triple component of the smooth local map
+$(z,x)\mapsto(x,z^4+xz^3)$; its ramification equation
+is $z^2(4z+3x)=0$.
+This is only a local algebra check, not a compact
+tensor example.
+\end{remark}
+
+For either type of branch, $A/J$ is finite flat
+and reduced.  Its dual is nef by the same finite-curve
+criterion.  Dualizing $0\to J\to A\to A/J\to0$
+therefore proves
+\begin{equation}\label{eq:algebra-nef}
+ \bigl(f_j^*(p_*\OO_T)\bigr)^\vee
+       \quad\text{is nef for every }j.
+\end{equation}
+The trace-free dual summand is nef as well.
+
+\section{The weighted determinant and the contradiction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to exclude $R^2>0$; if $R^2=0$,
+Lemma~\ref{lem:zero} already gives every conclusion.
+Suppose $R^2>0$.  That lemma and Hodge index then give
+$t_j>0$ and $\deg K_j<0$ for every component.
+Set
+\[
+ W_j=f_j^*\Omega_X^1,\qquad M_j=I_j^\vee.
+\]
+There is an exact sequence
+\begin{equation}\label{eq:W}
+ 0\longrightarrow K_j\longrightarrow W_j
+       \longrightarrow M_j\longrightarrow0,
+ \qquad \deg M_j=K_X\Gamma_j+t_j/2.
+\end{equation}
+With $B_2=(p_2)_*\operatorname{Ram}(p_2)$ and
+$c_X=c_2(X)$, the tensor Chern identities give
+\begin{equation}\label{eq:chern}
+ BB_2=12b(b-1)c_X,\qquad
+ K_XB+R^2/2=12c_X,
+ \qquad \sum_jw_j\deg M_j=12c_X.
+\end{equation}
+
+The second factor is generically etale over every
+first-factor branch component.  Otherwise both
+differential images would be the same branch tangent
+line at a pair of generic ramified points, contradicting
+smoothness of \eqref{eq:product}.
+Let
+\[
+ V_j=f_j^*((p_2)_*\OO_{T_2}),\qquad
+ \eta_j\in H^0(C_j,V_j\otimes M_j)
+\]
+be the projected second tautological covector.
+On a finite smooth splitting cover of $C_j$, the
+individual covectors extend holomorphically, by
+integrality over the normal curve.  If two of their
+projections to $M_j$ agreed identically, their
+difference would be a section of the pulled-back
+negative-degree line $K_j$ and would be zero.
+This contradicts generic etaleness and the embedded
+second factor.  Thus all projected roots are
+generically distinct.
+
+The resulting powers map
+\[
+ \bigoplus_{k=0}^{b-1}M_j^{-k}\longrightarrow V_j
+\]
+is generically invertible.  Its determinant has
+nonnegative degree
+\begin{equation}\label{eq:ell}
+ \ell_j=\frac{-\Gamma_jB_2+b(b-1)\deg M_j}{2}\ge0.
+\end{equation}
+Here $c_1((p_2)_*\OO_{T_2})=-B_2/2$ follows from
+finite Grothendieck--Riemann--Roch.
+Multiply \eqref{eq:ell} by $w_j$ and sum.
+Equations~\eqref{eq:kdegree} and \eqref{eq:chern}
+give $\sum_jw_j\ell_j=0$.  Since every $w_j>0$,
+each determinant is nowhere zero, and each powers
+map is an isomorphism.
+The coefficient of $\eta_j$ in the monic expansion
+of the second tautological covector gives a
+splitting of \eqref{eq:W}; its image in $M_j$ is
+the coefficient $1$.  Hence
+\begin{equation}\label{eq:split}
+ W_j\simeq K_j\oplus M_j\quad\text{for every }j.
+\end{equation}
+
+Write $p_*\OO_T=\OO_X\oplus E^\vee$ by normalized
+trace.  The centered tautological covector gives
+$\beta:E\to\Omega_X^1$ and a nonzero holomorphic
+one-form $\lambda$ on $T$.  The real cohomology
+class
+\[
+ u=[\sqrt{-1}\lambda\wedge\overline\lambda]
+\]
+is nonzero and has square zero.  If $\lambda$
+restricted to zero on every $C_j$, then $uR=0$,
+contradicting Hodge index for $R^2>0$.
+Choose a component with nonzero restriction.
+
+At a generic ramified point on it, the coefficient
+of the first nilpotent power in the tautological
+covector is nonzero and spans $K_j$: this is the
+vertical derivative of the spectral embedding.
+This holds for both a double and a triple block.
+The nonzero restriction of $\lambda$ supplies a
+coefficient with nonzero image in $M_j$.
+Thus $f_j^*\beta$ is generically surjective onto
+$W_j$.  Its source is nef by \eqref{eq:algebra-nef}.
+A generically surjective image of a nef bundle on
+a smooth curve is nef: after any finite curve
+cover, a negative quotient line would receive a
+nonzero map from a nef bundle, which is impossible.
+Therefore this $W_j$ is nef.
+
+But \eqref{eq:split} exhibits its negative-degree
+line $K_j$ as a quotient, a contradiction.
+We conclude $R^2=0$, and Lemma~\ref{lem:zero}
+finishes the proof.
+\end{proof}
+
+\begin{remark}
+The conclusion is about the ramification in $T$.
+It does not alone control how its immersed images
+in $X$ meet, and it does not establish collinearity.
+The minimal-general-type hypothesis was used in
+the imported low-index theorem to exclude
+corank-two points.  Generic index four was
+excluded using noncollinearity and the total
+ramification theorem.  No symmetry under
+cotangent negation was used anywhere.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Tensor}
+Companion note, \emph{Tensor factors of smooth embedded spectral surfaces},
+\nolinkurl{notes/smooth_tensor_factor_bound.tex}.
+\bibitem{Triple}
+Companion note, \emph{Geometric constraints on smooth triple spectral surfaces},
+\nolinkurl{notes/smooth_triple_spectral_constraints.tex}.
+\bibitem{Low}
+Companion note, \emph{Low-index ramification in a smooth spectral tensor product},
+\nolinkurl{notes/reduced_ramification_tensor_reduction.tex}.
+\bibitem{Relations}
+Companion note, \emph{Ramified-point relations and nefness for spectral tensor factors},
+\nolinkurl{notes/ramification_relation_nefness.tex}.
+\end{thebibliography}
+\end{document}

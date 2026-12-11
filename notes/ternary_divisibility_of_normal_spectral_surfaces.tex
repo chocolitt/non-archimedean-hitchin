@@ -1,0 +1,452 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=.97in,vmargin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title{Divisibility on the resolution of a normal spectral surface}
+\date{}
+\begin{document}\maketitle
+\raggedbottom
+Let $X$ be a smooth connected projective complex surface. Consider a
+trace-free spectral datum $b$ with connected normal reduced support
+$Y\subset T^*X$, finite of degree $r$ over $X$, and generic
+multiplicity one. Suppose its singularities, as embedded holomorphic
+Lagrangian germs, are twisted-cubic cones. The assertions below apply
+whenever these explicit local models hold. For the project
+classification of normal Lagrangian surface germs see \cite[section on
+normal Lagrangian surface germs]{Normal}.
+Write $\mu:Z\to Y$ for the minimal resolution, $f=\pi\mu:Z\to X$,
+$D_1,\ldots,D_t$ for its disjoint exceptional curves of square $-3$, and set
+\[
+ N=\NS(Z)/\mathrm{torsion},\qquad R=K_Z-f^*K_X.
+\]
+In expressions in $N$ we identify a divisor with its class.
+Write $B_{\C}$ and $B_K$ for the complex and full Berkovich
+determinant-one Hitchin images, $K/\Q_p$ finite.
+
+\begin{theorem}\label{main}
+If $b\in B_{\C}$, the following two divisibilities hold:
+\[
+ R+\sum_i D_i\in2N,\qquad
+ \sum_i\epsilon_i D_i\in3N
+ \quad\text{for some }(\epsilon_1,\ldots,\epsilon_t)\in\{1,-1\}^t.
+ \tag{1}\label{conditions}
+\]
+If $\NS(X)$ is torsion-free these conditions are also sufficient,
+and then give $b\in B_K$ for every prime by \cite{Periods}.
+For general $X$, given the signs in \eqref{conditions}, let
+\[
+             c=\frac{3R+\sum_i\epsilon_iD_i}{6}\in N .
+ \tag{2}\label{candidate}
+\]
+The additional necessary and sufficient determinant condition is that
+some line bundle $L$ on $Z$ of class $c$ in $N$ have
+$[\det Rf_*L]=0$ in $\NS(X)$. Only its finitely many lifts to
+$\NS(Z)$ need be tested. The signs and lift must meet these conditions
+simultaneously.
+\end{theorem}
+
+\begin{proof}
+Write $U=Y_{\rm reg}$. A realizing Higgs bundle gives a rank-one
+reflexive spectral module $M$ on $Y$. Indeed the reduced support
+ideal annihilates it generically and hence globally by torsion-freeness
+over $X$. Parameters from the smooth surface $X$ form a regular
+sequence, so the module is maximal Cohen--Macaulay and reflexive.
+Conversely every rank-one reflexive $M$ here gives a vector bundle
+$E=\pi_*M$ by this depth calculation and Auslander--Buchsbaum.
+Its Higgs field is stable since the generic spectral algebra acts
+on a line over a degree-$r$ field, leaving no proper invariant
+subspace over $\C(X)$. Its trace is zero.
+
+Lift $M|_U$ to a line bundle $L$ on $Z$ by closing a divisor.
+Twist by the $D_i$ to normalize $j_i=L\cdot D_i$ to $0,1,2$ at
+each point. The local classes on $\C^2/\mu_3$, with scalar action,
+are the degree-$j$ semi-invariant modules $M_j$ for $j=0,1,2$.
+On the resolution, the standard lift of $M_j$ has degree $j$ on
+the exceptional curve and has vanishing first higher direct image,
+as follows from $H^1(\mathbf P^1,\mathcal O(3n+j))=0$ for $n\ge0$.
+This normalized lift is unique locally: the difference from the
+standard one is exceptional of degree zero. Hence
+$R\mu_*L=M$ and $Rf_*L=E$.
+
+Put $a=c_1(L)-R/2$ and
+\[
+              a_\perp=a+\sum_i\frac{j_i-1/2}{3}D_i .
+\]
+Adjunction gives $R\cdot D_i=1$, so $a_\perp$ is orthogonal
+to each exceptional curve. Riemann--Roch gives
+\[
+ c_1(E)=f_*a_\perp\quad\text{rationally},\qquad
+ \int_X\ch_2(E)=\tfrac12a_\perp^2-
+                   \sum_i\frac{j_i(j_i-1)}{6}.             \tag{3}\label{index}
+\]
+Put $\Delta=p_1(TZ)-f^*p_1(TX)$. Through degree four the Todd
+ratio is $e^{-R/2}(1-\Delta/24)$. The integral of $\Delta$ is
+$-t$. The Lagrangian derivative complex is exact off
+the exceptional curves, and on a twisted-cubic germ its middle and
+last cohomology are respectively $\mathcal O_{D_i}(-1)$ and
+$\mathcal O_{D_i}(-2)$, of Euler characteristics $0$ and $-1$
+\cite[section on the cubic cone]{Normal}. Consequently
+$\int_X\ch_2(E)=a^2/2+t/24$. Substitute the orthogonal decomposition
+of $a$ to obtain \eqref{index}.
+
+If $c_1(E)=0$ rationally, then $a_\perp\cdot f^*H=0$ for an ample
+$H$ on $X$. Since $(f^*H)^2=rH^2>0$, the Hodge index theorem gives
+$a_\perp^2\le0$, with equality precisely for $a_\perp=0$ in
+$N_\Q$. Each summand subtracted in \eqref{index} is nonnegative,
+and it is positive exactly when $j_i=2$. Thus vanishing of both
+rational Chern classes is equivalent to $a_\perp=0$ and
+$j_i\in\{0,1\}$ for every $i$. The identity for $a_\perp$ now
+gives \eqref{candidate} with $\epsilon_i=1-2j_i$. Conversely
+intersection of \eqref{candidate} with $D_i$ gives
+$j_i=(1-\epsilon_i)/2$, and a lift of $c$ has $a_\perp=0$.
+The Chinese remainder theorem in $N$ identifies integrality of $c$
+with exactly \eqref{conditions}.
+
+For any lift of $c$, $\det E$ is numerically trivial. Varying $L$
+by $\Pic^0(Z)$ varies $\det Rf_*L$ only by $\Pic^0(X)$, by
+algebraic equivalence and determinant of cohomology. If its
+N\'eron--Severi class is zero, use a pullback of a line in
+$\Pic^0(X)$ to kill the determinant: multiplication by $r$ there is
+surjective. This preserves the Higgs tensors and Chern conditions.
+Nonabelian Hodge theory gives the desired representation. When
+$\NS(X)$ is torsion-free every numerically trivial determinant
+satisfies this condition.
+\end{proof}
+
+\section*{The local characters and the prime three}
+Set $M_D=\langle m_1,\ldots,m_t\rangle\subset H_1(U,\Z)$, where
+$m_i$ is the positively oriented meridian of $D_i$. Each has order
+dividing three. The subspace
+\[
+       C_D=\ker\left((\mathbf F_3)^t\longrightarrow N/3N,
+                       \ (e_i)\longmapsto\sum_i e_i D_i\right)
+\]
+identifies with the restrictions of finite characters of $3$-power order
+on $H_1(U,\Z)$ to the $m_i$, after choosing an identification
+$\mu_3\simeq\mathbf F_3$. Indeed the homology sequence of
+$(Z,U)$ presents $M_D$ as the cokernel of the intersection map
+$H_2(Z,\Z)\to\Z^t$. Intersecting with the $D_i$ gives $3m_i=0$.
+Poincar\'e duality and the integral $(1,1)$ theorem identify the
+annihilator of these intersection vectors modulo three with $C_D$.
+Every character of $M_D$ extends to a character of finite $3$-power
+order on the finitely generated $H_1(U,\Z)$, by divisibility of the
+group of all $3$-power roots of unity. Thus the second condition
+in \eqref{conditions} asks for a character nontrivial on every local
+link. It need not have order three globally. Its cyclic cover of
+$U$ extends by normalization to a finite cover of $Y$ smooth above
+every vertex: locally the cover on a punctured germ is a union of
+copies of the universal cover, whose normal filling is $\C^2$.
+
+\begin{corollary}\label{three}
+Suppose $b$ is the building datum of a classical $\mathrm{SL}_r$
+representation over a finite extension of $\Q_3$. Then the parity
+condition in \eqref{conditions} holds. If $3\nmid r$ or
+$\NS(X)$ has no $3$-torsion, then
+\[
+ b\in B_{\C}\quad\Longleftrightarrow\quad
+ C_D\text{ contains a vector nonzero in every coordinate}.
+ \tag{4}
+\]
+This criterion uses the odd-residue generic meridian formula on the
+smooth part. In particular it requires no comparison of singular
+microlocal categories at the prime three.
+\end{corollary}
+\begin{proof}
+Delete the finitely many images of singular or nongeneric branch
+points. On this open base the odd-residue construction gives a
+finite-order line $\varepsilon$ on the unramified sheet cover.
+Embed the multiplicative group of the finite residue field in
+$\C^\times$. The generic index-$e$ meridian acts by $(-1)^{e-1}$;
+the determinant of the direct image off the discriminant is one by
+the volume-frame calculation in \cite{Det}. Take logarithmic
+residues $-(e-1)/2$ on each ramification component. The resulting
+algebraic line extends on $U$ by divisor closure, then reflexively
+to a module $M^0$ on $Y$. In codimension one the determinant of
+its pushforward has induced residue zero and is trivial. Its flat
+volume extends on $X$ by Hartogs, giving $\det\pi_*M^0=1$.
+
+On $U$ the line
+$(M^0|_U)^2\otimes\omega_{U/X}^{-1}$ is the flat line
+with character $\varepsilon^2$: squaring doubles the residues
+and twisting by the negative ramification divisor cancels them.
+The identity extends across the removed smooth points. This
+character has order prime to three, since the residue characteristic
+is three. On each cubic link it is trivial. Since the canonical
+local class is $M_1$, the local indices satisfy $2j_i-1=0$ modulo
+three, hence $j_i=2$ for all $i$. The rational half-canonical
+identity on $U$ makes $a$ exceptional, equivalently $a_\perp=0$.
+Consequently $2c_1(L^0)=R-\sum_iD_i$ in $N$. This proves parity.
+
+Given a character of $3$-power order detecting every meridian,
+tensor $M^0|_U$ by its flat line and extend reflexively.
+Each local index changes from $2$ to $0$ or $1$, and $a_\perp$
+stays zero. The resulting pushforward has a determinant of
+$3$-power order. Indeed on the complement of a finite subset of
+$X$ the change of determinant is the multiplicative norm of the
+twisting line along a finite flat map; its appropriate power is
+trivial, and the identity extends over the surface. If $3\nmid r$
+this torsion line has an $r$th root, even in its own cyclic group.
+If $\NS(X)$ has no $3$-torsion, it belongs to $\Pic^0(X)$ and has
+an $r$th root there. A scalar twist corrects the determinant. The
+necessity of the character follows from Theorem~\ref{main}.
+\end{proof}
+
+There is also an exact test in Corollary~\ref{three} without any
+condition on $r$ or on torsion of the base. Let
+$T:H_1(X,\Z)\to H_1(U,\Z)$ be the transfer from the unramified
+open set, obtained by summing all lifts of each loop. This descends
+to $H_1(X)$: omit finitely many singular images, and a meridian
+about a generic branch divisor transfers to a sum of meridians
+bounding disks in the smooth sheets of $U$. Such base meridians
+generate the kernel on first homology. Write
+\[
+           \overline M_D=M_D/(M_D\cap\operatorname{im}T).
+\]
+Then $b\in B_{\C}$ if and only if some character
+$\overline M_D\to\mu_3$ is nontrivial on every $m_i$.
+Indeed extend the character with trivial value on $\operatorname{im}T$,
+then extend to a finite $3$-primary character $\chi$ on $H_1(U)$.
+The norm of its flat line is the flat line of $\chi\circ T$ and
+is trivial. Tensoring the seed by this line corrects all local
+indices and preserves the determinant. To justify the norm identity,
+it is the product of the sheet characters over the unramified open,
+and has its flat extension across each generic branch because the
+twisting line is flat and nonsingular on the sheets there.
+The determinant of the local permutation factors cancels in the ratio.
+
+Conversely, divide the smooth spectral line of a complex realization
+by that of the seed. The ratio admits a unitary flat representative
+on $U$. In fact on $Z$ the rational Chern class of an extension of
+the ratio is exceptional, since both orthogonal classes vanish.
+Some power, corrected by an exceptional divisor, is a line in
+$\Pic^0(Z)$. Taking a root there expresses the ratio on $U$ as a
+finite-order line times the restriction of a unitary flat line on
+$Z$. Its character is nontrivial on each $m_i$ by the local class
+calculation. Its norm is a unitary flat line on $X$ with holomorphically
+trivial underlying line, hence has trivial character. This gives
+the asserted character of $\overline M_D$. In particular for
+$3\nmid r$ the intersection in this quotient vanishes, since
+$\pi_* T=r$ and $\pi_*M_D=0$.
+
+\begin{corollary}\label{allthree}
+For any point of the full Berkovich character variety over a
+finite extension of $\Q_3$ with normal full
+multiplicity-one spectral support, its value belongs to $B_{\C}$
+if and only if $\overline M_D$ has a character nontrivial on
+every exceptional meridian. For a disconnected support use the
+direct sum of the meridian groups of its components and the
+single transfer summing the lifts in all of them.
+\end{corollary}
+\begin{proof}
+The preceding classical argument also applies to disjoint components
+by constructing the seed module on each and imposing its total
+determinant. Each complex spectral summand of a polystable
+realization is flat by the corresponding Higgs idempotent, so
+its two rational Chern classes vanish individually.
+First the stated condition is necessary for a complex realization
+without a seed. On $U$ the line
+$P=(M|_U)^2\otimes\omega_{U/X}^{-1}$ has rational Chern class zero
+by \eqref{index}, so it has a unitary flat representative by the
+power-and-root argument above. The class $2j_i-1$ is nonzero on
+each link. On the base with the finitely many singular images
+deleted, finite flat duality gives
+$\pi_*\omega_{U/X}=(\pi_*\mathcal O_U)^\vee$, with the
+restriction of $U$ to this base understood. Consequently
+$\operatorname{Nm}(P)=(\det \pi_*M)^2$ there. Its unitary
+norm extends on $X$ and is trivial, so its character kills
+$\operatorname{im}T$. Restrict to $M_D$.
+
+For sufficiency we explain why the meridian condition persists near
+such a datum in the pointwise spectral locus. It is constructible
+on the normal full multiplicity-one locus. Indeed,
+stratify so that the family of reduced embedded supports is flat
+there. Over each irreducible stratum, after shrinking and a finite
+\'etale base change, the finitely many singularities are sections;
+the blowup along them is the simultaneous minimal resolution after
+further shrinking. This follows on the geometric generic fibre from
+the cubic model, then by spreading the smooth resolution, exceptional
+curves and isomorphism off them. Alternatively one can spread
+the generic minimal resolution directly. Noetherian induction gives
+a finite stratification. On a connected smooth stratum,
+$(Z,\bigcup D_i)$ is locally a constant oriented topological pair by
+proper smooth triviality for pairs. Permuting the components does not
+affect the condition. The integral transfer is constant in this
+trivialization. In detail, take disjoint balls $V\subset X$
+containing all singular images for the parameters under consideration.
+The transfer is the composite
+\[
+ H_1(X)\simeq H^3(X,V)\xrightarrow{f^*}
+ H^3(Z,\textstyle\bigcup D_i)\simeq H^3_c(U)\simeq H_1(U).
+\]
+All coefficients are integral. For a loop avoiding the branch and
+the balls, pulling back its Thom class gives precisely the sum of
+its lifted loops. Such loops generate $H_1(X)$. Homotopy of the
+maps of pairs in a small parameter neighbourhood now proves the
+claim, including torsion.
+
+The same pair is locally constant along \emph{any} smooth algebraic
+parameter curve through the specified point, even across two of
+these strata. The normalized horizontal family lemma of
+\cite{Periods} gives a flat embedded family with the given reduced
+central fibre and normal nearby fibres. Every fibre is Lagrangian:
+its tautological form is closed on a projective resolution. A cubic
+cone is a rational triple point, rigid under embedded Lagrangian
+deformations by Sevenheck--van Straten \cite[after Lemma 11]{SvS}.
+In particular the underlying local analytic family at each vertex
+is a product. To spell out the analytic use of infinitesimal
+rigidity, vanishing of the local Lagrangian deformation tangent
+space successively trivializes each order of a one-parameter
+deformation by formal Hamiltonian coordinate changes. The resulting
+formal equivalence of the embedded ideals suffices. Express membership
+of the transformed finite generators in the constant ideal and the
+reverse containment by two matrices of unknown coefficients. Artin
+approximation gives convergent solutions with the same invertible
+linear part, keeping the base variable fixed; the inverse function
+theorem gives the local analytic product. The relative smooth locus
+is open, so properness excludes new singularities away from these
+germs after shrinking. Blowing up their sections gives a smooth
+proper family with disjoint smooth exceptional divisors, just as
+on the strata. The meridians and transfer are therefore unchanged.
+
+Algebraic curve selection applied to the constructible complement
+shows the meridian condition holds in a neighbourhood of the point
+whenever it holds at the point. Normal full multiplicity
+one itself persists by the same one-parameter argument and proper
+flatness. Now use continuity of the building map and density of
+classical characters in the inverse image of this neighbourhood.
+Their spectra lie in $B_{\C}$ by the classical test above. Closedness
+of $B_{\C}$ proves sufficiency.
+\end{proof}
+
+The same trivialization gives a stronger complex-to-building
+statement on a surface. If $b\in B_{\C}$ has normal multiplicity-one
+support, \emph{every} irreducible component of the pointwise spectral
+locus through $b$ lies entirely in $B_{\C}$ and in $B_K$ at every
+prime. To see this, take a smooth pointed algebraic parameter curve
+general in any such component. On the smooth family of resolved
+pairs, transport the integral classes $c_1(L)$ of the realizing
+modules. Each transported class stays of type $(1,1)$: its rational
+multiple in \eqref{candidate} is the same combination of relative
+canonical and exceptional divisor classes. It is the Chern class of
+a holomorphic line on the total family over a sufficiently small
+analytic disk. Indeed the class extends integrally by smooth
+triviality and its image in $H^2(\mathcal O)$ vanishes fibrewise;
+over the Stein disk cohomology and base change identifies this
+image with a section of the locally free $R^2g_*\mathcal O$,
+where $g$ is the smooth proper family. Apply the exponential
+sequence. The central line can differ from the chosen one by
+$\Pic^0(Z)$, which does not change the N\'eron--Severi class of
+its pushforward determinant. The family of perfect derived
+pushforwards on $X$ times the disk has a determinant line whose
+integral Chern class is constant on the fibres, also for a direct
+sum of components. Thus each nearby fibre satisfies the full
+criterion and one scalar twist from $\Pic^0(X)$ corrects the
+total determinant there. Since $B_{\C}$ is algebraically closed,
+a curve whose general point avoids it cannot have such a disk.
+It follows that the chosen component lies in $B_{\C}$. The
+compactly supported degree theorem, as used in \cite{Periods},
+puts it in $B_K$.
+
+Intersecting two relations from $C_D$ gives
+$\sum_i e_i e_i'=0\pmod3$, since $D_i^2=-3$. A character
+detecting every link therefore requires $3\mid t$. This last
+numerical condition alone is automatic for these embedded germs:
+$-t=\int_Z(p_1(TZ)-f^*p_1(TX))=
+3(\operatorname{sign} Z-r\operatorname{sign}X)$ by the signature
+theorem. Condition \eqref{conditions} tests divisibility of a
+divisor class and can be computed from intersections, even when
+this numerical congruence gives no obstruction.
+
+In particular, suppose $0<t\le9$ under the hypotheses of
+Corollary~\ref{three}. Then condition (4) holds if and only if
+each $m_i$ is nonzero in $H_1(U,\Z)$. To see this, assume all $m_i$
+are nonzero. Each coordinate of a uniformly distributed vector of
+$C_D$ is nonzero with probability $2/3$. The average number of
+nonzero coordinates is $2t/3$, and the average over nonzero
+vectors is strictly greater. Every weight is divisible by three
+by self-orthogonality. Since $t\in\{3,6,9\}$ and $t-3\le2t/3$,
+some vector has weight $t$. The converse follows directly by evaluating
+the character. The same proof applies without any rank or torsion
+condition by testing nonvanishing of the images in $\overline M_D$
+and using its character subspace of $C_D$. For a primitive exceptional lattice with $t>0$,
+$C_D=0$; if such a support occurs as a building spectrum, it
+cannot belong to the complex image, regardless of residue prime.
+
+\section*{Residue characteristic greater than three}
+\begin{corollary}\label{larger}
+For $p>3$ the two determinant-one images agree on normal
+multiplicity-one spectral surfaces, including disconnected supports
+and full Berkovich inputs. The building-to-complex direction uses
+the smooth-sheet meridian theorem and the singular microsheaf
+Theorem~A of \cite{Normal}. The complex-to-building direction
+holds at every prime.
+\end{corollary}
+\begin{proof}
+For a classical input, construct the same global module $M^0$
+on each component using a faithful character of the finite residue
+field's multiplicative group. The total determinant is trivial and
+$a_\perp=0$ on each resolution, by the same logarithmic calculation.
+Each singular germ has the embedded cubic model by the geometric
+classification in \cite{Normal}. We check the remaining local
+indices.
+
+On the punctured cubic germ the integral spin structure is unique,
+since its link is $S^3/\mu_3$. The cubic local theorem shows that
+the microstalk line in this spin convention has monodromy of
+order three. On the projection-\'etale open part of the punctured
+germ this is the same lattice microsheaf as used to define
+$\varepsilon$, expressed there in the graph convention.
+Indeed the local phase lifts to the real part of the holomorphic
+primitive plus a constant. The isolated graded quotient on each
+graph and its continuation are the microstalks of the local
+lattice sheaf. Quotienting by a constant lattice does not affect
+these positive microstalks, as in the clean-germ construction
+in \cite{Normal}. The spin furnished on these graphs by the
+smooth base ball and the restriction of the intrinsic integral spin
+can differ by a sign local system. Squaring removes precisely this
+ambiguity. The two squared characters therefore coincide on the
+punctured germ, since its projection-\'etale open surjects on
+fundamental groups. Applying the faithful coefficient character
+preserves the order three.
+
+It follows that $(M^0|_U)^2\otimes\omega_{U/X}^{-1}$ has
+nontrivial local class at every vertex. Its class is $2j_i-1$
+modulo three. Here a nontrivial flat cubic line has nonzero local
+class, either from the explicit quotient modules or from the
+integral exponential sequence on the lens space. Thus every $j_i$
+is zero or one. Formula \eqref{index} gives $\ch_2=0$ on
+each component's pushforward. The components are disjoint,
+and their stable slope-zero Higgs bundles form a polystable sum
+with the required determinant.
+
+Finally, normality and full multiplicity one are open in the
+pointwise spectral locus near such a datum, by the normalized
+one-parameter family argument of \cite{Periods} and algebraic
+curve selection. Approximate a Berkovich input by classical
+points over finite extensions in the inverse image of this open.
+Continuity of $h_K$ and closedness of $B_{\C}$ give the upper
+inclusion. The lower one is \cite{Periods}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Normal} Project proof, \emph{Normal spectral surfaces and local
+Riemann--Roch defects}, \nolinkurl{normal_spectral_surfaces.tex}.
+\bibitem{Det} Project proof, \emph{The determinant of the odd-residue
+microlocal spectral line}, \nolinkurl{odd_residue_smooth_spectral_fixed_determinant.tex}.
+\bibitem{Periods} Project proof, \emph{Normal spectral supports and
+fixed-scale Hitchin images}, \nolinkurl{normal_multiplicity_one_spectral_components_by_periods.tex}.
+\bibitem{SvS} C. Sevenheck and D. van Straten,
+\href{https://www-user.tu-chemnitz.de/~sevc/Rigid.pdf}
+{Rigid and complete intersection Lagrangian singularities}.
+\end{thebibliography}
+\end{document}

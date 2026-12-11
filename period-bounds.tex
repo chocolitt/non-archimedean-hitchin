@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[margin=.93in,top=.9in,bottom=.9in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{.35ex}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\V}{\mathbb V}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\DeclareMathOperator{\Hom}{Hom}
+\title{Relative periods and spectral projections}
+\date{}
+% Companion to integrality-shorter.tex, SHA-256 c9717ba224a08ad0df2d2ccac3a6aa9f4728e814244f83bec2de6657db279186.
+\begin{document}
+\maketitle
+The period group of the Liouville form~$\lambda$ on a spectral cover~$S$ need not be discrete. For changes of sheet we bound each integral coordinate of a relative period in terms of its absolute value. The estimate holds already for a finite splitting, for changes larger than its error. We use it to construct the spectral projections by spherical completeness.
+
+We use the notation of \emph{The non-archimedean Hitchin map and integrality of rigid local systems}. The construction uses~\S\S2--4.4 and Lemmas~5.3.4 and~5.3.5 of that manuscript.
+
+\section{Coordinates on the period group}
+Let~$\pi\colon S\to X$ be a reduced spectral cover of a compact connected K\"ahler manifold. Fix a Hermitian metric on~$X$, write~$y=(x,\xi_y)$ for a point of~$S_x$ and put
+\begin{equation*}
+ \Lambda=\left\{\int_\gamma\lambda:\gamma\in H_1(S,\Z)\right\}\subset\C\,.
+\end{equation*}
+Since~$S$ is compact and triangulable, $\Lambda$ is free abelian of finite rank. Choose coordinates~$\phi_j\colon\Lambda\to\Z$ for a basis of~$\Lambda$. To compare relative periods at nearby pairs of endpoints we first extend each coordinate to paths.
+
+\begin{lemma}\label{forms}
+For each~$\phi_j$ there is a closed real one-form~$\alpha_j$ on~$S$, locally the differential of a smooth function pulled back from~$X$, such that
+\begin{equation*}
+ \int_\gamma\alpha_j=\phi_j\left(\int_\gamma\lambda\right)
+ \qquad\text{for every closed path }\gamma\,.
+\end{equation*}
+For any such form~$\alpha$, let~$\alpha_y$ be the differential at~$x$ of a local potential on the base near~$y$. For some~$C_\alpha\ge1$ we have
+\begin{equation}\label{bound}
+ \|\alpha_z-\alpha_y\|\le C_\alpha\|\xi_z-\xi_y\|\qquad ((y,z)\in S\times_X S)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the universal cover of each component of~$S$ we seek a real function whose increment under each deck transformation is the prescribed period. This amounts to a section of the corresponding flat affine line bundle. Over each sufficiently small ball in~$X$, the inverse image is a disjoint union of neighborhoods on each of which~$\lambda$ has a primitive. Thus the affine bundle admits a flat section on this inverse image. Average the local sections with a smooth partition of unity on~$X$. In flat coordinates the resulting section is locally the pullback of a smooth function on the base, and its differential has the required periods. Integrals on singular spaces are taken by differences of local potentials.
+
+The left side of~\eqref{bound} vanishes near the diagonal. On the compact complement of such a neighborhood, $\|\xi_z-\xi_y\|$ is bounded below by a positive constant.
+\end{proof}
+
+We may add finitely many exact forms~$dg$ with~$g$ locally the pullback of a smooth function on~$X$. In particular, for fixed~$p$ we can prescribe distinct constant values of~$g$ near the points of~$S_p$, using one bump function on the base. For a relative period~$Z=\int_\eta\lambda$ from~$y$ to~$z$, put~$I_j(Z)=\int_\eta\alpha_j$, with the endpoints understood. This depends only on~$Z$ and its endpoints, by Lemma~\ref{forms}.
+
+Fix~$-\pi/2<\theta<\pi/2$, put~$c=\cos\theta$, and write~$\ell_\theta=e^{i\theta}\R_{>0}$. Consider the conditions
+\begin{equation}\label{tests}
+ Z=ae^{i\theta},\quad a>0,\qquad |I_j(Z)|<16C_{\alpha_j}a\quad\text{for every }j\,.
+\end{equation}
+They are preserved by concatenation. On neighborhoods of a fixed pair~$(q,q')$ over~$p$ choose primitives~$H$ of~$\lambda$ vanishing on~$S_p$. For~$y,z$ specializing to~$q,q'$ write~$f_H=H(z)-H(y)$. For~$a\le A$ only finitely many translates occur in~\eqref{tests}, say
+\begin{equation}\label{offset}
+ Z=d+f_H\,.
+\end{equation}
+Indeed, join~$q$ to~$y$ and~$z$ to~$q'$ locally. The resulting integrals~$d$ differ by elements of~$\Lambda$. Each coordinate of such a difference is bounded by~\eqref{tests} and boundedness of the local potentials. This proves finiteness even when the periods are dense.
+
+\section{Support for finite splittings}
+Let~$\V$ be a local system with harmonic metric and spectral support~$S$, over the field~$F$ of~\S2.1. Let~$P$ be a finite splitting as in Definition~4.1.2. Thus its orthogonal summands are parallel on each chamber and the norm of a parallel vector on sheet~$y$ is proportional to~$e^{-\re H(y)}$. At an oriented crossing write~$J_{zy}=P_z^+|_{\operatorname{im}P_y^-}$. The error~$e(P)$ is the supremum of~$\|J_{zy}\|_x$ for blocks for which the restrictions of~$\im(e^{-i\theta}\xi_y)$ and~$\im(e^{-i\theta}\xi_z)$ to the face differ.
+
+\begin{proposition}\label{support}
+If~$y\ne z$ and~$\|J_{zy}\|_x>e(P)$ at a crossing of an open face at~$x$, there is a relative period~$Z$ from~$y$ to~$z$ satisfying~\eqref{tests} and
+\begin{equation}\label{norm}
+                      \|J_{zy}\|_x\le e^{-ca}\,.
+\end{equation}
+The germ of the face at~$x$ is given by~$Z\in\ell_\theta$.
+\end{proposition}
+
+If~$q\ne q'$ in~$S_p$, choose a complex coordinate~$s+it$ whose coordinate vector~$v$ at~$p$ has minimum norm subject to~$e^{-i\theta}(\xi_{q'}-\xi_q)(v)=1$. Put~$t_y=\im(e^{-i\theta}H(y))$. As in Lemma~5.3.4, on a small box~$|s|,|t|\le\delta$ with the remaining coordinates sufficiently small, each~$t_z-t_y$ increases strictly from negative to positive on the segments in the~$t$-direction, for~$y,z$ specializing to~$q,q'$. On a neighborhood of the side~$s=-\delta$ we may arrange that
+\begin{equation}\label{side}
+ \re(e^{-i\theta}f_H)<-\delta/2,\qquad
+ |A_j(z)-A_j(y)|<5C_{\alpha_j}\delta\,,
+\end{equation}
+where~$A_j$ are potentials of~$\alpha_j$ vanishing on~$S_p$. Indeed, in the first coordinate the derivative of~$e^{-i\theta}f_H$ differs from~$1$ by less than~$1/8$ after shrinking. The differential of~$A_j(z)-A_j(y)$ in this coordinate has norm at most~$2C_{\alpha_j}$ by~\eqref{bound} and the choice of~$v$. Shrink the transverse ball so that at~$s=t=0$ both differences have absolute value~$<\delta/8$. Integrate on general parallel complex lines, passing across the finitely many exceptional points by continuity. The estimates extend to all lines by continuity.
+
+We will use the following consequence of Lemma~5.3.5. Suppose that the source and target groups have been identified with fixed spaces~$W,W'$ whose decompositions change only within sums of equal~$t_y$. On a general vertical segment, the spaces
+\begin{equation*}
+ M_w=\bigoplus_u\Hom(W_u(w),W'_u(w))\subset\Hom(W,W')
+\end{equation*}
+are in direct sum as~$w$ varies. Here~$W_u(w)$ is the sum for~$t_y=u$ at~$w$, and similarly for~$W'_u(w)$. Indeed, the subspace of maps supported on~$t_z>t_y$ increases by~$M_w$ at~$w$. Consequently, if contributions in~$M_w$ add under composition and their sum depends only on the endpoints, vanishing on the left side forces each to vanish throughout the box. Compare a vertical segment with one near the left side, joining the endpoints where all the differences have strict sign. Every open face supporting a contribution is transverse to these segments.
+
+\begin{proof}[Proof of Proposition~\ref{support}]
+For~$q\ne q'$ over~$p$ let~$m(q,q')$ be the maximum of~$e^{-ca}$ over periods satisfying~\eqref{tests} from~$q$ to~$q'$, or zero if none exists. The maximum exists by~\eqref{offset}. Set~$m(q,q)=1$. Concatenation gives
+\begin{equation*}
+                  m(q,q'')\ge m(q,q')m(q',q'')\,.
+\end{equation*}
+Consider both orientations of every face and all limits of its blocks at points~$p$ of its closure. We retain the two limiting sheets~$q,q'$ and use the norm at~$p$. Write~$n(p)$ for the norm of such a block. After subdivision, fix on each face the adjacent chambers and a pair of sheets extending to its closure. For~$n(p)>e(P)$, the equality of tangential derivatives and the normalization of~$H$ give~$t_z=t_y$ on the incident face near~$p$. The norm law gives
+\begin{equation}\label{weight}
+             n(x)=n(p)\exp(-\re f_H(x))\,.
+\end{equation}
+
+Suppose there are blocks with~$n(p)>\max\{e(P),m(q,q')\}$. Their norms have a maximum~$\sigma$. Indeed, otherwise take a strictly increasing sequence of such norms tending to their supremum~$\sigma$. By compactness and finite subdivision we may take a single lifted face with centers~$p_i$ tending to~$p$ in its closure. The limiting norm is~$\sigma$. By~\eqref{weight},
+\begin{equation*}
+          \re f_H(p_i)=\log(\sigma/n(p_i))>0,\qquad t_z(p_i)=t_y(p_i)\,.
+\end{equation*}
+If~$q\ne q'$, failure to attain the supremum gives~$m(q,q')\ge\sigma$. A maximizing period~$d$ continues to~$d+f_H(p_i)$, still satisfying the strict inequalities~\eqref{tests} and the required bound by~\eqref{weight}. If~$q=q'$, take~$d=0$ instead. All the~$I_j$ of the short path through~$q$ vanish since the potentials are pulled back from the base. Both cases contradict the choice of the sequence.
+
+Fix a maximizing block at~$p$ from~$q$ to~$q'$. We have~$q\ne q'$ and~$\sigma<1$. Indeed, by Lemma~4.3.1 the residue filtration at~$p$ is the direct sum of the filtrations of the parallel groups, with the labels in each group given by the sheets specializing to its point over~$p$. Each of these filtrations is locally split by the argument of Lemma~4.3.2 applied to that group. By uniqueness, rotation preserves this direct sum. Intersecting opposite steps for~$y$ as in~\S4.2 therefore gives a summand in the prescribed group. Thus every block of norm one at~$p$ stays in its group.
+
+In a product of comparisons near~$p$, a term from~$q$ to~$q'$ involving only blocks of norm~$>\sigma$ at~$p$ has norm at most~$m(q,q')<\sigma$. Every term that remains modulo maps of norm~$<\sigma$ has exactly one factor of norm~$\sigma$ and all others of norm one. The former goes from~$q$ to~$q'$. Divide by a scalar of absolute value~$\sigma$ and reduce at~$p$. Use the reduced comparisons to identify the two groups with fixed spaces~$W$ and~$W'$, respectively. The contributions add in~$\Hom(W,W')$. Their sum depends only on the endpoints since the original comparisons multiply to the identity around a circuit. Each contribution belongs to~$M_w$ by tangential equality.
+
+On the left side of the box a contributing block would have norm~$>\sigma$ at~$x$, by~\eqref{side} and~\eqref{weight}. By maximality it has a period~$Z$ satisfying~\eqref{tests} and~\eqref{norm} there. Returning the endpoints to~$p$ replaces~$Z$ by~$d=Z-f_H$. Its parameter increases by more than~$\delta/2$, while~$I_j(Z)-I_j(d)=A_j(z)-A_j(y)$ has absolute value~$<5C_{\alpha_j}\delta$. Thus~$d$ satisfies~\eqref{tests}, and~\eqref{weight} gives~$\sigma\le m(q,q')$, a contradiction. The transverse segment calculation forces all the contributions to vanish, contradicting the chosen block. This proves the bound. At an ordinary crossing the derivative of~$Z$ is~$\xi_z-\xi_y\ne0$, giving the assertion about the face.
+\end{proof}
+
+\section{Existence of the projections}
+The list in~\eqref{offset} is independent of the splitting. We use this to minimize the error.
+
+\begin{corollary}\label{convergence}
+For every~$-\pi/2<\theta<\pi/2$ there are finite splittings of arbitrarily small error.
+\end{corollary}
+
+\begin{proof}
+Suppose~$d_*=\inf_P e(P)>0$. Take finite splittings~$P_n$ with~$d_n=e(P_n)$ decreasing to~$d_*$ and~$d_1<1$, using Lemma~4.3.2. By Proposition~\ref{support}, every off-diagonal block of~$P_n$ of norm~$>d_n$ occurs on a wall of parameter at most~$-c^{-1}\log d_*$. By~\eqref{offset} and Lemma~3.1.2 a single finite subdivision suffices for all these walls. Refine by the chambers of~$P_1$ and subordinate the subdivision to the charts with primitives, trivializing the sheets and~$\V$ on each chamber, with the sheets extending continuously to its closure.
+
+On such a chamber put~$R=P_1$ and~$G_n=\sum_y P_{n,y}R_y$ wherever~$P_n$ is defined. By~(4.8), $\|G_n-1\|_x\le d_1$ and~$\|G_n-G_m\|_x\le\max(d_n,d_m)$. Hence~$G_n$ is an isometry and~$P_{n,y}=G_n R_yG_n^{-1}$. Every jump of~$G_n$ inside the chamber has norm at most~$d_n$ by the block formula following Definition~4.1.3.
+
+Choose flat orthogonal bases of the summands of~$R$ with basis norms~$e^{-\re H(y)}$. For a matrix entry~$g_n$ of~$G_n$ from~$y$ to~$z$ put~$w=\exp(\re H(y)-\re H(z))$. The operator norm is the maximum of~$w|g_n|$ over the entries. Triangulate the closed chamber compatibly with its interior so that~$w$ is affine on each simplex~\cite[Lemma~4]{Shiota}. On each open simplex of full dimension consider the balls in~$F$
+\begin{equation}\label{balls}
+                 \overline B\big(g_n(x),d_n/w(x)\big)
+\end{equation}
+for all~$n$ and all~$x$ in the common domain of the splittings there.
+
+Any two of these balls meet. For~$n\le m$ compare~$g_n(x)$ with~$g_m(x)$, then join~$x$ to~$x'$ in~$\{w>t\}$ for~$0<t<\min(w(x),w(x'))$. This set in the open simplex is connected. Perturb the path there to be transverse to the faces of~$P_m$ and avoid the lower strata. The jump bound and the ultrametric inequality give~$|g_m(x)-g_m(x')|\le d_m/t$. Letting~$t$ increase to the minimum gives
+\begin{equation*}
+ |g_n(x)-g_m(x')|\le\max\{d_n/w(x),d_m/w(x')\}\,.
+\end{equation*}
+Thus the balls~\eqref{balls} are nested. Spherical completeness of~$F$ gives a common entry.
+
+Make these choices separately for each entry, then take a common refinement of the finitely many triangulations. The resulting piecewise parallel matrix~$G$ satisfies~$\|G-G_n\|_x\le d_n$ for every~$n$. In particular~$\|G-1\|_x\le d_1$ since~$G_1=1$. By continuity~$G$ is an isometry throughout each new chamber, so~$Q_y=GR_yG^{-1}$ defines a finite splitting. We have~$d(Q,P_n)\le d_n$ and hence~$e(Q)\le d_n$ by~(4.4). Thus~$Q$ attains the positive infimum, contradicting the strict improvement of Lemma~4.4.1.
+\end{proof}
+
+The comparison estimate~(4.8) now gives the limiting projections as in Proposition~4.1.4. Suppose henceforth that no nonzero absolute period lies on~$e^{i\theta}\R$. By Lemma~5.3.2 every nonzero limiting block occurs with the same norm in a sufficiently accurate finite splitting. Proposition~\ref{support} applies, and the relative period on the ray is unique. In particular the bounds~\eqref{tests} hold for this same period however we enlarge our finite list of forms.
+
+This proves both assertions of Lemma~5.4.1. Indeed,~\eqref{offset} gives finiteness for bounded~$a$, however small the norm of the block. At~$p$ include the differential of a function constant near each~$q\in S_p$ with distinct values there. For sufficiently small~$a$, \eqref{tests} forces both sheets to specialize to the same~$q$. For the original forms the~$I_j$ are then the integer coordinates of~$Z-f_H$, since the short path through~$q$ has zero integral for every~$\alpha_j$. They vanish for sufficiently small~$a$, so~$Z=f_H$.
+
+\section{Continuation of the changes of sheet}
+For the inverse construction the issue is uniformity as~$a$ approaches the upper endpoint of an interval of definition. The same inequalities follow from flatness around small loops. We use the terminology of Definition~6.3.1.
+
+\begin{proposition}\label{continuation}
+Let a continuation be given for~$0<a<A<\infty$. The period of every nonzero off-diagonal block satisfies~\eqref{tests}. In particular, locally one finite list of walls suffices for the entire interval~$0<a<A$.
+\end{proposition}
+
+\begin{proof}
+Suppose a relative period of a nonzero change violates~\eqref{tests}. Include the limits on the closures of the supporting faces, with their ordered pairs of endpoints. Among violations with positive parameter take one of least parameter~$b$, at~$p$ and from~$q$ to~$q'$. Indeed, we may first restrict to parameters at most that of a given violation and use a finite subdivision for a slightly larger bound below~$A$. On each connected lifted face carrying the block, $\im(e^{-i\theta}f_H)$ is constant by tangential equality. Thus the translate~$d$ in~\eqref{offset} is constant, since no nonzero absolute period lies on the line of the ray. The period and its coordinates therefore extend to the closure.
+
+Near each point the prescribed changes of sufficiently small parameter go through a single point of the central fiber. All their~$I_j$ vanish, so compactness excludes a sequence of violations tending to zero. The violation of a strict inequality is closed at positive parameter.
+
+Since~$e^{i\theta}\R\cap\Lambda=\{0\}$, we have~$q\ne q'$. Fix~$b<A'<A$ and shrink the box about~$p$ until all remaining faces for the cutoff~$A'$ are incident to~$p$. Consider the circuit identity for the block from~$q$ to~$q'$ of central parameter~$b$. Here the central parameter of a crossing is the absolute value of its limiting period at~$p$. A chain from~$q$ to~$q'$ with two or more positive central parameters has each of them strictly less than~$b$, since they add to~$b$. Each corresponding period satisfies~\eqref{tests} by minimality. Their sum would satisfy~\eqref{tests} as well, a contradiction.
+
+Thus each contributing term has just one change between the two groups. All other factors are the prescribed transports within the groups, which identify their sums with~$W_q,W_{q'}$. In these identifications the contributions add and their sum depends only on the endpoints by the circuit identity. Each belongs to the corresponding~$M_w$. On the left side of the box a nonzero contribution would have parameter strictly less than~$b$ by~\eqref{side}. Its period would satisfy~\eqref{tests} there, and hence at~$p$ by the same calculation as in Proposition~\ref{support}. The transverse segment calculation again gives a contradiction. Finiteness follows from~\eqref{offset}.
+\end{proof}
+
+This gives the finiteness in Lemma~6.3.2 without condition~(2) of Definition~5.2.1. Local constancy on each open face follows by applying the circuit identity in a small rectangle with a cutoff between the parameter at the point and~$A$.
+
+\medskip
+\noindent\emph{Agreement below the cutoff.} The same argument with transverse segments allows us to dispense with condition~(3) as well.
+
+In the proof of Lemma~6.3.2 fix~$q<q'$ of central parameter~$A$ at~$p$. Work on the interval~$[q,q']$ in the order of~\S6.2. On the box with coordinates~$(s+it,x')$ used there, compare the constructed blocks with the given ones for~$a<A$. They agree near the left side and on all proper subintervals of~$[q,q']$. Shrink the box at the outset so that every wall in the finite list meeting it is incident to~$p$, and the parameters on the walls from the group of~$q$ to that of~$q'$ exceed~$A/2$.
+
+Suppose the two assignments differ on a block from the group of~$q$ to that of~$q'$ at~$(s_0+it_0,x'_0)$, and choose~$b'$ strictly between the parameter there and~$A$. In~$S\times_X S$ take the closure of the locus where such blocks differ and~$a\le b'$, retaining the ordered pair of sheets. Intersect this closed set with~$x'=x'_0$ and~$s\le s_0$. The intersection is compact inside the box, since there is agreement near the left side and no equality~$t_z=t_y$ near the top or bottom. Minimize~$a$ on this intersection, using~\eqref{offset}. Write~$r$ for the image of a minimizer, $u,v\in S_r$ for its two entries and~$b$ for its parameter. Thus~$0<b<b'<A$.
+
+Recenter at~$r$ in the same coordinate directions. On the left side of a smaller box in the slice~$x'=x'_0$, all equalities between sheets specializing to~$u,v$ have parameter~$<b$, by the derivative estimate of Lemma~5.3.4. They have~$s<s(r)$, so none lies in the closed set above. By compactness the same exclusion holds after thickening this side in the transverse directions. Here it matters that we took the closure before restricting to the slice.
+
+Compare the two circuit identities from~$u$ to~$v$ near~$r$. For the original data take a cutoff strictly between~$b$ and~$b'$. For the constructed data use the identity on~$[q,q']$ at~$p$. All changes respect the order at~$p$ since their supporting faces are incident to~$p$. Thus the chains under consideration stay in~$[q,q']$, and their parameters at~$r$ sum to~$b$ by telescoping. After shrinking, every factor needed is below the cutoff. A discrepancy of smaller central parameter at~$r$ would give a point of the same closed set over~$r$ with smaller parameter. Hence terms with two or more positive central parameters agree. The centered transports also agree, since each is within one of the original groups. In the identifications with~$W_u,W_v$ the remaining differences add, with sum depending only on the endpoints. They vanish near the left side. The transverse segment calculation forces equality throughout the smaller box, contradicting the choice of~$r$.
+
+\begin{thebibliography}{Shi}
+\bibitem[Shi]{Shiota} M.~Shiota, \href{https://doi.org/10.1090/S0002-9947-1989-0958902-3}{Piecewise linearization of real-valued subanalytic functions}, Trans. Amer. Math. Soc. \textbf{312} (1989), 663--679.
+\end{thebibliography}
+\end{document}

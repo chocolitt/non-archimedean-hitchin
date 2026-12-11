@@ -1,0 +1,394 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\title{The mixed-characteristic Hitchin image near zero}
+\date{}
+\begin{document}
+\maketitle
+
+Let $X$ be a smooth projective complex variety, $\Gamma=\pi_1(X)$,
+$r\ge 1$, and $K/\Q_p$ a finite extension. Use the additive valuation
+$v=-\log|\cdot|$ and the same apartment coordinates in all buildings.
+Write $B_K\subset H$ for the full Berkovich image in the question, and
+$D_s(b)_j=s^jb_j$. Fix a finite presentation with $d$ generators.
+Let $\mathcal R$ be the scheme-theoretic closure of the reduced
+characteristic-zero framed representation variety in $\SL_r^d$ over
+$\Z$. Its ideal is the contraction of the radical of the
+generic-fiber relator ideal. It is flat over $\Z$ since it is torsion-free.
+The model is stable under conjugation, also after base change:
+conjugation preserves the generic fiber and the product with $\GL_r$
+is flat. Generator changes and their inverses are given by integral
+word maps, so the construction is independent of the presentation.
+
+Put $k=\F_p$. Let $B_p^{\rm hor}$ be the closure in $H$ of the spectra
+of semisimple representations belonging to $\mathcal R_k(F)$, where
+$F$ ranges over the finite extensions of $k((u))$, with $v(u)=1$.
+We use framed matrices to define this set; no assertion on commutation
+of GIT quotients with reduction is needed.
+
+\begin{theorem}\label{main}
+There is a neighborhood $V$ of zero in $H$ for which
+\[
+ B_K\cap V=B_p^{\rm hor}\cap V.
+\]
+The set $B_p^{\rm hor}$ is a closed cone for the positive weighted
+dilations. For fixed norms on the coefficient spaces one can take
+$V=\{b:\max_{2\le j\le r}\|b_j\|^{1/j}<\epsilon\log p\}$ with one
+$\epsilon>0$ independent of $p$ and $K$, for $r\ge2$ and absolute
+values extending the usual ones on $\Q_p$.
+Consequently, for every bounded $D\subset H$,
+$D_{1/s}B_K\cap D=B_p^{\rm hor}\cap D$ for all sufficiently small
+$s>0$.
+\end{theorem}
+
+We use the analytic results of the companion note \cite{asym}: one
+smooth complete-intersection curve $i:C\hookrightarrow X$ detects $H$,
+its fundamental group surjects onto $\Gamma$, and restriction computes
+the corresponding harmonic differentials. For $X$ a curve take $C=X$.
+In particular $B_K$ is closed by the trace bound in \cite[\S7]{asym}.
+All representations constructed below satisfy the relations of
+$\Gamma$, and their spectral comparison is on $C$. Dimension zero
+is immediate. Fix norms on the summands of $H$ and write
+$N(b)=\max_{2\le j\le r}\|b_j\|^{1/j}$. The case $r=1$ is immediate.
+
+To see conicity, write a residual local field as $k'((\pi))$ with
+$v(\pi)=1/e_0$. For positive integers $a,d$ embed it into $k'((t))$
+by $\pi\mapsto t^a$, and regard the target as a finite extension of
+$k((u))$ by $u\mapsto t^{e_0d}$. This multiplies the source valuation
+by $a/d$. The representation equations are over $k$ and the induced
+building inclusion scales apartment coordinates by $a/d$.
+Harmonicity and spectra pass to this convex subbuilding.
+Closedness gives conicity for all positive real factors.
+
+\section{Finite lattice data for a harmonic map}
+Let $E$ be any nonarchimedean local field with uniformizer $\pi$.
+Let $f:\widetilde C\to\mathcal B(\SL_r,E)$ be a Lipschitz
+$\sigma$-equivariant harmonic map for $\sigma:\Gamma\to\SL_r(E)$.
+Fix a relatively compact open $U\subset\widetilde C$ whose translates
+cover $\widetilde C$. There are only finitely many deck transformations
+$g$ with $g\overline U\cap\overline U\ne\varnothing$. Write the same
+letter for their images in $\Gamma$, choosing words in its generators.
+Local finiteness of the building gives a finite subcomplex $Q$
+containing $f(\overline U)$; let $Q'$ be its union with the finitely
+many $\sigma(g)Q$. For each vertex $v$ of $Q'$, choose a lattice
+representative $L_v=G_v\mathcal O_E^r$ whose determinant exponent
+belongs to $\{0,\ldots,r-1\}$ relative to the standard volume form.
+Thus $\sigma(g)L_v=L_{\sigma(g)v}$ for $v\in Q$.
+
+For each subset of the finitely many simplices of $Q'$ that lies in
+a common apartment, record a single basis $A$ for such an apartment.
+For each vertex $v$ of these simplices record integers
+$m_{A,v,1},\ldots,m_{A,v,r}$ with
+\[
+ L_v=A\,\operatorname{diag}(\pi^{m_{A,v,1}},\ldots,\pi^{m_{A,v,r}})
+            \mathcal O_E^r.
+\]
+There are finitely many recorded data. Define a valued-field formula
+$\Phi(t)$, $t\ne0$, with integral coefficients. Its unknowns are a
+tuple $\rho$ of determinant-one generator matrices satisfying the
+relators of $\Gamma$, vertex frames $G'_v$, and apartment frames $A'$.
+All frames are arbitrary invertible matrices, subject to
+\begin{align*}
+ (G'_v)^{-1}A'\operatorname{diag}(t^{m_{A,v,1}},\ldots,t^{m_{A,v,r}})
+       &\in\GL_r(\mathcal O),\\
+ (G'_{\sigma(g)v})^{-1}\rho(g)G'_v&\in\GL_r(\mathcal O)
+                 &&(v\in Q,\ g\text{ a gluing word}).
+\end{align*}
+Membership is the condition that the entries of the matrix and its inverse
+have nonnegative valuation. These auxiliary conditions impose only
+inequalities on rational functions regular on the scheme of invertible
+frames and $t\in\mathbb G_m$.
+
+\begin{lemma}\label{carrier}
+In any nonarchimedean local field $E'$ where $\Phi(t)$ has a solution
+with $v(t)>0$, the semisimplification of the resulting representation
+has spectrum $D_{v(t)/v(\pi)} b$, where $b$ is the spectrum of $f$.
+\end{lemma}
+\begin{proof}
+On each simplex send its vertices to the homothety classes of
+$G'_v\mathcal O_{E'}^r$ and interpolate affinely in its recorded
+apartment. The exponent lists give a homothety with ratio
+$s=v(t)/v(\pi)$ in apartment coordinates. The interpolations agree on
+common faces by uniqueness of geodesic interpolation in a CAT(0) space.
+Any two source simplices lie in some common apartment, for which the
+list includes a witness. Thus the resulting map on $Q'$ scales the
+distance between any two of its points by $s$. For the chosen gluing
+words it intertwines the actions on $Q$, first on vertices by the
+second condition and then on simplices. Composing with $f$ on $U$
+and extending equivariantly gives a locally Lipschitz map on
+$\widetilde C$.
+
+On a regular disk in $U$, $f$ takes values in one source apartment.
+The simplices whose relative interiors meet that image all belong
+to that apartment, which is a subcomplex of the simplicial building.
+One recorded apartment therefore contains these simplices together.
+Apartment changes on the intersection are affine Weyl isometries.
+In the corresponding target frame the transplanted coordinates are
+harmonic, and their derivatives are the source derivatives multiplied
+by $s$, up to permutation. The map is harmonic there since a flat
+admits a nonexpanding projection. The singular set of $f$ has zero
+$\mathcal H^1$ measure on $C$ \cite[Theorem 1.1]{BDM}. Harmonicity
+extends across it: the distance to harmonic Dirichlet replacement is
+locally Lipschitz in the interior, subharmonic off that set, and has
+zero boundary trace. Cover the exceptional set by disks of arbitrarily
+small sum of radii and use cutoffs with arbitrarily small $L^1$ gradient.
+The distance is distributionally subharmonic on the disk, hence zero.
+The exterior-minor and invariant-subspace argument of
+\cite[\S4]{asym} passes this harmonic map to the semisimplification and
+preserves its spectral polynomial. If needed one can first work in the
+complete ultralimit building of the algebraic closures at constant
+scale to have all real weights in the value group. The source and
+semisimplified local-field buildings embed convexly there, so comparison
+also identifies the spectrum with that of the local-field character.
+\end{proof}
+
+\section{A common truncation in the two characteristics}
+Let $M$ be a finite extension of $\Q_p$, of residue field $k'$ and
+absolute ramification index $e$. Set $\lambda=\log p$. For a
+uniformizer $\pi_M$, one has $v_M(\pi_M)=\lambda/e=:\ell$.
+Give $P=k'((t))$ the valuation $v_P(t)=\ell$. There is an isomorphism
+\[
+ \mathcal O_M/(p)\simeq k'[t]/(t^e)
+       \simeq\mathcal O_P/(t^e),\qquad \pi_M\longleftrightarrow t .
+\]
+Indeed $M$ is generated over its maximal unramified subfield by
+$\pi_M$ with Eisenstein minimal polynomial, whose reduction is $t^e$.
+The isomorphism respects the residue of every integer. It also respects
+the ideals specifying all valuation depths up to $\lambda$.
+
+In either direction choose a representative $\tau(a)$ of the
+corresponding residue class for every unit $a$, taking $\tau(1)=1$.
+Extend by $\tau(0)=0$ and
+$\tau(\pi^m a)=(\pi')^m\tau(a)$ for units $a$ and $m\in\Z$, where
+$\pi,\pi'$ are the corresponding uniformizers. This gives a
+valuation-preserving map of sets. For an integral polynomial $f$ of
+degree $d$ and inputs with $v(x_i)\ge-h$, it satisfies
+\[
+ v\big(f(\tau x)-\tau(f(x))\big)\ \ge\ \lambda-d(h+\ell).
+ \tag{1}
+\]
+To see this multiply the expression by $(\pi')^{dm}$ with
+$m=\lceil h/\ell\rceil$. All inputs $\pi^m x_i$ are integral. The
+two resulting expressions have the same image in the common truncation
+since its identification is a ring homomorphism. This proves (1),
+in both directions, with the coefficients interpreted in the respective
+prime fields. We will also use division by determinants: a denominator
+of valuation bounded in absolute value by $h$ costs at most a fixed
+multiple of $h$ in this estimate, provided $\lambda$ exceeds that multiple.
+Powers $\pi^m$ appearing in the lattice conditions are treated as inputs
+with valuation $m\ell$, independently of the integer exponent.
+
+\section{Correcting the group relations}
+Consider a sequence of matched pairs of fields as above, allowing the
+prime $p_n$ to vary. Put $\lambda_n=\log p_n$ and take positive numbers
+$s_n$ with $s_n/\lambda_n\to0$ and meshes $\ell_n\le s_n$. In each pair choose
+one side as source, consistently for the sequence. Suppose the source
+generator tuples $x_n$ belong to $\mathcal R$ over that field
+(or to $\mathcal R_{\F_{p_n}}$ in characteristic $p_n$), and that all their
+entries have valuation at least $-c s_n$. Let $y_n=\tau_n(x_n)$ in
+the target fields. Given any fixed $J>0$, for ultrafilter-almost every
+$n$ there are exact target tuples $x'_n$, over finite extensions,
+with
+\[
+ x'_n\in\mathcal R,\qquad
+        v(x'_n-y_n)>J s_n\quad\text{entrywise}.                 \tag{2}
+\]
+Here and below $\mathcal R$ on a target field means its base change to
+that field, including its horizontal special fiber in characteristic $p$.
+
+To prove this take the ordinary field ultraproduct $E$ of the algebraic
+closures of the target fields. It is algebraically closed. Give it
+the coarse valuation ring
+\[
+ A=\{a:v_n(a_n)/s_n\text{ is bounded below along the ultrafilter}\},
+ \qquad
+ \mathfrak m_A=\{a:v_n(a_n)/s_n\longrightarrow_\omega+\infty\}.
+\]
+This is a nontrivial valuation ring with algebraically closed residue
+field $L$. If $p_n=p$ is fixed then $L$ has characteristic $p$;
+if $p_n\to\infty$ it has characteristic zero. The tuple $y=[y_n]$
+lies in $A$. Use fixed integral generators of the ideal defining
+$\mathcal R$. By (1) their values at $y$ lie in $\mathfrak m_A$
+since $\lambda_n/s_n\to\infty$. Thus $\bar y\in\mathcal R(L)$.
+
+We recall the lifting fact used here. If $Y$ is affine of finite
+presentation and flat over a valuation ring $A$ with algebraically
+closed fraction field $E$, any rational point of its closed fiber
+lifts to $Y(A)$. Indeed by going down for the flat morphism there is a
+point of its generic fiber specializing to that point. Dominate the
+local domain of its reduced closure at the closed point by a valuation
+ring. Its restriction to $E$ contains and dominates $A$, hence equals
+$A$. In this valued extension the generic coordinates satisfy the
+defining equations and are congruent to the chosen representatives
+of the given residue coordinates. These conditions are existential
+over $(E,A)$: congruence means that their difference belongs to the
+maximal ideal. Extend the witnessing valuation to an algebraic closure.
+Model completeness of algebraically closed nontrivially valued fields
+\cite{Rob} now supplies a solution in $E$, which belongs to $A$.
+
+Apply this fact to $\mathcal R_A$, flat by base change. Its lift is
+congruent to $y$ modulo $\mathfrak m_A$. Represent the lift by tuples
+in the target algebraic closures. All the finitely many equations hold
+on an ultrafilter-large set, and there every prescribed bound in (2)
+holds after another restriction to an ultrafilter-large set. Each
+finite tuple is defined over a finite local extension.
+
+\section{Uniform control of the lattice comparisons}
+Suppose now that the source spectra $b_n$ have $N(b_n)=s_n>0$
+with $s_n/\lambda_n\to0$.
+When using a modified equal-characteristic valuation, $b_n$ denotes
+the spectrum in that normalization. On the detecting curve the compact
+family of polynomials with coefficients $D_{1/s_n}i^*b_n$ has uniformly
+bounded roots locally in a fixed metric. On regular disks these roots
+are the derivatives of the scaled real apartment coordinates. The
+uniform essential bound on the derivative gives a Lipschitz bound
+$c s_n$ on fixed compact source regions for the unscaled harmonic maps.
+Here $c$ depends on the curve, the chosen norms and the region.
+Choose a source basepoint in $U$. After a finite local extension a
+vertex of standard type approximates its image to within $s_n$.
+Indeed real apartment coordinates can be approximated by values of
+scalars over sufficiently ramified extensions, with zero sum.
+Conjugate so this vertex is the standard point. Equivariance bounds
+the displacements of the finitely many generators and gluing words,
+since each lifts to a fixed deck transformation. Thus the valuations
+of the entries of the generator matrices and their inverses are
+bounded below by $-c_1s_n$.
+
+Use the preceding finite-complex construction at each index.
+The vertices needed for $Q$ lie within $O(s_n)$ of the standard
+point: take the simplices meeting $f(\overline U)$ and their faces,
+whose diameters are $O(\ell_n)$. The additional translates in $Q'$
+also lie in this ball after increasing its constant. The determinant
+normalization of $L_v$ costs at most $r\ell_n$. It follows from the
+elementary divisors relative to the standard lattice that every
+basis $G_v$ of $L_v$ and its inverse have all entries of valuation
+at least $-c_2s_n$. In each recorded apartment choose its frame to
+be adapted to one of its listed vertex lattices and to span that
+lattice, by rescaling the original columns. The frame and its inverse
+satisfy the same bound. For each other listed vertex we then have
+$|m_{A,v,j}|\ell_n\le c_3s_n$: its distance from the first vertex
+bounds all differences of exponents and their determinant normalizations
+bound the sum. All constants are independent of the number of simplices
+and apartments in the diagram.
+
+Lift the frame entries by $\tau_n$. Their determinants have valuation
+$O(s_n)$ and (1) ensures that the lifted frames remain invertible for
+large $n$. For the generator tuple use (2). We check the two displayed
+lattice conditions defining $\Phi$ for these lifts and $t=\pi'$.
+Every entry of a matrix in those conditions or of its inverse is a
+rational expression in a bounded number of scalars of valuation
+$\ge-c_4s_n$, with bounded degree and with denominator a product of
+frame determinants of valuation $O(s_n)$. Inverses of determinant-one
+generator matrices are given by their adjugates. The only deck words
+are the fixed gluing words, and both signs of the powers of $\pi$ are
+inputs of valuation bounded in absolute value by $c_3s_n$. Formula
+(1) therefore compares each expression on the source with the same
+expression on the lifted tuple to precision at least
+$\lambda_n-c_5s_n$. Changing the generator entries by (2) costs precision
+at worst $(J-c_6)s_n$, by the polynomial difference formula after
+clearing the same denominators. Choose $J>c_6$. Both errors now have
+strictly positive valuation. Consequently every originally integral
+entry, of the matrix and its inverse, remains integral. These
+estimates hold for all entries in all comparisons at one index,
+because the constants depend only on $r$, the ball bound and the fixed
+gluing words. They have no dependence on the cardinality of the diagram.
+Lemma~\ref{carrier} realizes exactly $b_n$ over the target field on an
+ultrafilter-large set of indices. Semisimplification preserves the
+special-fiber condition since it is obtained in the conjugacy orbit
+closure.
+
+\section{Matching the meshes and concluding the proof}
+If no uniform $\epsilon$ exists for the first inclusion, choose
+$b_n\in B_{K_n}\setminus B_{p_n}^{\rm hor}$
+with $N(b_n)/\lambda_n\to0$. Take classical counterexamples by
+density and closedness of each $B_{p_n}^{\rm hor}$. Use
+representations over finite extensions of $K_n$.
+Extend further for the basepoint approximation and until the mesh
+satisfies $\ell_n\le N(b_n)$. Choose the matching equal-characteristic
+field as above. Every horizontal spectrum for its modified valuation
+belongs to $B_{p_n}^{\rm hor}$ by conicity. The exact transfer contradicts
+the choice of $b_n$.
+
+Conversely if the second inclusion has no uniform $\epsilon$, choose
+classical residual spectra in $B_{p_n}^{\rm hor}\setminus B_{K_n}$
+with $N(b_n)/\lambda_n\to0$, using closedness of $B_{K_n}$. For each
+pair write $p=p_n$, $\lambda=\lambda_n$, $K=K_n$. Over $F=k'((\pi_F))$ choose
+$a>0$ arbitrarily close to one such that
+$a\,v_F(\pi_F)=j\lambda/e$ for positive integers $j,e$. Multiplying
+the source valuation by $a$ preserves the condition that its spectrum
+is outside $B_K$, by taking $a$ sufficiently close to one. Extend the
+source field by $\pi_F^{1/j}$; in this normalization its mesh is
+$\lambda/e$. Multiplying $e$ and $j$ by the same sufficiently divisible
+integer makes this mesh as fine as required for the basepoint
+approximation and the bound $\ell_n\le N(b_n)$. Match the resulting
+source to the unramified extension of $\Q_p$ with residue field $k'$
+adjoined a root of $z^e-p$. Its building and any finite extension
+used for the corrected representation embed into buildings over finite
+extensions of $K$, by forming a compositum. The preceding transfer
+puts the modified spectrum in $B_K$, again a contradiction. This proves
+the neighborhood equality. The bounded-set assertion follows from
+$N(D_s b)=sN(b)$ and conicity.
+
+\section{A fixed-prime obstruction}
+For all sufficiently large primes every representation over a field
+of characteristic $p$ belongs to $\mathcal R_k$. Indeed, for each
+integral generator $f$ of its defining ideal some nonzero integer
+multiple of a power of $f$ belongs to the integral relator ideal.
+Only finitely many primes divide these integers. Thus on any bounded
+part of $H$ the theorem gives equality, for all sufficiently large
+$p$, between the mixed-characteristic image and the closure of all
+classical equal-characteristic spectra.
+
+If $B_K=B_{\C}$, then $B_p^{\rm hor}=B_{\C}$, since the complex image
+is closed and invariant under $D_s$. In particular any classical
+horizontal residual spectrum outside the complex image would give
+actual mixed-characteristic counterexamples at every sufficiently small
+scale. In the other direction, a complex point outside $B_p^{\rm hor}$
+has an open neighborhood missing all sufficiently small rescaled
+images. Proving equality of the two tangent sets alone still leaves
+the image at intermediate scales to be determined.
+
+The zero-dimensional case makes this last distinction explicit. If the
+reduced characteristic-zero character variety has dimension zero, its
+complex Hitchin image is finite and conical, hence $\{0\}$. Its
+Berkovich analytification over $K$ has finitely many points as well,
+so $B_K$ has germ $\{0\}$ at zero. The theorem and conicity now give
+$B_p^{\rm hor}=\{0\}$ at every prime. In this case the original
+fixed-prime equality is equivalent to boundedness of every semisimple
+characteristic-zero representation at every place over $p$. Indeed
+a representation with zero building spectrum has constant equivariant
+harmonic map on the detecting curve, by the derivative bound and
+$\pi_1(C)\twoheadrightarrow\Gamma$. Its image fixes a building point
+and is bounded. Conversely a bounded group fixes a point and its
+constant map realizes zero. In fact boundedness always holds in this
+zero-dimensional case by the finite restriction theorem
+\cite[section on finite families of integral restrictions]{Finite}:
+apply it to the identity of $X$ and take as many distinct characters
+as there are geometric points. The resulting integral characters
+exhaust the finite set at the prescribed place. Thus the two full
+images here are both $\{0\}$ at every mixed-characteristic prime.
+
+\begin{thebibliography}{9}
+\bibitem{Finite}\emph{Geometric restriction tests for fixed-scale
+Hitchin images}, companion note,
+\nolinkurl{finite_restriction_tests_and_fixed_scale_hitchin_images.tex}.
+\bibitem{asym} \emph{Limits of the complex and building Hitchin images},
+companion note, especially \S\S1 and 3--7.
+\bibitem{BDM} C. Breiner, B. Dees and C. Mese,
+\href{https://arxiv.org/abs/2408.02783}{Harmonic maps into Euclidean
+buildings and non-Archimedean superrigidity}.
+\bibitem{Rob} A. Robinson, \emph{Complete theories}, North-Holland,
+1956, elimination of quantifiers for algebraically closed valued fields.
+\end{thebibliography}
+\end{document}

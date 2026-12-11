@@ -1,0 +1,383 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\title{Asymptotic sharpening of surface characters}
+\hypersetup{pdftitle={Asymptotic sharpening of surface characters}}
+\date{}
+\begin{document}
+\maketitle
+
+Let $C$ be a closed complex curve of genus $g\ge2$, and let $K$ be a
+mixed-characteristic perfectoid field of residue characteristic $p$. Write
+$v(p)=1$ and use the matching valuation on $K^\flat$. For the
+determinant-one rank-two character space put
+\[
+ Y_E(q)=h_E^{-1}(q),\qquad q\in H^0(C,\omega_C^2),\qquad
+ P_n(a)=(a^{1/p^n})^\sharp .
+\]
+Use the same tree metric convention on both sides. If $f$ is a polynomial
+in word traces with coefficients in $K^\flat$, write $f_n$ for the same
+polynomial expression with $P_n$ applied to its coefficients. This
+prescription refers to an expression before evaluation in the character
+ring. It gives a mixed-characteristic test function.
+
+\begin{theorem}\label{forward}
+For every Berkovich point $x\in Y_{K^\flat}(q)$ there are points
+$y_n\in Y_K(p^{-2n}q)$ for all sufficiently large $n$ such that,
+simultaneously for every fixed trace polynomial $f$,
+\[
+                    \lim_{n\to\infty}p^n v(f_n(y_n))=v(f(x)).
+                    \tag{1}\label{limit}
+\]
+Use $v(0)=+\infty$. When the right hand side is finite the two sides
+agree exactly for all sufficiently large $n$, depending on $f$.
+These tests determine the entire Berkovich point. On a smooth
+saddle-free phase pair one can use the phase comparison itself applied
+after inverse Frobenius. The construction applies at every $q$,
+including the zero differential.
+\end{theorem}
+
+The converse in Section~\ref{sec:converse} identifies the entire tilted
+fibre from the sequence of mixed fibres. The representations in the
+forward construction solve the exact surface relation. They can all be
+taken over one complete algebraically closed extension of $K$.
+
+\section{Lifting the surface relation}
+
+Represent $x$ by a semisimple representation over a complete algebraically
+closed valued field $L^\flat$ extending $K^\flat$, enlarging this field
+to accommodate chosen frames when needed. It is perfectoid and has a
+corresponding algebraically closed untilt $L$ over $K$. Use $P_n$ also
+for elements of $L^\flat$. It is multiplicative, divides valuations by
+$p^n$, and on integral inputs its reduction modulo $p$ is a ring map
+\cite[Lemma 3.4]{scholze}. In particular, for a fixed finite sum
+$b=\sum b_i$ one has
+\[
+ v\left(\sum_i P_n(b_i)-P_n(b)\right)
+             \ \ge\ 1+p^{-n}\min_{b_i\ne0}v(b_i).
+ \tag{2}\label{error}
+\]
+Divide by a term of least valuation before using additivity modulo $p$.
+Integer coefficients in a universal word expression can also be kept as
+integers since their reductions agree modulo $p$ with the transported
+prime-field coefficients.
+
+Here is the lifting argument in arbitrary rank. First take an absolutely
+irreducible block of dimension $d>1$ and let $A$ be its tuple of $2g$
+generator matrices. At $A$ the differential of
+\[
+       \GL_d^{\,2g}\longrightarrow\SL_d,\qquad
+             (A_i,B_i)\longmapsto\prod_{i=1}^{g}[A_i,B_i]
+\]
+is onto. In the surface cochain complex with fibre $\operatorname{End}(V)$
+the relator differential has cokernel dual to the simultaneous centralizer,
+by Poincar\'e duality with the perfect matrix trace pairing. The centralizer
+has dimension one, and the differential takes values in the trace-zero
+subspace of dimension $d^2-1$. This works also when $p\mid d$.
+
+Multiply all generator matrices by a common $s\in L^{\flat\times}$ so that
+$D=sA$ is integral. Scalar multiples cancel in commutators. For coordinates
+at the target identity use the entries of the relator minus the identity,
+omitting its last diagonal entry. Clear the powers of the generator
+determinants to obtain integral polynomial equations. Their Jacobian at
+$D$ has a nonzero $(d^2-1)$-rowed minor of finite valuation $\delta$.
+At $P_n(D)$, taken entrywise, the equations have errors of valuation
+at least one. The minor has valuation $\delta/p^n$ for large $n$ by
+reduction modulo $p$. Keep the other variables fixed. Multivariable
+Hensel lifting, with $1>2\delta/p^n$, solves the equations by changes
+of valuation at least $1-\delta/p^n$. The generator determinants stay
+nonzero. The omitted relator entry is forced by determinant one.
+Dividing the generators by $P_n(s)$ gives an exact block representation
+whose entries differ from $P_n(A)$ by valuation at least $1-O(p^{-n})$.
+It remains absolutely irreducible for large $n$, as witnessed by a basis
+of word matrices with nonzero coordinate determinant. For a line block,
+composition with $P_n$ is already a representation.
+
+Take the direct sum over all blocks. If the original determinant is one,
+the determinants of the new generators differ from one by valuation at
+least $1-O(p^{-n})$. For each generator of determinant $a$ multiply by
+an $r$th root of $a^{-1}$ as close to one as possible, where $r$ is
+the total rank. Factoring $1-a^{-1}$ over $L$ gives a root $u$ with
+$v(1-u)\ge v(1-a^{-1})/r$ (use $u=1$ if $a=1$). This preserves the
+surface relation, even when $p\mid r$. In the chosen frame the resulting
+representation $\rho_n$ therefore satisfies
+\[
+ v\big((\rho_n(\gamma))_{ij}-P_n(\rho(\gamma)_{ij})\big)\ge c_\gamma>0
+ \qquad (n\gg_\gamma 0)
+ \tag{3}\label{framed}
+\]
+for every fixed word $\gamma$. Indeed, products have this property by
+\eqref{error}, and inverses by the adjugate formula. All fixed nonzero
+denominators have transported valuation $O(p^{-n})$. The same argument
+for any fixed polynomial in the entries or word invariants gives
+\eqref{limit}. In arbitrary rank it applies to all coefficients of
+characteristic polynomials of words. In particular the character
+approximation in \eqref{limit} holds for $\GL_r$ on a closed curve.
+The statements below about the quadratic differential concern $\SL_2$.
+
+For clarity, the seminorm on the word tests determines a rank-two
+character in every characteristic. Two geometric representatives giving
+the same seminorm can be placed in a common algebraically closed valued
+extension over the completed residue field of their common trace point
+(amalgamation of valued extensions). All their word traces there are
+equal. In the absolutely irreducible case four word matrices spanning
+$M_2$ have nondegenerate trace Gram matrix. The same words span for
+the second representation. Pairing against these four matrices
+recovers the multiplication and the matrices of every word in this
+basis, hence the two representations are conjugate. For a reducible
+semisimple representation with a nonscalar diagonal word, its two
+distinct eigenvalues and the traces with this word recover both ordered
+diagonal entries on every other word. In the remaining case each scalar
+is determined by its characteristic polynomial. The Gram test also
+distinguishes the absolutely irreducible case from the reducible one.
+
+\section{Recovering the exact quadratic differential}
+
+For $q\ne0$ use the finite polygon test for a specified rank-two
+representation \cite{polygon,limits}. Triangulate the flat surface of
+$q$ with its zeros at vertices, and include the crossing quadrilaterals
+along its edges. The given harmonic map supplies finitely many polygon
+frames and height shifts. In these frames the two weights are the real
+primitives of $\pm\sqrt q$ plus the shifts. At finitely many comparison
+vertices two frames give the same norm precisely when the transition
+matrix $T$ satisfies $v(T_{ji})+h'_j\ge h_i$ together with the inverse
+inequalities. The transitions use finitely many deck words.
+
+Transport the chosen frames entrywise by $P_n$, compute their actual
+inverses, and use the exact $\rho_n$ in the transitions. Divide heights
+and shifts by $p^n$. Every transition entry is a fixed rational
+expression with nonzero denominators. By \eqref{error}--\eqref{framed}
+its rescaled valuation eventually equals its original valuation if
+the entry was nonzero, and tends to infinity if it was zero. The finite
+list of weak inequalities, including all equalities required by inverse
+comparisons, therefore holds for large $n$. The candidates glue along
+geodesics. The crossing quadrilaterals give harmonicity on ordinary
+charts, and finite energy and removability give harmonicity at the
+vertices. The new sheets are $\pm p^{-n}\sqrt q$. If $q=0$, choose a
+frame for an invariant norm after a valued extension, including real
+weights if needed. The same finite inequalities for the generators and
+their inverses give a fixed norm for the mixed action. This proves the
+assertion about $h_K$ in Theorem~\ref{forward}.
+
+There is also a choice of approximants intrinsic to the phase comparison
+on its domain \cite{phase}. Represent the spectral parameter by a line
+character $z$. Taking coefficientwise $p^n$th roots gives the parameter
+$z^{1/p^n}$ for the differential $p^{-2n}q$. The network directions are
+unchanged under this positive dilation. Use signed sharpening on this
+parameter and nonabelianize at the same phase, with the chosen theta
+characteristic at $p=2$. To check \eqref{limit}, expand a word trace
+as the convergent sum of its detour terms. For the original fixed test
+path all term valuations have a common lower bound, given by minus
+its flat length in the endpoint norm convention. In the mixed expansion
+the same terms have their weights divided by $p^n$. Multiply the
+original terms by a single scalar $b$ to make them integral and multiply
+the transported terms by $P_n(b)$. Corresponding integral terms agree
+modulo $p$ after applying $P_n$ to the original terms. Indeed, their
+holonomies are monomials and the signs are retained at odd $p$, while
+the dyadic sign twist reduces to one modulo $2$. Truncating and then
+passing to the convergent sums proves the bound $1-v(b)/p^n$ for the
+trace error. Equation~\eqref{error} gives the result for every fixed
+polynomial in these traces. This choice recovers the regular comparison
+at each of the indicated scales.
+
+\section{The limiting fibre}\label{sec:converse}
+
+\begin{theorem}\label{converse}
+Fix a nonprincipal ultrafilter $\mathcal U$ on the positive integers.
+Every sequence $y_n\in Y_K(p^{-2n}q)$, defined for all sufficiently
+large $n$, determines a unique $x\in Y_{K^\flat}(q)$ by
+\[
+                    |f(x)|=\lim_{\mathcal U}|f_n(y_n)|^{p^n}.
+                    \tag{4}\label{ultra}
+\]
+Every $x$ in that tilted fibre occurs, for every choice of $\mathcal U$.
+\end{theorem}
+\begin{proof}
+Choose geometric representatives over complete algebraically closed
+extensions $L_n/K$, enlarged to accommodate all norm frames and real
+heights used below. In their field ultraproduct let $A$ be the ring of
+classes $[a_n]$ for which $p^n v(a_n)$ is bounded below on a set
+in $\mathcal U$. Quotient by the ideal on which
+$\lim_{\mathcal U}p^n v(a_n)=+\infty$. Every class outside this ideal is
+invertible modulo it, because its scaled valuations are also bounded
+above on a set in $\mathcal U$. The resulting field $R$ has real
+valuation $v_R([a_n])=\lim_{\mathcal U}p^n v(a_n)$. The map
+$a\mapsto[P_n(a)]$ embeds $K^\flat$ isometrically into $R$.
+Equation~\eqref{error} proves additivity there.
+
+For $q\ne0$ use the same lifted polygons for all $n$. Put the image
+of the base vertex at the standard norm by conjugation and normalize
+volume. The chosen vertices and the generator translates of the base
+vertex have images at distance $O(p^{-n})$ from that norm. Indeed
+their distances are bounded by integrating $p^{-n}|\sqrt q|$ along
+finitely many fixed connecting paths, up to the common tree unit.
+In each polygon rescale the two frame vectors to have height zero at
+one of its vertices. Comparison with the standard norm in both
+directions shows that entries of the polygon frames, generator
+matrices, and all their inverses have valuations at least $-Cp^{-n}$,
+as in \cite[section on reduction of a convergent sequence]{limits}.
+Thus all these matrices and inverses reduce over $R$, preserving
+the group and transition equations. The scaled height differences
+are the original ones for $q$, after ordering the two sheets on each
+polygon. Taking ultralimits of the scaled vertex inequalities proves
+the polygon test over a completed algebraic closure of $R$. A zero
+reduced entry satisfies every required lower bound. For $q=0$ choose
+invariant standard norms by conjugation from the outset. The integral
+generator matrices and their inverses still fix the standard norm on
+passing to $R$.
+
+If the reduced representation is reducible, the height of a parallel
+vector on an invariant line is locally a minimum of two affine harmonic
+heights. It is superharmonic and extends across the zeros. Subtracting
+a harmonic primitive with the same additive periods gives a
+superharmonic function on the compact curve, hence a constant. Thus
+on regular charts the height locally selects one of the two harmonics.
+Its differential gives the same square $q$ for the diagonal
+semisimplification \cite{limits}. Restrict the resulting character to
+$K^\flat$ by the above embedding. Evaluation of the polynomial trace
+tests commutes with passage to $R$, giving \eqref{ultra}. The separation
+argument in Section~1 gives uniqueness. Theorem~\ref{forward} gives
+every point by an ordinary convergent sequence of trace evaluations.
+\end{proof}
+
+There is a single natural coefficient ring for these limits. Let $D$ be
+the bounded product of the fields $(K,|\cdot|^{p^n})$ with the supremum
+norm, and $D_0$ its closed ideal of null sequences. By \eqref{error},
+\[
+              K^\flat\hookrightarrow D/D_0,\qquad
+              a\longmapsto [(P_n(a))_n]
+\]
+is an isometric ring embedding (the quotient norm is the limit superior).
+Its image is closed. The inverse image $S$ of this subfield in $D$ is
+a Banach ring. Its Berkovich spectrum is the one-point compactification
+of the positive integers. A bounded multiplicative seminorm detecting a
+coordinate idempotent factors through that copy of $(K,|\cdot|^{p^n})$.
+One annihilating all these idempotents kills their finite-support ideal
+and its closure $D_0$, hence factors through $K^\flat$. In either case
+boundedness applied to scalars and their inverses forces the stated
+absolute value. The topology follows since the coordinate idempotents
+isolate the finite levels and $|a_n|^{p^n}\to|a|$ for any lift in $S$
+of $a\in K^\flat$. The surface representation equations make sense
+over $S$. Equations~\eqref{limit} and \eqref{ultra} describe their
+semisimple rank-two characters at the limiting scale.
+
+\section{Finite monodromy at a fixed scale}
+
+Let $X$ be a connected smooth projective complex variety. Let $K=\mathbf C_p$, and let $\rho$ be a geometric semisimple
+representation of $\pi_1(X)$ in characteristic $p$ with finite image
+$G$. Call a mixed-characteristic character compatible with $\rho$ if,
+on each connected finite \'etale cover on which the semisimplification
+of $\rho$ is a sum of line characters $\chi_i$, its restriction has
+semisimplification $\bigoplus_i\chi_i^\sharp$. On finite-order
+characters sharpening takes a root of unity of order prime to $p$ to its
+unique lift of the same order and residue. All statements here concern
+geometric characters, so the representing fields may be enlarged.
+
+\begin{theorem}
+A compatible mixed-characteristic character exists if and only if
+$p\nmid |G|$. When it exists it is unique and is represented over
+$\mathbf C_p$. If $\rho$ has trivial determinant, its lift does also.
+\end{theorem}
+\begin{proof}
+Take a semisimple representative $\sigma$ of a compatible character.
+Its restriction to the finite-index normal subgroup $\ker\rho$ is
+semisimple. Indeed, in an irreducible summand the translates of a
+simple submodule for that subgroup are simple and span the summand.
+Compatibility on the corresponding cover therefore makes the
+restriction trivial, and $\sigma$ factors through $G$.
+
+For every $g\in G$, use the cover corresponding to the inverse image
+of $\langle g\rangle$. The tilted semisimplification there is a sum
+of characters, so the eigenvalues of $\sigma(g)$ are exactly the
+sharpened eigenvalues of $\rho(g)$, with multiplicity. As $\sigma(g)$
+has finite order in characteristic zero it is diagonalizable. Thus
+$\sigma(g)=1$ precisely when $\rho(g)$ is unipotent, or equivalently
+when $g$ has $p$-power order. Consequently the set of all $p$-elements
+of $G$ is a normal subgroup, the kernel of $\sigma$, and is a
+$p$-group by Cauchy's theorem. A normal $p$-subgroup fixes a nonzero
+vector in each irreducible characteristic-$p$ constituent of $\rho$.
+Its fixed vectors are $G$-invariant, so it acts trivially on all of
+$\rho$. The defining action of $G$ is faithful. Hence this subgroup
+is trivial and $p\nmid|G|$.
+
+Conversely, if $p\nmid|G|$, the split semisimple algebra
+$\overline{\mathbf F}_p[G]$ shows that $\rho$ can be defined over a
+finite field $k\subset\overline{\mathbf F}_p$. Lift its matrices
+successively to the truncated Witt rings $W(k)/p^m$. At each step the
+multiplication defect of arbitrary matrix lifts defines a degree-two
+cocycle with values in $\operatorname{End}_k(\rho)$ under conjugation.
+Averaging over $G$ kills its cohomology class since $|G|$ is a unit,
+so correcting the lifts gives a representation at the next level.
+Completeness gives a representation over the copy of $W(k)$ in $\mathbf C_p$ inducing the given residue embedding, as in the prime-to-$p$ case of Brauer lifting \cite{serre}.
+Every group element has order prime to $p$, so its eigenvalues are
+the unique roots of unity lifting the corresponding eigenvalues of
+$\rho$, with their multiplicities. This also proves the determinant
+assertion. On any of the required covers its character therefore
+agrees on every element with that of $\bigoplus_i\chi_i^\sharp$.
+Equality of traces determines the semisimple character in
+characteristic zero. Applied on all cyclic subgroups, the same fact
+proves uniqueness of the lift as a geometric character.
+\end{proof}
+
+For example, the fundamental group of every closed curve of genus at
+least two surjects onto $\mathrm{SL}_2(\mathbf F_p)$. Indeed it surjects onto
+a free group on two generators, and the upper and lower elementary
+unipotents with entry $1$ generate this matrix group by elimination.
+The defining two-dimensional representation is absolutely irreducible,
+since these unipotents have different fixed lines. Its image fixes the
+standard lattice, so its Hitchin differential is zero. For every $p$
+the group has order divisible by $p$. Thus even at this bounded
+character there is no mixed-characteristic value compatible with
+sharpening line characters on finite \'etale covers.
+
+This obstruction concerns a single mixed character whose restrictions
+are prescribed on split covers. The approximating characters of
+Theorem~\ref{forward} carry no such finite-level prescription.
+Continuity already gives an independent obstruction for one fixed curve.
+The nodal example in \cite{node} has two different limiting sharpened
+characters at the same tilted character and limiting phase. Separating
+the two sides of the vanishing-period wall resolves this particular
+ambiguity on the approachable nodal locus \cite{resolved}.
+
+The curve hypothesis matters even for the trace approximation. Take
+$K=\mathbf C_2$ and a smooth complex projective surface $X$ with
+$\pi_1(X)=A_5$. Such a surface is the quotient of a simply connected
+smooth complete intersection with a free $A_5$-action by the
+Godeaux--Serre construction \cite[Lemma 6]{GS}. Over $K^\flat$ there
+is the defining character of $A_5\simeq\SL_2(\mathbf F_4)$. Over any
+field of characteristic zero, a nontrivial two-dimensional representation
+of $A_5$ would be faithful by simplicity and have determinant one by
+perfectness. This is impossible since $\SL_2$ has only one nonidentity
+involution in characteristic zero. Thus every mixed rank-two character
+is trivial. On an element of order three the tilted defining trace is
+$1$, and all mixed traces are $2$. Their rescaled valuations tend to
+infinity, whereas the desired valuation is zero. Here the two Hitchin
+images even coincide, both being $\{0\}$.
+
+\begin{thebibliography}{99}
+\bibitem{polygon} Project note, \emph{Deforming half-translation spectra
+at a prescribed prime}, section on the polygon test.
+\bibitem{limits} Project note, \emph{Directional limits at the zero fiber
+of the harmonic Hitchin map}.
+\bibitem{phase} Project note, \emph{Saddle-free phase pairs over
+perfectoid fields in rank two}.
+\bibitem{node} Project note, \emph{Failure of continuous sharpening at
+a nodal spectral curve}.
+\bibitem{resolved} Project note, \emph{Resolving sharpening at an
+isolated spectral node}.
+\bibitem{GS} S. Schreieder, \emph{On the construction problem for
+Hodge numbers}, \href{https://msp.org/gt/2015/19-1/gt-v19-n1-p06-s.pdf}
+{Geom. Topol. 19 (2015), 295--342}.
+\bibitem{scholze} P. Scholze, \emph{Perfectoid spaces},
+\href{https://arxiv.org/abs/1111.4914}{Publ. Math. IH\'ES 116 (2012),
+245--313}.
+\bibitem{serre} J.-P. Serre, \emph{Linear Representations of Finite
+Groups}, Part III, \href{https://doi.org/10.1007/978-1-4684-9458-7}
+{Graduate Texts in Mathematics 42, Springer, 1977}.
+\end{thebibliography}
+\end{document}

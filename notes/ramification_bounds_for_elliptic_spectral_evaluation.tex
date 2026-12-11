@@ -1,0 +1,264 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\spc}{\operatorname{sp}}
+\title[Ramification over elliptic collisions]{Ramification bounds for finite elliptic spectral evaluation}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+
+Let $E$ be a complex elliptic curve, let $r\geq3$, and fix $c\in E$.
+The sum fibre $P=\operatorname{Sym}^r(E)_{\sum=c}$ is a complete
+linear system of dimension $r-1$. Its reduced discriminant $\Delta$
+parametrizes divisors with a repeated point. It is irreducible: a chosen
+double point lies on $E$, and the residual divisors form a projective
+bundle with fibres $\PP^{r-3}$. Let $g:X\to P$ be finite and surjective
+with $X$ smooth, connected and projective. Write $e_D$ and $f_D$ for
+the ramification index and residue degree of each prime $D$ above
+$\Delta$. The first two results apply to every such $g$.
+
+\begin{theorem}\label{local}
+Suppose $y\in P$ has one point of multiplicity $k\geq3$ and its other
+points are simple and distinct. For each $x\in g^{-1}(y)$, take the
+finite analytic map of germs at $x,y$ of degree $d_x$. Let $e_i,f_i$
+be the ramification indices and residue degrees above the irreducible
+analytic germ of $\Delta$. Then
+\begin{equation}\label{avg}
+   \sum_i e_i f_i=d_x,\qquad
+   \frac{d_x}{\sum_i f_i}<\frac{2k}{k-2},\qquad
+   \sum_i(e_i-2)f_i<\frac{2d_x}{k}.
+\end{equation}
+These bounds also hold with the global degrees $e_D,f_D,d=\deg g$.
+\end{theorem}
+
+\begin{proof}
+First consider any finite holomorphic map of smooth equidimensional
+germs of degree $d_x$. Its ramification divisor $R$ is the divisor of
+the Jacobian determinant $J$ in local coordinates. The pair
+$(P,g_*R/d_x)$ is Kawamata log terminal (klt) at $y$. Indeed, set
+$h=\operatorname{Norm}(J)$, whose divisor is $g_*R$. A small
+representative finite over a neighbourhood of $y$ can be chosen
+with bounded source. Off the branch locus write $x_1,\ldots,x_{d_x}$
+for the inverse images. The change of variables formula and the
+arithmetic-geometric mean inequality give
+\[
+   \frac{d(g_*\mathrm{vol}_X)}{d\mathrm{vol}_P}
+     =\sum_{j=1}^{d_x}|J(x_j)|^{-2}
+     \ \geq\ d_x\,|h|^{-2/d_x}.
+\]
+Integration proves the local integrability of $|h|^{-2/d_x}$,
+the analytic criterion for klt on a smooth germ \cite[\S3]{Kollar}.
+The norm is holomorphic since the finite map between smooth germs
+is flat. The same proof with one set of source coordinates per
+point of $g^{-1}(y)$, and with the product of the local norms, gives
+klt for the global divisor $g_*R/d$ at $y$.
+
+Use local additive coordinates on the elliptic curve and subtract the
+mean of the $k$ nearby entries. Transverse coordinates to the collision
+stratum are the coefficients $a_2,\ldots,a_k$ of
+$T^k+a_2T^{k-2}+\cdots+a_k$. The single entries give the smooth
+factor, since the global sum fixes the mean of the cluster.
+The discriminant germ has equation $F$, the discriminant of this
+polynomial, up to a unit. It is reduced and irreducible: the root
+hyperplanes on the ordered trace-zero space form one permutation orbit,
+with simple branching in its quotient at a generic double point.
+Give $a_j$ weight $j$. The corresponding divisorial valuation along
+the stratum has log discrepancy $\sum_{j=2}^k j=(k-1)(k+2)/2$ and
+order $k(k-1)$ on $F$, by the squared Vandermonde formula.
+The two quantities are computed with the same normalization.
+Consequently klt for an effective boundary with coefficient $a$
+on $\Delta$ requires $a<(k+2)/(2k)$.
+
+In the local degree formula the multiplicity of $R$ at a divisor
+of index $e_i$ is $e_i-1$ in characteristic zero. The coefficient
+just bounded is therefore
+\[
+ a=\frac{\sum_i(e_i-1)f_i}{d_x}=1-\frac{\sum_i f_i}{d_x}.
+\]
+Substitution gives both inequalities. The global assertion follows
+using the global pushforward above and its coefficient at $\Delta$.
+\end{proof}
+
+\begin{proposition}\label{closure}
+Let $Y$ be the normalization of $P$ in the Galois closure of
+$\C(X)/\C(P)$, and set $M=\operatorname{lcm}_{D\mid\Delta} e_D$.
+If $Y$ is klt at one point over a $k$-fold collision as in
+Theorem~\ref{local}, then
+\begin{equation}\label{triangle}
+                    (M-2)(k-2)<4 .
+\end{equation}
+Log canonicity at one such point gives the weak inequality.
+\end{proposition}
+
+\begin{proof}
+The inertia at the generic point of $\Delta$ is cyclic. On the
+permutation set of sheets of $X$ a generator has cycle lengths
+$e_D$, with $f_D$ cycles for each $D$. The action of the Galois
+group on this set is faithful by the definition of the Galois
+closure. Thus its inertia has order $M$.
+For $\pi:Y\to P$ put
+$B=\sum_C(1-1/M_C)C$, using the inertia order at each branch divisor.
+The characteristic-zero ramification formula gives
+$K_Y=\pi^*(K_P+B)$, with compatible choices of canonical divisors.
+In particular $Y$ is $\mathbb Q$-Gorenstein.
+The Galois group is transitive on the fibre, so the singularity
+hypothesis holds at every point over $y$.
+The finite-cover discrepancy formula then makes $(P,B)$ klt,
+respectively log canonical, at $y$ \cite[Proposition 3.16]{Kollar}.
+The valuation in the preceding proof gives
+$1-1/M<(k+2)/(2k)$, respectively $\leq$. Rearranging proves
+the assertion, including the case $M=1$.
+\end{proof}
+
+\section*{Application to the two Hitchin images}
+Fix a finite extension $K/\mathbb Q_p$. We specify the spectral
+hypotheses from \cite{pencils}. Let $V$ be a two-dimensional
+geometric component of the $\mathrm{SL}_r$ character variety
+of a smooth projective complex $X$, with irreducible general
+representation. Suppose its complex Hitchin image contains a reduced
+integral spectrum of degree $r$ whose generic covectors are
+affinely independent. The earlier pencil argument constructs an
+elliptic curve $E$, an evaluation $g:X\to P$, a finite sheet
+normalization $Z\to X$, and a tautological form $\alpha$ on $Z$.
+In the following application we assume that $g$ is finite.
+
+We use the pencil and branch conclusions of \cite{pencils}.
+At each place above $p$ the component images are
+$\{\spc(z\alpha):z\in\C\}$ and
+$\{\spc(z\alpha+\beta_v):z\in\C\}$, where $\spc$ takes the
+unordered conjugates. They agree if no $e_D$ is even and at least
+four. For odd $r$, a point from either pencil outside the entire
+opposite image requires both such an even index and an odd index
+of at least three. We recall the local reasons. Near a general
+double collision the elliptic difference satisfies $u^2=t^{e_D}$
+up to units. At $e_D=2$ the two branches have different ambient
+covectors, whereas at odd $e_D$ the double cluster is unibranch.
+The value $e_D=1$ is excluded by regularity of $du$ as an ambient
+covector in the frame containing $dt$. The unibranch endomorphism
+order criterion in \cite{pencils} gives the component conclusion.
+When all indices are even, the normal sheet cover is \'etale by
+purity. For odd $r$, induction of rank-one characters on that
+cover realizes either pencil in both full images, with the
+permutation-sign twist correcting the determinant.
+
+\begin{corollary}\label{H}
+If the Galois closure of $g$ is klt at one point above one total
+collision $r[s]$ with $rs=c$, the following hold at every place.
+\begin{enumerate}
+\item For $r\geq4$ the two images of $V$ agree. For $r\geq6$ all the
+indices over $\Delta$ are exactly two.
+\item For $r=3$ each pencil lies in the entire opposite image. The
+component images agree unless $M=4$.
+\end{enumerate}
+In particular these conclusions hold if $g$ itself is Galois.
+Conversely, if a point contributed by $V$ belongs to just one
+of the full images, the Galois closure is non-klt at every point
+above all $r^2$ total collisions. For $r\geq5$ it even fails to
+be log canonical at each of these points.
+\end{corollary}
+
+\begin{proof}
+Take $k=r$ in \eqref{triangle}. The integers $e_D\geq2$ divide $M$.
+For $r\geq4$ we get $M\leq3$, excluding every even index at least
+four. For $r\geq6$ we get $M=2$. For $r=3$ we obtain $M\leq5$.
+An even index at least four then forces $M=4$, which admits no odd
+divisor greater than one. This proves the first conclusions. A
+discrepancy in rank at least five requires $M\geq4$, and then even
+the weak inequality of Proposition~\ref{closure} fails at $k=r$.
+The $r^2$ solutions to $rs=c$ account for all total collisions.
+\end{proof}
+
+Without a singularity assumption on the closure, Theorem~\ref{local}
+still applies on the smooth $X$. For example an index $e_D\geq4$
+forces $d>r f_D$, since all $e_D-2$ are nonnegative.
+In particular $d\leq r$ already forces component equality in every
+rank under these hypotheses. For $r\geq6$, every point of $X$
+above a total collision meets a prime divisor of index two, by the
+strict local mean bound. These conditions allow mixed indices for
+a general non-Galois map. An independent argument using the
+subprincipal connection \cite{WKB} proves equality on the indicated
+two-dimensional component for every such spectrum. The ramification
+bounds also give the following conclusion about all ranks on $X$.
+
+\section*{A case giving equality on the whole character variety}
+\begin{corollary}\label{virtual}
+Let a smooth projective $X$ admit a dominant generically finite
+rational map to $P$. Suppose that its function field extension is
+unramified away from $\Delta$ in codimension one on $P$, and that
+every index above $\Delta$ divides two. Then $\pi_1(X)$ is virtually
+abelian. Its two full Hitchin images agree in every rank and at
+every mixed-characteristic place.
+\end{corollary}
+
+\begin{proof}
+Let $A\subset E^r$ be the ordered sum fibre. It is a translate of an
+abelian variety and $A\to P$ is Galois, with inertia of order two
+at $\Delta$ and unramified away from it. In a common algebraic
+closure take the compositum $\C(A)\C(X)$ and normalize $A$ in it.
+At each divisor lying over $\Delta$, tame base change kills the
+entire inertia of $\C(X)/\C(P)$, since its indices divide two.
+The resulting cover $A'\to A$ is unramified in codimension one,
+so purity makes it finite \'etale everywhere. After fixing an
+origin $A'$ is an abelian variety. The dominant rational map
+$A'\dashrightarrow X$ becomes a generically finite morphism after
+resolving indeterminacies. Such a morphism has finite-index image
+on fundamental groups: restrict to a dense open where it is a finite
+\'etale cover and use the surjection from the fundamental group of
+that open to $\pi_1(X)$. Resolving the indeterminacies preserves
+$\pi_1(A')$, so this finite-index image is abelian.
+
+For the last assertion, on a finite \'etale cover with abelian
+fundamental group a semisimple representation splits into characters.
+The simultaneous rank-one comparison with descent and determinant
+imposed gives equality of the two pulled-back spectral images
+\cite{abelian}; finite \'etale pullback is injective on spectral
+tensors. One can see why the determinant causes no restriction
+depending on the place. For a normal abelian subgroup of finite index,
+the stabilizer of a weight acts on its $m$-dimensional weight space
+by a finite-image representation times a character. Indeed the
+determinant on this stabilizer has an $m$th root modulo finite-order
+characters (split off the free part of its abelianization). After
+removing that root the normal subgroup acts by scalars of finite
+order. Induction of the weight spaces reconstructs the representation.
+Fix the finite-image factors and vary the scalar characters.
+The determinant equation is a system of monomial equations with
+roots of unity on the right. Every nonempty fibre contains a torsion
+point, by Smith normal form. Removing it leaves homogeneous equations
+for the logarithmic norms, with the same real solution space in both
+theories. Every real solution is realized: use positive real characters
+over $\C$, and, in a valued extension of $K$, a multiplicative section
+on the finitely generated group of the prescribed real values. The
+rank-one Hodge formula on the abelian cover now gives the same
+holomorphic sheets.
+\end{proof}
+
+For example, a finite elliptic evaluation in the spectral setting of
+Corollary~\ref{H} in rank $r\geq6$ whose only branch divisor is
+$\Delta$ satisfies Corollary~\ref{virtual} if its Galois closure is
+klt at a point above a total collision. For general $X$ the character
+variety can contain components to which none of these criteria
+applies.
+
+\begin{thebibliography}{9}
+\bibitem{Kollar} J. Koll\'ar,
+\href{https://arxiv.org/pdf/alg-geom/9601026}{Singularities of pairs},
+in \emph{Algebraic geometry, Santa Cruz 1995}, especially
+\S3 and Proposition 3.16.
+\bibitem{pencils} \href{full_span_elliptic_spectral_pencils.tex}
+{Full-span elliptic spectral pencils and geometric branches
+of their endomorphism orders}, project note.
+\bibitem{abelian} \href{abelian_probes_hitchin_image.tex}
+{Hitchin images on loci with abelian restrictions}, project note.
+\bibitem{WKB} \href{subprincipal_monodromy_and_flat_ternary_hitchin_components.tex}
+{Subprincipal monodromy on flat Hitchin components in arbitrary rank},
+project note.
+\end{thebibliography}
+\end{document}

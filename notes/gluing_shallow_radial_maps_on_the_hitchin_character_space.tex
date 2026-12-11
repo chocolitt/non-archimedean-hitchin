@@ -1,0 +1,523 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}\newcommand{\R}{\mathbf R}
+\newcommand{\Om}{\Omega}\newcommand{\Gm}{\mathbf G_m}
+\title{Gluing radial maps across conical Hitchin charts}
+\date{}\begin{document}\raggedbottom\maketitle
+Let $Y=M_B(X,\mathrm{SL}_2)^{\mathrm{an}}_{\mathbf C_p}$ for a closed
+Riemann surface of genus at least two. Use the harmonic Hitchin map
+$h:Y\to B$, its continuous Gauss section $c$, and $D_a(q)=a^2q$.
+Let $\Om$ be the union of the saturated open conical trace torus
+charts about the strict smooth rays \cite{charts}. It is a dense
+open cone in $B\setminus\{0\}$. This note constructs actual continuous
+maps on $Y$ with controlled invertibility on subspaces meeting every
+fiber above $\Om$.
+
+\begin{theorem}\label{global}
+There are proper continuous maps $G_a:Y\to Y$, $a\in\Q_{>0}$, with
+$G_1=1$, $hG_a=D_a h$ and $G_a c=cD_a$. They obey the multiplication
+law $G_bG_a=G_{ba}$ whenever $a,b\le1$ or $a,b\ge1$. Over $\Om$ all
+these maps preserve the normalized first residual subvarieties in
+the local trace-torus coordinates. For $a\ne1$, the round trips
+$G_{1/a}G_a$ and $G_aG_{1/a}$ are continuous proper retractions of
+$Y$. The maps $G_a,G_{1/a}$ induce inverse homeomorphisms between
+their closed images. Over every $q\in\Om$ the source image contains
+a positive-depth torus rounding of the whole fiber, with a point of
+every first residual carrier. Over $B\setminus\Om$ the source and
+target images are the Gauss section.
+\end{theorem}
+
+We use $K=\mathbf C_p$, $L=K^\flat$, $v(p)=1$ and
+$d_0=p/(p-1)$. In a split torus over either field $D$ let
+$R^D_\delta$ be the ordinary multiplicative Gauss averaging of depth
+$\delta$: it replaces $x_i$ by $x_i(1+T_i)$ for independent Gauss
+variables $T_i$ of valuation $\delta$ over the point field. Define
+$R^D_0$ to be the section point at the weight, and $R^D_\infty=1$.
+For clarity $R^D_\delta$ is continuous jointly down to $\delta=0$,
+including in the point: after clearing Laurent monomial denominators,
+a polynomial evaluation is the finite Gauss maximum in the $T_i$.
+At $\delta=0$ the tuple $1+T_i$ consists of independent Gauss units,
+so this is exactly the monomial Gauss seminorm of the given weight.
+
+\begin{lemma}\label{sharp}
+Let $P:T_L\to T_K$ be the standard quotient given by the perfectoid
+Kummer tower in \cite{tilt}. For $0\le\delta\le d_0$ there is the
+identity of maps on ordinary analytic tori
+\[
+                     P R^L_\delta= R^K_\delta P .
+\]
+In particular the two rounding images coincide in the mixed torus.
+\end{lemma}
+\begin{proof}
+Fix first a rational $0<\delta\le d_0$. Take $\lambda\in L$ with
+$v(\lambda)=\delta$. Choose an integer $m$ so $e=\delta/p^m<1$
+and let $T_i$ be independent tilted Gauss variables of unit norm.
+Pass to a perfected complete Gauss extension of a perfectoid point
+field of the input, so sharp and all compatible roots are available.
+The perturbation is multiplication by
+$(1+\lambda^{1/p^m}T_i^{1/p^m})^{p^m}$. In the untilt the quantity
+\[
+ C_i=\frac{(1+\lambda^{1/p^m}T_i^{1/p^m})^\sharp-1}
+                 {(\lambda^{1/p^m})^\sharp}
+\]
+has residue corresponding to that of $T_i^{1/p^m}$. Indeed sharp
+is additive modulo valuation at least one \cite[Lemma 3.4]{Sch},
+and $e<1$. These residues are algebraically independent over the
+residue of the original untilted perfectoid input field because
+tilting identifies residue fields. Thus the $C_i$ are independent
+Gauss units over it. In the binomial expansion of
+$(1+(\lambda^{1/p^m})^\sharp C_i)^{p^m}-1$ the term of degree
+$p^m$ has value $\delta$ and all lower terms have value at least
+$\delta$. For $1\le j<p^m$ this follows from
+$v_p\binom{p^m}{j}=m-v_p(j)$ and
+\[
+ m-v_p(j)\ \ge\ \frac p{p-1}\big(1-p^{-(m-v_p(j))}\big)
+                    \ \ge\ \delta(1-j/p^m).
+\]
+If $m=0$ the claim is immediate. After division by $\lambda^\sharp$
+the residues are nonconstant polynomials in the independent $\bar C_i$,
+in disjoint variables and with leading coefficient one. They too are
+independent Gauss units. The resulting mixed point is consequently
+ordinary averaging at depth $\delta$ over the original untilt, and
+restricts to that averaging on the level-zero torus. This proves the
+identity at rational depths. Joint continuity and density give it
+for the real interval, including zero.
+\end{proof}
+
+Here is the depth calculation beyond this interval, although only the
+stated interval is needed. For every finite real $\delta>0$ the same
+argument gives $P R^L_\delta=R^K_{\psi(\delta)}P$, where
+\[
+               \psi(\delta)=\min_{j\ge0}\{j+\delta/p^j\}.
+\]
+Indeed take $m$ large enough that $\delta/p^m<1$ and sufficiently large
+to include an index of the minimum, which exists since the first
+summand tends to infinity. The least value in the finite binomial
+expansion is $\min_{0\le j\le m}(j+\delta/p^j)$: for binomial index
+$k$ with $m-v_p(k)=j$, its smallest possible value occurs at
+$k=p^{m-j}$. The residue polynomial at this least value is nonconstant
+even at a tie. Normalize by any mixed constant of that valuation
+for rational $\delta$ and use continuity for the rest.
+
+\begin{lemma}\label{intrinsic}
+On any overlap of full conical torus charts the maps $R^K_\delta$
+agree under the chart transition, for all depths $0\le\delta\le\infty$.
+If two tuples in one mixed torus are in a common valued field, have
+the same nonzero coordinate norms and satisfy
+$v(x'_i/x_i-1)\ge\delta>0$, their images under $R^K_\delta$ agree.
+\end{lemma}
+\begin{proof}
+Over a compact box in the overlap the chart transition and its inverse
+have convergent Laurent expansions. Each output coordinate has a
+unique leading monomial throughout a neighborhood of the input
+weight, and so does the inverse, by the full-chart transition
+calculation of \cite[corollary on overlapping charts]{components}.
+Over any complete point field, two tuples in such a shell which differ
+relatively by at most a radius $\rho<1$ have images differing relatively
+by at most $\rho$. Indeed the normalized difference of a Laurent
+monomial has norm at most $\rho$, also for negative powers. Apply the
+ultrametric inequality termwise, using the leading norm as denominator.
+The inverse gives the same estimate. In particular the two analytic
+maps over the point field restrict to inverse isomorphisms between the
+closed relative polydiscs of radius $\rho$ at an input tuple and at
+its image. They identify the single Gauss Shilov points of those
+polydiscs. These points restrict to the two prescribed averages;
+one may alternatively extend the point field to realize the
+radius before taking Shilov points. This proves the first assertion
+for positive depth. At zero it follows by continuity or by the
+section. Two centers as in the last assertion define the very same
+relative closed polydisc over their common point field, proving it.
+\end{proof}
+
+It follows that over $h^{-1}(\Om)$ the ordinary averages give one
+jointly continuous family which we write $R_\delta$. It fixes $h$,
+obeys $R_\delta R_{\delta'}=R_{\min(\delta,\delta')}$, and at depth
+zero is $ch$. We next glue a radial comparison. Fix the same pointed
+equal-characteristic field and exponent action $A_a$ throughout, as
+in \cite{tilt}. The map on rounded tori is denoted $L_a$; in one
+chart it takes $Pz$, $z\in R^L_\delta(T_L)$, to $PA_a z$ for
+$\delta,a\delta\le d_0$. Within this range it is independent of the
+choice of $\delta$, since $P$ is one-to-one on the largest rounded
+torus of allowed depth.
+
+\begin{lemma}\label{compat}
+There is a locally finite conical open cover $(U_i)$ of $\Om$,
+with closures relative to $\Om$ contained in parent conical trace
+coordinate charts $C_i$, and a continuous $g:\Om\to(0,1]$ with
+the following property. If $q\in\overline{U_i}\cap\overline{U_j}$
+and $q'=D_aq$, the two parent charts give the same radial map
+$L_a R_\delta$ on $F_q$ whenever $0<\delta\le g(q)$ and
+$a\delta\le g(q')$.
+\end{lemma}
+\begin{proof}
+We give a construction which in particular makes the last statement
+precise. Take the cover first on the angular space
+$\Theta=\Om/\R_{>0}$ and extend it radially. This is possible by
+local compactness and paracompactness of the angular open manifold.
+The cover is still locally finite on $\Om$ and its closures are in
+their parent conical charts. For any two such parents, near each
+point of their intersection, write the transition as a monomial
+map $m$ times units $1+e_j$ of positive valuation uniformly on the
+full shell. The coefficients of $m$ may be taken as Teichm\"uller
+lifts of their leading residues. Indeed the leading monomial is
+unique, and replacing its unit coefficient by this lift produces a
+further term with strictly positive relative valuation. Convergence
+on a compact polyannulus gives a strictly positive lower bound for
+all the error valuations near the weight. For the pair of points on
+the same ray the same monomial map works, since the salient integer
+slopes and first residues are constant along the ray inside both
+cones \cite{components}. At each point of $\Om$ only finitely many
+closed cover pieces occur in a neighborhood, and those not containing
+the point can be discarded after shrinking. Thus one has a local
+strictly positive lower bound valid for every overlapping pair of
+closed pieces meeting that neighborhood. A positive continuous
+minorant $g\le1$ is obtained by a locally finite partition of unity
+on that open cover of positive bounds. Take the local bounds also
+at most one.
+
+Here is the matching calculation. For $x\in F_q$ the tuple in chart
+$j$ is within relative depth $\delta$ of the monomial image of the
+tuple in chart $i$, by the source bound. By Lemma~\ref{intrinsic}
+their mixed averages at depth $\delta$ agree in chart $j$.
+Teichm\"uller constants in the monomial $m$ have counterparts in
+$k^\times\subset L$ fixed by $A_a$, whose sharps are these constants.
+Monomial maps commute with $P$ by multiplicativity, and unimodular
+monomials commute with rounding by the relative polydisc argument in
+either characteristic. Hence the chart-$j$ result of applying the
+radial map equals the monomial image of the chart-$i$ result. The
+latter is already rounded at depth $a\delta$. The actual target
+transition gives the same point: it commutes with that rounding
+and differs relatively by at most $e^{-a\delta}$ from $m$ at the
+target. This uses the second bound. Since the selected cover pieces
+are conical, both endpoints remain in the same closed pieces, and
+$\delta\le g(q)$, $a\delta\le g(q')$ suffice for all such pairs.
+The minimum in the statement meets both inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{global}]
+Use a bounded compatible metric $d$ on the one-point compactification
+of $Y$. We may shrink $g$ further so that
+\[
+        d(R_\delta x,c(q))\le
+        \min(1,\operatorname{dist}(q,B\setminus\Om))
+        \quad(x\in F_q,\ q\in\Om,\ 0<\delta\le g(q)).
+        \tag{1}
+\]
+Here the distance on the base is Euclidean. At each $q$ take a
+compact neighborhood in $\Om$ on which the right side has a positive
+lower bound. Properness of $h$ and joint continuity at depth zero
+give a positive depth which works on the whole neighborhood,
+because $R_0x=c(h(x))$. Another partition-of-unity minorant gives
+(1) everywhere.
+
+For $a\ne1$ and $q\in\Om$ set
+\[
+ d_a(q)=\min_{t\text{ between }1,a}\frac{g(D_tq)}{t},
+ \qquad G_ax=L_a R_{d_a(q)} x\quad(x\in F_q).
+\]
+The positive depth depends continuously on $q$ by compactness of
+the parameter interval. The chart calculation applies across all
+overlaps and joint continuity of averaging with depth proves
+continuity on $h^{-1}(\Om)$. The output is rounded at depth
+$a d_a(q)\le g(D_aq)$, by Lemma~\ref{sharp}. On $h^{-1}(B\setminus\Om)$
+set $G_ax=c(D_ah(x))$. If $q_j\to q\notin\Om$ from $\Om$, the
+target depths in (1) force the images to approach $c(D_aq)$ from
+every choice of input points over $q_j$. This proves continuity
+on all of $Y$. Properness follows from properness of $h$ and the
+base homeomorphism $D_a$.
+
+For $a,b$ on the same side of one the radius intervals concatenate,
+giving
+\[
+  d_{ba}(q)=\min\{d_a(q),d_b(D_aq)/a\}.
+\]
+For inverse scales $d_{1/a}(D_aq)=a d_a(q)$. The composition
+calculations in one chart, using $A_aR^L_\delta=R^L_{a\delta}A_a$,
+give the monoid laws and $G_{1/a}G_ax=R_{d_a(q)}x$ above $\Om$.
+The formulas elsewhere follow from the section and the conic
+invariance of the complement. The composition is idempotent over
+all the base and fixes its closed image. At positive depth the
+rounding preserves the reductions of all normalized value-zero
+monomials, so every carrier is represented in its image. The
+inverse laws on the two images follow directly from the formulas.
+\end{proof}
+
+Each orbit in a nonzero chart under the contracting monoid converges
+to $c(0)$ as $a\downarrow0$: (1) applies to its output and the
+distance of the base to the complement is at most its distance
+to zero. The formula outside $\Om$ gives the same limit for every
+other starting point. At any fixed $a\ne1$ these maps identify all
+points of $F_0$ and also identify distinct sufficiently close classical
+characters in each rational shell of a chart. Thus their closed
+image is a genuine restriction when asking for an element of $R_X$.
+
+\begin{corollary}\label{localization}
+Let $J$ be the rational scales in a compact interval of $(0,\infty)$.
+For each nonzero $q_*\in\Om$ there are a neighborhood
+$V$ of $q_*$ and $\epsilon>0$ such that on the rounded subspace
+$\bigcup_{q\in V} R_\epsilon F_q$ all $G_a$, $a\in J$, are injective
+and have inverse $G_{1/a}$ on their images. This holds simultaneously
+for finitely many such compact angular-radial windows inside $\Om$.
+On an arbitrary compact base window in $\Om$ one can choose a single
+such $\epsilon$ for the whole window. Every first carrier over every
+weight in the window is represented in the domain of these inverses.
+\end{corollary}
+\begin{proof}
+Choose $\overline V$ compact inside $\Om$. The union of the radial
+segments between $q$ and $D_aq$ for $q\in\overline V$ and $a\in J$
+has compact closure inside $\Om$ by conic invariance. The positive
+continuous function $g$ there has a positive minimum. Divide it by
+$\max(1,\sup J)$ to get a common $\epsilon\le d_a(q)$. Rounding
+at depth $d_a(q)$ fixes $R_\epsilon F_q$, by the minimum formula.
+Apply the same computation on any compact base window in place of
+$\overline V$. The round-trip identity and preservation of the first
+residual center give the results.
+\end{proof}
+
+\section*{Two-sided orbits and injective factors}
+Fix a norm $\|\ \|$ on $B$ and choose the cutoff in the construction
+above to satisfy $g(q)\le\min(1,\|q\|)$, by taking a further
+minimum. All the preceding results hold for this choice. Write
+$r=ch$ and use the compatible metric $d$ on $Y^+$ from (1).
+
+\begin{theorem}\label{core}
+Fix $a\in\Q_{>0}\setminus\{1\}$ and put $T=G_a$. Then
+\[
+                 \bigcap_{n\ge1}T^n(Y)=c(B).
+\]
+All two-sided $T$-orbits are the orbits of $c(q)$ for $q\in B$.
+More precisely, on each compact base window $C\subset B$,
+\[
+\begin{split}
+ &\sup_{\substack{y\in T^n(Y)\\ h(y)\in C}}d(y,r(y))\longrightarrow0,\\
+ &T^n V_n=T^n,\qquad
+   \sup_{h(x)\in C}d(V_nx,r(x))\longrightarrow0 ,
+              \quad V_n=G_{a^{-n}}G_{a^n}.
+\end{split}
+\]
+The map $h$ is universal among continuous maps into Hausdorff
+spaces intertwining $T$ with an injective self-map. Explicitly,
+if $\pi:Y\to Z$ is continuous, $Z$ is Hausdorff and
+$\pi T=S\pi$ for an injective $S:Z\to Z$, then
+$\pi=(\pi c)h$ and $S(\pi c)=(\pi c)D_a$. For $a<1$ one also has
+$T^n\to c(0)$ uniformly on compact subsets of $Y$.
+\end{theorem}
+\begin{proof}
+For $b=a^n$ and $q\in\Om$, the source round-trip depth is
+$d_b(q)$ and the target depth over $q$ is $d_{1/b}(q)$.
+The two endpoints in the defining minimum give
+\[
+            d_b(q)\le\min\{1,b^{-1},\|q\|,b\|q\|\}.
+\]
+Thus both depths tend uniformly to zero on bounded base sets,
+regardless of the side of one containing $a$. Above a compact
+subset of $\Om$, properness and joint continuity of $R_\delta$
+give uniform convergence to $r$ as $\delta\downarrow0$. For
+base points near $B\setminus\Om$, (1) bounds the distance of
+either rounding to $r$ by the distance to that complement, and
+on the complement the round trips equal $r$. For each compact
+$C$ this proves uniform convergence there: first remove a thin
+neighborhood of the complement, then apply the estimate on the
+remaining compact subset of $\Om$.
+
+The two round trips for $b=a^n$ are $V_n$ on the source and
+$W_n=G_{a^n}G_{a^{-n}}$ on the target. The formulas defining the
+maps give $T^nV_n=T^n$ and $W_n T^n=T^n$. Uniform convergence of
+$W_n$ to $r$ on each compact base window gives the first displayed
+supremum and the inclusion of the stable image in $c(B)$. The
+reverse inclusion follows from $T^n c=cD_{a^n}$. Each term of a
+two-sided orbit belongs to the stable image, where $T$ is conjugate
+to $D_a$. For the factor assertion use $\pi T^n=S^n\pi$ and
+injectivity of $S^n$ to cancel it from $S^n\pi V_n=S^n\pi$.
+Taking the limit gives $\pi r=\pi$, and composition with $c$
+gives the asserted intertwining. Finally, for $a<1$ the union of
+the windows $D_{a^n} C$ has compact closure and contracts to
+zero uniformly on $C$. The first supremum and continuity of $c$
+at zero give the stated convergence.
+\end{proof}
+
+\begin{corollary}\label{homeouniform}
+No $G_a$ with $a\ne1$ is in the compact-open closure of the
+homeomorphisms of $Y$ taking $F_0$ onto itself. If $0<a<1$, there
+are also a nonzero square differential $q$ and a number $\eta>0$
+such that every sequence of homeomorphisms $H_n$ covering
+$D_{a^n}$ satisfies, for all sufficiently large $n$,
+\[
+               \sup_{x\in F_q}d(H_nx,G_{a^n}x)\ge\eta .
+\]
+In particular a single homeomorphism covering $D_a$ cannot have
+iterates converging to $c(0)$ uniformly on this nonzero compact
+fiber.
+\end{corollary}
+\begin{proof}
+For any homeomorphism $H$ taking $F_0$ onto itself,
+\[
+             \sup_{x\in F_0}d(Hx,G_ax)
+                    =\max_{y\in F_0}d(y,c(0))>0 .
+\]
+Indeed the trivial character and $c(0)$ are distinct: the latter
+has zero kernel on the trace algebra by its multicurve Gauss
+formula.
+
+Choose a surjection $u:\pi_1(X)\to\mathbf Z$. Send a torus
+parameter $z$ to the diagonal character with entries
+$z^{u(\gamma)},z^{-u(\gamma)}$ on $\gamma$. Let $x_t$ be the
+image of the torus Gauss point of weight $t\ge0$. Then
+$x_t\to x_0$ as $t\downarrow0$. On the diagonal apartment the
+signed displacement character is a fixed nonzero real multiple
+of $t u$. Its harmonic representative scales linearly in $t$,
+so its Hopf tensor is $t^2 q$ for one nonzero square $q$
+\cite[section on the reducible locus]{zero}. To see that
+$x_0\ne c(0)$, choose a nonseparating simple closed curve
+$\gamma$ in the kernel of $u$, for example by taking $u$ dual to
+a standard nonseparating curve and $\gamma$ that curve. The
+regular function $\operatorname{tr}_\gamma-2$ vanishes at $x_0$
+and has positive norm at $c(0)$ by the multicurve Gauss formula,
+also at $p=2$. Since $H_n(F_q)=F_{a^{2n}q}$, a point of $F_q$
+maps under $H_n$ to $x_{a^n}$. Hence the supremum in the claim
+is at least
+\[
+       d(x_{a^n},c(0))-\sup_{x\in F_q}d(G_{a^n}x,c(0)).
+\]
+The limit of this lower bound is $d(x_0,c(0))>0$ by
+Theorem~\ref{core}. The same argument with the constant $c(0)$
+in place of $G_{a^n}$ proves the last assertion.
+\end{proof}
+
+\section*{An obstruction in the completed residue field of a singleton}
+Let $P$ be a full conical trace chart with torus coordinates of
+dimension $d$. Choose $w\in P$ so that $1,w_1,\ldots,w_d$ are
+linearly independent over $\Q$. Such weights form the complement
+of countably many rational affine hyperplanes. Write $x_w$ for
+the torus Gauss point of weight $w$, viewed as a point of $Y$,
+and $E_w=\mathcal H(x_w)$ for its completed residue field.
+
+\begin{theorem}\label{pointfields}
+For $a\in\Q_{>0}$, the fibers at $w$ and $aw$ are singletons.
+An isomorphism of the valuation rings of $E_w$ and $E_{aw}$,
+even as abstract unital rings, forces $a=1$. More generally, if
+finite valued extensions $E'/E_w$ and $E''/E_{aw}$ have
+isomorphic valuation rings, then for the normalized value groups
+one has
+\[
+ \frac{[v(E'^\times):v(E_w^\times)]}
+      {[v(E''^\times):v(E_{aw}^\times)]}=a^{-d}.
+\]
+In particular equal ramification indices force $a=1$.
+\end{theorem}
+\begin{proof}
+Every Laurent polynomial has a unique term of smallest value at
+$w$ by the independence hypothesis. Thus the coordinate weights
+determine the entire seminorm; the same holds at $aw$. Its
+kernel is zero. Completing the fraction field of Laurent
+polynomials with this Gauss norm leaves the value group
+unchanged: each nonzero limit has the value of a sufficiently
+close approximant. Consequently the two value groups are
+\[
+          \Gamma_w=\Q+\sum_{i=1}^d\mathbf Z w_i,\qquad
+          \Gamma_{aw}=\Q+\sum_{i=1}^d\mathbf Z a w_i .
+\]
+These formulas also compute the fields in the character space,
+since an analytic open chart preserves completed residue fields.
+
+Any isomorphism of valuation rings induces an order isomorphism
+on their value groups via the fraction fields modulo units; it
+fixes the distinguished value of the integer $p$. In the real
+normalization $v(p)=1$ this forces the groups to be identical
+as subgroups of $\R$. Indeed ordering and multiplication by
+integers determine the rational cut of each real value.
+For the original fields, equality of the two displayed groups,
+modulo $\Q$, identifies the lattice $\sum_i\mathbf Z w_i$ with
+its scalar multiple by $a$. Independence forces $a$ and $1/a$
+to be integers. In finite extensions the common normalized group
+$\Gamma'$ contains each of $\Gamma_w,\Gamma_{aw}$ with finite
+index by the fundamental inequality. Modulo $\Q$ all these are
+full lattices in the rational span of $w_1,\ldots,w_d$
+modulo constants. The covolume of $\Gamma_{aw}/\Q$ is $a^d$
+times that of $\Gamma_w/\Q$; division by the covolume of
+$\Gamma'/\Q$ gives the formula.
+\end{proof}
+
+Thus a homeomorphic rational dilation, if it exists, changes
+the isomorphism type of the valuation ring at every such
+singleton point. A homeomorphism between the underlying spaces
+does not supply these ring isomorphisms. Indeed the raywise
+homeomorphisms in \cite{charts} already compare singleton points
+with different valuation rings. Passing to completed algebraic
+closures removes this particular obstruction: their value
+groups are the divisible hulls of $\Gamma_w$ and $\Gamma_{aw}$,
+which coincide for rational $a$.
+
+\section*{Commutation and first residues}
+Fix $a\in\Q_{>0}\setminus\{1\}$. On a convex conical trace chart
+normalize the residues using the value section of our tilted
+transport. If $H$ is a homeomorphism covering a positive radial
+dilation, its action on closed labels at rational weights is
+\[
+ (w,(z_i)_i)\longmapsto
+        (bw,(u_i\beta(w_i)\sigma(z_i))_i).
+\]
+Here $b$ is its base scale, $u_i\in k^\times$,
+$\sigma\in\operatorname{Gal}(k/\mathbf F_p)$ and
+$\beta:(\Q,+)\to(k^\times,\cdot)$ is a homomorphism
+\cite[corollary on convex open weight sets]{residue}.
+By a closed label we mean the residual component of a closed
+point of the reduction torus, including all analytic points
+centered at that closed point.
+
+\begin{corollary}\label{commute}
+If $H G_a=G_a H$, then $\beta=1$ on every such chart. The two
+compositions act identically on closed labels exactly when
+$\beta=1$. There exists a global coefficient inertia automorphism
+in the fiberwise group which fails to commute with $G_a$. Thus
+for any base scale admitting a homeomorphic lift, some lift of
+that scale fails to commute with $G_a$.
+\end{corollary}
+\begin{proof}
+The map $G_a$ sends $(w,z)$ to $(aw,z)$ on closed labels, on the
+whole shell, because its rounding has strictly positive depth.
+Both scales preserve the chart. Commutation on labels is
+equivalent to $\beta(aw_i)=\beta(w_i)$ throughout its rational
+weights. A coordinate ranges over the rationals of an open
+interval. Since $a-1\ne0$, its dilate by $a-1$ contains an
+interval of rationals, whose differences generate $\Q$. Thus
+$\beta((a-1)w_i)=1$ gives $\beta=1$; the converse on labels
+follows from the same formula.
+
+Coefficient inertia acts globally over the identity on the base
+and the trace charts are defined over $\Q_p$. For $g$ in inertia
+its slope is $\beta_g(t)=\overline{g(s(t))/s(t)}$. This
+character is independent of the value section $s$, since
+inertia fixes the residue of every unit. For any prime
+$\ell\ne p$ there is $g$ with $\beta_g(1/\ell)\ne1$:
+$T^\ell-p$ is Eisenstein over every finite unramified extension,
+and ratios of its roots give the distinct $\ell$-th roots of
+unity upon reduction \cite[proof of the first theorem]{inertia}.
+Such $g$ fails to commute even on closed labels. If $H$ and
+$gH$ both commuted with $G_a$, then $g=(gH)H^{-1}$ would also
+commute, which proves the final assertion. This argument gives
+a necessary condition on an individual lift; identifying closed
+labels leaves its action at larger cancellation depths open.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{tilt}\emph{Tilting the quotient by initial torus centers},
+companion note, theorem on embedded positive-depth retracts and
+finite-depth exponent transport.
+\bibitem{components}\emph{Limits of individual tropical plateau
+components}, companion note, conical chart transition computation.
+\bibitem{charts}\emph{Torus shells for strict harmonic Hitchin
+fibers}, companion note, saturated conical chart theorem.
+\bibitem{zero}\emph{Directional limits at the zero fiber of the
+harmonic Hitchin map}, companion note.
+\bibitem{residue}\emph{Residue incidence and radial lifts on a
+tropicalized torus}, companion note.
+\bibitem{inertia}\emph{Inertia normalizers and radial Hitchin
+homeomorphisms}, companion note.
+\bibitem{Sch} P. Scholze, \href{https://arxiv.org/abs/1111.4914}
+{Perfectoid spaces}, Publ.\ Math.\ IHES 116 (2012).
+\end{thebibliography}
+\end{document}

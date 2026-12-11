@@ -1,0 +1,213 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{A characteristic obstruction in finite flag data of representations}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+Exact local constancy of building spectral data is a fixed-field
+statement.  We exhibit a nonempty dyadic open condition on an actual
+surface-group representation variety which has no realization over
+\emph{any} valued field of residue characteristic different from two.
+The example contains a rational, unbounded, Zariski-dense $\SL_3$
+representation at a smooth point of the representation variety.
+It obstructs automatic transfer of finite lattice/flag patterns, not
+transfer of a spectral point by potentially different patterns.
+In particular, no smooth-spectral ramification counterexample is claimed.
+
+\section{A finite open condition}
+
+Let $F$ be a valued field, with valuation ring $\OO$, maximal ideal
+$\mathfrak m$, and residue field $k$.  For seven matrices
+$A_i\in\SL_3(\OO)$ write $v_i=A_i e_1$ and
+$\Delta_{ijk}=\det(v_i,v_j,v_k)$.  Set
+\[
+ \mathcal L=\{124,135,167,236,257,347,456\}.
+\]
+Consider the following finite condition:
+\begin{equation}\label{eq:pattern}
+ \Delta_{ijk}\in\mathfrak m\quad(ijk\in\mathcal L),
+ \qquad
+ \Delta_{ijk}\in\OO^\times\quad(ijk\notin\mathcal L).
+\end{equation}
+The triples are unordered and have three distinct entries.
+This is an incidence condition on primitive vectors in one lattice,
+not merely a condition on the valuation of a scalar constant.
+
+\begin{proposition}\label{prop:fano}
+Condition \eqref{eq:pattern} has a rational realization over $\Q_2$,
+and defines a nonempty $2$-adic open subset of $\SL_3(\Q_2)^7$.
+It has no realization if $\operatorname{char}(k)\ne2$.
+\end{proposition}
+\begin{proof}
+For existence take
+\[
+ (v_1,\ldots,v_7)=
+ (e_1,e_2,e_3,e_1+e_2,e_1+e_3,e_2+e_3,e_1+e_2+e_3).
+\]
+Explicit determinant-one integral completions, written by columns, are
+\[
+\begin{split}
+ A_1&=I,\quad A_2=(e_2,-e_1,e_3),\quad A_3=(e_3,e_1,e_2),\\
+ A_i&=(v_i,e_2,e_3)\quad(i=4,5,7),\qquad
+ A_6=(v_6,-e_1,e_3).
+\end{split}
+\]
+The six minors indexed by $\mathcal L\setminus\{456\}$ vanish,
+$\Delta_{456}=-2$, and all other minors are $\pm1$.
+Thus their reductions are exactly the Fano-plane incidence pattern.
+Integrality of $A_i$, membership of the specified minors in
+$2\Z_2$, and invertibility of the other minors are open conditions.
+
+For nonexistence reduce modulo $\mathfrak m$.
+The seven resulting projective points are distinct, and the first
+three are independent.  Normalize them to $e_1,e_2,e_3$.
+The unit conditions on $127,137,237$ imply that all three coordinates
+of the seventh point are nonzero.  Diagonal rescaling therefore
+normalizes that point to $(1,1,1)$ while preserving the first three.
+The incidences $124$ and $347$ now force the fourth point to be
+$(1,1,0)$; $135$ and $257$ force the fifth to be $(1,0,1)$;
+and $236$ and $167$ force the sixth to be $(0,1,1)$.
+The remaining incidence $456$ requires
+\[
+ \det\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}
+ =-2=0\quad\text{in }k.
+\]
+This is impossible when $\operatorname{char}(k)\ne2$.
+\end{proof}
+
+The characteristic sensitivity here is the elementary matroid
+mechanism behind the Fano example in the tropical Grassmannian
+\cite[Section 7]{SS}.  Finite ramification of the coefficient field
+does not remove it: the argument only uses the residue characteristic.
+In particular \eqref{eq:pattern} cannot hold over $\C((t))$, over a
+finite Puiseux extension, or over any finite extension of $\Q_q$
+with $q$ odd.
+
+\section{A genuine projective fundamental group}
+
+Let $C$ be any smooth projective complex curve of genus eleven, and
+use the presentation
+\[
+ \Gamma=\pi_1(C)=
+ \langle a_1,b_1,\ldots,a_{11},b_{11}\mid
+                  \textstyle\prod_{i=1}^{11}[a_i,b_i]=1\rangle.
+\]
+Define a rational representation $\rho:\Gamma\to\SL_3(\Q)$ by
+\[
+\begin{split}
+ \rho(a_i)&=A_i\quad(1\le i\le7),\qquad \rho(b_i)=I\quad(1\le i\le11),\\
+ \rho(a_8)&=I+E_{12},\quad \rho(a_9)=I+E_{23},\quad
+ \rho(a_{10})=I+E_{31},\quad
+ \rho(a_{11})=\operatorname{diag}(2,1,1/2).
+\end{split}
+\]
+All defining relations hold because every $b_i$ maps to the identity.
+
+\begin{proposition}\label{prop:representation}
+The representation $\rho$ is Zariski dense, unbounded over $\Q_2$,
+and bounded over $\Q_q$ for every odd prime $q$.
+It is a smooth point of $\Rep(\Gamma,\SL_3)_{\Q}$.
+The condition \eqref{eq:pattern} on its first seven $a$-generators
+is a nonempty dyadic open condition on this representation variety,
+but is empty in every residue characteristic different from two.
+\end{proposition}
+\begin{proof}
+The powers of $I+E_{ij}$ are $I+nE_{ij}$, so the Zariski closure
+contains the three root groups $U_{12},U_{23},U_{31}$.
+Their commutators give the remaining root groups, and these generate
+$\SL_3$.  This also proves absolute irreducibility.
+The powers of $\operatorname{diag}(2,1,1/2)$ are unbounded over
+$\Q_2$.  On the other hand the entire image lies in
+$\SL_3(\Z[1/2])\subset\SL_3(\Z_q)$ for every odd $q$.
+
+At a point with all $b_i=I$, the derivative of the product-of-
+commutators relation in the $b_i$ directions is
+\[
+ \mathfrak{sl}_3^{11}\longrightarrow\mathfrak{sl}_3,
+ \qquad (Y_i)_i\longmapsto
+       \sum_i\bigl(\Ad(\rho(a_i))-1\bigr)Y_i.
+\]
+Its annihilator under the nondegenerate trace pairing is the common
+Lie centralizer of the $\rho(a_i)$, which is zero by Zariski density.
+The derivative is surjective, proving smoothness.
+Finally, pull back the open condition of Proposition~\ref{prop:fano}
+along evaluation at $a_1,\ldots,a_7$.
+That proposition also proves the asserted nonexistence at other
+residue characteristics.
+\end{proof}
+
+This can equally be regarded as a representation of the projective
+surface $C\times\mathbf P^1$.  Thus projectivity of the group,
+absolute irreducibility, a rational field of definition, and
+smoothness of the representation variety do not make this finite
+flag condition transferable.
+
+There is also an actual spectral disparity for this fixed rational
+representation.  Write $b_q(\rho)$ for its building spectral point
+at $q$.  Boundedness gives a constant equivariant map at every odd
+prime, whereas an identically zero dyadic spectral point would
+give zero energy and a fixed point, contradicting unboundedness.
+Existence and spectral uniqueness therefore give
+\[
+ b_2(\rho)\ne0,\qquad b_q(\rho)=0\quad\text{for every odd }q.
+\]
+Here one may use the fixed-field spectral construction and uniqueness
+as in \cite{Disc,DM}.  This comparison concerns the same rational
+representation at its different places, not the full image of
+the spectral map at those places.
+
+\section{The precise remaining gap}
+
+Local constancy allows nearby representations over one local field
+to reuse finitely many local harmonic maps and their transition
+restrictions.  Algebraic approximation provides number-field
+matrices in that same neighborhood \cite{Disc}.
+Neither assertion supplies a realization of the relevant finite
+lattice data in another residue characteristic.
+Propositions~\ref{prop:fano}--\ref{prop:representation} rule out a
+general transfer theorem for such data, even on smooth
+representation spaces of projective fundamental groups.
+
+Crucially, we have \emph{not} shown that the displayed Fano pattern
+must occur inside a fundamental-domain image of the harmonic map
+for $\rho$.  Nor have we shown that another odd-prime representation
+cannot have the same spectral differential as its dyadic one.
+Consequently this is not a spectral-transfer counterexample, a
+smooth-spectral counterexample, or a ramification-parity obstruction.
+A successful transfer argument must prove something extra about
+the patterns actually needed by the harmonic map, or compare
+spectral data without preserving those patterns.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{SS} D. Speyer and B. Sturmfels,
+\emph{The tropical Grassmannian}, Adv. Geom. \textbf{4} (2004),
+389--411, Section 7.
+\url{https://arxiv.org/pdf/math/0304218}.
+\bibitem{DM} Y. Deng and C. Mese,
+\emph{Existence and unicity of pluriharmonic maps to Euclidean
+buildings and applications}, Theorems A and B.
+\url{https://ydeng.perso.math.cnrs.fr/harmonic2.pdf}.
+\bibitem{Disc} Companion note,
+\emph{Discreteness and arithmetic reduction of nonarchimedean spectral data},
+\path{nonarchimedean_spectral_discreteness.tex}.
+\end{thebibliography}
+\end{document}

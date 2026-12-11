@@ -1,0 +1,1122 @@
+Natural Norm on Cohomology
+==========================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-09-24 15:00 EDT ──
+
+Let X be a smooth projective complex variety and V an irreducible Q_p-local system on X (without, necessarily, a Z_p-lattice). Does H^i(X, V) carry a natural norm, defined up to homothety?
+
+
+── ASSISTANT ──
+
+**Yes, for real-valued non-Archimedean norms**, with “natural” understood as invariant under isomorphisms of the complex pair \((X,V)\). There is a construction using harmonic maps to buildings, followed by an integral filtration on sheaf cohomology.
+
+Two qualifications matter: one must handle the possible nonuniqueness of harmonic maps, and a homothety class of real-valued norms is **not** the same thing as a homothety class of \(\mathbf Z_p\)-lattices. The latter, stronger request can fail.
+
+I interpret \(V\) as a local system on \(X^{\mathrm{an}}\), so its monodromy need not be bounded.
+
+## 1. A canonical fiberwise norm, up to a global scalar
+
+Fix a basepoint and write
+\[
+\rho:\pi_1(X)\longrightarrow \operatorname{GL}(W),
+\qquad W=V_x.
+\]
+Let \(\mathscr B(W)\) be the reduced Bruhat–Tits building: its points are homothety classes of real-valued ultrametric norms on \(W\). Over \(\mathbf Q_p\), it is a proper CAT(0) space. :chatgpt-content-reference{index="0"}
+
+Irreducibility implies that \(\rho\) fixes no point at infinity of \(\mathscr B(W)\): such a point would give a nontrivial invariant weighted flag in \(W\). The equivariant harmonic-map existence theorem therefore applies. The compact Kähler pluriharmonicity theorem gives harmonic maps
+\[
+u:\widetilde X\longrightarrow \mathscr B(W)
+\]
+that are harmonic for every Kähler metric. Thus the space \(\mathscr H\) of these maps can be defined without choosing a polarization or Kähler metric. These are the Gromov–Schoen/Korevaar–Schoen results; the pluriharmonicity statement and metric independence are also discussed in the references below. :chatgpt-content-reference{index="1"}
+
+The subtlety is that **one should not assert that \(u\) is unique merely because \(V\) is irreducible**. Nonuniqueness of building-valued harmonic maps is a genuine issue. :chatgpt-content-reference{index="2"} Nevertheless, it can be removed canonically here.
+
+For two equivariant harmonic maps \(u,v\), the function
+\[
+\widetilde x\longmapsto d\bigl(u(\widetilde x),v(\widetilde x)\bigr)
+\]
+is constant, and pointwise geodesic interpolation again gives harmonic maps. Consequently, evaluation at any point identifies \(\mathscr H\), isometrically, with a closed convex subset of the building. The resulting metric on \(\mathscr H\) is independent of the evaluation point. These assertions follow from the usual convexity inequality for the energy. :chatgpt-content-reference{index="3"}
+
+Here is why this subset is bounded. Fix a Kähler metric temporarily. All maps in \(\mathscr H\) have the same energy, so the interior Lipschitz estimate gives a uniform Lipschitz bound on a compact fundamental region. Hence, for a finite generating set \(S\subset\pi_1(X)\), their values \(b=u(\widetilde x)\) satisfy
+\[
+\sup_{s\in S}d(b,\rho(s)b)\leq C.
+\]
+The required Lipschitz estimate depends on the energy and the domain metric, not on the particular harmonic map. :chatgpt-content-reference{index="4"} If such \(b\)'s escaped to infinity, properness would give a limiting boundary point fixed by every \(\rho(s)\), contradicting irreducibility.
+
+Thus \(\mathscr H\) is a nonempty bounded complete CAT(0) space. It has a unique **circumcenter**, which selects a canonical equivariant harmonic map. In particular, this selection does not require an unproved uniqueness assertion for the original harmonic-map problem.
+
+This gives a canonical *projective* fiberwise norm. To obtain actual norms, use the determinant: the character
+\[
+\gamma\longmapsto \log|\det\rho(\gamma)|_p
+\]
+has a harmonic representative, whose primitive on \(\widetilde X\) is unique up to an additive constant. It supplies a harmonic norm on \(\det V\), up to a constant factor. Prescribing that determinant norm lifts the projective norm uniquely.
+
+We therefore obtain a continuous family
+\[
+h_x:V_x\longrightarrow \mathbf R_{\geq0}
+\]
+of ultrametric norms, **canonically up to multiplication of every \(h_x\) by the same positive constant**.
+
+Importantly, \(h\) need not be flat. Its existence does not imply that \(V\) has a monodromy-invariant lattice.
+
+## 2. Passing from fiberwise norms to cohomology
+
+This step is an elementary construction that works for any continuous fiberwise norm on a finite-rank local system over a compact triangulable space.
+
+For \(r>0\), define the sheaf of \(\mathbf Z_p\)-modules
+\[
+V_{\leq r}(U)
+=
+\left\{
+s\in V(U): h_x(s_x)\leq r\ \text{for all }x\in U
+\right\}.
+\]
+It is generally **not a locally constant sheaf**. Set
+\[
+F_rH^i(X,V)
+=
+\operatorname{im}\!\left(
+H^i(X,V_{\leq r})\longrightarrow H^i(X,V)
+\right),
+\]
+and define
+\[
+\boxed{\quad
+\|\alpha\|_h
+=
+\inf\left\{r>0:\alpha\in F_rH^i(X,V)\right\}.
+\quad}
+\]
+
+Let me justify that this is a genuine norm, not merely a potentially degenerate seminorm.
+
+For each \(r>0\), one can sandwich \(V_{\leq r}\) between constructible integral subsheaves
+\[
+\mathcal L^-\subseteq V_{\leq r}\subseteq\mathcal L^+\subseteq V,
+\qquad
+\mathcal L^\pm[1/p]=V,
+\]
+with finitely generated stalks. To construct them, take a finite subanalytic trivializing cover, choose sufficiently small or large lattices on its members, extend by zero, and take their sum inside \(V\). Local boundedness of \(h\) and compactness supply the required bounds.
+
+On a compatible finite triangulation, the cohomology of \(\mathcal L^\pm\) is computed by finite complexes of finitely generated \(\mathbf Z_p\)-modules, and rationalizing computes \(H^i(X,V)\). Hence
+\[
+\operatorname{im}H^i(X,\mathcal L^-)
+\subseteq F_rH^i(X,V)
+\subseteq\operatorname{im}H^i(X,\mathcal L^+)
+\]
+sandwiches \(F_rH^i(X,V)\) between two full lattices. In particular, \(F_rH^i(X,V)\) is itself a full lattice.
+
+The norm axioms now follow from
+\[
+F_r+F_s\subseteq F_{\max(r,s)},
+\qquad
+aF_r=F_{|a|_p r}\quad(a\in\mathbf Q_p^\times).
+\]
+The lattice bounds imply finiteness and nondegeneracy.
+
+Moreover, replacing \(h\) by \(c\,h\) gives
+\[
+\|\alpha\|_{c h}=c\,\|\alpha\|_h.
+\]
+Thus the global scalar ambiguity in the fiberwise metric becomes exactly a homothety ambiguity in the cohomological norm. Every step respects isomorphisms of pairs \((X,V)\).
+
+This supplies the desired homothety class. The cohomological construction here is a consequence of the harmonic-map input, rather than a claim that every reasonable notion of “natural norm” must coincide with it.
+
+## 3. Why a canonical lattice class is a stronger—and sometimes false—statement
+
+There is a simple obstruction to asking instead for a natural homothety class of \(\mathbf Z_p\)-lattices.
+
+Let
+\[
+E=\mathbf Q_p(\varpi),\qquad \varpi^2=p,
+\]
+and take a smooth projective curve \(C\) of genus \(g\geq2\). Choose an \(E\)-valued rank-one character sending one standard surface-group generator to \(1+\varpi\) and the others to \(1\). Viewed over \(\mathbf Q_p\), its local system \(V\) is irreducible of rank two, and it even has an \(\mathcal O_E\)-lattice.
+
+Here \(H^1(C,V)\neq0\), and multiplication by \(\varpi\) is an automorphism induced by an automorphism of \(V\). A natural lattice homothety class \([L]\) would have to satisfy
+\[
+\varpi L=p^mL
+\]
+for some integer \(m\). Squaring gives
+\[
+pL=p^{2m}L,
+\]
+which is impossible.
+
+There is no corresponding obstruction for real-valued norms: multiplication by \(\varpi\) can act by the homothety factor \(p^{-1/2}\).
+
+So the distinction is essential:
+
+\[
+\boxed{
+\begin{gathered}
+\text{A canonical real-valued ultrametric norm up to homothety: yes,}\\
+\text{via the harmonic-metric construction above.}\\[2mm]
+\text{A canonical }\mathbf Z_p\text{-lattice up to }\mathbf Q_p^\times
+\text{-homothety: not in general.}
+\end{gathered}}
+\]
+
+
+── USER  2   ·   2026-09-24 20:26 EDT ──
+
+Great. Now let f: X \to Y be a smooth proper morphism, and let V be an irreducible p-adic local system on X. Your previous answer defines a norm on each fiber of R^if_*V. Is the corresponding map from the universal cover of Y to a building harmonic?
+
+
+── ASSISTANT ──
+
+**I do not have a proof that the particular fiberwise norm constructed above is harmonic in general.** This is a stronger assertion than the existence of a harmonic metric on \(R^if_*V\), and the argument in my previous answer does not establish that compatibility.
+
+There is also a qualification about applying that construction fiber by fiber. Let me separate these issues and explain what does follow. I continue to assume that \(X\) and \(Y\) are smooth projective complex varieties.
+
+## 1. Which fiberwise norm?
+
+Irreducibility of \(V\) on \(X\) does not imply irreducibility of
+\[
+V_y:=V|_{X_y}.
+\]
+For example, take \(V=f^*W\), where \(W\) is irreducible of rank greater than one on \(Y\) and \(f\) has connected fibers. Then \(V_y\) is constant and reducible. There is no homothety class of norms on its coefficient space invariant under all of \(\operatorname{GL}(W_y)\).
+
+Thus, one cannot simply apply the irreducible construction independently to every \((X_y,V_y)\). **The appropriate interpretation is to retain the global harmonic norm \(h\) on \(V\), restrict it to each fiber, and apply the cohomological construction to that restricted norm.** Restriction of a pluriharmonic building-valued map along a holomorphic map preserves pluriharmonicity; this pullback property is part of the building-valued harmonic-map theory. :chatgpt-content-reference{index="0"}
+
+With this interpretation, put
+\[
+\mathcal L_{y,r}
+=
+\{s\in V_y:h_x(s_x)\le r\},
+\]
+and
+\[
+F_rW_y
+=
+\operatorname{im}\!\left(
+H^i(X_y,\mathcal L_{y,r})
+\longrightarrow H^i(X_y,V_y)
+\right),
+\qquad W=R^if_*V.
+\]
+The proposed norm is
+\[
+N_y(\alpha)=\inf\{r>0:\alpha\in F_rW_y\}.
+\]
+This gives a definite candidate
+\[
+u_{\mathrm{coh}}:\widetilde Y\longrightarrow
+\mathscr B\!\left(W_{y_0}\right)
+\]
+after passing to homothety classes.
+
+Even when all \(V_y\) are irreducible, restricting the global choice and reselecting a circumcenter separately on each fiber are two procedures whose compatibility would itself need justification.
+
+## 2. The candidate is equivariant and locally Lipschitz
+
+There is a useful assertion that follows directly from the norm construction.
+
+Choose a smooth local trivialization of the proper submersion over a sufficiently small contractible neighborhood \(U\subset Y\), identifying the fibers and their local systems with a fixed pair \((F,L)\). Write \(h_y\) for the resulting family of norms on \(L\).
+
+If
+\[
+e^{-\varepsilon}h_y\le h_z\le e^\varepsilon h_y
+\]
+pointwise on \(F\), then
+\[
+\mathcal L_{y,r}\subseteq\mathcal L_{z,e^\varepsilon r},
+\qquad
+\mathcal L_{z,r}\subseteq\mathcal L_{y,e^\varepsilon r}.
+\]
+Taking images in cohomology gives
+\[
+\boxed{\quad
+e^{-\varepsilon}N_y\le N_z\le e^\varepsilon N_y.
+\quad}
+\]
+
+Because the original harmonic metric is locally Lipschitz, compactness of \(F\) makes these estimates uniform, with \(\varepsilon\le C\,d(y,z)\) locally. The local Lipschitz regularity used here is supplied by the harmonic-map existence and regularity results. :chatgpt-content-reference{index="1"} Consequently, \(u_{\mathrm{coh}}\) is locally Lipschitz. Its equivariance follows from the intrinsic definition of the filtration and the monodromy identifications.
+
+**But this estimate is not an energy-minimizing assertion.** It proves regularity of the candidate, not harmonicity.
+
+## 3. Harmonicity is not preserved formally by cohomological norm operations
+
+Here is an elementary local example showing why an additional geometric argument is necessary.
+
+On a complex disc with coordinate \(z\), put \(t=\operatorname{Re}z\), and equip the constant space \(\mathbf Q_p^3\) with
+\[
+n_z(a,b,c)
+=
+\max\bigl\{
+p^t|a|_p,\,
+p^{-t}|b|_p,\,
+|c|_p
+\bigr\}.
+\]
+Its building-valued map lies in one apartment, with coordinates
+\[
+(t,-t,0),
+\]
+and is harmonic.
+
+Now restrict this norm to the fixed subspace
+\[
+K=\{(a,a,c):a,c\in\mathbf Q_p\}.
+\]
+The restricted norm is
+\[
+m_z(a,c)
+=
+\max\bigl\{
+p^{|t|}|a|_p,\,
+|c|_p
+\bigr\}.
+\]
+In the reduced building of \(\operatorname{PGL}_2\), its apartment coordinate is proportional to
+\[
+|\operatorname{Re}z|.
+\]
+This is **not harmonic**: it folds a line onto a ray, and its distributional Laplacian is nonzero on \(\{\operatorname{Re}z=0\}\). Passing to homothety classes does not remove the fold, because the ratio of the two basis-vector norms remains \(p^{|t|}\).
+
+One can express this as a cohomological example:
+\[
+\mathbf Q_p^3
+\xrightarrow{\ d\ }
+\mathbf Q_p,
+\qquad
+d(a,b,c)=a-b.
+\]
+Equip the target with the constant norm \(p^{-1}|\cdot|_p\). On a disc with \(|t|<1\), the differential is norm-nonincreasing, both terms have harmonic norm maps, but the induced norm on \(H^0=\ker d\) is the nonharmonic norm \(m_z\).
+
+This is **not a counterexample to your smooth-proper geometric question**. It does, however, disprove the formal principle that taking cohomology of harmonic normed objects automatically produces harmonic norms. The geometry of \(f\) would have to provide an additional compatibility that rules out this behavior.
+
+## 4. What is known independently, and cases where the answer is yes
+
+### Existence on the direct image
+
+The local system \(R^if_*V\) is semisimple. Over \(\mathbf C\), this is Simpson’s semisimplicity theorem for smooth projective direct images; the statement is recalled explicitly as Theorem 1.1.2 in Wei–Yang. The corresponding \(\mathbf Q_p\)-statement follows by extension of scalars to \(\mathbf C\) and descent of semisimplicity. This is an algebraic scalar-extension argument, not a comparison of absolute values. :chatgpt-content-reference{index="2"}
+
+One may therefore construct an equivariant harmonic—and, in this setting, pluriharmonic—building-valued map for \(R^if_*V\) independently, using the harmonic-map existence theory on its semisimple constituents. The relevant non-Archimedean existence theorem is stated in the work of Brotbek–Daskalopoulos–Deng–Mese. :chatgpt-content-reference{index="3"}
+
+**That does not identify this harmonic map with \(u_{\mathrm{coh}}\).** Even a uniqueness theorem for harmonic maps would not do so until \(u_{\mathrm{coh}}\) had first been shown to be harmonic.
+
+### Bounded monodromy: yes, and the map is constant
+
+Suppose \(V\) has a monodromy-invariant \(\mathbf Z_p\)-lattice. There is then an equivariant constant norm map, of energy zero. Accordingly, the global harmonic norm \(h\) is flat.
+
+For every \(r\), its bounded-section sheaf \(V_{\le r}\) is now a lattice local system. In a smooth proper family,
+\[
+\operatorname{im}\!\left(
+R^if_*(V_{\le r})\longrightarrow R^if_*V
+\right)
+\]
+is locally constant. Hence the entire cohomological norm filtration is parallel, and \(u_{\mathrm{coh}}\) is constant on \(\widetilde Y\). It is therefore harmonic.
+
+There is also a simple degree-zero case. With connected fibers, irreducibility implies that the fiber-monodromy invariants are either zero or all of \(V\). In the nonzero case, \(V\) descends to \(Y\); its harmonic norm is constant along the compact fibers and descends as well. Thus the assertion holds for \(R^0f_*V\).
+
+### The complex analogue
+
+For complex harmonic bundles, the corresponding positive statement uses the **fiberwise \(L^2\) metric on harmonic representatives**. That metric makes the higher direct image into a harmonic bundle. This is a substantive relative harmonic-bundle theorem, not merely a consequence of choosing norms on each cohomology group; the direct-image construction and its metric compatibility are discussed explicitly in *Direct Images in Non Abelian Hodge Theory*, §7.2. :chatgpt-content-reference{index="4"}
+
+For your proposed norm, the missing statement is precisely the analogous compatibility theorem for
+\[
+F_rH^i(X_y,V_y)
+=
+\operatorname{im}H^i(X_y,\mathcal L_{y,r}).
+\]
+
+**So the distinction is: harmonic metrics on \(R^if_*V\) exist, but harmonicity of this particular cohomological norm is not established by my previous construction.** The references I checked supply building-valued harmonic maps and the complex \(L^2\) direct-image theorem, but not the required identification for this \(\mathbf Q_p\)-valued filtration. I have neither a proof of that general identification nor a smooth-proper counterexample.
+
+
+── USER  3   ·   2026-09-24 21:58 EDT ──
+
+Try to establish or refute harmonicity of this norm.
+
+
+── ASSISTANT ──
+
+**There is an affirmative result in a genuinely unbounded case: rank-one coefficients on a family of curves.** The argument also works in higher relative dimension under a holomorphic Morse hypothesis. The key is an integral calculation: the filtration on cohomology has no cancellations, and its weights are real parts of holomorphic critical values.
+
+I have not settled arbitrary-rank \(V\). Below is the positive result, including the step that prevents the folding phenomenon from my previous answer.
+
+Throughout, \(X,Y\) are smooth projective, the fibers of \(f\) are connected, and the norm is obtained by **restricting the global harmonic metric on \(V\)** and then taking the bounded-section filtration.
+
+## 1. The rank-one curve case
+
+Here is the assertion the calculation gives.
+
+> **Proposition.** Suppose \(f:X\to Y\) is a smooth proper family of curves and \(V\) has rank one over \(\mathbf Q_p\). Then the cohomological norm on \(R^if_*V\) defines a pluriharmonic map to its building. In particular, it is harmonic for every Kähler metric on \(Y\).
+
+When the valuation character is nonzero on the fibers, only \(R^1f_*V\) can be nonzero. I will first treat that case.
+
+### The harmonic metric is a circle-valued pluriharmonic function
+
+In a local flat frame \(e\), write the rank-one harmonic metric as
+\[
+h(ae)=|a|_p\,p^{\phi}.
+\]
+Here \(\phi\) is pluriharmonic. Changing the flat frame changes \(\phi\) by an integer, so
+\[
+q=\phi\bmod\mathbf Z:X\longrightarrow\mathbf R/\mathbf Z
+\]
+is globally defined. Also,
+\[
+\theta=2\partial\phi
+\]
+is a globally defined closed holomorphic one-form.
+
+On a fiber \(C=X_y\), the nonzero valuation character implies \(\theta|_C\neq0\). Its zeros are isolated. At a zero of order \(m\), there is a local coordinate in which
+\[
+\phi=\phi(x_0)+\operatorname{Re}(z^{m+1}).
+\]
+A simple zero is therefore a real Morse critical point of index \(1\); a zero of order \(m\) contributes \(m\) index-\(1\) handles after a small local morsification. The handle-attachment statement being used here is the usual relative Morse theorem. :chatgpt-content-reference{index="0"}
+
+The fact that **all these handles have the same index** is decisive.
+
+## 2. An integral calculation of the filtration
+
+Use logarithmic radii:
+\[
+\mathcal L_a=V_{\le p^a}|_C,
+\qquad
+\mathcal L_{a+1}=p^{-1}\mathcal L_a.
+\]
+For regular values \(a<b\le a+1\), put
+\[
+Q_{a,b}=\mathcal L_b/\mathcal L_a.
+\]
+This is an \(\mathbf F_p\)-sheaf.
+
+### Identifying the quotient with a finite band
+
+Take the pullback of \(\mathbf R\to\mathbf R/\mathbf Z\) along \(q|_C\), and denote its real-valued function by \(\widetilde\phi\). The region
+\[
+M_{a,b}=\{a\le\widetilde\phi\le b\}
+\]
+is a compact cobordism. Let \(\partial_+M_{a,b}\) be its upper boundary.
+
+The quotient \(Q_{a,b}\) is the sheaf associated with this band, with the lower endpoint included and the upper endpoint excluded, and with the residual rank-one coefficient system. Consequently,
+\[
+H^\bullet(C,Q_{a,b})
+\simeq
+H^\bullet(M_{a,b},\partial_+M_{a,b};\overline U),
+\tag{1}
+\]
+where \(\overline U\) denotes the appropriate \(\mathbf F_p\)-local system.
+
+One can check the endpoint convention directly. Near a regular point, in a flat frame, the stalk of \(\mathcal L_a\) is
+\[
+p^{\lfloor\phi-a\rfloor+1}\mathbf Z_p.
+\]
+Thus the quotient is supported on half-open bands \(a+k\le\phi<b+k\). Choosing regular endpoints avoids any issue at critical levels; the eventual infimum defining the norm does not depend on the convention exactly at a jump.
+
+By relative Morse theory, or by Poincaré–Lefschetz duality followed by the ascending handle decomposition,
+\[
+H^j(C,Q_{a,b})=0 \quad (j\neq1),
+\tag{2}
+\]
+and
+\[
+\dim_{\mathbf F_p}H^1(C,Q_{a,b})
+=
+\sum_{\substack{x\text{ critical}\\
+\widetilde\phi(x)\in(a,b)}}m_x.
+\tag{3}
+\]
+There is one relative cell for each simple saddle, and no cells in adjacent degrees, so there is no differential between the critical-point contributions. Multiple critical points at the same level can be attached simultaneously. :chatgpt-content-reference{index="1"}
+
+### Why no jump disappears through torsion
+
+This is the important integral step.
+
+Set \(b=a+1\). The cohomology sequence for
+\[
+0\longrightarrow\mathcal L_a
+\longrightarrow p^{-1}\mathcal L_a
+\longrightarrow Q_{a,a+1}
+\longrightarrow0
+\]
+and (2) imply that
+\[
+p:H^1(C,\mathcal L_a)\longrightarrow H^1(C,\mathcal L_a)
+\]
+is injective, while
+\[
+p:H^2(C,\mathcal L_a)\longrightarrow H^2(C,\mathcal L_a)
+\]
+is surjective.
+
+These cohomology groups are finitely generated \(\mathbf Z_p\)-modules: the sheaves involved are constructible on a finite triangulation. Therefore
+\[
+H^1(C,\mathcal L_a)\ \text{is free},\qquad
+H^2(C,\mathcal L_a)=0.
+\tag{4}
+\]
+After inverting \(p\), \(H^1(C,\mathcal L_a)\) becomes \(H^1(C,V)\), so it embeds as a full lattice. Write
+\[
+\Lambda_a=H^1(C,\mathcal L_a)\subset H^1(C,V).
+\]
+
+For every regular \(a<b\le a+1\), we now have an actual short exact sequence
+\[
+\boxed{
+0\longrightarrow\Lambda_a
+\longrightarrow\Lambda_b
+\longrightarrow H^1(C,Q_{a,b})
+\longrightarrow0.
+}
+\tag{5}
+\]
+
+Thus **every saddle contribution gives a genuine elementary modification of the cohomology lattice**. None is lost when passing to the image in rational cohomology.
+
+This is stronger than knowing a rational Morse decomposition: it identifies the filtration used in the definition of the norm.
+
+## 3. The local formula for the norm
+
+Work near a point of \(Y\) where the distinct zeros of \(\theta|_{X_y}\) can be labeled by holomorphic sections
+\[
+s_1,\ldots,s_k,
+\]
+with constant multiplicities \(m_1,\ldots,m_k\). Such neighborhoods cover the complement of a proper analytic subset of \(Y\).
+
+Choose a logarithmic cut \(a\) avoiding all critical values modulo \(\mathbf Z\). After shrinking the neighborhood, choose lifts
+\[
+c_j(y)\in(a,a+1)
+\]
+of the critical values. Each \(c_j\) is pluriharmonic: locally it is
+\[
+c_j(y)=\operatorname{Re}\bigl(F_j(s_j(y))\bigr),
+\]
+for a holomorphic primitive \(F_j\) of \(\theta\).
+
+The lattice \(\Lambda_a\) is locally constant under Gauss–Manin transport. Indeed, the cut is a regular level throughout this neighborhood, so the cut fibers and their coefficient sheaves form a topologically locally trivial family.
+
+The filtration between \(\Lambda_a\) and \(p^{-1}\Lambda_a\) can now be described in a **fixed** residual vector space
+\[
+B=p^{-1}\Lambda_a/\Lambda_a.
+\]
+Relative Morse theory, together with (5), gives a locally constant decomposition
+\[
+B=\bigoplus_{j=1}^k B_j,
+\qquad
+\dim_{\mathbf F_p}B_j=m_j,
+\]
+such that, for regular \(b\in(a,a+1)\),
+\[
+\Lambda_b/\Lambda_a
+=
+\bigoplus_{c_j(y)<b}B_j.
+\tag{6}
+\]
+
+Here is why real critical-value crossings do not invalidate this assertion. At a parameter where distinct critical points have the same value, choose disjoint Morse neighborhoods and attach their handles simultaneously. Their relative groups are independent. Equivalently, in the simple-zero case, choose a Morse–Smale gradient-like field on the compact band. All critical points have index \(1\), so there are no connecting trajectories between them; after shrinking the parameter neighborhood, the resulting relative Morse bases persist. For a persistent zero of multiplicity \(m_j\), use its constant local group of rank \(m_j\). The simultaneous handle construction is the same one underlying Milnor’s treatment of several critical points at one level. :chatgpt-content-reference{index="2"}
+
+Choose a basis of each \(B_j\), and lift the combined basis to \(p^{-1}\Lambda_a\). These lifts give a Gauss–Manin-flat \(\mathbf Q_p\)-basis
+\[
+e_{j,\nu},
+\qquad 1\le\nu\le m_j.
+\]
+Equation (6), together with \(\Lambda_{a+1}=p^{-1}\Lambda_a\), yields
+\[
+\boxed{
+N_y\!\left(\sum_{j,\nu}a_{j,\nu}e_{j,\nu}\right)
+=
+\max_{j,\nu}
+\left\{|a_{j,\nu}|_p\,p^{c_j(y)}\right\}.
+}
+\tag{7}
+\]
+
+This is the desired local formula for **the original bounded-section cohomological norm**.
+
+Its apartment coordinates are
+\[
+\underbrace{c_1,\ldots,c_1}_{m_1},
+\ldots,
+\underbrace{c_k,\ldots,c_k}_{m_k}.
+\]
+For the reduced building, subtract their mean. All coordinates remain pluriharmonic.
+
+In particular, when \(c_1\) and \(c_2\) cross, the coordinates are still \(c_1,c_2\), attached to fixed independent directions. They do **not** get replaced by an absolute value such as \(|c_1-c_2|\). This is exactly where the geometric argument excludes the earlier folding example.
+
+A map with harmonic coordinates in one apartment is harmonic into the whole building: orthogonal projection of any competitor to that apartment does not increase energy. This apartment-projection argument is also used in the building-valued pluriharmonic-map theory. :chatgpt-content-reference{index="3"}
+
+## 4. Collisions of the critical points are removable
+
+It remains to cross the analytic discriminant where critical points themselves collide.
+
+The intrinsic cohomological norm is locally Lipschitz, independently of the preceding Morse description. In a smooth local trivialization of the family, compactness of the fiber gives
+\[
+p^{-\varepsilon}h_y\le h_z\le p^\varepsilon h_y,
+\qquad \varepsilon\le C\,d(y,z).
+\]
+The inclusions of bounded-section sheaves imply
+\[
+p^{-\varepsilon}N_y\le N_z\le p^\varepsilon N_y.
+\tag{8}
+\]
+
+Thus the building map is locally Lipschitz across the discriminant and harmonic away from it. Harmonicity extends across this complex-analytic subset of real codimension at least two.
+
+For completeness, the standard argument is to take a harmonic replacement \(v\) on a small ball. Off the exceptional set, \(d^2(u,v)\) is subharmonic. Its boundedness and local Lipschitz control allow it to extend weakly across that set; the maximum principle, with zero boundary values, gives \(u=v\). This is the same removable-set argument used in the building-valued harmonic-map literature. :chatgpt-content-reference{index="4"}
+
+Applying this for each Kähler metric proves the proposition.
+
+### The case of bounded monodromy on the fibers
+
+For rank one, this is also affirmative, even when the monodromy on \(X\) is unbounded.
+
+If the valuation character vanishes on the fiber group, it descends to \(\pi_1(Y)\). Twisting by the inverse of the corresponding rank-one character from \(Y\) makes \(V\) globally unit-valued. Its harmonic metric is flat, and its cohomological lattice filtration is parallel. Untwisting multiplies the cohomology norm by a scalar whose logarithm is pluriharmonic on \(Y\).
+
+Hence the **reduced** building map is constant in this case. This argument works in every relative dimension.
+
+## 5. Extension to higher-dimensional fibers
+
+The same calculation proves the following additional case.
+
+> **Morse-case extension.** Let \(V\) have rank one and let the fibers have complex dimension \(d\). Suppose that, over a dense open subset of \(Y\), the restriction of
+> \[
+> \theta=2\partial\log_p h
+> \]
+> to each fiber has only isolated nondegenerate zeros. Then the cohomological norm on \(R^df_*V\) is pluriharmonic. In this case \(R^jf_*V=0\) for \(j\ne d\).
+
+At a nondegenerate holomorphic critical point, the local real function is
+\[
+\operatorname{Re}(z_1^2+\cdots+z_d^2),
+\]
+whose real Morse index is \(d\). Accordingly, the finite-band quotient satisfies
+\[
+H^j(X_y,Q_{a,b})=0\qquad(j\ne d).
+\]
+The multiplication-by-\(p\) argument shows that \(H^d(X_y,\mathcal L_a)\) is free and that the other integral cohomology groups vanish. The filtration splits locally into fixed directions with pluriharmonic critical-value weights, exactly as in (7). Local Lipschitz control then extends harmonicity across the exceptional set.
+
+The Morse hypothesis is a real restriction here; it cannot simply be assumed for an arbitrary higher-dimensional fiber. For curves, however, persistent multiple zeros have the explicit local model \(\operatorname{Re}(z^{m+1})\), which is why the curve argument does not require generically simple zeros.
+
+## 6. What remains in arbitrary rank
+
+The calculation identifies a concrete sufficient mechanism:
+\[
+\boxed{
+\text{middle-degree concentration of the band quotients}
+\;+\;
+\text{integral strictness}
+\;+\;
+\text{flat splitting with pluriharmonic weights}.
+}
+\]
+
+It is closely related to non-Archimedean Morse localization. Kontsevich–Soibelman develop a rank-one non-Archimedean local-to-global comparison under an absence-of-saddle-connections hypothesis. Their comparison alone is not an isometry statement for this bounded-section norm; the finite-band calculation above is what supplies the integral compatibility in the cases treated here. :chatgpt-content-reference{index="5"}
+
+For higher-rank \(V\), I do not yet have a replacement for this calculation at the loci where the original harmonic metric changes apartments. In particular, I have not proved the required integral strictness and simultaneous splitting there. Nor have I realized a failure of those properties in a smooth proper family.
+
+**Thus the attempt establishes harmonicity for rank-one coefficients on curve families, and in the higher-dimensional rank-one Morse case. It does not yet establish or refute harmonicity in arbitrary rank.** The references above provide the Morse and harmonic-map tools, but not the missing general compatibility theorem.
+
+
+── USER  4   ·   2026-09-25 01:02 EDT ──
+
+Continue until you resolve the question in general.
+
+
+── ASSISTANT ──
+
+**I have not obtained a valid general proof or a smooth-proper counterexample.** I did find a concrete obstruction to extending the previous argument: torsion in bounded-section cohomology occurs for irreducible harmonic local systems on smooth projective curves. Moreover, a self-dual complex with cohomology concentrated in its middle degree can still exhibit the nonharmonic folding phenomenon.
+
+These are genuine additional results, but they do not resolve your geometric question. I will distinguish precisely what they prove.
+
+## 1. Torsion really occurs for irreducible harmonic coefficients
+
+Let \(C\) be a smooth projective curve and choose
+\[
+\rho:\pi_1(C)\longrightarrow \operatorname{SL}_2(\mathbf Q_2)
+\]
+with Zariski-dense, unbounded image. Such a representation can be obtained by mapping a surface group onto a free group and choosing suitable generators of \(\operatorname{SL}_2(\mathbf Q_2)\).
+
+Let \(U\) be the corresponding rank-two local system, with a harmonic norm \(h_U\). The required harmonic map exists by the non-Archimedean harmonic-map theorem. :chatgpt-content-reference{index="0"} Put
+\[
+V=\operatorname{End}^{0}(U).
+\]
+Then \(V\) is irreducible of rank three.
+
+Equip \(\operatorname{End}(U)\), and hence \(V\), with the operator norm induced by \(h_U\). **The resulting norm on \(V\) is harmonic.** Indeed, in an apartment where the two weights of \(U\) are \(t,-t\), the weights on \(\operatorname{End}^{0}(U)\) are
+\[
+0,\quad 2t,\quad -2t.
+\]
+Every two norms on \(U\) lie in a common apartment, so this construction is a homothetic geodesic embedding of buildings. Its image is closed and convex, and composition with it preserves harmonicity.
+
+Fix \(0<a<1\), and write
+\[
+\mathcal E_a=\operatorname{End}(U)_{\le 2^a},
+\qquad
+\mathcal A_a=V_{\le 2^a}.
+\]
+There is an exact sequence of sheaves
+\[
+\boxed{
+0\longrightarrow\mathcal A_a
+\longrightarrow\mathcal E_a
+\xrightarrow{\operatorname{tr}}\mathbf Z_2
+\longrightarrow0.
+}
+\tag{1}
+\]
+
+Here both the target and surjectivity deserve checking.
+
+If an endomorphism has operator norm at most \(2^a<2\), then
+\[
+|\operatorname{tr}A|_2\le 2^a,
+\]
+so its trace lies in \(\mathbf Z_2\).
+
+For local surjectivity, choose at a point an orthogonal basis for \(h_U\), and let \(P\) be projection onto one basis vector. Its operator norm at that point is \(1\), and its trace is \(1\). By continuity, its norm is less than \(2^a\) on a sufficiently small neighborhood. The positive slack \(a>0\) is important: this argument does not require one orthogonal basis on the whole neighborhood.
+
+Since \(U\) has scalar endomorphisms,
+\[
+H^0(C,\mathcal E_a)=\mathbf Z_2\cdot I.
+\]
+On global sections, the trace in (1) is therefore
+\[
+\mathbf Z_2\xrightarrow{\;\times2\;}\mathbf Z_2.
+\]
+The long exact sequence gives an injection
+\[
+\boxed{
+\mathbf Z/2\mathbf Z
+\hookrightarrow H^1(C,\mathcal A_a).
+}
+\tag{2}
+\]
+
+Thus:
+
+> Even on a smooth projective curve, irreducibility and harmonicity of the coefficient norm do not imply torsion-freeness of its bounded-section cohomology.
+
+This is not a counterexample to your question: there is no varying family in this calculation. Also, I have exhibited a harmonic metric on \(V\), not identified it with the circumcenter-selected metric from the first answer. What (2) rules out is a general proof of integral strictness based solely on irreducibility and pluriharmonicity.
+
+## 2. Middle-degree concentration and duality do not remove the obstruction formally
+
+The earlier folding example can be strengthened so that it has the rational cohomological features one would expect from a curve.
+
+On a complex disc, put \(t=\operatorname{Re}z\), with \(|t|<1\). Let
+\[
+A=\mathbf Q_p^3,\qquad
+n_t(a,b,c)=\max\{p^t|a|_p,p^{-t}|b|_p,|c|_p\},
+\]
+and let
+\[
+B=\mathbf Q_p,\qquad \beta(s)=p^{-1}|s|_p.
+\]
+Consider
+\[
+d:A\longrightarrow B,\qquad d(a,b,c)=a-b.
+\]
+This map is norm-nonincreasing, as is its dual \(d^\vee:B^\vee\to A^\vee\).
+
+Now form the complex
+\[
+C^0=B^\vee
+\xrightarrow{d_0}
+C^1=A\oplus A^\vee
+\xrightarrow{d_1}
+C^2=B,
+\]
+where
+\[
+d_0(s)=(0,d^\vee s),
+\qquad
+d_1(a,\lambda)=d(a).
+\]
+Use dual norms in degrees \(0,2\), and the maximum of the two norms in degree \(1\).
+
+Every term has a harmonic norm map. The degree-one term has apartment coordinates
+\[
+(t,-t,0,-t,t,0).
+\]
+The complex is self-dual: \(A\oplus A^\vee\) has its usual perfect alternating pairing, and the differentials are adjoint up to sign. Moreover,
+\[
+H^0(C^\bullet)=H^2(C^\bullet)=0.
+\]
+Thus its rational cohomology is concentrated in the middle degree.
+
+Set
+\[
+K=\ker d=\{(a,a,c):a,c\in\mathbf Q_p\}.
+\]
+Then
+\[
+H^1(C^\bullet)\simeq K\oplus K^\vee.
+\]
+The bounded-cochain construction gives the restriction norm on \(K\) and the quotient norm on \(K^\vee\). They are, explicitly,
+\[
+m_t(a,c)=\max\{p^{|t|}|a|_p,|c|_p\},
+\]
+and
+\[
+m_t^\vee(u,v)=\max\{p^{-|t|}|u|_p,|v|_p\}.
+\]
+Consequently the induced cohomology norm is
+\[
+\boxed{
+N_t(a,c,u,v)
+=
+\max\{
+p^{|t|}|a|_p,\,
+|c|_p,\,
+p^{-|t|}|u|_p,\,
+|v|_p
+\}.
+}
+\tag{3}
+\]
+
+Its reduced-building coordinates are
+\[
+(|t|,0,-|t|,0).
+\]
+This is a folded line, and it is not harmonic. The fold survives passage to homothety classes. Notice also that the norm in (3) is itself self-dual for the induced alternating pairing.
+
+So even the combination
+\[
+\text{harmonic chain-level norms}
+\;+\;
+\text{perfect duality}
+\;+\;
+\text{middle-degree rational cohomology}
+\]
+does **not** formally imply harmonicity of the cohomological norm.
+
+Again, this is not a smooth-proper geometric counterexample. Its point is that invoking rational purity, Poincaré duality, or semisimplicity cannot by itself complete the proof.
+
+## 3. The precise unresolved step
+
+For the norm under discussion,
+\[
+F_rH^i(X_y,V_y)
+=
+\operatorname{im}\!\left(
+H^i(X_y,V_{\le r}|_{X_y})
+\longrightarrow H^i(X_y,V_y)
+\right),
+\]
+one must control how **integral cohomology and its torsion vary as the norm levels cross**.
+
+In the rank-one Morse calculation, the relevant band quotients are concentrated in one degree, and the integral argument turns their contributions into independent cohomology directions. That is what prevents a maximum or minimum of distinct pluriharmonic weights from appearing.
+
+The first calculation above shows that the analogous torsion-freeness assertion is false for general harmonic coefficients. The second shows that the remaining rational structures do not compensate for it automatically. A successful general proof would therefore have to show that the elementary modifications caused by torsion fit together harmonically—not merely assert that torsion is absent.
+
+The non-Archimedean local-to-global theorem I examined in Kontsevich–Soibelman has a rank-one formulation and an absence-of-saddle-connections hypothesis; the paper explicitly leaves a higher-rank extension untreated. It does not supply this missing compatibility. :chatgpt-content-reference{index="1"} The complex direct-image theorem concerns the fiberwise \(L^2\) metric and likewise does not identify the norm defined by this integral filtration. :chatgpt-content-reference{index="2"}
+
+**The remaining gap is therefore specific:** I have a geometric example with the relevant integral obstruction, and an algebraic example in which that obstruction produces a nonharmonic cohomological norm, but I have not realized the latter behavior in a smooth proper family—or proved that smooth proper geometry forbids it.
+
+Accordingly, a general “yes” or “no” would still be unsupported. The general assertion remains unresolved in this answer.
+
+
+── USER  5   ·   2026-09-25 09:12 EDT ──
+
+Continue.
+
+
+── ASSISTANT ──
+
+There is a stronger constraint than the ones used in my previous attempts: **the algebraic folding examples cannot occur as global complexes of harmonic normed local systems on compact \(Y\)**. A determinant argument rules them out. There is also a useful restriction on the torsion example: its torsion necessarily comes from a zero spectral direction.
+
+I will prove these statements, then give an additional all-rank geometric case. They narrow the remaining issue substantially, but they do not yet settle the general smooth-proper assertion.
+
+Throughout, the coefficient metric is the global pluriharmonic norm on \(V\), restricted to the fibers. I work with actual norms in the enlarged building, including the harmonic normalization of the determinant.
+
+## 1. A compact-base subquotient theorem
+
+> **Proposition.** Let \(B\) be a compact connected Kähler manifold, and let \(E\) be a finite-rank \(\mathbf Q_p\)-local system with a pluriharmonic norm \(h\). If \(S\subset E\) is a flat sublocal system, then both
+> \[
+> h|_S
+> \qquad\text{and}\qquad
+> h_{E/S}(\bar v)=\inf_{s\in S}h(v+s)
+> \]
+> are pluriharmonic.
+
+Neither \(E\) nor \(S\) needs to be irreducible.
+
+### The determinant of the restricted norm is pluriharmonic
+
+Put \(k=\operatorname{rank}S\). On \(\widetilde B\), choose a flat generator
+\[
+w\in\det S\subset\bigwedge^kE,
+\]
+and set
+\[
+b_S(x)=\log_p\|w\|_{\wedge^k h_x}.
+\]
+
+As a function on the building of \(E\), \(\log_p\|w\|\) is convex. Indeed, in an apartment with flat basis \(e_1,\ldots,e_n\) and norm
+\[
+h_x\!\left(\sum_j a_je_j\right)
+=\max_j |a_j|_p\,p^{\phi_j(x)},
+\]
+write
+\[
+w=\sum_{|I|=k}P_Ie_I.
+\]
+Then
+\[
+b_S(x)=
+\max_{P_I\ne0}
+\left(
+\log_p|P_I|_p+\sum_{j\in I}\phi_j(x)
+\right).
+\tag{1}
+\]
+The apartment description of norms, together with the existence of a common apartment for any two norms, makes this a geodesic-convex function. :chatgpt-content-reference{index="0"}
+
+Convex functions pull back to subharmonic functions under harmonic maps; applying this on holomorphic discs shows that \(b_S\) is plurisubharmonic. :chatgpt-content-reference{index="1"}
+
+The additive monodromy of \(b_S\) is the character associated with \(\det S\). By degree-one Hodge theory, choose a pluriharmonic function \(\ell_S\) on \(\widetilde B\) with the same additive monodromy. Consequently,
+\[
+b_S-\ell_S
+\]
+descends to a plurisubharmonic function on compact \(B\). It is constant. Thus
+\[
+\boxed{b_S\ \text{is pluriharmonic}.}
+\tag{2}
+\]
+
+### A fixed Plücker coordinate gives an orthogonal splitting
+
+Now work on a connected regular apartment chart \(U\). Its coordinate functions \(\phi_j\) are pluriharmonic. Choose an index set \(I_0\) attaining the maximum in (1) at one point of \(U\).
+
+The function
+\[
+b_S-\left(\log_p|P_{I_0}|_p+\sum_{j\in I_0}\phi_j\right)
+\]
+is nonnegative and pluriharmonic, and vanishes at an interior point. It therefore vanishes identically. Hence **the same Plücker coordinate attains the maximum throughout \(U\)**.
+
+Projection onto the coordinates indexed by \(I_0\) identifies \(S\) with their span. Choose its flat graph basis
+\[
+s_i=e_i+\sum_{j\notin I_0}a_{ji}e_j,
+\qquad i\in I_0.
+\]
+The inequalities for the Plücker coordinates obtained by replacing \(i\) with \(j\) give
+\[
+|a_{ji}|_p\,p^{\phi_j}\le p^{\phi_i}.
+\tag{3}
+\]
+It follows that
+\[
+h_x\!\left(\sum_{i\in I_0}c_is_i\right)
+=
+\max_{i\in I_0}|c_i|_p\,p^{\phi_i(x)}.
+\tag{4}
+\]
+Moreover,
+\[
+E|_U
+=
+S|_U\ \widehat\oplus\
+\operatorname{span}\{e_j:j\notin I_0\}
+\]
+is an orthogonal, flat splitting for every \(x\in U\). The quotient norm has coordinates \(\phi_j\), \(j\notin I_0\).
+
+Thus the restriction and quotient norms have pluriharmonic apartment coordinates on the regular locus.
+
+Finally, both operations preserve multiplicative comparison estimates:
+\[
+e^{-\varepsilon}h_x\le h_y\le e^\varepsilon h_x
+\]
+implies the same inequalities for the restriction and quotient norms. They are therefore locally Lipschitz. The usual cutoff and harmonic-replacement argument extends their harmonicity across the original singular set, which has real codimension at least two. This is the removable-set argument used in the building-valued pluriharmonic-map theory. :chatgpt-content-reference{index="2"}
+
+This proves the proposition.
+
+## 2. Consequently, global harmonic complexes do not fold
+
+Let
+\[
+\cdots\longrightarrow C^{i-1}
+\xrightarrow{d_{i-1}}C^i
+\xrightarrow{d_i}C^{i+1}\longrightarrow\cdots
+\]
+be a complex of finite-rank local systems on compact \(B\), with a pluriharmonic norm on each term. Give its cohomology the induced norm
+\[
+N([\alpha])
+=
+\inf_{\beta\in\operatorname{im}d_{i-1}}
+\|\alpha+\beta\|_{C^i},
+\qquad \alpha\in\ker d_i.
+\tag{5}
+\]
+
+Apply the proposition first to \(\ker d_i\subset C^i\), and then to
+\(\operatorname{im}d_{i-1}\subset\ker d_i\). It gives:
+
+\[
+\boxed{
+\text{The induced cohomology norm of a global harmonic complex
+on compact }B\text{ is pluriharmonic.}
+}
+\tag{6}
+\]
+
+When the differentials preserve the norm filtrations, (5) is exactly the norm obtained by taking the image of bounded-cochain cohomology in rational cohomology. No integral strictness assumption is needed.
+
+This changes the interpretation of my earlier examples. For
+\[
+K=\operatorname{span}(e_1+e_2,e_3)
+\subset
+\bigl(\mathbf Q_p^3,\,
+\max\{p^t|a|_p,p^{-t}|b|_p,|c|_p\}\bigr),
+\]
+the determinant vector is
+\[
+w=e_1\wedge e_3+e_2\wedge e_3,
+\]
+and
+\[
+\log_p\|w\|=|t|.
+\]
+The determinant argument shows exactly why this cannot globalize to a flat sublocal system of a pluriharmonic normed local system on compact \(B\).
+
+**So torsion, kernels, and quotients are not by themselves an obstruction once a global harmonic cochain model on the compact base has been supplied.** My previous answers placed too much emphasis on the local algebraic folding model without this qualification.
+
+## 3. A restriction on the torsion mechanism
+
+There is another compactness argument that applies directly to the bounded-section sheaves.
+
+Let \(Z\) be compact connected Kähler, let \(E\) have a pluriharmonic norm, and fix \(r>0\). Set
+\[
+\mathcal L_r=E_{\le r},
+\qquad
+Q_r=\mathcal L_{pr}/\mathcal L_r.
+\]
+
+> **Lemma.** Every nonzero section
+> \[
+> s\in H^0(Z,Q_r)
+> \]
+> has a well-defined constant norm \(c\), with
+> \[
+> r<c\le pr.
+> \]
+> Furthermore, its existence forces a locally constant apartment weight—a zero spectral one-form—on every regular apartment neighborhood.
+
+Here is the proof.
+
+Locally lift \(s\) to a flat section \(v\) of \(\mathcal L_{pr}\), and define
+\[
+\psi_s(x)=\log_p\max\{r,h_x(v_x)\}.
+\tag{7}
+\]
+Changing the lift changes \(v\) by a section of norm at most \(r\). The ultrametric inequality therefore makes (7) independent of the lift.
+
+Locally, \(\log_p h(v)\) is plurisubharmonic, by the same convex-function argument as above. Thus \(\psi_s\) is a globally defined continuous plurisubharmonic function on \(Z\). Compactness makes it constant.
+
+If its value were \(\log_p r\), every local lift would already belong to \(\mathcal L_r\), so \(s=0\). For a nonzero section, therefore,
+\[
+\psi_s=\log_p c,\qquad r<c\le pr.
+\]
+
+On a regular apartment chart, write \(v=\sum a_je_j\). Then
+\[
+\max_{a_j\ne0}\bigl(\log_p|a_j|_p+\phi_j(x)\bigr)
+=\log_p c.
+\tag{8}
+\]
+A branch attaining this maximum at an interior point must attain it identically, by the maximum principle. Its \(\phi_j\) is constant.
+
+### Consequence for torsion-freeness
+
+Suppose the spectral one-forms of \(h\) have **no identically zero branch**. The lemma gives
+\[
+H^0(Z,Q_r)=0.
+\]
+Since
+\[
+\mathcal L_{pr}=p^{-1}\mathcal L_r,
+\]
+the cohomology sequence shows that
+\[
+p:H^1(Z,\mathcal L_r)\longrightarrow H^1(Z,\mathcal L_r)
+\]
+is injective. Hence
+\[
+\boxed{
+H^1(Z,\mathcal L_r)\text{ is }\mathbf Z_p\text{-torsion-free
+when there is no zero spectral branch.}
+}
+\tag{9}
+\]
+
+This does not require a finite-generation argument.
+
+In particular, the adjoint example from my last answer has precisely the exceptional feature permitted by the lemma: its apartment weights are
+\[
+0,\quad 2t,\quad -2t.
+\]
+The zero weight is not incidental. A nonzero bounded-quotient section, and thus the exhibited torsion, requires such a direction.
+
+For the relative problem, (9) applies fiberwise whenever none of the spectral one-forms restricts identically to zero on that fiber. This extends the torsion-freeness part of the rank-one argument to a class of higher-rank coefficients. It does **not** yet establish the full local description of the cohomological norm.
+
+## 4. An all-rank geometric case: coefficients pulled back from the base
+
+There is also a complete positive result in every relative dimension and every cohomological degree.
+
+> **Proposition.** Suppose \(f:X\to Y\) has connected fibers and
+> \[
+> V=f^*W
+> \]
+> for a local system \(W\) on \(Y\). For a global pluriharmonic coefficient norm on \(V\), the bounded-section norm on every \(R^if_*V\) is pluriharmonic.
+
+This allows unbounded monodromy and arbitrary rank.
+
+First, the coefficient metric is constant under flat transport along each fiber. Indeed, its restriction is harmonic with trivial monodromy on a compact fiber, hence has energy zero. It therefore descends to a metric \(h_W\) on \(W\). Holomorphic local sections of the smooth morphism show that \(h_W\) is pluriharmonic. The holomorphic pullback property used here holds for building-valued pluriharmonic maps. :chatgpt-content-reference{index="3"}
+
+Write
+\[
+\Lambda^i
+=
+\operatorname{im}\!\left(
+R^if_*\mathbf Z_p\longrightarrow R^if_*\mathbf Q_p
+\right).
+\]
+This is a full lattice local system. We have
+\[
+R^if_*V
+\simeq
+(R^if_*\mathbf Q_p)\otimes W.
+\]
+
+For a local \(\mathbf Z_p\)-basis \(e_1,\ldots,e_b\) of \(\Lambda^i\), the norm in question is exactly
+\[
+\boxed{
+N_y\!\left(\sum_{a=1}^b e_a\otimes w_a\right)
+=
+\max_{1\le a\le b}h_{W,y}(w_a).
+}
+\tag{10}
+\]
+
+To verify this, choose an orthogonal basis of \(W_y\). On \(X_y\), every bounded-section sheaf is then a constant lattice, and its cohomology image is the corresponding direct sum of scalar multiples of \(\Lambda^i_y\). Taking the infimum over radii gives (10). Torsion in \(H^i(X_y,\mathbf Z_p)\) causes no difficulty because \(\Lambda^i_y\) is its image in rational cohomology.
+
+In an apartment, (10) simply repeats each coordinate of \(h_W\) exactly \(b\) times. The resulting building map is pluriharmonic.
+
+This is the actual bounded-section norm, not merely an independently chosen harmonic metric on the direct image.
+
+## 5. The remaining step is now more specific
+
+The compact-base theorem would settle the general question if one could construct a global finite complex of harmonic normed local systems on \(Y\) whose induced cohomology norm agrees with
+\[
+N_y(\alpha)
+=
+\inf\left\{
+r:
+\alpha\in
+\operatorname{im}\!\left(
+H^i(X_y,V_{\le r}|_{X_y})
+\longrightarrow H^i(X_y,V_y)
+\right)
+\right\}.
+\tag{11}
+\]
+
+The missing statement is the **isometric identification with (11)**.
+
+An ordinary relative cellular model does not automatically provide it. A smooth local trivialization transports cells through the fibers, but evaluating \(h\) along those smoothly moving cells need not produce pluriharmonic norms on the cochain terms. Similarly, a rational decomposition of \(Rf_*V\), or an independently constructed harmonic metric on \(R^if_*V\), does not identify the bounded-section filtration.
+
+The torsion calculation also leaves a precise issue: when a spectral direction is constant along the fibers but varies horizontally, one must understand how its integral cohomology interacts with the nonconstant vertical directions. The earlier adjoint example lies in this regime; the new lemma shows why it cannot simply be treated as arbitrary torsion producing an arbitrary fold.
+
+**Thus the new conclusions are that global subquotient folding is impossible on the compact base, and that the torsion mechanism is confined to zero relative spectral directions.** Neither conclusion supplies the required relative norm comparison in general. I still have no valid smooth-proper counterexample and no complete proof of harmonicity of (11).

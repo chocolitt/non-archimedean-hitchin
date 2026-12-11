@@ -1,0 +1,643 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\tr}{tr}
+\title[Five marked lengths and joint Hitchin images]{Five marked lengths detect the residue prime, and a joint
+Hitchin comparison on marked genus-two curves}
+\date{}
+\begin{document}\maketitle
+Let $C$ be any smooth projective complex curve of genus two. For a
+real-valued field write $v=-\log|\cdot|$. Normalize the translation
+length in the $\SL_2$ tree by
+\[
+       \ell_v(G)=|v(\lambda_1/\lambda_2)|
+                  =2\max\{0,-v(\tr G)\}.
+\]
+Here $\lambda_1,\lambda_2$ are the eigenvalues and the valuation
+may be extended to the algebraic closure. The formula includes
+elliptic elements. Scalars act trivially.
+
+\begin{theorem}
+For each prime $p$ there is an absolutely irreducible
+$\rho:\pi_1 C\to\SL_2(\Q_p)$ and there are five marked words
+$a,b,ab,a^p b,a^{p^2}b$ for which
+\[
+  \tfrac12(\ell(a),\ell(b),\ell(ab),\ell(a^p b),\ell(a^{p^2}b))
+                  =(0,0,3,2,1)\log p.
+\]
+If a representation in $\SL_2(L)$ for a real-valued nonarchimedean
+field $L$ realizes $s$ times these five lengths, where $s>0$, then
+$L$ has characteristic zero, its residue field has characteristic $p$,
+and $v_L(p)=s\log p$. In particular over extensions of the fixed
+valued field $\Q_p$ precisely the original scale is possible.
+No positive scale is possible with trivially valued rational constants.
+\end{theorem}
+
+\begin{proof}
+Use the quotient of
+$\pi_1 C=\langle a,b,c,d:[a,b][c,d]=1\rangle$ onto $F(a,b)$
+sending $(c,d)$ to $(b,a)$. Thus $a,b$ are the standard generators
+of a one-holed torus subsurface. Take
+\[
+ A=U(1),\quad B=L(p^{-3}),\qquad
+ U(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix},\quad
+ L(y)=\begin{pmatrix}1&0\\y&1\end{pmatrix}.
+\]
+Their distinct unique invariant lines imply absolute irreducibility.
+The trace of $A^nB$ is $2+np^{-3}$, which gives the five lengths
+with the usual $v_p(p)=\log p$.
+
+For a competing pair over $L$ write $\alpha=\tr A'$, $\beta=\tr B'$
+and $\gamma=\tr(A'B')$. The first two traces are integral, while
+$v(\gamma)=-3c$ with $c=s\log p>0$. Define integral polynomials
+$f_0=0$, $f_1=1$, $f_{n+1}(x)=xf_n(x)-f_{n-1}(x)$. Cayley--Hamilton
+gives
+\[
+   \tr(A'^n B')=f_n(\alpha)\gamma-f_{n-1}(\alpha)\beta .
+\]
+The second term is integral. The prescribed traces for $n=p,p^2$
+have negative valuations, so
+\[
+                   v(f_p(\alpha))=c,\qquad
+                   v(f_{p^2}(\alpha))=2c.                    \tag{1}
+\]
+
+Write the eigenvalues of $A'$ as $\lambda,\lambda^{-1}$.
+Both are units since $\alpha$ is integral. Set $u=\lambda^2$.
+If $u=1$, then $f_n(\alpha)=\lambda^{1-n}n$. Equation (1)
+directly gives $v(p)=c$ and excludes positive characteristic.
+Otherwise
+\[
+              f_n(\alpha)=\lambda^{1-n}\frac{u^n-1}{u-1}.
+\]
+In particular all $h_j=v(u^{p^j}-1)$ for $0\le j\le2$ are finite,
+and $h_1-h_0=h_2-h_1=c$.
+If $v(p)=0$, positivity of the first increment forces $h_0=0$
+and $h_1>0$: when $h_0>0$ the sum $1+u+\cdots+u^{p-1}$ reduces
+to the nonzero residue of $p$. But $h_1>0$ likewise forces
+$h_2=h_1$, a contradiction.
+In characteristic $p$ the binomial identity gives $h_{j+1}=p h_j$,
+which precludes two equal positive increments. All other positive
+characteristics were covered by $v(p)=0$.
+
+It remains to consider mixed characteristic $(0,p)$. Here $h_0>0$,
+since otherwise $h_1>0$ would give a nontrivial residue $p$th root
+of unity. With $w=v(p)$, the binomial expansion of $(1+x)^p-1$
+at $v(x)=h>0$ gives the increment
+\[
+ v((1+x)^p-1)-h=
+ \begin{cases}
+   (p-1)h,&(p-1)h<w,\\
+   w,&(p-1)h>w,\\
+   \text{a value at least }w,&(p-1)h=w .
+ \end{cases}
+\]
+The interior binomial coefficients have valuation $w$. If the
+first increment is $<w$, the next is strictly larger because
+$h_1>h_0$. If the first is $>w$, it occurs at the threshold and
+the next equals $w$. Two equal positive increments therefore have
+value $w$, proving $c=v_L(p)$.
+\end{proof}
+
+\section*{Exact distance from the scaled five lengths}
+For this calculation normalize $v(p)=1$, let $K=\mathbf C_p$, and
+let $S$ be a closed surface of genus at least two. Use the same two
+generators on a one-holed torus in $S$. Denote by $L(x)$ the
+five-vector of half-lengths at a Berkovich $\SL_2$ character $x$ of
+$S$, and put $w=(0,0,3,2,1)$.
+
+\begin{theorem}\label{distance}
+Put $s_0=(p+1)/(2p)$. For all real $s>0$,
+\[
+ \min_x\|L(x)-sw\|_\infty=
+ \begin{cases}
+   \dfrac{(p-1)s}{2(p+1)},&0<s\le s_0,\\[5pt]
+   \dfrac{|s-1|}{2},&s\ge s_0 .
+ \end{cases}
+\]
+In particular the distance divided by $s$ equals $(p-1)/(2(p+1))$
+for $s\le s_0$ and tends to $1/2$ as $s\to\infty$.
+\end{theorem}
+\begin{proof}
+Write $D$ for the displayed candidate. The case $s=1$ follows
+from the first theorem, so assume $s\ne1$. In either range
+$0<D<s/2$. Suppose a competing character has error $e<D$.
+In a valued extension representing it take the three traces
+$\alpha,\beta,\gamma$ from the proof of the first theorem.
+The first two half-lengths are at most $e$, while each of the last
+three exceeds $e$ since $s-e>e$. Thus $\log|\gamma|$ and the
+two other positive half-lengths really are logarithmic trace norms.
+
+If $v(\alpha)<0$, the integral monic polynomial $f_j$ has
+$|f_j(\alpha)|=|\alpha|^{j-1}$ for $j\ge1$. Since
+$|\gamma|>|\beta|$, the first term of the trace recurrence at
+$j=p$ strictly dominates and the fourth half-length is at least
+the third. Their prescribed values differ by $s$, forcing
+$e\ge s/2$. Hence $v(\alpha)\ge0$. All $f_j(\alpha)$ are now
+integral, so the terms involving $\beta$ in the two recurrences
+have log norm at most $e$. They cannot change the actual trace
+norms of log size greater than $e$. In particular, both $f_p(\alpha)$
+and $f_{p^2}(\alpha)$ are nonzero. Write
+\[
+ d_1=v(f_p(\alpha)),\qquad
+ d_2=v(f_{p^2}(\alpha))-v(f_p(\alpha)).
+\]
+These are the successive differences between the last three
+half-lengths, so $|d_i-s|\le2e$.
+
+For clarity, the possible pairs $(d_1,d_2)$ with both entries finite
+are contained in the union of the three sets
+\[
+ \{(d,pd):0\le d<1/p\},\quad
+ \{(1/p,d):d\ge1\},\quad
+ \{(d,1):d>1/p\}.
+\]
+Indeed the eigenvalues $\lambda,\lambda^{-1}$ of the first matrix
+are units. If $u=\lambda^2\ne1$, the increments for
+$h_j=v(u^{p^j}-1)$ are $d_1=h_1-h_0$ and $d_2=h_2-h_1$.
+For $h_0=0$ both increments are zero. For positive $h$ the
+increment under the $p$th power is $(p-1)h$ below $1/(p-1)$,
+equals $1$ above that threshold, and is at least $1$ at equality.
+Applying this twice gives the three sets. If $u=1$, the pair is
+$(1,1)$. On the first set,
+\[
+ (p-1)s\le p|s-d_1|+|d_2-s|\le2(p+1)e.
+\]
+When $s\ge1$ one also has $d_2\le1$ on this set. On the third
+set $e\ge |1-s|/2$. On the middle set $d_2\ge1$ gives that same
+bound for $s\le1$, and $d_1=1/p$ gives it for $s\ge1$.
+For $s\le1$ the smaller of $(p-1)s/(2(p+1))$ and $(1-s)/2$
+switches at $s_0$. These inequalities contradict $e<D$ in every
+range.
+
+Here are characters achieving the claimed minimum. Let $q_3$
+denote the desired log norm of $\gamma$. For $s\le s_0$ take
+\[
+ d_1=\frac{2s}{p+1},\qquad d_2=pd_1,\qquad q_3=3s-D.
+\]
+For $s\ge s_0$ take
+\[
+ d_1=2s-1,\qquad d_2=1,\qquad q_3=3s+(s-1)/2.
+\]
+One can realize these increments over an algebraically closed
+valued extension of $K$ with real value group, for instance by
+adjoining independent Gauss parameters of the required weights
+and extending the valuation to an algebraic closure. For
+$0<d_1<1$ take $u=1+z$ with $v(z)=d_1/(p-1)$. The binomial
+formula gives the prescribed $d_2$ on each side of $d_1=1/p$.
+At $d_1=1/p$ choose the unit part of $z$ generically. Its leading
+coefficient raised to the $p$th power is the leading coefficient
+of $u^p-1$ in matching normalizations. At the next power only
+two leading terms can cancel, so finitely many unit residues must
+be avoided to obtain $d_2=1$. For $d_1=1$ take $u=1$. For
+$d_1>1$ take a primitive $p$th root of unity $\zeta$ and put
+$u=\zeta+z$, $v(z)=d_1-1+1/(p-1)$. Then
+$v(u-1)=1/(p-1)$ and $v(u^p-1)=1+v(z)$, giving $(d_1,d_2)=(d_1,1)$.
+
+Choose $\lambda^2=u$, put $\alpha=\lambda+\lambda^{-1}$, take
+$\beta=0$, and choose $\gamma$ of valuation $-q_3$. The traces
+$(\alpha,\beta,\gamma)$ are realized by the matrices
+\[
+ A'=\begin{pmatrix}\alpha&-1\\1&0\end{pmatrix},\qquad
+ B'=\begin{pmatrix}0&-t\\t^{-1}&0\end{pmatrix},\qquad
+ t^2+\gamma t+1=0 .
+\]
+The common determinant is one, and $\tr(A'B')=-t-t^{-1}=\gamma$.
+The surface relation is met using $A',B',B',A'$ on the first two
+handles and the identity on the others. The last three half-lengths
+are $q_3,q_3-d_1,q_3-d_1-d_2$, all positive, and the first two
+vanish. Substitution in the two displayed choices gives maximum
+error exactly $D$. Such an extension-valued character defines a
+Berkovich point over $K$ by restriction of its evaluation seminorm.
+\end{proof}
+
+\section*{The entire marked tree action}
+
+There is a geometric proof of the obstruction when all words are
+marked. The same two matrices generate $W=w(1)$ and
+$D=w(p)w(1)^{-1}=\operatorname{diag}(p,p^{-1})$, where
+\[
+ w(t)=U(t)L(-t^{-1})U(t)=
+             \begin{pmatrix}0&t\\-t^{-1}&0\end{pmatrix}.
+\]
+Indeed $L(-p^{-1})=B^{-p^2}$ and $L(-1)=B^{-p^3}$.
+The hyperbolic element $D$ has ends $0,\infty$. Conjugating by
+$U(2)WU(2)$ gives a hyperbolic element with ends $3/2,2$.
+Thus the minimal invariant subtree has an irreducible action.
+It contains the axes of these elements and of all their translates.
+In particular $U(1)$ has infinite order on this subtree: its
+$m$th power sends the end $0$ of the axis of $D$ to $m$ for
+every nonzero integer $m$.
+
+If another $\SL_2$ tree representation has proportional marked
+lengths, rescale one tree. By the marked-length rigidity theorem
+for minimal irreducible tree actions \cite[Theorem 3.7]{CM}, the
+minimal actions are equivariantly isometric (irreducibility is
+detected by the length function). Consequently each element of the
+kernel of the original projective representation acts trivially on
+the new minimal subtree. It fixes at least three ends of hyperbolic
+axes there; for $\SL_2$ these ends correspond to eigenlines in
+$\mathbb P^1$ over the algebraic closure. A projective linear map
+fixing three distinct points is the identity. This proves projective
+kernel containment, and the original $U$ still has infinite
+projective order in the new representation.
+
+The identity $DUD^{-1}=U^{p^2}$ therefore holds in the new
+projective group. An infinite-order semisimple projective matrix
+cannot be conjugate to its $p^2$th power, since its eigenvalue ratio
+would have to agree with its $p^2$th power or its reciprocal.
+Thus $U'$ is unipotent, which already excludes positive
+characteristic. Its unique eigenline is fixed by $D'$, and
+conjugation multiplies its nonzero upper-right coordinate by $p^2$.
+The eigenvalue ratio of $D'$ is consequently $p^2$ up to inversion.
+Its translation length is $2v_L(p)$, giving the same scale constraint.
+
+\section*{Hitchin images and curve probes}
+
+At each mixed-characteristic prime the unmarked rank-two Hitchin
+image of $C$ is the full space of quadratic differentials
+\cite[Corollary 2]{Degree}. In particular these five marked lengths
+can distinguish primes and scales even when the Hitchin images are
+identical. Every divergent archimedean asymptotic-cone representation
+is valued trivially on rational constants; hence it cannot retain
+these five marked lengths up to positive scale.
+
+Here is a related statement about several smooth projective curves
+with a common marking. For each marked complex structure $J$ on
+the fixed oriented surface $S$, use the quadratic Hopf tensor
+$Q_J(u)=\langle\partial u,\partial u\rangle$. This is the
+quadratic Hitchin tensor with a fixed common log-metric normalization;
+in both trees and $\mathbb H^3$ use translation length equal to
+the absolute log-ratio of the two eigenvalue moduli.
+
+\begin{theorem}
+For every $p$ there exist six marked smooth projective
+genus-two curves $(S,J_i)$, $0\leq i\leq 5$, and one classical
+$\SL_2(\Q_p)$ character for which no single $\SL_2(\mathbb C)$
+character of the same marked group gives the same tuple of Hopf
+tensors. One can take the rational matrices
+$A=U(1), B=L(p^{-10})$ with the above surface epimorphism.
+\end{theorem}
+\begin{proof}
+First, these five tree lengths at their original scale cannot be
+the five translation lengths in $\mathbb H^3$ of any complex
+representation. In the tree the nonzero half-lengths are
+$(10,9,8)\log p$. Suppose a competing complex pair existed, with
+$\alpha,\beta,\gamma$ as before. Zero translation length implies
+$\alpha,\beta\in[-2,2]$. Put $R=p^{10}$. The spectral radii for
+$AB,A^pB,A^{p^2}B$ would be $R,R/p,R/p^2$. A determinant-one
+matrix of spectral radius $r$ satisfies
+$\big||\tr G|-r\big|\le r^{-1}$. On $[-2,2]$ we have
+$|f_n|\le n$. Applying the trace recurrence for $n=p,p^2$ gives
+\[
+    \left||f_n(\alpha)|-\frac1n\right|
+       \le\frac{n/R+2(n-1)+n/R}{R}
+       \le\frac{3n}{R}\le\frac{1}{16n}.
+\]
+For the last inequality use $p^6\ge64$. Write $\alpha=2\cos\theta$.
+The endpoints $\theta=0,\pi$ give $|f_p|=p$ and are excluded.
+Otherwise $f_n(\alpha)=\sin(n\theta)/\sin\theta$. With
+$\delta=\operatorname{dist}(p\theta,\pi\mathbb Z)$, the bound
+gives $\sin\delta\le17/(16p)$ and hence $p\delta<\pi/2$:
+on $[0,17/32]$ the derivative of $\arcsin$ is less than $6/5$.
+Thus $|\sin(p^2\theta)|=\sin(p\delta)\ge\sin\delta
+=|\sin(p\theta)|$. This contradicts
+$|f_{p^2}|\le17/(16p^2)<15/(16p)\le |f_p|$.
+
+All five conjugacy classes are simple: $a$ and $b$ intersect once
+on the one-holed torus and the class of $a^n b$ is obtained from $b$
+by powers of a Dehn twist about $a$. For each such simple curve
+$\xi$, cut along it and glue in a conformal flat cylinder
+$[0,T]\times(\mathbb R/\mathbb Z)$, keeping the complement
+and its boundary parametrizations fixed. Start with flat collars
+on the two sides. Gluing gives smooth marked complex structures
+$J_{\xi,T}$ for positive integer $T$.
+
+For a fixed semisimple representation into either group denote
+by $u_T$ its equivariant harmonic map for $J_{\xi,T}$ and write
+$z=s+it$ on the cylinder. Then
+\[
+ \lim_{T\to\infty}-\frac4T\int_0^T\int_0^1
+       \operatorname{Re}\,Q_{J_{\xi,T}}(u_T)
+                      (\partial_s,\partial_s)\,dt\,ds
+                       =\ell(\xi)^2.                           \tag{2}
+\]
+Indeed the integral of $|(u_T)_t|^2$ on each angular circle is at
+least $\ell(\xi)^2$ by Cauchy--Schwarz. For any $\epsilon>0$
+join a point displaced by at most $\ell(\xi)+\epsilon$ to its
+translate by the generator, by a constant-speed geodesic. Use this
+equivariant path independently of $s$ on the cylinder. Extend the
+two boundary sections over the fixed complement by triangulation
+and CAT(0) geodesic coning, respecting the local system on both
+boundary components. Its energy is a constant depending on
+$\epsilon$ and the fixed representation but independent of $T$.
+Minimization gives an upper bound
+$T(\ell(\xi)+\epsilon)^2+O_\epsilon(1)$ for the total sum of
+the two directional energies, using the convention without the
+factor $1/2$. It follows that the angular energy divided by $T$
+tends to $\ell(\xi)^2$ and the longitudinal one divided by $T$
+to zero. The real part of the Hopf coefficient is their density
+difference divided by four, proving (2). For the tree these formulas
+hold almost everywhere on its regular charts.
+
+Fix any $J_0$. The complex characters giving the specified
+arithmetic Hopf tensor there form a compact set $K_0$ by properness
+of the Dolbeault Hitchin map and the nonabelian Hodge
+homeomorphism. Formula (2) is uniform for $\sigma\in K_0$.
+Indeed the affine Kempf--Ness theorem \cite{RS} realizes the
+character variety as the compact-group quotient of a closed set
+of representatives in the representation variety. Its quotient map
+is proper, so $K_0$ has a compact set of representatives.
+For each fixed word $\xi$ its translation length in $\mathbb H^3$
+depends continuously on the matrices, by the eigenvalue formula.
+At each representative choose a point with displacement less than
+$\ell(\xi)+\epsilon$; the strict inequality persists on an open
+neighborhood. A finite subcover provides finitely many such points
+for the whole compact set. All boundary paths and their finitely
+many translates needed in the fixed triangulation have uniformly
+bounded lengths and distance from a common origin. Geodesic coning
+on the fixed triangles therefore bounds the complementary energy
+uniformly. The preceding two-sided energy estimates give the
+asserted uniform convergence.
+
+The five-vectors of squared lengths for $K_0$ form a compact set
+missing the arithmetic vector, by the matrix computation above.
+The five cylinder integrals in (2) converge uniformly to these
+vectors, and converge to the arithmetic vector for the fixed
+tree action. For every sufficiently large common integer $T$ the
+six tests $J_0$ and $J_{\xi,T}$, one for each of the five words,
+therefore exclude every complex character.
+\end{proof}
+
+This tuple compares several complex structures on the same marked
+topological surface. The six tests cannot be fibers of a smooth
+proper genus-two family over a connected compact complex base.
+Indeed the hyperelliptic quotient of such a family has six
+distinct branch sections after a finite unramified base change.
+Normalize three of those sections to $0,1,\infty$ in the relative
+projective line; the other three give holomorphic functions from
+the compact base to $\mathbb P^1\setminus\{0,1,\infty\}$ and are
+constant. Thus all fibers are isomorphic. For our choices of $T$
+the hyperbolic length of each pinched core tends to zero: its
+extremal length is at most $1/T$ and bounds the square of its
+hyperbolic length divided by the fixed hyperbolic area. We may
+choose $T$ so that this length is below the systole of $J_0$.
+
+In fact, two probes already prevent an extension of this tree action,
+on every compact K\"ahler target. Fix $C_0=(S,J_0)$ and a simple loop
+$\xi$. There exist $T_0$ and a positive integer $N$, independent
+of the target, with the following property. Suppose $C_0$ and
+$(S,J_{\xi,T})$, $T\ge T_0$, admit holomorphic maps to one compact
+K\"ahler manifold $X$ inducing the same homomorphism on the marked
+surface group up to inner automorphisms. In every nonelementary
+isometric action of $\pi_1 X$ on a real tree, the common image of
+$\xi$ has zero translation length. If the surface subgroup acts
+with infinite image on the minimal tree, $\xi^N$ fixes this tree
+pointwise.
+
+Indeed a compact curve $C_0$ admits nonconstant holomorphic maps
+to only finitely many isomorphism classes of effective hyperbolic
+orbicurves \cite[Proposition 1]{Del}. Let $L>0$ be a lower bound
+for their hyperbolic systoles and let $N$ be a common multiple of
+all their cone orders. Take $T_0$ so the hyperbolic length of
+$\xi$ on $J_{\xi,T}$ is less than $L$. The tree fibration theorem
+\cite[Theorem 3]{Del} factors the action on the minimal tree
+through a holomorphic fibration $f:X\to D$ over a hyperbolic
+orbicurve. If the composite from $C_0$ is constant, its induced
+orbifold group image is contained in a finite point stabilizer,
+so $\xi$ has zero translation length. Otherwise $D$ is on the
+finite list. Schwarz--Pick applied to the second composite shows that
+the orbifold class of $\xi$ cannot be hyperbolic. It is thus trivial
+or of order dividing $N$. In particular its $N$th power acts
+trivially on the minimal tree whenever the surface subgroup has
+infinite image there.
+
+Taking $\xi=ab$ suffices to prohibit the example, even projectively:
+it is hyperbolic in the explicitly constructed tree action. This
+also rules out a higher-rank extension on a fibration with normal
+fiber group when an adjoint rank-one factor of the fiber monodromy
+is precisely this projective character. Indeed, pass to the finite
+unramified cover of $X$ stabilizing the chosen simple factor of the
+connected reductive fiber monodromy group. If the fiber monodromy
+is connected, the cover contains the entire fiber subgroup and
+both marked maps lift. Conjugation on the split adjoint factor
+over a finite coefficient extension gives an action on its
+$\mathrm{PGL}_2$ tree, contradicting the two-probe assertion.
+
+For morphisms from elliptic curves, the joint restricted Hitchin
+images on any one smooth projective $X$ agree in every rank
+\cite{Abelian}. The discrepancy proved above pertains to multiple
+marked complex structures and leaves the unmarked comparison on
+a single projective variety unaffected.
+
+\section*{Fold defect on one domain and simultaneous collar probes}
+For the remaining statements take $v(p)=1$, let $X$ be any
+marked closed Riemann surface of genus at least two, and let
+$W$ be the nonempty open locus described in \cite{twists} on
+which the five half-lengths are $(0,0,3,2,1)$. The first two
+marked curves meet once. Normalize the measured vertical
+foliation $\lambda_q$ of a Hopf differential so that
+$i(\lambda_q,c)$ is the dual-tree translation length.
+For every $x\in W$, $q=h_X(x)$ satisfies
+\[
+  i(\lambda_q,a)+i(\lambda_q,b)\ \ge\ \ell_x(ab)=6,
+  \qquad \ell_x(a)=\ell_x(b)=0.
+\]
+Indeed $ab$ is one of the simple smoothings of $a\cup b$, so
+$i(\lambda_q,ab)\le i(\lambda_q,a)+i(\lambda_q,b)$. This
+follows first for weighted simple closed test curves by
+smoothing representatives in simultaneous minimal position
+away from their mutual crossing, and then by continuity for
+measured foliations. The equivariant Lipschitz map from the
+dual tree to the target tree bounds $\ell_x(ab)$ by
+$i(\lambda_q,ab)$. Thus at least one of these two marked
+curves loses at least three units of length under the fold,
+uniformly in the complex structure. In particular $W$ is not
+a union of fibers at any fixed $X$: the multicurve Gauss
+point of the very same $q$ has positive length on at least
+one of $a,b$.
+
+This also gives an intrinsic open exclusion. Let $B_{\rm sf}$
+be the base locus of simple-zero differentials without vertical
+saddle connections. On $h_X^{-1}(B_{\rm sf})$ all marked
+simple lengths equal the corresponding dual-tree lengths by
+the no-folding theorem recalled in \cite{graded}. These
+equalities persist on its closure, by continuity of both the
+character lengths and intersection number under the
+Hubbard--Masur correspondence. Hence
+\[
+       W\ \subset\
+       M_B(X,\SL_2)^{\rm an}_{\mathbf C_p}
+            \setminus\overline{h_X^{-1}(B_{\rm sf})}.
+\]
+The right side is invariant under every putative radial lift
+because $B_{\rm sf}$ is invariant under positive scalings.
+The argument supplies no characterization of $W$ inside this
+intrinsic open set. Indeed for a classical $x\in W$ the
+normalized real absolute periods of the spectral square root
+of $q$ are rational and $q$ is outside $B_{\rm sf}$. The
+period-realization and open plateau criterion of \cite{plateau}
+therefore puts an ambient open plateau in every fiber over
+$a^2q$ for $a\in\Q_{>0}$. Each of those plateaus is disjoint
+from $\overline{h_X^{-1}(B_{\rm sf})}$. Existence of a point
+in this intrinsic exclusion consequently fails to select
+a distinguished rational scale on every such classical ray.
+
+There are two restrictions on replacing the five different
+pinching domains by collars on a fixed surface or a fixed finite
+cover. First, for two intersecting core classes $c_i,c_j$ with
+embedded collar moduli $M_i,M_j$ the extremal-length
+intersection inequality and the collar upper bounds give
+\[
+  i(c_i,c_j)^2\ \le\
+  {\rm Ext}_X(c_i){\rm Ext}_X(c_j)
+                  \ \le\ (M_iM_j)^{-1}.
+\]
+In particular no one sequence of marked conformal structures can
+simultaneously realize the diverging collar moduli for intersecting
+members of the five-tuple.
+
+Second, if the chosen lifted curves are pairwise disjoint and
+nonparallel on the covering surface, then their joint marked
+length image, allowing all Berkovich characters of that
+surface, is the entire nonnegative orthant. Indeed extend them
+to a pants decomposition and use the Dehn--Thurston coordinates
+of a measured foliation to prescribe their intersection numbers
+independently. Take zero twist coordinates and zero on the
+remaining cuffs. The measured-foliation coordinates allow
+arbitrary nonnegative real intersection coordinates; equivalently
+one may first use integral multicurves after a common even
+denominator, and pass by density and continuity. The
+Hubbard--Masur differential at this foliation has a multicurve
+Gauss character realizing all its unfolded marked lengths by
+\cite{graded}. For parallel lifted probes the only additional
+equalities identify their lengths, so their image is again a
+cone. Thus disjoint lifts can detect absolute scale by the
+five-word argument only if an independent restriction forces
+the representations tested on the cover to descend or to obey
+other gluing relations. The Dehn--Thurston parametrization used
+here is reviewed in \cite[Section 4]{DT}.
+
+\section*{Five auxiliary measurements of the orbit of one character}
+Use $v(p)=1$ and the Hopf convention $Q_J=\langle\partial u,\partial
+u\rangle$ of (2). It differs from $h_J=4Q_J$ by the same factor for
+all markings. Fix any initial marked conformal structure $X$ on $S$.
+Realize the character $\rho$ of the first theorem on the first two
+handles, and give all remaining generators trivial holonomy. Denote the
+five simple curves in that theorem by $\xi_1,\ldots,\xi_5$. Let
+$J_{i,T}$ be the marked structures obtained by inserting a cylinder of
+modulus $T$ about $\xi_i$, as in (2). On differentials on $J_{i,T}$ set
+\[
+ A_{i,T}(Q)=-\frac4T\int_0^T\int_0^1
+                \operatorname{Re}Q(\partial_s,\partial_s)\,dt\,ds .
+\]
+\begin{theorem}\label{uniform-five}
+There is an integer $T$, independent of the scale, such that for
+every $u\notin(1/2,2)$ with $u>0$, and every Berkovich
+character $y$ with $Q_X(y)=u^2Q_X(\rho)$,
+\[
+ \max_{1\le i\le5}
+  \left|A_{i,T}\bigl(u^{-2}Q_{J_{i,T}}(y)-Q_{J_{i,T}}(\rho)\bigr)\right|
+       \ \ge\ 1/18 .
+\]
+In particular the only positive dilation admitting a common
+homeomorphic lift for these six marked Hitchin maps is $1$. Every
+putative lift $H$ of a nonidentity dilation $a$ for $X$ alone
+satisfies the displayed lower bound at $y=H^n(\rho)$ and $u=a^n$
+for every integer $n$ with $a^n\notin(1/2,2)$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{distance} gives $\|u^{-1}L(y)-w\|_\infty\ge1/6$
+whenever $u\notin(1/2,2)$. The small-scale bound is
+$(p-1)/(2(p+1))\ge1/6$, and for $u\ge2$ the bound is at least
+$1/4$. Since $L$ records half-lengths and $|s^2-t^2|\ge|s-t|^2$
+for $s,t\ge0$, we have
+\[
+ \max_i\big|u^{-2}\ell_y(\xi_i)^2-\ell_\rho(\xi_i)^2\big|\ge1/9
+       \qquad (u>0,\ u\notin(1/2,2)).
+\]
+Next suppose $Q_X(y)=u^2Q_X(\rho)$. Divide every distance in the
+target tree of $y$ by $u$. The resulting harmonic map on $X$ has
+the fixed Hopf tensor $Q_X(\rho)$. It factors through the measured
+dual tree of this differential by an equivariant $1$-Lipschitz
+map, with the transverse metric in the corresponding Hopf
+normalization \cite{hull}. Choose a point of that fixed dual tree
+and let $o$ denote its image. For each specified group element
+$g$, the displacement $d(o,go)$ in the rescaled target is bounded
+by a constant depending only on $g$ and $Q_X(\rho)$. This also
+applies to $\rho$ with $u=1$.
+
+For each $\xi_i$ put $l=u^{-1}\ell_y(\xi_i)$. The tree isometry
+has a fixed subtree or an axis. One may extend the valued field
+to realize its eigenlines and work in a completed tree. Project
+$o$ to the minimizing subtree, obtaining $o_i$ at distance
+$(d(o,\xi_i o)-l)/2$ from $o$. A comparison map on the cylinder
+uses the constant-speed segment from $o_i$ to $\xi_i o_i$ on
+each angular circle. Its energy in the convention of (2) is
+$Tl^2$. The complementary energy is bounded by a constant
+independent of $y,u,T$. Indeed triangulate the fixed complement
+with its parametrized boundaries. Use $o$ at representatives
+of interior vertices and the prescribed boundary geodesics on
+both banks, translating by the fixed marking elements on the
+chosen lifts. All edge lengths are bounded by finitely many
+displacements at $o$, by $d(o,o_i)$ and by $l$. Geodesic
+interpolation on edges and geodesic coning on the fixed triangles
+give a uniform Lipschitz bound there by convexity of tree distance.
+
+For the harmonic map, the angular energy on the cylinder is at
+least $Tl^2$. By minimization its excess above $Tl^2$, together with
+the longitudinal and complementary energies, is at most the
+comparison constant. The Hopf integral is the angular energy
+minus the longitudinal energy divided by $T$. After taking the
+maximum of the five comparison constants we obtain
+\[
+ \left|A_{i,T}\bigl(u^{-2}Q_{J_{i,T}}(y)\bigr)
+                       -u^{-2}\ell_y(\xi_i)^2\right|\le C/T
+\]
+for all five curves at once. Apply the same bound to $\rho$.
+Choosing $T>36C$ gives the displayed lower bound. If a bijection
+scaled all six maps by $a^2$, its iterates at $\rho$ would make
+all five measured differences zero at $u=a^n$. For $a\ne1$ one can choose $n$ with
+$a^n\ge2$, a contradiction.
+\end{proof}
+
+The auxiliary tensors here are evaluated on five other marked
+complex structures. The single condition $h_XH=a^2h_X$ gives
+no equality of those auxiliary measurements.
+
+\begin{thebibliography}{10}
+\bibitem{hull} \emph{Connectedness of all fibers of the rank-two
+harmonic Hitchin map}, companion note, sections on tree domination
+and the regular transverse loops.
+\bibitem{DT} A.~Papadopoulos and R.~C.~Penner,
+\href{https://arxiv.org/abs/1309.0383}{Hyperbolic metrics,
+measured foliations and pants decompositions for non-orientable
+surfaces}.
+\bibitem{graded} \emph{Graded skein reductions on harmonic Hitchin
+rays}, companion note, section and no-folding theorems.
+\bibitem{twists} \emph{Two Dehn twists obstruct equivariant lifts
+of Hitchin scaling}, companion note, proof of Theorem 1.
+\bibitem{plateau} \emph{Rational dilations near classical characters
+and homotopy along positive Hitchin rays}, companion note,
+open plateau lemma.
+\bibitem{CM} M. Culler and J. W. Morgan,
+\href{https://marc-culler.info/static/home/papers/RTrees.pdf}{Group actions on
+$\mathbb R$-trees}, Proc. London Math. Soc. 55 (1987), 571--604.
+\bibitem{Degree}\emph{A compactly supported degree argument for
+fixed-scale Hitchin images}, project note.
+\bibitem{RS} R. W. Richardson and P. J. Slodowy,
+\href{https://doi.org/10.1112/jlms/s2-42.3.409}{Minimum vectors for real
+reductive algebraic groups}, J. London Math. Soc. 42 (1990), 409--429.
+\bibitem{Del} T. Delzant,
+\href{https://irma.math.unistra.fr/~delzant/KahlerTrees.pdf}{K\"ahler
+groups, real trees, and holomorphic families}, Proposition 1 and Theorem 3.
+\bibitem{Abelian}\emph{Hitchin images on loci with abelian
+restrictions}, project note.
+\end{thebibliography}
+\end{document}

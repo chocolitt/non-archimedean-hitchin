@@ -1,0 +1,471 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Bld}{\mathscr B}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{Smooth local symplectic spectral surfaces with non-normal-crossing branch}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status and scope.}
+We construct a genuine local pluriharmonic map to the building of
+$\mathrm{Sp}_4(\Q_2)$ whose full standard-representation spectral
+surface is smooth and whose branch divisor consists of two tangent
+smooth curves.  The construction uses an integral alternating
+pairing on planar relative homology, not a fixed-point theorem
+requiring odd residue characteristic.  It disproves a local
+exclusion of non-normal-crossing branch for smooth symplectic
+spectra.  It is not a representation of the fundamental group of a
+compact projective surface, and gives no global counterexample to
+ramification parity.
+
+\section{The degree-four germ}
+
+On a small neighborhood $U$ of $(0,0)$ in the $(u,y)$-plane, consider
+the odd generating family
+\begin{equation}\label{eq:potential}
+ F(v;u,y)=\frac{v^5}{5}+\frac{uv^3}{3}-yv .
+\end{equation}
+Its critical equation is
+\begin{equation}\label{eq:critical}
+ y=v^4+uv^2.
+\end{equation}
+The finite surface parametrized by $(u,v)$ carries the closed form
+\begin{equation}\label{eq:lambda}
+ \lambda=-\frac{v^3}{3}\,du+v\,dy,\qquad
+ H=\frac{4v^5}{5}+\frac{2uv^3}{3},\qquad \lambda=dH .
+\end{equation}
+The equality is on the critical surface.  The critical value of
+$F$ at $v$ is $-H(u,v)$; equivalently the critical value at $-v$
+is $H(u,v)$.
+
+\begin{theorem}\label{thm:main}
+After shrinking $U$, there is a locally Lipschitz pluriharmonic map
+\[
+ \Phi:U\longrightarrow \Bld\bigl(\mathrm{Sp}_4(\Q_2)\bigr)
+\]
+whose spectral surface for the standard representation is
+\begin{equation}\label{eq:spectral}
+ S=\left\{\left(u,v^4+uv^2;-\frac{v^3}{3},v\right)\right\}
+       \subset T^*U.
+\end{equation}
+This is a smooth embedded Lagrangian, finite flat of degree four
+over $U$.  Its reduced branch divisor is
+\begin{equation}\label{eq:branch}
+ B=\{y=0\}\ \cup\ \{u^2+4y=0\}.
+\end{equation}
+These two smooth components are tangent at the origin.  The
+monodromy on the four spectral sheets is the full signed-permutation
+group $W(C_2)$.
+\end{theorem}
+
+Indeed, the coefficient of $dy$ recovers $v$, so
+\eqref{eq:spectral} is a closed embedding of a smooth surface.
+The monic equation \eqref{eq:critical} proves finite flatness.
+Equation \eqref{eq:lambda} proves the Lagrangian condition.
+The involution $v\mapsto-v$ fixes the base and sends
+$\lambda\mapsto-\lambda$.  Generically the four forms are
+$\lambda_1,-\lambda_1,\lambda_2,-\lambda_2$, and
+$\lambda_1,\lambda_2$ are linearly independent: their $du/dy$
+ratios are $-v_1^2/3$ and $-v_2^2/3$.
+
+The ramification equation is
+\[
+ 2v(2v^2+u)=0.
+\]
+The components $v=0$ and $u=-2v^2$ map to the two components in
+\eqref{eq:branch}.  At the origin the fiber algebra is
+$\C[v]/(v^4)$; this is a curvilinear fourfold collision, not the
+corank-two product of two double covers.
+
+For monodromy, first set $z=v^2$, so the intermediate cover is
+$z^2+uz-y=0$.  Monodromy commutes with the involution $v\mapsto-v$
+and is consequently contained in the signed permutations of two
+pairs.  A meridian about $y=0$, away from the origin, flips one
+pair and fixes the other.  A meridian about $u^2+4y=0$, away from
+the origin, exchanges the pairs by two simultaneous transpositions.
+A single-pair flip and a pair-exchanging double transposition
+generate the order-eight signed-permutation group.  Thus the
+monodromy is $W(C_2)$.
+
+\section{An integral symplectic pairing from an odd number of ends}
+
+The following construction applies to any odd number $m=2n+1$ of
+ends.  Fix an oriented disk $D$ centered at zero.  Let $Q_-$ be the
+$m$ boundary points at which $\Rea(v^m)$ is maximally negative, and
+put $Q_+=-Q_-$.  The two sets interleave around the boundary.
+Write $\iota(v)=-v$ and
+\[
+ A=H_1(D,Q_-;\Z),\qquad A_+=H_1(D,Q_+;\Z).
+\]
+Both groups are free of rank $m-1=2n$.
+
+\begin{lemma}\label{lem:pairing}
+Relative oriented intersection defines a perfect pairing
+$I:A\times A_+\to\Z$.  The form
+\[
+ \omega_A(a,b)=I(a,\iota_*b)
+\]
+is unimodular and alternating on $A$.
+\end{lemma}
+
+\begin{proof}
+Replace each marked point by a small boundary arc, with the arcs
+of the two types enlarged to complementary alternating portions
+of $\partial D$.  The relative homology groups are unchanged.
+Poincare--Lefschetz duality for this decomposition of the boundary
+identifies the intersection pairing with a perfect integral pairing.
+Alternatively, arcs joining consecutive negative points and arcs
+joining consecutive positive points give a square intersection
+matrix of determinant $\pm1$, after omitting one arc of each type.
+
+The half-turn preserves orientation and has square one.
+Interchanging two transverse oriented one-dimensional chains changes
+the intersection sign.  Hence
+\[
+ I(b,\iota_*a)=-I(\iota_*a,b)=-I(a,\iota_*b).
+\]
+The resulting skew form is alternating over $\Z$, since $\Z$ has
+no two-torsion.  It is unimodular because $I$ is perfect and
+$\iota_*:A\to A_+$ is an isomorphism.
+\end{proof}
+
+In particular this is an alternating form before any reduction
+modulo two.  Put
+\[
+ \Lambda=\operatorname{Hom}_{\Z}(A,\Z_2)
+       \simeq \Z_2^{m}/\Z_2(1,\ldots,1).
+\]
+Transporting $\omega_A$ to the dual gives a fixed unimodular
+alternating form $\omega$ on $\Lambda$.
+
+Let $F_b$ be an odd polynomial of degree $m$ with fixed positive
+real leading coefficient and small varying lower coefficients.  Choose
+$D$, a small interval $I=(-a,a)$ with $a<1/2$, and a small parameter
+neighborhood so that all critical points lie in the interior of
+$D$, all critical heights lie in $(-a/3,a/3)$, and every level in
+$I$ meets $\partial D$ transversely in $m$ negative arcs, one
+containing each point of $Q_-$.  Also every point of $Q_+$ lies
+above all these levels.  These conditions hold for the leading
+monomial and persist for small parameters.
+
+For $h_b=\Rea F_b$ and $t\in I$, set
+\[
+ \Omega_b(t)=D\cap\{h_b\le t\},\qquad
+ K_b(t)=\operatorname{im}
+ \bigl(H_1(\Omega_b(t),Q_-;\Z)\longrightarrow A\bigr).
+\]
+The maximum principle gives two elementary facts.  Every component
+of $\Omega_b(t)$ meets its marked boundary ends, and a Jordan curve
+in $\Omega_b(t)$ bounds a disk in $\Omega_b(t)$.  Thus its components
+have no holes.  The exact sequence of a pair identifies $K_b(t)$
+with the subgroup of end differences within blocks of the component
+partition.  In particular it is primitive in $A$.
+Let
+\[
+ W_b(t)=\Ann(K_b(t))\subset\Lambda.
+\]
+Equivalently, $W_b(t)$ consists of functions on the marked ends
+which are constant on every component, modulo constants.  It is
+a saturated submodule of $\Lambda$.
+
+\begin{lemma}\label{lem:duality}
+Suppose the critical points of $F_b$ are distinct.  At every regular
+height $t$,
+\[
+ K_b(t)^{\perp_{\omega_A}}=K_b(-t),\qquad
+ W_b(t)^{\perp_\omega}=W_b(-t).
+\]
+At an arbitrary height the correct closed-sublevel convention is
+\begin{equation}\label{eq:leftlimit}
+ K_b(t)^{\perp_{\omega_A}}=K_b((-t)^-),\qquad
+ W_b(t)^{\perp_\omega}=W_b((-t)^-),
+\end{equation}
+where the superscript denotes the value just below that height.
+\end{lemma}
+
+\begin{proof}
+At a regular height, representatives for $K_b(t)$ may be chosen
+in a slightly smaller sublevel.  Under the half-turn,
+representatives for $K_b(-t)$ lie in a slightly smaller superlevel,
+because $h_b(-v)=-h_b(v)$.  These relative chains are disjoint, with
+endpoints in the disjoint sets $Q_-$ and $Q_+$.  Their intersection
+is zero.  Thus $K_b(-t)\subset K_b(t)^\perp$.
+
+There are $2n$ nondegenerate critical points.  Each is an index-one
+saddle of $h_b$, and each joins components: creating a cycle would
+contradict the no-holes assertion.  It follows that
+$\operatorname{rank}K_b(t)$ counts the critical heights already
+passed.  Oddness pairs the critical points by $\iota$ and their
+heights by $c\mapsto-c$.  At regular $t$ the two ranks therefore
+add to $2n$.  Both subgroups in the displayed inclusion are
+primitive and have the same rank, so they are equal integrally.
+
+At a critical height use $K_b((-t)^-)$ instead.  Its half-turn
+representatives lie strictly above $t$, whereas representatives
+for $K_b(t)$ lie at or below $t$.  They are again disjoint, and
+the same rank count applies with one strict inequality.
+This proves the first equality in \eqref{eq:leftlimit}.
+Under the symplectic identification $A\otimes\Z_2\simeq\Lambda$,
+the annihilator of $K_b(t)$ corresponds to $K_b(t)^\perp$.
+Taking orthogonal complements gives the asserted equalities for
+$W_b(t)$.
+\end{proof}
+
+\section{The selfdual norm over the 2-adic field}
+
+Define, for $t\in I$,
+\begin{equation}\label{eq:lattice}
+ L_b(t)=\{v\in\Lambda:\bar v\in W_b(t)/2W_b(t)\}
+          \subset \Lambda .
+\end{equation}
+The reduction is an actual subspace of $\Lambda/2\Lambda$ because
+$W_b(t)$ is saturated.  Near the bottom of $I$ this lattice is
+$\Lambda$; near the top it is $2\Lambda$.  Continue these constant
+values to the ends of $(-1/2,1/2)$ and extend by
+$L_b(t+1)=2L_b(t)$.  Nestedness gives a split additive norm
+\[
+ \nu_b(v)=\sup\{t:v\in L_b(t)\}
+\]
+on $V=\Lambda\otimes\Q_2$, with strict lattices
+$L_b(t)=\{v:\nu_b(v)>t\}$.
+
+At a saddle of height $c$ the closed sublevel has already merged
+its two components at $c$.  The active lattice changes from
+$\Z_2e$ below $c$ to $2\Z_2e$ at and above $c$.  Its norm weight
+is therefore $c$, not $-c$.  This also explains the left limit in
+\eqref{eq:leftlimit}.
+
+For a parameter with distinct critical points, Lemma
+\ref{lem:duality} gives a selfdual flag modulo two.  Its part at
+positive heights is isotropic, and extending it to a complete
+isotropic flag supplies a symplectic basis of $\Lambda/2\Lambda$
+adapted to the entire flag.  Lift that basis to a symplectic
+$\Z_2$-basis of $\Lambda$.  This is possible by symplectic
+Gram--Schmidt: all divisions are by unit pairings, and no division
+by two is used.  One can also use surjectivity of
+$\mathrm{Sp}_{2n}(\Z_2)\to\mathrm{Sp}_{2n}(\F_2)$.
+The norm is diagonal in this basis and has weights
+\[
+ (c_1,\ldots,c_n,-c_1,\ldots,-c_n).
+\]
+Thus it is selfdual for $\omega$ and lies in a symplectic apartment.
+
+Here only the usual lattice-flag model of the split symplectic
+building is needed; see \cite[Section 2]{Shemanske}, which treats
+arbitrary local fields.  Near the selfdual vertex, the link
+consists of isotropic flags in the symplectic residue space.
+Any two such flags admit a common symplectic basis, which can be
+lifted as above.  Consequently the resulting inclusion into the
+general linear norm building is isometric, after choosing compatible
+invariant metrics.  This verifies the local building identification
+directly in residue characteristic two; no assertion about fixed
+points of a tame involution is being used.
+
+For completeness, the construction is continuous even when
+critical points collide.  On the fixed disk there is a constant
+$C$ such that
+\[
+ \sup_D|h_b-h_{b'}|\le C|b-b'|.
+\]
+If the supremum is at most $\delta$, sublevel inclusions and
+restriction of functions give
+\[
+ W_b(t+\delta)\subset W_{b'}(t)\subset W_b(t-\delta).
+\]
+The same holds for \eqref{eq:lattice}, including the constant
+parts and seams of a period.  Hence
+\[
+ \sup_{v\ne0}|\nu_b(v)-\nu_{b'}(v)|\le\delta.
+\]
+Euclidean building distance is bounded by $\sqrt{2n}\,\delta$.
+The selfdual norms in this small vertex neighborhood form a closed
+subset: there are only finitely many residue flags, each with a
+chosen lifted symplectic basis and a closed cone of possible
+weights.  Thus the norms at all parameters, including the
+discriminant, lie in the symplectic building.  Shrinking the
+parameter neighborhood if necessary keeps every norm in this
+neighborhood of the vertex.
+
+\section{Pluriharmonicity and the associated spectral forms}
+
+We recall the local analytic argument, making explicit what is
+needed beyond selfduality.  It is the same sublevel construction
+as in the companion note \cite[Sections 2--5]{Cusp}.
+
+Off the critical-point discriminant, choose disjoint Morse
+neighborhoods of the critical points and disjoint height windows
+for groups of equal real critical heights.  Parametrized Morse
+theory and regular-level isotopy keep the attaching components
+fixed for nearby parameters.  In each window the attachment graph
+is a forest, since a cycle would create a hole.  Taken over all
+windows these $2n$ merging edges form a tree on the $2n+1$
+marked ends.  Edge differences of a tree form an integral basis
+of $A$; the dual basis of $\Lambda$ diagonalizes all nearby
+lattice flags.  If $F_i(b)$ are the locally holomorphic critical
+values, the norm coordinates in this fixed general linear
+apartment are precisely
+\[
+ \Rea F_1(b),\ldots,\Rea F_{2n}(b).
+\]
+This reasoning also applies when distinct critical points have
+equal real critical heights: all subsets of an equal-height forest
+give compatible partitions.
+
+These coordinates are pluriharmonic.  Apartments are convex, so
+nearest-point projection to the apartment shows that the map is
+harmonic off the discriminant as a map into the general linear
+building.  Its local Lipschitz bound gives removability across the
+complex analytic discriminant.  More explicitly, on a small ball
+compare it to the CAT(0) Dirichlet minimizer with the same boundary
+values.  Their squared distance is bounded, belongs to $W^{1,2}$,
+and is weakly subharmonic off the discriminant.  Complex analytic
+divisors have zero local $W^{1,2}$-capacity; logarithmic cutoffs
+extend subharmonicity across them.  The zero boundary trace and
+the maximum principle identify the two maps.  The required
+Dirichlet and distance-subharmonicity facts are those of
+\cite[Sections 2 and 4]{GS}.
+
+Apply the same argument to holomorphic disks not contained in
+the discriminant.  Disks contained in it are limits of small
+translated disks not contained in it.  The maps on these disks
+converge locally uniformly with uniform local Lipschitz bounds,
+so their limits are harmonic, as in \cite[Lemma 6.5]{GS}.
+The map is therefore pluriharmonic on the whole neighborhood.
+
+It is also pluriharmonic with target the symplectic building.
+Indeed, the metrics and energies agree on the local symplectic
+inclusion, and variations in the symplectic target are a subset
+of variations in the general linear target.  One may restrict to
+a sufficiently small ball about the common vertex, projecting
+competitors to this convex ball first.  This avoids needing any
+global fixed-point description of the symplectic building.
+
+Apply this with \eqref{eq:potential}.  Critical points and values
+are paired by $v\mapsto-v$, so their sum is zero: there is no
+determinant translation.  At a critical point,
+\[
+ d_bF=\frac{v^3}{3}\,du-v\,dy.
+\]
+The unordered set of these forms equals the unordered set of
+\eqref{eq:lambda}, by replacing $v$ with $-v$.  Thus the full
+spectral surface is exactly \eqref{eq:spectral}.  This completes
+the proof of Theorem \ref{thm:main}.
+
+\begin{remark}[The periodic lattice sheaf]
+The construction gives an ordinary free-stalk strict-lattice sheaf,
+not only a map of norm spaces.  In fact, if $p$ is projection from
+$U\times I\times D$ and $Q=\{(b,t,v):h_b(v)\le t\}$, then
+$G=Rp_*\Z_{2,Q}$ is concentrated in degree zero.  Quotienting its
+constant diagonal sections gives $\cW\subset\Lambda$ with stalks
+$W_b(t)$.  The preimage of $\cW/2\cW$ in $\Lambda$ is the lattice
+sheaf \eqref{eq:lattice}.  Periodization uses
+$(b,t,v)\sim(b,t+1,2v)$.
+
+The proper-pushforward estimate for microsupport forces the
+nonzero covectors to come from $F_v=0$; boundary transversality
+excludes additional covectors at $\partial D$.  The positive lift
+of the smooth surface \eqref{eq:spectral}, with height
+$\Rea H\bmod\Z$, is therefore the full nonzero microsupport.
+Its normalized microstalk is $\F_2$ at an ordinary labeled front,
+and hence everywhere by propagation along this smooth
+Lagrangian.  The coefficient and strict-boundary calculation is
+the same as \cite[Sections 3 and 6]{Cusp}; see also \cite{KS}.
+\end{remark}
+
+\section{The same phenomenon in every symplectic rank}
+
+\begin{proposition}\label{prop:alln}
+For every $n\ge2$ there is a local pluriharmonic map to
+$\Bld(\mathrm{Sp}_{2n}(\Q_2))$ whose full standard spectral surface
+is the smooth embedded degree-$2n$ cover
+\[
+ y=v^{2n}+uv^2,\qquad
+ \lambda=-\frac{v^3}{3}\,du+v\,dy.
+\]
+Its reduced branch divisor is the union of $y=0$ with the curve
+\[
+ u=-n z^{n-1},\qquad y=(1-n)z^n.
+\]
+It is not normal crossing at the origin.
+\end{proposition}
+
+\begin{proof}
+Use the odd potential
+\[
+ F(v;u,y)=\frac{v^{2n+1}}{2n+1}+\frac{uv^3}{3}-yv.
+\]
+There are $2n+1$ fixed negative ends and $2n$ critical points.
+All arguments above apply verbatim, using the unimodular
+alternating form of Lemma \ref{lem:pairing}.  The coefficient of
+$dy$ still recovers $v$, and the critical value at $-v$ is the
+primitive
+\[
+ H=\frac{2n}{2n+1}v^{2n+1}+\frac{2u}{3}v^3.
+\]
+The ramification equation is
+$2v(nv^{2n-2}+u)=0$.  On its second component set $z=v^2$ to
+obtain the displayed parametrization of the second branch
+component.  For $n=2$ it is smooth and tangent to $y=0$.
+For $n>2$ it is a cusp of type $(n-1,n)$, again tangent to $y=0$.
+We make no additional monodromy assertion here beyond the
+degree-four computation above.
+\end{proof}
+
+\section{What has and has not been excluded}
+
+The rank-four construction is already a genuine local
+$\mathrm{Sp}_4(\Q_2)$-building example, with full smooth standard
+spectrum and non-normal-crossing branch.  Therefore smoothness,
+selfduality, and the minuscule symplectic weight system do not
+force normal crossings by local arguments.
+
+The base here is a small simply connected complex neighborhood.
+The nonconstant map is a local Dirichlet minimizer with specified
+boundary behavior, not the harmonic map of a representation on a
+compact projective surface.  Global equivariance, compactness and
+the arithmetic descent of the lattice sheaf remain additional
+conditions.  No statement about the existence of such a global
+representation, or the parity of its ramification divisor, is
+deduced.
+
+\begin{thebibliography}{9}
+\bibitem{GS}
+M. Gromov and R. Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity
+for lattices in groups of rank one},
+Publ. Math. IHES \textbf{76} (1992), 165--246,
+\url{https://numdam.org/item/PMIHES_1992__76__165_0.pdf}.
+\bibitem{Shemanske}
+T. R. Shemanske,
+\emph{The arithmetic and combinatorics of buildings for
+$\mathrm{Sp}_n$}, author's preprint, July 12, 2005, Section 2,
+\url{https://math.dartmouth.edu/~trs/research-papers/arithmetic-buildings-arXiv.pdf}.
+\bibitem{KS}
+M. Kashiwara and P. Schapira,
+\emph{Sheaves on manifolds}, Grundlehren der mathematischen
+Wissenschaften \textbf{292}, Springer, 1990.
+\bibitem{Cusp}
+Companion working note,
+\emph{A local ordinary cusp in the $\mathrm{SL}_3(\Q_2)$ building},
+\nolinkurl{notes/local_cusp_building_model.tex}.
+\end{thebibliography}
+\end{document}

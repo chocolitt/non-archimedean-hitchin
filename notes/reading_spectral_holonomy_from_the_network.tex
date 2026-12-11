@@ -1,0 +1,140 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=0.97in,vmargin=0.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reading spectral holonomy from the network}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\coker}{coker}
+\title{Reading spectral holonomy from the network}
+\date{}
+\begin{document}
+\begin{abstract}
+We describe an inverse to a spectral network with an integral family of detour transports. We compare that family with the harmonic lattice of the given representation by a single linear map over the ring of formal spectral characters. Under a scalar endomorphism condition and an isomorphism on first-order deformations, the cokernel of its transpose is a line over the valuation ring. The universal characters act on this line by the actual spectral holonomies, including their principal-unit parts. We give a convergent expression for these scalars using only the forward network coefficients. We also give a direct eigenvalue formula, independent of a deformation comparison, for cycles which can be detected by triangular wall crossings.
+\end{abstract}
+\maketitle
+
+\section{The forward family}
+Fix a spectral cover $Y\to X$, a phase, the detours of a spectral network $\mathcal W$, and the signs and meridians in the forward construction. The input for inversion includes a flat system $E$ on $X$. For the integral construction it also includes its aligned harmonic lattice. The network records which paths on the spectral cover can occur. Transport on a spectral line assigns a scalar to each closed path. The question is how to read these scalars from $E$.
+
+Write $A$ for the valuation ring of a complete non-archimedean field $F$ with a nontrivial real valuation, $\mathfrak m$ for its maximal ideal, and $k=A/\mathfrak m$. We describe the argument for a connected spectral curve and a free lattice $H$ of unit-character parameters. In the simply ramified comparison of \cite{localfield}, $F$ is a finite extension of $\mathbb Q_p$ and $H=H_1(Y,\mathbb Z)$; a reference signed line takes care of the prescribed meridians on the punctured cover. More generally the argument applies whenever the following finite diagram and deformation hypotheses hold.
+
+Choose the residual label of $E$ and a reference spectral line $L_0$ with that label, with the prescribed signs and valuations. In \cite{localfield} the label is read from the microlocal residue of the harmonic lattice; this uses only residue precision. Choose a basis $\gamma_1,\ldots,\gamma_b$ of $H$ and put $S=A[[u_1,\ldots,u_b]]$. On a loop of class $\gamma=\sum n_i\gamma_i$ let the universal unit character act by
+\[
+                       [\gamma]=\prod_i(1+u_i)^{n_i}\in S^\times .
+\]
+Use this character to twist $L_0$ in the forward network construction. A path contributes its reference transport multiplied by the universal monomial for its relative class in chosen frames. Add the contributions of the prescribed detours, with signs, and multiply crossing operators in path order. The resulting integral diagram is denoted by $\Phi$. The matrices of $\Phi$ are input from the forward construction. For an infinite network their definition requires convergence and a common integral presentation. The integral path construction of \cite{localfield} is intended to provide this family for its simply ramified case. Our argument below makes its dependencies explicit.
+
+An integral diagram has a finite set of vertices, finite free modules at the vertices, and finitely many arrow matrices satisfying specified polynomial relations, including any period maps with their fixed values. Vertexwise changes of basis preserve the relations. Let $P=P(E)$ be the actual diagram over $A$. Assume $\Phi$ is a diagram over $S$ of the same ranks, with bounded integral coefficients for specialization at $u\in\mathfrak m^b$. For $u$ in this ball it is the lattice diagram of the forward image of the corresponding twist of $L_0$. Choose bases identifying the reduction of $P$ with the reduction $Q$ of $\Phi(0)$; assume
+\[
+                          \End(Q)=k\,I.
+\]
+Let $Z^1(Q)$ be the space of arrow perturbations which satisfy the linearizations of all the fixed-period relations at $Q$. Let $B^1(Q)$ be the subspace of changes induced by infinitesimal vertexwise changes of basis. Our second comparison hypothesis is that the derivative of the forward family induces an isomorphism
+\begin{equation}\label{eq:tangent}
+                  k^b\ \xrightarrow{\ \sim\ }\ Z^1(Q)/B^1(Q).
+\end{equation}
+These are the residual and first-order hypotheses used in the existing integral inverse. We give a proof independent of having already found a lift by successive approximation.
+
+\section{The comparison module}
+For every vertex $v$ write $P_v^S=P_v\otimes_A S$. For an arrow $e:v\to w$ denote the corresponding maps by $P_e$ and $\Phi_e$. Form the $S$-linear map between finite free modules
+\begin{equation}\label{eq:hom}
+\begin{split}
+ d_E:\ \bigoplus_v\Hom_S(P_v^S,\Phi_v)&\longrightarrow
+                \bigoplus_{e:v\to w}\Hom_S(P_v^S,\Phi_w),\\
+               (a_v)_v&\longmapsto (\Phi_e a_v-a_w P_e)_e .
+\end{split}
+\end{equation}
+The dual is the algebraic $S$-linear dual. Put $C_E=\coker(d_E^\vee)$. Taking the transpose before the cokernel retains intertwiners appearing upon specialization: for a local $S$-algebra $R$,
+\[
+          \Hom_R(C_E\otimes_S R,R)=
+                     \Hom_{\rm diag}(P\otimes_A R,\Phi\otimes_S R).
+\]
+This identity follows by dualizing the presentation, since the modules in \eqref{eq:hom} are finite free.
+
+\begin{theorem}\label{thm:inverse}
+Under the preceding hypotheses $C_E$ is a free $A$-module of rank one. There is a unique $u^*\in\mathfrak m^b$ such that $\Phi(u^*)\simeq P$ over $A$. The action of $u_i$ on $C_E$ is multiplication by $u_i^*$. Thus for every spectral loop the sought holonomy is
+\begin{equation}\label{eq:answer}
+              \operatorname{hol}_{L_E}(\gamma)=
+              \operatorname{hol}_{L_0}(\gamma)\,
+                    \bigl([\gamma]\text{ acting on }C_E\bigr).
+\end{equation}
+Here the parenthesized quantity is the scalar of an automorphism of an $A$-line; it requires no choice of generator. The module has a presentation by one matrix of forward detour coefficients and known entries of the input. Its annihilator is the ideal of maximal column minors of $d_E$.
+\end{theorem}
+
+\begin{proof}
+We first construct a comparison directly. Flatten the arrow matrices into a list of entries. Write $n=\sum_v (\operatorname{rank}P_v)^2$. Use matrices $g_v=I+h_v$ as changes of vertex bases, fixing one diagonal entry of one $h_v$ to zero; omit vertices of rank zero. The remaining $n-1$ variables remove the common scalar freedom. Write $x=(u,h)$ and let $\Psi_e(x)=g_w\Phi_e(u)g_v^{-1}$. All coefficients of these formal power series belong to $A$. Modulo $\mathfrak m$ the first derivative of $\Psi$ has image $Z^1(Q)$ and is an isomorphism onto that image. Indeed the $h$ variables map isomorphically onto $B^1(Q)$ by the scalar endomorphism condition, and \eqref{eq:tangent} handles the quotient.
+
+Choose a projection $p$ to $b+n-1$ actual arrow entries for which this derivative has invertible minor over $k$. Its Jacobian $J=D(p\Psi)(0)$ is invertible over $A$. Define
+\[
+     F(x)=J^{-1}p(\Psi(x)-\Psi(0)),\qquad
+     y=J^{-1}p(P-\Psi(0)).
+\]
+Then $F(x)=x-H(x)$, where $H$ contains only terms of total degree at least two and has coefficients in $A$. The entries of $y$ belong to $\mathfrak m$. The formal inverse of $x-H(x)$ exists over $A$ and has zero constant term, as is seen explicitly from the formula following the proof. It converges at $y$ since all coefficients are integral. Its value $x^*$ is the unique solution to $p\Psi(x)=pP$ in the open unit ball. For uniqueness one can also use that the Lipschitz constant of $H$ on any closed ball of radius less than one about zero is less than one.
+
+In fact $\Psi(x^*)=P$ on every arrow. Otherwise take an entry $a$ of largest absolute value of the difference $D=P-\Psi(x^*)$. It lies in $\mathfrak m$ and the reduction of $D/a$ is a nonzero vector. This vector belongs to $Z^1(Q)$. To see this, subtract the polynomial relations of the two diagrams, divide by $a$, and reduce. Terms involving two differences vanish, and the terms with one difference give precisely the linearized relations at $Q$. On the other hand $pD=0$, whereas $p$ is injective on $Z^1(Q)$. This contradiction proves existence of the diagram isomorphism. Any isomorphism for another $u\in\mathfrak m^b$ reduces in the fixed bases to a scalar. Multiply it by a scalar unit to make its chosen diagonal entry one. It is then of the form $I+h$ in our ball, so uniqueness for the projected equations gives the same $u^*$. This argument uses only completeness, with no discreteness requirement.
+
+We now identify the module. Modulo $(\mathfrak m,u)$ the map $d_E$ has rank $n-1$. A unit minor of that size splits off an identity block over $S$. Up to invertible row and column operations the remaining map has one column with entries $q_j(u)$. Hence $C_E\simeq S/I$ as an $S$-module, where $I=(q_j)$ is intrinsically the ideal of $n$-column minors. This includes the empty identity block when $n=1$. The normalized kernel element obtained from the last coordinate when $q_j=0$ reduces, up to scalar, to the residual identity. Thus after any specialization to a local ring with this reduction it is an isomorphism at every vertex. Conversely an intertwiner reducing to an isomorphism has unit last coordinate in this block presentation, and forces all $q_j$ to vanish.
+
+In particular $q_j(u^*)=0$. The differentials of the $q_j$ modulo $\mathfrak m$ at zero span the cotangent space of the $b$ parameters. Indeed if $c\in k^b$ annihilates all of them, the substitution $u=\epsilon c$ over $k[\epsilon]/(\epsilon^2)$ kills the $q_j$ and yields an isomorphism of diagrams to the constant $Q$. The parameter derivative is then zero in $Z^1/B^1$, so $c=0$ by \eqref{eq:tangent}. Translate coordinates by $u=u^*+v$. This is an isomorphism of power series rings: for each coefficient the translated sums converge because all coefficients lie in $A$ and $\max_i|u_i^*|<1$, and the opposite translation is its inverse. Choose $b$ of the translated $q_j$ whose linear parts have unit determinant. They vanish at $v=0$ and form a system of formal coordinates by formal inversion with invertible linear part. Every remaining $q_j$ vanishes at $v=0$. Consequently $I=(v_1,\ldots,v_b)$ and the natural action of $S$ on $C_E$ is evaluation at $u^*$. This proves all assertions, including \eqref{eq:answer}.
+\end{proof}
+
+\subsection*{One linear calculation at a prescribed precision}
+Suppose $A$ is a complete discrete valuation ring with uniformizer $\varpi$. For any $N\ge1$ take $S_N=S/(\varpi,u_1,\ldots,u_b)^N$ and form the transpose cokernel directly over $S_N$. Right exactness and Theorem~\ref{thm:inverse} give
+\[
+ \coker(d_E^\vee\otimes_S S_N)\simeq C_E/\varpi^N C_E.
+\]
+Indeed $u_i$ acts on $C_E$ by an element of $\varpi A$, so the $N$th power of the displayed ideal has image precisely $\varpi^N C_E$. The answer is a free line over $A/\varpi^N$. Multiplication by each $1+u_i$ on this line gives the holonomy factor at the requested precision. In an implementation $S_N$ as an $A$-module has one summand $(A/\varpi^{N-|\alpha|})u^\alpha$ for each $|\alpha|<N$. Flattening the presentation using these monomials gives ordinary linear algebra over a truncated discrete valuation ring. Only the actual and universal matrices at the target precision are needed. For instance, a one-vertex one-arrow calculation over $\mathbb Z_3$ with actual arrow $7$ and universal arrow $4(1+u)$ gives $C_E=\mathbb Z_3[[u]]/(4u-3)$. Its universal unit acts by $1+3/4$ and the reference transport $4$ gives holonomy $7$.
+
+\subsection*{Evaluating the holonomy without trial spectral lines}
+The proof also gives an explicit convergent sum in the original coefficient field. Expand $H_j(x)=\sum_{|\alpha|\ge2}h_{j,\alpha}x^\alpha$. For each desired coordinate $j$ take all finite rooted trees whose root has type $j$. A leaf of type $k$ has weight $y_k$. An internal vertex of type $k$ with multi-index $\alpha$ has weight $h_{k,\alpha}$ and has $\alpha_l$ ordered child slots of type $l$, grouped by increasing type. The tree weight is the product of its vertex weights. Then
+\[
+                 x_j^*=\sum_{\text{trees with root type }j}\operatorname{weight}(T).
+\]
+There are finitely many trees with any given leaf count because internal valence is at least two and the set of types is finite. A tree with $s$ leaves has absolute value at most $\|y\|^s$. Grouping the sum by its root gives precisely $x=y+H(x)$, both formally by degree and on the open unit ball. The $u$ coordinates among these $x_j^*$ give \eqref{eq:answer}. The auxiliary choice of a minor changes the expansion, while Theorem~\ref{thm:inverse} identifies its result intrinsically. Finite arithmetic precision can be obtained by a leaf-count cutoff; for an infinite network the relevant forward coefficients must also be evaluated to that precision.
+
+\subsection*{Canonicity and the microlocal line}
+A change of cell bases gives equivalent presentations of \eqref{eq:hom}. Changing a basis of $H$ reexpresses the same universal character, and changing $L_0$ within its residual class translates the unit coordinates and changes the first factor of \eqref{eq:answer} inversely. Intrinsically the construction restricts the universal spectral line to the support of $C_E$. Choosing the $A$-line $C_E$ itself as the coefficient fibre of the unit twist also records the common scalar freedom in identifying the downstairs diagrams. The computations use $E$ through $P(E)$ and its residue. Independence of the aligned norm when one starts with only $[E]$ requires the independence comparison in the harmonic inverse of \cite{localfield}.
+
+On the smooth distinct-sheet locus use the resulting flat line $L_E$ as the coefficient of the open subgraph sheaf for a local primitive of $\operatorname{Re}\lambda$. Its positive conormal microstalk is $L_E$ up to the common Morse shift. In the simply ramified signed-line convention the prescribed ramification meridians are already carried by $L_0$. Separate local models are needed for the attachment maps at general singularities. In particular a character torus of ordinary lines does not parametrize all extensions at a node.
+
+\section{When individual network paths already give the answer}
+There is also a geometric readout that can use just the matrices of $E$. Suppose a finite network with the prescribed detour and branch rules admits a compatible abelianization. An elementary wall labelled $s\to t$ adds a vector in the target line to a vector in the source line. For a based loop $g$ crossing walls transversely and missing vertices, continue all the sheet labels by ordinary covering transport. If a chosen closed lift $\widetilde g$ never occupies the source of a crossed wall, its contribution follows ordinary line transport exactly. The corresponding line at the base point is invariant under $E(g)$, with eigenvalue $\operatorname{hol}_{L}(\widetilde g)$. A unique eigenvalue in its known valuation or leading-term class therefore gives the full scalar directly. A simple such eigenvalue also gives the chamber line as its eigenspace.
+
+\begin{proposition}\label{prop:triangular}
+Suppose the covering permutation of $g$ is trivial. In the continued labelling, draw a directed edge for every allowed nonzero detour from its source to its target at a crossed wall. If this directed graph is acyclic, then
+\[
+                 \det(T-E(g))=\prod_{i=1}^r
+                        \big(T-\operatorname{hol}_{L}(\widetilde g_i)\big),
+\]
+where $\widetilde g_i$ are the ordinary closed lifts. In particular the sheet holonomies whose known leading terms distinguish them from all the other roots can be read off without chamber decorations. If such detectable lifted classes generate the free parameters $H$, they determine the whole character, with its prescribed meridians and reference factors.
+\end{proposition}
+\begin{proof}
+Transport the line frames along the ordinary lifts. An ordering extending the directed graph makes all crossing factors simultaneously triangular with diagonal entries one; reversing a crossing only changes the sign of its off-diagonal coefficient. In these frames ordinary transport between crossings is the identity. Closing the frames at the base point contributes the diagonal matrix of the ordinary holonomies. The complete transport is triangular with the displayed diagonal, proving the formula. Products of the detected holonomies and their inverses then give the character on the subgroup they generate.
+\end{proof}
+
+For example, if a rank-two loop has trivial sheet permutation and crosses only walls with the same continued label $1\to2$, its two closed lifts have holonomies equal to the two roots of $T^2-\operatorname{tr}(E(g))T+\det(E(g))$. If their real periods differ, their valuations identify the two roots. Alternating labels can destroy triangularity: $(I+aE_{12})(I+bE_{21})$ contains the diagonal contribution $abE_{11}$. Thus the simple eigenvalue recipe needs an actual check on the network.
+
+To find chamber lines in favourable cases, delete the vertices and cut the ordinary spectral cover along only the \emph{source lifts} of walls. A compatible spectral line embeds as a flat subline of $\pi^*E$ on each resulting component $V$: target and spectator lines pass across each retained lift by the downstairs transport. Choose a base point of $V$. For loops $g_j$ generating $\pi_1(V)$, let $A_j=E(\pi g_j)$. The possible invariant lines with the known leading character lie in the projective spaces
+\[
+             \mathbb P\!\left(\bigcap_j\ker(A_j-a_jI)\right),
+\]
+as $a_j$ runs over the eigenvalues of $A_j$ with the required leading class on $g_j$. This follows just by restricting all generator matrices to a common invariant line. If the union is one point and an abelianization exists, it is the desired fibre. In particular, one closed path with a simple distinguished eigenvalue already forces the fibre whenever existence is known. Parallel continuation gives the lines on $V$. A cut component which is simply connected provides no such monodromy constraint. When existence is not known, the resulting lines must still pass the direct-sum, wall, joint and meridian tests.
+
+If chamber lines $D_i^\pm$ have been identified, there is a complementary geometric formula for every crossing. Identify the two downstairs fibres by $E$-transport. For a wall $s\to t$ write $q$ for quotient by the common receiving line $D_t$. The source lines have the same image in the quotient. The abelian crossing is
+\[
+                  (q|_{D_s^+})^{-1}q|_{D_s^-}.
+\]
+On other lines use the identity. Products of these projections and chamber transports give the spectral holonomy, with the branch and joint checks of \cite{localfield}. In framed examples the chamber lines can themselves be extracted as intersections of known flags; see \cite{snakes,fn}. For a general closed curve a branch meridian of $E$ is trivial and supplies no eigenflag by itself.
+
+The geometric path test does not require the finite integral family used in Theorem~\ref{thm:inverse}. Conversely that theorem does not require enough triangular loops. For arbitrary singular spectra over an algebraically closed valued field, the existence of a universal forward family with the stated residual and first-order properties, parametrizing the desired singular microlocal objects, remains a geometric question.
+
+\begin{thebibliography}{9}
+\bibitem{localfield} Project notes, \emph{Abelianization and nonabelianization over a non-archimedean local field}, \path{notes/abelianization_over_a_local_field/main.tex}, especially the integral-family criterion and the simply ramified comparison.
+\bibitem{snakes} D. Gaiotto, G. W. Moore and A. Neitzke, \emph{Spectral networks and snakes}, \href{https://arxiv.org/abs/1209.0866}{arXiv:1209.0866}.
+\bibitem{fn} L. Hollands and A. Neitzke, \emph{Spectral networks and Fenchel--Nielsen coordinates}, \href{https://arxiv.org/abs/1312.2979}{arXiv:1312.2979}.
+\end{thebibliography}
+\end{document}

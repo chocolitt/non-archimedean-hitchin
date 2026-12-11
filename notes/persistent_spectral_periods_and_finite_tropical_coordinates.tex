@@ -1,0 +1,271 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\DeclareMathOperator{\Rea}{Re}
+\title{Persistent spectral periods at a fixed prime}
+\date{}
+\begin{document}\maketitle
+
+Fix a smooth projective complex variety $X$, a rank $r$, and a
+compact detecting curve $C\to X$ as in \cite{Def}. Write $M$ for
+the characteristic-zero $\mathrm{SL}_r$ character variety and $H$
+for the Hitchin coefficient space, viewed by restriction in the
+coefficient space of $C$. Normalize $v(p)=1$ and use the convention
+that real sheet differentials give norm-height differentials.
+Use Theorem 2 of \cite{Def}, which gives finitely many character
+functions $g_i$ such that the joint valuations $w$ determine the
+building spectrum $h(w)$. Enlarge the list by affine generators
+of $\Q[M]$. Each fixed zero pattern gives a finite rational
+polyhedral support $T$ of dimension at most $\dim M$. On $T$,
+$h$ is continuous and definable. Indeed the full tropicalization
+in extended coordinates is proper, since a compact subset bounds
+the absolute values of the affine generators, and its preimage is
+closed in a compact affinoid. The continuous $h$ descends along
+this quotient, and definability is proved in \cite{Def}.
+
+\section*{Persistent periods}
+
+Fix $b\in H$, and let $Y_b$ be the disjoint union of the
+normalizations of the reduced spectral curves over $C$. On each
+component retain its generic multiplicity $m$. Choose a piecewise
+semialgebraic loop $\gamma$ on $Y_b$ above the complement of the
+exceptional points where distinct generic roots meet or ramify.
+Near its projection the chosen sheet is separated from the other
+distinct sheets. During any sufficiently small deformation $b'$ of
+all the coefficients, continue the cluster of $m$ roots near this
+sheet along the loop. The sum of the resulting sheet forms is
+holomorphic on a chain of disks along the projected path, even
+when roots of the cluster collide. For example, in a trivialization
+of $K_C$ the root sum is a contour integral of $yP_y/P$ about the
+cluster. The sums on successive disks agree near the marked path
+overlap, including at the final join. Denote the integral by
+$J_\gamma(b')$. This is a single-valued holomorphic function on
+a neighborhood of $b$, and
+\[
+    J_\gamma(b)=m\int_\gamma\lambda_b.
+\]
+It is definable after restricting to a small relatively compact
+parameter ball, since it is holomorphic on a larger ball. At fixed
+$b'$ the projected path can be perturbed in its tube to avoid the
+exceptional points of $b'$: closedness of the holomorphic cluster
+trace gives the same integral. Decompose the permutation of the
+nearby distinct sheets after one traversal into cycles. Concatenating
+the lifted paths for each cycle exhibits $J_\gamma(b')$ as a sum
+of absolute periods on $Y_{b'}$, with their generic multiplicities.
+
+\begin{theorem}\label{pl}
+For any finite set of these loops, each component of
+$F(w)=(\Rea J_\gamma(h(w)))_\gamma$ is locally rational piecewise
+affine on the open inverse image of its domain in $T$. More precisely,
+over a sufficiently small coefficient ball, the vector $F$ takes
+its values in the graphs of finitely many rational affine maps on
+each fixed tropical zero stratum. At a point of this open inverse
+image they give an ordinary finite rational polyhedral subdivision,
+restricted to a neighborhood of the point.
+\end{theorem}
+
+\begin{lemma}\label{degree}
+For each fixed prime there is an integer $D$ such that if
+$w\in T\cap e^{-1}\Z^n$, some semisimple representation of
+character valuations $w$ is defined over a finite extension of
+$\Q_p$ of absolute ramification index $e f$, with $f\le D$.
+\end{lemma}
+\begin{proof}
+Take $L=\Q_p(p^{1/e})$ and choose $u_i\in L$ of the indicated
+valuations. There is a fixed existential valued-field formula asking
+for a representation with these absolute values of its $g_i$ and
+the prescribed zeros. We can include a semisimple block form:
+enumerate partitions of $r$ and require each block to span its full
+matrix algebra by words of length at most $r^2$. Burnside's theorem
+and stabilization of the word spans give this test for absolute
+irreducibility. The formula is true over $L^{\rm alg}$ by tropical
+lifting, equivalently by algebraically closed valued-field elimination
+from a valued extension realizing $w$.
+
+The degrees needed for this fixed formula over henselian $L$ as above
+are bounded. Otherwise take an ultraproduct over a sequence of
+counterexamples with the least possible degrees tending to infinity.
+Algebraically closed valued-field elimination expresses existence in
+the algebraic closure by a quantifier-free formula in the $u_i$, so
+existence holds in the algebraic closure of the ultraproduct. The
+witness belongs to a finite extension of some degree $d$. Existence
+of a witness in a degree-$d$ extension is first-order over the
+henselian base. Indeed encode the extension by a monic irreducible
+polynomial of that degree and encode its elements by the power basis.
+In characteristic zero the extension is simple, and its unique
+valuation satisfies $d\,v(x)=v(N(x))$. Norms are determinants of
+multiplication matrices, so the comparisons are first-order as well.
+Transfer contradicts the degree lower bounds. Apply this argument
+to the finitely many zero patterns. The relative ramification index
+of a finite extension is bounded by its degree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pl}]
+For a classical representation of absolute ramification index $ef$,
+the periods of the real sheet differential multiplied by its generic
+multiplicity belong to $(ref)^{-1}\Z$, with the factor $r$ allowing
+volume normalization. This is the intrinsic norm-phase calculation
+in \cite[Corollary 1]{Ram}. Apply the cluster-cycle description and
+Lemma~\ref{degree}. There is one integer $A$ such that
+$F(w)\in(Ae)^{-1}\Z^k$ for every input on the $1/e$ grid in the
+domain. Only classical spectra have been used to obtain this grid test.
+
+On a relatively open rational polyhedral cell use rational affine
+coordinates $w=w_0+Bz$ with $B$ integral, taking $e$ in the
+multiples of a denominator of $w_0$. On each connected definable
+open piece where $F$ is $C^1$, approximate $z$ by grid points $z_e$.
+For an integral coordinate vector $v$ the differences
+$e(F(z_e+v/e)-F(z_e))$ lie in $A^{-1}\Z^k$ and tend to $dF_z(v)$
+by continuity of the derivative. Thus the derivative is locally
+constant, with rational entries. The affine intercept is rational
+by evaluating at a rational point of the piece. O-minimal $C^1$
+decomposition supplies finitely many such pieces dense in the
+relatively open domain on this cell; continuity gives the finite
+graph cover on the rest. Do the same on all cells. Subdivide by
+the rational hyperplanes comparing the finitely many affine
+coordinate formulas. Locally on the open domain the continuous
+selection has one affine formula on each connected open cell.
+\end{proof}
+
+\begin{corollary}\label{rank}
+For $b$ realized on the character tropicalization of a fixed algebraic
+subvariety defined over a number field, of dimension at most $d$,
+let $P_b$ denote the set of absolute real periods on $Y_b$.
+At the fixed prime $\dim_\Q\operatorname{span}_\Q(1,P_b)\le d+1$.
+Over trivially valued characteristic-zero constants, the sharper
+$\dim_\Q\operatorname{span}_\Q(P_b)\le d$ holds. Taking $d=\dim M$
+in the second inequality applies to every complex Hitchin spectrum.
+\end{corollary}
+\begin{proof}
+Choose loops of the indicated kind generating the homology of
+the normalizations. Their periods differ from the central cluster
+periods by positive integer factors. The fixed-prime assertion now
+follows from Theorem~\ref{pl}, since $w$ lies in a rational affine
+plane of dimension at most $d$. For trivial coefficients choose a
+prime at which the finitely many torus graphs of character functions
+have the same tropicalizations as with trivial constants
+\cite{Unif}. The pointwise finite-character comparison of \cite{Def}
+identifies their spectrum maps. On the trivial tropical cone the map
+is homogeneous under $w\mapsto sw$. For $s$ close to $1$ the fixed
+cluster neighborhoods give $J_\gamma(h(sw))=sJ_\gamma(h(w))$:
+all sheet forms simply scale. Infinitely many such $s$ use one
+of the finite affine formulas $A sw+c$. Comparing coefficients in
+$s$ gives $F(w)=Aw$. The cone containing $w$ spans a rational
+linear subspace of dimension at most $d$. The equicharacteristic-zero
+identification with the complex image is \cite{Zoom}.
+\end{proof}
+
+In particular, a fixed-prime cell of period vectors of dimension
+$d=\dim M$, open in a rational affine $d$-plane missing the origin,
+would give spectra outside the complex image: a generic point of
+that plane has absolute real period span of dimension $d+1$. For
+this assertion use actual absolute periods, or cluster traces, which
+are sums of them. The criterion does not assert such a cell occurs.
+
+\section*{A reduced nodal spectrum}
+
+Suppose the central curve $Z$ over $C$ is reduced and nodal, and
+write $G$ for its dual graph. Take enough persistent loops to
+generate the homology of the normalization with the inverse images
+of the exceptional points removed. Set $\Phi=(\Rea J_\gamma)_\gamma$.
+In cotangent coordinates with $\lambda=y\,dx$, let $P(x,y)$ be
+the spectral polynomial. The derivative in the direction $\dot P$
+is given by periods of the differential
+\[
+                \omega_{\dot P}=-\frac{\dot P}{P_y}\,dx.
+\]
+This formula on ordinary sheets is intrinsic by adjunction. The
+form is a dualizing differential on $Z$, so on the normalization
+it has at most simple poles at the two branches of each node, with
+opposite residues. Ramification points that are smooth on $Z$
+introduce no poles. Choose one branch for each node and denote
+the corresponding complex residue vector by $R(\dot P)$.
+
+\begin{theorem}\label{nodes}
+On the full trace-free Hitchin base of $C$, the real kernel of
+$d\Phi_b$ is identified by residues with $H_1(G,\R)$.
+On a smooth local admissible spectral family $S$ through $b$,
+$\Phi|_S$ is an immersion exactly when its tangent meets this
+kernel trivially. A sufficient condition is
+$R(T_b S)\cap\R^{\#\mathrm{nodes}}=0$. In particular a dual tree
+gives an immersion already on the full trace-free base.
+\end{theorem}
+\begin{proof}
+By the adjunction formula $\omega_Z\simeq\pi^* K_C^r$. The
+monic equation gives $\pi_*\mathcal O_Z=\bigoplus_{j=0}^{r-1}K_C^{-j}$.
+Consequently the full coefficient tangent (allowing the first
+coefficient) maps isomorphically to $H^0(Z,\omega_Z)$ by the above
+formula. The trace is minus the variation of the first coefficient
+by the sum-of-roots identity. Trace therefore identifies the
+trace-free tangent with the trace-zero dualizing differentials.
+
+If $d\Phi_b(\dot P)=0$, the small loops about the node branches
+show that all residues are real. They form a flow on $G$ by the
+residue theorem on each normalization component. A differential
+with zero residues and zero real periods is holomorphic and
+vanishes by Hodge theory. Conversely each real residue flow
+is the residue list of a third-kind differential on each smooth
+normalization component, by the residue exact sequence. Adding a
+unique holomorphic differential kills the real periods on a basis
+of compact homology by the real-part Hodge isomorphism. Small
+circles already have zero real periods because the residues are
+real. The forms assemble into a dualizing differential. Its trace
+is holomorphic on the smooth curve $C$, and has zero real periods:
+a loop avoiding the exceptional values lifts, with all sheets counted,
+to a cycle on the punctured normalizations. Hence its trace vanishes.
+This proves the kernel statement and its restrictions.
+\end{proof}
+
+For instance, two nodes tied to one infinitesimal smoothing parameter
+can supply two independent real constraints if their nonzero residues
+have nonreal ratio. A single free hyperelliptic node has only one
+local constraint. In the model $y^2=x^2-t$, expansion of the root
+near $x$ on a fixed outer circle gives $\oint y\,dx=-\pi i t$,
+whose real part vanishes for every real $t$, including smooth fibres.
+For the special smoothing $y^2=x^k-t$ with $k\ge3$, adjacent
+vanishing cycles have periods $A$ and $e^{2\pi i/k}A$, where on
+a sector $A=c\,t^{1/2+1/k}$ and $c\ne0$. Integrate along paths
+joining consecutive roots through zero and return on the opposite
+sheet to see the formula and nonvanishing. Simultaneous vanishing
+of the two real parts forces $t=0$. These vanishing loops do not
+give persistent cluster periods at the central singularity.
+
+\begin{corollary}
+Suppose every nearby spectrum under consideration lies in a closed
+local set $S$, and $b$ is isolated in
+$S\cap\Phi^{-1}(\Phi(b))$. For example the immersion criterion
+of Theorem~\ref{nodes} suffices when $S$ is smooth. The germ at
+$\Phi(b)$ of the image of the nearby fixed-prime spectra in these
+period coordinates is a finite union of rational polyhedral germs.
+\end{corollary}
+\begin{proof}
+Take a small closed ball $W$ around $b$ on whose boundary the
+image of $S$ stays a positive distance $\delta$ from $\Phi(b)$.
+On each tropical zero stratum use Theorem~\ref{pl} on the open
+preimage of the ball's interior. Subdivide its ambient tropical
+polyhedra by all the affine functions' comparison hyperplanes.
+Inside any resulting relatively open cell $Q$, for a candidate
+formula $L$, consider the convex set
+$D=Q\cap\{|L-\Phi(b)|<\delta\}$. The points of $D$ with
+$h(w)\in\mathrm{int}(W)$ and $\Phi(h(w))=L(w)$ form an open
+and closed subset of $D$. Openness uses continuity and the fixed
+equality pattern on $Q$; closedness uses the separation from
+$\Phi(S\cap\partial W)$. Hence each nonempty contribution is all
+of $D$, with germ given by $L(Q)$. There are finitely many cells.
+The image is closed near $\Phi(b)$ by compactness of the intersection
+of the closed fixed-prime image with $W$, so one may take closures
+of the contributing rational polyhedra when describing the germ.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Def}\emph{Definability of a fixed-prime Hitchin image}, companion note.
+\bibitem{Ram}\emph{Bounded ramification and discrete absolute spectral periods}, companion note.
+\bibitem{Unif}\emph{Uniform apartment covers and the Hitchin images at large residue primes}, companion note.
+\bibitem{Zoom}\emph{Limits of the complex and building Hitchin images}, companion note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,99 @@
+Higher Rank Building Boundary
+=============================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-11-27 14:53 EST ──
+
+Let K be a non-archimedean field. IIRC the "boundary" of the affine building for SL_2(K) is P^1(K). Is there an analogous statement in higher rank?
+
+
+── ASSISTANT ──
+
+Yes. **The higher-rank analogue is the spherical Tits building, whose simplices are flags of subspaces.** Complete flags parametrize its chambers; an individual boundary point also records a position within a chamber.
+
+Let me assume \(K\) is complete, with a nontrivial non-archimedean absolute value, and write \(X=\mathcal B(\mathrm{SL}_n,K)\). Its visual boundary—the set of geodesic rays modulo bounded distance—has a natural spherical building structure of type \(A_{n-1}\). :chatgpt-content-reference{index="0"}
+
+## 1. The description by flags
+
+The building at infinity is described as follows:
+
+| Object at infinity | Linear algebra description |
+|---|---|
+| A vertex of type \(d\) | A \(d\)-dimensional subspace \(V\subset K^n\), for \(1\leq d\leq n-1\) |
+| A \(k\)-simplex | A flag \(0\subsetneq V_0\subsetneq \cdots\subsetneq V_k\subsetneq K^n\) |
+| A chamber, of dimension \(n-2\) | A complete flag \(V_1\subset\cdots\subset V_{n-1}\), with \(\dim V_i=i\) |
+
+Thus the set of vertices is
+\[
+\bigsqcup_{d=1}^{n-1}\operatorname{Gr}_d(K^n),
+\]
+and the set of chambers is
+\[
+\operatorname{Flag}(K^n)
+\simeq \mathrm{SL}_n(K)/B(K),
+\]
+where \(B\) is the upper triangular Borel. The full boundary is the spherical geometric realization of this flag complex. :chatgpt-content-reference{index="1"}
+
+For **\(n=2\)**, the only proper nonzero subspaces are lines, and every chamber is a single vertex. This gives exactly
+\[
+\partial_\infty\mathcal B(\mathrm{SL}_2,K)=\mathbf P^1(K).
+\]
+
+For **\(n=3\)**, the boundary is the geometric realization of the incidence graph of the projective plane:
+
+- One class of vertices is \(\mathbf P^2(K)\), parametrizing lines \(\ell\subset K^3\).
+- The other class is \((\mathbf P^2)^\vee(K)\), parametrizing planes \(H\subset K^3\).
+- An edge joins \(\ell\) to \(H\) precisely when \(\ell\subset H\).
+
+Each such edge is a chamber, and its interior consists of additional boundary points.
+
+## 2. A boundary point is a weighted flag
+
+The distinction between a **chamber** and a **point** matters in higher rank. A point of the boundary is equivalently a partial flag equipped with real weights, up to translation and positive rescaling of all weights. This is the filtration description of the spherical building. :chatgpt-content-reference{index="2"}
+
+Here is a concrete way to see the weights. Choose a basis \(e_1,\ldots,e_n\) and real numbers
+\[
+a_1\geq a_2\geq\cdots\geq a_n,
+\qquad
+\sum_i a_i=0,\qquad
+\sum_i a_i^2=1.
+\]
+In the norm model of the affine building, consider the ray
+\[
+\left\|\sum_i x_i e_i\right\|_t
+=
+\max_i\bigl\{|x_i|e^{-t a_i}\bigr\},
+\qquad t\geq0.
+\]
+
+Its endpoint remembers the subspaces
+\[
+\langle e_1,\ldots,e_j\rangle
+\quad\text{at exactly those indices }j\text{ for which }a_j>a_{j+1},
+\]
+together with the weights. Changing the basis compatibly with this weighted flag gives an asymptotic ray.
+
+Consequently:
+
+- If all \(a_i\) are distinct, the endpoint lies in a chamber’s interior and determines a complete flag.
+- If some weights coincide, it lies on a face and determines a partial flag.
+- If there are exactly two distinct weights, it is a vertex and determines a single proper subspace.
+
+In particular, if \(\Delta^\circ\) is the interior of a model spherical Weyl chamber, then the regular part of the boundary is
+\[
+\partial_\infty^{\mathrm{reg}}X
+\simeq
+\operatorname{Flag}(K^n)\times\Delta^\circ.
+\]
+Here \(\dim\Delta^\circ=n-2\). For \(n=2\), this extra factor is a point.
+
+## 3. General groups and the topology
+
+For a semisimple \(K\)-group \(G\), the corresponding statement uses **proper \(K\)-parabolic subgroups**: they parametrize simplices, with the face relation given by reverse inclusion. Maximal proper parabolics correspond to vertices, and minimal \(K\)-parabolics correspond to chambers. Thus the chamber space is
+\[
+G(K)/P_{\min}(K);
+\]
+for split \(G\), one may take \(P_{\min}=B\), a Borel subgroup. :chatgpt-content-reference{index="3"}
+
+Finally, there are two topologies to distinguish. The **visual topology** and the **Tits metric topology** are on the same underlying boundary, but differ. For a non-archimedean local field, the visual topology induces the usual \(K\)-adic topology on each Grassmannian of vertices. In rank one this makes the identification with \(\mathbf P^1(K)\) a homeomorphism for its usual topology; the Tits topology on that same set is discrete. :chatgpt-content-reference{index="4"}

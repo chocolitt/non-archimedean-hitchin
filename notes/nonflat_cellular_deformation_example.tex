@@ -1,0 +1,183 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{An actual nonflat cellular deformation ring}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope and essential failure of the spectral hypothesis.}
+An ordinary free-stalk harmonic lattice sheaf can have scalar
+endomorphisms, an actual integral lift, and a smooth full
+characteristic-zero deformation germ, while its residual
+integral deformation ring is not flat over $\Z_2$.
+The example below has smooth spectral \emph{support}, but its
+full spectral cycle is \textbf{twice the zero section} and
+its microlocal rank is two.
+It is not a counterexample to flatness under the full smooth
+reduced spectral hypothesis, nor to the desired Hitchin-image
+statement.  It rules out deducing flatness from the other
+listed cellular and deformation-theoretic properties alone.
+
+\section{A lifted Schur representation with a nonflat deformation ring}
+
+Put $A=\Z_2$ and $k=\F_2$.
+Let $V$ be the two-dimensional absolutely irreducible
+$kS_4$-module inflated from
+$S_4\to S_3=\mathrm{GL}_2(k)$.
+It has an explicit $A$-free lift $V_A$:
+the Klein four kernel acts trivially, and generators of
+the quotient $S_3$ act by
+\[
+ r=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},
+ \qquad
+ s=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+They satisfy $r^3=s^2=1$ and $srs=r^{-1}$.
+The residual representation has $\End_{kS_4}(V)=k$.
+
+Bleher--Chinburg compute the unrestricted unframed
+deformation ring over the Witt vectors of any perfect
+field of characteristic two; their Theorem 2.3 gives here
+\begin{equation}\label{eq:group-ring}
+ R_V=A[[x]]/(x^2,2x).
+\end{equation}
+The same proof displays the universal matrices and
+identifies $x=0$ with the integral lift above
+\cite[Theorem 2.3, equation (2.1)]{BC}.
+In particular $x$ is nonzero and killed by two.
+The characteristic-zero deformation ring of $V_A$
+is the field $\Q_2$; no discarded nilpotents or
+reduced-germ replacement enters this assertion.
+
+\section{Realization by an actual projective harmonic lattice sheaf}
+
+Choose a smooth projective complete-intersection surface
+$Y$ with a free $S_4$-action, using the Godeaux--Serre
+construction \cite[Proposition 2.1]{GS}.
+Topological Lefschetz gives $\pi_1(Y)=1$.
+Thus $X=Y/S_4$ is a smooth projective complex surface
+with $\pi_1(X)=S_4$.
+The representation
+\[
+ \rho:\pi_1(X)\longrightarrow\mathrm{GL}(V_A)
+                    \subset\mathrm{GL}_2(\Q_2)
+\]
+has finite image.  Its harmonic building map can be
+chosen constant at the vertex defined by $V_A$.
+
+Let $L_A$ be the rank-one strict circle lattice sheaf:
+it has a free $A$-stalk everywhere, with the two
+generization maps at its single front equal to $1$
+and $2$.  Its positive full-period continuation is two.
+The actual harmonic lattice sheaf on
+$N=X_{\mathbb R}\times S^1$ is
+\[
+ P_0=V_A\boxtimes L_A.
+\]
+Write $L_k=L_A/2$ and $Q=P_0/2=V\boxtimes L_k$.
+The circle front maps of $L_k$ are $1$ and $0$.
+The sheaves $P_0$ and $Q$ are ordinary and constructible
+for a finite compatible triangulation, with free stalks.
+Moreover $\End_A(P_0)=A$ and $\End_k(Q)=k$.
+
+\begin{proposition}\label{prop:sheaf-ring}
+The unrestricted unframed ordinary free-stalk
+deformation functor of $Q$ over local Artin $A$-algebras
+with residue field $k$ has ring
+\begin{equation}\label{eq:sheaf-ring}
+ R_Q=R_V[[t]]=A[[x,t]]/(x^2,2x).
+\end{equation}
+The parameter $t$ is the scalar full-period continuation.
+\end{proposition}
+\begin{proof}
+Let $B$ be such a coefficient ring and let $F$ deform $Q$
+with free $B$-stalks.
+On the front $X$ and the open time arc $X\times(0,1)$,
+$F$ is a local system: its maximal-ideal filtration has
+successive quotients which are sums of the corresponding
+residual local systems.
+Thus the front and the arc give two lifts of $V$ as
+spatial local systems.
+The generization reducing to the identity is an isomorphism
+at every stalk, hence globally, and identifies the two lifts.
+The remaining arrow is an endomorphism of this one lift,
+reducing to zero.
+
+For every lift $V_B$, residual Schur implies
+$\End_B(V_B)=B$: induct over small ideals, using
+$\End_k(V)=k$ and free stalks.
+Consequently the remaining arrow is a unique scalar
+$t_B\in\mathfrak m_B$.
+Conversely a lift $V_B$ and any such scalar give the
+ordinary free-stalk sheaf with arrows $1,t_B$.
+Isomorphisms preserve $t_B$, so this gives a natural
+product of deformation functors
+\[
+ \Def_Q(B)=\Def_V(B)\times\mathfrak m_B,
+\]
+proving \eqref{eq:sheaf-ring}.
+This accounts for all ordinary cellular deformations,
+not just a selected external-product subfamily.
+\end{proof}
+
+\section{What the example excludes, and what it leaves open}
+
+The actual integral sheaf $P_0$ is the $A$-valued point
+$x=0,t=2$ of \eqref{eq:sheaf-ring}.
+Nevertheless $2x=0$ with $x\ne0$, so $R_Q$ is not
+$A$-flat.
+After passing to characteristic zero, $x=0$ and only
+the scalar time parameter remains; the full formal germ
+at this point is smooth.
+Adding cellular framings does not remove the exhibited
+obstruction to an unframed flatness argument.
+
+The nonzero microsupport is a smooth connected positive
+Legendrian supported over the zero section $S=X$.
+However the normalized $A$-microstalk is the rank-two
+residual local system $V$, not a line.
+Correspondingly the harmonic spectral cycle is
+$2[S]$, not a reduced degree-two embedded spectral surface.
+Also $H_1(X,\Z)=\Z/2$ in this example.
+Thus neither the microlocal rank-one hypothesis nor a
+torsion-free first-homology hypothesis has been tested.
+
+Any proof of flatness in the intended setting must
+therefore use additional structure of the full smooth
+reduced spectrum, or another genuinely restrictive
+input.  Ordinary cellular presentation, free stalks,
+Schur endomorphisms, an actual $\Z_2$ lift, projectivity,
+and characteristic-zero formal smoothness do not
+establish flatness by themselves.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BC}
+F.~M. Bleher and T.~Chinburg,
+\emph{Universal deformation rings need not be complete
+intersections}, Math. Ann. \textbf{337} (2007), 739--767.
+\href{https://www2.math.upenn.edu/~ted/manuscripts/lci60809.pdf}
+{Author manuscript}, Theorem 2.3.
+\bibitem{GS}
+N.~Rungtanapirom,
+\emph{Godeaux--Serre varieties with prescribed arithmetic
+fundamental group}, J. Pure Appl. Algebra \textbf{222}
+(2018), 3337--3344.
+\href{https://arxiv.org/pdf/1709.01835}{arXiv:1709.01835},
+Proposition 2.1, specialized to $\C$ and dimension two.
+\end{thebibliography}
+\end{document}

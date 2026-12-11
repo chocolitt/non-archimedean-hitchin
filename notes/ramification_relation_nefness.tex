@@ -1,0 +1,512 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\mathcal Hom}
+
+\title{Ramified-point relations and nefness for spectral tensor factors}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We remove the one-generic-fold hypothesis from the reduced-ramification
+tensor exclusion in \cite{Exclusion}.  The new ingredient is a nefness
+statement for the entire nilradical on the normalization of a
+ramification component.  Its rank can exceed one.  Finite duality
+identifies it with a line bundle on a possibly singular ramified-point
+relation, and a trace--Jacobian comparison controls the degree of that
+line on every normalized relation component.
+The hypotheses remain that the ramification divisor is reduced and
+the differential has corank one everywhere on it.
+No assertion about arbitrary nonreduced ramification or corank-two
+points is made here.  In particular, this note does not settle the
+general spectral-parity problem.
+
+\section{Statement and the intrinsic second derivative}
+
+Let $X$ be a connected smooth projective complex surface and let
+\[
+ p:T\longrightarrow X,\qquad T\hookrightarrow T^*X
+\]
+be a connected smooth finite embedded spectral surface of degree
+$a>1$.  Such a surface is Lagrangian: the pullback of the Liouville
+form is a holomorphic one-form on a smooth projective surface and is
+therefore closed.  Write
+\[
+ R=\operatorname{Ram}(p)=\sum_jR_j.
+\]
+Throughout the note, $R$ is reduced and $dp$ has rank one at every
+point of $R$.  Empty ramification is permitted, with the evident
+vacuous conclusions.
+
+\begin{theorem}\label{thm:reduced-corank-one}
+Suppose $T$ is a factor of a full smooth tensor-sum spectrum with
+another finite spectral factor of degree $b>1$.
+Then the curves $R_j$ are disjoint and smooth, each has square zero,
+and each restriction $p|_{R_j}$ is an immersion.
+There is no restriction on the number of folds above a general
+point of a branch component.
+\end{theorem}
+
+Here \emph{full} means that all $ab$ generic covector sums are
+distinct and the reduced image has degree $ab$.  The factor-algebra
+theorem of \cite[Theorem 1]{Tensor} identifies a smooth such image
+with the original fiber product and makes the other factor smooth
+and finite flat.  The theorem concerns the ramification divisor on
+$T$.  It does not say that the immersed branch images in $X$ have
+only transverse intersections, or that their union is simple normal
+crossing.
+
+On the reduced curve $R$, the kernel and image of $dp$ are line
+bundles
+\[
+ K_R=\ker(dp|_R),\qquad I_R=\operatorname{im}(dp|_R).
+\]
+This follows locally from an invertible rank-one minor.  The vertical
+derivative of the spectral embedding identifies $K_R$ with
+$\Ann(I_R)\subset p^*\Omega_X^1|_R$.  Consequently
+\[
+ K_R\simeq p^*\omega_X|_R\otimes I_R.
+\]
+Taking determinants of the tangent sequence gives
+\begin{equation}\label{eq:K-square}
+ K_R^{\otimes2}\simeq\OO_T(-R)|_R.
+\end{equation}
+
+The determinant of $dp$ is the canonical section
+$s_R$ of $\omega_{T/X}=\OO_T(R)$.  Because it vanishes on $R$,
+its derivative along $K_R$ is intrinsically defined there:
+\begin{equation}\label{eq:sigma}
+ \sigma=d_{K_R}s_R
+ \in H^0\bigl(R,K_R^\vee\otimes\OO_T(R)|_R\bigr)
+ =H^0(R,K_R^{-3}).
+\end{equation}
+For instance, in corank-one coordinates
+\begin{equation}\label{eq:coordinates}
+ p(z,u)=(u,F(z,u)),\qquad R=\{F_z=0\},
+\end{equation}
+the section has coefficient $F_{zz}$, up to a nowhere-zero factor.
+Reduced ramification in characteristic zero has generic index two,
+so $\sigma$ is nonzero on every irreducible component.
+
+Let $\nu_j:C_j\to R_j$ be the normalization, set $f_j=p\nu_j$,
+and put
+\[
+ K_j=\nu_j^*K_R,\quad I_j=\nu_j^*I_R,
+ \quad t_j=R\cdot R_j.
+\]
+
+\begin{lemma}\label{lem:intersection}
+Every $t_j$ is nonnegative.  If $t_j=0$, then $R_j$ is smooth,
+disjoint from every other ramification component, and has square
+zero; moreover $p|_{R_j}$ is an immersion.
+\end{lemma}
+
+\begin{proof}
+Equations \eqref{eq:K-square}--\eqref{eq:sigma} give
+\[
+ \deg K_j=-\frac{t_j}{2},\qquad
+ \deg\operatorname{div}(\nu_j^*\sigma)=\frac32t_j.
+\]
+The second divisor is effective, hence $t_j\ge0$.
+If $t_j=0$, its section is nowhere zero.  Thus, at every point of
+$R_j$, the derivative of a local reduced equation of the \emph{whole}
+divisor $R$ is nonzero on the kernel line.  The divisor is smooth
+there and the kernel is transverse to it.  This excludes both a
+singularity of $R_j$ and an intersection with another component,
+and makes $dp|_{T_{R_j}}$ injective.  Finally $R_j^2=t_j=0$.
+\end{proof}
+
+\section{A criterion for nef duals of finite pushforwards}
+
+\begin{lemma}\label{lem:finite-nef}
+Let $q:D\to C$ be a finite flat morphism from a reduced projective
+curve to a smooth projective complex curve, with every component
+dominating $C$.  Let $\mathcal F$ be a line bundle on $D$.
+If its pullback to every component of the normalization of $D$ has
+nonpositive degree, then $(q_*\mathcal F)^\vee$ is nef.
+\end{lemma}
+
+\begin{proof}
+It suffices to exclude a positive-degree line subbundle of
+$g^*q_*\mathcal F$ after every finite map $g:C'\to C$ from a
+smooth projective curve.  The base change $D'=D\times_CC'$ is
+finite flat and generically etale, hence reduced: a nilpotent would
+be torsion over the integral base curve.  Every component of its
+normalization maps finitely to a component of the normalization of
+$D$.  The pulled-back line bundle therefore still has nonpositive
+degree on all these components.
+
+The line bundle on $D'$ injects into its normalization pushforward.
+A positive-degree line subbundle on $C'$ would, by finite adjunction,
+give a nonzero map from its pullback to that line bundle on at least
+one normalized component.  The source has positive degree and the
+target nonpositive degree, which is impossible.  This proves the
+required nefness criterion.  Constant maps to $C$ cause no issue,
+since the pulled-back vector bundle is trivial.
+\end{proof}
+
+In particular, the dual of a finite locally free reduced curve
+algebra is nef, by taking $\mathcal F=\OO_D$.
+
+\section{Finite duality on the ramified-point relation}
+
+Fix a component $C=C_j$ and abbreviate $f=f_j$.  Let
+\[
+ A=f^*(p_*\OO_T),\qquad J=\sqrt{0}\subset A,
+ \qquad I=\Ann_A(J),\qquad B=A/I.
+\]
+Thus $A$ is the finite flat algebra of $C\times_XT$.
+Generically, it is a product of double-sheet algebras at the
+ramified points and separable field algebras at the other points.
+Several double-sheet factors are allowed.
+
+\begin{lemma}\label{lem:duality}
+The algebras $A/J$ and $B$ are finite locally free and reduced.
+The algebra $B$ is Gorenstein.  Put $D=\Spec_C B$, let
+$q:D\to C$ be its structure map, and let $v:D\to T$ be its second
+projection.  The ideal $J$ is a line bundle $\mathcal J$ on $D$,
+viewed as a vector bundle on $C$ by finite pushforward, and
+\begin{equation}\label{eq:duality}
+ \mathcal J\simeq\omega_{D/C}\otimes v^*\OO_T(-R).
+\end{equation}
+The map $v$ factors through $R$.
+\end{lemma}
+
+\begin{proof}
+Both the nilradical and an annihilator are saturated submodules of
+the finite locally free $\OO_C$-module $A$.  For the nilradical,
+if $ta$ is nilpotent for a nonzero base parameter $t$, then
+$t^na^n=0$ implies $a^n=0$ by torsion-freeness.  The annihilator
+case is immediate in the same way.  Thus $A/J$ and $B$ are locally
+free.  The first is reduced by definition, and $B$ is generically
+reduced, hence reduced by flatness.  Generically $J^2=0$, so the
+same equality holds everywhere by torsion-freeness.  The saturated
+submodules $\Ann_A(I)$ and $J$ agree generically, hence agree:
+\[
+ J=\Hom_A(B,A).
+\]
+
+The algebra $A$ is finite Gorenstein, with invertible dualizing
+module
+\[
+ \mathcal L=\Hom_{\OO_C}(A,\OO_C).
+\]
+It is the pullback of $\omega_{T/X}=\OO_T(R)$ to $C\times_XT$.
+Finite adjunction gives
+\[
+ \Hom_A(B,\mathcal L)=\Hom_{\OO_C}(B,\OO_C).
+\]
+Tensoring out $\mathcal L$ consequently identifies
+\begin{equation}\label{eq:module-duality}
+ J=B^\vee\otimes_B\mathcal L^{-1}|_D.
+\end{equation}
+
+To identify the local geometry of $D$, use
+\eqref{eq:coordinates} at a point of the second factor and a
+parameter $\tau$ on $C$.  Its local algebra is given by a
+Weierstrass polynomial associated to
+$F(z,u(\tau))-v(\tau)$.  It factors as
+\begin{equation}\label{eq:QH}
+ P(z,\tau)=Q(z,\tau)^2H(z,\tau),
+\end{equation}
+where $Q$ collects exactly the generic doubled roots, and $QH$ is
+generically square-free.  These monic factors have regular
+coefficients: their roots are integral over the normal local base
+curve.  The quotient by $QH$ is flat and generically reduced, so
+is reduced.  Direct cancellation in the polynomial ring now gives
+\[
+ J=(QH)/(Q^2H),\qquad I=(Q)/(Q^2H),\qquad
+ B=\OO_C[z]/Q.
+\]
+Blocks with no generic doubled root contribute nothing to $B$.
+Thus $B$ is locally a monic hypersurface algebra and is Gorenstein.
+Equation \eqref{eq:module-duality} becomes
+\eqref{eq:duality}, proving that $J$ is a line on $D$.
+Finally $P_z$ vanishes modulo $Q$.  The original $F_z$ does too,
+since replacing $P$ by its Weierstrass unit does not change this
+fact.  Hence $D\to T$ factors through $R$.
+\end{proof}
+
+The reduced curve $D$ is the schematic closure of the generic
+ramified-point relation.  It need not be normal, and $q$ need not
+be etale.  Replacing it by a disjoint collection of generic
+ramification sections would discard precisely the corrections
+controlled next.
+
+\section{The trace--Jacobian inequality}
+
+\begin{proposition}\label{prop:nilradical-nef}
+For every ramification-component normalization $f_j:C_j\to X$,
+the dual of the nilradical of $f_j^*(p_*\OO_T)$ is nef.
+The dual of the whole algebra, and its trace-free dual summand,
+are nef as well.
+\end{proposition}
+
+\begin{proof}
+Use the notation of Lemma~\ref{lem:duality}, and let
+$n:\widetilde D\to D$ be the normalization.  The trace functional
+is a canonical section
+\[
+ \Tr_{D/C}\in H^0(D,\omega_{D/C}),
+\]
+nonzero on every component.  In a monic chart $B=\OO_C[z]/Q$,
+the coefficient-of-$z^{\deg Q-1}$ functional is a generator of
+$B^\vee$ as a $B$-module.  The trace functional is $Q_z$ times
+this generator, by the polynomial trace identity.  Equivalently,
+over a splitting field this identity follows by summing
+$g(\alpha)/Q_z(\alpha)$ over the roots of $Q$.
+Let $Z_{\rm tr}$ denote the effective divisor of the pulled-back
+trace section on $\widetilde D$.
+
+Restrict the second derivative of \eqref{eq:QH} to $D$:
+\begin{equation}\label{eq:derivative}
+ P_{zz}|_D=2Q_z^2H|_D.
+\end{equation}
+If the original defining function is a unit times $P$, its second
+$z$-derivative restricts to that same unit times $P_{zz}$, since
+$P$ and $P_z$ vanish on $D$.  Thus \eqref{eq:derivative} compares
+the trace section with the intrinsic section $v^*\sigma$ of
+\eqref{eq:sigma}, not merely with a coordinate-dependent derivative.
+On every normalized relation component it gives
+\begin{equation}\label{eq:divisor-bound}
+ 2Z_{\rm tr}\le
+ \operatorname{div}\bigl(n^*v^*\sigma\bigr).
+\end{equation}
+The other factor $H$ is holomorphic and is generically nonzero
+on $D$, so its zeros only strengthen this inequality.
+
+Fix a connected component $D_0$ of $\widetilde D$ and put
+$L_0=(vn)^*\OO_T(R)|_{D_0}$.  Its second projection factors
+finitely through some $C_k$, so
+\[
+ \deg L_0=\deg(D_0\to C_k)\,t_k\ge0
+\]
+by Lemma~\ref{lem:intersection}.
+The square identity \eqref{eq:K-square} and the divisor bound give
+\[
+ 2\deg(n^*\omega_{D/C}|_{D_0})
+ \le\frac32\deg L_0.
+\]
+Using \eqref{eq:duality}, we obtain the decisive estimate
+\begin{equation}\label{eq:negative-line}
+ \deg(n^*\mathcal J|_{D_0})
+ \le-\frac14\deg L_0\le0.
+\end{equation}
+Lemma~\ref{lem:finite-nef} now makes $(q_*\mathcal J)^\vee=J^\vee$
+nef.  Notice that this argument includes finite base changes:
+normalizations of a base-changed relation map finitely to
+$\widetilde D$, and the pulled-back line still has nonpositive
+degree.  It does not assume that $q$ is etale.
+
+The algebra $A/J$ is finite flat and reduced, so its dual is nef
+by the same lemma with the trivial line bundle.  Dualizing
+$0\to J\to A\to A/J\to0$ gives an extension of nef vector bundles
+on $C$, and therefore $A^\vee$ is nef.  The normalized trace
+splitting makes the trace-free dual a direct summand, hence nef.
+\end{proof}
+
+\begin{remark}
+One may interpret $Z_{\rm tr}$ as the sum of the ramification
+divisor of $\widetilde D\to C$ and the conductor divisor of $D$.
+The proof needs neither this interpretation nor any smoothness
+of the relation curve: the canonical trace section and
+\eqref{eq:derivative} suffice.  When all $t_k>0$, the line degrees
+in \eqref{eq:negative-line} are strictly negative.  No ampleness
+claim is needed for the argument below.
+\end{remark}
+
+\section{A local multiple-fold test}
+
+Consider the finite local map
+\[
+ p(z,u)=(u,v),\qquad v=(z^2-u)^2.
+\]
+It has reduced ramification
+$R=\{z(z^2-u)=0\}$ and rank-one differential everywhere on $R$.
+It is locally compatible with an embedded Lagrangian spectral
+surface: take
+\[
+ \lambda=\left(\frac23z^3-2uz\right)du+z\,dv.
+\]
+The pullback is closed, since the coefficient of $dz\wedge du$
+in $d\lambda$ is
+$2(z^2-u)-2(z^2-u)=0$.  Its second cotangent coordinate is $z$,
+so the resulting map to $T^*\C^2$ is an immersion and a local
+closed embedding over the base.
+
+The component $R_1=\{u=z^2\}$ has two folds above a general
+point of its branch line $v=0$.  Restricting along
+$(z,u)=(t,t^2)$ gives
+\[
+ A=\C\{t\}[z]/(z^2-t^2)^2,\quad
+ Q=z^2-t^2,\quad H=1,\quad
+ B=\C\{t\}[z]/(z^2-t^2).
+\]
+Here $J=(Q)$ has rank two over $\C\{t\}$, and $D$ is nodal;
+it is not a disjoint pair of sections at $t=0$.
+On either normalized branch $z=\pm t$, the trace coefficient
+$Q_z=2z$ has order one, while
+\[
+ F_{zz}|_{z=\pm t,\ u=t^2}=8t^2
+\]
+has order two.  Thus the local trace--Jacobian inequality is an
+equality.  This test explains why a one-dimensional diagonal
+socle alone does not describe the entire nilradical, and why the
+relation-curve argument keeps the necessary collision correction.
+The example is local; no compact surface realization is asserted.
+
+\section{The summed determinant and the tensor exclusion}
+
+We include the remaining argument to make the strengthened scope
+explicit; it is the summed-determinant method of \cite{Exclusion}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduced-corank-one}]
+Let $p_2:T_2\to X$ be the second factor, put
+\[
+ B_1=p_*R,\qquad B_2=(p_2)_*\operatorname{Ram}(p_2),
+ \qquad c_X=c_2(X).
+\]
+The factor theorem and Lagrangian Chern identities give
+\begin{equation}\label{eq:global-identities}
+ S=T\times_XT_2,\qquad
+ B_1B_2=ab(a-1)(b-1)c_X,\qquad
+ K_XB_1+\frac{R^2}{2}=a(a-1)c_X.
+\end{equation}
+The last identity follows by expanding
+$K_T=p^*K_X+R$ and using
+$K_T^2=aK_X^2+2a(a-1)c_X$.
+
+By Lemma~\ref{lem:intersection}, $R^2=\sum_jt_j\ge0$.
+If it is zero, every $t_j=0$ and that lemma gives the conclusion.
+Suppose instead $R^2>0$.  Then no $t_j$ is zero: otherwise
+$R_j$ would be a nonzero effective square-zero class orthogonal
+to the positive-square class $R$, contradicting Hodge index.
+Thus every $\deg K_j=-t_j/2$ is strictly negative.
+
+Set
+\[
+ W_j=f_j^*\Omega_X^1,\qquad M_j=I_j^\vee,
+ \qquad B_j=p_*R_j.
+\]
+The vertical Lagrangian identification gives
+\begin{equation}\label{eq:cotangent-sequence}
+ 0\longrightarrow K_j\longrightarrow W_j
+   \longrightarrow M_j\longrightarrow0,
+\end{equation}
+and
+\begin{equation}\label{eq:M-sum}
+ \deg M_j=K_XB_j+\frac{t_j}{2},\qquad
+ \sum_j\deg M_j=a(a-1)c_X.
+\end{equation}
+
+No branch component of $p$ can also be a branch component of
+$p_2$.  At a general common branch point one could choose a
+ramified point of each factor.  Their differential images would
+be the same tangent line, and the tangent space of their fiber
+product would have dimension three, contradicting the smoothness
+of $S$.  Hence
+\[
+ V_j=f_j^*((p_2)_*\OO_{T_2})
+\]
+is generically etale.  Projecting the second tautological covector
+through \eqref{eq:cotangent-sequence} gives
+\[
+ \eta_j\in H^0(C_j,V_j\otimes M_j).
+\]
+
+After a finite smooth curve cover splitting this generic algebra,
+its roots extend to holomorphic covectors: they are integral over
+the normal base curve.  They are distinct, since the second factor
+is embedded and is generically etale over the chosen branch.
+Their projections to $M_j$ are also generically distinct.  If two
+projections agreed identically, their difference would be a
+global section of the pullback of the negative-degree line $K_j$,
+hence would vanish, contradicting distinctness of the full roots.
+The powers of $\eta_j$ consequently give a generically invertible
+map
+\[
+ \bigoplus_{k=0}^{b-1}M_j^{-k}\longrightarrow V_j.
+\]
+Its nonzero determinant has nonnegative degree
+\begin{equation}\label{eq:ell}
+ \ell_j=\frac{-B_jB_2+b(b-1)\deg M_j}{2}\ge0,
+\end{equation}
+because $c_1((p_2)_*\OO_{T_2})=-B_2/2$ by finite
+Grothendieck--Riemann--Roch.  Summing
+\eqref{eq:ell} and applying
+\eqref{eq:global-identities}--\eqref{eq:M-sum} gives
+$\sum_j\ell_j=0$.  Every determinant is therefore nowhere zero,
+and each powers map is an isomorphism.
+
+Expand the second tautological covector in this monic basis.
+Its coefficient of $\eta_j$ is a section of $W_j\otimes M_j^{-1}$
+mapping to $1$ in $\OO_{C_j}$, since the projected covector is
+exactly $\eta_j$ and $b>1$.  It splits
+\eqref{eq:cotangent-sequence}, giving
+\begin{equation}\label{eq:split}
+ W_j\simeq K_j\oplus M_j
+ \quad\hbox{for every }j.
+\end{equation}
+
+Write $p_*\OO_T=\OO_X\oplus E^\vee$ by normalized trace.
+The trace-free tautological covector defines
+$\beta:E\to\Omega_X^1$ and a nonzero holomorphic one-form
+$\lambda$ on $T$.  It is nonzero because the full connected
+embedded cover has degree $a>1$.  Its real $(1,1)$ class
+\[
+ u=[\sqrt{-1}\lambda\wedge\overline\lambda]
+\]
+is nonzero and has square zero.  If its pullback to every $C_j$
+vanished, then $uR=0$, contradicting Hodge index since $R^2>0$.
+Choose a component where this pullback is nonzero.
+
+At a general fold, the nilpotent coefficient of the tautological
+covector is nonzero and spans the conormal line $K_j$; this is
+the vertical derivative of the embedding.  The nonzero
+restriction of $\lambda$ supplies a coefficient with nonzero
+image in $M_j$.  Hence $f_j^*\beta$ is generically surjective
+onto $W_j$.  Proposition~\ref{prop:nilradical-nef} makes its source
+$f_j^*E$ nef.  A generically surjective image of a nef bundle on
+a smooth curve is nef: a negative quotient line after any finite
+curve cover would receive a nonzero map from a nef bundle, which
+is impossible.  Thus this $W_j$ is nef.
+
+But \eqref{eq:split} makes the negative-degree line $K_j$ a
+quotient of $W_j$.  This contradiction excludes $R^2>0$ and
+proves the theorem.
+\end{proof}
+
+\begin{remark}
+The argument keeps the original finite algebras throughout.
+The curves $C_j\times_XT_2$ and the ramified-point relation $D$
+can be singular.  Normalization is used to test line degrees,
+not to replace either algebra in the monic-generation argument.
+The conclusion is geometric and does not assert the existence
+of a characteristic-zero microlocal lift or prove parity for an
+arbitrary tensor-indecomposable spectral surface.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Tensor} Companion note,
+\emph{Tensor factors of smooth embedded spectral surfaces},
+\path{smooth_tensor_factor_bound.tex}.
+\bibitem{Exclusion} Companion note,
+\emph{Positive ramification excludes a second spectral tensor factor},
+\path{smooth_ramification_tensor_exclusion.tex}.
+\end{thebibliography}
+\end{document}

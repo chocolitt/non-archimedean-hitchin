@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{{\mathbb G_m}}\newcommand{\Trop}{\operatorname{Trop}}
+\title{Residue incidence and radial lifts on a tropicalized torus}
+\date{}
+\begin{document}\raggedbottom\maketitle
+
+Let $K=\mathbf C_p$, $v(p)=1$, and $k=\overline{\mathbf F}_p$.
+Write $T=(\Gm^d)_K^{\mathrm{an}}$ and $\tau(x)=(v(X_i(x)))_i$.
+We study arbitrary homeomorphisms $F:T\to T$ satisfying
+$\tau F=a\tau$ for $a>0$. Choose a multiplicative section
+$s:\Q\to K^\times$ of $v$, by taking compatible factorial roots of
+an element of valuation one. At a rational weight $w\in\Q^d$ the
+normalized coordinates $Z_i=X_i/s(w_i)$ identify the reduction of
+the shell $T_w=\tau^{-1}(w)$ with $\Gm^d_k$. At $x\in T_w$ let
+$C_x$ be the irreducible closed subvariety centered at its reduction
+prime, namely the closure of the image of
+$\operatorname{Spec}\widetilde{\mathcal H(x)}\to\Gm^d_k$. The
+statements about the topology of a single shell are intrinsic up to
+changing its normalization.
+
+\begin{theorem}\label{main}
+For any $d\ge1$, the topological map $\tau$ determines the poset of
+irreducible residual subvarieties above each rational weight, their
+incidence with residue points, and their unweighted trivially
+valued tropicalizations as subsets of $\R^d$.
+If $d\ge2$ and $F$ lifts a positive scalar as above, then $a\in\Q$.
+There are a single $\sigma\in\operatorname{Gal}(k/\mathbf F_p)$,
+constants $d_i\in k^\times$, and a group homomorphism
+$\beta:(\Q,+)\to(k^\times,\cdot)$ such that on the closed residue
+points of every rational shell the permutation from $w$ to $aw$ is
+\[
+ (z_1,\ldots,z_d)\longmapsto
+ \big(d_1\beta(w_1)\sigma(z_1),\ldots,
+        d_d\beta(w_d)\sigma(z_d)\big).
+\]
+Its action on all reduction primes over that weight is determined
+by this same formula on closed points.
+\end{theorem}
+
+\section*{Recovering the residual subvarieties}
+For $z\in(k^\times)^d$, let $O_z\subset T_w$ be its open residue
+polydisc. It is defined by $v(Z_i-\widehat z_i)>0$ for unit lifts
+$\widehat z_i\in K$. The normalized coordinates and this notation
+in the next two lemmas refer to a fixed rational weight.
+
+\begin{lemma}\label{closure}
+For every $x\in T_w$ one has $x\in\overline{O_z}$ if and only if
+$z\in C_x(k)$. All closures here are in the ordinary Berkovich
+topology.
+\end{lemma}
+\begin{proof}
+If $z\notin C_x$, choose a Laurent polynomial in the ideal of
+$C_x$ with nonzero value at $z$. Lift its nonzero coefficients to
+units of $K$. Its norm is strictly less than one at $x$ and is one
+everywhere in $O_z$.
+
+Suppose $z\in C_x(k)$. Take a valuation of $k(C_x)$ with valuation
+ring dominating $\mathcal O_{C_x,z}$. Extend it to
+$\widetilde{\mathcal H(x)}$, and compose with the original valuation
+of $\mathcal H(x)$. This refined valuation agrees with that of $K$
+on $K$, up to the natural identification of the original value
+group on constants: the valuation on the residual field is trivial
+on $k$. In particular a strict comparison in the original valuation
+remains strict after refinement. The residues of $Z_i-\widehat z_i$
+are zero or in the maximal ideal of the dominating valuation ring.
+Thus the refined valuation gives $v(Z_i-\widehat z_i)>0$ for every
+$i$. Pass to an algebraic closure with its extended valuation.
+
+A neighborhood basis of $x$ is given by finite intersections of
+strict regular norm bounds with thresholds in $|K^\times|$, using
+density of $\Q$ in $\R$. Write the strict bounds for such a
+neighborhood and the displayed $d$ inequalities as one existential
+valued-field formula in the torus coordinates, with parameters in
+$K$. The refined valued field supplies a witness. By existential
+closedness of nontrivially valued algebraically closed fields
+\cite[section 2.1]{HHM}, there is a witness in $K$. That classical
+point lies in the chosen neighborhood and in $O_z$. This proves the
+closure statement without any rank-one assumption on the composite
+valuation.
+\end{proof}
+
+We also need the germ of $\tau$ at $x$. This is the stable germ at
+$w$ of $\tau(U)$ for sufficiently small compact strictly analytic
+neighborhoods $U$ of $x$. Such a germ is intrinsic to the continuous
+map and is the germ of a finite rational fan translated by $w$
+\cite[Theorem 3.4]{Duc}, \cite[3.3--3.10]{GJR}. Indeed the compact
+strictly analytic neighborhoods are cofinal among the ordinary
+neighborhoods, and their images stabilize as germs. This permits
+comparison by arbitrary homeomorphisms covering a linear base map.
+
+\begin{lemma}\label{fan}
+At $x\in T_w$ the stabilized image germ is
+$w+\Trop_k(C_x)$ at $w$, where $k$ carries the trivial valuation.
+\end{lemma}
+\begin{proof}
+After normalization write $w=0$. Take a finite tropical basis of the
+Laurent ideal of $C_x$ over $k$ \cite[Chapters 2--3]{MS}. Lift each
+coefficient in the support of each basis member to a unit, without
+adding monomials. At $x$ all the lifted polynomials have positive
+valuation. In a neighborhood impose the inequalities
+$v(\widehat f)>\epsilon$ with a fixed sufficiently small rational
+$\epsilon>0$. Near the origin, every monomial in these finitely
+many polynomials has valuation of absolute value less than
+$\epsilon$. If a tropical basis member has a unique least monomial
+at a nearby weight, its lift has value strictly less than
+$\epsilon$ throughout that shell. This gives the upper inclusion.
+
+For the other inclusion take a nonzero rational ray of
+$\Trop_k(C_x)$ with primitive direction $n\in\Z^d$. There is a
+valuation on $k(C_x)$ trivial on $k$ with coordinate values a
+positive multiple of $n$. This is the valuation form of the
+fundamental theorem of tropical geometry \cite[Chapter 3]{MS};
+one may also take a monomial-divisor valuation over a component of
+the initial degeneration at that ray. Extend to
+$\widetilde{\mathcal H(x)}$ and compose as in Lemma~\ref{closure}.
+In the refined valuation the $Z_i$ originally all have value zero.
+Their new values lie on the prescribed ray in the convex subgroup
+of secondary values, hence are smaller in absolute value than any
+positive valuation of a nonzero constant from $K$. Membership in
+the open ray is expressed by finitely many integral multiplicative
+equalities and equalities: take $m\cdot v(Z)=0$ for an integral
+basis of the annihilator of $n$, and a strict sign for a character
+pairing positively with $n$. These conditions also make sense in
+the value group of the refinement.
+
+For every basic neighborhood of $x$ and every rational radius
+bound about weight zero, the composite valuation satisfies these
+conditions and the neighborhood's strict tests. Existential
+closedness again gives a classical point of this neighborhood
+within the radius bound and on the required open ray. Use basic
+open subsets inside a cofinal compact analytic neighborhood. The
+stabilized image germ is a closed polyhedral cone at zero, so it
+contains each such rational direction and therefore the whole
+rational fan $\Trop_k(C_x)$.
+\end{proof}
+
+The points where $\tau$ is locally constant form an open set.
+At rational $w$ they are exactly the $O_z$, by Lemma~\ref{fan} and
+the equality $\dim\Trop_k(C_x)=\dim C_x$. At a weight with an
+irrational coordinate no neighborhood can have constant weights:
+classical points of the torus are dense and all their weights are
+rational. Thus the weights supporting open plateaus are exactly
+$\Q^d$ and a positive scalar permuting them is rational. The
+components of the open plateau set over $w$ are exactly the
+$O_z$, since each is an open connected polydisc. Lemma~\ref{closure}
+now recovers the closed-point set of $C_x$ intrinsically as the
+set of plateau components whose closures contain $x$. Every
+irreducible closed residual subvariety occurs: the reduction map of
+the strict affinoid unit torus to its canonical reduction is
+surjective \cite[2.4]{Ber}. Since $k$ is algebraically closed,
+these closed-point sets determine equality and inclusion of the
+subvarieties. A scalar lift preserves these incidences and preserves
+the support of the fan of every subvariety, because multiplication
+of a fan by a positive scalar fixes its support. This proves the
+first assertion of Theorem~\ref{main}.
+
+\section*{Determining the residue permutation at one shell}
+Fix a rational $w$ and write $\pi:(k^\times)^d\to(k^\times)^d$
+for the induced permutation. For any primitive $m\in\Z^d$, the
+hypersurfaces $z^m=c$ are recognizable among irreducible residual
+subvarieties by having tropicalization $m^\perp$. Indeed if
+$\Trop_k(C)\subseteq m^\perp$, the rational function $z^m$ is
+constant on $C$: otherwise the valuation of $k(z^m)$ at zero
+extends to $k(C)$, with rank-one real values, giving a point of
+$\Trop_k(C)$ outside $m^\perp$. One may use the Gauss prolongation
+on a transcendence basis followed by extension to a finite algebraic
+extension. If the tropical support equals $m^\perp$, dimension
+then makes $C$ equal to the full translate of the codimension-one
+subtorus since $m$ is primitive. Therefore $\pi$ permutes the
+translates for each prescribed $m$ separately. In $d=2$ these are
+exactly the translates of the subtori with the respective
+one-line fans.
+
+The coordinate families imply $\pi(z)_i=f_i(z_i)$ for bijections
+$f_i:k^\times\to k^\times$. The families with $m=e_i-e_j$ say
+$f_i(u)/f_j(v)$ depends only on $u/v$. Normalize each coordinate
+by dividing by $f_i(1)$. Setting $u=v$ makes all the normalized
+bijections equal to one function $\mu$. Setting $v=1$ now gives
+$\mu(u)/\mu(v)=\mu(u/v)$. Hence $\mu$ is an automorphism of the
+multiplicative group, common to all coordinates. Translations by
+residue constants preserve the fan of every variety, so we may
+work with the normalized coordinate map $\mu^d$.
+
+\begin{lemma}\label{field}
+The common map $\mu$ above is a field automorphism of $k$ when
+extended by $\mu(0)=0$.
+\end{lemma}
+\begin{proof}
+For $c\in k^\times$ consider $y=x+c$ in the two-dimensional
+residue torus. In higher dimension take this curve at the fixed
+remaining coordinates $z_j=1$, which the normalized map fixes.
+Incidence sends its set of closed points onto exactly the closed
+points of an irreducible curve. In the first two coordinates this
+image is the graph, off the finitely many excluded entries, of
+\[
+          u\longmapsto \mu(\mu^{-1}(u)+c).
+\]
+The domain in $k^\times$ omits one point; the map is bijective
+onto a cofinite subset and its inverse is also single-valued. In
+the projective completion of this graph both coordinate projections
+therefore have separable degree one. More precisely, the
+normalization changes finitely many points, and away from finitely
+many target values a nonconstant map of smooth projective curves
+over $k$ has as many distinct geometric inverse images as its
+separable degree.
+
+If $u,y$ are the coordinate functions on the normalized curve,
+$k(u,y)/k(u)$ and $k(u,y)/k(y)$ are finite purely inseparable
+extensions. Thus $y^{p^m}=R(u)$ for a rational function $R$;
+$k(u)/k(R(u))$ also has separable degree one, by the second
+purely inseparable extension. Write $R(u)=S(u^{p^n})$ with $S$
+separable. Its degree equals the separable degree of $R$, hence
+$S$ is fractional linear. It follows that the graph permutation
+agrees on a cofinite subset of $k$ with an element $g_c$ of
+$\operatorname{PGL}_2(k)\rtimes\Z$ acting on $\mathbf P^1(k)$,
+where the infinite cyclic factor is generated by $u\mapsto u^p$.
+Negative powers act by unique roots. Such an element is uniquely
+determined by its values on a cofinite set: after raising both
+outputs to a common $p$-power the maps become rational functions,
+and the rational degrees distinguish different Frobenius exponents.
+Take $g_0=1$.
+
+The functional equations on a cofinite set now imply
+$g_cg_e=g_{c+e}$ on the whole projective line. Consequently $g_c$
+has order dividing $p$; it belongs to $\operatorname{PGL}_2(k)$
+because $\Z$ is torsion free. For $c\ne0$ the original graph map
+cannot agree cofinally with the identity, so each $g_c$ has exact
+order $p$. A nonidentity order-$p$ element in $\operatorname{PGL}_2(k)$
+is unipotent up to a scalar and has one fixed point. Commutation
+implies these elements have a common fixed point. Multiplicativity
+gives $g_c=h_{\mu(c)}g_1 h_{\mu(c)}^{-1}$ where $h_s(u)=su$.
+Hence all $h_s$ preserve the common fixed point, which must be
+$0$ or $\infty$.
+
+In the $\infty$ case, $g_1(u)=u+A$ with $A\ne0$, and
+$g_c(u)=u+A\mu(c)$. The group law on the $g_c$ gives
+$\mu(c+e)=\mu(c)+\mu(e)$, also for zero arguments by the chosen
+extension. Thus $\mu$ is a field automorphism. In the $0$ case,
+apply $u\mapsto1/u$ to the output of $\mu$, extending its new
+value at zero to zero. This conjugates the graph maps to a family
+fixing $\infty$, and the same reasoning says the reciprocal-valued
+map $u\mapsto1/\mu(u)$ on $k^\times$ extends to a field
+automorphism. This alternative contradicts the fan of $y=x+1$:
+a field automorphism preserves that line and inversion of both
+coordinates negates its three-ray fan. That fan has rays in
+$(1,0),(0,1),(-1,-1)$ and differs from its negative. This proves
+the lemma.
+\end{proof}
+
+It follows that at each rational $w$ the output coordinates on
+residue points are $c_i(w)\sigma_w(z_i)$ for one
+$\sigma_w\in\operatorname{Gal}(k/\mathbf F_p)$. The field result
+uses irreducible-curve incidence as well as the unweighted local
+image fans.
+
+\section*{Comparing two rational shells}
+Let $w,w'\in\Q^d$ be distinct and choose a primitive integral
+tangent $v$ of the line through them. The argument below uses only
+the segment joining them and is valid in any convex open weight
+set containing it. Choose a unimodular monomial coordinate system
+$(U_1,\ldots,U_{d-1},V)$ whose first $d-1$ exponents form a
+basis of $v^\perp\cap\Z^d$ and whose last exponent pairs to one
+with $v$. Write $h_j\in\Q$ for the constant valuation of $U_j$
+on this segment and $t$ for the weight of $V$. In these coordinates
+the section $s$ normalizes every character compatibly with products.
+For arbitrary $u_j\in k^\times$ choose lifts $\widehat u_j$ and
+consider the continuous path $x_t$ consisting of the embedded
+one-variable Gauss points of weight $t$ on the translated subtorus
+\[
+                U_j=s(h_j)\widehat u_j \quad(1\le j<d).
+\]
+At rational $t$, its center is the full residual one-dimensional
+translate with normalized normal coordinates $u_j$. By the
+shellwise formula the $j$th normal residue at its image is
+$c(w(t))^{m_j}\sigma_{w(t)}(u_j)$, where $m_j$ is the
+exponent of $U_j$ and $w(t)$ is the weight in the original
+coordinates. This residue belongs to $k^\times$;
+the tangential coordinate remains generic on that residual
+translate.
+
+At irrational $t$ the stabilized tropical germ at $x_t$ has
+dimension one. Indeed on a neighborhood the strict inequalities
+$|U_j/s(h_j)-\widehat u_j|<1$ fix all the normal weights, and the
+continuous Gauss path through $x_t$ supplies both tangent directions.
+The same dimension holds at $F(x_t)$. Since $a$ is rational,
+$at$ is irrational. In the graded residue field at $F(x_t)$ the
+normalized normal characters $U_j/s(ah_j)$ have degree zero in
+additive valuation notation and the last character $V$ has degree
+$at$. The latter is independent modulo $\Q$ from the constants.
+Consequently the graded transcendence degree over the graded
+residue field of $K$ of the field generated by these character
+symbols is
+\[
+  1+\operatorname{trdeg}_k k\bigl(\overline{U_j/s(ah_j)}:1\le j<d\bigr).
+\]
+In fact powers of the last symbol have distinct degrees modulo
+$\Q$; adjoining only degree-zero residues to the base graded
+field leaves its group of degrees unchanged. By Ducros's dimension
+formula at an interior point \cite[Theorem 3.4]{Duc},
+\cite[Notation 3.6, Theorem 3.10]{GJR}, this degree is exactly
+the tropical germ dimension. The analytic torus is boundaryless,
+and neighborhoods in an open tropical set give the same germ.
+Thus all the displayed normal residues belong to the algebraically
+closed field $k$ at irrational $t$ as well.
+
+For each normal character, its normalized output residue as a
+function of $t$ is now locally constant on the entire real
+segment: being equal to a specified $c\in k^\times$ is the open
+condition $|U_j/s(ah_j)-\widehat c|<1$ along the image path.
+Connectedness makes the residue constant. Comparing the endpoints
+and varying the independent $u_j$ gives
+\[
+ c(w)^{m_j}\sigma_w(u_j)=c(w')^{m_j}\sigma_{w'}(u_j)
+                              \qquad(u_j\in k^\times).
+\]
+First set $u_j=1$ and then vary it. Since $d\ge2$, there is at
+least one normal character, and hence $\sigma_w=\sigma_{w'}$.
+Also $c(w')^m=c(w)^m$ for every integer $m$ annihilating $w'-w$.
+Over the full torus these comparisons with $m=e_i$ show that
+$c_i(w)=f_i(w_i)$, and those with $m=e_i-e_j$ show that
+$f_i(u)/f_j(v)$ depends only on $u-v$. Dividing by the constants
+$f_i(0)$ gives a single function $\beta$ with $\beta(0)=1$ and
+$\beta(u)/\beta(v)=\beta(u-v)$. This proves Theorem~\ref{main}.
+
+\begin{corollary}\label{convex}
+The same conclusion holds on the inverse image of any nonempty
+convex open weight set $P\subset\R^d$ for a scalar-covering
+homeomorphism $\tau^{-1}(P)\simeq\tau^{-1}(aP)$, with the formula
+restricted to the rational points of $P$.
+\end{corollary}
+\begin{proof}
+Rational weights with locally constant points are preserved. Taking
+two rational points whose first-coordinate difference is a nonzero
+rational in a box inside $P$ shows $a\in\Q$. The two-shell proof
+used only the segment in the chart, so $\sigma$ is constant and
+all its translation comparisons hold on $P\cap\Q^d$. Fix a
+rational basepoint $w^0\in P$ and a box about it contained in
+$P$. On that box $c_i(w)$ is a function of $w_i$ alone. For a
+sufficiently small rational $h$, comparisons involving $e_i-e_j$
+show that the multiplicative increment for a coordinate displacement
+$h$ is independent of the starting coordinate and of the index.
+To see this, compare two points with $i$ and $j$ coordinates
+$(u,v)$ and $(u+h,v+h)$ in the box; then let $u$ and $v$ vary
+independently. Denote this common increment by $\beta_0(h)$.
+It satisfies $\beta_0(h+h')=\beta_0(h)\beta_0(h')$ on a symmetric
+interval of rational arguments around zero whenever the arguments
+and their sum are in that interval. This follows by computing
+increments through an intermediate point in the original box;
+shrink the interval beforehand.
+
+This germ extends uniquely to a homomorphism $\beta:\Q\to k^\times$:
+put $\beta(t)=\beta_0(t/n)^n$ for $n$ sufficiently large, checking
+independence via a common multiple and the local addition law.
+Set $d_i=c_i(w^0)/\beta(w^0_i)$. The formula then holds on a smaller
+box. The characters obtained in overlapping boxes agree since
+both coincide on an interval about zero; the constants agree by
+evaluating at one rational point of the overlap. Every compact
+segment in $P$ can be covered by a finite chain of such overlapping
+boxes with rational centers, which proves the assertion on $P$.
+\end{proof}
+
+\section*{Dependence on normalization}
+The common residue-field automorphism and the constant translations
+can both occur over the identity on weights. Lift any
+$\sigma\in\operatorname{Gal}(k/\mathbf F_p)$ to a continuous
+isometric Galois automorphism of $\mathbf C_p$ by the unramified
+quotient of the absolute Galois group of $\Q_p$ and completion.
+Apply it semilinearly to the analytic torus; it acts by $\sigma$
+on the unit residues (in particular at weight zero). Multiplying
+the coordinates by fixed units supplies any desired additional
+constant translations. With a fixed section $s$, the semilinear
+lift may itself give a weight-dependent factor, namely the residue
+of $g(s(h))/s(h)$ at $h\in\Q$. It is a homomorphism in $h$.
+
+More generally the factor $\beta$ depends on the choice of
+normalization. With the source section fixed, replace the target
+section by
+$s'(u)=s(u)[\beta(u/a)]$, using the multiplicative Teichm\"uller
+lift $k^\times\to\mathcal O_K^\times$, to make this factor one.
+Conversely independent shell normalizations on the source and the
+target can insert any such homomorphism into the residue formula
+for the identity map. This change of notation does not construct
+a topological lift of a nonidentity scalar; the existence of such
+a lift on the full torus remains undecided by this invariant.
+
+\begin{thebibliography}{9}
+\bibitem{Ber} V. G. Berkovich, \emph{Spectral theory and analytic
+geometry over non-Archimedean fields}, Math. Surveys Monogr. 33,
+American Mathematical Society (1990).
+\bibitem{Duc} A. Ducros,
+\href{https://arxiv.org/abs/1203.6498}{Espaces de Berkovich,
+polytopes, squelettes et th\'eorie des mod\`eles}, Confluentes Math.
+4 (2012), 1250007.
+\bibitem{GJR} W. Gubler, P. Jell and J. Rabinoff,
+\href{https://arxiv.org/abs/2111.05741}{Forms on Berkovich spaces
+based on harmonic tropicalizations}.
+\bibitem{HHM} D. Haskell, E. Hrushovski and D. Macpherson,
+\href{https://math.mcmaster.ca/~haskell/papers/ACVF-elimimag.pdf}
+{Definable sets in algebraically closed valued fields: elimination
+of imaginaries}, J. Reine Angew. Math. 597 (2006), 175--236.
+\bibitem{MS} D. Maclagan and B. Sturmfels, \emph{Introduction to
+tropical geometry}, Graduate Studies in Mathematics 161, American
+Mathematical Society (2015).
+\end{thebibliography}
+\end{document}

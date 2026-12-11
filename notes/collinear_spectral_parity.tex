@@ -1,0 +1,452 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Td}{\operatorname{Td}}
+
+\title{Collinear smooth spectral covers in residue characteristic two}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This is an affirmative result for all ranks when the full smooth
+reduced spectral cover is contained, after a common trace translation,
+in an actual line subbundle of the cotangent bundle.  It does not
+settle the genuinely two-dimensional case for an arbitrary surface.
+The proof separates the geometric fibration from factorization of the
+actual projective representation.  Its harmonic curve input is the
+uniform curve obstruction identity proved in the companion
+product-quotient note \cite{Curve}; that identity, not an assumed
+characteristic-zero microlocal lift, supplies the arithmetic step.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a connected smooth projective complex surface, let $K$ be
+a finite extension of $\Q_2$, and let
+$\rho:\pi_1(X)\to\GL_r(K)$ be semisimple.  Suppose that its full
+harmonic spectral cycle is a smooth connected reduced surface
+$\pi:S\to X$.  Assume that, after subtracting its common trace
+one-form, the embedded spectral surface is contained in
+$\operatorname{Tot}(L)\subset T^*X$ for a holomorphic line
+subbundle $L\subset\Omega_X^1$.
+
+Then, writing $R=c_1(\omega_{S/X})$,
+\[
+ R\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+The given spectral point is realized by a stable Higgs bundle with
+vanishing rational Chern classes, stable for every polarization.
+\end{theorem}
+
+All branch divisors below refer to reduced branch support unless
+multiplicities are specified.  An orbicurve is compact, smooth, and
+effective, with finite cyclic stabilizers at finitely many points.
+Its cohomology and fundamental group are those of its topological
+stack.
+
+\section{The geometric fibration}
+
+\begin{lemma}\label{lem:geometry}
+Let $S\subset\operatorname{Tot}(L)\subset T^*X$ satisfy the
+geometric hypotheses of Theorem~\ref{thm:main}, and suppose that
+$\pi$ is ramified.  Then the branch support is smooth.  There is
+a smooth proper orbifold submersion with connected fibers
+\[
+ f:X\longrightarrow Y
+\]
+to an effective orbicurve such that, as subbundles of $\Omega_X^1$,
+\[
+ L=f^*K_Y.
+\]
+The trace-free harmonic spectral covectors annihilate the fibers
+of $f$.
+\end{lemma}
+
+\begin{proof}
+The source is projective and finite flat over $X$.  Its
+tautological holomorphic one-form is closed, so the embedding is
+Lagrangian.  The line subbundle $L$ defines a nonsingular
+holomorphic foliation.  On a surface it is automatically
+integrable; choose Frobenius coordinates $(u,v)$ with
+$L=\OO\,du$.
+
+The finite flat cover in this line bundle is cut out by a monic
+polynomial in its fiber coordinate.  On its etale locus the roots
+give closed forms $a_i(u,v)\,du$, so $\partial_v a_i=0$.
+The polynomial coefficients consequently depend only on $u$;
+this identity extends across the branch set by holomorphicity.
+Its discriminant also depends only on $u$.  Thus its reduced
+zero divisor is smooth, locally a union of leaves $u=\mathrm{const}$.
+
+We record a normal-bundle consequence of smooth branch support.
+Near it every connected local cover is $(z,v)\mapsto(z^m,v)$:
+finite covers of $\Delta^*\times\Delta$ are classified by
+subgroups of $\pi_1(\Delta^*\times\Delta)=\Z$, and their normal
+finite extensions are these cyclic models.  Therefore every
+ramification component $F\subset S$ is smooth and maps etale to
+a branch component $C\subset X$.  The kernel of $d\pi$ along
+$F$ identifies with $N_{F/S}$.  Its image under the derivative
+of the cotangent embedding is vertical; the Lagrangian pairing
+with $TF$ identifies it with $(\pi|_F)^*N_{C/X}^{\vee}$.
+The local equation also gives
+\[
+ N_{F/S}^{\otimes m}\simeq(\pi|_F)^*N_{C/X}.
+\]
+Hence $N_{F/S}^{\otimes(m+1)}$ is trivial and $F^2=C^2=0$.
+
+Let $p:Z\to X$ be the normalization in the Galois closure of
+$\C(S)/\C(X)$.  The same cyclic local description makes $Z$
+smooth.  Let $G$ be its Galois group, and let
+$\lambda_1,\ldots,\lambda_r$ be its global trace-free spectral
+one-forms, obtained by pulling back the tautological form along
+the conjugate maps $Z\to S$.  Choose a component $F_Z$ above
+a branch component and two sheets that collide there.  Their
+difference
+\[
+ \omega=\lambda_i-\lambda_j
+\]
+is a nonzero holomorphic one-form, because the full spectral
+cycle is reduced, and restricts to zero on $F_Z$.  The cyclic
+local model and $C^2=0$ imply $F_Z^2=0$.
+
+Here is the elementary Albanese argument that gives a fibration.
+Take the largest abelian subvariety of $\operatorname{Alb}(Z)$
+on which the form inducing $\omega$ vanishes, and quotient by
+it.  The resulting Albanese map $a:Z\to A$ still pulls back a
+nonzero form to $\omega$ and contracts $F_Z$: the Albanese image
+of the normalization of $F_Z$ generates an abelian subvariety
+annihilated by $\omega$.  If $a(Z)$ had dimension two, the
+pullback of an ample divisor on $A$ would have positive square
+and zero intersection with $F_Z$.  Hodge index would give
+$F_Z^2<0$, a contradiction.  Thus the Stein factorization of
+$a$ is a morphism $g:Z\to C'$ with connected fibers onto a
+smooth curve, and $\omega$ is pulled back from $C'$.
+
+All the $\lambda_k$ are generically collinear with $\omega$.
+Consequently they vanish on the tangent spaces to the general
+fibers of $g$.  In fact they are pulled back from holomorphic
+one-forms on $C'$: on the smooth locus of $g$, closedness makes
+a horizontal one-form constant along its connected fibers.
+Across an exceptional base value, choose a finite local
+transverse curve.  The trace of the restricted holomorphic
+differential, divided by the degree of that curve over the
+base, extends the base form holomorphically.
+The group $G$ permutes the $\lambda_k$, and therefore preserves
+their common foliation and the connected fibers of $g$.
+It acts on $C'$, and $g$ descends to a morphism
+\[
+ f_0:X\longrightarrow C'/G
+\]
+with connected fibers.  Its tangent foliation is the one
+defined by $L$.
+
+In the Frobenius coordinates already chosen, $f_0$ is a
+nonconstant holomorphic function of $u$ alone.  Locally it
+therefore has the form $u\mapsto u^m$ after changes of the
+transverse coordinates.  All its fibers are smooth multiples
+of connected smooth curves.  Give the coarse curve $C'/G$
+orbifold order $m$ at each fiber of multiplicity $m$.  The
+resulting effective orbicurve $Y$ makes $f:X\to Y$ a smooth
+proper orbifold submersion.  Its cotangent line pulls back to
+the nonsingular line $L$.
+
+The orbifold orders here are the actual fiber multiplicities
+of $f_0$.  We do not substitute the possibly noneffective
+quotient stack $[C'/G]$ for this orbicurve.
+\end{proof}
+
+\section{Strong irreducibility and compact normal subgroups}
+
+\begin{lemma}\label{lem:resultant}
+Under the hypotheses of Lemma~\ref{lem:geometry}, $S$ remains
+connected after every connected finite etale base change
+$X'\to X$.  For the representation in Theorem~\ref{thm:main},
+this implies strong absolute irreducibility: its restriction
+to every finite-index subgroup is absolutely irreducible.
+\end{lemma}
+
+\begin{proof}
+The discriminant of the monic degree-$r$ polynomial is a
+nonzero section of $L^{r(r-1)}$ with nonempty zero divisor.
+Thus $L$ is not torsion: a nonzero section of a torsion line
+bundle on a connected projective variety is nowhere zero.
+
+Suppose that $S\times_X X'$ is disconnected.  Separate its
+components into two nonempty disjoint unions, of degrees
+$a,b>0$.  Each is a finite flat closed subscheme of
+$\operatorname{Tot}(L')$, with $L'=L|_{X'}$, and hence is
+defined by a monic polynomial of its degree.  Their resultant
+is a section of $(L')^{ab}$ with no zeros, since the two
+subschemes are disjoint.  Therefore $L'$ is torsion, and the
+norm along $X'\to X$ would make $L$ torsion.  This is a
+contradiction.
+
+Finite-index restrictions of a semisimple characteristic-zero
+representation are semisimple.  If one became reducible after
+finite coefficient extension, its direct-sum decomposition
+would decompose its harmonic spectral cycle into cycles of
+smaller positive degrees.  Indeed direct-sum harmonic norms
+give the union of the summand spectra, and spectral uniqueness
+identifies it with the given spectrum; see \cite[Theorem B]{DM}.
+Finite coefficient extension preserves the spectrum when the
+valuations are normalized compatibly.  The pulled-back
+spectral surface is smooth and connected, hence integral,
+and cannot be such a union.  This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:compact}
+Let $\Gamma=\pi_1(X)$ and let $\rho:\Gamma\to\GL(V)$ be a
+semisimple strongly absolutely irreducible representation over
+a non-archimedean local field of characteristic zero.  Suppose
+its harmonic spectrum is reduced.  If $N\triangleleft\Gamma$
+has bounded projective image, then $\rho(N)$ consists of
+scalars.
+\end{lemma}
+
+\begin{proof}
+The Zariski closure of $\rho(N)$ is normal in the reductive
+Zariski closure of $\rho(\Gamma)$ and is reductive.  Thus the
+restriction to $N$ is semisimple.  After a finite coefficient
+extension its irreducible constituents are absolutely
+irreducible.  The group $\Gamma$ permutes the finitely many
+$N$-isotypic summands.  Strong absolute irreducibility forces
+there to be only one summand, for otherwise a finite-index
+subgroup would preserve a proper one.  Write
+\[
+ V=W\otimes U,
+\]
+where $W$ is absolutely irreducible for $N$ and $N$ acts
+trivially on the multiplicity space $U$.
+
+The commutant of $N$ is $1\otimes\End(U)$.  Conjugation by
+$\rho(\Gamma)$ preserves this matrix algebra.  Every
+automorphism of a full matrix algebra is inner, so there are
+projective homomorphisms
+\[
+ a:\Gamma\to\PGL(W),\qquad b:\Gamma\to\PGL(U)
+\]
+such that the projectivization of $\rho$ is $a\otimes b$.
+More explicitly, for each $\gamma$ choose an intertwiner
+$B_\gamma$ for its action on $\End(U)$; then
+$\rho(\gamma)(1\otimes B_\gamma^{-1})$ centralizes
+$\End(U)$ and equals $A_\gamma\otimes1$.  Uniqueness up to
+scalars proves the two projective homomorphism assertions.
+Conjugation by $a(\Gamma)$ normalizes the projective image of
+$N$ on $W$.
+
+This image is bounded: the map
+$\PGL(W)\to\PGL(W\otimes U)$ given by $A\mapsto A\otimes1$
+is a closed embedding, so boundedness follows from the assumed
+bounded projective image on $V$.  Its fixed set in the reduced
+building of $\PGL(W)$ is nonempty, closed, and convex.
+It is bounded as well.  Otherwise, properness of the building
+would produce a fixed point at infinity; its stabilizer is
+contained in a proper parabolic subgroup, contradicting
+irreducibility of $W$ for $N$.  The normalizer $a(\Gamma)$
+preserves this bounded fixed set and therefore fixes its
+circumcenter.  In particular $a(\Gamma)$ is bounded.
+
+Choose a fixed projective norm on $W$ and a
+$b$-equivariant pluriharmonic norm on $U$.  The latter exists
+because $b$ is reductive; a proper invariant subspace for it
+would give one for $V$.  Tensoring these norms gives a
+$\rho$-projectively equivariant pluriharmonic map into the
+reduced building of $\PGL(V)$.  To see the metric assertion,
+split the fixed norm on $W$: tensoring identifies the target
+with the diagonal in a product of $\dim W$ copies of the
+building of $U$, with fixed central offsets.  This is a
+complete convex copy, with distances scaled by
+$\sqrt{\dim W}$ and energy by $\dim W$.
+The construction is independent of the chosen
+splitting and is equivariant under all isometries of the
+fixed norm.
+
+Every spectral value of this map occurs with multiplicity
+$\dim W$.  By \cite[Theorem B]{DM} these are the spectral
+values of the original projective representation.  Adding
+the common central trace cannot remove a repeated value.
+Reducedness of the full spectrum therefore forces
+$\dim W=1$.  The action of $N$ on $V$ is then scalar.
+\end{proof}
+
+\begin{remark}
+For a projectively Zariski-dense representation into
+$\PGL_r$, a shorter argument suffices.  The Zariski closure
+of a bounded normal subgroup is either trivial or all of
+$\PGL_r$.  In the second case its fixed set is bounded by
+the same boundary argument, so the whole representation is
+bounded.  A nonzero reduced trace-free spectrum excludes
+this.  The related almost-simple factorization statement
+appears in \cite[Claim 2.7, pp.~490--491]{Zuo}.
+\end{remark}
+
+\section{The curve obstruction and its pullback}
+
+We use the following precise harmonic curve input from
+\cite[Section~2, Uniform curve identity]{Curve}.  If
+$\tau:T\to Y$ is a connected smooth reduced spectral curve
+of a projective $2$-adic representation
+$\psi:\pi_1^{\mathrm{orb}}(Y)\to\PGL_r(K)$, then for even
+$r$, with $N_2=2^{v_2(r)}$,
+\begin{equation}\label{eq:curve}
+ \delta_{N_2}(\tau^*\psi)
+     =\frac r2 c_1(\omega_{T/Y})
+ \quad\text{in }H^2(T,\Z/N_2).
+\end{equation}
+Here $\delta_{N_2}$ is the topological $\SL_r$-lifting
+obstruction projected from $\mu_r$ to $\mu_{N_2}$, with
+convention $\delta_{N_2}(\mathbf P(A))=c_1(\det A)\bmod N_2$.
+For odd $r$, adjunction gives the actual square root
+\[
+ \omega_{T/Y}^{1/2}=\tau^*K_Y^{(r-1)/2}.
+\]
+
+The harmonic content of \eqref{eq:curve} is that inertia of
+even order $m$ acts in regular cyclic $m$-blocks.  Smoothness
+and even degree exclude a zero cotangent point above such an
+orbifold point; the first-order harmonic flat then permutes
+the residue weight spaces in free $m$-orbits.  Lifting a basis
+along these orbits and using $A^m=1$ gives the cyclic blocks
+over the characteristic-zero coefficient field, even when
+the residue characteristic is two.  Their determinant
+computes the local order-two obstruction.  The remaining
+coarse-curve class is killed by the degree-$r$ pullback.
+This is the input established in the cited companion proof.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\pi$ is etale, $R=0$ and the final pushforward argument
+below applies directly.  Assume it is ramified, and first
+subtract the common trace from the spectral covectors.
+Lemma~\ref{lem:geometry} supplies $f:X\to Y$ with
+$L=f^*K_Y$.  Smooth proper orbifold fibrations give the exact
+sequence
+\[
+ \pi_1(F)\longrightarrow\pi_1(X)
+       \longrightarrow\pi_1^{\mathrm{orb}}(Y)\longrightarrow1
+\]
+for a fiber $F$.  Let $N$ be the image of $\pi_1(F)$, which
+is the kernel in this sequence.
+
+The projective harmonic map restricted to a general fiber
+has zero differential, since all trace-free spectral forms
+annihilate that fiber.  Equivalently its restriction is a
+pluriharmonic map of zero energy.  It is therefore constant,
+so the projective image of $N$ fixes a building point and is
+bounded.  Lemmas~\ref{lem:resultant} and \ref{lem:compact}
+show that $\rho(N)$ is scalar.  Consequently the actual
+projectivized representation factors:
+\[
+ \mathbf P\rho=\psi\circ f_*.
+\]
+
+After this projective factorization its associated building
+bundle on $X$ is pulled back from $Y$.  Constancy of the
+harmonic section on general fibers extends to all fibers by
+continuity and local triviality of the smooth orbifold
+submersion.  It therefore descends to a pluriharmonic map on
+the orbicurve: locally this
+can be checked on a holomorphic transversal to the smooth
+orbifold submersion.  Its spectral coefficients define a
+finite spectral curve $\tau:T\to Y$, and the equality of
+coefficients gives a scheme-theoretic Cartesian diagram
+\[
+ \begin{matrix}
+ S&\xrightarrow{q}&T\\
+ {\scriptstyle\pi}\downarrow&&\downarrow{\scriptstyle\tau}\\
+ X&\xrightarrow{f}&Y.
+ \end{matrix}
+\]
+Here $S\to T$ is smooth and surjective.  Smoothness of $S$
+therefore implies smoothness of $T$, by descent of regularity
+under smooth surjective morphisms in characteristic zero.
+Connectedness of $S$ implies connectedness of $T$.
+Relative dualizing lines commute with this smooth base
+change, giving
+\[
+ R=q^*c_1(\omega_{T/Y}).
+\]
+
+For even $r$ apply \eqref{eq:curve} and pull back to $S$:
+\begin{equation}\label{eq:actual}
+ \frac r2 R=\delta_{N_2}(\pi^*\mathbf P\rho)
+       \quad\text{in }H^2(S,\Z/N_2).
+\end{equation}
+To interpret the right side, embed the finitely generated
+characteristic-zero field containing the matrices of the
+representations into $\C$.  This is used only for the
+topological lifting class, not for the harmonic map.  The
+actual linear representation $\pi^*\rho$ defines a flat
+complex vector bundle $A$ on $S$, so the right side of
+\eqref{eq:actual} is $c_1(\det A)\bmod N_2$.  This integral
+first Chern class is torsion.  It follows that, for every
+integral two-cycle $z$ on $S$,
+\[
+ \frac r2\langle R,z\rangle=0\quad\text{in }\Z/N_2.
+\]
+Since $r/N_2$ is odd, every integer $\langle R,z\rangle$ is
+even.  The universal coefficient theorem now gives
+$R\in2(H^2(S,\Z)/\mathrm{tors})$.
+For odd $r$, the curve square root displayed above pulls
+back to an actual square root on $S$.
+
+The integral $(1,1)$ theorem supplies a holomorphic line
+bundle $M$ on $S$ with $c_1(M)=R/2$ in rational cohomology.
+The Lagrangian normal-bundle identity gives
+\[
+ \frac{\Td(S)}{\pi^*\Td(X)}=e^{-R/2}
+\]
+in rational cohomology.  Hence Grothendieck--Riemann--Roch
+gives $\ch(\pi_*M)=\pi_*1=r$.  Multiplication by the
+tautological covector defines the integrable Higgs field;
+restore the original trace by adding its one-form times
+the identity.  Smooth connected $S$ is integral, and the
+generic module is one-dimensional over $\C(S)$, so it has
+no proper nonzero Higgs-invariant subspace over $\C(X)$.
+The resulting Higgs bundle is stable for every polarization
+and has vanishing rational Chern classes.
+\end{proof}
+
+\begin{remark}
+The representation need not lift linearly on the orbicurve.
+The proof uses its projective factorization there and its
+existing linear lift on $X$.  Also, \eqref{eq:actual} is
+evaluated on integral two-cycles; the argument does not
+claim that $R$ vanishes in $H^2(S,\mathbf F_2)$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Curve}
+\emph{Smooth spectral surfaces on quotients of products of curves},
+companion note, Section~2, ``A curve obstruction identity'',
+\texttt{notes/smooth\_spectral\_product\_quotients.tex}.
+
+\bibitem{DM}
+Y. Deng and C. Mese,
+\emph{Existence and unicity of pluriharmonic maps to Euclidean
+buildings and applications}, Theorem B,
+\url{https://ydeng.perso.math.cnrs.fr/harmonic2.pdf}.
+
+\bibitem{Zuo}
+K. Zuo,
+\emph{A finiteness property of representations of $\pi_1$ of
+algebraic surfaces},
+Comm. Anal. Geom. \textbf{4} (1996), 481--493,
+Claim~2.7.
+\end{thebibliography}
+\end{document}

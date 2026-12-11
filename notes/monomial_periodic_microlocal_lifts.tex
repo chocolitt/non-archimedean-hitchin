@@ -1,0 +1,395 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Res}{\operatorname{Res}}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{Global periodic microlocal lifts for monomial representations}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We globalize the full-circle polynomial tower of \cite{Periodic}
+for the apartment-valued harmonic norm of an actual monomial
+representation of a compact projective surface.
+The rational monodromy is deformed, starting at the third layer.
+The first extension is globally the canonical ramified-descent
+extension, not merely its restriction to regular fronts.
+Under the full smooth reduced spectral hypothesis, the spectral
+cover is etale, so ramification parity is already automatic.
+This result supplies genuine compact examples of global ambient
+lifts; it does not handle nonmonomial representations or branched
+spectral covers.
+
+\section{Monomial norms and their spectral covers}
+
+Let $X$ be a connected smooth projective complex surface and
+$\Gamma=\pi_1(X)$.  Fix a basis of $\Q_2^r$ and a representation
+\[
+ \rho:\Gamma\longrightarrow(\Q_2^\times)^r\rtimes S_r,
+ \qquad
+ \rho(\gamma)e_i=d_{\gamma,i}e_{\sigma_\gamma(i)}.
+\]
+Put $k_{\gamma,i}=v_2(d_{\gamma,i})\in\Z$.
+There is an apartment-valued pluriharmonic norm map
+\begin{equation}\label{eq:norm}
+ \nu_x\!\left(\sum_i v_i e_i\right)
+       =\min_i\{v_2(v_i)+a_i(x)\}
+\end{equation}
+on $\widetilde X$, where the real pluriharmonic functions
+$a_i$ satisfy
+\begin{equation}\label{eq:phases}
+ a_{\sigma_\gamma(i)}(\gamma x)
+      =a_i(x)-k_{\gamma,i}.
+\end{equation}
+To obtain them, pass to the finite etale cover killing
+$\sigma$, represent the negatives of the integral valuation characters by
+harmonic real one-forms, and integrate on $\widetilde X$.
+Average the resulting affine-equivariant map over the finite
+deck group.  Averaging commutes with its affine permutation
+action and preserves pluriharmonicity.  Hodge theory on the
+compact K\"ahler cover gives the claimed pluriharmonic
+functions.  Formula~\eqref{eq:phases} is exactly
+$\nu_{\gamma x}(\rho(\gamma)v)=\nu_x(v)$.
+The apartment is convex in the enlarged building, so its
+pluriharmonic map is also harmonic as a building map.
+We use this harmonic norm and its actual strict-lattice sheaf.
+
+The spectral forms are $\lambda_i=2\partial a_i$.
+They determine the spectral cycle of $\rho$ independently of
+the harmonic-map choice, by \cite[Theorem B]{DM}.
+Let
+\[
+ Y=\widetilde X\times_\Gamma\{1,\ldots,r\}
+       \longrightarrow X
+\]
+be the finite etale permutation cover; it may be disconnected.
+The forms $\lambda_i$ give a morphism $Y\to T^*X$.
+
+\begin{lemma}\label{lem:etale}
+If the full degree-$r$ spectral cycle is reduced and its
+support $S\subset T^*X$ is smooth, then $Y\to S$ is an
+isomorphism.  In particular $S\to X$ is etale and its
+ramification divisor is zero.
+\end{lemma}
+\begin{proof}
+The morphism is finite: it is proper over $X$ and has finite
+fibers.  Reducedness of the full cycle means that the $r$
+labeled covectors are generically distinct, so it is
+birational on each component and its image is $S$.
+The target is normal because it is smooth.
+A finite birational morphism onto a normal variety is an
+isomorphism.
+\end{proof}
+
+Assume henceforth the hypotheses of Lemma~\ref{lem:etale}.
+Equation~\eqref{eq:phases} gives a well-defined phase
+\[
+ \theta:S=Y\longrightarrow\R/\Z,\qquad
+ \theta(x,i)=a_i(x)\bmod\Z.
+\]
+Write $\Lambda_0$ and $\Lambda_{1/2}$ for the two positive
+conic lifts with respective phases $\theta$ and
+$\theta+1/2$.  Explicitly, if $\ell(q)$ is the spectral
+covector at $q\in S$, the first is
+\[
+ \Lambda_0=
+ \{(\pi(q),\theta(q);-\tau\Rea\ell(q),\tau):
+                q\in S,\ \tau>0\}.
+\]
+The two lifts are smooth, embedded and disjoint.
+
+\section{A multiplicative deformation and its lattices}
+
+Set
+\[
+ A=\Z_2,\quad O=A[\varpi],\quad K=\Q_2(\sqrt3),\quad
+ \varpi=1+\sqrt3,\quad
+ c=\frac2{\varpi^2}\in O^\times,\quad
+ q=\frac2\varpi=\varpi-2.
+\]
+For $n\ge1$ put $B_n=O[\eta]/(\eta^n)$,
+$D_n=K[\eta]/(\eta^n)$ and
+\begin{equation}\label{eq:fgh}
+ f_n=\varpi-\eta,\qquad
+ g_n=c(\varpi+\eta),\qquad
+ h_n=f_ng_n=2-c\eta^2.
+\end{equation}
+These are regular elements of $B_n$ and units of $D_n$.
+For $d\in\Q_2^\times$ write
+$u(d)=d\,2^{-v_2(d)}\in A^\times$, and define
+\begin{equation}\label{eq:Phi}
+ \Phi_n(d)=u(d)\,h_n^{v_2(d)}\in D_n^\times.
+\end{equation}
+This is a group homomorphism, compatible with reduction in
+$n$.  Replacing each nonzero entry of a monomial matrix
+by its image under $\Phi_n$ therefore gives a representation
+\[
+ \rho_n:\Gamma\longrightarrow\operatorname{GL}_r(D_n),
+ \qquad
+ \rho_n(\gamma)e_i=\Phi_n(d_{\gamma,i})
+                      e_{\sigma_\gamma(i)}.
+\]
+This uses the monomial condition: products have exactly one
+nonzero summand in each nonzero matrix entry.
+No additive extension of $\Phi_n$ or homomorphism on all of
+$\operatorname{GL}_r(\Q_2)$ is asserted.
+As a $K$-linear representation, $\rho_n$ has dimension $nr$.
+
+Define a decreasing one-dimensional lattice function in
+$D_n$ by
+\begin{equation}\label{eq:lattice}
+ L_n(s)=
+ \begin{cases}
+ h_n^mB_n,&m-\tfrac12\le s<m,\\
+ h_n^mf_nB_n,&m\le s<m+\tfrac12,
+ \end{cases}
+ \qquad m\in\Z .
+\end{equation}
+Thus $L_n(s+1)=h_nL_n(s)$.
+At each boundary we use the smaller, future-side lattice.
+The jump at an integer has factor $f_n$, and the jump at a
+half-integer has factor $g_n$.
+Every lattice is free of rank one over $B_n$.
+
+On $\widetilde X\times\R$ set
+\begin{equation}\label{eq:sheaf}
+ \cE_{n,(x,t)}
+    =\bigoplus_{i=1}^r L_n(t-a_i(x))e_i
+       \subset D_n^r.
+\end{equation}
+The strict boundary convention defines the ordinary sheaf
+of locally constant rational sections satisfying these
+lattice conditions.  Its generizations are the displayed
+inclusions.
+
+\begin{theorem}\label{thm:global}
+The sheaves \eqref{eq:sheaf} descend to $X\times S^1$ under
+the commuting actions
+\begin{equation}\label{eq:deck}
+ (\gamma,l):(x,t,v)\longmapsto
+       (\gamma x,t+l,h_n^l\rho_n(\gamma)v).
+\end{equation}
+Operators here use this deck-action convention; parallel-transport
+holonomy with endpoint identification has the inverse operator.
+They have free $B_n$-stalks of rank $r$, hence free
+$O$-stalks of rank $nr$, and flat rationalization.
+They form a compatible tower, with
+\[
+ \cE_{n+1}/\eta^n\cE_{n+1}\simeq\cE_n,\qquad
+ \eta^i\cE_n/\eta^{i+1}\cE_n\simeq\cP_K
+       \quad(0\le i<n),
+\]
+where $\cP_K$ is the actual strict-lattice sheaf of
+\eqref{eq:norm} after scalar extension to $K$, with the
+valuation normalized by $v_K(2)=1$.
+
+The nonzero microsupport of every $\cE_n$ is exactly
+$\Lambda_0\sqcup\Lambda_{1/2}$.  On both components its
+local normalized microstalk is $O/(\varpi^n)$.
+The endomorphism $\eta$ acts microlocally by $\varpi$ on
+$\Lambda_0$ and by $-\varpi$ on $\Lambda_{1/2}$.
+\end{theorem}
+\begin{proof}
+Let $s=t-a_i(x)$ and $k=k_{\gamma,i}$.
+At the transformed coordinate the relative time is
+\[
+ t+l-a_{\sigma_\gamma(i)}(\gamma x)=s+l+k.
+\]
+Equation~\eqref{eq:lattice} gives
+$L_n(s+l+k)=h_n^{l+k}L_n(s)$.
+On the other hand the coefficient action in
+\eqref{eq:deck} is $u(d_{\gamma,i})h_n^{l+k}$.
+Its unit factor preserves every lattice, proving
+equivariance and descent, including negative valuations.
+
+The stalk, tower and filtration assertions follow from the
+free generators in \eqref{eq:lattice}.
+Modulo $\eta$, their generators are $2^m$ and
+$2^m\varpi$, exactly the strict lattices
+$\{v\in K:v_K(v)>s\}$ for the normalized valuation.
+Also $\Phi_n(d)\bmod\eta=d$ and $h_n\bmod\eta=2$,
+so the quotient descent is the original one.
+After inverting $\varpi$ all lattices become $D_n^r$,
+with locally constant descent \eqref{eq:deck}.
+
+Locally the construction is a direct sum of one-dimensional
+positive-front sheaves.  Their two jump quotients are
+\[
+ B_n/(f_n)\simeq O/(\varpi^n),\qquad
+ B_n/(g_n)\simeq O/(\varpi^n).
+\]
+Regularity of $f_n,g_n$ makes these the single nonzero
+normalized microstalks.  There is no additional microsupport.
+Since $S$ is embedded, different labels have different
+covectors even when their phase heights agree.
+Their conormal directions therefore do not collide.
+The equations $\eta=\varpi$ and $\eta=-\varpi$ in the two
+quotients give the last assertion.
+\end{proof}
+
+\section{The canonical first extension is global}
+
+\begin{proposition}\label{prop:epsilon}
+The first extension
+\[
+ 0\longrightarrow\cP_K=\eta\cE_2
+   \longrightarrow\cE_2\longrightarrow\cP_K\longrightarrow0
+\]
+is the canonical ramified-descent extension
+\[
+ 0\longrightarrow\cP_K\xrightarrow{j}
+ O\otimes_A\Res_A\cP_K\xrightarrow{m}\cP_K\longrightarrow0,
+\]
+with $m(a\otimes p)=ap$ and
+$j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p)$,
+where $T$ is coefficient conjugation.
+The isomorphism respects its subobject and quotient.
+Consequently $\epsilon_{\cP_K}^2=0$ in the ambient
+$O$-sheaf category on $X\times S^1$.
+\end{proposition}
+\begin{proof}
+On each labeled coordinate, the first phase has the
+first-order factor $\varpi-\eta$; the second has
+$q+c\eta$.  These are exactly the two factors in the
+canonical extension calculation of \cite{Periodic}:
+conjugation on the intervening $\varpi O$-lattice has
+matrix $\sigma(\varpi)/\varpi=-c$.
+Thus the respective off-diagonal terms are $-1$ and $+c$.
+The identifications commute with the local generizations.
+
+We check the global transition maps, which are essential
+here.  The original coordinate lattice bases are
+$2^me_i$ or $2^m\varpi e_i$.
+An integer phase shift preserves which of these two types
+occurs.  Under $(\gamma,l)$ the new index is
+$m+l+k_{\gamma,i}$, and the matrix between these adapted
+bases is exactly the permutation with coefficient
+$u(d_{\gamma,i})\in A^\times$.
+In $\cE_2$ one has $h_2=2$ and $\Phi_2(d)=d$.
+Its adapted bases are $2^me_i$ or $2^mf_2e_i$, and the
+same transition coefficient is again $u(d_{\gamma,i})$,
+with no $\eta$ term.
+The canonical induced extension also commutes with this
+$A$-unit coefficient and permutation.
+Therefore the local identifications glue under every
+base deck transformation and the time-period seam.
+
+The filtration of $\cE_3$ has both adjacent extensions
+equal to this globally identified class.
+The usual extension-lifting exact sequence then gives
+$\epsilon_{\cP_K}^2=0$, as in \cite{Periodic}.
+Its rational monodromy is allowed to deform; it is not
+required to remain that of $\cP_K^{\oplus3}$.
+\end{proof}
+
+There is also a direct description of the micro-local systems.
+On a labeled component of $S$, a loop represented by
+$\gamma$ stabilizing $i$ changes $a_i$ by $-k_{\gamma,i}$.
+Following its front therefore uses the time deck shift
+$l=-k_{\gamma,i}$.  Equation~\eqref{eq:deck} reduces to
+the unit $u(d_{\gamma,i})$.
+With the positive-front normalization, the microlocal
+descent operator on either component is consequently
+$u(d_{\gamma,i})\bmod\varpi^n$.
+This is compatible with all levels of the tower.
+
+\section{Compact examples and limits}
+
+\begin{example}[Arbitrary rank on an abelian surface]
+Let $X=E\times E'$ and choose distinct
+$\chi_1,\ldots,\chi_r\in H^1(X,\Z)$.
+The representation
+\[
+ \rho(\gamma)=
+       \operatorname{diag}(2^{-\chi_1(\gamma)},\ldots,
+                            2^{-\chi_r(\gamma)})
+\]
+has spectral forms given by their harmonic holomorphic
+representatives.  These are distinct constant forms on
+the abelian surface, so their graphs are pairwise disjoint.
+The full spectral surface is a smooth disjoint union of
+$r$ copies of $X$.  Theorem~\ref{thm:global} gives the
+global tower for every $n$.
+\end{example}
+
+\begin{example}[A connected degree-three spectral cover]
+Let $E_2$ be an elliptic curve with an order-three
+automorphism $\zeta$ acting on $H^0(E_2,\Omega^1)$
+by a primitive cube root of unity.  Let $E_1$ be an
+elliptic curve and let $b\in E_1$ have exact order three.
+The action
+\[
+ g(z_1,z_2)=(z_1+b,\zeta z_2)
+\]
+on $Y=E_1\times E_2$ is free.  Thus $X=Y/\langle g\rangle$
+is a smooth projective surface and $Y\to X$ is etale
+of degree three.
+Choose a nonzero $\chi\in H^1(E_2,\Z)$, pulled back to $Y$,
+and induce the character $2^{-\chi}$ from $\pi_1(Y)$
+to $\pi_1(X)$.  This is an actual rank-three monomial
+$\Q_2$-representation with permutation cover $Y$.
+
+Its three spectral covectors on $Y$ are
+$\lambda,\zeta^*\lambda,(\zeta^2)^*\lambda$, where
+$\lambda$ is the nonzero harmonic holomorphic form of
+$\chi$.  They are distinct at every point.
+Consequently the covector morphism $Y\to T^*X$ is a
+closed embedding and its image is the full smooth
+connected spectral cover.  The theorem supplies the
+global full-circle tower on this compact example.
+\end{example}
+
+In both examples, and throughout the theorem, $R=0$.
+Thus this construction is not new ramification parity
+and does not settle the branched case.
+The homomorphism \eqref{eq:Phi} uses the multiplicative
+monomial coordinates; it supplies no analogous
+deformation for general matrices.
+Indeed, for $n\ge3$ one has
+\[
+ \Phi_n(1)+\Phi_n(1)=2\ne h_n=\Phi_n(2).
+\]
+Entrywise application to general matrices would already
+violate the elementary relation
+$(I+E_{12})^2=I+2E_{12}$.
+This only rules out that entrywise extension, not other
+representation-specific deformations.
+For $n\ge3$ the rational time-period operator
+$h_n=2-c\eta^2$ is genuinely non-scalar as a $K$-linear operator.
+This is consistent with the fixed-period obstruction
+of \cite{Periodic}, and is part of the construction,
+not a change left implicit.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Periodic} Companion note,
+\emph{Periodic polynomial lattice lifts with deformed rational monodromy},
+\path{periodic_polynomial_lattice_lifts.tex}.
+\bibitem{Cusp} Companion note,
+\emph{Polynomial lattice lifts at explicit harmonic cusps},
+\path{cusp_polynomial_lattice_lifts.tex}.
+\bibitem{DM}
+Y.~Deng and C.~Mese,
+\emph{Existence and unicity of pluriharmonic maps to Euclidean
+buildings and applications}, Theorem B,
+\url{https://ydeng.perso.math.cnrs.fr/harmonic2.pdf}.
+\end{thebibliography}
+\end{document}

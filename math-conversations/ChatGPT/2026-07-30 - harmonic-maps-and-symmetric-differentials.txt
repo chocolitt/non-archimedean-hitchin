@@ -1,0 +1,5238 @@
+Harmonic Maps and Symmetric Differentials
+=========================================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-07-30 09:56 EDT ──
+
+Let $X$ be a smooth projective complex variety. A $p$-adic representation of $\pi_1(X)$ yields a harmonic map from $X$ to a building, from which one may construct a bunch of symmetric differentials on $X$. Can you explain the construction and give some good references?
+
+
+── ASSISTANT ──
+
+Let \(K\) be a non-archimedean local field, \(G/K\) a semisimple algebraic group, and
+
+\[
+\rho:\pi_1(X)\longrightarrow G(K)
+\]
+
+a reductive representation. For a clean formulation one may assume that \(\rho\) is Zariski dense; otherwise one replaces \(G\) by the appropriate reductive Zariski closure and treats the central factor using the enlarged building.
+
+Strictly speaking, the harmonic map is not a map on \(X\), but a \(\rho\)-equivariant map
+
+\[
+\widetilde u:\widetilde X\longrightarrow \mathscr B(G,K)
+\]
+
+to the affine Bruhat–Tits building. Equivalently, downstairs it is a section
+
+\[
+u:X\longrightarrow \widetilde X\times_\rho \mathscr B(G,K)
+\]
+
+of the associated flat building bundle. For compact Kähler \(X\), the harmonic map is pluriharmonic in the appropriate sense. The direct construction below gives something nonzero when the action is unbounded; if \(\rho\) fixes a point of the building, one can take \(\widetilde u\) constant and the resulting differentials vanish.  [arXiv, https://arxiv.org/pdf/2206.11835, 2 additional sources]
+
+## 1. Differentiating the map on the regular locus
+
+Let \(R(u)\subset X\) be the regular locus: a point is regular when, after lifting a sufficiently small neighborhood to \(\widetilde X\), the image of \(\widetilde u\) is contained in a single apartment. Gromov–Schoen prove that \(R(u)\) is open, that \(\widetilde u\) is real analytic there, and that the singular set
+
+\[
+S(u):=X\setminus R(u)
+\]
+
+has real Hausdorff codimension at least \(2\). The map is locally Lipschitz on all of \(X\).  [IHES: Harmonic maps into singular spaces and <Emphasis Type="Italic">p </Emphasis>-adic superrigidity for lattices in groups of rank one, https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf, 1 additional source]
+
+Choose a simply connected open set \(U\subset R(u)\), a lift of \(U\) to \(\widetilde X\), and an apartment \(\mathscr A\) containing its image. Write \(V\) for the real vector space underlying \(\mathscr A\). After choosing an origin in the apartment, the restriction becomes a map
+
+\[
+u_U:U\longrightarrow V.
+\]
+
+The choice of origin does not affect its differential. Pluriharmonicity says that every real linear functional \(\lambda\in V^\vee\) gives a real pluriharmonic function
+
+\[
+\lambda\circ u_U.
+\]
+
+Consequently,
+
+\[
+\partial(\lambda\circ u_U)
+\]
+
+is a holomorphic \(1\)-form. Equivalently, the \((1,0)\)-part of the differential,
+
+\[
+\theta_U:=\partial u_U
+   \in H^0\!\left(U,\Omega_U^1\otimes_{\mathbf C}V_{\mathbf C}\right),
+\qquad
+V_{\mathbf C}=V\otimes_{\mathbf R}\mathbf C,
+\]
+
+is holomorphic.  [IHES: Harmonic maps into singular spaces and <Emphasis Type="Italic">p </Emphasis>-adic superrigidity for lattices in groups of rank one, https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf, 1 additional source]
+
+## 2. Why \(\theta_U\) does not quite glue
+
+Different choices of lift and apartment change \(u_U\) by an affine Weyl transformation. On an overlap one has, schematically,
+
+\[
+u_{U'}=w\circ u_U,\qquad
+w(x)=w_{\mathrm v}x+a,
+\]
+
+where \(a\) is a translation and \(w_{\mathrm v}\) belongs to the finite, vectorial Weyl group \(W_{\mathrm v}\).
+
+After differentiating, the translation disappears:
+
+\[
+\theta_{U'}=w_{\mathrm v}\theta_U.
+\]
+
+Thus \(\theta\) is a multivalued \(V_{\mathbf C}\)-valued holomorphic \(1\)-form, with finite monodromy group \(W_{\mathrm v}\). This is the essential mechanism: the affine ambiguity of the building becomes only a finite Weyl-group ambiguity after differentiation.  [arXiv, https://arxiv.org/pdf/2206.11835, 1 additional source]
+
+## 3. Applying Weyl-invariant polynomials
+
+Let
+
+\[
+P\in \mathbf C[V_{\mathbf C}]^{W_{\mathrm v}}
+     =\operatorname{Sym}(V_{\mathbf C}^\vee)^{W_{\mathrm v}}
+\]
+
+be homogeneous of degree \(d\). Evaluating \(P\) on the \(V_{\mathbf C}\)-valued form \(\theta_U\) gives
+
+\[
+P(\theta_U)\in H^0\!\left(U,\operatorname{Sym}^d\Omega_U^1\right).
+\]
+
+More explicitly, if \(\widetilde P\) denotes the symmetric \(d\)-linear polarization of \(P\), then
+
+\[
+P(\theta_U)(\xi_1,\ldots,\xi_d)
+ =
+ \widetilde P\bigl(\theta_U(\xi_1),\ldots,\theta_U(\xi_d)\bigr).
+\]
+
+Because \(P\) is \(W_{\mathrm v}\)-invariant,
+
+\[
+P(\theta_{U'})=P(w_{\mathrm v}\theta_U)=P(\theta_U),
+\]
+
+so these local tensors glue on \(R(u)\).
+
+One therefore obtains a graded algebra homomorphism
+
+\[
+\operatorname{Sym}(V_{\mathbf C}^\vee)^{W_{\mathrm v}}
+   \longrightarrow
+\bigoplus_{d\geq 0}
+H^0\!\left(R(u),\operatorname{Sym}^d\Omega_{R(u)}^1\right),
+\qquad
+P\longmapsto P(\theta).
+\]
+
+By Chevalley’s theorem, the invariant ring of a Weyl group is a polynomial algebra on \(r=\dim V\) homogeneous generators. Thus one gets \(r\) basic symmetric differentials, in the degrees of the basic Weyl invariants, together with all their polynomial combinations. Some of the basic differentials may vanish for a particular representation, but if \(u\) is nonconstant, not all invariant polynomials can vanish.
+
+This is formally the same invariant-theoretic operation that appears in the Hitchin map: a Weyl-multivalued \(1\)-form is sent to its Weyl-invariant “characteristic coefficients.”
+
+## 4. The concrete root-system construction
+
+There is a very explicit version, used by Brotbek–Daskalopoulos–Deng–Mese.
+
+Let
+
+\[
+\Phi=\{\alpha_1,\ldots,\alpha_m\}\subset V^\vee
+\]
+
+be the relative root system. On \(U\subset R(u)\), put
+
+\[
+\omega_j=\partial(\alpha_j\circ u_U)\in H^0(U,\Omega_U^1).
+\]
+
+The vectorial Weyl group permutes the roots, so changing apartments merely permutes the unordered collection
+
+\[
+\{\omega_1,\ldots,\omega_m\}.
+\]
+
+It is therefore a globally defined multivalued holomorphic \(1\)-form on \(R(u)\). Its formal characteristic polynomial
+
+\[
+\prod_{j=1}^m(T-\omega_j)
+ =
+ T^m+\sigma_1T^{m-1}+\cdots+\sigma_m
+\]
+
+has single-valued coefficients
+
+\[
+\sigma_k\in
+H^0\!\left(R(u),\operatorname{Sym}^k\Omega_{R(u)}^1\right).
+\]
+
+Here products of \(1\)-forms are taken in the symmetric algebra, not in the exterior algebra. The \(\sigma_k\) are simply the elementary symmetric polynomials in the branches \(\omega_j\).  [arXiv, https://arxiv.org/pdf/2206.11835, 1 additional source]
+
+This root construction is somewhat redundant—the root system contains both \(\alpha\) and \(-\alpha\), so many coefficients vanish or satisfy relations—but it has the advantage of being completely explicit. Passing instead to basic generators of \(\mathbf C[V_{\mathbf C}]^{W_{\mathrm v}}\) gives the more economical collection.
+
+## 5. Extension across the singular set
+
+It remains to pass from \(R(u)\) to all of \(X\). Since \(u\) is locally Lipschitz,
+
+\[
+|\omega_j|\leq C\,|du|
+\]
+
+locally, and hence every \(\sigma_k\) is locally bounded near \(S(u)\). Since \(S(u)\) has Hausdorff codimension at least \(2\), the relevant removable-singularity theorem for bounded holomorphic tensors extends each \(\sigma_k\) uniquely across \(S(u)\):
+
+\[
+\sigma_k\in H^0\!\left(X,\operatorname{Sym}^k\Omega_X^1\right).
+\]
+
+This is slightly subtler than ordinary Hartogs extension because \(S(u)\) need not be a complex analytic subset; the Hausdorff-dimension estimate and a theorem of Shiffman are used.  [arXiv, https://arxiv.org/pdf/2206.11835, 1 additional source]
+
+If \(u\) is nonconstant, \(du\neq0\) somewhere on the regular locus. Since the roots span \(V^\vee\) in the semisimple case, at least one \(\omega_j\) is nonzero there. If every coefficient \(\sigma_k\) vanished, the characteristic polynomial would be \(T^m\), forcing every branch \(\omega_j\) to vanish. Hence
+
+\[
+u\ \text{nonconstant}
+\quad\Longrightarrow\quad
+\sigma_k\neq0
+\quad\text{for at least one }k.
+\]
+
+This is the precise point at which unboundedness of the representation is used to obtain a nonzero differential.  [arXiv, https://arxiv.org/pdf/2206.11835, 1 additional source]
+
+For a smooth quasi-projective \(X\), the same argument, combined with the energy-growth estimates near the boundary, produces logarithmic symmetric differentials
+
+\[
+\sigma_k\in
+H^0\!\left(\overline X,
+ \operatorname{Sym}^k\Omega_{\overline X}^1(\log D)\right).
+\]
+
+ [arXiv, https://arxiv.org/pdf/2206.11835, 1 additional source]
+
+## 6. Two useful examples
+
+### A tree
+
+For \(G=\mathrm{SL}_2\), the building is a tree. On the regular locus the map locally takes values in a geodesic, so it is locally a real pluriharmonic function. There is no preferred orientation of the geodesic, and therefore the associated holomorphic \(1\)-form \(\omega\) is defined only up to
+
+\[
+\omega\longmapsto-\omega.
+\]
+
+Its square is nevertheless single-valued:
+
+\[
+q=\omega^2\in H^0\!\left(X,\operatorname{Sym}^2\Omega_X^1\right).
+\]
+
+On a curve this is the familiar holomorphic quadratic differential. Gromov–Schoen describe exactly this construction in §9 of their paper.  [IHES: Harmonic maps into singular spaces and <Emphasis Type="Italic">p </Emphasis>-adic superrigidity for lattices in groups of rank one, https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf]
+
+### \(\mathrm{GL}_n\)
+
+For \(\mathrm{GL}_n\), it is best to use the enlarged building, whose apartment is
+
+\[
+V=\mathbf R^n
+\]
+
+with \(W_{\mathrm v}=S_n\) acting by permutation. Locally one obtains
+
+\[
+\theta=(\omega_1,\ldots,\omega_n)
+\]
+
+defined up to permutation. Hence
+
+\[
+\prod_{i=1}^n(T-\omega_i)
+ =
+ T^n+s_1T^{n-1}+\cdots+s_n
+\]
+
+gives
+
+\[
+s_k\in H^0\!\left(X,\operatorname{Sym}^k\Omega_X^1\right),
+\qquad 1\leq k\leq n.
+\]
+
+For \(\mathrm{SL}_n\), or the reduced building of \(\mathrm{PGL}_n\), one has
+
+\[
+\omega_1+\cdots+\omega_n=0,
+\]
+
+so the degree-\(1\) coefficient vanishes and the basic invariant degrees are \(2,\ldots,n\). This explains the degree bound in the theorem that an unbounded semisimple
+
+\[
+\rho:\pi_1(X)\to\mathrm{GL}_n(K)
+\]
+
+produces a nonzero symmetric differential of some degree \(1\leq k\leq n\).  [UCLA Mathematics, https://www.math.ucla.edu/~totaro/papers/public_html/symmetric.pdf]
+
+## 7. Spectral or cameral cover
+
+The multivalued collection \(\{\omega_j\}\) can also be encoded by a finite branched cover
+
+\[
+\pi:X_{\mathrm{sp}}\longrightarrow X
+\]
+
+on which the branches become honest holomorphic \(1\)-forms. The coefficients \(\sigma_k\) of the characteristic polynomial define this spectral cover. In the general group-theoretic formulation one obtains a cameral cover governed by \(W_{\mathrm v}\). This is often the most geometric way to package the information, particularly when studying factorization or Shafarevich maps. Deng–Mese give a modern treatment of the multivalued form and its spectral cover, including appropriate uniqueness statements for the harmonic-map data.  [arXiv, https://arxiv.org/pdf/2410.07871, 1 additional source]
+
+## References
+
+1. **M. Gromov and R. Schoen**, *Harmonic maps into singular spaces and \(p\)-adic superrigidity for lattices in groups of rank one*, Publ. Math. IHÉS **76** (1992), 165–246. The relevant parts are Theorem 6.4 on the regular and singular loci, Theorem 7.3 on pluriharmonicity, and §9 for the tree/quadratic-differential construction.  [IHES: Harmonic maps into singular spaces and <Emphasis Type="Italic">p </Emphasis>-adic superrigidity for lattices in groups of rank one, https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf, 2 additional sources]
+
+2. **D. Brotbek, G. Daskalopoulos, Y. Deng and C. Mese**, *Pluriharmonic maps into buildings and symmetric differentials*, arXiv:2206.11835v4. Section 4.2, especially Lemma 4.3 and Proposition 4.4, is almost exactly the construction asked about: roots, multivalued holomorphic \(1\)-forms, the characteristic polynomial, extension, and nonvanishing. It also treats the quasi-projective logarithmic case.  [arXiv: [2206.11835] Pluriharmonic maps into buildings and symmetric differentials, https://arxiv.org/abs/2206.11835, 1 additional source]
+
+3. **B. Klingler**, *Symmetric differentials, Kähler groups and ball quotients*, Invent. Math. **192** (2013), 257–286. Theorem 1.6(ii) gives the compact Kähler \(p\)-adic statement and an explicit proof in this circle of ideas.  [Springer: Symmetric differentials, Kähler groups and ball quotients, https://link.springer.com/article/10.1007/s00222-012-0411-6?utm_source=chatgpt.com, 1 additional source]
+
+4. **Y. Brunebarbe, B. Klingler and B. Totaro**, *Symmetric differentials and the fundamental group*, Duke Math. J. **162** (2013), 2797–2813. Theorem 4.2 states the useful consequence: an unbounded semisimple \(n\)-dimensional representation over a non-archimedean local field gives a nonzero symmetric differential of degree at most \(n\).  [arXiv: [1204.6443] Symmetric differentials and the fundamental group, https://arxiv.org/abs/1204.6443, 1 additional source]
+
+5. **Y. Deng and C. Mese**, *Existence and unicity of pluriharmonic maps to Euclidean buildings and applications*, arXiv:2410.07871. Section 3 develops the multivalued \(1\)-form and spectral-cover viewpoint for reductive groups.  [arXiv: Existence and unicity of pluriharmonic maps to Euclidean buildings and applications, https://arxiv.org/abs/2410.07871, 1 additional source]
+
+6. For the older Shafarevich-map and factorization perspective, see **J. Jost and K. Zuo**, *Harmonic maps into Bruhat–Tits buildings and factorizations of \(p\)-adically unbounded representations of \(\pi_1\) of algebraic varieties. I*, J. Algebraic Geom. **9** (2000), 1–42; **L. Katzarkov**, *On the Shafarevich maps* (1997); and **K. Zuo**, *Kodaira dimension and Chern hyperbolicity of the Shafarevich maps…*, J. Reine Angew. Math. **472** (1996), 139–156.  [Institut Fourier: On fundamental groups of algebraic varieties and value distribution theory, https://aif.centre-mersenne.org/articles/10.5802/aif.2532/]
+
+The construction can therefore be summarized in one line:
+
+\[
+\boxed{
+\text{pluriharmonic map}
+\ \xrightarrow{\;\partial\;}
+\text{Weyl-multivalued holomorphic \(1\)-form}
+\ \xrightarrow{\;\mathbf C[V]^{W}\;}
+\text{global symmetric differentials}.
+}
+\]
+
+
+── USER  2 ──
+
+Does this tuple of symmetric differentials lie in the subscheme B_X of the Hitchin base defined by Chen and Ngo in the attached paper?
+
+
+── ASSISTANT ──
+
+## Yes—under the natural matching of Weyl data
+
+Let \(d=\dim X\). Assume that the complexification of the vector space underlying an apartment of the building is identified with a Cartan algebra
+
+\[
+\mathfrak a_{\mathbf C}\simeq \mathfrak t
+\]
+
+and that the vectorial Weyl group of the building is the Weyl group \(W\) used in defining the Chen–Ngô Hitchin base. This is the standard situation for a split \(p\)-adic group; in particular, it applies directly to \(\mathrm{GL}_n\), \(\mathrm{SL}_n\), or \(\mathrm{PGL}_n\), with the usual qualification about using the enlarged building for the central direction.
+
+Choose homogeneous generators
+
+\[
+c_1,\ldots,c_r\in \mathbf C[\mathfrak t]^W,
+\qquad
+\deg c_i=e_i.
+\]
+
+The building construction gives symmetric differentials
+
+\[
+a_i=c_i(\eta)\in H^0\!\left(X,\operatorname{Sym}^{e_i}\Omega_X^1\right),
+\qquad
+\eta=\partial u,
+\]
+
+where \(\eta\) is initially defined on the regular locus as a \(W\)-multivalued \(\mathfrak t\)-valued holomorphic \(1\)-form. Then
+
+\[
+a(u):=(a_1,\ldots,a_r)\in
+\mathcal A_X
+=
+\bigoplus_{i=1}^r
+H^0\!\left(X,\operatorname{Sym}^{e_i}\Omega_X^1\right)
+\]
+
+lies in
+
+\[
+\boxed{\mathcal B_X(\mathbf C)\subset \mathcal A_X(\mathbf C).}
+\]
+
+This is a direct consequence of the definition of \(\mathcal B_X\), rather than an application of Chen–Ngô’s theorem about complex Higgs bundles.
+
+## The local calculation
+
+Chen–Ngô consider the Weyl-polarization map
+
+\[
+\operatorname{pol}_W:\mathfrak t^d\longrightarrow
+A:=\prod_{i=1}^r\operatorname{Sym}^{e_i}(V_d^\vee).
+\]
+
+For
+
+\[
+(t_1,\ldots,t_d)\in\mathfrak t^d,
+\]
+
+its \(i\)-th component is the homogeneous polynomial
+
+\[
+(z_1,\ldots,z_d)
+\longmapsto
+c_i(z_1t_1+\cdots+z_dt_d).
+\]
+
+They define \(B\subset A\) to be the unique reduced closed subscheme through which \(\operatorname{pol}_W\) factors; equivalently, \(B\) is the reduced image of Weyl polarization. The global \(\mathcal B_X\) is obtained by twisting \(B\) by the frame bundle of \(T_X\).   Chen–Ngô’s Theorem 4.1 and the definition of \(\mathcal B_X\) appear in §§4–5.  [University of Chicago Mathematics, https://math.uchicago.edu/~ngo/Chen-Ngo.pdf, 2 additional sources]
+
+Now work on the regular locus \(X^\circ=R(u)\). Choose local holomorphic coordinates \(z_1,\ldots,z_d\) and an apartment containing the image of the harmonic map. Write
+
+\[
+\eta=\partial u
+=\sum_{j=1}^d \eta_j\,dz_j,
+\qquad
+\eta_j\in\mathfrak t.
+\]
+
+Then the symmetric differential \(a_i=c_i(\eta)\) is characterized by
+
+\[
+a_i\!\left(\sum_{j=1}^d z_j\frac{\partial}{\partial z_j}\right)
+=
+c_i\!\left(\sum_{j=1}^d z_j\eta_j\right).
+\]
+
+Therefore, in this coordinate trivialization,
+
+\[
+(a_1,\ldots,a_r)
+=
+\operatorname{pol}_W(\eta_1,\ldots,\eta_d).
+\]
+
+Consequently the tuple lands in \(B\), by the very definition of \(B\).
+
+Changing the apartment changes \((\eta_1,\ldots,\eta_d)\) by the diagonal action of \(W\), while changing the coordinates on \(X\) acts by \(\mathrm{GL}_d\). Since \(\operatorname{pol}_W\) is \(W\)-invariant and \(\mathrm{GL}_d\)-equivariant, this gives intrinsically a factorization
+
+\[
+X^\circ
+\longrightarrow
+(\mathfrak t^d/\!/W)/\mathrm{GL}_d
+\longrightarrow
+B/\mathrm{GL}_d
+\hookrightarrow
+A/\mathrm{GL}_d.
+\]
+
+Thus the tuple belongs to \(\mathcal B_X\) on the regular locus.
+
+## Extension across the singular locus
+
+The symmetric differentials \(a_i\) extend holomorphically across
+
+\[
+S(u)=X\setminus X^\circ.
+\]
+
+Let \(\mathcal I_B\) be the ideal defining the associated \(B\)-subbundle inside the associated \(A\)-bundle. Its pullback by the extended section \(a(u)\) vanishes on \(X^\circ\), because there the section is explicitly the Weyl polarization of \(\eta\).
+
+Since \(X\) is reduced and \(X^\circ\) is dense, a holomorphic function or section vanishing on \(X^\circ\) vanishes on all of \(X\). Hence
+
+\[
+a(u)^*\mathcal I_B=0
+\]
+
+globally. Thus the global map factors through \(B/\mathrm{GL}_d\), and the extended tuple is genuinely a \(\mathbf C\)-point of the closed subscheme \(\mathcal B_X\), not merely a point of its underlying topological set.
+
+In particular, one does **not** need Chen–Ngô’s conjectural equality between their thickening \(B'\) and \(B\). The harmonic-map construction already comes from a Cartan-valued object on the regular locus, so it lands directly in the reduced Weyl-polarization image \(B\).
+
+## Relation with the cameral cover
+
+The \(W\)-multivalued form \(\eta\) is more naturally regarded as a section of the twisted quotient
+
+\[
+(\mathfrak t^d/\!/W)_{T_X}.
+\]
+
+Chen–Ngô prove that, because \(X\) is normal and
+
+\[
+\mathfrak t^d/\!/W\longrightarrow B
+\]
+
+is the normalization, a point of \(\mathcal B_X\) lifts to this quotient and hence defines a cameral cover.   [University of Chicago Mathematics, https://math.uchicago.edu/~ngo/Chen-Ngo.pdf]
+
+For the building-derived point, this cameral cover is the algebraic packaging of the operation of choosing—or ordering—the local apartment branches of \(\eta\). Over the locus where the datum is regular semisimple, it is the natural \(W\)-cover associated with those branches.
+
+## The \(\mathrm{GL}_n\) case
+
+For \(G=\mathrm{GL}_n\), locally one has an unordered collection of holomorphic \(1\)-forms
+
+\[
+\{\omega_1,\ldots,\omega_n\},
+\]
+
+coming from the \(n\) apartment coordinates. The symmetric differentials are
+
+\[
+\prod_{j=1}^n(T-\omega_j)
+=
+T^n+a_1T^{n-1}+\cdots+a_n.
+\]
+
+At each \(x\in X\), the unordered collection
+
+\[
+[\omega_1(x),\ldots,\omega_n(x)]
+\]
+
+is a length-\(n\) zero-cycle in \(T_x^*X\). Chen–Ngô identify
+
+\[
+\mathfrak t^d/\!/S_n
+\simeq
+\operatorname{Chow}_n(\mathbf A^d),
+\]
+
+and \(B\) with its closed image in the ordinary Hitchin base. Thus the building construction gives directly a section of the relative Chow scheme
+
+\[
+\operatorname{Chow}_n(T^*X/X)\longrightarrow X,
+\]
+
+which is exactly a point of \(\mathcal B_X\).  [University of Chicago Mathematics, https://math.uchicago.edu/~ngo/Chen-Ngo.pdf, 1 additional source]
+
+For the reduced \(\mathrm{PGL}_n\)-building one has
+
+\[
+\omega_1+\cdots+\omega_n=0,
+\]
+
+so the point lies in the \(\mathrm{SL}_n/\mathrm{PGL}_n\) slice of the \(\mathrm{GL}_n\) base. The enlarged \(\mathrm{GL}_n\)-building restores the degree-one, central component.
+
+## The \(\mathrm{SL}_2\) check
+
+Chen–Ngô’s Example 4.3 makes the assertion especially transparent. For \(G=\mathrm{SL}_2\) and \(d=2\), the Weyl group acts by sign on the one-dimensional Cartan, and
+
+\[
+B\subset\operatorname{Sym}^2(\mathbf A^2)\simeq\mathbf A^3
+\]
+
+is defined by
+
+\[
+B^2-4AC=0.
+\]
+
+If the building differential is locally
+
+\[
+\omega=p\,dz_1+q\,dz_2,
+\]
+
+then
+
+\[
+\omega^2
+=
+p^2dz_1^2+2pq\,dz_1dz_2+q^2dz_2^2.
+\]
+
+Thus
+
+\[
+(A,B,C)=(p^2,2pq,q^2)
+\]
+
+and automatically
+
+\[
+B^2-4AC=0.
+\]
+
+So the quadratic differential produced from the tree lies exactly on Chen–Ngô’s quadratic cone \(B_X\).  [University of Chicago Mathematics, https://math.uchicago.edu/~ngo/Chen-Ngo.pdf]
+
+## Qualification concerning the “root tuple”
+
+If by “the tuple” one means the basic invariant tuple
+
+\[
+\bigl(c_1(\eta),\ldots,c_r(\eta)\bigr),
+\]
+
+then it literally belongs to the Chen–Ngô Hitchin base \(\mathcal A_X^G\) and lies in \(\mathcal B_X^G\).
+
+If instead one means the more redundant tuple
+
+\[
+\prod_{\alpha\in\Phi}(T-\alpha(\eta))
+=
+T^{|\Phi|}+\sigma_1T^{|\Phi|-1}+\cdots+\sigma_{|\Phi|},
+\]
+
+then the \(\sigma_k\) are not generally the chosen basic coordinates of \(\mathcal A_X^G\). Nevertheless, each coefficient is obtained from a \(W\)-invariant polynomial
+
+\[
+P_k(t)=e_k\bigl(\{\alpha(t)\}_{\alpha\in\Phi}\bigr)
+\in\mathbf C[\mathfrak t]^W,
+\]
+
+so \(P_k\) is a polynomial in \(c_1,\ldots,c_r\). Consequently
+
+\[
+\sigma_k=P_k(\eta)
+\]
+
+is a polynomial expression, using symmetric tensor products, in the basic tuple \(a(u)\). Thus the root tuple is a redundant representation-theoretic image of the same point of \(\mathcal B_X^G\). Equivalently, viewed as the characteristic coefficients of the unordered collection \(\{\alpha(\eta)\}_{\alpha\in\Phi}\), it lies in the corresponding \(\mathrm{GL}_{|\Phi|}\)-version of \(\mathcal B_X\).
+
+For a nonsplit \(p\)-adic group, the same conclusion holds after defining \(B_X\) using the complexified apartment and the **relative** vectorial Weyl group, or after passing to a splitting field and comparing with the appropriate absolute Cartan data. Without such a matching, \(B_X\) and the building tuple are attached to different Weyl representations, so the assertion is not literally formulated.
+
+
+── USER  3   ·   2026-08-09 16:31 EDT ──
+
+I am wondering if one can show that in fact these points lie not just in the Chen-Ngo Hitchin base, but in fact in the image of the Hitchin map on the moduli of polystable Higgs bundles with vanishing Chern classes. To prove this one wants to produce a reflexive rank 1 sheaf on the spectral cover, with appropriate invariants. I’m wondering if one can do this with the translations a appearing in the indeterminacy of the harmonic map u (for example, by appropriate exponentiation). Of course don’t feel limited to this strategy.
+
+
+── ASSISTANT ──
+
+## Current status
+
+Let
+
+\[
+\mathcal S^{\mathrm{NA},F}_{X,r}
+:=\{b_\rho:\rho:\pi_1(X)\to \mathrm{GL}_r(F)\}
+\subset B_X^r
+\]
+
+be the building-derived locus, and let
+
+\[
+\mathcal S^{\mathrm{Dol}}_{X,r}
+:=h_X\bigl(M^r_{X,\mathrm{Dol}}\bigr)
+\subset B_X^r
+\]
+
+be the image of the Dolbeault moduli space of polystable Higgs bundles with vanishing rational Chern classes.
+
+My assessment is that the general inclusion
+
+\[
+\boxed{\mathcal S^{\mathrm{NA},F}_{X,r}\subseteq
+\mathcal S^{\mathrm{Dol}}_{X,r}}
+\]
+
+is not presently proved. He–Liu–Mok explicitly ask a stronger question, namely whether \(b_\rho\) equals the Hitchin datum of the complex representation obtained from \(\rho\) through an abstract field embedding \(F\hookrightarrow\mathbf C\).  [arXiv: https://arxiv.org/pdf/2401.15852, https://arxiv.org/pdf/2401.15852] I did not find a later general solution of the weaker inclusion above.
+
+There are, however, broad classes of varieties for which the answer is now affirmative for the simple reason that **every** point of \(B_X^r\) is in the Dolbeault image. An April 2026 preprint of Patel–Weissmann proves this when \(K_X\) is numerically trivial, and more generally under a condition excluding divisorial zero loci of certain symmetric differentials. In fact, their construction produces an étale-trivializable underlying vector bundle.  [arXiv: https://arxiv.org/html/2604.03217v1, https://arxiv.org/html/2604.03217v1, 1 additional source]
+
+A useful warning is that the stronger field-embedding equality seems too strong as stated. For example, let \(X\) be an elliptic curve, \(F=\mathbf Q_3\), and
+
+\[
+\rho(m,n)=
+\begin{pmatrix}
+2^m&0\\0&2^{-m}
+\end{pmatrix}.
+\]
+
+Its image lies in \(\mathrm{SL}_2(\mathbf Z_3)\), so the building map is constant and \(b_\rho=0\). But every abstract embedding \(\mathbf Q_3\hookrightarrow\mathbf C\) fixes \(2\), and the resulting complex character is nonunitary. Its nonabelian-Hodge Higgs field is
+
+\[
+\begin{pmatrix}\alpha&0\\0&-\alpha\end{pmatrix}
+\]
+
+for a nonzero holomorphic \(1\)-form \(\alpha\), hence has nonzero quadratic Hitchin invariant. Thus the appropriate target is existence of **some** complex local system with Hitchin datum \(b_\rho\), not necessarily the complexification of \(\rho\).
+
+## A case where exponentiating the translations works completely
+
+Suppose first that an irreducible factor \(t\) of \(b_\rho\) has normalized spectral cover
+
+\[
+\pi:Y\longrightarrow X
+\]
+
+which is finite étale. Let
+
+\[
+\lambda\in H^0(Y,\pi^*\Omega_X^1)=H^0(Y,\Omega_Y^1)
+\]
+
+be the corresponding eigenform.
+
+On the universal cover of \(Y\), choose a holomorphic primitive \(F\) of \(\lambda\). The real parts of the periods are precisely the translations occurring in the apartment-valued harmonic map, up to the conventional factor of \(2\). Thus one obtains the rank-one character
+
+\[
+\chi_\lambda(\gamma)
+=
+\exp\left(2\operatorname{Re}\int_\gamma\lambda\right).
+\]
+
+After adjusting the sign convention, the rank-one nonabelian Hodge correspondence sends \(\chi_\lambda\) to
+
+\[
+(\mathcal O_Y,\lambda).
+\]
+
+One can also multiply \(\chi_\lambda\) by an arbitrary unitary character; this changes the underlying line bundle by an element of \(\operatorname{Pic}^0(Y)\) without changing the eigenform.
+
+Because \(\pi\) is étale, one can induce this local system:
+
+\[
+\mathbb V_\lambda:=\pi_*\mathbb L_\lambda.
+\]
+
+Its Dolbeault object is
+
+\[
+(E_\lambda,\theta_\lambda)
+=
+\bigl(\pi_*\mathcal O_Y,\ \text{multiplication by }\lambda\bigr).
+\]
+
+It is polystable, its Chern classes vanish, and its characteristic polynomial is \(t\). Repeating irreducible factors with their multiplicities gives a Dolbeault Higgs bundle with Hitchin datum \(b_\rho\).
+
+This gives the following concrete criterion:
+
+\[
+\boxed{
+\begin{minipage}{0.82\linewidth}
+If every normalized spectral cover associated with an irreducible factor of \(b_\rho\) is finite étale, then \(b_\rho\in\mathcal S^{\mathrm{Dol}}_{X,r}\). Moreover, the apartment translations may be exponentiated to construct a particular Betti lift.
+\end{minipage}}
+\]
+
+Patel–Weissmann use essentially the simpler choice \(\mathcal O_Y\): finite étale pushforward is étale-trivializable, hence polystable with vanishing Chern classes.  [arXiv: https://arxiv.org/html/2604.03217v1, https://arxiv.org/html/2604.03217v1, 1 additional source] Purity shows that the normalization is étale whenever the branch locus has codimension at least two; this is the mechanism behind their results.  [arXiv: https://arxiv.org/html/2604.03217v1, https://arxiv.org/html/2604.03217v1]
+
+Consequently the desired conclusion holds, in particular, when:
+
+- \(K_X\) is numerically trivial;
+
+- \(X\) is \(r\)-small in the sense of Patel–Weissmann;
+
+- more individually, the normalized covers of the irreducible factors of \(b_\rho\) are étale;
+
+- in rank two, \(X\) has Picard number one, by a theorem of He–Liu.  [arXiv: https://arxiv.org/pdf/2310.18934, https://arxiv.org/pdf/2310.18934]
+
+The real difficulty is therefore concentrated at **divisorial ramification**.
+
+## What the translations give on the regular semisimple locus
+
+Let \(X^\circ\) be a locus on which the harmonic map is locally apartment-valued. Choose apartment coordinates
+
+\[
+u_i:U_i\longrightarrow\mathfrak a.
+\]
+
+On an overlap,
+
+\[
+u_j=w_{ij}u_i+a_{ij},
+\qquad
+w_{ij}\in W,\quad a_{ij}\in\mathfrak a.
+\]
+
+Since \(u_i\) is pluriharmonic, locally there is a holomorphic map
+
+\[
+F_i:U_i\longrightarrow\mathfrak t_{\mathbf C}
+\]
+
+with
+
+\[
+u_i=\operatorname{Re}F_i,
+\qquad
+\partial u_i=\frac12\,dF_i.
+\]
+
+After changing \(F_i\) by imaginary constants,
+
+\[
+F_j=w_{ij}F_i+c_{ij},
+\qquad
+\operatorname{Re}c_{ij}=a_{ij},
+\]
+
+where \(c_{ij}\) is locally constant.
+
+If these are honest affine cocycle data, one may attempt to set
+
+\[
+g_{ij}:=\exp(c_{ij})\,\dot w_{ij}\in N(T_{\mathbf C}),
+\]
+
+where \(\dot w_{ij}\) is a lift of \(w_{ij}\). For \(\mathrm{GL}_r\), permutation matrices provide a splitting
+
+\[
+N(T_{\mathbf C})=T_{\mathbf C}\rtimes S_r,
+\]
+
+so there is no normalizer-extension obstruction. After passing to the cameral cover, the \(W\)-part disappears and the \(\exp(c_{ij})\) define rank-one flat objects.
+
+Thus your proposal is exactly right on \(X^\circ\): it constructs the **abelian Betti datum** associated with the harmonic map.
+
+There are two limitations even before considering Chern classes.
+
+First, the transformations between apartments need not constitute a globally well-defined affine-Weyl cocycle. If the image lies in a wall or a lower-dimensional flat, the transition isometries are not unique; different choices can differ by the pointwise stabilizer of the image. For an action preserving a global apartment this problem disappears, and exponentiation gives a complete proof.
+
+Second, around a reflection divisor the cameral cover has nontrivial \(W\)-monodromy. This is monodromy of the **eigenlines**, not monodromy of a smooth flat bundle on \(X\). A meridian around a divisor is trivial after inclusion into \(X\), so a local system on \(X\) cannot simply retain the reflection monodromy seen by the eigenlines. The off-diagonal, nonabelian gluing which makes the flat bundle regular through the branch divisor is not encoded by the translation constants.
+
+This is reflected very precisely in Donagi–Gaitsgory’s description. For a fixed cameral cover, Higgs bundles form a gerbe banded by a sheaf of regular-centralizer tori; when nonempty, their isomorphism classes are a torsor under an \(H^1\). The gerbe class contains both a twist along the ramification divisors and, for some groups, a shift coming from the extension
+
+\[
+1\longrightarrow T\longrightarrow N(T)\longrightarrow W\longrightarrow1.
+\]
+
+Exponentiating \(a_{ij}\) gives a candidate \(H^1\)-class on the regular locus, but does not by itself provide the ramification twist or neutralize the \(H^2\)-obstruction.  [arXiv: https://arxiv.org/pdf/math/0005132, https://arxiv.org/pdf/math/0005132, 1 additional source]
+
+## The decisive obstruction: translations do not change rational Chern classes
+
+Let
+
+\[
+\pi:Y\longrightarrow X
+\]
+
+be a finite spectral cover, temporarily assumed smooth enough for ordinary Grothendieck–Riemann–Roch, and let \(\mathcal F\) be a rank-one sheaf on \(Y\). The topological condition on
+
+\[
+E=\pi_*\mathcal F
+\]
+
+is
+
+\[
+\operatorname{ch}(E)=r.
+\]
+
+GRR says
+
+\[
+\operatorname{ch}(\pi_*\mathcal F)\operatorname{td}(X)
+=
+\pi_*\bigl(\operatorname{ch}(\mathcal F)\operatorname{td}(Y)\bigr).
+\tag{1}
+\]
+
+Now let \(\mathcal M_\rho\) be the flat line bundle obtained by exponentiating the translations. Rationally,
+
+\[
+\operatorname{ch}(\mathcal M_\rho)=1.
+\]
+
+Therefore
+
+\[
+\operatorname{ch}\bigl(\pi_*(\mathcal F\otimes\mathcal M_\rho)\bigr)
+=
+\operatorname{ch}(\pi_*\mathcal F).
+\tag{2}
+\]
+
+So the translation object can move one around a Picard or Prym component, but it cannot move between components having different Chern invariants.
+
+This already appears on a curve. If
+
+\[
+\pi:Y\longrightarrow C
+\]
+
+is a ramified degree-\(r\) cover with ramification divisor \(R\), then for a line bundle \(M\)
+
+\[
+\deg(\pi_*M)=\deg M-\frac12\deg R.
+\]
+
+The exponentiated translation bundle has degree zero, so its pushforward has degree
+
+\[
+-\frac12\deg R,
+\]
+
+not zero. One needs a line bundle of degree \(\deg R/2\)—classically, a half-ramification or theta-characteristic correction. The translation bundle can then be tensored onto that correction.
+
+There is a particularly transparent higher-dimensional double-cover calculation. Suppose a double cover is determined by a line bundle \(A\) and a branch section in \(A^2\), so that
+
+\[
+\pi_*\mathcal O_Y=\mathcal O_X\oplus A^{-1},
+\qquad
+\omega_{Y/X}\simeq\pi^*A.
+\]
+
+If \(S^2=A\), the natural half-ramification correction gives
+
+\[
+\pi_*\pi^*S=S\oplus S^{-1}.
+\]
+
+It kills \(c_1\), but
+
+\[
+c_2(S\oplus S^{-1})
+=
+-c_1(S)^2
+=
+-\frac14c_1(A)^2.
+\]
+
+On a curve this term is invisible; on a surface or higher-dimensional variety it generally is not. Thus even the half-ramification correction is insufficient to kill all Chern classes.
+
+Formally, if \(\mathcal F=\omega_{Y/X}^{1/2}\), then
+
+\[
+\operatorname{ch}(\mathcal F)\operatorname{td}(T_\pi)
+=
+\widehat A(T_\pi).
+\]
+
+The degree-two obstruction vanishes, but higher even components of the \(\widehat A\)-class remain. This explains why the curve construction does not automatically generalize.
+
+There is also a simple analytic reason no hidden ramification divisor should emerge from exponentiating the potentials. The harmonic map is locally Lipschitz. On the normalized cameral cover, the real part of a local potential is therefore bounded near a branch point. Its exponential has bounded, nonzero norm and extends without a zero or pole. The natural extension of the translation line consequently has no half-ramification divisor.
+
+So I would not expect exponentiation of the \(a_{ij}\) **alone** to produce the correct spectral sheaf.
+
+## Reflexive rank one is not quite the correct condition
+
+For a finite spectral morphism \(\pi:Y\to X\), one wants
+
+\[
+E=\pi_*\mathcal F
+\]
+
+to be locally free. If \(X\) is regular and \(\mathcal F\) is maximal Cohen–Macaulay over \(Y\), then \(\pi_*\mathcal F\) is locally free. But in dimension at least three, a rank-one reflexive sheaf only has depth at least two; it need not be maximal Cohen–Macaulay.
+
+This is why Chen–Ngô formulate their higher-dimensional spectral correspondence using maximal Cohen–Macaulay sheaves of generic rank one, not merely reflexive sheaves.  They also explicitly emphasize that this does not by itself prove nonemptiness: the spectral cover may fail to be Cohen–Macaulay, and there is no general recipe for constructing the required MCM sheaf.  On surfaces they construct a canonical finite Cohen–Macaulayfication and thereby obtain nonempty ordinary Hitchin fibers, but this does not impose vanishing Chern classes or Dolbeault polystability.
+
+Moreover, if the normalization \(Y\) is smooth, a rank-one reflexive sheaf is simply a line bundle. It then has too few higher-codimension parameters to correct arbitrary higher Chern characters. One may genuinely need:
+
+- a nontrivial Néron–Severi/Prym component of the Picard group;
+
+- a rank-one MCM module on a singular Cohen–Macaulay model;
+
+- or codimension-two and higher corrections carried by the nonnormal spectral scheme.
+
+## A corrected form of the translation strategy
+
+The object to look for should have the form
+
+\[
+\boxed{
+\mathcal F_\rho
+=
+\mathcal F_{\mathrm{top}}(b_\rho)
+\otimes
+\mathcal M_{\mathrm{trans}}(\rho).
+}
+\tag{3}
+\]
+
+Here:
+
+- \(\mathcal M_{\mathrm{trans}}(\rho)\) is the flat or Picard-\(0\) object obtained by exponentiating the translations;
+
+- \(\mathcal F_{\mathrm{top}}(b_\rho)\) is a ramification and higher-codimension correction depending on the spectral datum.
+
+For \(\mathrm{GL}_r\), the desired properties of \(\mathcal F_{\mathrm{top}}\) are:
+
+\[
+\begin{aligned}
+&\mathcal F_{\mathrm{top}}
+   \text{ is rank-one MCM on an appropriate CM spectral cover};\\
+&\pi_*\mathcal F_{\mathrm{top}}
+   \text{ is locally free};\\
+&\operatorname{ch}(\pi_*\mathcal F_{\mathrm{top}})=r;\\
+&\text{each irreducible spectral factor has slope zero};\\
+&\text{the tautological action gives characteristic polynomial }b_\rho.
+\end{aligned}
+\tag{4}
+\]
+
+In the singular setting, the Chern-class condition is most cleanly expressed using the Baum–Fulton–MacPherson Riemann–Roch transformation:
+
+\[
+\pi_*\tau_Y(\mathcal F_{\mathrm{top}})
+=
+r\,\operatorname{td}(X)\cap[X].
+\tag{5}
+\]
+
+For a finite flat cover and a line bundle, the determinant condition begins with
+
+\[
+\det(\pi_*\mathcal F)
+\simeq
+\operatorname{Nm}_{Y/X}(\mathcal F)
+\otimes
+\det(\pi_*\mathcal O_Y).
+\tag{6}
+\]
+
+The translation bundle changes the norm only by a \(\operatorname{Pic}^0(X)\)-class, so the Néron–Severi part of (6) must already be solved by \(\mathcal F_{\mathrm{top}}\).
+
+In codimension one, I would expect
+
+\[
+\mathcal F_{\mathrm{top}}
+\sim \omega_{Y/X}^{1/2}
+\]
+
+or its cameral/root-theoretic analogue. This is the spectral manifestation of the Donagi–Gaitsgory ramification twist. In codimension at least two, further MCM or \(K\)-theoretic corrections are needed to eliminate the higher Todd terms.
+
+For a general reductive group, replace \(\mathcal F_{\mathrm{top}}\) by a torsor under the regular-centralizer group scheme \(J_{b_\rho}\). The program becomes:
+
+1. Exponentiate the affine translations to obtain a \(J_{b_\rho}\)-torsor on the regular semisimple locus.
+
+2. Extend it across reflection divisors with the prescribed cameral ramification trivializations.
+
+3. Neutralize the Donagi–Gaitsgory gerbe, including the normalizer/Tits-extension shift.
+
+4. Choose the component whose associated \(G\)-bundle has vanishing characteristic classes.
+
+This is, in my view, the most precise formulation of what the translations can and cannot accomplish.
+
+## A different approach: closedness and degeneration
+
+There is another potentially powerful route that avoids constructing \(\mathcal F_\rho\) directly.
+
+The restricted Hitchin morphism
+
+\[
+h_X:M^r_{X,\mathrm{Dol}}\longrightarrow B_X^r
+\]
+
+is proper, so its image is closed.  [arXiv: https://arxiv.org/pdf/2401.15852, https://arxiv.org/pdf/2401.15852, 1 additional source] Therefore it would suffice to produce a family of complex semisimple local systems whose rescaled Hitchin data converge to \(b_\rho\).
+
+More precisely, suppose there are complex representations \(\rho_\nu\) with nonabelian-Hodge Higgs fields \(\theta_\nu\), and positive numbers \(R_\nu\to\infty\), such that
+
+\[
+h_X\left(E_\nu,\frac{\theta_\nu}{R_\nu}\right)
+\longrightarrow b_\rho.
+\]
+
+Then closedness immediately gives
+
+\[
+b_\rho\in\mathcal S^{\mathrm{Dol}}_{X,r}.
+\]
+
+For an equal-characteristic representation over \(\mathbf C((t))\) which actually comes from an algebraic or analytic arc of the complex character variety, this is a natural WKB/Morgan–Shalen type strategy. The main analytic task is to identify the limiting complex harmonic maps with the given building map. For mixed-characteristic fields such as \(\mathbf Q_p\), a direct one-parameter complex degeneration is substantially less natural because the \(p\)-adic valuation is nontrivial on \(\mathbf Q\).
+
+## Rank-one buildings provide encouraging evidence
+
+For tree targets, Gromov–Schoen show that a nonconstant equivariant pluriharmonic map, under the standard non-elementary hypotheses, factors through a holomorphic map to a Riemann surface; the associated quadratic differential is pulled back from that surface.  [IHES: https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf, https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/785.pdf, 1 additional source]
+
+In that situation one may choose a degree-zero polystable Higgs bundle on the curve with the required quadratic differential—surjectivity of the curve Hitchin map is classical—and pull back the corresponding semisimple local system. This produces a topologically trivial polystable Higgs bundle on \(X\) with the building-derived quadratic differential. Elementary actions preserving a geodesic are handled directly by exponentiating translations.
+
+Thus, modulo the usual orbifold and descent bookkeeping, the desired statement should be accessible for rank-one buildings. The genuinely new obstruction begins with higher-rank branching and higher-dimensional Chern classes.
+
+## Conclusion
+
+The translations \(a_{ij}\) are meaningful and useful: after exponentiation they give precisely the abelian Betti/Picard-\(0\) parameter on the regular cameral cover. They solve the problem when the normalized spectral cover is étale, and they should form one factor of the general answer.
+
+They do not, by themselves, provide:
+
+- the ramification twist at reflection divisors;
+
+- the normalizer-gerbe neutralization;
+
+- the nonzero Néron–Severi or compactified-Picard component required by \(c_1=0\);
+
+- the higher-codimension correction required by \(c_2,c_3,\ldots=0\);
+
+- or the maximal Cohen–Macaulay property needed for a locally free pushforward.
+
+The most plausible spectral construction is therefore not merely
+
+\[
+\exp(a_{ij}),
+\]
+
+but rather
+
+\[
+\mathcal F_{\mathrm{top}}(b_\rho)\otimes
+\mathcal M_{\mathrm{trans}}(\rho),
+\]
+
+with \(\mathcal F_{\mathrm{top}}\) carrying the half-ramification, gerbe, and higher Riemann–Roch corrections. The most tractable next calculation is the local simple-reflection model: compare the affine-Weyl/Tits cocycle supplied by the building with the Donagi–Gaitsgory ramification twist, first for \(\mathrm{SL}_2\) and then for a single simple branch in \(\mathrm{GL}_r\).
+
+
+── USER  4 ──
+
+Ok, search for a construction of F_{top}.
+
+
+── ASSISTANT ──
+
+## What the search turns up
+
+There is a precise existing notion that is very close to the desired \(\mathcal F_{\mathrm{top}}\):
+
+\[
+\boxed{\text{a rank-one relative Ulrich/MCM sheaf on the spectral cover.}}
+\]
+
+It gives an actual construction in several ramified cases, especially double and cyclic covers, via matrix factorizations. It is stronger than necessary—its pushforward is trivial rather than merely having vanishing Chern classes—but it is exactly the right strong model.
+
+I did **not** find a universal construction for arbitrary Chen–Ngô spectral data, nor a construction in the literature directly from the affine translations of the building map. This is consistent with two facts. Chen–Ngô explicitly say that, in general, they do not know a recipe for producing the required rank-one MCM sheaf on the spectral cover.  Moreover, the restricted Dolbeault Hitchin map is not surjective for arbitrary varieties and arbitrary spectral points.  [arXiv: The Hitchin morphism for K-trivial varieties, https://arxiv.org/pdf/2604.03217] For building-derived points, the situation remains open: Lam–Litt still formulate a related quadratic compatibility between building Hopf differentials and the Hitchin image as a question.  [arXiv: p-Curvature and Non-Abelian Cohomology, https://arxiv.org/pdf/2601.07933]
+
+What does emerge is a fairly concrete program.
+
+---
+
+## 1. The exact sheaf-theoretic target
+
+Let
+
+\[
+\pi:Y_b\longrightarrow X
+\]
+
+denote a finite Cohen–Macaulay spectral cover, or a finite Cohen–Macaulayfication of the Chen–Ngô spectral cover, equipped with its map to \(T^*X\).
+
+Chen–Ngô’s spectral correspondence says that a Higgs bundle over \(b\) corresponds to a maximal Cohen–Macaulay sheaf \(\mathcal F\) of generic rank one on \(Y_b\). The MCM condition ensures that
+
+\[
+E:=\pi_*\mathcal F
+\]
+
+is locally free on the regular base \(X\).
+
+A sufficient condition for the desired Dolbeault lift is therefore
+
+\[
+\begin{aligned}
+&\mathcal F_{\mathrm{top}}\text{ is rank-one MCM on }Y_b,\\
+&E_{\mathrm{top}}:=\pi_*\mathcal F_{\mathrm{top}}
+  \text{ has vanishing Chern classes},\\
+&(E_{\mathrm{top}},\theta_{\mathrm{taut}})
+  \text{ is Higgs-semistable}.
+\end{aligned}
+\tag{1}
+\]
+
+One particularly strong way to achieve all of this is
+
+\[
+\boxed{\pi_*\mathcal F_{\mathrm{top}}
+       \simeq\mathcal O_X^{\oplus r}.}
+\tag{2}
+\]
+
+A coherent sheaf satisfying (2) is called a **relative Ulrich sheaf** for \(\pi\).  [arXiv: On the triviality of direct image of coherent sheaves, https://arxiv.org/html/2601.20460v2] If it has generic rank one, then its pushforward has rank exactly \(r=\deg\pi\).
+
+Why (2) is sufficient is elementary. The spectral action gives
+
+\[
+\theta_{\mathrm{taut}}:
+\mathcal O_X^{\oplus r}
+\longrightarrow
+\mathcal O_X^{\oplus r}\otimes\Omega_X^1.
+\]
+
+Any Higgs subsheaf is, in particular, a subsheaf of the semistable bundle \(\mathcal O_X^{\oplus r}\), so the Higgs bundle is semistable. Its polystable associated graded has the same characteristic polynomial and therefore the same point \(b\) of the Hitchin base. All Chern classes vanish automatically.
+
+Thus, for \(\mathrm{GL}_r\), the most concrete version of the problem is:
+
+\[
+\boxed{
+\text{Construct a rank-one relative Ulrich MCM module on }Y_b.
+}
+\tag{3}
+\]
+
+A higher-rank relative Ulrich sheaf is not enough for the original datum: if \(\mathcal F\) has generic rank \(q\), its Higgs characteristic polynomial is \(P_b^q\). It realizes the spectral datum with every eigenvalue repeated \(q\) times.
+
+---
+
+## 2. The unramified construction: \(\mathcal F_{\mathrm{top}}=\mathcal O_{Y_b}\)
+
+Patel–Weissmann give the cleanest construction when divisorial ramification disappears.
+
+For an irreducible spectral datum \(b\), they take the unique reduced component of the Chen–Ngô spectral cover dominating \(X\), and then its normalization
+
+\[
+\pi':Y_b'\longrightarrow X.
+\]
+
+The tautological \(1\)-form pulls back to \(Y_b'\), and multiplication by it gives a Higgs field on
+
+\[
+\pi'_*\mathcal O_{Y_b'}.
+\]
+
+Its spectral datum is exactly \(b\).  [arXiv: The Hitchin morphism for K-trivial varieties, https://arxiv.org/pdf/2604.03217, 2 additional sources]
+
+If the discriminant has no divisorial zero locus, purity of branch locus shows that \(\pi'\) is finite étale.  [arXiv: The Hitchin morphism for K-trivial varieties, https://arxiv.org/pdf/2604.03217] Then
+
+\[
+\boxed{\mathcal F_{\mathrm{top}}=\mathcal O_{Y_b'}}
+\]
+
+works: \(\pi'_*\mathcal O_{Y_b'}\) becomes trivial after a finite étale pullback, is polystable, and has vanishing Chern classes.  [arXiv: The Hitchin morphism for K-trivial varieties, https://arxiv.org/pdf/2604.03217, 1 additional source]
+
+This is not generally a relative Ulrich sheaf: a nontrivial connected étale cover does not admit a relative Ulrich bundle with trivial pushforward.  [arXiv: On the triviality of direct image of coherent sheaves, https://arxiv.org/html/2601.20460v2] Thus the correct general target is “topologically trivial or finite-monodromy pushforward,” with relative Ulrich sheaves being the strongest ramified version.
+
+For a reducible datum
+
+\[
+b=\prod_j b_j^{m_j},
+\]
+
+one applies the construction to each normalized irreducible component and takes the direct sum with multiplicity \(m_j\).
+
+---
+
+## 3. A genuine ramified construction by matrix factorization
+
+A July 2026 preprint of Biswas–Pine gives an explicit construction for ramified cyclic and abelian covers. This seems to be the closest existing construction to the proposed \(\mathcal F_{\mathrm{top}}\).
+
+### Double covers
+
+Let \(L\) be a line bundle on \(X\), let
+
+\[
+s\in H^0(X,L^{\otimes2}),
+\]
+
+and consider the double cover
+
+\[
+Y_s=\{t^2=s\}\subset\operatorname{Tot}(L).
+\]
+
+Suppose
+
+\[
+s=a\,b,
+\qquad
+a,b\in H^0(X,L).
+\]
+
+On \(Y_s\), consider the matrix
+
+\[
+B=
+\begin{pmatrix}
+t&a\\
+b&t
+\end{pmatrix}.
+\]
+
+Since
+
+\[
+\det B=t^2-ab,
+\]
+
+the cokernel is supported on \(Y_s\). Biswas–Pine prove that
+
+\[
+\boxed{
+\mathcal F_{\mathrm{top}}:=\operatorname{coker}B
+}
+\]
+
+is a rank-one relative Ulrich coherent sheaf and
+
+\[
+\pi_*\mathcal F_{\mathrm{top}}
+\simeq\mathcal O_X^{\oplus2}.
+\tag{4}
+\]
+
+If \(a\) and \(b\) have no common zero, \(\mathcal F_{\mathrm{top}}\) is an actual line bundle; otherwise it is the appropriate rank-one MCM sheaf.  [arXiv: On the triviality of direct image of coherent sheaves, https://arxiv.org/html/2601.20460v2, 1 additional source]
+
+This is exactly the sort of ramification correction we were looking for: it is not flat and not obtained from exponentiating constants; it is a matrix-factorization module concentrated along the ramified cover.
+
+### Cyclic covers
+
+More generally, consider
+
+\[
+Y_s=\{t^d=s\}\subset\operatorname{Tot}(L),
+\qquad
+s\in H^0(X,L^{\otimes d}).
+\]
+
+A particularly useful sufficient condition for a rank-one relative Ulrich sheaf is the existence of a \(d\times d\) matrix
+
+\[
+C\in M_d\bigl(H^0(X,L)\bigr)
+\]
+
+such that
+
+\[
+\det(xI_d-C)=x^d-s.
+\tag{5}
+\]
+
+Then the sheaf obtained from the matrix factorization \(tI_d-C\) is rank-one on \(Y_s\), and its direct image is
+
+\[
+\mathcal O_X^{\oplus d}.
+\]
+
+This is Proposition 4.8 of Biswas–Pine.  [arXiv: On the triviality of direct image of coherent sheaves, https://arxiv.org/html/2601.20460v2]
+
+Equivalently, (5) gives an action of the cyclic spectral algebra
+
+\[
+\mathcal A_s
+=
+\mathcal O_X\oplus L^{-1}\oplus\cdots\oplus L^{-(d-1)}
+\]
+
+on \(\mathcal O_X^d\), with the generator \(t\) acting by \(C\). The resulting \(\mathcal A_s\)-module is generically rank one.
+
+Biswas–Pine also prove a broader necessary-and-sufficient condition for the existence of a relative Ulrich sheaf of possibly higher rank on admissible abelian covers: each branch section must lie in the image of the relevant multiplication map
+
+\[
+H^0(X,L)^{\otimes d}\longrightarrow H^0(X,L^{\otimes d}).
+\]
+
+Their construction again uses matrix factorizations and produces MCM sheaves.  [arXiv: On the triviality of direct image of coherent sheaves, https://arxiv.org/html/2601.20460v2, 2 additional sources] The caveat is that the resulting sheaf may have generic rank greater than one; for the original rank-\(d\) Hitchin point, one needs a minimal size-\(d\) factorization such as (5).
+
+A related 2026 paper of Mondal–Mukherjee packages this construction as a correspondence between relative Ulrich bundles on a relative hypersurface and representations of a generalized Clifford algebra.  [arXiv: On relative Ulrich bundles and generalized Clifford algebras, https://arxiv.org/pdf/2604.01611] Thus, in cyclic or hypersurface situations, the construction of \(\mathcal F_{\mathrm{top}}\) can be rephrased as:
+
+\[
+\boxed{
+\text{find a minimal-dimensional representation of the relevant Clifford/Cayley–Hamilton algebra.}
+}
+\]
+
+---
+
+## 4. Rank two: an explicit twisted version with nontrivial pushforward
+
+The rank-two case is particularly informative because the strict relative Ulrich construction admits a useful relaxation.
+
+He–Liu show that a nonzero quadratic spectral datum can be written
+
+\[
+s=\widetilde\alpha^{\,2}\tau,
+\qquad
+\widetilde\alpha\in H^0(X,\Omega_X^1\otimes L^{-1}),
+\quad
+\tau\in H^0(X,L^2).
+\tag{6}
+\]
+
+ [arXiv, https://arxiv.org/pdf/2310.18934]
+
+Let
+
+\[
+D=\operatorname{div}(\tau)=D_1+D_2
+\]
+
+be a decomposition into effective divisors, with canonical sections
+
+\[
+\tau_i\in H^0(X,\mathcal O_X(D_i)).
+\]
+
+Suppose there is a line bundle \(N\) such that
+
+\[
+N^{-2}\simeq L^{-1}\otimes\mathcal O_X(D_1).
+\tag{7}
+\]
+
+Then
+
+\[
+\tau_1\in H^0(X,N^{-2}L),
+\qquad
+\tau_2\in H^0(X,N^2L).
+\]
+
+Define
+
+\[
+E_{\mathrm{top}}=N\oplus N^{-1}
+\]
+
+and an \(L\)-twisted endomorphism
+
+\[
+T=
+\begin{pmatrix}
+0&\tau_2\\
+\tau_1&0
+\end{pmatrix}
+:
+E_{\mathrm{top}}\longrightarrow E_{\mathrm{top}}\otimes L.
+\tag{8}
+\]
+
+Then
+
+\[
+T^2=\tau\,I.
+\]
+
+Hence \(T\) equips \(E_{\mathrm{top}}\) with a module structure over the double-cover algebra
+
+\[
+\mathcal O_X\oplus L^{-1},
+\qquad t^2=\tau.
+\]
+
+Equivalently, it defines a rank-one spectral sheaf
+
+\[
+\mathcal F_{\mathrm{top}}
+\quad\text{on}\quad
+Y_\tau=\{t^2=\tau\}
+\]
+
+such that
+
+\[
+\pi_*\mathcal F_{\mathrm{top}}
+=N\oplus N^{-1}.
+\tag{9}
+\]
+
+The Higgs field is
+
+\[
+\theta=\widetilde\alpha\,T
+=
+\begin{pmatrix}
+0&\tau_2\widetilde\alpha\\
+\tau_1\widetilde\alpha&0
+\end{pmatrix},
+\tag{10}
+\]
+
+up to the conventional sign in one off-diagonal entry. Its quadratic invariant is \(s\).
+
+He–Liu identify precisely the relevant square-root and topological conditions. In their notation, one needs (7), together with
+
+\[
+\bigl(c_1(D_1)-c_1(D_2)\bigr)^2
+\cdot[\omega]^{\dim X-2}=0
+\tag{11}
+\]
+
+for the resulting \(N\oplus N^{-1}\) to lie in their topologically trivial Dolbeault locus.  [arXiv, https://arxiv.org/pdf/2310.18934, 2 additional sources]
+
+This unifies the two constructions:
+
+- When \(N=\mathcal O_X\), equations (7)–(8) say that
+
+  \[
+  \tau=\tau_1\tau_2,
+  \qquad
+  \tau_1,\tau_2\in H^0(X,L),
+  \]
+
+  and \(\mathcal F_{\mathrm{top}}\) is precisely the Biswas–Pine relative Ulrich module with trivial pushforward.
+
+- Allowing nontrivial \(N\) replaces “trivial pushforward” by “topologically trivial pushforward.” This is closer to the actual Dolbeault problem and is substantially more flexible.
+
+Thus, in rank two, there is already a very explicit candidate for \(\mathcal F_{\mathrm{top}}\): it is the rank-one module on \(t^2=\tau\) defined by the factorization (8).
+
+---
+
+## 5. The abstract algebraic formulation for a general \(\mathrm{GL}_r\) spectral cover
+
+Let
+
+\[
+\mathcal A_b:=\pi_*\mathcal O_{Y_b}
+\]
+
+be the finite spectral algebra, replacing \(Y_b\) by a Cohen–Macaulay model if necessary.
+
+A rank-one spectral sheaf with trivial pushforward is equivalent to:
+
+1. an algebra homomorphism
+
+  \[
+  \mathcal A_b\longrightarrow
+  \operatorname{End}_{\mathcal O_X}(\mathcal O_X^r),
+  \tag{12}
+  \]
+
+2. such that \(\mathcal O_X^r\) is generically a rank-one \(\mathcal A_b\)-module.
+
+Thus \(\mathcal F_{\mathrm{top}}\) is exactly a **rank-\(r\) matrix realization of the finite spectral algebra**.
+
+Locally, if \(z_1,\ldots,z_d\) are coordinates on \(X\), this amounts to commuting matrices
+
+\[
+C_1,\ldots,C_d\in M_r(\mathcal O_X)
+\]
+
+whose joint spectral cycle is \(b\). For a cyclic cover there is only one generator, and (12) reduces to the determinantal representation (5). For a general Chen–Ngô spectral cover, it is a multivariable determinantal-representation problem.
+
+This explains why the cyclic matrix-factorization literature applies so effectively in rank two but does not yet give a universal answer in higher rank: one needs a multivariable analogue of a minimal Clifford representation for the joint spectral algebra.
+
+---
+
+## 6. The cameral version: the canonical codimension-one correction
+
+For a general reductive group, Donagi–Gaitsgory provide the appropriate group-theoretic form of \(\mathcal F_{\mathrm{top}}\).
+
+For a fixed cameral cover \(\widetilde X_b\to X\), Higgs bundles are described by
+
+\[
+\text{\(R\)-twisted, \(N\)-shifted, \(W\)-equivariant \(T\)-bundles on }\widetilde X_b.
+\]
+
+The \(R\)-twist is supported on the root ramification divisors; the \(N\)-shift records the normalizer extension
+
+\[
+1\longrightarrow T\longrightarrow N(T)\longrightarrow W\longrightarrow1.
+\]
+
+ [arXiv: arXiv:math/0005132v3  [math.AG]  4 Apr 2002, https://arxiv.org/pdf/math/0005132, 1 additional source]
+
+In this language the expected decomposition is
+
+\[
+\boxed{
+\mathcal P_\rho
+=
+\mathcal P_{\mathrm{ram}}(b_\rho)
+\otimes
+\mathcal P_{\mathrm{trans}}(\rho).
+}
+\tag{13}
+\]
+
+Here:
+
+- \(\mathcal P_{\mathrm{ram}}(b_\rho)\) is the \(R\)-twisted, \(N\)-shifted reference object—the cameral analogue of the matrix-factorization module;
+
+- \(\mathcal P_{\mathrm{trans}}(\rho)\) is the untwisted flat \(T\)-torsor obtained by exponentiating the apartment translations.
+
+This makes precise where the translations belong: they act as the ordinary Picard/Prym parameter **after** the ramification twist has been supplied.
+
+Donagi–Gaitsgory do not produce a canonical reference object for every cameral cover. The category is a gerbe, and its nonemptiness is controlled by an \(H^2\)-obstruction.  [arXiv: arXiv:math/0005132v3  [math.AG]  4 Apr 2002, https://arxiv.org/pdf/math/0005132] Nor does their construction by itself select the component with vanishing characteristic classes. So this gives the correct structure of \(\mathcal F_{\mathrm{top}}\), but not a universal existence theorem.
+
+---
+
+## 7. What exponentiating the translations can and cannot do
+
+Suppose the translation cocycle produces a flat line bundle or torus torsor
+
+\[
+\mathcal M_{\mathrm{trans}}
+\]
+
+on the spectral or cameral cover. Rationally,
+
+\[
+\operatorname{ch}(\mathcal M_{\mathrm{trans}})=1.
+\]
+
+Consequently, Grothendieck–Riemann–Roch gives
+
+\[
+\operatorname{ch}
+\pi_*\bigl(
+\mathcal F_{\mathrm{top}}\otimes\mathcal M_{\mathrm{trans}}
+\bigr)
+=
+\operatorname{ch}\pi_*\mathcal F_{\mathrm{top}}.
+\tag{14}
+\]
+
+For singular covers the same statement is expressed using the Baum–Fulton–MacPherson Riemann–Roch class.
+
+Therefore the translation object:
+
+- does not change the rational Chern classes of the pushforward;
+
+- cannot move the spectral sheaf into the correct topological component;
+
+- can encode the particular \(p\)-adic representation once the correct component has been found.
+
+This strongly supports the order
+
+\[
+\boxed{
+\text{first construct }\mathcal F_{\mathrm{top}}
+\text{ by ramification/matrix-factorization data, then tensor by }
+\mathcal M_{\mathrm{trans}}.
+}
+\]
+
+---
+
+## 8. How the building structure may help
+
+For a building-derived point, the cameral pullback has actual eigenforms
+
+\[
+\omega_1,\ldots,\omega_r.
+\]
+
+In the \(\mathrm{GL}_r\) case, the discriminant factors upstairs as
+
+\[
+\Delta
+=
+\prod_{i<j}(\omega_i-\omega_j)^2.
+\tag{15}
+\]
+
+For a general group, this is the root factorization
+
+\[
+\Delta
+=
+\prod_{\alpha>0}\alpha(\eta)^2.
+\tag{16}
+\]
+
+Thus the building construction automatically supplies a factorization of the branch divisor **on the cameral cover**. This is exactly the source of the Donagi–Gaitsgory \(R\)-twist.
+
+What is not automatic is the descent of this factorization to the kind of rank-one determinantal representation required by (5) or (12). Biswas–Pine’s condition is a global multiplication or matrix-factorization condition downstairs on \(X\), whereas (15)–(16) are \(W\)-equivariant factorizations upstairs. Bridging those two is the concrete unresolved step.
+
+The translations \(a_{ij}\) do not seem to address this descent: they alter the multiplicative cocycle of an already chosen spectral line, but they do not alter the branch equation or produce a minimal matrix factorization.
+
+---
+
+## Conclusion
+
+The most concrete construction presently available is:
+
+\[
+\boxed{
+\mathcal F_\rho
+=
+\mathcal F_{\mathrm{MF}}(b_\rho)
+\otimes
+\mathcal M_{\mathrm{trans}}(\rho),
+}
+\tag{17}
+\]
+
+where \(\mathcal F_{\mathrm{MF}}\) is a rank-one MCM module obtained from a minimal matrix factorization or determinantal representation of the ramified spectral cover.
+
+It is known explicitly in the following situations:
+
+- **Normalized cover finite étale:**
+
+  \[
+  \mathcal F_{\mathrm{top}}=\mathcal O_{Y_b'}.
+  \]
+
+- **Double cover \(t^2=ab\):**
+
+  \[
+  \mathcal F_{\mathrm{top}}
+  =
+  \operatorname{coker}
+  \begin{pmatrix}t&a\\b&t\end{pmatrix},
+  \qquad
+  \pi_*\mathcal F_{\mathrm{top}}=\mathcal O_X^2.
+  \]
+
+- **Twisted rank-two cover:**
+  use \(E=N\oplus N^{-1}\) and the factorization matrix (8), subject to the square-root and topological conditions of He–Liu.
+
+- **Cyclic degree \(d\):**
+  find a \(d\times d\) matrix \(C\) satisfying
+
+  \[
+  \det(xI-C)=x^d-s,
+  \]
+
+  and take the associated rank-one matrix-factorization module.
+
+For a general higher-rank Chen–Ngô cover, the sharp algebraic problem is now:
+
+\[
+\boxed{
+\text{Does the building-derived finite spectral algebra admit a generically rank-one
+module whose underlying }\mathcal O_X\text{-bundle has vanishing Chern classes?}
+}
+\]
+
+The additional building structure gives a canonical root factorization on the cameral cover and a flat translation torsor. The missing piece is a \(W\)-equivariant minimal matrix factorization—or, equivalently, a rank-\(r\) representation of the multivariable spectral algebra—with the required descent and topological class.
+
+
+── USER  5   ·   2026-08-09 18:28 EDT ──
+
+Ok, it’s open. Try to resolve it.
+
+
+── ASSISTANT ──
+
+I do not see a complete proof in arbitrary rank, but the attempt produces a substantial correction and two genuine positive cases. Most importantly, the higher-Chern-class problem is cleaner than it first appeared.
+
+Chen–Ngô identify a \(\mathrm{GL}_r\) Hitchin fiber with generic-rank-one maximal Cohen–Macaulay sheaves on the spectral cover; the MCM condition makes the finite pushforward locally free. fileciteturn3file0L2250-L2277 They also point out that this description alone gives no construction in general. fileciteturn3file0L2319-L2342 As of January 2026, Lam–Litt still ask the weaker question of whether building Hopf differentials lie in the span of the quadratic Dolbeault Hitchin image. :chatgpt-content-reference{index="2"}
+
+Here is the strongest result I can justify.
+
+# 1. The half-density construction kills all Chern classes
+
+I need to correct an assertion in my previous reply. I claimed that a half-relative-canonical correction removes \(c_1\) but leaves higher \(\widehat A\)-terms. That is true for an arbitrary finite cover, but it is false for a **Lagrangian spectral cover**. The Lagrangian condition forces all those terms to cancel.
+
+## Proposition: oriented Lagrangian spectral covers
+
+Let \(X\) be a smooth projective \(d\)-fold and suppose that a spectral datum \(b\) admits a model
+\[
+\pi:Y\longrightarrow X,\qquad i:Y\hookrightarrow T^*X
+\]
+such that:
+
+1. \(Y\) is smooth and \(\pi\) is finite flat of degree \(r\);
+2. \(i\) is a holomorphic Lagrangian immersion or embedding;
+3. the relative canonical line has a square root
+   \[
+   S^{\otimes 2}\simeq \omega_{Y/X}.
+   \tag{1.1}
+   \]
+
+Then
+\[
+E:=\pi_*S
+\]
+with the Higgs field induced by multiplication by the tautological \(1\)-form on \(T^*X\) satisfies
+\[
+\operatorname{ch}(E)=r.
+\tag{1.2}
+\]
+In particular, all rational Chern classes of \(E\) vanish.
+
+If \(Y\) is integral, \((E,\theta)\) is stable with respect to every polarization. Consequently \(b\) lies in the Hitchin image of the Dolbeault moduli space.
+
+The same conclusion holds if (1.1) is true up to a torsion line bundle.
+
+## Proof of the Chern-class assertion
+
+Put
+\[
+V:=T_Y-\pi^*T_X\in K^0(Y).
+\]
+Because \(Y\) is Lagrangian in \(T^*X\), its normal bundle is \(T_Y^\vee\). On the other hand,
+\[
+[T(T^*X)|_Y]=[\pi^*T_X]+[\pi^*T_X^\vee].
+\]
+Hence, in \(K^0(Y)\),
+\[
+T_Y+T_Y^\vee
+=
+\pi^*T_X+\pi^*T_X^\vee,
+\]
+or equivalently,
+\[
+V^\vee=-V.
+\tag{1.3}
+\]
+
+Moreover,
+\[
+c_1(\omega_{Y/X})=-c_1(V),
+\]
+so (1.1) gives
+\[
+\operatorname{ch}(S)=e^{-c_1(V)/2}.
+\]
+Grothendieck–Riemann–Roch now gives
+\[
+\begin{aligned}
+\operatorname{ch}(E)
+&=
+\pi_*\!\left(
+ \operatorname{ch}(S)\operatorname{td}(V)
+\right)                                                   \\
+&=
+\pi_*\!\left(
+e^{-c_1(V)/2}\operatorname{td}(V)
+\right)                                                   \\
+&=
+\pi_*\widehat A(V).
+\tag{1.4}
+\end{aligned}
+\]
+
+The \(\widehat A\)-series is even in its Chern roots. Therefore
+\[
+\widehat A(V^\vee)=\widehat A(V).
+\]
+By (1.3) and multiplicativity for virtual bundles,
+\[
+\widehat A(V)
+=
+\widehat A(V^\vee)
+=
+\widehat A(-V)
+=
+\widehat A(V)^{-1}.
+\]
+Thus
+\[
+\widehat A(V)^2=1.
+\]
+Since \(\widehat A(V)\) has degree-zero term \(1\), and the positive-degree ideal of the rational Chow ring or cohomology ring is nilpotent,
+\[
+\widehat A(V)=1.
+\tag{1.5}
+\]
+Equation (1.4) becomes
+\[
+\operatorname{ch}(E)=\pi_*1=r.
+\]
+
+This removes the entire higher-dimensional Todd-class obstruction.
+
+## Stability
+
+At the generic point of \(X\), the spectral algebra is the field extension
+\[
+K(Y)/K(X).
+\]
+The generic fiber of \(S\) is one-dimensional over \(K(Y)\), and \(E_\eta\) is the regular \(K(Y)\)-module regarded as a \(K(X)\)-vector space.
+
+A Higgs-invariant subsheaf of intermediate rank would give a nonzero proper \(K(X)\)-subspace of \(K(Y)\) invariant under multiplication by \(K(Y)\). Such a subspace is an ideal in the field \(K(Y)\), so it is either zero or all of \(K(Y)\). Hence there is no Higgs-invariant subsheaf of rank strictly between \(0\) and \(r\).
+
+For a reduced cover with integral components \(Y_j\), one applies the argument to each component and takes the direct sum, repeating components according to their spectral multiplicities. This gives a polystable Higgs bundle.
+
+## Effect of translations
+
+Suppose that exponentiating the affine translations produces a flat line bundle \(M_{\mathrm{trans}}\) on \(Y\). Then
+\[
+\operatorname{ch}(M_{\mathrm{trans}})=1,
+\]
+and the same calculation gives
+\[
+\operatorname{ch}\pi_*(S\otimes M_{\mathrm{trans}})
+=
+\operatorname{ch}\pi_*S
+=
+r.
+\tag{1.6}
+\]
+Thus the natural formula really is
+\[
+\boxed{
+\mathcal F_\rho
+=
+\omega_{Y/X}^{1/2}
+\otimes
+M_{\mathrm{trans}}(\rho)
+}
+\tag{1.7}
+\]
+whenever the spectral cover is smooth Lagrangian and orientable.
+
+The first factor chooses the correct topological component. The second remembers the particular affine translation data.
+
+# 2. The rank-one-building case can be proved
+
+There is a separate argument that resolves the case of a tree, hence essentially the \(\mathrm{SL}_2\), \(\mathrm{PGL}_2\), and \(\mathrm{GL}_2\) cases.
+
+## Factorization principle
+
+Suppose the building-derived spectral datum factors through a compact complex orbicurve:
+\[
+f:X\longrightarrow C,
+\qquad
+b_\rho=f^*b_C.
+\tag{2.1}
+\]
+Choose a degree-zero polystable Higgs bundle on \(C\) with Hitchin datum \(b_C\). The curve Hitchin map is surjective. fileciteturn3file0L51-L53 Its associated harmonic bundle pulls back to a harmonic bundle on \(X\), and its Hitchin invariant is \(f^*b_C\).
+
+Its Chern character is
+\[
+\operatorname{ch}(f^*E_C)=f^*\operatorname{ch}(E_C)=\operatorname{rank}(E_C),
+\]
+since a degree-zero bundle on a curve has no nonzero rational Chern character beyond its rank. Thus the pulled-back Higgs bundle is in the Dolbeault moduli space.
+
+For \(\mathrm{SL}_2\), one can see this explicitly. Choose a theta characteristic \(K_C^{1/2}\) and take
+\[
+E_C=K_C^{1/2}\oplus K_C^{-1/2},
+\qquad
+\theta_C=
+\begin{pmatrix}
+0&q_C\\
+1&0
+\end{pmatrix}.
+\tag{2.2}
+\]
+Then the quadratic invariant is \(q_C\), up to the conventional sign.
+
+## Application to a tree
+
+Gromov–Schoen show that the differential of a tree-valued pluriharmonic map gives a rank-one quadratic differential, and that its square root lives on a ramified double cover. :chatgpt-content-reference{index="4"} If the singular locus is nonempty, the map factors through a proper equivariant holomorphic map to a Riemann surface. If the map is nonsingular, it again factors holomorphically through a Riemann surface; the induced group action on that surface is discrete unless it is virtually solvable. :chatgpt-content-reference{index="5"}
+
+For a non-elementary tree action, therefore,
+\[
+q_\rho=f^*q_C
+\]
+for an orbicurve \(C\), and the preceding construction proves that \(q_\rho\) is in the quadratic Dolbeault Hitchin image.
+
+For an elementary reductive action:
+
+- if it fixes a point, then \(q_\rho=0\);
+- if it preserves a geodesic, then after the orientation double cover \(p:X'\to X\),
+  \[
+  p^*q_\rho=\alpha^2
+  \]
+  for a holomorphic \(1\)-form \(\alpha\).
+
+On \(X'\), take
+\[
+(\mathcal O_{X'},\alpha)\oplus
+(\mathcal O_{X'},-\alpha).
+\]
+The deck involution exchanges the two summands, so this descends to a rank-two Higgs bundle on \(X\). Its underlying bundle has finite monodromy, hence vanishing rational Chern classes.
+
+Consequently:
+
+\[
+\boxed{
+\text{Every quadratic differential arising from a reductive action on a
+Bruhat–Tits tree lies in the rank-two Dolbeault Hitchin image.}
+}
+\tag{2.3}
+\]
+
+For \(\mathrm{GL}_2\), the central affine direction contributes a global holomorphic \(1\)-form. Adding the corresponding scalar Higgs field to the trace-free construction recovers the full pair of characteristic coefficients.
+
+The same argument works more generally whenever the harmonic map, even to a higher-rank building, has complex rank one and factors through an orbicurve.
+
+# 3. Another completely solvable case: a preserved apartment
+
+Suppose the action preserves a global apartment. After a finite étale cover
+\[
+p:X'\longrightarrow X
+\]
+killing the finite Weyl monodromy, the building differential is an honest Cartan-valued holomorphic form
+\[
+\eta\in H^0(X',\Omega_{X'}^1\otimes\mathfrak t_\mathbf C).
+\]
+For \(\mathrm{GL}_r\), write its weight components as
+\[
+\omega_1,\ldots,\omega_r.
+\]
+Then
+\[
+E'=\mathcal O_{X'}^{\oplus r},
+\qquad
+\theta'=\operatorname{diag}(\omega_1,\ldots,\omega_r)
+\tag{3.1}
+\]
+is a polystable topologically trivial Higgs bundle.
+
+The deck group permutes the \(\omega_i\), and permutation matrices provide the descent datum. The descended underlying bundle has finite monodromy. Thus its Chern classes vanish and its Hitchin datum is \(b_\rho\).
+
+The affine translations may be used to tensor the individual eigenlines by flat line bundles, thereby recovering a distinguished point of the Hitchin fiber, but they are not needed to prove nonemptiness.
+
+Thus the genuinely difficult case is a higher-rank map whose image branches through several apartments.
+
+# 4. What happens at a simple branch
+
+The local simple-reflection calculation identifies the missing factor.
+
+Consider a double spectral branch
+\[
+z=t^2.
+\]
+Over the punctured base, write the eigenlines as \(e_+\) and \(e_-\), with spectral coordinate
+\[
+\lambda e_+=t e_+,
+\qquad
+\lambda e_-=-t e_-.
+\]
+The regular lattice through the branch is generated by
+\[
+v_1=e_++e_-,
+\qquad
+v_2=t(e_+-e_-).
+\]
+Then
+\[
+\lambda v_1=v_2,
+\qquad
+\lambda v_2=zv_1,
+\]
+so in this basis
+\[
+\lambda=
+\begin{pmatrix}
+0&z\\
+1&0
+\end{pmatrix}.
+\tag{4.1}
+\]
+
+This is the companion-matrix or matrix-factorization extension through the branch. It is the local form of the ramification/half-density correction.
+
+Exponentiating an affine translation merely rescales \(e_+\) and \(e_-\) by locally constant factors. It changes the line bundle in its Picard-\(0\) direction, but it does not produce the factor \(t\) appearing in \(v_2\). In particular, it cannot by itself specify the regular lattice (4.1).
+
+This is the local reason for the decomposition
+\[
+\mathcal F_\rho
+=
+\mathcal F_{\mathrm{ram}}
+\otimes
+\mathcal F_{\mathrm{trans}}.
+\tag{4.2}
+\]
+
+# 5. The general cameral construction I would try
+
+For a fixed cameral cover, Donagi–Gaitsgory describe the category of Higgs bundles as a gerbe. When the gerbe is neutral, its isomorphism classes form a torsor under an \(H^1\) of the regular-centralizer torus; the obstruction to nonemptiness is an \(H^2\)-class. :chatgpt-content-reference{index="6"}
+
+This exactly separates the two pieces:
+
+- exponentiated translations produce an \(H^1\)-parameter;
+- the ramification/Tits data must neutralize the \(H^2\)-gerbe and select the zero-Chern-class component.
+
+Let \(\widetilde X_b\) be the cameral cover. On its regular locus, choose apartment potentials
+\[
+F_j=w_{ij}F_i+c_{ij},
+\qquad
+w_{ij}\in W,\quad c_{ij}\in\mathfrak t_\mathbf C.
+\]
+Choose Tits lifts
+\[
+\dot w_{ij}\in N(T_\mathbf C)
+\]
+and put
+\[
+g_{ij}^{\mathrm{naive}}
+=
+\exp(c_{ij})\dot w_{ij}.
+\tag{5.1}
+\]
+On a triple overlap, the product need not be \(1\):
+\[
+g_{ij}^{\mathrm{naive}}
+g_{jk}^{\mathrm{naive}}
+g_{ki}^{\mathrm{naive}}
+=
+\gamma_{ijk}\in J_b.
+\tag{5.2}
+\]
+The class represented by \(\{\gamma_{ijk}\}\) should be compared directly with the Donagi–Gaitsgory gerbe class.
+
+The desired construction would supply ramification cochains \(r_{ij}\) such that
+\[
+(r_{ij}g_{ij}^{\mathrm{naive}})
+(r_{jk}g_{jk}^{\mathrm{naive}})
+(r_{ki}g_{ki}^{\mathrm{naive}})
+=1.
+\tag{5.3}
+\]
+Locally along a generic reflection divisor, \(r_{ij}\) is exactly the correction encoded by (4.1).
+
+## Rootwise candidate
+
+For each root \(\alpha\), the transverse geometry to an \(\alpha\)-wall is rank one: it is governed by a wall tree. On a suitable root cover, the form
+\[
+\alpha(\eta)
+\]
+is the square root of a tree-type quadratic differential. The rank-one argument therefore suggests a half-density line \(S_\alpha\) for this wall-tree spectral double cover.
+
+The natural candidate for the ramification torus bundle is schematically
+\[
+\mathcal P_{\mathrm{ram}}
+=
+\bigotimes_{\alpha>0}
+\alpha^\vee(S_\alpha).
+\tag{5.4}
+\]
+This formula is meant in the Donagi–Gaitsgory \(R\)-twisted sense; literal individual square roots need not descend.
+
+There are good reasons for (5.4):
+
+1. at a generic root divisor it gives the local companion lattice;
+2. under a simple reflection, the identity
+   \[
+   s_\beta(\rho_{\mathrm{Weyl}})
+   =
+   \rho_{\mathrm{Weyl}}-\beta
+   \]
+   produces exactly the required root-divisor correction;
+3. Tits lifts encode the failure of Weyl representatives to multiply strictly and should match the normalizer shift;
+4. tensoring with the translation torsor then varies the point within the resulting Prym-type Hitchin fiber.
+
+The proposed global cameral object is
+\[
+\boxed{
+\mathcal P_\rho
+=
+\mathcal P_{\mathrm{ram}}(b_\rho)
+\otimes
+\mathcal P_{\mathrm{trans}}(\rho).
+}
+\tag{5.5}
+\]
+
+What remains to prove is not a Chern-character calculation. It is the following affine-to-cameral lifting statement:
+
+> **Building-orientation lemma.**  
+> The affine apartment cocycle of a building-valued harmonic map canonically determines an \(R\)-twisted, \(N\)-shifted \(W\)-equivariant \(T_\mathbf C\)-bundle on its cameral cover, and its associated spectral sheaf is an oriented Lagrangian MCM module.
+
+Codimension one is controlled by the rank-one model. The nontrivial compatibility is at intersections of reflection divisors, where one must check the \(A_2\), \(B_2\), and \(G_2\) braid relations, together with the global \(H^2(X,J_b)\)-class. The Tits extension is precisely the structure expected to handle these rank-two Coxeter compatibilities.
+
+# 6. Singular spectral covers
+
+For a singular finite spectral cover, “rank-one reflexive” is not the correct general condition in dimension at least three; one needs a generic-rank-one MCM module, as in Chen–Ngô.
+
+The appropriate singular replacement for a half-density line should be a rank-one MCM orientation module \(S_{\mathrm{top}}\). If the cover is Gorenstein, one expects
+\[
+S_{\mathrm{top}}^{[2]}
+\simeq
+\omega_{Y/X},
+\tag{6.1}
+\]
+where \([2]\) denotes reflexive square. More generally, it should carry a self-duality
+\[
+S_{\mathrm{top}}
+\simeq
+\mathcal H om_Y(S_{\mathrm{top}},\omega_{Y/X})
+\tag{6.2}
+\]
+together with the stronger Riemann–Roch normalization below.
+
+Using the Baum–Fulton–MacPherson Riemann–Roch class \(\tau_Y\), the exact topological condition is
+\[
+\boxed{
+\pi_*\tau_Y(S_{\mathrm{top}})
+=
+r\,\operatorname{td}(X)\cap[X].
+}
+\tag{6.3}
+\]
+Then
+\[
+\operatorname{ch}(\pi_*S_{\mathrm{top}})=r.
+\]
+Equation (6.3), rather than self-duality alone, is the correct singular definition of the topological orientation. Self-duality by itself only forces the odd Chern character to vanish.
+
+# Conclusion
+
+The attempt does not yet prove the arbitrary-rank statement, but it changes the problem materially.
+
+The construction is complete in three substantial regimes:
+
+\[
+\boxed{
+\begin{array}{l}
+\text{smooth oriented Lagrangian spectral cover},\\
+\text{action preserving an apartment},\\
+\text{rank-one/tree-valued harmonic map, hence in particular rank two}.
+\end{array}}
+\]
+
+The corrected general formula is
+\[
+\boxed{
+\mathcal F_\rho
+=
+\mathcal F_{\mathrm{Lag\text{-}or}}
+(b_\rho)
+\otimes
+\mathcal M_{\mathrm{trans}}(\rho).
+}
+\]
+In the smooth case,
+\[
+\mathcal F_{\mathrm{Lag\text{-}or}}
+=
+\omega_{Y/X}^{1/2},
+\]
+and the Lagrangian GRR calculation proves at once that all rational Chern classes vanish. The translations then genuinely do what one would expect: they select a Picard/Prym parameter without altering the topological class.
+
+The remaining all-rank question is therefore sharply localized: prove that the affine-Weyl cocycle supplied by the building canonically neutralizes the Donagi–Gaitsgory cameral gerbe and produces the required Lagrangian orientation module. The next decisive calculation is the compatibility of the local simple-reflection lattice (4.1) at \(A_2\), \(B_2\), and \(G_2\) wall intersections.
+
+
+── USER  6   ·   2026-08-09 21:03 EDT ──
+
+Explain in detail the "Building-orientation lemma."
+
+
+── ASSISTANT ──
+
+## 1. What I meant by the lemma
+
+“Building-orientation lemma” is not a standard name or a theorem in the literature. I used it as shorthand for the missing assertion that would turn the **affine** data of the building-valued harmonic map into the **abelianized spectral data** required to reconstruct a complex Higgs bundle.
+
+On closer inspection, it should be split into three separate statements:
+
+1. **Translation statement:** the translational parts of the apartment changes give a flat torus bundle on the regular cameral cover.
+2. **Cameral-orientation statement:** the reflection ambiguities at the walls provide the ramification and normalizer corrections of Donagi–Gaitsgory, thereby neutralizing the cameral Higgs gerbe.
+3. **Topological/MCM statement:** the resulting cameral object corresponds, in a representation such as \(G=\mathrm{GL}_n\), to a rank-one maximal Cohen–Macaulay spectral sheaf whose pushforward has vanishing Chern classes.
+
+Only the first is essentially formal. The second is locally quite concrete but globally open. The third is an additional, genuinely algebro-geometric problem.
+
+Chen–Ngô construct the cameral cover attached to a point \(b\in B_X\) by lifting \(b\) to the normalized Weyl quotient and pulling back \(\mathfrak t^d\to\mathfrak t^d/\!/W\). fileciteturn3file0L1341-L1390 Their paper does not contain a building-orientation construction.
+
+---
+
+# 2. Precise setup
+
+For clarity, suppose that:
+
+\[
+G_K
+\]
+
+is split over the non-archimedean field \(K\), and let \(G_{\mathbf C}\) be the complex reductive group with the same based root datum. Fix
+
+\[
+T\subset G_{\mathbf C},\qquad
+N=N_{G_{\mathbf C}}(T),\qquad
+W=N/T.
+\]
+
+The model apartment of the Bruhat–Tits building is
+
+\[
+\mathfrak a=X_*(T)\otimes_{\mathbf Z}\mathbf R,
+\]
+
+and its complexification is naturally
+
+\[
+\mathfrak a_{\mathbf C}\simeq\operatorname{Lie}(T).
+\]
+
+Let
+
+\[
+\widetilde u:\widetilde X\longrightarrow\mathscr B(G_K)
+\]
+
+be the equivariant pluriharmonic map and let \(b_u\in B_X\) be its tuple of invariant symmetric differentials. Write
+
+\[
+p:\widetilde X_b\longrightarrow X
+\]
+
+for the Chen–Ngô cameral cover.
+
+It is best initially to restrict to the open set
+
+\[
+X^{\mathrm{rs}}\subset X
+\]
+
+where the datum is regular semisimple, meaning that locally the Cartan-valued differential has image containing a regular element of \(\mathfrak t\). Over this locus,
+
+\[
+\widetilde X_b^{\mathrm{rs}}\longrightarrow X^{\mathrm{rs}}
+\]
+
+is an étale \(W\)-cover.
+
+If the differential is generically contained in a root hyperplane, one should first replace \(G\) by the corresponding Levi subgroup. Thus the regular-semisimple assumption is really an “essential root system” assumption rather than a serious restriction.
+
+---
+
+# 3. The affine cocycle coming from the harmonic map
+
+Choose a simply connected cover \(\{U_i\}\) of \(X^{\mathrm{rs}}\), lifts to \(\widetilde X\), and apartment identifications. We obtain pluriharmonic maps
+
+\[
+u_i:U_i\longrightarrow\mathfrak a.
+\]
+
+Because \(U_i\) is simply connected and \(u_i\) is vector-valued pluriharmonic, there is a holomorphic map
+
+\[
+F_i:U_i\longrightarrow\mathfrak t
+\]
+
+such that
+
+\[
+\operatorname{Re}F_i=u_i,
+\qquad
+dF_i=2\partial u_i.
+\]
+
+The factor \(2\) is only a convention.
+
+On an overlap \(U_{ij}\), the two apartment coordinates are related by an affine Weyl transformation:
+
+\[
+u_i=w_{ij}u_j+a_{ij},
+\qquad
+w_{ij}\in W,\quad a_{ij}\in\mathfrak a.
+\tag{3.1}
+\]
+
+Correspondingly,
+
+\[
+F_i=w_{ij}F_j+c_{ij},
+\qquad
+c_{ij}\in\mathfrak t
+\tag{3.2}
+\]
+
+with
+
+\[
+\operatorname{Re}c_{ij}=a_{ij}.
+\]
+
+The constants \(c_{ij}\) include the harmonic-conjugate periods, so they contain somewhat more information than the real translations \(a_{ij}\).
+
+The building construction indeed yields affine Weyl changes of apartments, with the affine Weyl group decomposing as a finite vectorial Weyl group semidirect a translation lattice. On overlaps the induced holomorphic forms differ by the vectorial Weyl action. :chatgpt-content-reference{index="1"}
+
+At a regular-semisimple point the Weyl transformation \(w_{ij}\) is unique. Consequently, on triple overlaps,
+
+\[
+w_{ik}=w_{ij}w_{jk},
+\tag{3.3}
+\]
+
+and
+
+\[
+c_{ik}=c_{ij}+w_{ij}c_{jk}.
+\tag{3.4}
+\]
+
+Thus
+
+\[
+\{(c_{ij},w_{ij})\}
+\]
+
+is a Čech cocycle with values in the split semidirect product
+
+\[
+\mathfrak t\rtimes W.
+\]
+
+The \(W\)-component \(\{w_{ij}\}\) is precisely the transition cocycle of the cameral cover.
+
+---
+
+# 4. Exponentiating the translations
+
+Apply the complex exponential
+
+\[
+\exp:\mathfrak t\longrightarrow T.
+\]
+
+Set
+
+\[
+t_{ij}=\exp(c_{ij}).
+\]
+
+Equation (3.4) gives
+
+\[
+t_{ik}=t_{ij}\,w_{ij}(t_{jk}).
+\tag{4.1}
+\]
+
+Hence
+
+\[
+\{(t_{ij},w_{ij})\}
+\]
+
+is a cocycle with values in the **split** extension
+
+\[
+T\rtimes W.
+\]
+
+Equivalently, after pulling back to the cameral cover, the \(t_{ij}\) define a flat \(T\)-bundle
+
+\[
+\mathcal P_{\mathrm{trans}}
+\quad\text{on}\quad
+\widetilde X_b^{\mathrm{rs}}.
+\tag{4.2}
+\]
+
+For a weight \(\lambda\in X^*(T)\), the associated flat line bundle has transition functions
+
+\[
+\exp\bigl(\lambda(c_{ij})\bigr).
+\]
+
+For \(G=\mathrm{GL}_n\), the standard weights give flat eigenline bundles on the ordered cameral cover.
+
+This is the part of the construction for which exponentiating the translations works exactly as expected.
+
+## A decisive cohomological point
+
+The translation bundle is an \(H^1\)-class:
+
+\[
+[\mathcal P_{\mathrm{trans}}]
+\in
+H^1\!\left(X^{\mathrm{rs}},\mathcal T_b\right),
+\]
+
+where \(\mathcal T_b\) is the appropriate regular-centralizer torus sheaf.
+
+It cannot by itself neutralize a gerbe class in
+
+\[
+H^2\!\left(X,\mathcal T_b\right).
+\]
+
+Indeed, equation (4.1) says precisely that its Čech coboundary is zero. Tensoring by \(\mathcal P_{\mathrm{trans}}\) moves one object of a nonempty Hitchin fiber to another object; it cannot make an empty Hitchin fiber nonempty.
+
+Thus the translations supply the **Prym parameter**, not the **orientation object**.
+
+---
+
+# 5. The Donagi–Gaitsgory target
+
+For a cameral cover \(p:\widetilde X_b\to X\), let
+
+\[
+D_\alpha\subset\widetilde X_b
+\]
+
+be the fixed-point divisor of the reflection \(s_\alpha\). Put
+
+\[
+R_\alpha=\mathcal O_{\widetilde X_b}(D_\alpha)
+\]
+
+and form the \(T\)-bundle
+
+\[
+\mathcal R_\alpha=\alpha^\vee(R_\alpha).
+\]
+
+For \(w\in W\), define
+
+\[
+\mathcal R^w
+=
+\bigotimes_{\substack{\alpha>0\\w(\alpha)<0}}
+\mathcal R_\alpha.
+\tag{5.1}
+\]
+
+Donagi–Gaitsgory construct canonical multiplicative identifications
+
+\[
+\varpi(w_1,w_2):
+\mathcal R^{w_1w_2}
+\xrightarrow{\sim}
+w_2^*\mathcal R^{w_1}\otimes\mathcal R^{w_2}.
+\tag{5.2}
+\]
+
+Here \(w^*\) means both pullback on the cameral cover and conjugation of the \(T\)-action.
+
+An \(R\)-twisted weakly \(W\)-equivariant \(T\)-bundle is a \(T\)-bundle \(\mathcal P\) together with isomorphisms
+
+\[
+\gamma_w:
+w^*\mathcal P\otimes\mathcal R^w
+\xrightarrow{\sim}
+\mathcal P
+\tag{5.3}
+\]
+
+compatible with (5.2).
+
+One must add two further ingredients:
+
+\[
+1\longrightarrow T\longrightarrow N\longrightarrow W\longrightarrow1
+\]
+
+has to map to the extension
+
+\[
+1\longrightarrow \operatorname{Hom}(\widetilde X_b,T)
+\longrightarrow
+\operatorname{Aut}_R(\mathcal P)
+\longrightarrow W
+\longrightarrow1,
+\tag{5.4}
+\]
+
+and along each simple-root divisor \(D_{\alpha_i}\) one needs a prescribed isomorphism
+
+\[
+\beta_i:
+\alpha_i(\mathcal P)|_{D_{\alpha_i}}
+\xrightarrow{\sim}
+R_{\alpha_i}|_{D_{\alpha_i}}.
+\tag{5.5}
+\]
+
+These are Donagi–Gaitsgory’s “\(R\)-twisted, \(N\)-shifted \(W\)-equivariant \(T\)-bundles.” Their theorem says that such data are equivalent to regularized Higgs bundles with the given cameral cover. :chatgpt-content-reference{index="2"}
+
+They also show that the category of Higgs bundles with fixed cameral cover is a gerbe over a sheaf \(\mathcal T_b\); its obstruction class lies in
+
+\[
+o_{\mathrm{DG}}(b)
+\in
+H^2(X,\mathcal T_b),
+\tag{5.6}
+\]
+
+and vanishes exactly when a global object exists. Once it exists, isomorphism classes form a torsor under \(H^1(X,\mathcal T_b)\). :chatgpt-content-reference{index="3"}
+
+The core of the proposed building-orientation lemma is therefore
+
+\[
+\boxed{o_{\mathrm{DG}}(b_u)=0.}
+\tag{5.7}
+\]
+
+The exponentiated translations would then act on a chosen neutralization.
+
+---
+
+# 6. Why the ordinary Weyl cocycle is insufficient
+
+Choose a pinning and Tits lifts
+
+\[
+\dot w\in N
+\]
+
+of the Weyl group elements. These lifts do not generally give a homomorphism \(W\to N\). Their defect is
+
+\[
+\kappa(w_1,w_2)
+=
+\dot w_1\dot w_2\dot{(w_1w_2)}^{-1}
+\in T.
+\tag{6.1}
+\]
+
+For simple reflections,
+
+\[
+\dot s_\alpha^2=\alpha^\vee(-1),
+\tag{6.2}
+\]
+
+while the \(\dot s_\alpha\) satisfy the Coxeter braid relations. The resulting Tits group is an extension of \(W\) by a subgroup of the \(2\)-torsion of \(T\). :chatgpt-content-reference{index="4"}
+
+If one naively sets
+
+\[
+n_{ij}=t_{ij}\dot w_{ij},
+\]
+
+then
+
+\[
+\begin{aligned}
+n_{ij}n_{jk}
+&=
+t_{ij}\dot w_{ij}t_{jk}\dot w_{jk}  \\
+&=
+t_{ij}\,w_{ij}(t_{jk})
+\dot w_{ij}\dot w_{jk}  \\
+&=
+t_{ik}\,
+\kappa(w_{ij},w_{jk})\,
+\dot w_{ik}.
+\end{aligned}
+\]
+
+Therefore
+
+\[
+n_{ij}n_{jk}
+=
+\kappa(w_{ij},w_{jk})\,n_{ik}.
+\tag{6.3}
+\]
+
+The translation cocycle cancels its own defect but does not cancel the normalizer multiplier \(\kappa\). This is the \(N\)-shift.
+
+For \(G=\mathrm{GL}_n\), permutation matrices split
+
+\[
+N=T\rtimes S_n,
+\]
+
+so this particular obstruction disappears. For other groups it is genuine.
+
+---
+
+# 7. The local simple-reflection model
+
+The ramification twist is easiest to understand for \(G=\mathrm{SL}_2\).
+
+Take a local double cover
+
+\[
+z=t^2,
+\qquad
+s(t)=-t.
+\]
+
+Its ramification divisor is
+
+\[
+D=(t=0).
+\]
+
+A \(T\simeq\mathbf G_m\)-bundle is a line bundle \(L\). Because the Weyl group acts on \(T\) by inversion, the combined Weyl pullback is
+
+\[
+s^*L=\sigma^*(L^{-1}),
+\]
+
+where \(\sigma(t)=-t\).
+
+The \(R\)-twisted equivariance condition is
+
+\[
+\sigma^*(L^{-1})\otimes\mathcal O(D)
+\xrightarrow{\sim}
+L.
+\tag{7.1}
+\]
+
+Locally take \(L=\mathcal O\). Since \(\mathcal O(D)\) has local generator \(t^{-1}\), define (7.1) by multiplication by \(t\):
+
+\[
+t:\mathcal O(D)\longrightarrow\mathcal O.
+\]
+
+Applying the reflection twice gives multiplication by
+
+\[
+t\cdot\sigma(t)=t(-t)=-t^2.
+\]
+
+After the divisor factors cancel under the combined pullback/inversion operation, the residual scalar is
+
+\[
+-1.
+\]
+
+Thus the square of the reflection operator is not \(1\), but
+
+\[
+\alpha^\vee(-1),
+\]
+
+exactly as in the Tits lift relation (6.2). Donagi–Gaitsgory describe this explicitly in their \(\mathrm{SL}_2\) example: the relevant composition is minus the identity. :chatgpt-content-reference{index="5"}
+
+This is the essential local identity:
+
+\[
+\boxed{
+\text{sign from the branch equation}
+=
+\text{square of the Tits lift}.
+}
+\tag{7.2}
+\]
+
+## The companion lattice
+
+The same phenomenon appears in the spectral module. Let
+
+\[
+A=\mathcal O_X,\qquad
+B=A[t]/(t^2-z).
+\]
+
+As an \(A\)-module,
+
+\[
+B=A\cdot1\oplus A\cdot t.
+\]
+
+Multiplication by \(t\) has matrix
+
+\[
+\begin{pmatrix}
+0&z\\
+1&0
+\end{pmatrix}.
+\tag{7.3}
+\]
+
+Away from \(z=0\), this diagonalizes with eigenvalues \(t\) and \(-t\). At \(z=0\), the basis \(1,t\) remains regular. The factor \(t\) in the second basis vector is exactly the codimension-one ramification correction that is absent if one merely glues the two eigenlines by constant translations.
+
+Thus:
+
+- exponentiated translations rescale the eigenlines;
+- the \(t\)-factor supplies the regular lattice through the branch.
+
+The latter is the orientation/ramification piece.
+
+---
+
+# 8. A formal half-density interpretation
+
+There is a useful heuristic expression for the ramification object:
+
+\[
+\mathcal P_{\mathrm{or}}^{\mathrm{formal}}
+=
+\bigotimes_{\alpha>0}
+\alpha^\vee
+\left(
+\mathcal O(D_\alpha)^{1/2}
+\right).
+\tag{8.1}
+\]
+
+It is only formal because the individual square roots need not exist and the half-sum of positive coroots need not be integral.
+
+Nevertheless, under a simple reflection \(s_i\), the identity
+
+\[
+s_i(\rho^\vee)=\rho^\vee-\alpha_i^\vee
+\]
+
+formally gives
+
+\[
+s_i^*\mathcal P_{\mathrm{or}}^{\mathrm{formal}}
+\otimes
+\alpha_i^\vee\bigl(\mathcal O(D_{\alpha_i})\bigr)
+\simeq
+\mathcal P_{\mathrm{or}}^{\mathrm{formal}}.
+\tag{8.2}
+\]
+
+Equation (8.2) is precisely the \(R\)-twisted transformation law.
+
+The purpose of the Tits extension and the \(\beta_i\)-data is to make sense of (8.1) without choosing literal square roots of every root divisor.
+
+For \(G=\mathrm{GL}_n\), this is the cameral analogue of a half-Vandermonde factor
+
+\[
+\prod_{i<j}(\lambda_i-\lambda_j)^{1/2}.
+\]
+
+---
+
+# 9. The Čech form of the building-orientation lemma
+
+Choose local apartment/chamber data over \(U_i\), and suppose one has local orientation objects
+
+\[
+\mathcal P_i^{\mathrm{or}}.
+\]
+
+The desired overlap maps would be
+
+\[
+\Phi_{ij}:
+w_{ij}^*\mathcal P_j^{\mathrm{or}}
+\otimes
+\mathcal R^{w_{ij}}
+\xrightarrow{\sim}
+\mathcal P_i^{\mathrm{or}}.
+\tag{9.1}
+\]
+
+After adding the translation bundle, the overlap map becomes schematically
+
+\[
+\Phi_{ij}^{u}
+=
+\exp(c_{ij})\cdot
+\Phi_{ij}^{\mathrm{or}}.
+\tag{9.2}
+\]
+
+On a triple overlap, form
+
+\[
+h_{ijk}
+=
+\Phi_{ij}^{u}
+\circ
+w_{ij}^*(\Phi_{jk}^{u})
+\circ
+\varpi(w_{ij},w_{jk})
+\circ
+(\Phi_{ik}^{u})^{-1}.
+\tag{9.3}
+\]
+
+This is an automorphism of a \(T\)-bundle and therefore a section of \(\mathcal T_b\). The collection
+
+\[
+\{h_{ijk}\}
+\]
+
+is a Čech \(2\)-cocycle representing \(o_{\mathrm{DG}}(b_u)\).
+
+The translation part contributes
+
+\[
+\exp(c_{ij})\,
+w_{ij}\!\left(\exp(c_{jk})\right)
+\exp(-c_{ik})
+=
+1
+\]
+
+by (3.4). Consequently,
+
+\[
+h_{ijk}
+=
+h_{ijk}^{\mathrm{or}}.
+\tag{9.4}
+\]
+
+So the proposed lemma is exactly the assertion that the wall/reflection orientation data can be chosen such that
+
+\[
+h_{ijk}^{\mathrm{or}}=1.
+\tag{9.5}
+\]
+
+Equivalently,
+
+\[
+o_{\mathrm{DG}}(b_u)=0.
+\]
+
+Once such a neutralization is found,
+
+\[
+\mathcal P_u
+=
+\mathcal P_{\mathrm{or}}
+\otimes
+\mathcal P_{\mathrm{trans}}
+\tag{9.6}
+\]
+
+is the natural cameral object associated with the particular harmonic map.
+
+---
+
+# 10. Where the building may supply the orientation
+
+The key point is that the orientation should come from the **reflection indeterminacy**, not from the translations.
+
+On the regular-semisimple locus, the apartment change \(w_{ij}\) is unique. At a root wall, however, \(s_\alpha\) fixes the wall pointwise. If the image of \(u\) lies in that wall, apartment identifications that differ by \(s_\alpha\) are indistinguishable at the level of the building map.
+
+This produces a \(\mathbf Z/2\)-ambiguity exactly at the locus where
+
+\[
+\alpha(\partial u)=0,
+\]
+
+which is also the ramification locus \(D_\alpha\) of the cameral cover.
+
+Thus the expected mechanism is:
+
+\[
+\begin{array}{c}
+\text{nonuniqueness of apartment labels at an \(\alpha\)-wall}\\[2mm]
+\Downarrow\\[2mm]
+\text{reflection \(s_\alpha\)}\\[2mm]
+\Downarrow\\[2mm]
+\text{Tits lift \(\dot s_\alpha\), with }
+\dot s_\alpha^2=\alpha^\vee(-1)\\[2mm]
+\Downarrow\\[2mm]
+\text{local branch factor \(t\), with }s_\alpha(t)=-t\\[2mm]
+\Downarrow\\[2mm]
+\text{\(R_\alpha\)-twisted regular extension.}
+\end{array}
+\]
+
+This is what “building orientation” is intended to mean: a coherent choice of lifts of the wall stabilizers to the Tits normalizer, together with the branch factors needed to make those lifts descend through the ramification.
+
+---
+
+# 11. Intersections of walls
+
+Suppose two simple walls \(D_{\alpha_i}\) and \(D_{\alpha_j}\) meet. Their stabilizer is the rank-two Coxeter group generated by
+
+\[
+s_i,\ s_j
+\]
+
+with relation
+
+\[
+\underbrace{s_is_js_i\cdots}_{m_{ij}}
+=
+\underbrace{s_js_is_j\cdots}_{m_{ij}},
+\]
+
+where
+
+\[
+m_{ij}\in\{2,3,4,6\}.
+\]
+
+There are two compatibility checks.
+
+## 11.1 The normalizer check
+
+The Tits lifts satisfy the same braid relation:
+
+\[
+\underbrace{\dot s_i\dot s_j\dot s_i\cdots}_{m_{ij}}
+=
+\underbrace{\dot s_j\dot s_i\dot s_j\cdots}_{m_{ij}}.
+\tag{11.1}
+\]
+
+Their only deviation from the ordinary Coxeter presentation is the square relation
+
+\[
+\dot s_i^2=\alpha_i^\vee(-1).
+\]
+
+## 11.2 The ramification check
+
+For a reduced word \(w=s_{i_1}\cdots s_{i_\ell}\), the root divisors appearing in the product of the \(\mathcal R^{s_{i_k}}\) are exactly the inversion set
+
+\[
+I(w)=\{\alpha>0:w(\alpha)<0\}.
+\]
+
+The two braid words have the same inversion set. Donagi–Gaitsgory’s canonical maps \(\varpi(w_1,w_2)\) identify the resulting divisor bundles independently of the chosen reduced word. :chatgpt-content-reference{index="6"}
+
+Therefore the local \(A_2\), \(B_2\), and \(G_2\) calculations should be governed entirely by:
+
+\[
+\text{Tits braid relations}
++
+\text{inversion-set identities}.
+\]
+
+This makes the codimension-two Coxeter compatibility plausible.
+
+What does not follow automatically is that the resulting local objects glue globally on \(X\). That is the \(H^2(X,\mathcal T_b)\) problem.
+
+---
+
+# 12. A more accurate statement of the conjectural lemma
+
+A strong but reasonably precise version would be the following.
+
+> **Conjectural building-orientation lemma.**  
+> Let \(u\) be a pluriharmonic map into a Euclidean building and suppose that its associated Chen–Ngô datum \(b_u\) is generically regular semisimple after reduction to the essential Levi subgroup. Then:
+>
+> 1. the complexified affine periods of \(u\) define a flat \(T\)-torsor
+>    \[
+>    \mathcal P_{\mathrm{trans}}
+>    \quad\text{on }\widetilde X_b^{\mathrm{rs}};
+>    \]
+> 2. the wall-stabilizer ambiguities of the apartment charts determine a neutralization
+>    \[
+>    \mathcal P_{\mathrm{or}}
+>    \in
+>    \operatorname{Higgs}'_{\widetilde X_b}(X)
+>    \]
+>    of the Donagi–Gaitsgory gerbe;
+> 3. \(\mathcal P_{\mathrm{trans}}\) extends as an untwisted \(\mathcal T_b\)-torsor, and
+>    \[
+>    \mathcal P_u
+>    =
+>    \mathcal P_{\mathrm{or}}
+>    \otimes
+>    \mathcal P_{\mathrm{trans}}
+>    \]
+>    is an \(R\)-twisted, \(N\)-shifted cameral datum;
+> 4. for every linear representation \(G\to\mathrm{GL}(V)\), the associated spectral object extends as a maximal Cohen–Macaulay sheaf and lies in the zero-characteristic-class component.
+
+The word “canonically” in part 2 is probably too strong. An existence statement, perhaps well defined only up to \(H^1(X,\mathcal T_b)\), would suffice.
+
+---
+
+# 13. The spectral/MCM clause is an additional problem
+
+For \(G=\mathrm{GL}_n\), Chen–Ngô identify a Hitchin fiber over a generically regular datum with the stack of generic-rank-one maximal Cohen–Macaulay sheaves on the spectral cover. The MCM condition is what ensures that the finite pushforward is locally free. fileciteturn3file0L2250-L2317
+
+They explicitly emphasize that this description does not establish nonemptiness: the higher-dimensional spectral cover need not be Cohen–Macaulay, and there is no general recipe for constructing the required MCM sheaf. fileciteturn3file0L2319-L2342
+
+Thus even after proving
+
+\[
+o_{\mathrm{DG}}(b_u)=0
+\]
+
+on the regular cameral locus, one still has to show that the associated spectral object has enough depth.
+
+A rank-one reflexive extension is not sufficient in dimension at least three:
+
+\[
+\text{reflexive}\Rightarrow S_2,
+\]
+
+whereas MCM requires depth equal to the dimension at every point.
+
+On a Cohen–Macaulay surface, rank-one reflexive sheaves are MCM, so this distinction disappears. This is one reason the surface case is much more accessible.
+
+---
+
+# 14. The topological orientation
+
+Suppose temporarily that the spectral cover
+
+\[
+\pi:Y\longrightarrow X
+\]
+
+is smooth and finite and that
+
+\[
+Y\hookrightarrow T^*X
+\]
+
+is Lagrangian.
+
+The local spectral branches arising from \(u\) are graphs of closed holomorphic \(1\)-forms: locally they are \(dF_i\). Thus the Lagrangian condition is natural for a building-derived spectral cover.
+
+If there is a line bundle \(S\) with
+
+\[
+S^{\otimes2}\simeq\omega_{Y/X},
+\tag{14.1}
+\]
+
+then \(S\) is the smooth spectral version of an orientation or half-density.
+
+Set
+
+\[
+V=T_Y-\pi^*T_X\in K^0(Y).
+\]
+
+The Lagrangian condition gives
+
+\[
+T_Y+T_Y^\vee
+=
+\pi^*T_X+\pi^*T_X^\vee,
+\]
+
+and hence
+
+\[
+V^\vee=-V.
+\tag{14.2}
+\]
+
+Since
+
+\[
+c_1(S)=-\frac12c_1(V),
+\]
+
+Grothendieck–Riemann–Roch gives
+
+\[
+\begin{aligned}
+\operatorname{ch}(\pi_*S)
+&=
+\pi_*
+\left(
+e^{-c_1(V)/2}\operatorname{td}(V)
+\right)\\
+&=
+\pi_*\widehat A(V).
+\end{aligned}
+\tag{14.3}
+\]
+
+The \(\widehat A\)-class is even under duality, while it is multiplicative under negation:
+
+\[
+\widehat A(V^\vee)=\widehat A(V),
+\qquad
+\widehat A(-V)=\widehat A(V)^{-1}.
+\]
+
+Using (14.2),
+
+\[
+\widehat A(V)=\widehat A(V)^{-1}.
+\]
+
+Its degree-zero term is \(1\), so nilpotence of the positive-degree ideal implies
+
+\[
+\widehat A(V)=1.
+\]
+
+Therefore
+
+\[
+\operatorname{ch}(\pi_*S)
+=
+\pi_*1
+=
+\deg(\pi).
+\tag{14.4}
+\]
+
+Thus every rational Chern class of \(\pi_*S\) vanishes.
+
+If \(M_{\mathrm{trans}}\) is flat, then
+
+\[
+\operatorname{ch}(M_{\mathrm{trans}})=1,
+\]
+
+so
+
+\[
+\operatorname{ch}\pi_*(S\otimes M_{\mathrm{trans}})
+=
+\deg(\pi).
+\tag{14.5}
+\]
+
+This explains the desired formula
+
+\[
+\boxed{
+\mathcal F_u
+=
+\mathcal F_{\mathrm{or}}
+\otimes
+\mathcal M_{\mathrm{trans}}.
+}
+\]
+
+But existence of the half-density \(S\) is itself a global orientation obstruction. It is not supplied automatically by the local branch equation.
+
+For a singular spectral cover, the correct replacement is a rank-one MCM module \(\mathcal F_{\mathrm{or}}\) satisfying the Riemann–Roch normalization
+
+\[
+\pi_*\tau_Y(\mathcal F_{\mathrm{or}})
+=
+n\,\operatorname{td}(X)\cap[X],
+\tag{14.6}
+\]
+
+where \(\tau_Y\) is the Baum–Fulton–MacPherson Riemann–Roch class.
+
+---
+
+# 15. What the lemma is really asserting
+
+The essential statement is not
+
+\[
+\text{“exponentiate the translations.”}
+\]
+
+That part only produces \(\mathcal P_{\mathrm{trans}}\).
+
+The substantive assertion is:
+
+\[
+\boxed{
+\begin{minipage}{0.86\linewidth}
+The nonuniqueness of apartment identifications along the walls admits a coherent Tits lift, and the resulting Tits \(2\)-cocycle is exactly canceled by the root-divisor \(R\)-twist. The resulting cameral orientation extends as an MCM spectral object in the Riemann–Roch-normalized component.
+\end{minipage}
+}
+\]
+
+In Čech terms this is equation (9.5). In gerbe terms it is
+
+\[
+o_{\mathrm{DG}}(b_u)=0.
+\]
+
+In \(\mathrm{GL}_n\) spectral terms it is the existence of
+
+\[
+\mathcal F_{\mathrm{or}}
+\in
+\operatorname{MCM}_1(Y_b)
+\]
+
+with
+
+\[
+\operatorname{ch}\pi_*\mathcal F_{\mathrm{or}}=n.
+\]
+
+---
+
+# 16. The remaining proof obligations
+
+A proof would need four logically distinct steps.
+
+### 1. Coherent affine charts
+
+Show that the apartment identifications attached to \(u\) can be chosen so that, off the walls, they form a strict affine-Weyl cocycle, and identify precisely the stabilizer-valued defect along the walls.
+
+### 2. Wall-to-Tits comparison
+
+At a generic \(D_\alpha\), prove that this defect is the simple reflection \(s_\alpha\), and that its lift has square \(\alpha^\vee(-1)\). Compare it with the sign of a local anti-invariant branch coordinate.
+
+The calculation \(z=t^2\) verifies this codimension-one statement.
+
+### 3. Global gerbe neutralization
+
+Prove that the local comparison is compatible at all intersections of walls and that the resulting Čech \(2\)-cocycle vanishes globally in
+
+\[
+H^2(X,\mathcal T_b).
+\]
+
+The rank-two braid calculations address local compatibility but not necessarily the global cohomology class.
+
+### 4. MCM and topological extension
+
+Pass from the cameral object to a generic-rank-one MCM module on an appropriate Cohen–Macaulay spectral model and verify the Riemann–Roch normalization (14.6).
+
+This fourth step is not a consequence of Donagi–Gaitsgory’s gerbe neutralization.
+
+---
+
+## Bottom line
+
+The building-orientation lemma is the proposed bridge
+
+\[
+\text{wall indeterminacy of }u
+\quad\longrightarrow\quad
+\text{ramification/Tits orientation}
+\quad\longrightarrow\quad
+\text{zero-Chern spectral module}.
+\]
+
+The translations \(a_{ij}\), after complexification and exponentiation, give the flat \(H^1\)-parameter
+
+\[
+\mathcal P_{\mathrm{trans}}.
+\]
+
+They do **not** produce or neutralize the \(H^2\)-orientation obstruction. The plausible source of the missing orientation is instead the reflection ambiguity of the apartment charts exactly where the cameral cover ramifies. The local \(z=t^2\) calculation shows that this mechanism has the correct sign and Tits-square relation; the unresolved content is its global coherence and the MCM/topological extension.
+
+
+── USER  7   ·   2026-08-09 22:36 EDT ──
+
+OK, let's suppose our base is a surface and G=GL_N. Then doesn't Song-Sun already trivialize the gerbe? So the only remaining thing is to construct the "half-density." Can one do so using the harmonic map to a building (and possibly some auxiliary additional choices)?
+
+
+── ASSISTANT ──
+
+Yes—with two qualifications.
+
+First, Song–Sun neutralize the **ordinary** \(\mathrm{GL}_N\) Hitchin fiber pointwise, not the zero-Chern-class component of that fiber. Second, on a singular Cohen–Macaulay spectral surface, “half-density” may have to mean a rank-one reflexive or MCM orientation module rather than an honest line bundle.
+
+Under the smooth or Gorenstein hypotheses, however, there is a fairly concrete construction from the building map, provided one makes one additional **metaplectic/Tits orientation choice**.
+
+## 1. What Song–Sun already give
+
+Song–Sun prove that for a smooth projective surface the spectral-data morphism
+\[
+\operatorname{sd}_X:\mathcal M_X^{\mathrm{Higgs}}\longrightarrow B_X
+\]
+is surjective for \(\mathrm{GL}_N\), where \(B_X\) is Chen–Ngô’s spectral base—denoted \(\mathscr A_X\) in Song–Sun. Their domain is the stack of all Higgs bundles, without a fixed Chern character or a stability condition. :chatgpt-content-reference{index="0"}
+
+On the generically multiplicity-free locus, Chen–Ngô construct the canonical finite flat Cohen–Macaulay spectral surface
+\[
+\pi:Y_b^{\mathrm{CM}}\longrightarrow X
+\]
+of degree \(N\). fileciteturn3file0L2524-L2569 Its Hitchin fiber contains the Picard stack of \(Y_b^{\mathrm{CM}}\), and is therefore nonempty. fileciteturn3file0L2776-L2792 In this regime, it is reasonable to say that the ordinary spectral gerbe is neutral.
+
+For a general spectral cycle, Song–Sun decompose it into generically reduced pieces, construct a Higgs bundle for each piece, and take a direct sum. They explicitly note that their argument does **not** produce a single finite cover whose sheaves describe the fiber for an arbitrary spectral datum. :chatgpt-content-reference{index="3"}
+
+Thus their result gives
+\[
+h^{-1}(b)\neq\varnothing,
+\]
+but not
+\[
+h^{-1}(b)\cap M_{X,\mathrm{Dol}}^N\neq\varnothing.
+\]
+The distinction is real: He–Liu explicitly point out that ordinary polystable surjectivity in rank two cannot generally be strengthened to surjectivity from the Dolbeault moduli of topologically trivial polystable Higgs bundles. :chatgpt-content-reference{index="4"}
+
+So, on an integral spectral component, the remaining problem is indeed essentially to select the correct component of the Picard torsor. The half-density is the natural candidate.
+
+---
+
+## 2. Why the half-density is exactly the right object
+
+Let
+\[
+\pi:Y\longrightarrow X
+\]
+be a smooth integral finite flat spectral surface of degree \(n\), and suppose that the tautological map
+\[
+i:Y\longrightarrow T^*X
+\]
+is Lagrangian. For a building-derived spectral cover this holds on the smooth regular locus: locally each branch is the graph of a closed holomorphic form
+\[
+\lambda_i=df_i.
+\]
+
+Write
+\[
+\omega_\pi:=\omega_{Y/X}
+=\omega_Y\otimes\pi^*\omega_X^{-1}.
+\]
+
+Suppose that we have a line bundle
+\[
+S^{\otimes2}\simeq\omega_\pi,
+\tag{2.1}
+\]
+and let \(M\) be any flat line bundle on \(Y\). Put
+\[
+\mathcal F=S\otimes M,
+\qquad
+E=\pi_*\mathcal F,
+\]
+with Higgs field induced by multiplication by the tautological \(1\)-form.
+
+Then
+\[
+\boxed{\operatorname{ch}(E)=n.}
+\tag{2.2}
+\]
+
+### The GRR calculation
+
+Set
+\[
+V:=T_Y-\pi^*T_X\in K^0(Y).
+\]
+Since \(Y\subset T^*X\) is Lagrangian,
+\[
+N_{Y/T^*X}\simeq T_Y^\vee.
+\]
+Hence
+\[
+T_Y+T_Y^\vee
+=
+\pi^*T_X+\pi^*T_X^\vee
+\]
+in \(K^0(Y)\), and therefore
+\[
+V^\vee=-V.
+\tag{2.3}
+\]
+
+Moreover,
+\[
+c_1(\omega_\pi)=-c_1(V),
+\]
+so (2.1) gives
+\[
+\operatorname{ch}(S)=e^{-c_1(V)/2}.
+\]
+Grothendieck–Riemann–Roch yields
+\[
+\begin{aligned}
+\operatorname{ch}(E)
+&=
+\pi_*
+\left(
+\operatorname{ch}(S)\operatorname{ch}(M)\operatorname{td}(V)
+\right)\\
+&=
+\pi_*
+\left(
+e^{-c_1(V)/2}\operatorname{td}(V)
+\right)\\
+&=
+\pi_*\widehat A(V),
+\end{aligned}
+\]
+because \(\operatorname{ch}(M)=1\).
+
+Now \(\widehat A\) is even under duality:
+\[
+\widehat A(V^\vee)=\widehat A(V),
+\]
+and multiplicative under virtual negation:
+\[
+\widehat A(-V)=\widehat A(V)^{-1}.
+\]
+Using (2.3),
+\[
+\widehat A(V)=\widehat A(V)^{-1}.
+\]
+Its degree-zero term is \(1\), so nilpotence of the positive-degree ideal gives
+\[
+\widehat A(V)=1.
+\]
+Consequently
+\[
+\operatorname{ch}(E)=\pi_*1=n.
+\]
+
+Thus \(c_1(E)=c_2(E)=0\) rationally.
+
+If \(Y\) is integral, the resulting Higgs bundle is stable: at the generic point of \(X\), a Higgs-invariant subspace is a \(K(Y)\)-submodule of the one-dimensional \(K(Y)\)-vector space \(K(Y)\), and hence is zero or everything. For a reducible spectral datum one applies this componentwise and takes a direct sum, yielding a polystable Higgs bundle.
+
+### The half-density is also numerically forced
+
+For an arbitrary line bundle \(F\) on a smooth integral Lagrangian spectral surface, put
+\[
+\delta
+=
+c_1(F)-\frac12c_1(\omega_\pi).
+\]
+The same calculation gives
+\[
+\operatorname{ch}(\pi_*F)=\pi_*e^\delta.
+\tag{2.4}
+\]
+Therefore
+\[
+c_1(\pi_*F)=\pi_*\delta,
+\qquad
+\operatorname{ch}_2(\pi_*F)=\frac12\pi_*(\delta^2).
+\]
+If both vanish, then for an ample \(H\) on \(X\),
+\[
+\delta\cdot\pi^*H=0,
+\qquad
+\delta^2=0.
+\]
+Since \(\pi^*H\) is ample, the Hodge index theorem implies
+\[
+\delta\equiv0
+\quad\text{in }N^1(Y)_\mathbf Q.
+\]
+Thus any zero-Chern solution necessarily satisfies
+\[
+2c_1(F)\equiv c_1(\omega_\pi).
+\tag{2.5}
+\]
+
+So the half-density component is not merely a convenient choice; it is the numerically necessary component of the Picard torsor. An exact square root is stronger than necessary: it is enough to have
+\[
+F^{\otimes2}\simeq\omega_\pi\otimes T
+\]
+with \(T\) flat or torsion.
+
+---
+
+## 3. What the harmonic map supplies
+
+Let \(X^\circ\subset X\) be an open set on which the building map is locally apartment-valued and the spectral datum is regular. Choose ordered apartment charts. Locally one has holomorphic potentials
+\[
+F_a=(f_{a,1},\ldots,f_{a,N}),
+\qquad
+df_{a,i}=2\omega_{a,i},
+\]
+with
+\[
+u_a=\operatorname{Re}F_a.
+\]
+
+On an overlap,
+\[
+F_b=w_{ab}F_a+c_{ab},
+\qquad
+w_{ab}\in S_N,\quad
+c_{ab}\in\mathbf C^N
+\tag{3.1}
+\]
+with \(c_{ab}\) locally constant. Its real part is the translation in the affine indeterminacy of \(u\).
+
+There are two distinct constructions hidden in (3.1).
+
+### The translations give the flat spectral line
+
+After passing to the ordered cameral cover, the \(S_N\)-part disappears. For the \(i\)-th sheet, the transition functions
+\[
+m_{ab,i}=\exp(c_{ab,i})
+\tag{3.2}
+\]
+define a flat line bundle
+\[
+M_{u,i}.
+\]
+Changing the imaginary constants in the choice of the \(F_a\) changes \(M_{u,i}\) by a unitary flat line.
+
+This is exactly the Picard/Prym parameter that should remember the particular building map or representation.
+
+It does not determine the half-density. The constants \(c_{ab}\) satisfy an honest additive cocycle condition, so their exponentials have trivial Čech coboundary. They cannot cancel a nonzero square-root obstruction in degree two. They also do not change the free Néron–Severi class.
+
+### The reflection data give the half-density gerbe
+
+The half-density comes from the walls, not from the translations.
+
+At a generic simple branch, choose local coordinates \(z,w\) on \(X\) and \(t,w\) on the spectral surface such that
+\[
+z=t^2.
+\tag{3.3}
+\]
+Then
+\[
+dz=2t\,dt
+\]
+and the relative canonical line is locally generated by
+\[
+\frac{dt\wedge dw}{dz\wedge dw}
+=
+\frac1{2t}.
+\tag{3.4}
+\]
+A local half-density is therefore represented formally by
+\[
+(2t)^{-1/2}.
+\tag{3.5}
+\]
+
+Under the local reflection
+\[
+t\longmapsto -t,
+\]
+the frame (3.4) changes sign. Hence its square root must transform by
+\[
+s\longmapsto \pm i\,s.
+\tag{3.6}
+\]
+The reflection must therefore lift to an element of order four, not to the ordinary order-two permutation matrix.
+
+This is precisely what the Tits lift supplies. For the simple transposition \(s_i=(i,i+1)\), take
+\[
+\dot s_i=
+\begin{pmatrix}
+0&-1\\
+1&0
+\end{pmatrix}
+\]
+in the \(i,i+1\) block. Then
+\[
+\dot s_i^2
+=
+\alpha_i^\vee(-1),
+\tag{3.7}
+\]
+which acts as \(-1\) on the two sheets involved in the branch. The \(\dot s_i\) satisfy the braid relations.
+
+Thus:
+
+- ordinary permutation matrices give Song–Sun’s ordinary spectral gluing;
+- Tits lifts give the order-four gluing needed for a half-density.
+
+Even though
+\[
+N(T)=T\rtimes S_N
+\]
+splits for \(\mathrm{GL}_N\), the relevant half-form extension is a different, generally non-split, metaplectic/Tits extension.
+
+---
+
+## 4. The cameral formula
+
+Let
+\[
+p:\widetilde Y\longrightarrow X
+\]
+be the ordered cameral cover, and let
+\[
+D_{ij}\subset\widetilde Y
+\]
+be the reflection divisor at which the \(i\)-th and \(j\)-th sheets coincide.
+
+Let
+\[
+q_i:\widetilde Y\longrightarrow
+Y_i:=\widetilde Y/S_{N-1,i}
+\]
+be the quotient which remembers the \(i\)-th sheet. On the locus with simple ramification, Riemann–Hurwitz gives
+\[
+R_{\widetilde Y/X}
+=
+\sum_{a<b}D_{ab}
+\]
+and
+\[
+R_{\widetilde Y/Y_i}
+=
+\sum_{\substack{a<b\\a,b\neq i}}D_{ab}.
+\]
+Consequently,
+\[
+\boxed{
+q_i^*\omega_{Y_i/X}
+\simeq
+\mathcal O_{\widetilde Y}
+\left(
+\sum_{j\neq i}D_{ij}
+\right).
+}
+\tag{4.1}
+\]
+
+This gives a very explicit form of the half-density problem.
+
+On the iterated square-root stack along the reflection divisors there are tautological lines
+\[
+K_{ij}
+=
+\mathcal O_{\widetilde Y}\!\left(\frac{D_{ij}}2\right),
+\qquad
+K_{ij}^{\otimes2}\simeq\mathcal O(D_{ij}).
+\]
+Define
+\[
+\widetilde S_i
+=
+\bigotimes_{j\neq i}K_{ij}.
+\tag{4.2}
+\]
+Then
+\[
+\widetilde S_i^{\otimes2}
+\simeq q_i^*\omega_{Y_i/X}.
+\]
+
+Thus the building map always produces, after choosing a pinning, a canonical **twisted half-density** on the root stack: the walls are labeled by the roots \(e_i-e_j\), and the local coordinate transverse to a wall gives the local factor \(t^{-1/2}\).
+
+The remaining issue is descent of (4.2) from the root stack and cameral cover to an honest line on \(Y_i\).
+
+---
+
+## 5. The precise auxiliary choice
+
+Define the half-density obstruction
+\[
+\beta_i(u)
+=
+\delta_{\mathrm{Kum}}(\omega_{Y_i/X})
+\in H^2(Y_i,\mu_2),
+\tag{5.1}
+\]
+where \(\delta_{\mathrm{Kum}}\) is the connecting map associated with
+\[
+1\longrightarrow\mu_2
+\longrightarrow\mathbf G_m
+\xrightarrow{(\cdot)^2}
+\mathbf G_m
+\longrightarrow1.
+\]
+Equivalently, it is the class
+\[
+[\omega_{Y_i/X}]
+\in\operatorname{Pic}(Y_i)/2\operatorname{Pic}(Y_i).
+\]
+
+A suitable additional choice is:
+
+> **A relative Tits or metalinear orientation of the building datum:**  
+> a lift of the affine-Weyl apartment cocycle to the Tits/metaplectic extension, compatible with the local order-four lifts at every reflection divisor.
+
+In Čech terms, choose local half-Jacobian frames \(s_a\). Their transitions \(g_{ab}\) satisfy
+\[
+g_{ab}^2=h_{ab},
+\]
+where \(h_{ab}\) are the transitions of \(\omega_{Y_i/X}\). On a triple overlap,
+\[
+g_{ab}g_{bc}g_{ca}\in\mu_2.
+\]
+These signs form a \(2\)-cocycle representing \(\beta_i(u)\). The Tits lifts determine the \(g_{ab}\) locally; a Tits orientation is a \(1\)-cochain of signs which makes the triple products equal to \(1\).
+
+Hence:
+
+\[
+\boxed{
+\text{A Tits-oriented building atlas}
+\quad\Longrightarrow\quad
+S_i^{\otimes2}\simeq\omega_{Y_i/X}.
+}
+\tag{5.2}
+\]
+
+This is a concrete condition on apartment transitions, rather than an abstract search through \(\operatorname{Pic}(Y_i)\). It is nevertheless equivalent, at the end, to neutralizing the half-density gerbe.
+
+Once it is chosen, put
+\[
+\mathcal F_{u,i}
+=
+S_i\otimes M_{u,i}.
+\tag{5.3}
+\]
+Then
+\[
+(E_{u,i},\theta_{u,i})
+=
+\left(
+\pi_{i*}\mathcal F_{u,i},
+\text{ multiplication by the tautological form}
+\right)
+\]
+has the desired spectral datum and
+\[
+\operatorname{ch}(E_{u,i})=\deg(\pi_i).
+\]
+Taking the direct sum over the irreducible spectral components, with their multiplicities, gives a polystable zero-Chern Higgs bundle with Hitchin point \(b_u\).
+
+---
+
+## 6. Relation to a Song–Sun reference point
+
+There is another useful way to see the remaining obstruction.
+
+Let \(F_0\) be any rank-one spectral sheaf supplied by the ordinary Song–Sun/Chen–Ngô nonemptiness result. Consider the duality involution
+\[
+\mathbb D(F)
+=
+\mathcal H om_Y(F,\omega_{Y/X}).
+\]
+A half-density is a fixed point:
+\[
+F\simeq\mathbb D(F).
+\]
+
+Writing \(F=F_0\otimes L\), this becomes
+\[
+L^{\otimes2}
+\simeq
+\omega_{Y/X}\otimes F_0^{-2}.
+\tag{6.1}
+\]
+Thus Song–Sun give the reference point \(F_0\), but the residual equation remains a multiplication-by-two problem in the Picard group.
+
+Multiplication by \(2\) is surjective on \(\operatorname{Pic}^0(Y)\). Consequently, once the Néron–Severi component is correct, the remaining holomorphic ambiguity can be solved, and the translation line \(M_u\) can select a particular solution. But translations cannot correct a failure of
+\[
+c_1(\omega_{Y/X})\in 2\,\operatorname{NS}(Y)
+\tag{6.2}
+\]
+modulo torsion.
+
+Thus the sharp discrete assertion to prove for building-derived points is a parity statement:
+\[
+\boxed{
+c_1(\omega_{Y_i/X})
+\text{ is divisible by \(2\) in the relevant spectral Néron–Severi group.}
+}
+\tag{6.3}
+\]
+
+The Tits-orientation formulation is the cameral form of this parity statement.
+
+---
+
+## 7. Cases where the construction works
+
+### Preserved apartment
+
+If the action preserves a global apartment, then after killing finite Weyl monodromy the spectral cover is a disjoint union of copies of \(X\). Thus
+\[
+\omega_{Y/X}\simeq\mathcal O_Y,
+\qquad
+S=\mathcal O_Y,
+\]
+and the translations directly give the flat eigenlines.
+
+### Factorization through a curve
+
+Suppose the building datum factors through
+\[
+f:X\longrightarrow C
+\]
+and the spectral surface is
+\[
+Y=X\times_C\Sigma
+\]
+for a degree-\(n\) spectral curve \(\Sigma\to C\). Then
+\[
+\omega_{Y/X}
+\simeq
+p_\Sigma^*\omega_{\Sigma/C}.
+\]
+For the ordinary \(\mathrm{GL}_n\) spectral curve in \(T^*C\),
+\[
+\omega_{\Sigma/C}\simeq\pi_\Sigma^*K_C^{n-1}.
+\]
+Choose a theta characteristic
+\[
+\kappa_C^{\otimes2}\simeq K_C.
+\]
+Then
+\[
+S
+=
+p_\Sigma^*\pi_\Sigma^*\kappa_C^{\,n-1}
+\]
+is the required half-density. This includes the tree-valued/rank-two construction and, more generally, complex-rank-one building maps.
+
+### A lifted apartment groupoid
+
+A useful general sufficient hypothesis is that the apartment groupoid of \(u\) admits a lift to the Tits extension with the prescribed order-four reflection monodromies. Under that hypothesis the Čech construction above gives \(S\) directly. One possible source of such a lift would be a compatible normalizer-framing of the \(p\)-adic local system on the regular locus. Establishing that such a framing exists for arbitrary building maps is a genuine additional step; it is not a formal consequence of Song–Sun.
+
+---
+
+## 8. The singular spectral-surface caveat
+
+For \(N\geq3\), one cannot expect the universal Cohen–Macaulay spectral surface to be Gorenstein: Lei Song proved that the universal family over \(\operatorname{Hilb}^N\) of a smooth surface is not even \(\mathbf Q\)-Gorenstein in general. :chatgpt-content-reference{index="5"} A particular building-derived pullback may of course be much better behaved.
+
+On a normal spectral surface, the appropriate object is a rank-one reflexive sheaf \(\mathcal S\) satisfying
+\[
+\left(\mathcal S^{\otimes2}\right)^{**}
+\simeq
+\omega_{Y/X}^{[1]}
+\otimes\mathcal T,
+\tag{8.1}
+\]
+with \(\mathcal T\) flat or torsion. A rank-one reflexive sheaf on a normal surface is MCM, so its finite pushforward is locally free.
+
+For the Chern-class calculation one should additionally require the singular Riemann–Roch normalization
+\[
+\pi_*\tau_Y(\mathcal S)
+=
+N\,\operatorname{td}(X)\cap[X],
+\tag{8.2}
+\]
+where \(\tau_Y\) is the Baum–Fulton–MacPherson class. In the smooth or lci Lagrangian case, (8.2) follows from the half-density calculation. In a non-Gorenstein isolated singularity, (8.1) alone need not imply (8.2); there may be a finite local correction.
+
+Because \(X\) is a surface, these additional difficulties are confined to finitely many multiple-collision points once the codimension-one ramification is simple.
+
+## Conclusion
+
+The surface/\(\mathrm{GL}_N\) reduction is:
+
+\[
+\boxed{
+\begin{aligned}
+&\text{Song--Sun: ordinary spectral fiber is nonempty;}\\
+&\text{building translations: flat Prym line }M_u;\\
+&\text{building walls: canonical twisted half-density;}\\
+&\text{Tits/metalinear orientation: descent to }S;\\
+&\mathcal F_u=S\otimes M_u;\\
+&\operatorname{ch}\pi_*\mathcal F_u=N.
+\end{aligned}}
+\]
+
+So there is a concrete construction from the harmonic map **after choosing a compatible Tits or relative metalinear orientation**. What remains unproved in general is that every building-derived spectral surface has vanishing half-density obstruction
+\[
+\beta_i(u)=0,
+\]
+together with the finite local Riemann–Roch correction at non-Gorenstein collision points. The affine translations do not remove that obstruction; they select a point of the correct Picard/Prym component once the orientation has been supplied.
+
+
+── USER  8   ·   2026-08-10 00:13 EDT ──
+
+Write out in detail a formula for the class in H^2(Y, \mu_2) one must show vanishes, starting from a p-adic representation of \pi_1(X).
+
+
+── ASSISTANT ──
+
+The class is the Kummer obstruction to taking a square root of the relative dualizing line of the spectral surface. Starting with the representation, one can write it as an explicit Čech \(2\)-cocycle whose entries are square-root ambiguities of local Jacobians—or, on monogenic spectral charts, of local Vandermonde determinants.
+
+There is one necessary qualification:
+
+\[
+\boxed{\text{To obtain a class in }H^2(Y,\mu _2),\text{ the spectral surface }Y\to X
+\text{ must be Gorenstein.}}
+\]
+
+Chen–Ngô’s canonical spectral surface over a smooth surface is finite flat and Cohen–Macaulay, but it is not asserted to be Gorenstein in general. fileciteturn3file0L2524-L2569 For a finite flat map, Gorensteinness is equivalent to invertibility of the relative dualizing module. :chatgpt-content-reference{index="1"}
+
+I will impose that hypothesis below.
+
+# 1. From \(\rho\) to the spectral surface
+
+Let
+\[
+\rho:\pi_1(X)\longrightarrow \mathrm{GL}_N(K)
+\]
+be reductive, and let
+\[
+\widetilde u:\widetilde X\longrightarrow \mathscr B(\mathrm{GL}_N,K)
+\]
+be a \(\rho\)-equivariant pluriharmonic map to the enlarged building.
+
+On a simply connected open set \(U_a\) in the regular locus, choose:
+
+- a lift of \(U_a\) to \(\widetilde X\);
+- an identification of an apartment with \(\mathbf R^N\);
+- an ordering of the apartment coordinates.
+
+Write
+\[
+u_a=(u_{a,1},\ldots,u_{a,N}):U_a\longrightarrow\mathbf R^N
+\]
+and define
+\[
+\lambda_{a,i}:=2\partial u_{a,i}\in H^0(U_a,\Omega_X^1).
+\tag{1.1}
+\]
+The factor \(2\) is inessential; it makes \(\lambda_{a,i}\) the differential of a holomorphic local potential whose real part is \(u_{a,i}\).
+
+On an overlap, the apartment coordinates differ by an affine Weyl transformation:
+\[
+u_a=\sigma_{ab}u_b+a_{ab},
+\qquad
+\sigma_{ab}\in S_N,\quad a_{ab}\in\mathbf R^N.
+\tag{1.2}
+\]
+After differentiating,
+\[
+\lambda_{a,i}
+=
+\lambda_{b,\sigma_{ab}(i)}.
+\tag{1.3}
+\]
+Thus the translations disappear, while the \(1\)-forms are permuted. This is the basic affine-Weyl mechanism used in the building construction of symmetric differentials. :chatgpt-content-reference{index="2"}
+
+The elementary symmetric functions give
+\[
+b_{\rho,k}
+=
+e_k(\lambda_{a,1},\ldots,\lambda_{a,N})
+\in H^0\!\left(X,\operatorname{Sym}^k\Omega_X^1\right),
+\qquad 1\leq k\leq N.
+\tag{1.4}
+\]
+Equivalently,
+\[
+\prod_{i=1}^N(T-\lambda_{a,i})
+=
+T^N+\sum_{k=1}^N(-1)^k b_{\rho,k}T^{N-k}.
+\tag{1.5}
+\]
+
+This gives the spectral datum
+\[
+b_\rho:X\longrightarrow
+\operatorname{Chow}_N(T^*X/X).
+\tag{1.6}
+\]
+
+Assume first that \(b_\rho\) is generically multiplicity-free. Let
+\[
+\pi:Y=Y_\rho^{\mathrm{CM}}\longrightarrow X
+\tag{1.7}
+\]
+be the finite flat Cohen–Macaulay spectral surface associated with \(b_\rho\). For such data Chen–Ngô identify the ordinary Hitchin fiber with generic-rank-one Cohen–Macaulay sheaves on \(Y\), and in particular the Picard stack of \(Y\) lies inside the fiber. fileciteturn3file0L2776-L2792
+
+For a general datum, one performs the construction componentwise after the Song–Sun decomposition and repeats components with their spectral multiplicities.
+
+# 2. The intrinsic obstruction class
+
+For the finite flat map \(\pi:Y\to X\), define
+\[
+\omega_\pi:=\pi^!\mathcal O_X.
+\tag{2.1}
+\]
+Equivalently,
+\[
+\pi_*\omega_\pi
+\simeq
+\mathcal H om_{\mathcal O_X}
+\bigl(\pi_*\mathcal O_Y,\mathcal O_X\bigr),
+\tag{2.2}
+\]
+where the right side is regarded as a module over the finite algebra
+\[
+\mathcal A_\rho:=\pi_*\mathcal O_Y.
+\]
+
+If \(\pi\) is Gorenstein, \(\omega_\pi\) is an invertible sheaf. If \(Y\) is smooth, it is simply
+\[
+\omega_\pi
+=
+\omega_Y\otimes\pi^*\omega_X^{-1}.
+\tag{2.3}
+\]
+
+Apply the connecting homomorphism coming from the Kummer sequence
+\[
+1\longrightarrow\mu_2
+\longrightarrow\mathbf G_m
+\xrightarrow{(\cdot)^2}
+\mathbf G_m
+\longrightarrow1.
+\tag{2.4}
+\]
+Because \(2\) is invertible over \(\mathbf C\), this is exact on the étale site and produces
+\[
+\operatorname{Pic}(Y)
+\xrightarrow{\;2\;}
+\operatorname{Pic}(Y)
+\xrightarrow{\;\delta_{\mathrm{Kum}}\;}
+H^2_{\acute et}(Y,\mu_2).
+\tag{2.5}
+\] :chatgpt-content-reference{index="4"}
+
+The class in question is
+
+\[
+\boxed{
+\beta_\rho(Y)
+:=
+\delta_{\mathrm{Kum}}\bigl([\omega_\pi]\bigr)
+\in H^2_{\acute et}(Y,\mu_2).
+}
+\tag{2.6}
+\]
+
+Equivalently, \(\beta_\rho(Y)\) is the class of the gerbe
+\[
+\sqrt[2]{\omega_\pi}
+\]
+whose objects over \(V\to Y\) are pairs
+\[
+(S_V,\varphi_V),
+\qquad
+\varphi_V:S_V^{\otimes2}\xrightarrow{\sim}\omega_\pi|_V.
+\]
+
+Its vanishing is equivalent to the existence of an honest half-density:
+\[
+\beta_\rho(Y)=0
+\quad\Longleftrightarrow\quad
+\exists\,S\in\operatorname{Pic}(Y)
+\text{ with }
+S^{\otimes2}\simeq\omega_\pi.
+\tag{2.7}
+\]
+
+Under comparison with singular cohomology,
+\[
+\beta_\rho(Y)
+=
+c_1(\omega_\pi)\pmod 2
+\in H^2(Y^{\mathrm{an}},\mathbf Z/2).
+\tag{2.8}
+\]
+
+Thus the entire chain is
+\[
+\boxed{
+\rho
+\longmapsto u
+\longmapsto \{\lambda_i\}
+\longmapsto b_\rho
+\longmapsto Y_\rho
+\longmapsto\omega_{Y_\rho/X}
+\longmapsto\beta_\rho(Y_\rho).
+}
+\tag{2.9}
+\]
+
+In particular, \(\beta_\rho\) depends only on the spectral datum \(b_\rho\), not on the translational periods of \(u\).
+
+# 3. The Čech \(2\)-cocycle
+
+Choose an étale cover
+\[
+\mathcal V=\{V_a\to Y\}
+\]
+on which \(\omega_\pi\) is trivial. Choose a local frame
+\[
+\kappa_a\in\Gamma(V_a,\omega_\pi)
+\]
+on each \(V_a\).
+
+On a double overlap \(V_{ab}\), write
+\[
+\kappa_a=h_{ab}\kappa_b,
+\qquad
+h_{ab}\in\mathcal O_Y^*(V_{ab}).
+\tag{3.1}
+\]
+The \(h_{ab}\) form a \(\mathbf G_m\)-valued \(1\)-cocycle:
+\[
+h_{ab}h_{bc}h_{ca}=1.
+\tag{3.2}
+\]
+
+After refining étale-locally, choose
+\[
+g_{ab}\in\mathcal O_Y^*(V_{ab}),
+\qquad
+g_{ab}^2=h_{ab}.
+\tag{3.3}
+\]
+On a triple overlap put
+\[
+\epsilon_{abc}:=
+g_{ab}g_{bc}g_{ca}.
+\tag{3.4}
+\]
+Then
+\[
+\epsilon_{abc}^2
+=
+h_{ab}h_{bc}h_{ca}
+=
+1,
+\]
+so
+\[
+\epsilon_{abc}\in\mu_2(V_{abc}).
+\]
+
+The desired class is exactly
+\[
+\boxed{
+\beta_\rho(Y)
+=
+\bigl[\{\epsilon_{abc}\}\bigr]
+=
+\left[
+\left\{
+g_{ab}g_{bc}g_{ca}
+\right\}
+\right]
+\in H^2(Y,\mu_2).
+}
+\tag{3.5}
+\]
+
+Changing the local frames \(\kappa_a\), or changing any of the square roots \(g_{ab}\), changes \(\{\epsilon_{abc}\}\) by a Čech coboundary.
+
+The class vanishes precisely when the \(g_{ab}\) can be modified by signs so that
+\[
+g_{ab}g_{bc}g_{ca}=1.
+\tag{3.6}
+\]
+They then become the transition functions of the half-density \(S\).
+
+# 4. Smooth-coordinate formula
+
+Suppose that \(Y\) is smooth. Choose local coordinates
+\[
+z_a=(z_a^1,z_a^2)
+\quad\text{on }X
+\]
+and
+\[
+y_a=(y_a^1,y_a^2)
+\quad\text{on }Y.
+\]
+
+A natural local frame of
+\[
+\omega_\pi=\omega_Y\otimes\pi^*\omega_X^{-1}
+\]
+is
+\[
+\kappa_a
+=
+\frac{dy_a^1\wedge dy_a^2}
+{\pi^*(dz_a^1\wedge dz_a^2)}.
+\tag{4.1}
+\]
+
+On an overlap,
+\[
+\kappa_a=h_{ab}\kappa_b
+\]
+with
+\[
+\boxed{
+h_{ab}
+=
+\frac{
+\det\!\left(\dfrac{\partial y_a}{\partial y_b}\right)
+}{
+\pi^*\det\!\left(\dfrac{\partial z_a}{\partial z_b}\right)
+}.
+}
+\tag{4.2}
+\]
+
+Thus one completely explicit representative is
+\[
+\epsilon_{abc}
+=
+\sqrt{
+\frac{\det(\partial y_a/\partial y_b)}
+{\pi^*\det(\partial z_a/\partial z_b)}
+}
+\sqrt{
+\frac{\det(\partial y_b/\partial y_c)}
+{\pi^*\det(\partial z_b/\partial z_c)}
+}
+\sqrt{
+\frac{\det(\partial y_c/\partial y_a)}
+{\pi^*\det(\partial z_c/\partial z_a)}
+}.
+\tag{4.3}
+\]
+Its square is \(1\), but the value may be \(-1\) because the three square roots have been chosen independently.
+
+This is the relative metalinear obstruction for \(\pi\).
+
+# 5. A local-complete-intersection formula
+
+There is a version that does not require coordinates on a smooth \(Y\).
+
+Suppose on an affine chart \(U_a=\operatorname{Spec}A_a\subset X\), the spectral surface has a finite local-complete-intersection presentation
+\[
+B_a
+=
+A_a[\xi_{a,1},\xi_{a,2}]
+/
+(F_{a,1},F_{a,2}).
+\tag{5.1}
+\]
+Put \(V_a=\operatorname{Spec}B_a\).
+
+The determinant of the relative cotangent complex has the local frame
+\[
+\kappa_a
+=
+d\xi_{a,1}\wedge d\xi_{a,2}
+\otimes
+\bigl(\overline F_{a,1}\wedge\overline F_{a,2}\bigr)^{-1}.
+\tag{5.2}
+\]
+The Tate isomorphism identifies this determinant line with \(\omega_\pi\). The corresponding Jacobian section is
+\[
+J_a
+=
+\det\left(
+\frac{\partial F_{a,p}}{\partial\xi_{a,q}}
+\right).
+\tag{5.3}
+\]
+This is the local equation of the different. :chatgpt-content-reference{index="5"}
+
+Suppose on an overlap the relative fiber coordinates and equations change by
+\[
+\xi_a=\Phi_{ab}(\xi_b),
+\tag{5.4}
+\]
+and
+\[
+\begin{pmatrix}
+\overline F_{a,1}\\
+\overline F_{a,2}
+\end{pmatrix}
+=
+M_{ab}
+\begin{pmatrix}
+\overline F_{b,1}\\
+\overline F_{b,2}
+\end{pmatrix}
+\quad\text{in }I/I^2.
+\tag{5.5}
+\]
+Then
+\[
+\boxed{
+h_{ab}
+=
+\frac{
+\det(D_{\mathrm{rel}}\Phi_{ab})
+}{
+\det(M_{ab})
+}.
+}
+\tag{5.6}
+\]
+
+Choose \(g_{ab}\) with
+\[
+g_{ab}^2
+=
+\frac{
+\det(D_{\mathrm{rel}}\Phi_{ab})
+}{
+\det(M_{ab})
+}.
+\tag{5.7}
+\]
+The class is represented by
+\[
+\epsilon_{abc}=g_{ab}g_{bc}g_{ca}.
+\tag{5.8}
+\]
+
+This formula is generally preferable at non-smooth but lci points.
+
+# 6. Formula directly in terms of the building eigenforms
+
+The most concrete formula starting from \(u\) is obtained on a monogenic spectral chart.
+
+Choose a local holomorphic vector field
+\[
+v_a\in H^0(U_a,T_X)
+\]
+such that evaluation on \(v_a\) separates the generic spectral branches. Let
+\[
+\tau_a
+=
+\langle\eta_{\mathrm{taut}},v_a\rangle
+\in\Gamma(\pi^{-1}U_a,\mathcal O_Y),
+\tag{6.1}
+\]
+where \(\eta_{\mathrm{taut}}\) is the tautological \(1\)-form on the spectral surface.
+
+Define
+\[
+P_{\rho,a}(T)
+:=
+T^N+
+\sum_{k=1}^N
+(-1)^k
+b_{\rho,k}(v_a^{\otimes k})T^{N-k}.
+\tag{6.2}
+\]
+In terms of the local apartment branches,
+\[
+P_{\rho,a}(T)
+=
+\prod_{i=1}^N
+\bigl(T-\lambda_{a,i}(v_a)\bigr).
+\tag{6.3}
+\]
+
+Assume that on this chart \(\tau_a\) is a primitive element:
+\[
+\mathcal A_\rho|_{U_a}
+\simeq
+\mathcal O_{U_a}[T]/(P_{\rho,a}(T)),
+\qquad T\longmapsto\tau_a.
+\tag{6.4}
+\]
+
+Set
+\[
+D_a:=P_{\rho,a}'(\tau_a).
+\tag{6.5}
+\]
+The one-variable Jacobian calculation says that \(D_a\) generates the different ideal. Under the trace-pairing realization of the relative dualizing module as the inverse different, a local generator of \(\omega_\pi\) is
+\[
+\kappa_a=\frac{1}{D_a}
+=
+\frac{1}{P_{\rho,a}'(\tau_a)}.
+\tag{6.6}
+\]
+
+On an overlap of two monogenic charts,
+\[
+h_{ab}
+=
+\frac{\kappa_a}{\kappa_b}
+=
+\frac{P_{\rho,b}'(\tau_b)}
+{P_{\rho,a}'(\tau_a)}.
+\tag{6.7}
+\]
+Although both numerator and denominator can vanish along the ramification locus, their ratio is a unit because each is a local generator of the same invertible different ideal.
+
+Choose
+\[
+g_{ab}^2
+=
+\frac{P_{\rho,b}'(\tau_b)}
+{P_{\rho,a}'(\tau_a)}.
+\tag{6.8}
+\]
+Then the requested class is
+
+\[
+\boxed{
+\beta_\rho(Y)
+=
+\left[
+\left\{
+\sqrt{\frac{P_{\rho,b}'(\tau_b)}
+           {P_{\rho,a}'(\tau_a)}}
+\sqrt{\frac{P_{\rho,c}'(\tau_c)}
+           {P_{\rho,b}'(\tau_b)}}
+\sqrt{\frac{P_{\rho,a}'(\tau_a)}
+           {P_{\rho,c}'(\tau_c)}}
+\right\}_{abc}
+\right].
+}
+\tag{6.9}
+\]
+
+Each triple product in (6.9) lies in \(\{\pm1\}\).
+
+On the ordered \(i\)-th branch,
+\[
+D_a|_i
+=
+P_{\rho,a}'\bigl(\lambda_{a,i}(v_a)\bigr)
+=
+\prod_{j\neq i}
+\bigl(\lambda_{a,i}-\lambda_{a,j}\bigr)(v_a).
+\tag{6.10}
+\]
+Thus (6.9) is literally the obstruction to choosing compatible square roots of the local Vandermonde-type products
+\[
+\prod_{j\neq i}
+\bigl(\lambda_i-\lambda_j\bigr)(v).
+\]
+
+If \(\sigma_{ab}\) identifies the \(i\)-th branch in chart \(a\) with the \(\sigma_{ab}(i)\)-th branch in chart \(b\), the transition function can be written as
+\[
+h_{ab,i}
+=
+\frac{
+\displaystyle
+\prod_{j\neq i}
+\bigl(
+\lambda_{b,\sigma_{ab}(i)}
+-
+\lambda_{b,\sigma_{ab}(j)}
+\bigr)(v_b)
+}{
+\displaystyle
+\prod_{j\neq i}
+\bigl(
+\lambda_{a,i}
+-
+\lambda_{a,j}
+\bigr)(v_a)
+}.
+\tag{6.11}
+\]
+
+The corresponding triple sign is
+\[
+\epsilon_{abc,i}
+=
+g_{ab,i}\,
+g_{bc,\sigma_{ab}(i)}\,
+g_{ca,\sigma_{ac}(i)}.
+\tag{6.12}
+\]
+
+# 7. Ramification-divisor form
+
+If \(Y\) is smooth—or more generally if \(\pi\) is finite Gorenstein and generically étale—let
+\[
+R_\rho\subset Y
+\]
+be the different or ramification divisor. Then
+\[
+\omega_\pi\simeq\mathcal O_Y(R_\rho).
+\tag{7.1}
+\]
+The different is cut out locally by the Jacobian determinant, and in the smooth case
+\[
+R_\rho
+=
+\operatorname{div}(\det d\pi).
+\] :chatgpt-content-reference{index="6"}
+
+Consequently,
+\[
+\boxed{
+\beta_\rho(Y)
+=
+\delta_{\mathrm{Kum}}
+\bigl(\mathcal O_Y(R_\rho)\bigr).
+}
+\tag{7.2}
+\]
+
+Analytically this is
+\[
+\boxed{
+\beta_\rho(Y)
+=
+[R_\rho]\pmod 2.
+}
+\tag{7.3}
+\]
+
+Therefore the half-density exists exactly when the ramification line is even in the Picard group:
+\[
+\mathcal O_Y(R_\rho)\in2\operatorname{Pic}(Y).
+\tag{7.4}
+\]
+
+It is not necessary that the particular divisor \(R_\rho\) itself have even coefficients; it is its divisor class that must be divisible by \(2\).
+
+## Simple branch
+
+For the local model
+\[
+z_1=t^2,\qquad z_2=w,
+\tag{7.5}
+\]
+one has
+\[
+\frac{dt\wedge dw}{dz_1\wedge dz_2}
+=
+\frac{1}{2t}.
+\tag{7.6}
+\]
+Thus
+\[
+R_\rho=(t=0),
+\qquad
+\omega_\pi\simeq\mathcal O_Y(R_\rho),
+\]
+and the formal half-density is
+\[
+(2t)^{-1/2}.
+\tag{7.7}
+\]
+The signs arising when these expressions are compared on overlaps are precisely the cocycle \(\epsilon_{abc}\).
+
+On an ordered cameral cover, if \(D_{ij}\) denotes the divisorial part of the collision locus
+\[
+\lambda_i=\lambda_j,
+\]
+then, on the simple-reflection locus, the pullback of the relative ramification line for the \(i\)-th spectral sheet has the form
+\[
+q_i^*\omega_\pi
+\simeq
+\mathcal O_{\widetilde Y}
+\left(
+\sum_{j\neq i}D_{ij}
+\right).
+\tag{7.8}
+\]
+The formal half-density is therefore
+\[
+\mathcal O_{\widetilde Y}
+\left(
+\frac12\sum_{j\neq i}D_{ij}
+\right).
+\tag{7.9}
+\]
+The class \(\beta_\rho\) is the obstruction to making these formal half-divisors into a compatible descended line bundle on \(Y\).
+
+# 8. Why the affine translations do not contribute
+
+Choose local holomorphic potentials
+\[
+dF_{a,i}=\lambda_{a,i}.
+\]
+Equation (1.2) gives
+\[
+F_{a,i}
+=
+F_{b,\sigma_{ab}(i)}
++
+c_{ab,i}
+\tag{8.1}
+\]
+for locally constant
+\[
+c_{ab,i}\in\mathbf C.
+\]
+
+On the ordered cover these constants satisfy the additive cocycle identity
+\[
+c_{ab,i}
++
+c_{bc,\sigma_{ab}(i)}
++
+c_{ca,\sigma_{ac}(i)}
+=
+0.
+\tag{8.2}
+\]
+
+Exponentiating gives transition functions
+\[
+m_{ab,i}:=\exp(c_{ab,i})
+\tag{8.3}
+\]
+for a flat line bundle \(M_{\mathrm{trans}}\). But
+\[
+m_{ab,i}
+m_{bc,\sigma_{ab}(i)}
+m_{ca,\sigma_{ac}(i)}
+=
+1.
+\tag{8.4}
+\]
+
+In fact, because the cocycle was additive before exponentiating,
+\[
+m_{ab,i}^{1/2}
+:=
+\exp(c_{ab,i}/2)
+\tag{8.5}
+\]
+also satisfies the cocycle condition. Hence
+\[
+\delta_{\mathrm{Kum}}(M_{\mathrm{trans}})=0.
+\tag{8.6}
+\]
+
+So the translations cannot cancel \(\beta_\rho(Y)\). They provide a \(2\)-divisible flat Picard parameter after the half-density has been constructed. The expected spectral sheaf is
+\[
+\mathcal F_\rho
+=
+S_{\mathrm{half}}
+\otimes
+M_{\mathrm{trans}},
+\qquad
+S_{\mathrm{half}}^{\otimes2}\simeq\omega_\pi.
+\tag{8.7}
+\]
+
+# 9. The non-Gorenstein case
+
+If the Chen–Ngô spectral surface \(Y\) is only Cohen–Macaulay, then
+\[
+\omega_\pi
+=
+\pi^!\mathcal O_X
+\]
+is a generic-rank-one maximal Cohen–Macaulay module, but it need not be invertible. In that situation,
+
+\[
+\delta_{\mathrm{Kum}}([\omega_\pi])
+\]
+is not defined as a class in \(H^2(Y,\mu_2)\), because \([\omega_\pi]\) is not a Picard class.
+
+There are then two possible replacements.
+
+If \(Y\) is normal and \(\omega_\pi\) is rank-one reflexive, one seeks a rank-one reflexive sheaf \(S\) satisfying
+\[
+\left(S^{\otimes2}\right)^{**}
+\simeq
+\omega_\pi.
+\tag{9.1}
+\]
+The obstruction naturally lives in
+\[
+\operatorname{Cl}(Y)/2\operatorname{Cl}(Y),
+\tag{9.2}
+\]
+together with possible local extension data at the singular points.
+
+Alternatively, on the Gorenstein locus
+\[
+j:Y^{\mathrm{Gor}}\hookrightarrow Y
+\]
+one has
+\[
+\beta_\rho^\circ
+=
+\delta_{\mathrm{Kum}}
+\bigl(\omega_\pi|_{Y^{\mathrm{Gor}}}\bigr)
+\in
+H^2(Y^{\mathrm{Gor}},\mu_2),
+\tag{9.3}
+\]
+and one must prove both
+
+\[
+\beta_\rho^\circ=0
+\]
+and that the resulting root extends as a rank-one MCM module across the finitely many non-Gorenstein points.
+
+Thus, under the Gorenstein hypothesis, the exact class to kill is
+
+\[
+\boxed{
+\beta_\rho(Y)
+=
+\delta_{\mathrm{Kum}}
+\left[
+\mathcal H om_{\mathcal O_X}
+\bigl(\pi_*\mathcal O_Y,\mathcal O_X\bigr)
+\right]
+=
+\delta_{\mathrm{Kum}}([\omega_{Y/X}]).
+}
+\]
+
+On monogenic building charts it is represented explicitly by the triple signs in equation (6.9), obtained from square roots of ratios of the derivatives of the local characteristic polynomials.
+
+
+── USER  9   ·   2026-08-10 00:37 EDT ──
+
+Let’s suppose the spectral cover is smooth and comes from a p-adic representation. Is there any reason \omega_{Y/X} should have a square root? Find a counterexample or prove none exists.
+
+
+── ASSISTANT ──
+
+## Verdict
+
+There is **no general square-root theorem** if by the smooth spectral cover one means the **smooth normalization** of the spectral variety. In fact, the obstruction can already be nonzero for a rank-two \(p\)-adic representation:
+
+\[
+\boxed{
+\exists\,(X,\rho,\pi:Y\to X)
+\quad\text{with }Y\text{ smooth and }
+\delta_{\mathrm{Kum}}(\omega_{Y/X})\neq 0.
+}
+\]
+
+The example below is explicit enough that the obstruction is detected by odd degree on a ramification curve.
+
+There is an important qualification: the corresponding unnormalized Chen–Ngô/He–Liu spectral surface is nonnormal. Thus this does **not** give a counterexample if “smooth spectral cover” means that the actual embedded Chen–Ngô spectral surface in \(T^*X\), before normalization, is smooth. I return to that distinction below.
+
+# 1. Producing a \(p\)-adic tree representation with a simple-zero quadratic differential
+
+Fix a nonarchimedean local field \(K\). Choose a finite trivalent metric graph \(G\), of genus at least two, with edge lengths in the value group of \(K\).
+
+After replacing \(K\) by a finite extension, \(G\) can be realized as the skeleton of a Mumford curve. Equivalently, its universal covering tree \(T\) is the minimal invariant subtree of a Schottky group
+
+\[
+\Gamma\subset \operatorname{PGL}_2(K),
+\qquad
+T/\Gamma=G.
+\]
+
+The fact that stable metric graphs can be realized as Mumford-curve skeleta, with explicit Schottky realizations inside \(\operatorname{PGL}_2(K)\), is standard in nonarchimedean curve theory. :chatgpt-content-reference{index="0"}
+
+Now choose a closed oriented surface carrying a measured foliation whose leaf-space tree is \(T\) and whose singularities are all three-pronged. By Hubbard–Masur/Wolf, after choosing the corresponding complex structure, one obtains a compact Riemann surface \(C\), an equivariant harmonic map
+
+\[
+h:\widetilde C\longrightarrow T,
+\]
+
+and a holomorphic quadratic differential
+
+\[
+q_C\in H^0(C,K_C^2)
+\]
+
+whose vertical foliation is the chosen foliation. Three-pronged singularities correspond exactly to simple zeros of \(q_C\). :chatgpt-content-reference{index="1"}
+
+The action on \(T\) factors through
+
+\[
+\pi_1(C)\twoheadrightarrow \pi_1(G)\simeq \Gamma
+\subset \operatorname{PGL}_2(K).
+\]
+
+Since \(\Gamma\) is free, after enlarging \(K\) if necessary we may choose lifts of its free generators to obtain
+
+\[
+\rho_C:\pi_1(C)\longrightarrow \operatorname{SL}_2(K)
+\subset \operatorname{GL}_2(K).
+\]
+
+The building Hopf differential of \(\rho_C\) is \(q_C\). This is the standard tree construction: locally the harmonic map is a real pluriharmonic function defined up to sign, and the square of its complex differential gives the global quadratic differential. :chatgpt-content-reference{index="2"}
+
+Choose a simple zero \(c\in C\). Locally at \(c\), after changing coordinate and absorbing a unit into the coordinate, we may write
+
+\[
+q_C=x\,(dx)^2.
+\tag{1.1}
+\]
+
+# 2. Put the representation on a surface
+
+Let
+
+\[
+X_0=C\times \mathbf P^1,
+\qquad
+f_0:X_0\longrightarrow C
+\]
+
+be the projection. Pull back the representation:
+
+\[
+\rho_0=\rho_C\circ (f_0)_*
+:
+\pi_1(X_0)\longrightarrow \operatorname{SL}_2(K).
+\]
+
+The corresponding quadratic differential is
+
+\[
+q_0=f_0^*q_C.
+\]
+
+Let
+
+\[
+D_0=\{c\}\times\mathbf P^1.
+\]
+
+Choose a point \(P\in D_0\). Perform two blowups:
+
+1. Blow up \(P\):
+   \[
+   r_1:X_1\longrightarrow X_0.
+   \]
+   Let \(E_1\) be the exceptional curve and \(D_1\) the strict transform of \(D_0\).
+
+2. Blow up the point
+   \[
+   Q=D_1\cap E_1:
+   \qquad
+   r_2:X\longrightarrow X_1.
+   \]
+
+Let
+
+\[
+r=r_1\circ r_2:X\longrightarrow X_0.
+\]
+
+Write
+
+- \(F\) for the exceptional curve of the second blowup;
+- \(D\) for the strict transform of \(D_1\);
+- \(E\) for the strict transform of \(E_1\).
+
+Then
+
+\[
+D\cap E=\varnothing,
+\qquad
+E^2=-2,
+\qquad
+F\cdot E=F\cdot D=1.
+\tag{2.1}
+\]
+
+Blowing up does not change the fundamental group, so \(\rho_0\) defines a representation
+
+\[
+\rho:\pi_1(X)\longrightarrow\operatorname{SL}_2(K).
+\]
+
+The composition of the tree-valued pluriharmonic map with the holomorphic blowdown \(r\) is again pluriharmonic, and its quadratic differential is
+
+\[
+q_X=r^*q_0.
+\]
+
+# 3. The local calculation after the two blowups
+
+Choose coordinates \((x,y)\) at \(P\) such that \(D_0=(x=0)\) and
+
+\[
+q_0=x\,(dx)^2.
+\]
+
+On the first blowup use the chart
+
+\[
+x=uv,\qquad y=v.
+\]
+
+Here
+
+\[
+D_1=(u=0),\qquad E_1=(v=0),
+\]
+
+and \(Q=(u,v)=(0,0)\).
+
+On the second blowup, use the chart
+
+\[
+u=a,\qquad v=ab.
+\]
+
+Then
+
+\[
+x=a^2b
+\]
+
+and
+
+\[
+dx=a(2b\,da+a\,db).
+\]
+
+Consequently
+
+\[
+\boxed{
+q_X
+=
+a^4b\,
+(2b\,da+a\,db)^2.
+}
+\tag{3.1}
+\]
+
+The twisted form
+
+\[
+\alpha=2b\,da+a\,db
+\tag{3.2}
+\]
+
+has no divisorial zero. Thus, in the He–Liu factorization
+
+\[
+q_X=\alpha^2\tau,
+\]
+
+one has locally
+
+\[
+\tau=a^4b.
+\tag{3.3}
+\]
+
+Globally, if
+
+\[
+L_0=f_0^*K_C,
+\]
+
+the saturated conormal line on \(X\) is
+
+\[
+\mathcal L=r^*L_0\otimes\mathcal O_X(F),
+\tag{3.4}
+\]
+
+and \(\tau\in H^0(X,\mathcal L^2)\) vanishes to order \(4\) along \(F\). This is precisely the phenomenon described by He–Liu: a rank-one quadratic differential factors as \(\alpha^2\tau\), and even divisorial factors in \(\tau\) can be successively removed in the tower of Cohen–Macaulayifications, with the last member being the normalization. :chatgpt-content-reference{index="3"}
+
+# 4. The smooth normalized spectral cover
+
+The unnormalized rank-two cover is locally
+
+\[
+w^2=a^4b.
+\tag{4.1}
+\]
+
+Normalize it by setting
+
+\[
+w=a^2z.
+\]
+
+The normalized equation is
+
+\[
+\boxed{z^2=b.}
+\tag{4.2}
+\]
+
+The line bundle defining this normalized double cover is
+
+\[
+\begin{aligned}
+\mathcal M
+&=\mathcal L(-2F)\\
+&=r^*L_0\otimes\mathcal O_X(-F).
+\end{aligned}
+\tag{4.3}
+\]
+
+The reduced branch divisor consists of
+
+\[
+B_{\mathrm{norm}}
+=
+D+E+\text{the strict transforms of the other simple-zero fibers of }q_C.
+\tag{4.4}
+\]
+
+All these components are smooth and pairwise disjoint:
+
+- \(D\) and \(E\) were separated by the second blowup;
+- the other branch components are distinct fibers over the other simple zeros of \(q_C\).
+
+Therefore the normalized double cover
+
+\[
+\pi:Y\longrightarrow X
+\]
+
+defined by
+
+\[
+\pi_*\mathcal O_Y
+=
+\mathcal O_X\oplus\mathcal M^{-1}
+\]
+
+is smooth.
+
+# 5. Computing \(\omega_{Y/X}\)
+
+For a double cover determined by a line bundle \(\mathcal M\) and a section of \(\mathcal M^2\),
+
+\[
+\boxed{
+\omega_{Y/X}\simeq \pi^*\mathcal M.
+}
+\tag{5.1}
+\]
+
+One can see this directly from finite duality:
+
+\[
+\pi_*\omega_{Y/X}
+\simeq
+\mathcal H om_X
+\bigl(
+\mathcal O_X\oplus\mathcal M^{-1},
+\mathcal O_X
+\bigr)
+\simeq
+\mathcal O_X\oplus\mathcal M,
+\]
+
+while
+
+\[
+\pi_*\pi^*\mathcal M
+=
+\mathcal M\otimes
+(\mathcal O_X\oplus\mathcal M^{-1})
+\simeq
+\mathcal M\oplus\mathcal O_X.
+\]
+
+Now consider the ramification curve
+
+\[
+R_E\subset Y
+\]
+
+lying over \(E\). Since \(E\) is a branch component,
+
+\[
+\pi|_{R_E}:R_E\xrightarrow{\sim}E.
+\]
+
+Using (4.3),
+
+\[
+\begin{aligned}
+\deg\bigl(\omega_{Y/X}|_{R_E}\bigr)
+&=
+\deg\bigl(\mathcal M|_E\bigr)\\
+&=
+\bigl(r^*L_0-F\bigr)\cdot E\\
+&=
+-F\cdot E\\
+&=-1.
+\end{aligned}
+\tag{5.2}
+\]
+
+Here \(r^*L_0\cdot E=0\), since \(E\) is contracted by \(r\), while \(F\cdot E=1\).
+
+Equivalently, since \(E^2=-2\) and
+
+\[
+\pi^*E=2R_E,
+\]
+
+one has
+
+\[
+4R_E^2=(\pi^*E)^2=2E^2=-4,
+\]
+
+so
+
+\[
+R_E^2=-1.
+\]
+
+The relative ramification divisor restricts to degree \(-1\) on \(R_E\).
+
+If a line bundle \(S\) satisfied
+
+\[
+S^2\simeq\omega_{Y/X},
+\]
+
+then restriction to \(R_E\) would give
+
+\[
+2\deg(S|_{R_E})=-1,
+\]
+
+which is impossible.
+
+Thus
+
+\[
+\boxed{
+\omega_{Y/X}\text{ has no square root.}
+}
+\tag{5.3}
+\]
+
+More precisely,
+
+\[
+\boxed{
+\left\langle
+\delta_{\mathrm{Kum}}(\omega_{Y/X}),[R_E]
+\right\rangle
+=
+1\in\mathbf Z/2,
+}
+\tag{5.4}
+\]
+
+so
+
+\[
+\delta_{\mathrm{Kum}}(\omega_{Y/X})
+\neq0
+\quad\text{in }H^2(Y,\mu_2).
+\]
+
+This is already a counterexample for \(G=\mathrm{GL}_2\).
+
+# 6. Auxiliary flat choices cannot repair it
+
+Suppose the affine translations of the building map produce a flat line bundle
+
+\[
+M_{\mathrm{trans}}\in\operatorname{Pic}(Y).
+\]
+
+Then
+
+\[
+\deg(M_{\mathrm{trans}}|_{R_E})=0.
+\]
+
+Consequently,
+
+\[
+\deg\left(
+(\omega_{Y/X}\otimes M_{\mathrm{trans}})|_{R_E}
+\right)
+=-1.
+\]
+
+Therefore even the relaxed equation
+
+\[
+S^2\simeq
+\omega_{Y/X}\otimes M_{\mathrm{trans}}
+\]
+
+has no solution. No choice of harmonic conjugates, exponentiation convention, unitary character, or flat Prym parameter changes this odd-degree obstruction.
+
+# 7. The essential qualification: normalization versus the embedded spectral surface
+
+The unnormalized equation in the example is
+
+\[
+w^2=a^4b.
+\tag{7.1}
+\]
+
+It is nonnormal along \(F=(a=0)\). Its smooth normalization is
+
+\[
+z^2=b,\qquad w=a^2z.
+\tag{7.2}
+\]
+
+The resulting map to the original spectral variety is not an immersion along \(F\): the spectral cotangent coordinate is multiplied by \(a^2\).
+
+Thus:
+
+\[
+\boxed{
+Y\text{ is smooth as an abstract finite cover of }X,
+\quad
+\text{but its image in }T^*X\text{ is singular.}
+}
+\]
+
+This is precisely where the distinction between the different spectral models matters. Chen–Ngô construct, for surface data, a canonical finite flat Cohen–Macaulay spectral surface equipped with a finite map to the spectral subscheme in \(T^*X\); the construction is required to agree with the embedded Hilbert-scheme model away from codimension two. fileciteturn3file0L2524-L2569 In the rank-two tower, the initial Cohen–Macaulay cover and the normalization differ along the divisorial even part of \(\tau\). :chatgpt-content-reference{index="5"}
+
+Therefore the example proves:
+
+> **Counterexample for the smooth-normalization interpretation.**  
+> A smooth normal spectral cover arising from a \(p\)-adic representation need not have a square root of \(\omega_{Y/X}\).
+
+It does **not** prove:
+
+> A Chen–Ngô spectral subscheme which is itself smooth and embedded in \(T^*X\) can have nonsquare relative canonical bundle.
+
+For that stronger formulation, the example is deliberately excluded by the hypothesis: before normalization, its spectral surface is nonnormal.
+
+# 8. Why the stricter smooth case behaves differently in rank two
+
+The same construction also indicates why the strict smooth rank-two case may force a square root.
+
+Before the blowups, the spectral surface is
+
+\[
+Y_0=\Sigma_{q_C}\times\mathbf P^1,
+\]
+
+where
+
+\[
+\Sigma_{q_C}\longrightarrow C
+\]
+
+is the smooth spectral curve of \(q_C\). Hence
+
+\[
+\omega_{Y_0/X_0}
+=
+p_\Sigma^*\omega_{\Sigma_{q_C}/C}.
+\tag{8.1}
+\]
+
+For a finite degree-\(n\) map of smooth curves,
+
+\[
+\deg\omega_{\Sigma/C}
+=
+2g(\Sigma)-2-n(2g(C)-2),
+\]
+
+which is even. Since multiplication by \(2\) is surjective on \(\operatorname{Pic}^0(\Sigma)\), every even-degree line bundle on a smooth complex curve has a square root. He–Liu use exactly this elementary fact in their discussion of curve Hitchin sections. :chatgpt-content-reference{index="6"} Thus \(\omega_{Y_0/X_0}\) has a square root.
+
+More generally, if a building harmonic map factors through an honest curve,
+
+\[
+X\xrightarrow{f}C,
+\]
+
+and the smooth spectral cover is the base change
+
+\[
+Y=X\times_C\Sigma,
+\]
+
+then
+
+\[
+\omega_{Y/X}=p_\Sigma^*\omega_{\Sigma/C}
+\]
+
+and a square root exists.
+
+For tree-valued harmonic maps, Gromov–Schoen prove the relevant holomorphic factorization through a Riemann surface in the non-elementary case. :chatgpt-content-reference{index="7"} Birational or multiple-fiber corrections introduce even fixed components in the twisted branch section; those corrections are exactly what make the strict spectral surface nonnormal before normalization, as in the example above.
+
+# Conclusion
+
+There is a concrete negative answer in the normal-cover sense:
+
+\[
+\boxed{
+\text{Smoothness of the normalization and \(p\)-adic origin do not imply }
+\omega_{Y/X}\in 2\operatorname{Pic}(Y).
+}
+\]
+
+The obstruction can be as elementary as
+
+\[
+\deg(\omega_{Y/X}|_{R_E})=-1.
+\]
+
+It cannot be removed by exponentiating translations or by tensoring with any flat line bundle.
+
+If one strengthens the hypothesis to require that the **actual Chen–Ngô spectral surface is already smooth as a spectral subvariety of \(T^*X\)**, this example no longer applies. In rank two, curve factorization provides substantial evidence—and in the ordinary non-orbifold base-change situation a proof—that the square root then exists. For genuinely higher-rank, non-curve-factorized building maps, the strict smooth case remains the unresolved metaplectic/Tits-orientation problem.
+
+The counterexample also gives a structural lesson for the original \(F_{\mathrm{top}}\) problem: one should not expect \(F_{\mathrm{top}}\) to be a half-density line on the normalization. In this example, the relevant topological correction must instead be encoded by a rank-one MCM module on the **nonnormal Cohen–Macaulay spectral surface**, with conductor gluing along \(F\).

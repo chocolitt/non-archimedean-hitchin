@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\SL}{SL}
+\title{Frobenius lifts across cluster flips and a Dehn twist obstruction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+A Frobenius lift on an integral model over $\Z_p$ is an endomorphism
+whose reduction on the special fiber is absolute Frobenius. We compare
+three requirements for ordinary mixed-characteristic local systems:
+gluing across a flip, gluing around a pentagon, and equivariance under
+changes of marking of a closed surface. The last requirement is stronger
+than expressing a map in more than one coordinate chart.
+
+\section{An exact correction across one flip}
+Take a pair of cluster $\mathcal X$-coordinates with an exchange entry
+of magnitude one and choose its orientation so that
+\[
+                  x'=x^{-1},\qquad y'=y(1+x).
+\]
+This is the elementary Fock--Goncharov mutation \cite[\S1.2]{FG}.
+The coordinatewise power maps in the two seeds give
+$y^p(1+x^p)$ and $y^p(1+x)^p$ on the same target coordinate.
+Their difference divided by $p$ is nonzero in general modulo $p$,
+as the coefficient of $x$ in $((1+x)^p-1-x^p)/p$ is one.
+
+\begin{proposition}
+There is a common Frobenius lift on the two glued $p$-adic formal
+seed tori. One choice in the first seed is
+\[
+              \Phi^*x=(1+x)^p-1=:f(x),\qquad \Phi^*y=y^p .
+\]
+In the second seed it is
+\[
+      \Phi^*x'=\frac{x'^p}{(1+x')^p-x'^p},\qquad \Phi^*y'=y'^p .
+\]
+\end{proposition}
+\begin{proof}
+The quotient $f(x)/x^p$ and the denominator $(1+x')^p-x'^p$
+both reduce to one, hence are units on their respective
+$p$-adically completed Laurent polynomial rings. On the overlap,
+$1+f(x)=(1+x)^p$ gives the displayed formulas. Both maps reduce
+to Frobenius.
+\end{proof}
+
+The same rational formulas admit a direct valuation test wherever
+both seeds are defined. Normalize $v(p)=1$. For
+$v(x)<1/(p-1)$ the term $x^p$ in $f(x)$ has strictly smaller
+valuation than all the others, so $v(f(x))=p\,v(x)$. At the same
+time $v(1+f(x))=p\,v(1+x)$ exactly, even if $1+x$ suffers
+cancellation. Thus the two coordinates of \emph{each} seed have
+their valuations multiplied by $p$ on that domain. For
+$v(x)>1/(p-1)$ one instead gets $v(f(x))=1+v(x)$.
+The computation measures cluster coordinates; computing a harmonic
+quadratic differential additionally requires control of the
+corresponding local system.
+
+\paragraph{Keeping track of both characters.}
+There is also a choice-free formula for a much larger correspondence.
+Write the target coordinates as $X=x^p+p u$ and $Y=y^p+p v$. Flip
+both endpoints by the same mutation. The transformed corrections are
+\[
+ u'=-\frac{u}{x^pX},\qquad
+ v'=v(1+x^p)+y^p u+p u v
+           -y^p\frac{(1+x)^p-1-x^p}{p}.
+\]
+More generally for a mutation $\mu$ they are given coordinatewise by
+$(\mu(X,Y)-\mu(x,y)^p)/p$ on the integral overlap. These
+transformations satisfy every mutation identity by substitution.
+Geometrically they describe the dilatation of the product of the
+model with itself along the Frobenius graph in its special fiber.
+On flat integral test rings this records both endpoints subject to
+the Frobenius congruence modulo $p$. Its algebraic generic fiber is
+the whole product. Selecting a smaller relation is essential for
+recovering preferred towers from these formulas.
+
+\section{A full pentagon}
+Use the coefficient-free $A_2$ pentagon, with cyclic cluster variables
+$z_i$ satisfying $z_{i-1}z_{i+1}=1+z_i$ (indices modulo five).
+These are $\mathcal A$-coordinates. The ensemble map to $\mathcal X$
+is a monomial isomorphism in every seed in this example, since the
+exchange matrix is unimodular \cite[\S1.2]{FG}. An affine cluster
+model over $\Z_p$ is
+\[
+             U=\operatorname{Spec}
+             \Z_p[a,b,c]/(abc-b-c-1).
+\]
+Indeed take $(z_1,z_2,z_3,z_4,z_5)=(a,ab-1,b,c,ac-1)$.
+The five exchange identities follow by substitution. The loci
+$z_i z_{i+1}\ne0$ are the five seed tori, since consecutive
+variables determine all the others by Laurent expressions.
+They cover $U$: at a zero both neighbors are nonzero, and a
+five-cycle with no adjacent zeros must have adjacent nonzeros.
+The three partial derivatives $bc,ac-1,ab-1$ never vanish
+simultaneously on a geometric fiber. The standard smooth
+hypersurface criterion therefore gives smoothness over $\Z_p$.
+
+\begin{proposition}
+The $p$-adic completion of $U$ admits a Frobenius lift for every $p$.
+For $p\ne5$ one can choose one commuting with cyclic rotation of
+the pentagon. For $p\nmid10$ it can commute with all its dihedral
+symmetries.
+\end{proposition}
+\begin{proof}
+Write $A=\mathcal O(U)$. Starting with Frobenius $A\to A/p$,
+formal smoothness gives compatible lifts $A\to A/p^n$ for every $n$.
+They give an endomorphism of the completion. It restricts to each
+formal seed torus since its reduction preserves each seed open.
+For equivariance let $G$ be the indicated finite group and assume
+$|G|$ invertible modulo $p$. Given a $G$-equivariant lift modulo
+$p^n$, its lifts modulo $p^{n+1}$ form a nonempty affine space
+under the derivations of $A/p$ into $p^n A/p^{n+1}A$ with scalar
+action through Frobenius. The group acts affinely on this space.
+Taking the barycenter of an orbit gives a fixed lift at the next
+level. Iteration proves the assertion.
+\end{proof}
+
+This proves existence on the whole formal pentagon. The proof supplies
+choices, and does not require that the explicit normalization in the
+preceding proposition persist for the other flips. For a different
+analytic assertion, one can choose a Frobenius on the weak completion
+of a smooth affine lift; the associated Witt map takes values in
+overconvergent Witt vectors by Davis--Langer--Zink
+\cite[\S3, Proposition 3.2]{DLZ}. Equivariance of a weakly complete
+lift does not follow from the formal averaging argument above.
+
+\section{A closed surface and one Dehn twist}
+Let $\Gamma=\pi_1(C)$ for a closed oriented surface of genus $g\ge2$
+and $\mathcal M$ its integral $\SL_2$ character scheme. Use the
+Dehn twist $T$ acting on the first two standard generators by
+$(A,B)\mapsto(A,BA)$ and fixing all other generators. It preserves
+the relator since $[A,BA]=[A,B]$. Consider the integral point $P$
+given on the first two handles by $(A,B),(B,A)$ with
+\[
+  A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+  B=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+\]
+and identity matrices on the others. Its reduction $\bar P$ is
+absolutely irreducible since the two unipotents have different fixed
+lines. It is a bounded character and has zero harmonic differential.
+
+\begin{theorem}
+Let $p\ge5$. On a $T$-stable neighborhood containing the orbit of
+$\bar P$ there is no Frobenius lift modulo $p^2$ commuting with $T$.
+In particular there is no such lift on the full character scheme.
+\end{theorem}
+\begin{proof}
+Write $R=\Z/p^2$. A Frobenius lift sends two $R$-points with the
+same reduction to the same $R$-point. Indeed, the pullback of a
+function $a$ has the form $a^p+p h$ locally, whose value modulo
+$p^2$ depends only on the point modulo $p$. The points $P$ and
+$T^p P$ have the same reduction because $\bar A^p=I$. Thus if
+$\Phi$ commutes with $T$, the point $Q=\Phi(P)$ is fixed by $T^p$
+over $R$, and reduces to the rational point $\bar P$.
+
+For any $R$-valued character $Q$ lifting $\bar P$, put
+$x=(\tr A)(Q)$ and $u_j=(\tr BA^j)(Q)$. The universal trace
+identity gives $u_{j+2}=x u_{j+1}-u_j$. Hence the shift on
+$(u_j,u_{j+1})^t$ is
+\[
+ M=\begin{pmatrix}0&1\\-1&x\end{pmatrix},
+       \qquad (M-I)^2=(x-2)M.
+\]
+As $x\equiv2\bmod p$, the square $(M-I)^2$ is divisible by $p$.
+The binomial expansion for $p\ge5$ gives
+$M^p=I+p(M-I)$ over $R$. Since
+$u_1-u_0\equiv\tr(BA)-\tr B=1\bmod p$, it follows that
+\[
+                        u_p-u_0=p\ne0\quad\text{in }R .
+\]
+This contradicts $T^p Q=Q$. The argument uses trace functions
+throughout and also works over unramified extensions of $R$.
+\end{proof}
+
+\begin{corollary}
+Suppose $\mathcal M\xleftarrow{s}\mathcal D\xrightarrow{t}\mathcal M$
+is $T$-equivariant and $t_0=\operatorname{Frob}\circ s_0$ on its
+special fiber. If $s$ is finite \'etale near the fiber over $\bar P$,
+the cardinality of that geometric fiber is divisible by $p$.
+\end{corollary}
+\begin{proof}
+Otherwise some $T^p$-orbit in that fiber has length $m$ prime to $p$.
+Lift a geometric point on this orbit above $P$ to a point $d$ over
+the length-two Witt ring of a finite residue field extension using
+\'etaleness. Then $T^{pm}d$ and $d$ agree modulo $p$. The same
+contraction applies to $t$ since locally $t^*a=(s^*a)^p+p h$.
+Thus $Q=t(d)$ reduces to $\bar P$ and is fixed by $T^{pm}$.
+But $M^{pm}=I+pm(M-I)$ gives $u_{pm}-u_0=pm\ne0$.
+\end{proof}
+
+\paragraph{Scope for twistor sections.}
+The Fock--Goncharov surface coordinates apply to generically framed
+local systems with suitable marked points or boundary \cite{FGS}.
+Extending them to a closed unframed curve entails descent from
+auxiliary choices. The theorem obstructs a strictly equivariant
+ordinary endomorphism from topological data alone. Dependence on
+the complex structure, restricting the domain, and allowing a
+correspondence with additional branch data change its hypotheses.
+For a proposed preferred twistor tower there is a further test in
+rank two: consecutive ordinary characters in a fixed normalization
+should have $h(\rho_n)=p^2h(\rho_{n+1})$. The one-flip calculation
+proves coordinate valuation identities on a specified domain. The
+pentagon existence argument does not select a lift satisfying this
+harmonic condition. A separate exact mutation-compatible power
+construction is the quantum Frobenius into the center of the
+root-of-unity quantum cluster algebra \cite[Theorem 3.11]{FG}.
+Its source in geometric notation is a quantum space.
+
+\begin{thebibliography}{9}
+\bibitem{FG} V. Fock and A. Goncharov,
+\href{https://arxiv.org/pdf/math/0311245}{Cluster ensembles,
+quantization and the dilogarithm}.
+\bibitem{FGS} V. Fock and A. Goncharov,
+\href{https://www.numdam.org/article/PMIHES_2006__103__1_0.pdf}
+{Moduli spaces of local systems and higher Teichm\"uller theory}.
+\bibitem{DLZ} C. Davis, A. Langer and T. Zink,
+\href{https://www.numdam.org/article/ASENS_2011_4_44_2_197_0.pdf}
+{Overconvergent de Rham--Witt cohomology}.
+\end{thebibliography}
+\end{document}

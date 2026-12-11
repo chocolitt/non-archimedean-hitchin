@@ -1,0 +1,331 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{Symmetric squares do not isolate a characteristic-four microline}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The ordinary symmetric square of a free-stalk harmonic lattice
+sheaf has a cyclic order-four summand in its generic microstalk.
+We test whether this supplies the missing characteristic-four
+microlocal lift.  Two separate obstructions occur: the order-four
+summand disappears at an actual ordinary harmonic fold, and the failure
+of a unique order-four elementary divisor to define a separate
+rank-one local system.  The virtual cancellation with the exterior
+square does hold, but is not a construction of a complex or a lift.
+Neither obstruction is a counterexample to spectral ramification
+parity.
+
+\section{The ordinary pointwise operation}
+
+Put $A=\Z_2$, $k=\F_2$, and let $P$ be the strict norm-lattice
+sheaf.  We consider the ordinary sheaves $\Sym_A^2 P$ and
+$\bigwedge_A^2 P$, formed from its free ordinary stalks and their
+generization maps.  These are \emph{not} the norm-lattice sheaves
+of the induced symmetric- and exterior-power representations.
+For example, if $P(t+1)=2P(t)$, these pointwise operations have
+periodic multiplier $4$, not $2$.
+
+At a generic wall, a generization of $P$ has matrix
+$\operatorname{diag}(2,1,\ldots,1)$ in suitable bases.
+Its symmetric square has one diagonal entry $4$, $r-1$ entries
+$2$, and all other entries $1$.  Its exterior square has
+$r-1$ entries $2$ and all other entries $1$.
+Consequently their positive Morse complexes have, in degree one,
+\begin{equation}\label{eq:generic}
+ \mu\Sym^2P\simeq A/(4)\oplus k^{r-1},\qquad
+ \mu\bigwedge^2P\simeq k^{r-1}.
+\end{equation}
+All other cohomology vanishes.  The tempting virtual difference
+therefore has the class of $A/(4)$ at this wall.
+
+\section{The actual harmonic fold}
+
+Use the rank-two ordinary harmonic fold from \cite{Harmonic,Weil}.
+It is the order-$3/2$ map from a complex disk to a tripod in the
+$\mathrm{SL}_2(\Q_2)$ building.  Its double spectral curve is
+smooth.  A product with an additional complex disk gives the same
+calculation for a smooth spectral surface.
+
+Put $\Lambda=Ae_1\oplus Ae_2$ and take the three middle lattices
+\[
+ N_1=Ae_1\oplus2Ae_2,\quad
+ N_2=2Ae_1\oplus Ae_2,\quad
+ N_3=A(e_1+e_2)\oplus2Ae_2.
+\]
+On sector $i$, with positive height $a(z)$ vanishing on its
+boundary, the stalk is
+\[
+ P_{z,t}=\begin{cases}
+ \Lambda,&t<-a(z),\\
+ N_i,&-a(z)\le t<a(z),\\
+ 2\Lambda,&t\ge a(z).
+ \end{cases}
+\]
+At the vertex $(z,t)=(0,0)$ it is $2\Lambda$.
+Generizations are inclusions.  The covector $dt$ is a
+nondegenerate Morse test for the original smooth spectral
+Lagrangian at this fold.
+
+For either pointwise functor $T$, write
+$H=T(\Lambda)$ and $H_i=T(N_i)\subset H$.
+The negative-side derived sections are computed by
+\begin{equation}\label{eq:cech}
+ [\,H\oplus H_1\oplus H_2\oplus H_3\longrightarrow H^3\,],
+ \quad (h,h_1,h_2,h_3)\longmapsto(h-h_1,h-h_2,h-h_3).
+\end{equation}
+Indeed there is a connected central region with stalk $H$ and
+three disjoint outer one-front collars with derived sections
+$H_i$; each intersection with the central region is contractible
+with constant value $H$.  This is the same arbitrarily small
+adapted cover as in \cite[Section 4]{Weil}.
+The origin stalk is $T(2\Lambda)=4H$.
+Taking the local-cohomology cone gives
+\begin{align}
+ H^1\mu T(P)&=(H_1\cap H_2\cap H_3)/4H,\label{eq:h1}\\
+ H^2\mu T(P)&=H^3/(\operatorname{diag}H+H_1\oplus H_2\oplus H_3).
+ \label{eq:h2}
+\end{align}
+There is no other cohomology.
+
+\begin{proposition}\label{prop:fold}
+At the fold covector $dt$ one has
+\[
+\begin{array}{c|cc}
+ &H^1\mu&H^2\mu\\\hline
+ \Sym^2P&0&k^3\\
+ \bigwedge^2P&k&k^2.
+\end{array}
+\]
+In particular $\Sym^2P$ does not have clean microsupport equal
+to the original smooth spectral Lagrangian, and its generic
+order-four summand is not supplied as a separate clean object.
+\end{proposition}
+\begin{proof}
+For the symmetric square, use the basis
+$x=e_1^2,y=e_1e_2,z=e_2^2$ of $H$.
+The middle sublattices have basis matrices
+\[
+ G_1=\operatorname{diag}(1,2,4),\qquad
+ G_2=\operatorname{diag}(4,2,1),\qquad
+ G_3=\begin{pmatrix}1&0&0\\2&2&0\\1&2&4\end{pmatrix}.
+\]
+The bottom-middle entry of $G_3$ is two:
+$(e_1+e_2)(2e_2)=2y+2z$.
+The first two sublattices intersect in
+$4Ax\oplus2Ay\oplus4Az$.
+For $(4a,2b,4c)$ to belong to the third, its coordinates
+would have to be $(4a,b-4a,c+a-b/2)$.
+Thus $b$ must be even, and the triple intersection is
+exactly $4H$.  Equation~\eqref{eq:h1} gives zero.
+
+For \eqref{eq:h2}, quotienting by $\operatorname{diag}H$
+leaves two copies of $H$, with relations from
+$(-G_1,-G_1)$, $(G_2,0)$, and $(0,G_3)$.
+First divide by the latter two submodules, obtaining
+$(H/H_2)\oplus(H/H_3)$.
+Use generators $x,y$ for $H/H_2$, of respective orders four
+and two.  For $H/H_3$ one can use $z,w=y+z$, of orders four
+and two; its remaining generators satisfy $x=z$ and $y=w-z$.
+The first generator of $H_1$ therefore imposes $x+z=0$.
+Its second generator $2y$ imposes $2z=0$, while its third
+generator $4z$ imposes no further relation.
+The result is $k^3$.
+Equivalently the six nonzero Smith factors of the relation
+matrix are $1,1,1,2,2,2$.
+
+For the exterior square, $H=A$, every $H_i=2A$, and the
+origin is $4A$.  The two equations directly give
+$H^1=k$ and $H^2=k^2$.
+
+At a regular wall the symmetric-square cohomology is instead
+$A/(4)\oplus k$ in a single degree, by \eqref{eq:generic}.
+No shift turns this into $k^3$, the module just computed
+at the nondegenerate fold test: their exponents differ.
+A sheaf with nonzero microsupport contained in a smooth
+Lagrangian has locally constant microlocal complex after
+Morse normalization.  Thus the asserted clean-microsupport
+property fails.  This is a computation for an actual local
+harmonic lattice sheaf, not a formal spectral germ.
+\end{proof}
+
+Adding $r-2$ inactive free rank-one lattice blocks gives
+the same failure in every rank.  The decomposition
+\[
+ \Sym^2(P\oplus A^{r-2})
+ =\Sym^2P\oplus P^{\oplus(r-2)}\oplus\Sym^2(A^{r-2})
+\]
+shows that the fold microstalk is $k^{r+1}$ in degree two,
+whereas a generic wall has $A/(4)\oplus k^{r-1}$ in degree one.
+These inactive blocks can have distinct spectral covectors:
+choose their local affine heights away from the tested phase,
+so that their lattice sheaves are constant near this front.
+Thus this is also a local counterexample with full smooth
+reduced spectrum in every rank, not one requiring repeated
+spectral roots.
+
+\begin{remark}[Virtual cancellation is not a lift]
+At the fold, subtracting the exterior-square class gives
+$3[k]-(2[k]-[k])=2[k]=[A/(4)]$ in the Grothendieck group
+of finite-length $A$-modules.  There is no actual order-four
+summand at that point.  At the regular wall the virtual
+difference is the class of $A/(4)$ in degree one.
+The virtual classes are compatible with the Morse shift,
+but the Grothendieck group forgets precisely the extension
+type that distinguishes $A/(4)$ from $k\oplus k$.
+There is no nonzero universal $\mathrm{GL}_r$-equivariant
+ordinary map $\bigwedge^2_A V\to\Sym^2_A V$ on free modules
+when $r\ge2$: after extension to $\Q_2$ the two representations
+are distinct irreducibles, and the target is torsion-free.
+Thus this virtual subtraction does not specify a cone
+canceling the unwanted summands.  We do not exclude a more
+elaborate representation-specific derived construction.
+\end{remark}
+
+\section{Divided powers and their natural comparison}
+
+Replacing the symmetric square by the ordinary divided square
+$\Gamma_A^2P$ does not provide a clean lift either.
+In the basis $x=\gamma_2(e_1),y=e_1e_2,z=\gamma_2(e_2)$,
+the divided-power identities \cite{Stacks} give
+\[
+ \gamma_2(e_1+e_2)=x+y+z,\qquad
+ (e_1+e_2)(2e_2)=2y+4z.
+\]
+Thus the three matrices in the fold calculation are now
+\[
+ G_1=\operatorname{diag}(1,2,4),\quad
+ G_2=\operatorname{diag}(4,2,1),\quad
+ G_3=\begin{pmatrix}1&0&0\\1&2&0\\1&4&4\end{pmatrix}.
+\]
+Their intersection is $4Ax\oplus2Ay\oplus4Az$:
+the vector $(4a,2b,4c)$ has coordinates
+$(4a,b-2a,c-b+a)$ in the third lattice.
+In $H/H_3$, $y$ has order two, $z$ order four, and
+$x=-y-z$.  Quotienting $(H/H_2)\oplus(H/H_3)$ by
+the first middle lattice imposes only $x-y-z=0$.
+Equations~\eqref{eq:h1}--\eqref{eq:h2} consequently give
+\[
+ H^1\mu\Gamma^2P=k,\qquad
+ H^2\mu\Gamma^2P=A/(4)\oplus k^2.
+\]
+Its generic microstalk is still $A/(4)\oplus k$ in
+degree one, so this operation also fails clean microsupport.
+
+There is a canonical norm map
+$n:\Sym_A^2P\to\Gamma_A^2P$.
+On a free module its diagonal square generators map by
+$v^2\mapsto2\gamma_2(v)$, and its mixed generators by
+$vw\mapsto\gamma_1(v)\gamma_1(w)$.
+The divided-power basis makes $n$ diagonal with entries
+two on square generators and one on mixed generators.
+It is injective, with natural cokernel $P/2P$.
+Indeed the map from this cokernel to $P/2P$ sends
+$\gamma_2(v)$ to $\bar v$ and mixed products to zero;
+the Frobenius on the residue field $\F_2$ is the identity.
+We therefore have an actual exact sequence of sheaves
+\[
+ 0\longrightarrow\Sym_A^2P\xrightarrow{n}\Gamma_A^2P
+       \longrightarrow P/2P\longrightarrow0.
+\]
+Its cone does cancel the extra microsupport, but produces
+only the already available reduction modulo two.
+Since $P$ has flat stalks, its microlocal complex is
+$\mu P\otimes_A^L k$, which has two adjacent $k$ layers
+when $\mu P$ is a shifted $k$.  It is not $A/(4)$.
+
+\section{One top cyclic summand does not separate globally}
+
+The following independent calculation explains why retaining
+only the largest elementary divisor is not enough.
+Set $M=\Z/4\oplus k$, and write $\bar x$ for reduction of
+$x\in\Z/4$ modulo two.  Define $A$-linear automorphisms
+\[
+ U(x,y)=(x+2y,y),\qquad V(x,y)=(x,y+\bar x).
+\]
+They satisfy
+\begin{equation}\label{eq:comm}
+ U^2=V^2=1,\qquad [U,V]=-\operatorname{id}_M.
+\end{equation}
+The minus sign is nontrivial on $\Z/4$ and trivial on $k$.
+For example $UV(x,y)=(3x+2y,y+\bar x)$, whereas
+$VU(x,y)=(x+2y,y+\bar x)$, proving the commutator formula.
+
+\begin{proposition}\label{prop:twisted}
+Let $E$ be a complex elliptic curve and
+$\alpha\in H^2(E,k)$ its nonzero class.
+There is a sign-twisted locally constant $A$-module with
+fiber $\Z/4\oplus k$ and twisting class $\alpha$.
+Nevertheless there is no sign-twisted rank-one
+$\Z/4$ local system for this class.
+Thus one order-four elementary divisor, even with constant
+local module type, does not force numerical triviality of
+the sign class.
+\end{proposition}
+\begin{proof}
+The images of $U,V$ commute in
+$\operatorname{Aut}_A(M)/\langle-1\rangle$.
+They define a projective representation of
+$\pi_1(E)=\Z^2$ with scalar multiplier in $\{\pm1\}$.
+Its obstruction evaluates on the fundamental two-cell
+as $[U,V]=-1$, so it is exactly $\alpha$.
+Equivalently it defines the claimed module on the sign gerbe.
+
+By contrast, the automorphism group of a rank-one
+$\Z/4$ module is the abelian group
+$(\Z/4)^\times=\{\pm1\}$.
+The commutator of two lifts is always one, and cannot
+realize $\alpha$ on this two-cell.
+More concretely, the two cyclic subgroups of order four
+in $M$ are interchanged by $V$, so no such summand is
+preserved by the displayed monodromies.
+\end{proof}
+
+One may pull the example back to $E\times\mathbf P^1$.
+Its twisting class is the reduction of an integral
+algebraic class and evaluates nontrivially on a free
+integral two-cycle.  Adding trivial $k$-summands gives
+the same obstruction for the local module types
+$\Z/4\oplus k^{r-1}$ in \eqref{eq:generic}.
+This is only a twisted-module example.  It is not
+claimed to be the microlocalization of a global harmonic
+lattice sheaf, or to have its twisting class equal to
+the ramification of an embedded spectral surface.
+
+\medskip
+The pointwise symmetric square consequently supplies
+neither the desired clean rank-one lift nor a way to
+extract one merely by recognizing an order-four
+elementary divisor.  The original global parity question
+remains open in this argument.
+
+\begin{thebibliography}{9}
+\bibitem{Harmonic} Companion note,
+\emph{Clean microsupport of a harmonic norm-lattice sheaf},
+\path{harmonic_lattice_microsupport.tex}.
+\bibitem{Weil} Companion note,
+\emph{An obstruction for periodic finite Weil lattice models},
+\path{periodic_weil_lattice_obstruction.tex}.
+\bibitem{KS} M. Kashiwara and P. Schapira,
+\emph{Sheaves on manifolds}, Grundlehren der mathematischen
+Wissenschaften \textbf{292}, Springer, 1990.
+\bibitem{Stacks} The Stacks project,
+\emph{Divided powers}, Definition 23.2.1,
+\url{https://stacks.math.columbia.edu/tag/07GL}.
+\end{thebibliography}
+\end{document}

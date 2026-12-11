@@ -1,0 +1,1480 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{mathpazo,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[shortlabels]{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Constructible quantization of finite holomorphic Lagrangians}}
+\setlength{\parskip}{.35ex}
+\setlist[enumerate]{label=(\roman*),leftmargin=2em}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathscr O}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Per}{Per}
+\DeclareMathOperator{\St}{St}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title[Constructible quantization]{Constructible quantization of finite holomorphic Lagrangians}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $Y\subset T^*X$ be a smooth compact holomorphic Lagrangian, finite
+over a smooth projective complex surface, and suppose the real part of
+the Liouville form on $Y$ has integral periods. We construct a sheaf
+of $\F_2[[t]]$-lattices on $X\times S^1$ whose jumps are prescribed by
+$Y$. Its localization is an $\F_2((t))$-local system. The construction
+uses relative cohomology of holomorphic generating functions. A choice
+of direction in the complex value plane organizes the corrections
+needed to glue the local models.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Let $X$ be a smooth projective complex surface, let
+$\pi:Y\to X$ be finite of degree $r$, and suppose that
+$Y\hookrightarrow T^*X$ is a smooth compact holomorphic Lagrangian.
+Write $\lambda$ for the tautological one-form on $T^*X$ and
+$\lambda_Y$ for its restriction to $Y$. The Lagrangian condition
+says that $d\lambda_Y=0$. Fix a primitive
+\begin{equation}\label{eq:primitive}
+ f:Y\longrightarrow \R/\Z,\qquad df=\Rea\lambda_Y.
+\end{equation}
+Such a primitive exists precisely when the real periods of
+$\lambda_Y$ are integral. Set
+\[
+ k=\F_2,\qquad B=k[[t]],\qquad K=k((t)),\qquad
+ N=X_{\R}\times\R/\Z,
+\]
+where $X_{\R}$ is the underlying real manifold. The variable $t$
+is a coefficient parameter. We use $s$ for the real lift of the
+circle coordinate.
+
+The map $y\mapsto(\pi(y),f(y))$ describes where the desired sheaf
+should jump. Over the unramified locus, a branch with real
+primitive $h$ has the elementary lattice
+\begin{equation}\label{eq:staircase}
+                    t^{\lfloor s-h(x)\rfloor+1}B\subset K.
+\end{equation}
+At $s=h(x)$ the lattice changes from $B$ to $tB$. The problem is to
+replace the sum of these elementary lattices near ramification and
+then to glue the resulting local sheaves.
+
+Writing $y=(\pi(y),\xi_y)$, put
+\begin{equation}\label{eq:Lambda}
+ \Lambda_f=
+ \{(\pi(y),f(y);-\tau\Rea\xi_y,\tau):y\in Y,\ \tau>0\}
+ \subset T^*N\setminus 0_N.
+\end{equation}
+This is a smooth conic Lagrangian: the one-form $ds-\Rea\lambda_Y$
+vanishes on its underlying lift of $Y$. The symbol $0_N$ denotes
+the zero section of $T^*N$.
+
+\begin{maintheorem}\label{thm:main}
+There is an ordinary constructible sheaf $F$ of $B$-modules on $N$
+with the following properties:
+\begin{enumerate}
+\item every stalk of $F$ is free of rank $r$ over $B$;
+\item $F[1/t]$ is a rank-$r$ $K$-local system, and $F$ is a
+      subsheaf of $F[1/t]$;
+\item $\SS(F)\setminus0_N=\Lambda_f$, and its normalized
+      microstalks form the constant sheaf $k_Y$;
+\item on the real cover of the circle the geometric period is
+      $F_{s+1}=tF_s$. The holonomy of $F[1/t]$ around the increasing
+      circle is $t^{-1}\id$.
+\end{enumerate}
+Locally, $F$ is the relative-cohomology lattice constructed in
+\S\ref{sec:local}. No smoothness assumption on the branch divisor
+of $\pi$ is required.
+\end{maintheorem}
+
+Here a sheaf of $B$-modules is \emph{constructible} if it is
+locally constant, with finitely generated stalks, on the pieces
+of a finite subanalytic stratification. A \emph{microstalk} is
+the local cohomology complex measuring its change in a specified
+cotangent direction. We use the normalization in which a
+transverse restriction $V_+\to V_-$ gives $[V_+\to V_-]$ in
+degrees $-1,0$. Thus the microstalk of \eqref{eq:staircase} in
+its positive direction is $[tB\hookrightarrow B]\simeq k[0]$.
+The \emph{singular support} $\SS(F)$ is the closed conic set of
+cotangent directions in which these local tests can be nonzero.
+These notions and their basic functorial properties are developed
+in \cite[Chapters V--VII]{KS}. The normalization at a ramified
+point is the continuation of this one through the local
+holomorphic models of \S\ref{sec:local}. We write $\mu F$ for
+the resulting complex of microstalks along $Y$.
+
+All sheaves in the note use the classical topology. An ordinary
+sheaf is regarded as a complex concentrated in degree zero.
+Relative cohomology and sheaf cohomology use cohomological grading;
+in particular $k[1]$ is concentrated in degree $-1$. The notation
+$F[1/t]$ means extension of coefficients from $B$ to $K$.
+
+The proof has three parts. Relative cohomology gives the local
+lattices and their comparison maps. A direction in the complex
+value plane turns the next gluing error into a cohomology class
+which can be contracted. Finally, a bound on the period labels
+appearing in successive corrections gives existence modulo every
+$t^n$; finiteness of $k$ then gives the completed sheaf.
+
+This is a direct constructible existence argument in the setting
+above. Kuwagaki--Petr--Shende construct quantizations using their
+Fukaya--sheaf correspondence \cite[\S\S7--9]{KPS}; their
+Remark~1.8 also explains the role of hyperkähler rotation for
+holomorphic Hitchin fibers. Here the angle organizes relative
+cohomology maps and their corrections. Identifying the sheaf
+constructed here with a particular image under their correspondence
+is a separate comparison.
+
+\section{The local lattice}\label{sec:local}
+
+\subsection{Generating functions}
+
+A \emph{generating function} for $Y$ over a small open set $U\subset X$
+is a holomorphic function $S(x,u)$ whose critical locus in the
+variables $u=(u_1,\ldots,u_m)$ is the given piece of $Y$, with
+cotangent coordinate $d_xS$. Its restriction to that critical locus
+is a primitive of $\lambda_Y$.
+
+Such functions exist here with $m\le2$. For example, at a point
+where the projection has corank two, the cotangent coordinates
+$(u,v)$ are coordinates on $Y$. Write its base coordinates as
+$(x(u,v),y(u,v))$. Since $x\,du+y\,dv$ is closed, write it as $-dG$.
+Then
+\[
+                    S(x,y;u,v)=G(u,v)+xu+yv
+\]
+has the required critical locus. At corank one, choose coordinates
+$(x,w)$ on $Y$, where $w$ is the coefficient of $dy$. If the
+coefficient of $dx$ is $\xi$, write $dG=\xi\,dx-y\,dw$; then
+$S(x,y;w)=G(x,w)+yw$ works. At an unramified point one takes a
+primitive with no auxiliary variables.
+
+At a point of local covering degree $d$, finiteness of $\pi$
+implies that the central critical point of $S$ is isolated. Its
+Jacobian algebra, the quotient by the partial derivatives in $u$,
+is the local fiber algebra of $\pi$. Its dimension, called the
+\emph{Milnor number}, is therefore $d$. We choose the additive constant of $S$ so
+that its real critical values lift the prescribed function $f$.
+
+\subsection{Relative cohomology}
+
+Choose a compact Milnor neighborhood $D$ of the central critical
+point: intersect a small closed ball with the inverse image of
+a still smaller closed disc in the value plane. After shrinking
+$U$, all the critical points of this
+cluster lie in its interior, and the relevant real levels are
+transverse to its boundary strata. We let $s$ range over a
+small interval of length less than one containing their real
+critical values. Put
+\[
+ \Omega_{x,s}=\{u\in D:\Rea S(x,u)\le s\},\qquad
+                  W_{x,s}=H^m(D,\Omega_{x,s};k).
+\]
+Choose a fixed deeper negative sublevel $D_-$ contained in every
+$\Omega_{x,s}$ under consideration, and write
+\begin{equation}\label{eq:W}
+ V=H^m(D,D_-;k),\qquad
+                   \cW_{x,s}=W_{x,s}\subset V.
+\end{equation}
+The map in \eqref{eq:W} is the actual restriction map for relative
+cohomology. In sheaf notation, if $p$ projects the closed family
+of sublevels to $(x,s)$, the relative complex is
+\begin{equation}\label{eq:relative-complex}
+              \Cone(k\longrightarrow Rp_*k_\Omega)[m-1].
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+The complex \eqref{eq:relative-complex} is an ordinary constructible
+sheaf, and the map $\cW\to V$ is injective. Moreover, $\dim_k V=d$,
+and $\cW$ is respectively $V$ and $0$ on the lower and upper
+collars of the critical-value interval.
+\end{lemma}
+
+\begin{proof}
+For a parameter at which the critical points are Morse and have
+distinct real critical values, the real part of $S$ has $d$
+critical points, all of real Morse index $m$. The bottom sublevel
+has reduced cohomology of rank $d$ in degree $m-1$, and the top
+sublevel is contractible. Thus the $d$ attaching cells give an
+isomorphism onto the middle homology of the bottom sublevel.
+Any intermediate sublevel attaches a subset of these cells. The
+relative cohomology in \eqref{eq:W} is consequently concentrated
+in degree $m$, and restriction embeds it into $V$.
+These are the usual Milnor fiber and morsification calculations;
+see \cite{Milnor,ST}.
+
+At a degenerate critical value, the closed sublevel has the same
+relative homotopy type as a sufficiently close regular sublevel
+above it. One obtains this by descending along the real analytic
+gradient; the gradient inequality gives finite length and
+continuity at the critical point \cite[\S3]{Kurdyka}.
+The boundary transversality excludes boundary critical events.
+Perturbing the parameter at the regular upper level proves the
+same concentration and injectivity assertions there.
+Proper base change identifies these groups and maps with the
+stalks and restriction maps of \eqref{eq:relative-complex}.
+\end{proof}
+
+The formula also includes $m=0$: take $D$ to be a point. For a
+graph with real primitive $h$, it gives
+$\cW=k_{\{s<h(x)\}}$, whose stalk is zero at equality. This
+explains the closed inequality in the definition of $\Omega$.
+
+Write $\cW_B=\cW\otimes_k B$, $V_B=V\otimes_k B$, and
+$V_K=V\otimes_k K$. Extend coefficients to $B$ and form
+\begin{equation}\label{eq:local-F}
+                  F_U=\cW_B+tV_B\subset V_K.
+\end{equation}
+Every stalk is a free $B$-module of rank $d$. The lower and upper
+collars are $V_B$ and $tV_B$, so they join with the identification
+$(s,v)\sim(s+1,tv)$. Taking the sum over the finitely many source
+points above the center gives a full-circle local model of rank
+$r$. In the resulting quotient the increasing-circle holonomy
+of the ambient local system is the inverse factor $t^{-1}$.
+
+At a regular critical value one generator disappears from $\cW$.
+The transverse complex of \eqref{eq:local-F} is therefore
+$[tB\hookrightarrow B]$. The phase calculation gives precisely
+the covectors in \eqref{eq:Lambda}. There are no boundary
+contributions by our choice of $D$. The smooth critical locus
+and the same relative complexes continue this calculation
+through ramification. Hence the local model has normalized
+microstalk $k$ and singular support $0_N\cup\Lambda_f$.
+
+\subsection{Comparisons and positive gain}\label{subsec:comparisons}
+
+We shall use the maps on the finite cohomology spaces, as well as
+the local lattice isomorphisms they induce.
+
+\begin{lemma}\label{lem:comparison}
+Two generating functions for the same Lagrangian germ and the same
+critical primitive have compatible maps on their central relative
+cohomology spaces. These maps commute with regular cuts in the
+complex value plane. They give local isomorphisms of the periodic
+lattices. After fixing their maps on the central relative
+cohomology quotients, the remaining discrepancy has strictly
+positive real gain.
+\end{lemma}
+
+\begin{proof}
+We first remove the regular background. For regular levels
+$l<h<u$ surrounding one central real critical height $h$, the
+active relative cohomology is
+\[
+                 \cW(s)/\cW(u)\subset\cW(l)/\cW(u),
+                 \qquad l\le s\le u.
+\]
+There is an analogous normalization in the complex value plane.
+If $p:U\times D_z\to U$ is projection from a small contractible
+value disc, put
+\begin{equation}\label{eq:value-normalization}
+                 \mathsf P(A)=
+                 \Cone(p^{-1}Rp_*A\longrightarrow A).
+\end{equation}
+This kills complexes pulled back from $U$ and satisfies
+$Rp_*\mathsf P(A)=0$. Restrict the value diagram to $D_z$ and
+apply $\mathsf P$. The regular complement of disjoint critical
+balls and the overlaps are product families in the value
+direction, so their normalizations vanish. Relative
+Mayer--Vietoris now gives excision onto the critical balls,
+together with all regular cap restriction maps.
+
+Two recentered phase germs admit a common stabilization. One
+explicit construction chooses a symmetric matrix $A$ such that
+$\rho=\xi-Aq$ is a coordinate on the Lagrangian germ. For an old
+phase $S(q,u)$ consider
+\[
+ \mathcal K(x;\rho,q,u)
+ =S(q,u)-\tfrac12 q^TAq-\rho q+\rho x+\tfrac12 x^TAx.
+\]
+Eliminating $(\rho,q)$ gives a stabilization of $S(x,u)$;
+eliminating $(q,u)$ gives a stabilization of the common Legendre
+phase in $\rho$. The holomorphic Morse lemma with parameters
+performs these eliminations. Relative cohomology is compatible
+with the coordinate changes and with the Thom isomorphisms for
+the added quadratic forms. We use the normalization in
+\eqref{eq:relative-complex}; over $k$ the quadratic orientation
+has a unique nonzero generator.
+
+These comparisons preserve the normalized value and sublevel
+diagrams on smaller critical neighborhoods. On a lower regular
+collar they induce maps of the constant spaces $V$. At a central
+critical level the corresponding sheaves $\cW$ have zero stalk.
+The local Sato comparison identifies their morphism germs with
+the maps on their normalized microstalks. Thus the normalized
+map is unique on each central quotient. Equivalently, this is
+the zero-stalk case of the triangle comparing ordinary and
+microlocal Hom \cite[Chapter VI]{KS}.
+
+For several central phases choose a circle cut away from them.
+Their constant gap lattices form a chain
+\[
+ L^0\supset L^1\supset\cdots\supset L^q=tL^0.
+\]
+The preceding maps identify every quotient
+$L^{j-1}/L^j$. Choose bases adapted to these chains. They lift
+the quotient maps to a periodic comparison on a smaller
+neighborhood. A relative comparison acting trivially on every
+quotient is upper or lower triangular, according to this
+ordering, with the necessary extra powers of $t$ on the
+opposite entries. If the phases are $h_1,\ldots,h_q$, each
+nonzero entry of its difference from the identity has positive
+gain in
+$\Z+\{h_i-h_j\}_{i,j}$.
+The least positive member of this finite union of translates
+of $\Z$ is positive. Shrinking the neighborhood preserves
+half of that bound for every height.
+\end{proof}
+
+Here and below \emph{gain} means the following actual filtration.
+For a full-period local model on $U\times S^1$, let $\cI_a$
+be the sheaf on $U$ of locally constant $K$-linear endomorphisms
+of the ambient local system satisfying
+\begin{equation}\label{eq:gain}
+ \cI_a=\{M:M(F_s)\subset F_{s+a}\text{ for every }s\}.
+\end{equation}
+We use flat coordinates on $U\times\R$; the condition is imposed
+on a whole neighborhood and at every real height $s$.
+The notation $\End(F)$ below means endomorphisms preserving
+the entire periodic lattice. Matrix
+composition and periodization give
+\begin{equation}\label{eq:gain-rules}
+ \cI_a\cI_b\subset\cI_{a+b},\qquad
+ \cI_{a+1}=t\cI_a,\qquad
+ \cI_n=t^n\End(F)\quad(n\in\Z_{\ge0}).
+\end{equation}
+A finite refinement of a compact cover in
+Lemma~\ref{lem:comparison} gives local isomorphisms $g_{ij}$
+whose triple errors lie in $\cI_{a_0}$ for one $a_0>0$.
+We choose $a_0<1/4$ and nonintegral.
+
+\section{Complex actions and the angular sequence}\label{sec:angle}
+
+\subsection{Remembering periods}
+
+We may suppose $Y$ connected, since the construction is additive
+over its components. Choose local primitives by continuation
+from one base value. Put
+$\Per(\lambda_Y)=\{\int_c\lambda_Y:c\in H_1(Y,\Z)\}$.
+The possible changes of a primitive lie in
+\[
+ \Gamma=\Per(\lambda_Y)+\Z\subset\C,\qquad
+ \Gamma_0=\ker(\Rea:\Gamma\to\Z).
+\]
+We temporarily work over
+$B_\Gamma=k[\Gamma_0][[t]]$ and write
+$T^\gamma=t^{\Rea\gamma}[\gamma-\Rea\gamma]\in B_\Gamma[1/t]$.
+Here $[\kappa]$ is the basis element of the group algebra
+corresponding to $\kappa\in\Gamma_0$.
+Every coefficient of a power series has finite support in
+$\Gamma_0$. There is an ordinary specialization
+\begin{equation}\label{eq:augmentation}
+                 B_\Gamma\longrightarrow B,\qquad [\kappa]\mapsto1.
+\end{equation}
+We retain the labels until the comparison maps have been
+constructed. Equality after \eqref{eq:augmentation} would not
+remember the complex actions needed below.
+
+If $H_i,H_j$ are local holomorphic primitives on two sheets,
+a homogeneous coefficient from $j$ to $i$ has action
+\begin{equation}\label{eq:action}
+                    Z_{ij,\gamma}=H_i-H_j+\gamma.
+\end{equation}
+Its gain on a graph chart is $\Rea Z_{ij,\gamma}$.
+Composing coefficients adds their actions.
+At ramification a \emph{central block} means all the critical
+points deforming one source point over the center of a chart.
+The space replacing an individual matrix entry is then
+$\Hom_k(V_j,V_i)$ for the two entire central blocks.
+We call two central blocks \emph{separated} if their central
+points in $Y$ are distinct.
+
+\subsection{The choice of direction}
+
+Take a smooth projective resolution $\widetilde X$ of a Galois
+closure of $Y\to X$. The sheet maps $y_i:\widetilde X\to Y$
+give the finitely many closed one-forms
+$\alpha_{ij}=y_i^*\lambda_Y-y_j^*\lambda_Y$.
+On the covering which remembers the period label,
+\eqref{eq:action} is a single-valued holomorphic function with
+differential $\alpha_{ij}$. This covering has discrete fibers;
+we do not put the topology of $\C$ on its set of labels.
+
+There are countably many developed critical values. Indeed,
+each zero locus of $\alpha_{ij}$ has finitely many connected
+components, and its primitive is constant on each component,
+up to a translate by $\Gamma$. Values over singular points of
+the reduced branch divisor $\Delta$ give finitely many further
+$\Gamma$-cosets. A \emph{branch-pair curve} is the normalization
+of an irreducible component of $(Y\times_XY)|_\Delta$ dominating
+a component of $\Delta$; it is a compact curve with two maps
+to $Y$. Include also the zeros and constant components of the
+induced difference one-forms on these curves.
+
+Choose $-\pi/2<\theta<\pi/2$ such that the line $e^{i\theta}\R$
+contains none of the nonzero values just listed or the nonzero
+elements of $\Gamma$. This excludes only countably many angles.
+Write
+\[
+              \eta(z)=\Ima(e^{-i\theta}z),\qquad w(z)=\Rea z.
+\]
+An \emph{alignment} is the equation $\eta(Z)=0$.
+Positive aligned actions lie on $e^{i\theta}\R_{>0}$.
+In particular a positive aligned action never joins a source
+point to itself.
+
+\begin{lemma}\label{lem:flow}
+On the labelled cover, a compact set of positive aligned
+actions can be continued in either direction through any fixed
+compact positive action interval. The trace is compact, has
+finitely many local label branches, and misses the critical
+and singular-branch fibers excluded above.
+\end{lemma}
+
+\begin{proof}
+Choose an invariant real analytic Hermitian metric on
+$\widetilde X$. For one root form $\alpha$, put
+$\beta=\Rea(e^{-i\theta}\alpha)$ and
+$V=\beta^\sharp$. Then
+$\alpha(V)=e^{i\theta}\|\beta\|^2$.
+Away from the zero locus the field
+$Q=V/\|\beta\|^2$ satisfies $dZ(Q)=e^{i\theta}$.
+
+The ordinary field $V$ is complete on the compact resolution.
+If its action approached a finite positive limit, a sequence
+on the trajectory would approach a zero of $\alpha$.
+In a primitive neighborhood of such a zero the analytic
+gradient inequality gives
+$\|\nabla u\|\ge c|u|^\nu$, $\nu<1$, after normalizing the
+critical value of $u=\Rea(e^{-i\theta}Z)$ to zero.
+Consequently a remaining action interval of size $\delta$
+has length bounded by a constant times $\delta^{1-\nu}$.
+A sufficiently late entry in an inner primitive neighborhood
+therefore cannot leave the outer neighborhood. The trajectory
+converges there to a critical point with positive aligned
+developed value, contrary to the choice of angle.
+The same argument applies to $-V$ within a positive interval.
+
+This proves existence in normalized action time. Smooth
+dependence on the compact initial set gives a compact trace
+on the discrete covering. It meets only finitely many
+primitive trivializations and hence finitely many labels.
+The excluded values also rule out its meeting a
+singular-branch fiber. Invariance of the metric makes the
+field tangent to the smooth ramification strata, so an
+off-branch trajectory does not reach them in finite time.
+\end{proof}
+
+\subsection{The two angular sides}\label{subsec:angular}
+
+We describe the coefficient sheaves using closed cuts in the
+complex value plane. For a proper Milnor value map
+$q_S:M_S\to U\times D_z$, let
+\[
+       \mathscr V_S=
+       \Cone(k\longrightarrow Rq_{S*}k_{M_S})[m_S-1].
+\]
+The regular outer collar extends this to $U\times\C$ with
+zero total cohomology in the value direction. We use the
+normalization $\mathsf P$ of \eqref{eq:value-normalization}
+on this plane as well. For such a complex define
+\[
+ \delta A=\mathsf P\bigl(R\mathcal Hom(A,k_{U\times\C})\bigr),
+ \qquad
+ A*B=Ra_*(\operatorname{pr}_1^{-1}A
+                   \mathbin{\overset L\otimes}\operatorname{pr}_2^{-1}B),
+\]
+where $a(x,z_1,z_2)=(x,z_1+z_2)$ and the projections have
+domain $U\times\C\times\C$. Thus $\delta$ is relative
+cohomological duality followed by removal of the constant
+value part; the displayed formula fixes its shift.
+For $\operatorname{rev}(x,z)=(x,-z)$ and the direct-image
+translation $T_\gamma$ under $z\mapsto z+\gamma$, the
+source--target value complex is
+\begin{equation}\label{eq:difference-value}
+ \mathscr V_{ij,\gamma}=
+ T_\gamma\bigl((\operatorname{rev}^{-1}\delta\mathscr V_j)
+                         *\mathscr V_i\bigr)[1].
+\end{equation}
+The regular collars give finite compactifications for these
+direct images and their base changes. Relative duality and
+the addition map keep the original cap restriction maps.
+For graph phases, \eqref{eq:difference-value} is
+$\Hom_k(V_j,V_i)\otimes j_!k_{\C\setminus\{Z_{ij,\gamma}\}}$,
+where $j$ is the open inclusion. In particular its stalk
+at the difference value is zero. On a central block its
+coefficient space is the entire $\Hom_k(V_j,V_i)$, with
+its normal monodromy.
+
+Put $L_d=\{\Rea z\le d\}$, $H_\pm=\{\pm\eta(z)\ge0\}$,
+and $\ell=\{\eta(z)=0\}$. For $\mathscr V=\mathscr V_{ij,\gamma}$
+form
+\begin{align}\label{eq:angular-caps}
+ \mathscr F(d)&=R\Gamma(L_d;\mathscr V),\\
+ \mathscr Q_\pm(d)&=
+ \Cone\bigl(R\Gamma(H_\pm;\mathscr V)
+          \longrightarrow R\Gamma(L_d\cap H_\pm;\mathscr V)\bigr),
+          \notag\\
+ \mathscr B(d)&=
+ \Cone\bigl(R\Gamma(\ell;\mathscr V)
+          \longrightarrow R\Gamma(L_d\cap\ell;\mathscr V)\bigr).
+          \notag
+\end{align}
+Here $R\Gamma$ means derived sections in the value coordinate,
+retaining $x$ as a parameter. All cuts are closed, and all
+maps are restriction maps on the same value complex.
+For separated central endpoints, the real sublevel calculation
+identifies $\mathscr F(d)$ with the corresponding summand of
+$\cI_d$: its map on
+$V_j$ sends every source sublevel to the target sublevel
+shifted by $d$. This can be checked on the finite sublevel
+complex by relative duality and then by the addition map.
+For a same-source period the same identification holds away
+from integer cutoffs. We use nonintegral band endpoints below.
+
+Fix a narrow gain interval $(a,b]$, with $a>0$ and $b<2a$.
+On separated central blocks the cap terms are ordinary
+sheaves. The actual gain inclusions give quotient sheaves
+\[
+ \cC=\cI_a/\cI_b,\qquad
+ \cE_\pm=\mathscr Q_\pm(a)/\mathscr Q_\pm(b),\qquad
+ \cA=\mathscr B(a)/\mathscr B(b),
+\]
+summed over the retained blocks and labels.
+Define $\cC_-=\ker(\cC\to\cE_+)$ and
+$\cC_+=\ker(\cC\to\cE_-)$. Equivalently,
+\[
+ \cE_+=\cC/\cC_-,\qquad
+ \cE_-=\cC/\cC_+,\qquad
+ \cA=\cC/(\cC_++\cC_-).
+\]
+Thus $\cE_\pm$ retain the corresponding closed angular
+side, and $\cA$ retains the aligned contribution.
+On a graph chart a contribution to $\cA$ is the rank-one
+coefficient sheaf on
+\begin{equation}\label{eq:half-open}
+                    \{\eta(Z)=0,\ a<w(Z)\le b\}.
+\end{equation}
+The notation for such a sheaf includes extension by zero
+at the open boundary and the ordinary stalk at the closed
+boundary.
+
+\begin{lemma}\label{lem:angular}
+For the comparison maps and reference frames constructed below,
+if $b-a$ is smaller than their positive comparison gaps, these
+coefficient sheaves descend to the base. They fit into an
+exact sequence
+\begin{equation}\label{eq:angular-sequence}
+ 0\longrightarrow\cC\xrightarrow{\iota}\cE_+\oplus\cE_-
+       \xrightarrow{\partial}\cA\longrightarrow0,
+\end{equation}
+where $\iota(c)=(q_+c,q_-c)$ and
+$\partial(u,v)=u-v$.
+\end{lemma}
+
+\begin{proof}
+Closed Mayer--Vietoris for $H_+\cup H_-=\C$, and for their
+intersections with $L_d$, gives the triangle
+$\mathscr F(d)\to\mathscr Q_+(d)\oplus\mathscr Q_-(d)
+\to\mathscr B(d)$. Its quotients for the actual inclusions
+at $b$ and $a$ give $\cC_+\cap\cC_-=0$ and the displayed
+exact sequence. Reduced excision makes the same calculation
+on entire central blocks. On graph charts $\cC_\pm$ are
+exactly the strict angular contributions $\pm\eta(Z)>0$.
+At a separated central action $Z_0$, the
+nonzero coefficient germ is $\Hom_k(V_j,V_i)$ exactly when
+$a<w(Z_0)\le b$. The strict lower endpoint is the condition
+that the coefficient extend to a neighborhood with gain $a$.
+
+For descent, if $P=1+R$ with $R\in\cI_e$, then
+\begin{equation}\label{eq:adjoint}
+          \Ad_P(M)-M=[R,M]P^{-1}\in\cI_{a+e}
+                    \qquad(M\in\cI_a).
+\end{equation}
+Thus a comparison of gain greater than $b-a$ acts trivially
+on $\cC$. The maps on the band agree with the central
+cohomology and graph comparisons, which preserve the
+complex actions and their signs.
+
+This equality extends across ramification using actual
+cohomology germs. At an aligned separated pair, choose a
+real base direction in which $\eta(Z)$ becomes strictly
+positive and $w(Z)$ decreases. Such a direction exists
+because the two ambient cotangent vectors are distinct.
+On a sufficiently small cone all the relevant critical
+values belong to the positive side and to the interval
+$(a,b]$. The constant central Hom representative restricts
+to the same representative there. It is therefore detected
+on these regular test cones. The negative test is identical.
+This proves that the comparisons preserve both strict-side
+subobjects, including at the upper endpoint. Their
+inverses give equality. Triple discrepancies act trivially
+by \eqref{eq:adjoint} and $b<2a$, proving descent.
+\end{proof}
+
+We shall use nonintegral endpoints throughout the induction.
+A same-source period then either has zero band coefficient
+or has integer real action strictly between $a$ and $b$.
+Its entire central block has one strict angular sign.
+It contributes to one side of \eqref{eq:angular-sequence}
+and has no aligned quotient.
+
+\subsection{A common reference}
+
+On $Y\times S^1$ take the rank-one $B_\Gamma[1/t]$-local
+system with monodromy
+\[
+        (\ell,m)\longmapsto T^{\int_\ell\lambda_Y-m}.
+\]
+The staircase \eqref{eq:staircase}, using a developed
+primitive, defines a lattice in it. On the unramified base,
+the direct sum over the sheets is a single reference sheaf
+$\cM$. Its transports include the sheet permutations and
+all period factors.
+
+The sublevel cohomology decompositions give isomorphisms
+$B_i:\cM\to F_i$ on each chamber where the chosen value
+paths do not cross critical values. Here a \emph{chamber}
+is a connected component of the complement of the finitely
+many relevant alignments at the working precision. Set
+$h_{ij}=B_iB_j^{-1}$. Since all $B_i$ have the same source,
+\begin{equation}\label{eq:h-cocycle}
+                        h_{ij}h_{jk}=h_{ik}.
+\end{equation}
+Changing a value path across one alignment changes its
+cohomology basis by a map $1+u$ between the corresponding
+critical groups. For an entire central block one keeps
+the entire Hom map. We call these the elementary
+comparison factors. Their actions are positive and
+aligned on the crossing. All boundary and intersection
+relations are the actual relations of the relative
+cohomology maps.
+
+By Lemma~\ref{lem:comparison}, choose the initial $g_{ij}$
+so that $g_{ij}h_{ij}^{-1}-1\in\cI_{a_0}$ before
+specializing the labels. At a later stage we will preserve
+this agreement at the improved precision. We keep actual
+representatives on whole neighborhoods, together with all
+higher-gain relations on their full collars. Retain internal
+comparisons in their whole Milnor blocks. The remaining
+elementary factors and earlier positive corrections have
+a positive gap $\delta$; the next band is chosen with
+$b-a<\delta$.
+
+\begin{lemma}\label{lem:sides}
+Suppose $g_{ij}h_{ij}^{-1}-1\in\cI_a$ and the reference
+changes across alignments are products of the elementary
+aligned factors. In the band $(a,b]$ let
+\[
+       c_{ijk}=[g_{ij}g_{jk}g_{ik}^{-1}-1]\in\cC.
+\]
+There is a cochain $\beta$ of degree one in
+$\cE_+\oplus\cE_-$ such that
+\begin{equation}\label{eq:beta}
+              d\beta=\iota c,\qquad
+              v:=\partial\beta\in Z^1(X;\cA).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the chamber complement put
+$u_{ij}=[g_{ij}h_{ij}^{-1}-1]$. Equation
+\eqref{eq:h-cocycle}, modulo $\cI_b$, gives $du=c$.
+The exact change-of-frame identity and \eqref{eq:adjoint}
+show that a fixed homogeneous coefficient has no new
+inhomogeneous jump across an unrelated alignment. Its
+jump across its own alignment is the coefficient of the
+corresponding word in aligned comparison maps. Terms in
+$\cI_b$ are retained as actual maps throughout this calculation.
+
+Consider a separated block $H=\Hom_k(V_j,V_i)$ with
+aligned central action.
+Choose a real base direction $V$ with
+$d\eta(Z)(V)>0$ and $dw(Z)(V)<0$. The endpoints are
+distinct, so their cotangent difference is nonzero;
+complex linearity permits both inequalities. Shrinking
+preserves them for the whole critical blocks. A small
+flow box has one connected complete terminal face on
+which every relevant action has $\eta(Z)>0$ and
+$a<w(Z)<b$. On this face the $H$-part of $\cI_a$ is $H$
+and that of $\cI_b$ is zero. The positive-side value of
+$u$ therefore gives a single constant actual map $M_+$.
+
+Transport $M_+$ backwards through the box using the same
+sublevel diagram. Backwards, the negative cap subspaces
+$\cH_-$ and each gain space $\cI_d$ are nested. The own
+alignment jumps belong to the earlier negative cap
+subspace, and the retained higher terms remain in
+$\cI_b$. The transported $M_+$ still belongs to the
+actual $\cI_a$, and
+\[
+                  M_+-u\in\cI_b+(\cI_a\cap\cH_-).
+\]
+Its image is the required closed positive-side extension.
+For the negative side choose a direction with
+$d\eta(Z)(V)<0$ and $dw(Z)(V)<0$ and repeat the argument.
+The whole zero-angular blocks and their comparison
+relations give the same construction at ramification
+and at intersections of alignments. A same-source period
+uses the constant germ on its one strict angular side,
+as described after Lemma~\ref{lem:angular}.
+
+The extension is unique: on a strict side a germ is
+detected by its regular test cones, as in the proof of
+Lemma~\ref{lem:angular}. The extensions consequently agree
+on spatial overlaps and define one $\beta$. The equation
+$d\beta=\iota c$ follows by the same detection. Applying
+$\partial$ gives $dv=0$.
+\end{proof}
+
+We use finite cellular cochain complexes for the coefficient
+diagrams just described. They consist of the vector spaces
+on the cells and the restriction maps on their faces; $d$
+is the resulting cochain differential, including the
+spatial overlap differential. Every cochain used at a
+fixed precision has finitely many labels. No finite
+stratification of the sum of all possible labelled
+alignments is needed.
+
+\section{Contracting the aligned error}\label{sec:contraction}
+
+\begin{proposition}\label{prop:contract}
+For the finite cochain $v$ of Lemma~\ref{lem:sides}, a
+sufficiently small positive width $b-a$ admits a finite
+cochain $\alpha$ with
+\begin{equation}\label{eq:alpha}
+                              d\alpha=v.
+\end{equation}
+The construction uses the actual relative cohomology maps
+of the original coefficient diagram.
+\end{proposition}
+
+\begin{proof}
+First choose a slightly larger compact positive action
+interval. Lemma~\ref{lem:flow} saturates the finite supplied
+source through this interval to a compact trace. It misses
+small neighborhoods of the finitely many singular branch
+points. We describe the construction on the remainder,
+where the reduced branch divisor is smooth.
+
+Away from the branch divisor the coefficients are the
+graph contributions \eqref{eq:half-open}. Normalize the
+flow by $W=Q/\cos\theta$, so that $dw(W)=1$.
+Its proper forward prisms contract the relative cochains,
+ending on a full collar above $b$, where the coefficient
+is zero. One precise model uses relative locally finite
+chains on
+$\bigl(\{w\ge a\},\{w\ge b\}\bigr)$, with the dualizing
+degree shift: on the three-dimensional alignment manifold,
+cochain degree $q$ corresponds to chain degree $3-q$.
+The local dual-cell identification with cochains gives
+the open lower and closed upper endpoints
+in \eqref{eq:half-open}. The coefficient maps in these
+prisms are the sublevel maps transported by inverse flow
+time. Write $H_E$ for this exterior contraction.
+
+Now consider the part of the trace on a smooth branch
+stratum. After a finite unramified cover labeling the
+central blocks, its two endpoints are distinct and their
+restricted difference form is nonzero. The trace lies
+in finitely many complete inverse images of real action
+intervals. Each is an embedded arc with injective action.
+Two arcs for the same ordered pair which meet have
+actions differing by a period on $e^{i\theta}\R$, so they
+coincide and may be merged. The remaining arcs have
+disjoint smaller strips for that ordered pair.
+
+We give a relative cohomology model on a whole such strip.
+After the finite cover labeling the blocks, a ramified
+block has transverse equation $n=u^m$, with branch
+coordinate $w$. Let $H(u,w)$ be its primitive and put
+$p=H_u/(m u^{m-1})$, the normal cotangent coefficient.
+This is holomorphic. Along $u=0$ the derivative in $u$
+of the tangential cotangent coefficient is zero, so
+embeddedness gives $p_u\ne0$. Invert $v=p(u,w)$ to
+write $u=U(v,w)$. Then
+\[
+ \Phi(n,w;v)=nv+H(U(v,w),w)-vU(v,w)^m
+\]
+is a generating function: its critical equation is
+$U(v,w)^m=n$. An unramified block uses its primitive
+with no auxiliary variable. Compactness of the selected
+strip gives common Milnor neighborhoods and regular
+value collars. Their comparisons retain the normal
+monodromy and descend from the finite block cover.
+Apply \eqref{eq:difference-value} to the source and
+target value complexes of these models.
+
+The central action is a holomorphic coordinate $\zeta$
+on the branch-pair curve. On the finite critical-pair
+space the developed action satisfies, on a smaller tube,
+\begin{equation}\label{eq:tube-action}
+ \mathcal Z(\zeta,0)=\zeta,\qquad
+ |\mathcal Z-\zeta|\le C|n|,\qquad
+ d\mathcal Z=a_\zeta\,d\zeta+a_n\,dn,\qquad
+                 |a_\zeta-1|<\tfrac18.
+\end{equation}
+Here $a_\zeta,a_n$ are the ambient cotangent coefficients
+pulled back to that finite space; the formula does not
+require an individual sheet to be a graph at $n=0$.
+The coefficient space is the entire $\Hom_k(V_j,V_i)$
+with its normal monodromy. Choose a complete rectangle
+in the $\zeta$-coordinate whose horizontal collars miss
+alignment, whose left collar is below $a$, and whose
+right collar is above $b$.
+
+Let $\mathscr B_d$ be the aligned image of $\cI_d$ before
+imposing an upper cutoff; it is the normalized closed
+half-line cap $\mathscr B(d)$ in \eqref{eq:angular-caps}.
+The actual inclusions give
+\[
+ 0\longrightarrow\mathscr B_b\longrightarrow\mathscr B_a
+               \longrightarrow\cA_{a,b}\longrightarrow0.
+\]
+Write $\mathcal R$ for relative direct image over the
+spatial rectangle and its complete forward collar,
+retaining the normal coordinate and action level.
+The proper cap calculation identifies
+$\mathcal R(\mathscr B_d)[1]$ with the corresponding
+relative cohomology of the full difference-value complex.
+The closed left and open right vertical boundaries have
+the same positive conormal, while the horizontal collars
+miss alignment; the constant distant-value terms have
+zero relative cohomology. On the inner action window
+this relative complex is locally constant in the action
+level. An interior stationary contribution would require
+$a_\zeta=0$, excluded by \eqref{eq:tube-action}, and
+the boundary collars have no critical values there.
+
+Retain the single inclusion $\mathscr B_v\to\mathscr B_u$
+over the closed parameter triangle $a\le u\le v\le b$.
+Proper base change makes it a map between these locally
+constant relative complexes. Its cone is locally
+constant and vanishes on $u=v$, where the map is the
+identity. Thus
+$\mathcal R(\mathscr B_b)\to\mathcal R(\mathscr B_a)$
+is an isomorphism, and $\mathcal R(\cA_{a,b})=0$.
+The normal coordinate has been retained throughout.
+Taking relative cohomology against its outer collar
+proves the same vanishing with that collar adjoined
+as a relative face.
+
+Choose these complete strips and outer normal collars
+first. Then choose an inner spatial cutoff so that its
+forward trace lies inside the strips. This is possible
+by flow continuity and the normal estimate
+$|n(\varphi_u x)|\le e^{Cu}|n(x)|$ on the compact trace,
+where $\varphi_u$ is the normalized forward flow.
+The cut exterior trace is compact and separated from
+ramification. Choose $b-a$ only now, below its positive
+comparison gaps and those of the retained branch
+comparisons. Lemma~\ref{lem:angular} identifies these
+local coefficient calculations with the given $\cA$.
+
+Take a common finite cellular refinement and let $P$
+be the projection keeping the exterior cells. It is a
+linear projection of cochains; its failure to commute
+with $d$ records the cutoff faces. Since
+$dH_E+H_Ed=1$ on the exterior diagram, put
+\begin{equation}\label{eq:cutoff}
+ \alpha_E=H_EPv,\qquad
+ v_B=v-d\alpha_E=(1-P)v+H_EdPv.
+\end{equation}
+Then $dv_B=0$, and the support of $v_B$ lies in the
+branch strips. In particular the propagated cutoff
+term $H_EdPv$ is retained.
+
+On each whole block and label summand the relative
+branch complex is acyclic. Realize it as the kernel
+of restriction to a thick outer normal collar in a
+cellular resolution. Restriction is degreewise
+surjective, so the primitive can be chosen literally
+zero on that collar. Its extension by zero is then
+a cochain map into the global complex. Summing these
+primitives gives $H_Bv_B$ and
+\[
+                  \alpha=H_EPv+H_Bv_B,\qquad d\alpha=v.
+\]
+On the finite unramified block cover choose primitives
+on one representative of each deck orbit of labelled
+arcs and transport them. A nontrivial deck transformation
+cannot stabilize an arc: it preserves its injective
+action and would fix a point. Thus these choices descend
+without averaging over $k$.
+\end{proof}
+
+We record two properties of this construction needed for iteration.
+The branch strips are auxiliary coefficient charts; the objects
+being glued remain the original $F_i$. At an output point the
+central cohomology comparisons give maps $a_s,a_t$ on its source
+and target blocks. A coefficient $M$ is returned to the original
+chart as
+\begin{equation}\label{eq:return}
+                             a_tMa_s^{-1}.
+\end{equation}
+For an active separated block its central gain is $g>a$.
+If all nearby critical heights differ from their central
+heights by less than $\epsilon$, write $F^0$ for the
+constant staircase defined by the central heights.
+The sublevel comparison gives the flag bounds
+\begin{equation}\label{eq:sandwich}
+        F^0_{s+\epsilon}\subset F_{x,s}\subset F^0_{s-\epsilon}.
+\end{equation}
+Consequently \eqref{eq:return} has actual gain at least
+$g-2\epsilon>a$ after shrinking. Its band class is exactly
+the cohomological comparison from Lemma~\ref{lem:comparison}
+and \eqref{eq:adjoint}. The maps $a_s,a_t$ themselves need
+not identify the entire nearby lattices.
+
+Second, one can control the action cost of a branch
+cohomology primitive. On a smaller complete strip the map
+$(\mathcal Z,n)$ from the finite critical-pair space has a
+proper finite representative, by \eqref{eq:tube-action}.
+Lifting $(z,(1-u)n)$, $0\le u\le1$, joins any constituent
+of action $z$ to the central point $\zeta=z$ with action
+unchanged. Choose the linear primitive to be zero on a
+summand with zero input. A nonzero output can then be
+joined to a nonzero input in its same block and label by
+two such normal paths and a central arc of absolute
+action length at most
+\begin{equation}\label{eq:branch-cost}
+                              (b-a)/\cos\theta.
+\end{equation}
+This bound uses fixed normal collars, independent of the
+band width.
+
+\section{Correcting the comparison maps}\label{sec:update}
+
+Choose a target precision $T$ and an auxiliary precision $H>T$.
+Throughout the construction we retain the identities between
+reference frames through the actual ideal $\cI_H$, while the
+spatial cocycle is successively improved from $\cI_a$ to $\cI_b$.
+Computations using central heights are truncated beyond
+$H+2\epsilon$, so \eqref{eq:sandwich} puts the omitted terms
+in the actual $\cI_H$.
+
+\begin{proposition}\label{prop:update}
+The primitive in Proposition~\ref{prop:contract} gives actual
+local comparisons $g'_{ij}$ whose triple errors lie in
+$\cI_b$. The reference frames can simultaneously be changed
+so that they agree with $g'_{ij}$ modulo $\cI_b$ and still
+have aligned comparison factors through $\cI_H$.
+All corrections use the prescribed cohomology maps,
+positive products, and positive inverses.
+\end{proposition}
+
+\begin{proof}
+Lift $\alpha$ locally through $\partial$ in
+\eqref{eq:angular-sequence}, using its finite cohomological
+representatives, to a degree-zero cochain $\lambda$.
+There is a unique degree-one cochain $b_{ij}$ in $\cC$
+such that
+\begin{equation}\label{eq:connecting}
+                         \iota b=\beta-d\lambda.
+\end{equation}
+Injectivity of $\iota$ gives $db=c$.
+
+We specify an actual lift of $b$, since arbitrary higher
+terms would make iteration harder to control. On a common
+central cohomology neighborhood let $m_+,m_-\in\cI_a$
+be the supplied representatives of the two sides of
+$\beta-d\lambda$. Their difference has zero aligned
+quotient. Use regular value cuts to project onto the
+strictly positive, zero, and strictly negative central
+angular groups, with projections $P_+,P_0,P_-$.
+After shrinking, the strict signs persist, and
+\[
+ P_0(m_+-m_-)\in\cI_b,\qquad
+ P_\pm(m_+-m_-)\in\cI_a\cap\cH_\pm,
+\]
+where $\cH_\pm$ denotes the corresponding strict-side
+cohomology subspace before reduction by $\cI_b$.
+Therefore
+\begin{equation}\label{eq:b-lift}
+                 \widetilde b=(P_++P_0)m_++P_-m_-
+\end{equation}
+has the required two side images and belongs to the
+actual $\cI_a$. Membership at a separated central
+action follows from its strict lower margin and
+\eqref{eq:sandwich}. Same-source periods lie strictly
+inside the band and use their constant whole-block
+maps. A component zero in the band receives zero
+new lift; an old higher term keeps its old expression.
+
+It remains to update the reference frames. For the
+chosen actual lift $M_i$ of $\alpha_i$, take
+$\lambda_i=(q_+M_i,0)$. In a reference frame put
+$U_i=B_i^{-1}(1+M_i)B_i$. There is a unique factorization
+\begin{equation}\label{eq:factorization}
+                         U_i=U_{i,+}U_{i,0}U_{i,-}
+\end{equation}
+into positive-real-gain automorphisms whose nonidentity
+coefficients have respectively positive, zero, and
+negative angular degree. To construct it, split the
+lowest remaining error into these three additive
+parts and correct the three factors. Moving a new
+term past an old positive term increases its gain.
+Successive errors therefore tend to infinite gain.
+The same lowest-order argument proves uniqueness.
+This is a multiplicative recursion, with no
+logarithms or division by integers.
+
+The reference frame $B_i$ and its inverse preserve the
+limiting gap flag, and angular projection preserves its
+weighted order. A degree-$q$ term in the factorization
+therefore has central gain at least $qg$ if the fresh
+lift has central gain $g>a$. By \eqref{eq:sandwich}
+its actual gain is at least $qg-2\epsilon\ge qa$ on
+a smaller common neighborhood. The same holds for
+the inverse. Each chamber value thus extends to an
+actual automorphism on a whole neighborhood.
+
+On each chamber set
+$G_i=B_iU_{i,+}B_i^{-1}$ and replace $B_i$ by
+$B'_i=G_iB_i$. Across a new alignment the ratio of
+the two positive factors lies in the zero angular
+group. Across an old alignment the factorization
+commutes with conjugation by its aligned comparison,
+by uniqueness. At intersections use the entire
+zero angular group. It is a triangular block group:
+a directed cycle would have positive aligned period,
+excluded by our choice of $\theta$. Its elements
+are finite products of the required aligned block
+maps at each fixed precision. Thus the new
+reference frames retain the required identities.
+They remain auxiliary chamberwise frames.
+
+Define the actual spatial maps and their reference by
+\[
+ g'_{ij}=(1-\widetilde b_{ij})g_{ij},\qquad
+                    h'_{ij}=G_i h_{ij}G_j^{-1}.
+\]
+Reverse comparisons are their actual inverses.
+Writing $g_{ij}=(1+R_{ij})h_{ij}$ and $G_i=1+L_i$,
+we have the exact identity
+\begin{equation}\label{eq:full-update}
+ 1+R'_{ij}=(1-\widetilde b_{ij})(1+R_{ij})
+       (1+\Ad_{h_{ij}}L_j)(1+L_i)^{-1}.
+\end{equation}
+Its linear term vanishes in $\cI_a/\cI_b$ by
+\eqref{eq:connecting}; all other terms lie in
+$\cI_{2a}\subset\cI_b$. Hence $g'$ agrees with the
+strict reference $h'$ modulo $\cI_b$, and its triple
+errors lie in $\cI_b$.
+
+The factorization, \eqref{eq:b-lift}, and
+\eqref{eq:full-update} retain expressions in the
+supplied maps. A degree-$q$ term in a fresh lift
+has gain at least $qa$ on a smaller common
+neighborhood: its central gain is at least $qg$,
+and \eqref{eq:sandwich} costs only $2\epsilon$.
+Old terms retain their gain domains. This proves
+the stated control of the complete correction.
+\end{proof}
+
+\section{A uniform bound on the corrections}\label{sec:uniform}
+
+Propositions~\ref{prop:contract} and \ref{prop:update} improve
+one sufficiently narrow band. To reach $T$ in finitely many
+steps, we must bound the labels before choosing a uniform
+comparison gap. We give the argument, since it is also the
+reason for retaining the complex period data.
+
+Fix one action ceiling $M>H$ large enough for the retained
+expressions and their geometric continuation. Choose finite
+primitive covers of $Y$ and of the compact normalizations
+of the branch-pair curves. Primitive changes use a fixed
+finite list of constants. Choose the smooth-stratum
+cohomology families with these calibrations once.
+A later long strip restricts such a family and records
+its actual central continuation.
+
+\begin{lemma}\label{lem:labels}
+For the corrections prescribed in \S\ref{sec:update},
+only finitely many complex action labels can occur below
+$M$, independently of the number of sufficiently narrow
+correction steps.
+\end{lemma}
+
+\begin{proof}
+We first describe the geometric bound on a succession
+of linear cohomology transports. Let $C$ be a compact
+normalization of a branch-pair curve, with source and
+target maps $y_s,y_t:C\to Y$, and put
+$\omega=y_t^*\lambda_Y-y_s^*\lambda_Y$.
+Where $\omega\ne0$, a primitive $z_C$ and the full
+action give an action-preserving retraction
+\[
+                             \rho=z_C^{-1}\circ\mathcal Z.
+\]
+The inverse germ fixing $C$ is unique, so these
+retractions agree after shrinking. The normal paths
+used in \eqref{eq:branch-cost} lie in one fiber of
+this fixed retraction and add no period.
+
+Choose three nested normal neighborhoods over regular
+compact annuli of $C$. Normal paths stay in the
+innermost one, and $\rho$ is defined on the outermost
+one. Leaving a buffered primitive chart now has a
+positive cost: either the image under $\rho$ crosses
+a positive $|\omega|$-distance, or the path crosses
+the normal gap by a scalar continuation or a short
+endpoint comparison. Repeated small crossings of
+an inner boundary use the same chart.
+
+Near a zero of $\omega$, write
+$z_C-z_C(p)=z^eu(z)$, $u(0)\ne0$. On a surrounding
+annulus this primitive has positive distance from
+its central value. Choose the normal neighborhood
+so that $|\mathcal Z-z_C|$ is less than a quarter
+of that distance. A constant-action normal path
+from a sufficiently small inner neighborhood
+cannot cross the annulus. At a singular branch
+point use the entire region whose endpoints lie
+in the chosen source neighborhoods. Its primitives
+are single-valued even on exceptional fibers.
+A component with $\omega=0$ has no positive
+aligned central transfer at the chosen angle.
+
+For the remaining positive scalar portions, the
+gradient estimate in Lemma~\ref{lem:flow} gives a
+uniform exponent $\mu>0$ such that a string of
+total positive action $A$, interspersed with
+short endpoint paths of lengths $d_\nu$, has
+displacement bounded by
+\begin{equation}\label{eq:exit}
+                      C\left(A^\mu+\sum_\nu d_\nu^\mu\right)
+\end{equation}
+until it leaves its outer primitive neighborhood.
+One may take $\mu=1-\nu$ in the local gradient
+inequality. The increasing function
+$\operatorname{sgn}(u)|u|^\mu$ telescopes over the
+positive pieces. Near a branch zero, all
+constant-action returns remain in the same inner
+region; apply \eqref{eq:exit} after the last return
+to exclude a small-cost exit. Small elementary
+changes of endpoints have the exact difference
+of their local primitives and no extra constant.
+Thus the same estimate includes their positive
+action charges.
+
+These first-exit bounds show that bounded total
+positive action, absolute branch length, and
+$\sum d_\nu^\mu$ give a bounded word in the finite
+list of primitive transitions. The argument
+allows successive exterior and branch transfers,
+including their normal parts.
+
+We next bound the fully expanded algebraic expressions.
+Give a coefficient first introduced at precision
+$e\ge a_0$ the weight $e$. Its complexity counts
+its initial coefficient occurrences, positive
+continuation and elementary-comparison costs,
+absolute branch lengths, and the quantities
+$d_\nu^\mu$ above. Products add complexities.
+For a sum each surviving term keeps an origin
+among its summands. Higher linear residuals
+retain their expressions; nonlinear tails
+retain all their factors and weights.
+
+Suppose the old complexity bound is $Le$ for
+a coefficient of weight $e$. For a word active
+in $(a,b]$, multiplicativity of the actual gain
+filtration gives
+\begin{equation}\label{eq:weights}
+                     \sum e_\nu+\sum p_\nu\le b,
+\end{equation}
+where $p_\nu$ are the actual positive charges
+of elementary comparisons already present in
+the local phase models. These charges
+may be small near ramification; they are
+counted by the geometric estimate, not assigned
+the artificial weight $a_0$.
+Taking $L$ above their cost constant bounds
+the input complexity by $Lb$.
+
+By \eqref{eq:branch-cost} and the exterior
+construction, the complete linear transfer
+adds at most $C_1(b-a)$. The returns
+\eqref{eq:return}, the cohomological projections
+in \eqref{eq:b-lift}, and the other local
+representatives add a further cost
+$\epsilon_j$ at step $j$. Choose their
+neighborhoods with radii at most $2^{-2^j}$
+and satisfying their strict gain bounds.
+Then $\sum_j\epsilon_j<\infty$.
+This is a bound on the fixed number of local
+operations between one input and one output
+term, independent of the number of cells in
+a refined cover. A direct path in their
+common primitive neighborhood replaces
+successive subordinate recuts.
+
+Assign the new active coefficient weight
+$a$. With $a_{j+1}=b_j$, its bound satisfies
+\begin{equation}\label{eq:complexity}
+ \frac{L_{j+1}+C_1}{a_{j+1}}
+ \le\frac{L_j+C_1}{a_j}
+           +\frac{\epsilon_j}{a_ja_{j+1}}.
+\end{equation}
+Since $a_j\ge a_0$, the ratios telescope:
+\begin{equation}\label{eq:complexity-bound}
+ L_j+C_1\le
+       \frac{M}{a_0}(L_0+C_1)
+       +\frac{M}{a_0^2}\sum_j\epsilon_j .
+\end{equation}
+This bounds the complete ancestry of every
+term, including the tails retained through
+$\cI_H$. Cut its expression at products
+and apply the geometric word bound to
+the resulting one-input strings.
+The number of initial inputs is also
+bounded by the complexity. Hence every
+label is a sum of initial constants and
+a uniformly bounded number of letters
+from the fixed finite list. There are
+only finitely many such labels.
+\end{proof}
+
+\begin{proposition}\label{prop:finite-order}
+For every integer $n\ge1$, the original local lattices
+can be glued modulo $t^n$.
+\end{proposition}
+
+\begin{proof}
+Set $T=n+1/2$ and fix $H>T$ and the ceiling
+$M$ above. By Lemma~\ref{lem:labels}, take
+the compact closure of all relevant aligned
+critical-point pairs with their finitely many labels.
+The angle excludes its critical and
+singular-branch fibers. Enlarge it once
+through the fixed action buffer using
+Lemma~\ref{lem:flow}.
+
+Cover this compact set by finitely many
+whole central-block neighborhoods. Every
+sufficiently small elementary change
+of endpoints is internal to one block:
+if distinct central source points have
+equal values, disjoint critical-neighborhood
+excision makes that small conversion zero.
+Keep the internal maps inside their
+finite cohomology spaces. The remaining
+nontrivial comparisons have a positive
+lower gain on smaller compact collars.
+The finitely many auxiliary coefficient
+comparisons have a positive lower gap
+as well. Earlier inserted positive
+factors have gain at least $a_0$.
+We obtain one bound $\delta>0$ valid
+throughout the construction below $M$.
+
+Choose $0<h<\min(a_0,\delta)$ so that
+$a_0+jh\notin\Z$ for every $j\ge1$.
+This avoids only countably many choices.
+Use increments $h$, with a final shortened
+step to $T$. Every endpoint is nonintegral,
+every band satisfies $b<2a$, and
+Lemmas~\ref{lem:angular}--\ref{lem:sides}
+and Propositions~\ref{prop:contract}--\ref{prop:update}
+apply successively. Only finitely many
+steps are required.
+
+The final actual comparisons have
+triple errors in $\cI_T\subset\cI_n$.
+By \eqref{eq:gain-rules}, their
+reductions on $F_i/t^nF_i$ satisfy
+the strict ordinary cocycle equation.
+Specializing \eqref{eq:augmentation}
+gives the required ordinary sheaf
+$F_n$ with free rank-$r$ $B/(t^n)$-stalks.
+The comparisons were made between the
+original local models, so their reductions
+have those same local models.
+\end{proof}
+
+\section{Completion and the coefficient field}\label{sec:completion}
+
+The sheaves in Proposition~\ref{prop:finite-order}
+may use different refinements and different
+finite-order choices. Over $k$ this causes no
+problem.
+
+\begin{lemma}\label{lem:completion}
+Suppose that ordinary sheaves locally
+isomorphic to the prescribed $F_i/t^nF_i$
+exist for arbitrarily large $n$. Then
+there is an ordinary $B$-sheaf with
+the prescribed local models and period.
+\end{lemma}
+
+\begin{proof}
+Choose a finite triangulation of the
+compact $N$ compatible with the fixed
+analytic front and local models.
+All the finite-order sheaves are
+constructible for this triangulation.
+After subdivision, choose a reference
+model on the star of each vertex.
+
+An isomorphism of constructible germs
+at a vertex extends to its fixed open
+star: restriction from the star to a
+sufficiently small neighborhood of
+the vertex preserves its finite
+face-poset diagram and is an
+equivalence on constructible sheaves.
+The same assertion holds along a
+full subcomplex, one meeting every
+simplex in a face. Indeed if $y_A$
+is the sum of the barycentric
+coordinates belonging to such a
+subcomplex $A$, the neighborhoods
+$\{y_A>1-\epsilon\}$ have the same
+incident face diagram as
+$\St(A)=\{y_A>0\}$.
+Refine to make one full circle
+fiber per connected base component
+such a subcomplex. A local-model
+witness along this whole fiber
+then extends to its fixed star
+and retains its monodromy.
+
+Frame every stalk of a finite-order
+sheaf as $(B/t^n)^r$. Its diagram
+is a finite list of matrices
+satisfying the face-composition
+relations. Include matrices for
+the local-model and whole-fiber
+witnesses. Since $B/t^n$ is a
+finite ring, there are only
+finitely many such framed
+diagrams at each order.
+
+Reduction gives a finitely
+branching tree of these diagrams.
+There are vertices at arbitrarily
+large depths. Choose at each
+level a child with descendants
+at arbitrarily large depths;
+finiteness ensures one exists.
+This gives a compatible infinite
+path. Take inverse limits of
+its finitely many matrix entries.
+The composition equations persist,
+and the witnesses remain invertible
+because they are invertible modulo
+$t$. The resulting finite diagram
+is the required ordinary $B$-sheaf.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Proposition~\ref{prop:finite-order}
+and Lemma~\ref{lem:completion}.
+The local models \eqref{eq:local-F}
+give free rank-$r$ stalks and
+embed $F$ into $F[1/t]$.
+Their restriction maps become
+isomorphisms after inverting $t$,
+so $F[1/t]$ is a local system.
+Their normalized microstalk
+is $k$ in degree zero, and their
+nonzero singular support is
+exactly \eqref{eq:Lambda}.
+The holomorphic normalization
+of the local models fixes the
+degree globally. The resulting
+rank-one coefficient system
+on $Y$ is constant since
+$\F_2^\times=\{1\}$.
+The whole-circle witnesses
+preserve the period and fix
+increasing-circle holonomy
+to $t^{-1}\id$.
+\end{proof}
+
+\begin{remark}\label{rem:coefficients}
+The sheaf $F$ is in particular a sheaf
+of $k$-vector spaces, by restricting
+scalars along $k\hookrightarrow B$.
+This operation retains its microstalk
+$k_Y$. It is different from reduction
+modulo $t$, which changes the local
+Morse complex to
+$[k\xrightarrow{0}k]$.
+Restriction of scalars therefore
+gives an ordinary $k$-sheaf with
+the prescribed rank-one microstalks.
+\end{remark}
+
+\begin{thebibliography}{KPS}
+
+\bibitem[KS]{KS}
+M.~Kashiwara and P.~Schapira,
+\emph{Sheaves on manifolds},
+Grundlehren der mathematischen Wissenschaften \textbf{292},
+Springer-Verlag, 1990.
+
+\bibitem[KPS]{KPS}
+T.~Kuwagaki, A.~Petr, and V.~Shende,
+\emph{On Fukaya categories and prequantization bundles},
+\href{https://arxiv.org/abs/2406.08852v3}{arXiv:2406.08852v3}, 2026.
+
+\bibitem[Kur]{Kurdyka}
+K.~Kurdyka,
+\emph{On gradients of functions definable in o-minimal structures},
+Ann. Inst. Fourier \textbf{48} (1998), no.~3, 769--783,
+\href{https://doi.org/10.5802/aif.1638}{doi:10.5802/aif.1638}.
+
+\bibitem[Mil]{Milnor}
+J.~Milnor,
+\emph{Singular points of complex hypersurfaces},
+Annals of Mathematics Studies \textbf{61},
+Princeton University Press, 1968.
+
+\bibitem[ST]{ST}
+D.~Siersma and M.~Tib\u ar,
+\emph{Vanishing cycles of polynomials},
+notes for six lectures at the Kiev singularities school,
+\href{https://webspace.science.uu.nl/~siers101/Kiev_lecturesFINAL.pdf}
+{available from the authors}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,649 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbf R}\newcommand{\C}{\mathbf C}\newcommand{\Z}{\mathbf Z}
+\DeclareMathOperator{\Rea}{Re}\DeclareMathOperator{\sort}{sort}
+\title{Hitchin transfer over arbitrary translates of elliptic hyperplanes}
+\date{}
+\begin{document}\raggedbottom\maketitle
+
+Let $E=\C/\Lambda$, and endow $E^k$ with its affine coordinates
+$z_1,\dots,z_k$. An elliptic hyperplane will mean an arbitrary translate
+of a connected kernel of an integral homomorphism $E^k\to E$.
+We allow different arbitrary translation constants on different
+hyperplanes.
+
+\begin{theorem}\label{main}
+Let $X$ be smooth connected projective, let $\pi:Y\to X$ be a
+connected normal finite Galois cover with group $G$, and suppose
+$A:Y\to E^k$ is finite and surjective. Assume $A$ is equivariant
+for an affine $G$-action with integral linear parts. Suppose the
+branch values of $A$ and $A(\operatorname{Ram}(\pi))$ lie in a finite
+union of elliptic hyperplanes. Suppose the ordered covectors of a
+trace-free building datum $b$ on $X$ pull back to the forms
+\[
+             \lambda_i=A^*\sum_{\ell=1}^{k} c_{i\ell}\,dz_\ell
+\]
+with arbitrary complex constants and arbitrary generic multiplicities.
+Then for every $K/\mathbf Q_p$ finite, membership in the full
+Berkovich image implies membership in the complex image in the same
+rank. The conclusion preserves a prescribed projective central lifting
+class, if one is specified.
+\end{theorem}
+
+We use the affine-box, ordered-path and harmonic recovery results for
+the torsion-translate case \cite[final two sections]{Endpoint}. The
+two additional arguments are a small correction of large lattice
+shears, and complexification after taking their different directions.
+
+\section{Correcting one lattice shear}
+Choose an oriented lattice basis $a,b_0$, identify
+$z=a x+b_0 y$, and use the same coordinates on each factor. After
+translating the common origin we can assume the affine translations
+of $G$ are torsion. In fact, if its translation cocycle is $t_g$,
+then $s=\sum_{h\in G}t_h$ satisfies $(1-g)s=|G|t_g$. Choosing an
+$|G|$th part of $s$ and changing the origin kills every $t_g$
+after multiplication by $|G|$. Enlarge the arrangement by its
+$G$-translates and denote its complement by $U$.
+
+\begin{lemma}\label{shear}
+For arbitrarily large integers $h$ there are diffeomorphisms
+$\phi_h$ of $E^k$ commuting with $G$ and preserving each labelled
+hyperplane. There is a sequence $\varepsilon_h\to0$ such that, in
+the fixed real coordinates, for each fixed positive integer $M$
+one has uniformly
+\[
+ D\phi_h^M=
+ \begin{pmatrix}
+ I+O_M(\varepsilon_h)&MhI+O_M((h+1)\varepsilon_h)\\
+ 0&I
+ \end{pmatrix}.
+\]
+One value of $M$ suffices for these powers to lift compatibly with
+$G$ to $Y$ and hence to induce homeomorphisms of $X$.
+\end{lemma}
+\begin{proof}
+Write the hyperplanes as $l_i z=d_i$ with $l_i$ primitive integral
+rows. The shear $L_h(x,y)=(x+hy,y)$ sends $d_i$ horizontally to
+$d_i+\delta_i$, where $\delta_i$ is the small real representative
+modulo one of $h\,y(d_i)$ times $a$. Take multiples of the common
+torsion order of the $t_g$. Recurrence of one element in a compact
+real torus, or simultaneous Dirichlet approximation, gives a
+sequence $h\to\infty$ for which all these representatives tend
+to zero. Write $\varepsilon_h=\max_i|\delta_i/a|$.
+The maps $L_h$ commute with the $G$-action.
+
+We construct a horizontal diffeomorphism sending these moved
+hyperplanes back to the original ones, with differential within
+$O(\varepsilon_h)$ of the identity. For an index set $I$ of
+hyperplanes through an original point, $d_I$ and $d_I+\delta_I$
+both belong to the image of $l_I:E^k\to E^{I}$. The latter
+containment uses the exact incidence preservation by $L_h$.
+This image is a connected subtorus; in a fixed small chart the
+difference $\delta_I$ lies exactly in its tangent space. Since
+the matrix is real integral and the differences horizontal, the
+linear equations $l_i v_I=\delta_i/a$ have a horizontal real
+solution of norm $O(\varepsilon_h)$ for $i\in I$. There are only
+finitely many index sets.
+
+Cover the compact torus by finitely many small open sets centred
+at points with these index sets, with closures missing all the
+other hyperplanes. Take a smooth partition of unity subordinate
+to them. For large $h$ every hyperplane in the interpolating
+arrangement $l_i z=d_i+t\delta_i$, $0\le t\le1$, meeting one
+such support is among that chart's indices. Patch the constant
+horizontal vectors $v_I$ with this partition. On every
+interpolating hyperplane the prescribed normal velocity is exactly
+$l_i v=\delta_i/a$. The interpolating arrangements, with velocities,
+are $G$-equivariant: the action permutes their primitive normal
+rows up to sign, and the small horizontal representatives respect
+these signs since the shear commutes with $G$. Average the vector
+field over $G$. It is still horizontal and has $C^1$ norm
+$O(\varepsilon_h)$. Its time-one flow carries the original
+hyperplanes to the moved ones. The inverse flow $f_h$ has
+$d f_h=I+O(\varepsilon_h)$ and fixes all vertical coordinates.
+
+Set $\phi_h=f_h L_h$. Its derivative is upper block triangular
+with identity lower-right block, upper-left block
+$I+O(\varepsilon_h)$ and upper-right block $hI+O((h+1)\varepsilon_h)$.
+Multiplying $M$ such matrices, with the estimates uniform at
+all source points, gives the formula in the lemma. This
+triangular calculation avoids any requirement on the rate of
+Diophantine approximation.
+
+The finite cover $A^{-1}U\to U$ is $G$-equivariant. Finite
+$G$-equivariant covers of a given degree have finitely many
+isomorphism classes: they are finite sets with an action of the
+finitely generated orbifold fundamental group of $[U/G]$. Here
+$U$ is a connected smooth quasi-projective variety. A single
+factorial exponent $M$ returns its isomorphism class for every
+$\phi_h$, providing an equivariant lift to $A^{-1}U$. These
+lifts extend homeomorphically over the normal finite cover:
+over small neighborhoods of a base point the connected branches
+of the finite cover correspond to its finitely many points in the
+central fibre. The complements of the analytic boundary in the
+connected normal local branches stay connected. For shrinking
+neighborhoods, the lift permutes these branches compatibly;
+this gives the continuous extension and the same construction
+for its inverse. This argument uses the ordinary topological
+extension, without assuming holomorphicity of the lifted maps.
+Descent by $G$ yields the claimed homeomorphisms of $X$.
+\end{proof}
+
+\section{The limiting holomorphic coefficients}
+First consider determinant-one realizations. Write $C=(c_{i\ell})$
+and repeat its rows according to the spectral multiplicities.
+Choose a primitive direction $a$ such that the distinct rows
+of $C$ remain distinct in $C^a=\Rea(aC)$. Every pair of
+different rows excludes at most one real line of directions.
+Let $\eta_a\in\C^*$ be determined by
+$dy=\Rea(\eta_a\,dz)$ in the basis $(a,b_0)$.
+
+We recall the ordinary-box part of the harmonic recovery to
+specify which coefficients the shears preserve. A full Berkovich
+input gives an actual equivariant harmonic norm map $w$ in a
+constant-scale limit building, as in \cite[repeated-sheet proof]{Endpoint}
+and \cite{Four}. On an ordinary affine box where $A$ and $\pi$
+are unramified, its Weyl vector distances are
+\[
+           d_\Delta(w(z),w(z'))=\sort\Rea(C(z'-z)).
+\]
+Indeed a straight segment in the ordinary regular locus maps to
+a geodesic with those constant labelled speeds; approximation
+and continuity give all segments. The local image is a flat
+convex set with those coordinate functions, including repetitions,
+by the affine-box argument of \cite{Endpoint}. Make the
+equivariant lifts of $\phi_h^M$ of Lemma~\ref{shear}. Precompose
+$w$ with the induced homeomorphisms of $X$ and divide target
+distances by $Mh$.
+
+For a segment of velocity $v$ in one ordinary box the vector of
+true derivatives along its transformed path, divided by $Mh$, is
+uniformly
+\[
+             C^a\,dy(v)+O(\varepsilon_h+h^{-1})|v|.
+\]
+All its distinct row speeds therefore have the same strict order
+throughout the transformed path when $C^a dy(v)$ separates them.
+Equal original rows remain equal. The path avoids the exceptional
+arrangement because the homeomorphisms preserve it. The
+ordered-path criterion \cite[ordered paths]{Ray} applied through
+the successive affine boxes gives the endpoint Weyl vector
+distance as the sorted integrals of the labelled derivatives,
+also with repeated labels. Thus the rescaled local distances
+converge to $\sort(C^a dy(v))$ for unit-time segments.
+This extends to all velocities by the uniform Lipschitz bound.
+The complex forms giving these real affine coordinates are
+$\sum_\ell\eta_a C^a_{i\ell}\,dz_\ell$.
+
+Choose a smooth ample detecting curve $D\to X$ not contained in
+the exceptional locus, and let $D'$ be a connected component of
+the normalization of its pullback to $Y$ dominating $D$.
+On $D'$ the map to $E^k$ is holomorphic on the whole compact
+curve and has bounded derivative. The preceding speed bound
+therefore holds uniformly, in a smooth curve metric, for the
+rescaled maps lifted over arbitrary ramification points after
+continuous extension. On $D$ this gives continuity and finite
+Dirichlet energy across the exceptional points: use a finite
+disk cover from $D'$ and conformal invariance of energy.
+The same estimates bound scaled generator displacements by
+following fixed ordinary paths based at one point; one can take
+the generators on $D$ by weak Lefschetz. This argument does not
+require the row span of $C$ to fill the $k$ directions of the
+ambient torus.
+
+Recenter at the image of this base point and take a pointed
+ultralimit. The moderate generator matrices give an action of
+$\pi_1X$ over a real-valued field trivial on $\mathbf Q^\times$
+at these unbounded scales. On ordinary boxes the Weyl vector
+distances just computed identify its labelled coordinates up to
+permutation; their restrictions to $D$ are real parts of
+holomorphic forms and hence harmonic in an apartment. Finite
+energy and continuity remove the finitely many exceptional
+curve points. The spectral recovery, valued-field transfer and
+semisimplification in \cite{Zoom} and \cite[recovery on the
+original surface]{Endpoint} give a complex Hitchin value on $X$
+whose restriction to $D'$ is precisely the polynomial of
+$\eta_a C^a$ there. Concretely the transfer produces rescaled
+complex Hitchin values with the stated limiting restriction;
+closedness and homogeneity of the complex Hitchin image on $X$,
+and its injective linear detection on $D$, give the assertion.
+The constants and relators defining the original group quotient
+are kept in these transfers.
+
+For a specified projective mark, regard the original input as a
+determinant-one representation of its finite central extension with
+prescribed scalar action. The homeomorphisms of $X$ permute the
+finite set $H^2(\pi_1 X,\mu_r)$: it injects into
+$H^2(X,\mu_r)$ by the universal-cover sequence. Increase $M$ by
+a fixed factorial factor so the induced powers preserve the mark.
+Their pullbacks therefore lift to the same finite central
+extension, fixing $\mu_r$. The lifted representatives have the
+original central scalar. The finite scalar relators are preserved
+in the trivial-valuation transfer, after adjoining their
+cyclotomic field, just as in \cite[Section 1]{Four}. Closedness
+and homogeneity hold for each complex marked image.
+
+\section{Complexification}
+Let $\mathcal B$ be the complex Hitchin image on $X$, with the
+chosen mark when appropriate. Its image by pullback
+$H_X\to H_D\to H_{D'}$ is closed algebraic: the first map is a
+linear injection by choice of $D$, the second by dominance on curves.
+On the fixed curve $D'$ the map $P$ sending any complex coefficient
+matrix to the polynomial of the corresponding linear combinations
+of $A^*dz_\ell$ is polynomial. Thus
+$P^{-1}(\mathcal B|_{D'})$ is a closed complex algebraic cone.
+For every primitive generic horizontal direction $a$ it contains
+$\eta_a\Rea(a C)$ by the preceding argument, hence $\Rea(a C)$
+by complex conicity. Primitive lattice directions are dense in
+the circle. Real scalar multiplication and closedness give all
+matrices $x\Rea C+y\operatorname{Im} C$ with $x,y\in\R$.
+A complex polynomial on $(x,y)$ vanishing on $\R^2$ vanishes
+identically. In particular $P(C)\in\mathcal B|_{D'}$.
+This is the pullback of the original datum $b$, so injective
+detection gives $b\in\mathcal B$. This proves Theorem~\ref{main}.
+
+\section{Different elliptic isogeny classes}
+\begin{corollary}
+Theorem~\ref{main} holds with a product
+$\prod_{\nu=1}^d E_\nu^{k_\nu}$ in place of $E^k$, allowing the
+elliptic curves to have different periods. Assume the hyperplanes
+come from integral rows on individual blocks and $G$ preserves the
+blocks with integral linear actions. Arbitrary complex coefficients
+on all blocks may occur together in each sheet.
+
+The same conclusion holds on an isogenous abelian variety if the
+corresponding linear actions and normal rows have these properties
+in rational isogeny coordinates. In particular the linear and
+normal-row requirements are automatic for arbitrary abelian
+divisor translates and affine holomorphic $G$-actions on a product
+of powers of pairwise nonisogenous non-CM elliptic curves or an
+abelian variety isogenous to it.
+\end{corollary}
+\begin{proof}
+In each block choose a primitive axis $a_\nu$ and integral
+complement as above, and fix arbitrary positive real speeds
+$s_\nu$. There is a sequence of integers $T\to\infty$ and
+multiples $h_\nu$ of any fixed common denominator $N$ with
+$h_\nu/T\to s_\nu$ and $h_\nu\,y(d_i)\to0\bmod 1$ for every
+arrangement constant in block $\nu$. Indeed apply simultaneous
+torus recurrence to the finite list of numbers
+$s_\nu/N$ and $s_\nu\,y(d_i)$. Take $h_\nu$ to be $N$ times
+the nearest integer to $Ts_\nu/N$. In particular
+$h_\nu-Ts_\nu\to0$.
+
+Use these shears simultaneously. The small correcting vector
+field takes its values in the sum of the horizontal subspaces
+of all blocks. Thus the derivative still has identity lower-right
+block and zero lower-left block. In the upper-right block the
+large matrix is now diagonal by blocks with entries $h_\nu I$.
+For a fixed power $M$ the upper-right error is
+$O_M((1+\max_\nu h_\nu)\varepsilon_h)$. Dividing by $MT$ gives
+the simultaneous limiting operators of speeds $s_\nu$.
+
+Write $C_\nu$ for the complex sheet matrix on the individual
+block. Choose axes generically so any two rows differing in that
+block continue to differ there after real projection. Distinct
+full rows therefore remain distinct in the joint list. Harmonic
+recovery puts the tuple of matrices
+\[
+    \big(s_\nu\eta_{a_\nu}\Rea(a_\nu C_\nu)\big)_\nu
+\]
+in the algebraic amplitude locus on the normalized detecting
+curve. For fixed axes this holds for all positive independent
+$s_\nu$. Their Zariski density gives arbitrary complex $s_\nu$,
+so each $\eta_{a_\nu}$ may be removed separately. Now let the
+axes vary independently over the dense sets of primitive
+directions. Closedness gives all tuples
+$(x_\nu\Rea C_\nu+y_\nu\operatorname{Im} C_\nu)_\nu$ for
+real $x_\nu,y_\nu$. Complexifying the $2d$ parameters gives
+$(C_\nu)_\nu$.
+
+For the isogeny assertion, a finite group of rational matrices
+on a multiplicity space preserves a full integral lattice, by
+summing the finitely many translates of any lattice there.
+Taking a common multiple gives a product lattice contained in
+the lattice of the original torus, with the linear parts of $G$
+integral on its blocks. On this isogenous covering torus the
+full group of affine lifts of $G$ is finite, extending $G$ by
+the group of isogeny translations. Normalize the base change of
+$Y$ to the covering torus and take a connected component with
+its stabilizer among these lifts. The isogeny translations act
+transitively on the components, and the quotient by the
+stabilizer is still $X$. Each inverse image of a hyperplane is a
+union of translates with integral primitive normal after clearing
+denominators. The preceding product proof applies. Finally
+$\operatorname{End}^0(E_\nu)=\mathbf Q$ for a non-CM elliptic
+curve, and the Hom groups between distinct isogeny classes are
+zero. A codimension-one abelian subvariety is the connected kernel
+of a morphism onto an elliptic quotient. These facts give the
+last assertion.
+\end{proof}
+
+When the full-degree multiplicity-one support is smooth and
+connected in $T^*X$, the reverse unmarked special-linear inclusion
+at this point is the smooth-support degree theorem \cite{Degree}.
+
+\section{Proper maps with positive-dimensional fibres}
+\begin{theorem}\label{positive}
+The unmarked special-linear upper comparison of Theorem~\ref{main}
+has the following extension. Suppose there is a proper surjective
+morphism $F:X\to E^k/G$ for a finite effective integral affine
+group $G$. Its pullback of the $G$-invariant multiset of rows
+$\sum_\ell c_{i\ell}\,dz_\ell$ on the ordinary open is the
+given arithmetic tuple. Write $X\xrightarrow{f}B\to E^k/G$
+for Stein factorization. Suppose that outside the image of a
+finite integral elliptic hyperplane arrangement the finite map
+$B\to E^k/G$ is unramified and $f$ has no multiple fibres in
+codimension one: for each prime divisor on that open the
+multiplicities of divisorial pullback components dominating it
+have gcd one. Then the tuple has a complex realization in the
+original rank. Its generic fibre may have positive dimension,
+other special fibres may have arbitrary dimensions, and the
+elliptic curve is fixed. All multiplicities, complex coefficient
+matrices, and mixed primes are allowed.
+\end{theorem}
+\begin{proof}
+An equivariant integration map $A:Y\to E^k$ from a finite normal
+ordering cover as above gives such an $F$ by quotient; the
+subsequent argument only needs the descended morphism and row
+data. Enlarge the arrangement so that every fixed
+locus for the effective affine group is a union of arrangement
+strata and the action on $U$ is free: the fixed locus of a
+nonidentity nontranslation is defined by finitely many integral
+elliptic linear equations, each a finite union of hyperplanes if
+nonempty and nonconstant. Nontrivial translations have no fixed points.
+Take all $G$-translates of the added hyperplanes and call the
+complement $U$. Let $B^\circ$ be the open over $U/G$; the latter
+is smooth by freeness and $B^\circ$ is smooth by finite
+unramifiedness. Choose a dense Zariski open $V_0\subset B^\circ$
+over which $f$ is smooth. Over $V_0$ it is a proper submersion
+with connected fibres. Write $X^\circ=f^{-1}(B^\circ)$.
+
+Let $N$ be the image in $\Gamma=\pi_1X$ of the fundamental group
+of a general fibre. The proper smooth fibration on the ordinary
+opens and deletion of the boundary give
+\[
+ Q:=\Gamma/N
+   =\pi_1(B^\circ)/
+      \langle\!\langle w_D:\ D\subset X\setminus X^\circ\rangle\!\rangle .
+ \tag{1}\label{orbquot}
+\]
+Here $D$ runs over the prime divisors of $X\setminus X^\circ$,
+and $w_D$ is the image in $\pi_1(B^\circ)$ of a meridian of $D$.
+First the fibration over $V_0$ gives $Q$ as a quotient of
+$\pi_1(V_0)$ by images of meridians of all prime divisors in
+$X\setminus f^{-1}(V_0)$: such meridians normally generate the
+kernel of $\pi_1(f^{-1}(V_0))\to\pi_1X$ by transverse disks and
+general position in the smooth $X$. For each prime divisor $L$
+of $B^\circ\setminus V_0$ the relations from components over its
+generic point are the powers of its meridian given by their
+pullback multiplicities. The gcd hypothesis kills the meridian
+itself. These meridians normally generate the kernel of
+$\pi_1(V_0)\to\pi_1(B^\circ)$ since $B^\circ$ is smooth.
+Any remaining divisor mapping inside $B^\circ$ has trivial
+meridian image there, by a small disk at a general point of that
+divisor. This proves (1), including normality of $N$.
+When $f(D)$ is a divisor, $w_D$ is a meridian power by the local
+vanishing order. In higher codimension its conjugacy class still
+has representatives supported in arbitrarily small neighborhoods
+of $f(x)$, for any fixed general $x\in D$, using shrinking
+transverse disks at $x$ and paths to their base points.
+Both $Q$ and its
+finite-index subgroups are finitely presented.
+
+For a fixed primitive direction use the corrected shear $\phi_h$
+of Lemma~\ref{shear}. We verify that after a uniform power its
+automorphism of $\Pi_0=\pi_1(U/G)$ preserves all the required
+local loop classes. Replace it first by a power preserving the
+finitely many connected labelled arrangement strata. For a point
+$y$ in a stratum the stabilizer $H_y$ is constant throughout that
+stratum, by the added defining hyperplanes. A path within the
+stratum from $y$ to $\phi_h^M(y)$ identifies the local arrangements
+by ordinary translations in flat coordinates. This identification
+is $H_y$-equivariant in the centered coordinates at each point.
+Over a compact path choose the local charts small uniformly to
+avoid all nonincident hyperplanes.
+
+With these translations understood, the centered germ of the
+shear at $y$ is $H_y$-equivariantly isotopic, as a germ preserving
+the central hyperplane arrangement, to the identity. Indeed
+the straight rescaling $F(v)\mapsto F(tv)/t$ first reduces any
+centered germ to its derivative, continuously at $t=0$. For each
+single shear step the derivative is $Df_h\,DL_h$. Its second
+factor is connected to the identity by the real linear shears
+$DL_{s h}$, $0\le s\le1$. They preserve all incident integral
+hyperplane kernels and commute with the linear stabilizer action.
+The first factor preserves these kernels too: the full derivative
+preserves them because the shears fix each labelled hyperplane,
+and $DL_h$ preserves them. It commutes with the stabilizer in
+centered coordinates and is uniformly close to the identity.
+Its straight linear interpolation with the identity thus stays
+invertible with the same invariances. Multiplying these paths
+handles any fixed power; the incident kernels and stabilizer
+at all intermediate centers are the same. Descend this isotopy
+to the local quotient by $H_y$. It follows that the automorphism
+of $\Pi_0$ takes any loop supported sufficiently near the image
+of $y$ to a conjugate of itself; base paths only change conjugacy.
+
+The map $B^\circ\to U/G$ is a finite unramified cover, so
+$\Pi=\pi_1(B^\circ)$ has finite index in $\Pi_0$. A common power
+preserves this subgroup, hence lifts to $B^\circ$. Each $w_D$
+in (1), considered in $\Pi_0$, has local representatives as
+above and therefore its $\Pi_0$-conjugacy class is preserved.
+The intersection of any such class with $\Pi$ is a union of
+at most $[\Pi_0:\Pi]$ conjugacy classes in $\Pi$, by writing a
+conjugator in left cosets of $\Pi$. A further common factorial
+power preserves each of these classes. The induced automorphism
+of $\Pi$ consequently preserves the normal subgroup in (1) and
+determines an automorphism $\psi$ of $Q$. This argument includes
+divisors whose image has arbitrary codimension. We use further fixed powers below,
+independently of the shear parameter. Denote the quotient
+$\Gamma\to Q$ by $q$.
+
+Start with the ordinary-box norm map $w$ for the Berkovich input,
+over an algebraically closed complete real-valued limit field $F$,
+as in the proof of Theorem~\ref{main}. Over $V_0$, local coordinates
+coming from $E^k$ can be completed in the source by ordinary
+holomorphic coordinates along the smooth fibres. The same complex-line
+argument gives the vector-distance formula, since the sheets
+are constant in these coordinates. We may work with a semisimple
+representation and a map that is an orthogonal direct sum over
+its irreducible $\Gamma$-summands, preserving the very same local
+sheet lists. Here is a direct justification for this operation
+on the full domain. For an invariant subspace, the log determinant
+norm of a fixed volume vector, less the real pluriharmonic
+primitive of its additive periods on $X$, descends to a function
+on $X$. On every complex disk it is superharmonic in the additive
+norm convention by the Pl\"ucker-minimum and removable-set
+argument of \cite[comparison of harmonic maps]{Zoom}. Indeed
+the initial limit map is harmonic on each such disk, by its local
+convergence construction. The descended function is constant
+by compactness. Thus a minimizing Pl\"ucker coordinate in an
+ordinary apartment remains minimizing throughout its box.
+Restriction and quotient norms take complementary lists of the
+original affine coordinates there, and are globally Lipschitz
+on compact source sets. The removable-set argument on disks
+of the same reference preserves their harmonicity. Iterate down
+a composition series and take the orthogonal sum. This proves
+the assertion, with total determinant one.
+
+Every summand map is constant along lifted ordinary fibres.
+Over $V_0$ the lift to the universal base cover has connected
+fibres by the fibration sequence. Hence $w$ descends there to a
+developing map $v$, fixed pointwise by $N$, and
+$v(gz)=\rho(\delta)v(z)$ for any $\delta\in\Gamma$ over the
+class of $g$ in $Q$. Since $\pi_1(V_0)\to Q$ factors through
+$\pi_1(B^\circ)$, $v$ descends to the inverse image of $V_0$
+in $\widetilde B^\circ$. It extends with the ordinary-box formula
+over the whole of this last space. Indeed on a lifted elliptic
+coordinate ball its differential on the complement of the omitted
+analytic subset has a uniform bound given by the constant rows.
+Short polygonal paths avoiding a set of real codimension at least
+two give the unique Lipschitz extension. Generic small translates
+of any straight segment miss the omitted analytic set. Its image
+is then a local and hence global geodesic, with the prescribed
+constant vector speed. Taking limits gives the same sorted
+vector-distance formula on the entire ball. This applies with
+the orthogonal summand norms as well. Precompose
+$v$ by the lifted corrected shear on $B^\circ$ and pull back by
+$f$ on the ordinary open. Denote the resulting map by $v_h$.
+If $N$ is scalar projectively, the projective representation
+already descends to $Q$. A further common power fixing its
+class in $H^2(Q,\mu_r)$ lifts the sheared projective
+representation on $\Gamma$. In general we next show that
+$v_h$ is equivariant up to a uniformly bounded error for
+genuine determinant-one representations on $\Gamma$.
+
+\medskip\noindent
+\emph{The bounded error.}
+Work first with one irreducible $\Gamma$-summand $V$ of $\rho$.
+The associative algebra $R$ spanned by the operators $\rho_V(N)$
+is semisimple: its radical sends $V$ into a proper
+$\Gamma$-invariant subspace since the radical is nilpotent and
+is preserved by conjugation. Hence it acts as zero. The isotypes
+of $N$ in $V$ form one orbit. Write $H\subset\Gamma$ for the
+stabilizer of a chosen isotype $W=U_0\otimes M$, where $N$ acts
+on $U_0$ irreducibly, and $V=\operatorname{Ind}_H^\Gamma W$.
+Put $s=\dim U_0$, $t=\dim M$, $D=st$, $Q_H=H/N$.
+Conjugation on $\operatorname{End}(U_0)\otimes1$ and its
+commutant give projective homomorphisms
+\[
+       \alpha:H\to\operatorname{PGL}_s(F),\qquad
+       \tau:Q_H\to\operatorname{PGL}_t(F),\qquad
+       \mathbf P W=\alpha\otimes(\tau q).
+\]
+The projective image of $\alpha$ is bounded. In fact $N$ fixes
+a norm on $V$. Choose a basis of $\operatorname{End}(U_0)$ from
+its bounded $N$-matrices. Conjugation by $\alpha(k)$ permutes
+the full set of these $N$-matrices, so its adjoint matrices and
+inverses are uniformly bounded in this basis. The resulting
+bound on differences of elementary-divisor exponents bounds all
+determinant-one representatives of $\alpha(k)$ and their inverses.
+This is the bounded-intertwiner argument of \cite{Cliff}.
+
+After a uniform power, $\psi$ preserves $Q_H$ and induces the
+identity on the finite permutation quotient $Q/\operatorname{core}(Q_H)$
+for every chosen summand. Indeed there are only finitely many
+normal subgroups of each such index in $Q$ and finitely many
+automorphisms of the finite quotients. After another uniform power
+$\psi$ fixes the class of $\tau$ in $H^2(Q_H,\mu_t)$. This group
+is finite by finite presentability (embed it in the cohomology
+of a finite presentation two-complex). The same powers work for
+all the shears, and their derivative estimates in
+Lemma~\ref{shear} remain valid.
+
+Choose determinant-one lifts $A(k)$ for $\alpha(k)$ and $T(l)$
+for $\tau(l)$. Write $W(k)=c(k)A(k)\otimes T(qk)$. There are
+determinant-one lifts $T_h(l)$ for $\tau(\psi l)$ with
+\emph{exactly the same} multiplier as $T(l)$ by the marked
+class equality. Hence $c(k)A(k)\otimes T_h(qk)$ is a genuine
+representation of $H$ with determinant $\det W(k)$. Let
+$\ell(qk)=\operatorname{val}\det W(k)$, well-defined on $Q_H$
+since $N$ is bounded. Choose a multiplicative section
+$e$ of the additive value group in $F^\times$: the unit group
+of an algebraically closed valued field is divisible, so its
+inclusion splits as an inclusion of abelian groups. Multiply
+this representation by the scalar character
+\[
+            e\big((\ell(\psi qk)-\ell(qk))/D\big).
+\]
+Call the result $W_h$. Its determinant has valuation
+$\ell(\psi qk)$ and its unit part agrees with that of $\det W(k)$.
+
+Induce $W_h$ to $\Gamma$ and sum over the original irreducibles,
+giving $\rho_h$. We specify its gauge on each $V$. For a fixed
+system of coset representatives $u_x$ of $\Gamma/H$, identify
+the $x$th summand of the induction with the original isotype in
+$V$ by $\rho_V(\delta_x)|_W$, where $\delta_x\in\Gamma$ lifts
+$\psi(q u_x)$. This belongs to the required coset by the fixed
+finite permutation quotient. Given $\gamma\in\Gamma$ choose
+$\delta$ over $\psi(q\gamma)$. For $y=\gamma x$ put
+\[
+      k=u_y^{-1}\gamma u_x,\qquad
+      k'=\delta_y^{-1}\delta\delta_x,\qquad
+      qk'=\psi(qk).
+\]
+Both $k,k'$ are in $H$. In the original isotype $y$ the
+discrepancy $\rho_{h,V}(\gamma)\rho_V(\delta)^{-1}$ is
+the conjugate by $\rho_V(\delta_y)$ of $W_h(k)W(k')^{-1}$.
+This last ratio is projectively
+$\alpha(k)\alpha(k')^{-1}\otimes1$, because the two multiplicity
+space factors are identical projectively. Its determinant has
+valuation zero by construction. It and its inverse are therefore
+uniformly bounded in $\operatorname{End}(U_0)\otimes1$.
+Conjugation to isotype $y$ preserves uniform boundedness:
+write $\delta_y=u_y k_y$ with $k_y\in H$ and use the bounded
+projective action of $\alpha(k_y)$. Over all $y$ the discrepancy
+and its inverse consequently belong to fixed bounded sets in
+$R=\bigoplus_y\operatorname{End}(U_y)\otimes1$.
+
+An element in such a bounded set, with inverse bounded in $R$,
+moves \emph{every} $N$-fixed norm on $V$ by uniformly bounded
+distance. To see this write it and its inverse in a fixed basis
+of $R$ consisting of matrices $\rho_V(n)$ for $n\in N$. Their
+coefficients are bounded, and the basis matrices all have norm
+operator bound one in any of the indicated norms. This proves
+the asserted uniform displacement. Apply it on each irreducible
+summand of the orthogonal-sum norm map.
+
+The total determinant of $\rho_h$ is exactly one. Its unit part
+is the unit part of $\det\rho$, since the isotype permutation
+signs are the same and the changes in the inducing determinants
+are value-group section characters. Its valuation at $\gamma$
+is the sum of the $\ell(qk')$ over all summands and cosets.
+This is precisely the valuation of $\det\rho(\delta)=1$,
+computed with the coset representatives $\delta_x$; the
+permutation signs are units. This proves the determinant claim.
+In particular $v_h$ is equivariant for $\rho_h$ up to an error
+bounded independently of the argument, the group element, and
+the shear parameter: apply the displacement bound to
+$\rho(\delta)v(z)$, which is also $N$-fixed.
+
+\medskip\noindent
+\emph{Recovery.}
+The estimates on ordered paths in the proof of
+Theorem~\ref{main} now apply on $B^\circ$ itself: the finite
+unramified map to $U/G$ gives the affine elliptic coordinate
+boxes, and $v$ has the exact Euclidean primitive formula there.
+Pulling back $v_h$ to a fixed detecting curve in $X$ does not
+require a lift of the shear to $X$. Near a deleted point, lift
+the curve to the normalization of its pullback to $E^k$,
+where all elliptic coordinate differentials are holomorphic and have bounded
+derivative. This gives the same scaled energy bound,
+continuity, and removal on the detecting curve as in that proof.
+More explicitly, before taking the limit, each map on an
+ordinary punctured disk has trivial meridian action on its full
+image because the meridian maps trivially to $Q$ under (1),
+also after $\psi$. It therefore descends on that disk.
+For fixed generators the scaled displacement is bounded by
+integrating along ordinary paths and using the bounded error.
+After rescaling by the shear size this error tends to zero.
+The limiting map is thus exactly equivariant for the
+ultralimit of the actual determinant-one representations
+$\rho_h$ of $\Gamma$. Its ordinary-box vector distances,
+harmonic extension on the curve, and algebraic complexification
+in the amplitude variables are exactly those of
+Theorem~\ref{main}. The recovered complex tuple is the original
+one, in the original rank.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Degree}\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}
+{A compactly supported degree argument for fixed-scale Hitchin images}.
+\bibitem{Endpoint}\href{cuspidal_triple_spectra_at_the_chern_slope_endpoint.tex}
+{Cuspidal triple spectra at the Chern-slope endpoint}.
+\bibitem{Four}\href{pillowcase_spectra_and_modular_invariance.tex}
+{Four-pointed spheres, real periods and the two Hitchin images}.
+\bibitem{Ray}\href{finite_apartment_covers_and_fixed_prime_hitchin_rays.tex}
+{Finite apartment covers and transfer of individual Hitchin rays}.
+\bibitem{Zoom}\href{asymptotic_complex_and_building_hitchin_images.tex}
+{Limits of the complex and building Hitchin images}.
+\bibitem{Cliff}\href{bounded_fibre_orbicurve_hitchin_realization.tex}
+{Hitchin realization for representations with bounded fibre monodromy}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,253 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{Global restriction and rigidity tests for smooth spectral surfaces}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The ramification curve in the remaining ordinary-cusp case sees
+the entire monodromy group, not merely a finite-index subgroup.
+Nevertheless, repeated roots on this curve do not contradict
+Zariski density.  Independently, integrality of cohomologically
+rigid local systems forces a nonzero deformation tangent space
+for a projectively unbounded representation.
+These are precise global restrictions and limitations; they do
+not establish ramification parity or a characteristic-zero
+microlocal lift.
+
+\section{Fundamental groups of the cover and its ramification}
+
+Let $X$ be a smooth connected projective complex surface, and
+let $S\hookrightarrow T^*X$ be a full smooth reduced spectral
+surface, finite of degree $r$ over $X$ via $\pi$.
+
+\begin{proposition}\label{prop:pi1}
+If $c_2(X)\ne0$, then $S$ is connected and
+\[
+ \pi_*:\pi_1(S)\longrightarrow\pi_1(X)
+\]
+is surjective.  If a smooth irreducible ramification curve
+$R\subset S$ has $R^2>0$, then
+\[
+ \pi_1(R)\longrightarrow\pi_1(S)\longrightarrow\pi_1(X)
+\]
+is a sequence of surjections.
+\end{proposition}
+
+\begin{proof}
+Any two compact components $S_1,S_2$ of a finite spectral
+surface, of respective degrees $d_1,d_2>0$, have intersection
+number
+\[
+ [S_1]\cdot[S_2]=d_1d_2c_2(X)
+       \quad\text{in }T^*X.
+\]
+Indeed, contraction along the vector-bundle fibers identifies
+their compact homology classes with $d_1[X]$ and $d_2[X]$,
+and the self-intersection of the zero section is
+$c_2(T^*X)=c_2(X)$.
+Distinct components of a smooth surface are disjoint.
+The displayed nonzero intersection therefore proves connectedness.
+The same reasoning applies after every connected finite
+\'{e}tale base change $X'\to X$, since
+$c_2(X')=\deg(X'/X)c_2(X)\ne0$.
+
+The image $H$ of $\pi_1(S)$ in $\pi_1(X)$ has finite index:
+off the branch locus, $\pi$ is a connected degree-$r$ covering,
+and deleting an analytic divisor from a smooth connected
+complex variety gives a surjection on fundamental groups.
+Thus the index is at most $r$.
+Let $X'\to X$ be the connected finite \'{e}tale cover associated
+with $H$.  By the lifting criterion, $\pi$ lifts to $X'$.
+Consequently the finite \'{e}tale map
+$S\times_X X'\to S$ has a section.
+Its source is connected by the preceding paragraph, so a
+section forces its degree to be one.  Therefore $H=\pi_1(X)$.
+
+For the last assertion, apply Nori's weak Lefschetz theorem
+\cite[WLT(A),(C), or IV(A) for a smooth curve]{Nori}
+to a small open tubular neighborhood of $R$ in $S$.
+The normal bundle has positive degree $R^2$, and the index
+bound in that theorem is $R^2/R^2=1$.
+The neighborhood retracts onto $R$, proving surjectivity.
+\end{proof}
+
+For the stable fold/cusp/node geometry treated in \cite{Stable},
+the existence of a cusp gives $c_2(X)>0$ and a smooth irreducible
+ramification curve with $R^2=2c/3>0$, where $c$ is the cusp
+count.  Proposition~\ref{prop:pi1} applies in every rank.
+In particular, for any representation $\rho$ of $\pi_1(X)$,
+its restriction to $R$ has exactly the same image as $\rho$.
+
+The restriction of the pluriharmonic map is again pluriharmonic
+\cite[Theorem A(iii)]{DM}, even though the image of $R$ is
+contained in the branch curve.  Two spectral roots coincide
+along a general ramification point.  In degree three, after
+trace normalization, the restricted forms consequently have
+the global shape $(\alpha,\alpha,-2\alpha)$.
+This does not force a proper Zariski closure: \cite{Repeated}
+constructs an unbounded Zariski-dense $\mathrm{SL}_3(\Q_2)$
+representation of a compact curve with exactly these spectral
+forms.  That construction works in every rank, with any
+prescribed nonzero integral vector of slopes summing to zero,
+and in particular with exactly one repeated pair.
+It also allows all zeros of the common one-form to be triple.
+
+\begin{remark}
+The curve examples do not construct a compact smooth spectral
+surface with that curve as ramification, and do not refute
+parity.  They show that the entire-image conclusion and the
+collision of roots, even together, do not supply the needed
+contradiction.  Further information about extension transverse
+to $R$ would be essential for this approach.
+\end{remark}
+
+\section{Cohomological rigidity forces boundedness}
+
+Let $K$ be a finite extension of $\Q_p$, for any prime $p$,
+and let $\rho:\pi_1(X)\to\mathrm{GL}_r(K)$ be absolutely
+irreducible.  Write $\End^0\rho$ for its trace-zero
+endomorphism local system.
+
+\begin{proposition}\label{prop:rigidity}
+Suppose that $\det\rho$ has finite order.  If
+\[
+ H^1(X,\End^0\rho)=0,
+\]
+then $\rho$ preserves a full $\OO_K$-lattice and is bounded.
+\end{proposition}
+
+\begin{proof}
+Because $\pi_1(X)$ is finitely generated, $\rho$ is defined
+over a finitely generated field $F\subset K$ over $\Q$.
+Choose an embedding $F\hookrightarrow\C$.
+Cohomology of the finite cellular complex of $X$ commutes
+with these field extensions, and absolute irreducibility
+is preserved.  The corresponding complex local system is
+therefore irreducible, cohomologically rigid, and has finite
+determinant.  The integrality theorem of Esnault--Groechenig
+\cite[Theorem 1.1]{EG} applies.
+
+In particular every trace $\tr\rho(\gamma)$ satisfies a monic
+polynomial over $\Z$: this assertion transports back through
+the chosen embedding of $F$.
+Hence $\tr\rho(\gamma)\in\OO_K$ for every $\gamma$.
+We include the boundedness argument to avoid assuming that
+the integral complex model is already a $K$-lattice.
+
+By absolute irreducibility and Burnside's theorem, choose
+$\gamma_1,\ldots,\gamma_{r^2}$ such that
+$\rho(\gamma_i)$ form a $K$-basis of $M_r(K)$.
+The nondegenerate trace pairing makes
+\[
+ T:M_r(K)\longrightarrow K^{r^2},\qquad
+ T(A)=\bigl(\tr(A\rho(\gamma_i))\bigr)_i
+\]
+an isomorphism.  For every $\gamma$,
+$T(\rho(\gamma))\in\OO_K^{r^2}$.
+Thus the whole image is contained in the bounded lattice
+$T^{-1}(\OO_K^{r^2})\subset M_r(K)$.
+The $\OO_K$-span of $\rho(\pi_1(X))\OO_K^r$ is consequently
+contained in a fixed fractional lattice and contains
+$\OO_K^r$.  It is a full finite free lattice, and the group
+preserves it because it contains every inverse as well.
+\end{proof}
+
+\begin{corollary}\label{cor:projective}
+If the projective image of an absolutely irreducible $\rho$
+is unbounded, then
+\[
+ H^1(X,\End^0\rho)\ne0.
+\]
+No finite-determinant assumption is needed here.
+\end{corollary}
+
+\begin{proof}
+Write the finitely generated abelianization of $\pi_1(X)$ as
+$\Z^b\oplus T$, with $T$ finite.
+After a finite coefficient extension $K'/K$, choose $r$th
+roots of the determinant values on the $b$ free generators.
+They define a character $\chi:\pi_1(X)\to K'^\times$,
+trivial on $T$, such that $\rho\otimes\chi^{-1}$ has finite
+determinant.  Its projective image is unchanged, and its
+trace-zero endomorphism local system is
+$\End^0\rho\otimes_K K'$.
+If the displayed cohomology vanished, Proposition~\ref{prop:rigidity}
+would make the twist bounded, hence its projective image
+bounded, a contradiction.
+\end{proof}
+
+In particular a full smooth reduced spectrum of degree $r>1$
+cannot come from an absolutely irreducible representation
+with $H^1(X,\End^0\rho)=0$.
+A projectively bounded representation has only the scalar
+spectral form, with multiplicity $r$, and therefore does not
+have such a spectrum.  When $c_2(X)\ne0$, the companion
+monodromy argument \cite{Monodromy} gives strong absolute
+irreducibility from full smoothness, so the corollary applies
+to all the remaining ordinary-cusp cases under consideration.
+
+\section{Why this is not a deformation proof}
+
+For an absolutely irreducible $\rho$ on a smooth projective
+surface, the trace pairing and Poincar\'{e} duality give
+$h^0(X,\End^0\rho)=h^4(X,\End^0\rho)=0$ and
+$h^3(X,\End^0\rho)=h^1(X,\End^0\rho)$.
+The Euler characteristic of a local system is its rank
+times the topological Euler characteristic of the surface.
+Thus
+\[
+ h^2(X,\End^0\rho)
+   =2h^1(X,\End^0\rho)+(r^2-1)c_2(X).
+\]
+In the remaining case $c_2(X)>0$, this obstruction space
+is nonzero.  This does not say that every deformation is
+obstructed, but it prevents using vanishing of $H^2$ as an
+automatic unobstructedness criterion.
+Nor does nonvanishing of $H^1$ by itself give a positive
+dimensional family of representations: it is a tangent-space
+statement, not a smoothness statement for the moduli space.
+Finally, no comparison here identifies the spectral form of
+an abstract complex coefficient embedding with the original
+non-archimedean spectral form.
+
+\begin{thebibliography}{9}
+\bibitem{Nori}
+M.~V.~Nori, \emph{Zariski's conjecture and related problems},
+Ann.~Sci.~\'{E}cole Norm.~Sup.~(4) \textbf{16} (1983), 305--344.
+\href{https://www.numdam.org/article/ASENS_1983_4_16_2_305_0.pdf}{Primary PDF}.
+\bibitem{DM}
+Y.~Deng and C.~Mese, \emph{Existence and unicity of pluriharmonic maps
+to Euclidean buildings and applications}, preprint, February 12, 2025.
+\href{https://ydeng.perso.math.cnrs.fr/harmonic2.pdf}{Author's PDF}.
+\bibitem{EG}
+H.~Esnault and M.~Groechenig,
+\emph{Cohomologically rigid local systems and integrality},
+Selecta Math.~(N.S.) \textbf{24} (2018), 4279--4292.
+\href{https://arxiv.org/abs/1711.06436}{arXiv:1711.06436}.
+\bibitem{Stable}
+\emph{Stable branch curves of smooth spectral surfaces in arbitrary degree}.
+Companion note \path{stable_branch_spectral_constraints.tex}.
+\bibitem{Repeated}
+\emph{Everywhere repeated spectral roots with Zariski-dense monodromy}.
+Companion note \path{repeated_spectral_roots_dense_monodromy.tex}.
+\bibitem{Monodromy}
+\emph{Monodromy and limits of functorial reduction for smooth spectra}.
+Companion note \path{smooth_spectral_monodromy.tex}.
+\end{thebibliography}
+\end{document}

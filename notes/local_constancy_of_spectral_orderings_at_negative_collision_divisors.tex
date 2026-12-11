@@ -1,0 +1,244 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Supp}{Supp}
+\newcommand{\C}{\mathbf C}
+\title{Negative collision divisors and local constancy of spectral orderings}
+\date{}
+\begin{document}\maketitle
+
+Let $X$ be a smooth connected complex projective surface. Let $\Sigma$
+be the space of pointwise trace-free multisets of $r$ cotangent vectors
+with global holomorphic symmetric coefficients, inside the Hitchin base.
+It is an algebraic set: in cotangent frames the multiset coefficient
+embedding has closed image, and its equations must hold at every point of $X$.
+Write $\Sigma^\circ$ for the open locus of $r$ generically distinct sheets.
+For $b\in\Sigma^\circ$ let $D_b$ be the reduced union of the curve components
+of its pairwise collision locus. Equality here means equality in the
+cotangent space of $X$, including at branch points.
+
+\begin{theorem}\label{local}
+Suppose the intersection matrix of $D_b$ is negative definite, allowing
+$D_b$ to be empty. On a Zariski neighbourhood of $b$ in $\Sigma^\circ$,
+every collision divisor is supported on $D_b$, and the ordering cover with
+its permutation action is constant up to isomorphism over $X$ and relabelling.
+The germ of $\Sigma^\circ$ at $b$ is the germ of the finite polynomial image
+of a vector space of ordered covectors on this one cover.
+\end{theorem}
+\begin{proof}
+Form the symmetric tensor
+\[
+ \delta_c=\prod_{i<j}(\lambda_i-\lambda_j)^2
+          \in H^0(X,\Sym^{r(r-1)}\Omega_X^1)
+\]
+for a datum $c$. Multiplication is in the symmetric algebra, and permutation
+invariance makes this a polynomial in multiset coordinates (equivalently,
+it is the ordinary discriminant of the directional characteristic polynomial).
+It vanishes at exactly the collision points, since the symmetric algebra
+of a cotangent space is a domain. For $c\in\Sigma^\circ$ it is nonzero.
+Fix a very ample class $H$ and choose $k$ such that the dual tensor bundle
+twisted by $kH$ is globally generated. For each $c$ a global section of
+this dual twist pairs with $\delta_c$ to a nonzero section of $\mathcal O(kH)$.
+In particular every collision curve has $H$-degree at most $kH^2$.
+
+Use the projective Chow varieties of effective curves with degrees from $1$
+to $kH^2$. Each cycle $Z$ supported on $D_b$ is an isolated Chow point.
+Indeed for $Z\ne0$ there is a component $D_i$ with $Z\cdot D_i<0$, by
+negative definiteness. Every numerically equivalent effective cycle contains
+$D_i$. Subtract it and induct on the sum of the coefficients, using positivity
+of $H$ at the last step. Hence $Z$ is the unique effective cycle in its
+numerical class, and cycle classes are numerically constant on connected Chow
+components. There are only finitely many such isolated points at the given
+degree bound.
+
+In the product of these Chow varieties with $\Sigma^\circ$, the incidence
+$\Supp Z\subseteq Z(\delta_c)$ is closed. Indeed it is constructible by
+projecting the complement of this condition on the universal support.
+It is closed in the complex topology since points of the support of
+a Chow limit are limits of points of the supports: in a general small
+transverse disk near a smooth point of a limit component its positive local
+intersection number persists. Smooth points are dense in each component.
+Constructibility then gives Zariski closedness. Omit the finitely many
+isolated Chow components above. The remaining incidence projects properly
+to a closed set missing $b$. This proves the first assertion.
+
+Every ordering cover for a point in the resulting neighbourhood is
+unramified over $X\setminus D_b$ by purity of the branch locus.
+This open variety has finitely generated fundamental group, so only finitely
+many monodromy homomorphisms to $S_r$ occur up to conjugacy. The normal
+ordering cover is the normalization in the corresponding field and is
+therefore determined over $X$. For one such cover $\pi:Y_0\to X$, with
+group $G\subseteq S_r$, take the vector space
+\[
+ W=\{(\lambda_i)\in H^0(Y_0,\pi^*\Omega_X^1)^r:
+              g\lambda_i=\lambda_{gi},\ \textstyle\sum_i\lambda_i=0\}.
+\]
+Ordering multiset roots gives regular sections on $Y_0$: in each frame
+their coordinates are integral over $X$ and $Y_0$ is normal. Conversely
+the symmetric coefficients of every tuple in $W$ descend to $X$. Its
+coefficient map is finite onto a closed cone, since its homogeneous
+coordinates have no common zero off the origin. On $\Sigma^\circ$ any
+point of that cone recovers the specified permutation cover: distinct
+generic covectors and faithfulness of $G\subseteq S_r$ make their joint
+stabilizer trivial. Omit the closed cones for all the other covers in
+the finite list. What remains near $b$ is exactly the indicated germ.
+\end{proof}
+
+\begin{corollary}\label{negative}
+If the ordering of $b$ is ramified and $D_b$ has negative-definite
+intersection matrix, a neighbourhood of $b$ is omitted by the complex
+image. If $b$ occurs in the mixed-characteristic building image on a
+geometric Betti component $V$, then $\dim_{\C}V<2\dim_{\C}W$ for the
+space $W$ in Theorem~\ref{local}.
+\end{corollary}
+\begin{proof}
+On $X$ complete an ample class $H$ to a class $L=H+\sum a_iD_i$
+orthogonal to all of $D_b$. The $a_i$ are nonnegative: the negative
+intersection matrix is positive definite with nonpositive off-diagonal
+entries and has nonnegative inverse (apply the quadratic form to
+the negative part of a solution of $Mx=b\ge0$).
+Thus $L$ is nef and $L^2=L\cdot H>0$.
+Pass to a finite \'etale cover $X'$ on which the algebraic monodromy of
+a complex realization is connected, and take a smooth resolution $Y$
+of the ordering cover of $X'$. All divisorial collisions on $Y$ of
+forms pulled back to $\Omega_Y^1$ are annihilated by the pullback of
+$L$: away from the collision and exceptional sets the map is \'etale
+and all covectors are distinct. The pullback is big and nef.
+Every simple constituent on $X'$ stays irreducible on $Y$, since
+$\pi_1Y$ has finite-index image.
+
+For its harmonic bundle $E$ on $Y$, saturate its generic eigenspaces
+to Higgs subsheaves $F_i\subset E$. They are locally free on the smooth
+surface by the depth lemma. The determinant of $\bigoplus F_i\to E$
+has an effective divisor $P$ supported on the collision set by primary
+decomposition. Each $-c_1(F_i)$ is nef. Indeed on the normalization of
+any irreducible curve the inclusion is generically a bundle inclusion
+because the quotient on $Y$ is torsion-free. The saturation of its
+image is Higgs-invariant and has degree at most zero by semistability
+of the pulled-back harmonic bundle. The original subsheaf on the curve
+therefore has degree at most zero too. Thus $P$ is nef since $c_1(E)=0$.
+It is orthogonal to a big nef class, so $P=0$ by Hodge index and
+positivity of the degree of any nonzero effective divisor. The direct
+sum is now a Higgs splitting and its projectors are flat. Irreducibility
+leaves one sheet, the trace divided by rank on $X'$. This splits the
+ordering on an \'etale cover, contradicting ramification. The argument
+persists in the neighbourhood in Theorem~\ref{local}. One may also use
+the nef pole divisor of the projectors \cite{Poles}.
+
+Let $A=P(W)$ now denote the coefficient cone, and let $A'$ be the union
+of the other irreducible components of $\Sigma$. By the germ calculation
+and irreducibility, $A$ is an irreducible component with $b\notin A'$.
+The building image $J$ of $V$ has local real dimension $d=\dim_{\C}V$
+at $b$ by \cite[Thm.~1]{Dim}, so $d\le2\dim_{\C} A$.
+If equality holds, $J\cap A\cap A'$ has dimension at most $d-2$,
+and $J\setminus A'$ is nonempty and relatively open and closed after
+deleting this intersection from $J$. Its cone at infinity has dimension
+$d$ by \cite[Thm.~1]{Flux}. This cone lies in $A$ and in the complex
+image of $V$ by the componentwise asymptotic theorem. Since that complex
+image is closed algebraic it contains $A$, contrary to the complex
+exclusion. Finiteness gives $\dim_\C A=\dim_\C W$.
+\end{proof}
+
+\begin{theorem}\label{contract}
+Suppose a generically finite morphism $f:X\to T$ to a projective surface
+contracts all the components of $D_b$. If $b$ is realized in either the
+complex or the full Berkovich determinant-one Hitchin image for a finite
+extension of $\mathbf Q_p$, its ordering cover is \'etale. The same
+assertion holds on a Zariski neighbourhood of $b$ in $\Sigma^\circ$.
+In particular a ramified $b$ satisfying this hypothesis has a neighbourhood
+omitted by both images at every such prime. In the \'etale case membership
+in either image on this neighbourhood is equivalent to
+\[
+                  \varepsilon|_{\ker(\oplus_i T_i)}=1 .
+\]
+Here $X_i\to X$ are the stabilizer covers of representatives of the sheet
+orbits, $T_i:H_1(X,\mathbf Z)\to H_1(X_i,\mathbf Z)$ are transfers, and
+$\varepsilon$ is the sign of the permutation of the sheets.
+\end{theorem}
+\begin{proof}
+Discarding finitely many points of $X$ as well as $D_b$ leaves an open
+where the ordering cover is \'etale, the covectors are distinct and its
+smooth projective resolution $Y$ is isomorphic to the finite ordering
+cover. Choose a general hyperplane of $T$ missing the images of the
+discarded set. Its inverse image $F$ in $Y$ is a smooth connected curve
+by Bertini since the morphism has surface image. It has positive
+self-intersection. Nori's weak Lefschetz theorem gives finite-index image
+of $\pi_1F$ in $\pi_1Y$ \cite{Nori}. The dominant generically finite
+$Y\to X$ also has finite-index fundamental-group image, by restricting
+to its finite \'etale locus. Thus $F$ has finite-index image on $X$, and
+all sheets are individually ordered and pairwise separated as ambient
+covectors near $F$.
+
+Pass to a finite \'etale normal cover $X'\to X$ killing the component group
+of the algebraic monodromy of a realizing semisimple representation.
+Each simple constituent on $X'$ stays absolutely irreducible on the
+finite-index image of a connected lift of $F$ (with algebraically closed
+coefficients). It can use only one of the sheets on $Y$. Over $\C$,
+separated ambient sheets would otherwise give a proper Higgs projector
+on the lift of $F$ by simultaneous primary decomposition. A Higgs
+endomorphism there is flat by the harmonic correspondence. For the
+building version apply the compact separation theorem with the same
+finite-index test \cite[Thm.~1 and the paragraph on constituents]{Sep}.
+This uses ambient separation and also applies to nonclassical characters.
+The one sheet of a constituent on $X'$ is its trace divided by its
+dimension, hence is global there. The ordering field therefore splits
+on a finite \'etale cover of $X$.
+
+The curves contracted by $f$ have negative-definite intersection matrix
+by the Hodge index theorem, or by the exceptional-curve theorem applied to
+its Stein factorization. Theorem~\ref{local} gives a neighbourhood where
+the same $f$ contracts all collision curves and the ordering cover is
+fixed. For a realization the constituents on $X'$ must be lines, since
+the $r$ generic sheets are distinct. Their isotypic lines are permuted
+with their respective sheets. Thus the representation is a direct sum of
+induced characters of the sheet stabilizers. Its determinant is the
+permutation sign times the product of those characters composed with $T_i$,
+giving necessity of the formula.
+
+Conversely on each $X_i$ take the scalar character whose log-modulus is
+given by the real periods of its sheet in the harmonic normalization. Over
+$\C$ use positive real characters. For valued coefficients assign independent
+Gauss variables to a basis of the finitely generated subgroup of real periods
+for all the sheets at once. In either case the transferred scalar characters
+have product one since the trace is zero: the chosen lift of log-moduli is
+multiplicative. The kernel condition defines the sign as a character of
+the image of $\oplus T_i$. Extend it to $\oplus_i H_1(X_i,\mathbf Z)$
+with values in the divisible group of roots of unity, extending the
+coefficient field as needed. Twist each scalar character by its factor
+of this extension. This cancels the total sign and gives a determinant-one
+realization in each field. The valued construction gives a Berkovich
+character, or one can approximate all periods simultaneously as in
+\cite{Packet}.
+\end{proof}
+
+\begin{corollary}
+Suppose the sheets at the generic point span the cotangent plane, and at
+the generic point of every collision curve all sheets coincide. If $b$ is
+ramified it has a neighbourhood as in Theorem~\ref{contract}.
+\end{corollary}
+\begin{proof}
+Take the quotient of $\operatorname{Alb}(Y)$ by the largest connected
+abelian subvariety annihilated by all the pulled-back sheets. The resulting
+map has surface image by the rank assumption. It contracts the resolution
+fibres and the curves over each collision curve: the common covector is
+zero there by trace zero. All sheet restrictions to the normalizations of
+these curves vanish, so their Albanese images are points in the quotient.
+The map descends to the normal ordering cover, then, on taking the finite
+affine deck group quotient of its image, to a generically finite morphism
+from $X$ to a projective surface \cite[Thm.~1]{Finite}. Apply
+Theorem~\ref{contract}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Nori} M. Nori, \href{https://www.numdam.org/article/ASENS_1983_4_16_2_305_0.pdf}{Zariski's conjecture and related problems}, Ann. Sci. ENS 16 (1983), weak Lefschetz theorem.
+\bibitem{Sep} \href{compact_spectral_separation_building.tex}{Separating building sheets along a compact projective test}, project note.
+\bibitem{Packet} \href{divisorial_collision_graph_hitchin_transfer.tex}{Divisorial collisions, induction, and fixed-scale Hitchin images}, project note.
+\bibitem{Finite} \href{finite_branch_lists_for_cyclic_spectral_orderings.tex}{Finite branch lists for cyclic orderings of spectral forms on a surface}, project note.
+\bibitem{Poles} \href{poles_of_spectral_projectors.tex}{Poles of spectral projectors and the fixed-scale Hitchin images}, project note.
+\bibitem{Dim} \href{local_dimension_and_exact_fixed_scale_period_rank_criterion.tex}{Local dimension and the period-rank criterion}, project note.
+\bibitem{Flux} \href{top_dimensional_recession_of_separated_spectral_branches.tex}{Top-dimensional recession of separated spectral branches}, project note.
+\end{thebibliography}
+\end{document}

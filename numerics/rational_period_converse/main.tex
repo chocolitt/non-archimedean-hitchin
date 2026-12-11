@@ -1,0 +1,373 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\title{Two constructions of tree-valued harmonic maps}
+\author{}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We give two constructions of an $\SL_2(K)$-local system from a quadratic
+differential with rational real spectral periods, allowing a finite
+extension $K/\Q_p$. One glues along the critical graph of the original
+foliation; the other uses rotated trajectories without saddle connections.
+The first reduces to finite monomial equations. In the second, the
+corrections converge even when the trajectories are dense.
+\end{abstract}
+\maketitle
+
+Let $X$ be a compact Riemann surface of genus at least two, and fix a
+prime $p$. For a finite extension $K/\Q_p$, normalize $v(p)=1$ and give
+the edges of its Bruhat--Tits tree $T_K$ length $1/e_K$, where $e_K$ is
+the ramification index. We use the convention $q_u=4(\partial u)^2$
+for the Hopf differential of a harmonic map to a tree \cite{GS,KS}.
+
+\begin{theorem}\label{thm:main}
+Let $q\ne0$ be a holomorphic quadratic differential on $X$, let
+$\pi:S\to X$ be the normalization of $\eta^2=q$, and let $\lambda$
+be its Liouville form. There is a semisimple $\SL_2(K)$-local system
+with Hopf differential $q$, for some finite extension $K/\Q_p$, if
+and only if
+\begin{equation}\label{eq:periods}
+ \Rea\int_\gamma\lambda\in\Q
+ \qquad\text{for every }\gamma\in H_1(S,\Z).
+\end{equation}
+The zero differential also occurs.
+\end{theorem}
+
+Both constructions collapse the leaves of $\ker\Rea\sqrt q$. We call
+this the \emph{unrotated foliation}; it is often called the vertical
+foliation. Rotating the auxiliary cuts in the second construction does
+not rotate $q$ or change the foliation collapsed by the harmonic map.
+
+\section{The period condition}
+
+Suppose first that $q=q_u$ for an equivariant harmonic map
+$u:\widetilde X\to T_K$. Away from zeros, $u$ is locally a real
+primitive of a branch of $\sqrt q$ \cite[\S\S 2.4--2.5]{CH}.
+The tree has two vertex types, preserved by $\SL_2(K)$. On each edge
+let $t$ be distance from its type-zero endpoint. On the spectral cover
+$S$, choose the sign of $t\circ u$ whose differential is $\Rea\lambda$.
+Modulo $(2/e_K)\Z$ these coordinates agree at vertices: their values
+are zero at type-zero vertices and $\pm1/e_K$ at type-one vertices.
+They descend to a circle-valued function, which extends over the
+zeros. Thus all real periods of $\lambda$ lie in $(2/e_K)\Z$.
+
+For the converse, assume \eqref{eq:periods}. The real periods form a
+finitely generated subgroup of $\Q$, hence lie in $\delta\Z$ for
+some $\delta>0$. Integrating $\Rea\lambda$ gives a map
+$S\to\R/\delta\Z$. Its regular fibers are compact unions of circles.
+Consequently the unrotated foliation on $X$ is periodic: its critical
+leaves form a finite ribbon graph $\Gamma$, and its complement consists
+of flat cylinders. A zero of order $k$ is a vertex of valence $k+2$.
+
+If $q=\omega^2$, take a character with valuation
+$\frac12\Rea\int\omega$ and its inverse. Their direct sum gives the
+required apartment map. The trivial representation realizes $q=0$.
+Henceforth $q$ is nonsquare, so its normalized spectral cover $S$ is
+connected. Write $\sigma$ for the involution of $S$.
+
+\section{Gluing along the critical graph}
+
+The idea is to send each lifted component of the critical graph
+$\Gamma$ to a point of the tree, and each cylinder to a segment of its
+transverse width. We must choose the local monodromies and the segment
+directions compatibly. The points representing even-zero components
+may have to lie in the interiors of tree edges.
+
+\smallskip\noindent\emph{Local systems on the critical components.}
+At each vertex of $\Gamma$, choose vectors for its cyclically ordered
+sector flags. At even valence $2m$, use alternating flags
+$\infty,0,\ldots,\infty,0$; at odd valence $2m+1$, append the flag
+$1$ to that list. Represent these flags by $(1,0),(0,1),(1,1)$.
+Adjacent vectors have determinant $\pm1$.
+
+For an oriented critical edge $e$, write $h,k$ for its initial and
+terminal half-edges. Order $F_e$ by the sector immediately after $h$
+and then the sector immediately before $h$, in the cyclic order.
+Order $G_e$ by the sector before $k$ and then the sector after $k$.
+Introduce a unit parameter $x_e$ and use the edge transport
+\begin{equation}\label{eq:ribbon}
+ G_e\begin{pmatrix}x_e^{-1}&0\\
+ 0&\dfrac{\det F_e}{\det G_e}x_e\end{pmatrix}F_e^{-1}.
+\end{equation}
+Use its inverse for the reverse edge. These determinant-one integral
+matrices give a local system on each thickened critical component,
+since that neighborhood retracts onto its graph. The reversal matches
+the sector flags on the two sides of the edge.
+
+Each boundary circle $b$ of such a neighborhood has a distinguished
+eigenline, obtained by following its sector flags. Its eigenvalue is
+\begin{equation}\label{eq:boundary}
+ a_b=\varepsilon_b\prod_e x_e^{B_{be}},\qquad
+ \varepsilon_b\in\{\pm1\}.
+\end{equation}
+Here $B_{be}$ counts the sides of edge $e$ in the boundary walk, so
+$B_{be}\in\{0,1,2\}$. A forward boundary traversal follows the second
+column of $F_e$, and a reverse traversal follows the first column of
+$G_e$. Equation~\eqref{eq:ribbon} therefore contributes $x_e$ times a
+sign in either case.
+
+\smallskip\noindent\emph{Matching the boundary monodromies.}
+For a cylinder joining boundary circles $b,c$, require $a_b=a_c$.
+By \eqref{eq:boundary} this is a monomial equation. Let $A$ be the
+integer matrix with one row $B_b-B_c$ for each cylinder. We claim that
+$A$ has full row rank.
+
+A vector in $\ker A^t$ assigns opposite numbers to the two boundaries
+of each cylinder. The equation at a critical edge says that its two
+sides also have opposite numbers. Around each zero these numbers
+therefore alternate. An odd-valent vertex forces them to vanish;
+otherwise a nonzero assignment propagates, by connectedness, to a
+global transverse coorientation of the foliation. Such a coorientation
+would choose $\sqrt q$ globally, contrary to nonsquareness. This
+proves the claim.
+
+Full row rank and Smith normal form give a solution $x_e=\zeta_e$ of
+the monomial equations in roots of unity. To ensure that all boundary
+monodromies have integral eigenframes, we also require their eigenvalues
+to remain distinct modulo the maximal ideal. Let $\ell_e>0$ be the
+actual flat lengths of the critical edges. The two boundaries of each
+cylinder have equal circumference, so $A\ell=0$. The rational kernel
+of $A$ therefore contains a positive integral vector $m$: approximate
+$\ell$ within this rational kernel and clear denominators. Replacing
+$\zeta_e$ by
+\[
+ x_e=\zeta_e t^{m_e}
+\]
+preserves all matching equations, while
+$a_b(t)=a_b(1)t^{d_b}$ with $d_b=\sum_e B_{be}m_e>0$.
+After a finite residue-field extension, choose a unit $t$ avoiding the
+finitely many equations $\overline{a_b(t)}^{\,2}=1$. All matrices and
+parameters now lie in one finite extension $K/\Q_p$, and every boundary
+monodromy is diagonalizable in an $\SL_2(\OO_K)$-frame. Solving the
+sign equations in roots of unity before choosing $t$ also handles $p=2$.
+
+\smallskip\noindent\emph{Placing the components.}
+The integral transports fix the standard vertex of $T_K$. If a critical
+component is coorientable, all its zeros are even and its two parallel
+sector lines can be labeled globally. Its monodromy is then diagonal with
+unit entries, and fixes their entire apartment. We may place that
+component at any real point of this apartment. Noncoorientable
+components will remain at the standard vertex.
+
+The required positions come from the spectral periods. Form a finite
+graph $\widehat G$ on the normalized spectral cover $S$: its vertices
+are the connected lifts of critical components, and its edges are the
+lifted cylinders. The signed transverse widths give a real cochain
+$w$, with $\sigma^*w=-w$. Every graph cycle can be completed to a
+cycle on $S$ along critical leaves, where $\Rea\lambda=0$.
+Thus \eqref{eq:periods} says that $[w]$ is rational. Choose a rational
+cochain $c$ and a real vertex function $s$ with
+\begin{equation}\label{eq:offsets}
+ w=c+ds.
+\end{equation}
+Antisymmetrizing makes both $c$ and $s$ anti-invariant under $\sigma$.
+In particular $s=0$ at fixed vertices, which correspond to the
+noncoorientable critical components. Place a coorientable component
+at the apartment coordinate prescribed by its two offsets $s,-s$.
+
+Here is the cylinder gluing, with the signs explicit. For a cylinder
+of width $h>0$, choose a lift oriented from $v$ to $v'$ in
+$\widehat G$, and write $w_e=\epsilon h$, $\epsilon\in\{\pm1\}$.
+In boundary eigenframes pointing into the cylinder, the component
+positions have coordinates
+\[
+ r_b=\epsilon s(v),\qquad r_c=-\epsilon s(v').
+\]
+Equation \eqref{eq:offsets} gives
+\begin{equation}\label{eq:translation}
+ h+r_b+r_c=\epsilon c_e\in\Q.
+\end{equation}
+These coordinates do not depend on the chosen lift. Enlarge $K$ so
+that $h+r_b+r_c=2n/e_K$ for some integer $n$, and choose a uniformizer
+$\varpi$. If $S_b,S_c$ are the integral boundary eigenframes, glue by
+\[
+ S_b\begin{pmatrix}\varpi^{-n}&0\\0&\varpi^n\end{pmatrix}
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}S_c^{-1}.
+\]
+Since $a_b=a_c$, this conjugates the second boundary monodromy to the
+inverse of the first. In these frames it sends a coordinate $r$ to
+$2n/e_K-r$, so the two chosen component points are exactly $h$ apart,
+in the prescribed directions. The boundary subgroup fixes their
+joining segment pointwise. No rationality of $h$ itself is needed.
+
+Gluing the vertex representations along a maximal tree and using
+stable letters for the remaining cylinders gives an $\SL_2(K)$
+representation of $\pi_1(X)$. Collapse lifted critical components to
+the chosen points and map cylinders by transverse coordinate. Adjacent
+sector flags give distinct directions, so off the zeros this is locally
+a real primitive of $\sqrt q$. Section~\ref{sec:finish} completes the
+harmonicity and semisimplicity arguments.
+
+\section{Gluing along rotated trajectories}
+
+For the second construction recall that $\pi:S\to X$ is the normalized
+spectral double cover and $\lambda$ its Liouville form. Remove the zero
+set $Z$ of $q$, and put $Y=X\setminus Z$, $S^\circ=\pi^{-1}(Y)$.
+We first choose a rank-one local system $\cL$ on $S^\circ$ whose
+monodromy has valuation
+\begin{equation}\label{eq:line}
+ v\bigl(\operatorname{hol}_{\cL}(\gamma)\bigr)
+   =\tfrac12\Rea\int_\gamma\lambda.
+\end{equation}
+Its pushforward $\cE_0=\pi_*\cL$ should have determinant one, identity
+monodromy at even zeros, and signed sheet interchange at odd zeros.
+
+Here is an explicit choice. Set $G=\pi_1(Y)$, $H=\pi_1(S^\circ)$,
+and lift the covering character $G\to\Z/2$ to $\eta:G\to\Z/4$.
+Take $\eta=0$ around even zeros and choose values $1,-1$ around odd
+zeros, with sum zero; there are an even number of the latter. Put
+$\alpha(h)=\tfrac12\Rea\int_h\lambda$ for $h\in H$. After clearing
+denominators choose $v(\varpi)=1/e$ and define
+\[
+ \chi(h)=(-1)^{\eta(h)/2}\varpi^{e\alpha(h)}.
+\]
+For $g\notin H$, conjugation by $g$ negates $\alpha$ and preserves the
+sign, while $\chi(g^2)=-1$. Thus $\chi$ defines the required
+spectral line $\cL$ over a finite extension $K/\Q_p$.
+
+Give $\cL$ additive norms, varying along parallel transport by
+$\frac12\Rea\int\lambda$. On $\cE_0=\cL_1\oplus\cL_2$ take their
+minimum. In flat bases its weights $b_1,b_2$ satisfy
+$db_i=\frac12\Rea\lambda_i$, and the apartment coordinate $b_1-b_2$
+has the desired differential $\Rea\sqrt q$. We will remove the
+unwanted branch monodromy while preserving this norm function $N_x$.
+Recall that $\nu(av)=v(a)+\nu(v)$ for an additive norm; consequently
+$I+aE_{ij}$ fixes $N_x$ when
+\[
+ v(a)+b_i(x)-b_j(x)\ge0.
+\]
+
+Choose $0<\theta<\pi/2$ so that direction $-\pi/2+\theta$ has no
+saddle connections. There are only countably many excluded directions.
+The outgoing trajectories from zeros then continue indefinitely and
+do not meet one another, although they may be dense. At an odd zero
+the original monodromy has the form
+\[
+ J_a=\begin{pmatrix}0&a\\-a^{-1}&0\end{pmatrix},\qquad
+ X(a)Y(-a^{-1})X(a)=J_a,
+\]
+where $X(a)=I+aE_{12}$ and $Y(a)=I+aE_{21}$. The limiting norm is
+fixed by $J_a$, so the three factors have order zero there. The outgoing
+root directions alternate; put the three inverse factors on three
+consecutive rays, and identity on the others. They cancel $J_a$.
+At even zeros the monodromy is already trivial. Continue each correction
+by parallel transport along its ray, targeting the outgoing sheet.
+This is the local rank-two nonabelianization construction \cite{HN}.
+
+A correction $I+a_xE_{ij}$ at distance $L$ along its ray satisfies
+\begin{equation}\label{eq:gain}
+ v(a_x)+b_i(x)-b_j(x)=L\sin\theta.
+\end{equation}
+Indeed, the left side starts at zero and its derivative is
+$\frac12\Rea(\lambda_i-\lambda_j)=\sin\theta\,dL$ on the outgoing
+sheet. Thus every correction fixes the norm at its crossing, and
+late corrections become small.
+
+For precision, truncate all rays at length $T$ and let $P_T(\gamma)$
+be finite-cut transport along a piecewise analytic transverse path
+whose endpoints avoid all the rays and which avoids the artificial
+endpoints. Write $\ell_q(\gamma)$ for its
+$|q|^{1/2}$-length. Abelian transport changes a vector's norm by at most
+half this length; crossing corrections are isometries. This bound
+holds for partial transports and if any subset of corrections is
+omitted. Therefore
+\begin{equation}\label{eq:cauchy}
+ \operatorname{ord}_{N_{\gamma(0)}}
+ \bigl(P_T(\gamma)^{-1}P_{T'}(\gamma)-I\bigr)
+ \ge T\sin\theta-\ell_q(\gamma),\qquad T'>T,
+\end{equation}
+for sufficiently large $T$. Here
+$\operatorname{ord}_N(B)=\inf_{v\ne0}(N(Bv)-N(v))$.
+To obtain \eqref{eq:cauchy}, move the additional factors to the initial
+fiber: \eqref{eq:gain} gives order at least $T\sin\theta$, and the
+conjugations lose at most $\ell_q(\gamma)$. The ultrametric inequality
+controls the product independently of the number of factors.
+
+The transports consequently converge in the fixed field $K$. They
+are homotopy invariant: at finite cutoff the only defects are loops
+about artificial endpoints. In a fixed generic homotopy relative to
+the path endpoints, their
+conjugates have order at least $T\sin\theta-C$, with $C$ independent
+of $T$, since connecting paths have bounded flat length. Their product
+tends to identity. The limiting transports define $\cE$ on $Y$.
+
+The norm functions also glue. In a small flow box away from zeros,
+all entering rays have travelled at least a positive distance $d$.
+Shrink the box until each weight difference oscillates by less than
+$d\sin\theta/2$. Equation~\eqref{eq:gain} then makes every crossing
+correction fix the \emph{whole} local norm function. Finite-cut
+identities pass to the limit by \eqref{eq:cauchy}, so the section is
+locally the original apartment map, even where rays are dense.
+
+Around a zero, a sufficiently small circle at each cutoff meets only
+the initial source arcs. Their factors cancel the original monodromy.
+All later returns have order at least $T\sin\theta-C$ after comparison
+with a fixed circle; hence the limiting monodromy is identity.
+The local system therefore extends over the zeros.
+
+\section{Finishing both constructions}\label{sec:finish}
+
+Each construction gives an equivariant map locally equal to a real
+primitive of $\sqrt q$ off the zeros. Near a zero of order $k$, its
+metric derivative is $O(|z|^{k/2})$. Integrating along small radial
+paths and circles gives a continuous extension of finite energy.
+To check harmonicity at the zero, let $u_D$ be the Dirichlet minimizer
+with the same boundary values on a small disk. The squared distance
+to $u_D$ is bounded and subharmonic on the punctured disk, and zero
+on the boundary. Removability for bounded subharmonic functions and
+the maximum principle give $u=u_D$ \cite{KS,FW}. Its Hopf differential
+is therefore $q$ everywhere.
+Convexity of energy for tree targets makes the map equivariantly
+energy minimizing.
+
+The representation is irreducible when $q$ is nonsquare. Otherwise
+it fixes an end of $T_K$. Composition with the corresponding Busemann
+function is subharmonic with additive monodromy. Its Laplacian descends
+to a nonnegative measure of total mass zero on $X$, so the composition
+is harmonic. A Busemann function has slope $\pm1$ on the local image
+segments. Twice the composition's $(1,0)$-derivative is therefore a
+global holomorphic one-form whose square is $q$, a contradiction. Together with the
+diagonal construction for square $q$, this proves the theorem.
+
+\begin{thebibliography}{CH25}
+\bibitem[CH25]{CH}
+Jiahuang Chen and Siqi He,
+\emph{On the non-Archimedean Hitchin map for $\SL_2(F)$},
+\href{https://arxiv.org/abs/2511.03469}{arXiv:2511.03469}, 2025.
+
+\bibitem[FW01]{FW}
+Benson Farb and Michael Wolf,
+\href{https://mwolf40.math.gatech.edu/skora.pdf}{\emph{Harmonic splittings
+of surfaces}}, Topology \textbf{40} (2001), 1395--1414.
+
+\bibitem[GS92]{GS}
+Mikhail Gromov and Richard Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity
+for lattices in groups of rank one},
+Publ. Math. IHES \textbf{76} (1992), 165--246.
+
+\bibitem[HN16]{HN}
+Lotte Hollands and Andrew Neitzke,
+\href{https://arxiv.org/abs/1312.2979}{\emph{Spectral networks and
+Fenchel--Nielsen coordinates}},
+Lett. Math. Phys. \textbf{106} (2016), 811--877.
+
+\bibitem[KS93]{KS}
+Nicholas J.~Korevaar and Richard M.~Schoen,
+\emph{Sobolev spaces and harmonic maps for metric space targets},
+Comm. Anal. Geom. \textbf{1} (1993), 561--659.
+\end{thebibliography}
+\end{document}

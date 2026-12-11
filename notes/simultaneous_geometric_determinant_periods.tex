@@ -1,0 +1,241 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}\newcommand{\C}{\mathbf C}\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}\newcommand{\Qb}{\overline{\mathbf Q}}
+\DeclareMathOperator{\Alb}{Alb}\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\Hom}{Hom}
+\title{Simultaneous periods of determinants on projective probes}
+\date{}
+\begin{document}
+\maketitle
+
+Let $X$ be smooth, connected and projective over $\C$. Fix a geometric
+irreducible component $V$ of its rank-$r$ determinant-one Betti moduli,
+and write $d=\dim_{\C}V$. Use its model over $\Qb$, with a compatible
+embedding into each algebraically closed coefficient field under
+consideration. A probe is a morphism $f:Y\to X$ with $Y$ smooth,
+connected and projective. For a semisimple representation $\rho$ whose
+character belongs to $V$, the observations on $f$ are the determinants
+of the constituents of $(f^*\rho)^{\rm ss}$, with their ranks and
+multiplicities. For a rank-one character $\chi$ over a field with a
+real absolute value put $w(\chi)(\gamma)=\log|\chi(\gamma)|$.
+This is a class in $H^1(Y,\R)$. An arbitrary Berkovich point is
+included by realizing its character over the algebraic closure of its
+completed residue field, with the extended absolute value. All fields
+in this note have characteristic zero.
+
+\begin{theorem}\label{bound}
+For any finite list of probes and chosen constituent determinants of
+one $\rho$, the tuple $w=(w(\chi_i))$ lies in the realification of a
+rational Hodge substructure of $\bigoplus_i H^1(Y_i,\Q)$ of dimension
+at most $d$. More precisely it lies in the pullback of $H^1(A,\R)$
+for an abelian quotient $A$ of $\prod_i\Alb(Y_i)$ with $2\dim A\le d$.
+In particular the rational span of all the real log periods observed
+on any collection of probes of this one point has dimension at most $d$.
+The probes and the constituents may be chosen after fixing the point.
+\end{theorem}
+
+\begin{proof}
+For each marked constituent introduce Betti variables $W_i,U_i$ on
+$Y_i$ of its rank and complementary rank, and impose
+$[f_i^*\rho]=[W_i\oplus U_i]$. Omit a rank-zero complement.
+One can instead use a whole ordered decomposition in each row.
+These are algebraic incidence equations over $\Qb$ by restriction
+along group homomorphisms and direct sum on character varieties.
+The reduced incidence $I$ is finite over $V$. Indeed the direct-sum
+map on general linear character varieties is finite: for each group
+word, the trace in a given summand is a sum of a specified number
+of roots of the full characteristic polynomial. All such sums are
+roots of a monic polynomial symmetric in those roots, whose
+coefficients are polynomials in the full characteristic coefficients.
+Thus the traces on each summand are integral over the full character
+ring. Finitely many traces of words, including inverse letters,
+generate in characteristic zero by matrix invariant theory. Finiteness
+is preserved by base change and by imposing more closed equations.
+
+Let $L$ be an irreducible component of $I$ containing the specified
+point after base change. Then $\dim L\le d$. Map $L$ by the labelled
+determinants into the product of rank-one Betti groups $T_i$ of $Y_i$.
+This product is the rank-one Betti group $T$ of $\prod_iY_i$.
+Its irreducible image closure is a torsion translate $\tau T_0$ of a
+\emph{triple torus}. Here are the two inputs to this assertion.
+Projective Riemann--Hilbert is an analytic isomorphism
+\cite[Theorem 7.1]{SimII}. It identifies the incidence equations
+with the corresponding algebraic de Rham diagram, since restriction,
+direct sum and determinants commute with the equivalence. Analytic
+irreducible components of complex algebraic varieties are their
+algebraic components. The labelled image is constructible in both
+structures, and its Euclidean closure in each is its Zariski closure.
+Simpson's Theorem 3.1(c) makes this closure a translate of a triple
+torus, and his Lemma 2.1 identifies the identity torus with the
+pullback of the rank-one group of an abelian quotient of
+$\prod_i\Alb(Y_i)$ \cite{SimI}. To see that the translate is torsion
+even for arbitrary complex $X,Y_i,f_i$, conjugate the de Rham diagram
+by any automorphism of $\C$ and apply Riemann--Hilbert on the conjugate
+varieties. The conjugate component is again a geometric component of
+a Betti incidence defined over $\Qb$. Its determinant image is
+$\Qb$-constructible. Thus the rank-one image is absolute
+$\Qb$-constructible, and is a Boolean combination of torsion cosets
+by \cite[Proposition 7.4.4 and Theorem 9.1.2]{BW}. Its irreducible
+closure is a single torsion coset. This argument also applies to
+unions of incidence components and to imposing an irreducible
+constituent or distinctness condition on the labels, since these
+conditions are constructible and commute with conjugation.
+
+The resulting containment in $\tau T_0$ holds over every
+algebraically closed extension of $\Qb$ by its monomial equations.
+All roots of unity have absolute value one. Consequently $w$ is in
+the real cocharacter space of $T_0$, the pullback of $H^1(A,\R)$.
+Its dimension is $\dim T_0\le\dim L\le d$. In integral coordinates
+every entry of $w$ is a rational linear combination of at most $d$
+real numbers. Any $d+1$ independent periods would already occur in
+a finite list, proving the last assertion.
+\end{proof}
+
+For example, on a probe curve with simple Jacobian of genus $g>d/2$
+all observed determinant characters are torsion: the only possible
+abelian quotient for one such determinant is zero. On probes with
+pairwise nonisogenous simple Jacobians and nonzero determinant forms
+one has $2\sum_i g_i\le d$.
+
+\begin{corollary}\label{hull}
+For a fixed $\rho$ and absolute value there is a single abelian variety
+$A_\rho$ of dimension at most $d/2$ and a holomorphic differential
+$\eta_\rho$ on it such that every observed determinant form is the
+pullback of $\eta_\rho$ by a rational homomorphism
+$\Alb(Y)\to A_\rho$ (a homomorphism up to isogeny). Here the
+determinant form is normalized to have real periods $w(\chi)$.
+\end{corollary}
+\begin{proof}
+Take a finite tuple whose smallest rational Hodge substructure
+containing its real log vector has maximal dimension $e$. The bound
+in Theorem~\ref{bound} guarantees a maximum. This substructure $H$
+is $H^1(A_\rho,\Q)$ for a quotient of the product of the Albaneses
+up to isogeny, by the equivalence for polarizable weight-one Hodge
+structures. Write the chosen vector in $H_\R$ as $[\Re\eta_\rho]$.
+After adjoining one observation the new minimal Hodge substructure
+projects onto $H$: it is contained in $H\oplus H^1(Y,\Q)$ and its
+projection contains the original real vector. Maximality makes the
+projection an isomorphism. Its inverse followed by the other
+projection is the required rational Hodge map
+$H^1(A_\rho,\Q)\to H^1(Y,\Q)$.
+\end{proof}
+
+\begin{theorem}\label{group}
+The multiplicative subgroup $U_\rho$ of the coefficient field
+generated by all values of all observed determinant characters is
+finitely generated, of rank at most $d$.
+\end{theorem}
+\begin{proof}
+Evaluation of any finite list of the characters on homology elements
+is a homomorphism from its output torus to a split torus. Its image
+coset has dimension at most $d$. Its monomial relations bound the
+rational rank of the subgroup generated by this finite list, modulo
+roots of unity, by $d$. Choose finitely many observed values
+$a_1,\ldots,a_e$ spanning the full rational space and set
+$G=\langle a_1,\ldots,a_e\rangle$. Enlarge the finitely generated
+field of matrix entries of $\rho$ by these elements, calling the
+result $F$. Each individual observation $a=\det W(\gamma)$ is an
+eigenvalue of $\bigwedge^{\dim W}\rho(f_*\gamma)$, so its degree
+$j$ over $F$ is at most $B=\max_k\binom rk$. Some $a^n$ lies in
+$G$, after clearing torsion. With $b=N_{F(a)/F}(a)$, we obtain
+$b^n=(a^n)^j$ and $a^j/b$ is a root of unity.
+
+The saturation $G' = \{b\in F^\times:b^n\in G\text{ for some }n>0\}$
+is finitely generated. On a normal proper model over the constant
+number field $k=F\cap\Qb$, all its divisors are supported on the
+finitely many prime divisors of the $a_i$. The kernel of the divisor
+map on $G'$ consists of constants whose powers belong to $G\cap k^\times$.
+The latter is finitely generated; its saturation lies in an $S$-unit
+group of $k$ for finite $S$. The divisor image and kernel are therefore
+both finitely generated. With $D=\mathrm{lcm}(1,\ldots,B)$, the
+image of $U_\rho$ modulo roots of unity is a subgroup of the
+finitely generated group $D^{-1}(G'/G'_{\rm tors})$ inside the
+rationalized multiplicative group. Choose lifts of its generators and
+enlarge $F$ by them to $F'$. Each observation divided by a suitable
+monomial in the chosen lifts is a root of unity of degree at most $B$
+over $F'$. Its degree over $\Q$ is at most $B[F'\cap\Qb:\Q]$,
+since $F'$ is regular over its constant field. There are only finitely
+many such roots of unity. This proves finite generation including
+torsion.
+\end{proof}
+
+\begin{corollary}\label{transfer}
+Let $F'$ be an algebraically closed field of characteristic zero with
+uncountable transcendence degree over $\Qb$. Any injective homomorphism
+$\Phi:U_\rho\to (F')^\times$ agreeing with the fixed identification
+on roots of unity is realized on every observation simultaneously by
+one character in $V(F')$, with matching ranks and multiplicities.
+In particular arbitrary real logarithms on the free generators of
+$U_\rho$ may be prescribed over $\C$ or a real-valued extension of
+a mixed-characteristic local field $K$. When the prescribed logarithms
+are in $\Q\log p$ for $K/\Q_p$, a point over a finite extension of
+$K$ suffices.
+\end{corollary}
+\begin{proof}
+For a finite family of full ordered decompositions mark the ranks,
+multiplicities, irreducibility and distinctness of the constituents.
+Its constructible determinant image is a Boolean combination of
+torsion cosets by the proof of Theorem~\ref{bound}. Membership in
+every torsion coset depends solely on monomial equalities to specified
+roots of unity. Applying $\Phi$ to the input preserves these
+equalities in both directions, by injectivity and preservation of
+torsion. The new tuple is therefore attained over $F'$. This proves
+finite simultaneous realizability.
+
+There are only countably many topological restrictions to consider:
+finitely presented groups, given by presentations, and homomorphisms
+of them into $\pi_1(X)$ form countable lists. Restrictions with the
+same underlying marked homomorphism have identical algebraic tests.
+Choose one representative of each occurring type. All desired tests
+on a character, asserting the existence of an ordered decomposition
+with specified determinant values on generators, are constructible
+over the countable subfield $k_0=\Qb(\Phi(U_\rho))$. Finite
+satisfiability and compactness of the constructible topology on
+$V_{k_0}$ give a scheme point satisfying them all. Its residue field
+is finitely generated over $k_0$ and embeds over $k_0$ into $F'$.
+The resulting geometric point has all the required decompositions.
+
+For the assertion on absolute values, prescribe the radii of the
+finitely many free generators and choose independent generic unit
+factors to make $\Phi$ injective, retaining the identified finite
+torsion subgroup. Over $\C$ one can avoid the countably many nontrivial
+monomial equalities on a product of circles. In a valued extension
+one can use algebraically independent residue units and elements with
+the prescribed valuations, then take a sufficiently large algebraically
+closed extension. For rational multiples of $\log p$, choose one
+finite extension of $K$ realizing all the radii and torsion values.
+Its unit group contains an open product of $p$-adic balls; for each
+nonzero integer exponent vector a monomial equality cuts out a closed
+subset with empty interior there. Baire's theorem supplies unit
+factors avoiding the countably many unwanted equalities.
+Take $F'=\overline K$ in the first assertion. Its transcendence degree
+over the countable $k_0$ is uncountable, and the finitely many
+resulting matrix entries lie in one finite extension of $K$.
+\end{proof}
+
+These observations do not recover all Hitchin coefficients. For
+instance let $X$ be a curve of genus at least two and let the image of
+$\rho$ be Zariski dense in $\SL_r$, $r\ge2$. Every nonconstant probe
+onto $X$ has finite-index fundamental-group image, by Stein
+factorization and restriction away from the branch values. Its
+restriction remains Zariski dense in the connected group $\SL_r$ and
+has trivial determinant. Thus these observations cannot distinguish
+an unbounded such system from a Zariski-dense unitary system.
+
+\begin{thebibliography}{9}
+\bibitem{BW} N. Budur and B. Wang,
+\href{https://arxiv.org/abs/1702.06267}{Absolute sets and the Decomposition Theorem},
+Ann. Sci. \'Ec. Norm. Sup\'er. 53 (2020), 469--536.
+\bibitem{SimI} C. Simpson,
+\href{https://www.numdam.org/articles/10.24033/asens.1675/}{Subspaces of moduli spaces of rank one local systems},
+Ann. Sci. \'Ec. Norm. Sup\'er. 26 (1993), 361--401.
+\bibitem{SimII} C. Simpson,
+\href{https://www.numdam.org/item/PMIHES_1994__80__5_0/}{Moduli of representations of the fundamental group of a smooth projective variety II},
+Publ. Math. IH\'ES 80 (1994), 5--79.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,229 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\title{Rank-three characters of threefold-symmetric Deligne--Mostow groups}
+\date{}
+\begin{document}\maketitle
+
+For positive integers $m,n$, consider the group
+\[
+ G_{m,n}=\langle R,A\mid R^m=A^3=(RA)^n=1,\quad
+                   RSR=SRS,\quad S=ARA^{-1}\rangle .
+\]
+Every threefold-symmetric Deligne--Mostow group in presentations
+(1)--(4) of \cite{F} is a quotient of $G_{m,2k}$ for its parameters
+$(m,k)$ with $k$ finite. All the cocompact entries have finite $k$.
+
+\begin{theorem}\label{main}
+Over every algebraically closed field $L$, the semisimple
+$\PGL_3(L)$ characters of $G_{m,n}$ form a finite set. The same holds
+for its quotients and for semisimple $\GL_d(L)$ characters of those
+groups in every rank $d\leq 3$.
+\end{theorem}
+
+Here a projective character is the simultaneous conjugacy class of a
+pair whose linear lifts act semisimply. We allow arbitrary projective
+relator scalars in the proof.
+
+\begin{lemma}\label{companion}
+Suppose an irreducible pair $U,V$ satisfies $\operatorname{rank}(V-U)=1$.
+Its conjugacy class is determined by the characteristic polynomials of
+$U$ and $V$.
+\end{lemma}
+\begin{proof}
+Write $V-U=v\phi$. The span of $U^iv$ for $i\geq0$ is stable under
+both matrices. Thus $v,Uv,\ldots,U^{d-1}v$ is a basis, in which $U$
+is a companion matrix. The determinant identity
+\[
+ \frac{\det(tI-V)}{\det(tI-U)}
+   =1-\phi(tI-U)^{-1}v
+   =1-\sum_{i\geq0}\phi(U^iv)t^{-i-1}
+\]
+determines the coordinates of $\phi$ in the dual basis.
+\end{proof}
+
+Consequently an irreducible pair $T,C$ with bounded torsion orders
+for $T,C,TC$ has only finitely many classes if $T$ differs from a
+scalar $sI$ by rank one. Apply Lemma~\ref{companion} to $sC,TC$.
+We use this observation also for projective orders bounded in advance,
+with torsion determinants of bounded order. The linear orders are then
+bounded by taking determinants of the scalar powers. In dimension two
+every nonscalar matrix has rank-one difference from a scalar matrix.
+The scalar-generator cases in an irreducible pair have dimension one.
+
+\begin{lemma}\label{braid}
+Suppose $T,U$ are invertible matrices of dimension at most three,
+of bounded finite orders, satisfying $TUT=UTU$. The eigenvalues
+of $TU$ belong to a finite set of roots of unity. Moreover there are
+only finitely many possibilities for an irreducible pair $(T,U)$
+of this kind.
+\end{lemma}
+\begin{proof}
+Set $D=TU$, $E=TUT$. The braid identity gives $E^2=D^3$,
+which commutes with both $D$ and $E$. These generate the pair since
+$T=D^{-1}E$ and $U=T^{-1}D$. On each simple constituent $W$ of
+$\langle T,U\rangle$, the central element $D^3$ acts as a scalar
+$c$, with $c^{\dim W}=\det(D|_W)^3$. Both determinants of
+$T|_W$ and $U|_W$ are roots of unity of bounded order. This bounds
+the order of $c$ and proves the eigenvalue assertion, including for
+nonsemisimple pairs.
+
+On an irreducible pair, $E^2$ and $D^3$ are scalar roots of unity
+of bounded order. A nonscalar matrix of projective order two in
+dimension at most three differs from a scalar by rank one. Indeed in
+characteristic two its nilpotent part squares to zero, and otherwise it
+has at most two eigenvalues and is semisimple. Apply the observation
+after Lemma~\ref{companion} to $E,D^{-1}$, whose product is conjugate
+to $T$. This gives finitely many linear classes for $D,E$ and thus
+for $T,U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lift the two projective generators to $R,A\in\SL_3(L)$ and put
+$B=RA$, $S=ARA^{-1}$. Their projective equalities may acquire scalars
+in $Z=\mu_3(L)$. In particular $R,A,B$ have bounded finite orders.
+Every irreducible constituent of dimension at most two admits only
+finitely many possibilities by the observation after
+Lemma~\ref{companion}, applied to $R,A$. Thus we may assume the pair
+irreducible of dimension three.
+
+Write $RSR=\eta SRS$ for $\eta\in Z$. The pair $R,\eta S$ satisfies
+the exact braid, so by Lemma~\ref{braid} the eigenvalues of $RS$ have
+bounded finite orders. Now
+\[
+           BA^{-1}=R,\qquad B^2A=(RS)A^3 .
+\]
+In particular $B^2A$ has only finitely many possible characteristic
+polynomials. We will use these spectral constraints and a second
+consequence of the braid. In $\PGL_3$ the element $P=RS$ satisfies
+$PRP^{-1}=S=ARA^{-1}$. Thus $AP^{-1}$ centralizes $S$. Since
+$P=B^2A$ projectively, this gives
+\begin{equation}\label{comm}
+                  [B^2,S]=1\quad\text{in }\PGL_3 .
+\end{equation}
+
+First suppose $\tr B$ and $\tr B^{-1}$ are both nonzero.
+The traces of $BA^{-1},B^{-1}A$ are known up to finite choice.
+Cayley--Hamilton in $\SL_3$ gives
+\[
+  \tr(B^2 A)=\tr(B)\tr(BA)-\tr(B^{-1})\tr(A)+\tr(B^{-1}A).
+\]
+This determines $\tr(BA)$ up to finite choice. Applying the same
+identity to $B^{-1},A^{-1}$ determines $\tr(B^{-1}A^{-1})$,
+since $\tr(B^{-2}A^{-1})=\tr((B^2A)^{-1})$.
+Consequently all $\tr(B^{\epsilon}A^{\delta})$ for
+$\epsilon,\delta\in\{1,-1\}$ range over finite sets. Replacing each
+square by the Cayley--Hamilton expression in $I$, the matrix, and
+its inverse shows the same for $\tr(B^i A^j)$ with $i,j\in\{1,2\}$.
+These four traces and the six individual characteristic polynomial
+coefficients are a homogeneous system of parameters for simultaneous
+conjugation on two $3$-by-$3$ matrices in arbitrary characteristic
+\cite[Proposition 2(1)]{L}. The invariant ring is finite over their
+polynomial ring, so the resulting semisimple characters are finite.
+
+Suppose now that $\tr B=0$ or $\tr B^{-1}=0$. If $B$ is nonregular
+(its minimal polynomial has degree less than three), it is scalar
+or differs from a scalar by rank one. This follows from Jordan form,
+including the case of a single eigenvalue. The observation after
+Lemma~\ref{companion} now applies to $B,A^{-1}$ with product $R$.
+We may therefore assume $B$ regular. We claim $B^2$ is also regular.
+In characteristic two the vanishing trace condition forces all three
+eigenvalues of $B$ to be distinct, since a repeated eigenvalue cancels
+and leaves a nonzero third one in either trace. In other characteristics
+squaring preserves the Jordan block sizes at a nonzero eigenvalue.
+Two distinct eigenvalues can coincide on squaring only if they are
+opposites, in which case both traces are nonzero. This proves the claim.
+
+By \eqref{comm} we have $SB^2S^{-1}=\lambda B^2$ for $\lambda\in Z$.
+If $\lambda=1$, the commutant of the regular matrix $B^2$ is $L[B^2]$.
+It contains $B$ and $S$, so the two commute. If $\lambda\ne 1$, its
+order is three and $B^2$ has three distinct eigenvalues in a single
+$\lambda$-orbit. The eigenvalues of $B$ are therefore
+\[
+                u\epsilon_0,\quad u\epsilon_1\lambda,\quad
+                u\epsilon_2\lambda^2,\qquad \epsilon_i\in\{1,-1\}.
+\]
+The vanishing of either trace forces all signs to agree. Indeed, starting
+with equal signs gives zero, while changing one sign gives twice a
+nonzero term up to sign, and in characteristic two the signs already
+coincide. Hence $B^3$ is scalar, and \eqref{comm} gives
+$[B,S]=1$ projectively in this case as well.
+
+To bound the characters in this last case, fix the scalars in $Z$
+of all the lifted relators, including $[B,S]$. There are finitely
+many choices. Form the abstract group $\widetilde G$ given by these
+relations on $R,A$ with a central copy of $Z$ adjoined. Every pair
+under consideration gives a linear representation of one such group.
+The subgroup $H=\langle Z,R,S\rangle$ is normal of index at most
+three. Indeed $A$ sends $R$ to $S$ and
+\[
+              ASA^{-1}=R^{-1}BSB^{-1}R\in H.
+\]
+Also $A^3\in Z$, giving equality under conjugation and the index bound.
+Each irreducible $H$-submodule $W$ of our representation has one of
+finitely many types. The central scalars are fixed and the linear pair
+$R,\eta S$ on $W$ satisfies Lemma~\ref{braid}. The irreducible
+$\widetilde G$-module is a quotient of
+$\operatorname{Ind}_H^{\widetilde G}W$ by Frobenius reciprocity.
+This induced module has finite dimension, hence only finitely many
+simple constituents, also when the characteristic divides the index.
+This completes the proof for projective characters.
+
+Quotients impose further relations. For ordinary linear characters
+the generator determinants have bounded orders; normalizing each
+generator to determinant one entails only finitely many scalars.
+The ranks below three were treated above.
+\end{proof}
+
+\begin{corollary}
+Let $X$ be smooth projective complex with fundamental group a quotient
+of $G_{m,n}$. Over every non-archimedean local field its full rank-three
+Berkovich Hitchin image is $\{0\}$ for $\GL_3$, $\SL_3$, or $\PGL_3$.
+\end{corollary}
+\begin{proof}
+Over $\overline{\mathbb F}_p$ the reduced geometric character scheme
+is finite by Theorem~\ref{main}. After any algebraically closed coefficient
+extension its characters are still the same finitely many constant
+classes. Each has a representative over a finite field, so its image is
+finite and fixes a building point. This applies also after passing to an
+algebraically closed valued extension of the completed residue field
+of any Berkovich point.
+
+In mixed characteristic we use the finite-set integrality argument of
+Klevdal--Patrikis \cite[Section~6.3, first paragraph]{KP}. For each of
+$G=\PGL_3$ and $G=\GL_d$ ($d\leq3$), every $G$-irreducible complex
+local system is $G$-rigid by Theorem~\ref{main}. Abelianization is
+finite since the group is generated by two torsion elements.
+Consequently every such irreducible system is integral at every
+finite place. This bounds all semisimple linear systems by direct
+sum. A reducible semisimple projective system of rank three has an
+invariant line with an invariant complement. Normalizing every lift
+to act identically on that line gives a genuine $\GL_2$ system on
+the complement, which is bounded by the linear case. The reduced
+geometric character scheme over $\overline{\mathbb Q}$ is finite,
+so all analytic points over a mixed-characteristic local field are
+accounted for by these algebraic characters.
+\end{proof}
+
+\begin{thebibliography}{3}
+\bibitem{F} E.~Falbel, I.~Pasquinelli and A.~Ucan-Puc,
+\href{https://arxiv.org/abs/2112.03684}{Representations of Deligne--Mostow
+lattices into $\PGL(3,\mathbb C)$, Part II}, Section~2.
+\bibitem{KP} C.~Klevdal and S.~Patrikis,
+\href{https://par.nsf.gov/servlets/purl/10323167}{$G$-cohomologically
+rigid local systems are integral}, Trans.\ Amer.\ Math.\ Soc.\ 375
+(2022), 4153--4175, Section~6.3.
+\bibitem{L} A.~A.~Lopatin,
+\href{https://arxiv.org/abs/0704.2410}{The invariant ring of triples of
+$3\times3$ matrices over a field of arbitrary characteristic},
+Proposition~2(1).
+\end{thebibliography}
+\end{document}

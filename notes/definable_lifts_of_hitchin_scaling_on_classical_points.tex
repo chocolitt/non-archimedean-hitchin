@@ -1,0 +1,142 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\title{Finite choices in a definable lift of classical Hitchin scaling}
+\date{}
+\begin{document}\maketitle
+
+Let $K=\mathbf C_p$ with $v(p)=1$ and $T=\mathbb G_m^d$, $d\ge1$.
+For $x\in T(K)$ write $\tau(x)=(v(x_i))_i$. A definable relation
+in this note is a first-order relation in the pure language of valued
+fields with parameters from $K$. It is required only on the
+ordinary classical $K$-points. In particular, no analytic map or
+action on field extensions is part of the input. A rational box is
+a product of nonempty bounded open intervals with rational endpoints.
+
+\begin{theorem}\label{bounds}
+Let $B\subset\R^d$ be a rational box, $a=m/n\in\Q_{>0}$ in lowest
+terms, and $C\subset T(K)\times T(K)$ a definable relation on
+$\tau^{-1}(B)(K)\times\tau^{-1}(aB)(K)$. Assume that both projections
+are onto and that $\tau(y)=a\tau(x)$ for every $(x,y)\in C$.
+If the numbers of outputs per input and inputs per output are
+bounded by finite integers $N$ and $M$ respectively, then
+\[
+                         N\ge n^d,\qquad M\ge m^d.
+\]
+The bounds are attained. In particular no nonidentity positive
+rational scalar lifts through $\tau$ by a definable bijection of
+the indicated classical points, even locally on a full weight box.
+\end{theorem}
+
+\begin{proof}
+The hypotheses are first-order: each weight comparison
+$n v(y_i)=m v(x_i)$ asks that $y_i^n/x_i^m$ be a valuation-ring
+unit. Rational box inequalities can be expressed using constants
+from $K$. Model completeness of algebraically closed valued fields
+therefore makes the hypotheses true over any algebraically closed
+valued extension \cite[\S2.1]{HL}.
+
+Choose $w\in B$ such that $1,w_1,\ldots,w_d$ are linearly
+independent over $\Q$. Let $H$ be the completed Gauss field of
+$K(X_1,\ldots,X_d)$ at this weight. It is henselian and has value
+group
+\[
+                        \Gamma=\Q+\textstyle\sum_i\Z w_i .
+\]
+Indeed a Laurent polynomial has a unique term of least value and
+completion leaves the value group unchanged. Realize the generic
+tuple $x=(X_i)$ in $H$, take a valued algebraic closure $\overline H$,
+and choose $y$ with $(x,y)\in C(\overline H)$. Every $H$-conjugate
+of $y$ is another such output because the unique prolongation of
+the valuation is invariant under $\operatorname{Gal}(\overline H/H)$.
+The extension $H(y)/H$ is finite and separable, so the number of
+these distinct tuples is its degree. Its value group contains
+$\Gamma+\sum_i\Z(m/n)w_i$, which has index $n^d$ over $\Gamma$.
+The fundamental inequality for valued fields gives $N\ge n^d$.
+The same argument for the transposed relation at weight $aw$ gives
+$M\ge m^d$. Equivalently one can start from any generic weight
+in the target box. Finally $y_i^n=x_i^m$ realizes both bounds
+exactly on $K$-points since $K$ is algebraically closed of
+characteristic zero.
+\end{proof}
+
+\begin{corollary}\label{local}
+Let $X$ be a closed Riemann surface of genus $g\ge2$ and use the
+rank-two harmonic Hitchin map on the determinant-one character
+variety over $K$. Use the trace coordinates of a saturated
+conical Hitchin chart \cite{chart}. On the full preimage of a
+rational weight box, no lift of $D_a:q\mapsto a^2q$ for $a\ne1$
+can give a classical bijection whose graph in these trace
+coordinates is valued-field-definable. The same exclusion holds
+for a finite union of definable classical graphs.
+\end{corollary}
+\begin{proof}
+These coordinates identify $D_a$ with $w\mapsto aw$. The
+classical weights in an open box are exactly the rational
+points of that box, so the scalar is rational, as one sees by
+taking two such weights differing in one coordinate. A finite
+union of definable graphs is definable. Apply
+Theorem~\ref{bounds} with $M=N=1$.
+\end{proof}
+
+\begin{corollary}\label{global}
+On the whole rank-two character space every radial homeomorphism
+which on classical points is a valued-field-definable bijection
+has scale $1$.
+\end{corollary}
+\begin{proof}
+Here is an intrinsic verification avoiding definability of any
+chart inverse. For any affine $K$-varieties $V,W$, a continuous
+map $f:|V^{\rm an}|\to|W^{\rm an}|$ agreeing with a definable
+map $f_0:V(K)\to W(K)$ satisfies
+\[
+                 v(\mathcal H(fx)^\times)
+                    \ \subseteq\ v(\mathcal H(x)^\times).
+\]
+Put $H=\mathcal H(x)$ and take the coordinate tuple $\xi$ of $x$
+in a chosen affine embedding. By transfer to an algebraic
+closure $\overline H$ there is a unique tuple
+$\upsilon=f_0^{\overline H}(\xi)$. All its $H$-conjugates are
+the same by uniqueness. Characteristic zero and henselianity
+therefore put all affine coordinates of $\upsilon$ in $H$.
+The Berkovich point defined by $\upsilon$ is $fx$. Indeed, if
+$U$ is any basic neighborhood of $fx$ specified by strict
+polynomial norm tests with thresholds in $|K^\times|$, continuity
+gives such a neighborhood $P$ of $x$ inside $f^{-1}(U)$. The
+implication $z\in P\Rightarrow f_0(z)\in U$ for classical points
+transfers to $\overline H$ and hence holds for $\xi$. The basic
+neighborhoods separate points, proving the identification. In
+fact evaluation now gives an isometric $K$-embedding
+$\mathcal H(fx)\hookrightarrow H$.
+
+Apply this inclusion also to the inverse. In a strict conical
+chart choose a full-rank generic weight $w$. The two singleton
+fibers at $w$ and $aw$ have completed-field value groups
+$\Q+\sum_i\Z w_i$ and $\Q+\sum_i\Z aw_i$ \cite{indices}.
+Their equality gives $a=1$ as in Theorem~\ref{bounds}.
+\end{proof}
+
+Definability here is an extra hypothesis. In particular infinitely
+many independently chosen classical maps on disjoint residue discs
+need not assemble into a definable map. The theorem controls the
+number of choices of a single definable relation; it makes no
+claim that a continuous map on the underlying Berkovich space
+admits such a description.
+
+\begin{thebibliography}{9}
+\bibitem{HL} E. Hrushovski and F. Loeser,
+\href{https://arxiv.org/abs/1009.0252}{Non-archimedean tame
+topology and stably dominated types}, \S2.1.
+\bibitem{chart} \emph{Torus shells for strict harmonic Hitchin
+fibers}, companion note, conical neighborhood theorem.
+\bibitem{indices} \emph{Ramification indices forced by rational
+Hitchin dilations}, companion note. Its computation concerns
+finite analytic correspondences and realization over valued fields.
+\end{thebibliography}
+\end{document}

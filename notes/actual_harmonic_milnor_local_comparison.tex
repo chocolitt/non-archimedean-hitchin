@@ -1,0 +1,723 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{R\mathcal Hom}
+\newcommand{\muhom}{\mu hom}
+\newcommand{\Loc}{\operatorname{Loc}}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\End}{End}
+\title{Local comparison of an actual harmonic lattice sheaf\\
+with an integral Milnor model}
+\author{}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An actual harmonic norm-lattice sheaf with full smooth finite
+embedded spectral surface is locally, after a constant
+$\GL_r(\Q_2)$ change of basis and matching the primitive phases,
+the norm-lattice sheaf obtained from integral Milnor cohomology.
+The essential point is a vanishing-stalk lemma: the Sato triangle
+upgrades microlocal isomorphisms to an ordinary sheaf isomorphism
+when the common cosphere fiber is finite and both ordinary stalks
+vanish.  The appropriate residue of a strict lattice sheaf has
+exactly this vanishing property.
+This is a local comparison theorem.  It supplies local lifts of
+the \emph{given} sheaf, but does not glue those lifts or prove
+global ramification parity.
+\end{abstract}
+
+\section{A vanishing-stalk microlocal comparison lemma}
+
+Let $M$ be a real analytic manifold, $m\in M$, and $k$ a field.
+All sheaves in this section are bounded real-constructible
+complexes with finite-dimensional stalks.
+Write $\dot\pi:T^*M\setminus0_M\to M$ for the punctured
+cotangent projection, and choose a metric to form the unit
+cosphere bundle $s:S^*M\to M$.
+For a conic complex $\cH$ on $T^*M\setminus0_M$, its restriction
+$\cH^\circ$ to $S^*M$ satisfies
+\begin{equation}\label{eq:cosphere}
+ R\dot\pi_*\cH \simeq Rs_*\cH^\circ.
+\end{equation}
+Indeed the radial factor is $\R_{>0}$, $\cH$ is constant along
+it, and its ordinary cohomology is $k$ in degree zero.
+The map $s$ is proper.
+
+\begin{lemma}[Ordinary morphisms from a vanishing stalk]
+\label{lem:sato}
+Let $F,G$ be as above, with $G_m=0$ in $D(k)$.
+Suppose
+\[
+ \bigl(\SS(F)\cap\SS(G)\bigr)\cap S_m^*M
+       \subset \{p_1,\ldots,p_N\}.
+\]
+Then the canonical microlocalization map induces
+\begin{equation}\label{eq:hom-stalk}
+ (\RHom(F,G))_m
+       \simeq \bigoplus_{i=1}^N \muhom(F,G)_{p_i}.
+\end{equation}
+Consequently every collection of degree-zero microlocal
+morphisms at these covectors is represented by an actual
+derived sheaf morphism on some neighborhood of $m$.
+\end{lemma}
+
+\begin{proof}
+Put $D'F=\RHom(F,k_M)$.  The Sato triangle is
+\begin{equation}\label{eq:sato}
+ D'F\mathbin{\otimes_k^L}G
+ \longrightarrow \RHom(F,G)
+ \longrightarrow R\dot\pi_*
+       \bigl(\muhom(F,G)|_{T^*M\setminus0_M}\bigr)
+ \xrightarrow{+1}.
+\end{equation}
+For a primary reference, this is the triangle in the proof of
+\cite[proof of Corollary 5.6.4]{KS}, together with
+\cite[Proposition 5.6.3]{KS}.
+The first term of \eqref{eq:sato} has zero stalk at $m$,
+because $G_m=0$.
+Moreover
+\[
+ \operatorname{supp}\muhom(F,G)
+       \subset \SS(F)\cap\SS(G)
+\]
+by \cite[(5.5.3)]{KS}.
+Using \eqref{eq:cosphere} and proper base change therefore
+identifies the stalk of the third term with the cohomology of
+a complex supported at the indicated finite set in $S_m^*M$.
+That is the direct sum in \eqref{eq:hom-stalk}.
+
+Finally, the meaning of the left side in degree zero is
+\begin{equation}\label{eq:germ}
+ H^0(\RHom(F,G))_m
+ =\underset{m\in V}{\mathop{\rm colim}}\,
+   \Hom_{D^b(k_V)}(F|_V,G|_V).
+\end{equation}
+This follows by computing internal derived Hom and passing
+to the filtered colimit over open neighborhoods.
+The corresponding degree-zero microlocal stalk is
+$\Hom_{D^b(k_M;p_i)}(F,G)$, by
+\cite[Proposition 6.1.2]{KS}.
+Thus \eqref{eq:hom-stalk} gives a genuine morphism germ, not
+merely a roof in a microlocal localization.
+In particular we have \emph{not} identified
+$(\RHom(F,G))_m$ with $R\Hom_k(F_m,G_m)$.
+\end{proof}
+
+\begin{corollary}[Local uniqueness with zero stalks]
+\label{cor:unique}
+Suppose $F_m=G_m=0$ and, on a neighborhood of the cotangent
+fiber over $m$, both nonzero microsupports are contained in
+the same smooth conic Lagrangian $\Lambda$.
+Assume $\Lambda\cap S_m^*M=\{p_1,\ldots,p_N\}$ is finite,
+and that $F$ and $G$ are simple along $\Lambda$ with the
+same microlocal shifts.  Then $F$ and $G$ are isomorphic on
+some neighborhood of $m$.
+If $k=\F_2$, their isomorphism \emph{germ} is unique.
+In particular, with multiplication given by composition,
+\[
+ \End_{\mathrm{germ},m}(F)\simeq k^N.
+\]
+\end{corollary}
+
+\begin{proof}
+The local normal form for a simple sheaf on a smooth
+Lagrangian gives
+\[
+ \muhom(F,G)_{p_i}\simeq k[0].
+\]
+One may straighten $\Lambda$ by a quantized contact
+transformation and apply the conormal normal form:
+see \cite[Proposition 6.2.2;
+Theorem 7.4.1; Section 7.2]{KS}.
+The equal-shift assumption is important here.
+Choose a nonzero element at each $p_i$.  It represents an
+isomorphism in the localized category, and
+Lemma~\ref{lem:sato} lifts the collection to a morphism
+$u:F|_V\to G|_V$ on a neighborhood $V$ of $m$.
+
+Let $C=\Cone(u)$.  At every $p_i$ the morphism is
+microlocally invertible, while
+$\SS(C)\subset\SS(F)\cup\SS(G)$.
+Thus $\SS(C)\cap S_m^*M$ is empty.
+Closedness of microsupport and compactness of the
+cosphere fiber imply, after shrinking $V$, that
+$\SS(C)\cap S^*V$ is empty.
+The complex $C|_V$ is then locally constant.
+Its stalk at $m$ is zero, so it is zero on a smaller
+connected neighborhood.  This proves the asserted
+ordinary isomorphism.
+
+The isomorphism germs are in bijection with
+$(k^\times)^N$ by \eqref{eq:hom-stalk}--\eqref{eq:germ}.
+For $k=\F_2$ this set is a singleton.
+The same maps with $G=F$ preserve composition and identify
+the identity at each microlocal point with $1\in k$,
+giving the displayed endomorphism ring.
+\end{proof}
+
+\begin{remark}
+The conclusion does not assert that a microlocal object
+usually determines its ambient sheaf.
+Here the zero ordinary stalk kills the first term of
+\eqref{eq:sato}, and the finite cosphere fiber permits
+proper base change.  Neither hypothesis should be omitted
+from this argument.
+\end{remark}
+
+\section{The residue at an isolated central phase}
+
+Set $A=\Z_2$, $K=\Q_2$, and $k=\F_2$.
+Let $U$ be a small connected neighborhood of a point $x_0$.
+An actual continuous family of additive norms $\nu_x$ on
+$K^r$ defines the strict lattice sheaf
+\[
+ \cP_{(x,t)}=\{v:\nu_x(v)>t\},\qquad
+ \cP_{(x,t+1)}=2\cP_{(x,t)}.
+\]
+Trivialize its rational local system on $U\times\R$.
+Fix one norm jump $\theta$ at $x_0$, modulo integers.
+Choose $\delta>0$ so that the interval
+$I=(\theta-\delta,\theta+\delta)$ contains no other
+central jump and has length less than one.
+Put
+\[
+ L_-=\cP_{(x_0,\theta-\delta)},\qquad
+ L_+=\cP_{(x_0,\theta+\delta)}.
+\]
+The endpoints can be moved slightly into constant collars.
+Continuity in the sup metric on norms, followed by
+shrinking $U$, gives on $U\times I$
+\begin{equation}\label{eq:bounds}
+ 2L_-\subset L_+\subset\cP\subset L_-.
+\end{equation}
+The sheaf is the indicated constant lattice in the
+lower and upper collars respectively.
+Indeed there is a positive gap between either collar
+level and every value of the central norm on $K^r$.
+A sufficiently small sup-norm perturbation preserves
+all the corresponding strict inequalities.
+
+The ordinary quotient
+\begin{equation}\label{eq:residue}
+ F=\cP/(L_+)_{{U\times I}}
+       \ \subset\ (L_-/L_+)_{{U\times I}}
+\end{equation}
+is a $k$-sheaf.
+It is a subsheaf of a constant vector space, equals that
+space in the lower collar, and is zero in the upper collar.
+Most importantly, at $m=(x_0,\theta)$ one has
+\begin{equation}\label{eq:zero}
+ F_m=0.
+\end{equation}
+The strict inequality defining $\cP$ makes its value
+at the central jump equal to the lattice immediately
+\emph{after} that jump, namely $L_+$.
+
+Suppose now that $\cP$ is the actual harmonic lattice
+sheaf of \cite{Forward}, with full reduced smooth finite
+embedded spectral surface.
+That note proves real constructibility and the exact
+nonzero microsupport
+\[
+ \Lambda=
+ \{(x,\vartheta(q);-\tau\operatorname{Re}\ell(q),\tau):
+       \pi(q)=x,\ \tau>0\}.
+\]
+Here $\ell(q)$ is the spectral covector and
+$d\vartheta=\operatorname{Re}\lambda_{\rm Liouv}$.
+The exact sequence defining \eqref{eq:residue} shows
+that $F$ has the same nonzero microsupport in this
+window and the same normalized simple microstalk $k$.
+The cosphere fiber over $m$ consists of finitely many
+distinct covectors, one for each spectral point over
+$x_0$ whose phase is $\theta$.
+Distinctness uses the \emph{embedded} spectral surface.
+
+\begin{lemma}[Recovering the ambient vector-space map]
+\label{lem:bottom}
+Let $F\subset V_{U\times I}$ and $G\subset V'_{U\times I}$
+be ordinary subsheaves of finite-dimensional constant
+$k$-vector spaces.  Suppose both equal their ambient
+spaces in a lower collar and are downward monotone:
+every local vector section present at $(x,t)$ remains
+present at $(x,s)$ for $s<t$.
+Every sheaf isomorphism $F\to G$ on such a cylinder is
+induced by its constant linear isomorphism
+$V\to V'$ on the lower collar.
+\end{lemma}
+
+\begin{proof}
+The isomorphism on the connected lower collar is a fixed
+linear map $a:V\to V'$.
+For a vector $v$ in the stalk of $F$ at $(x,t)$, its
+constant section extends down the vertical interval
+to the lower collar.
+This can be done on a narrow open tube: local existence
+at the top and downward monotonicity provide such a
+tube after shrinking its spatial width.
+Its image in the constant ambient sheaf $V'$ is locally
+constant and equals $a(v)$ at the bottom.
+It therefore equals $a(v)$ at the top as well.
+This proves the assertion at every stalk.
+\end{proof}
+
+\section{Comparison with the integral Milnor construction}
+
+For each spectral point over $x_0$ in the selected
+phase cluster, construct the integral Milnor sheaf
+of \cite{MilnorModel}, including the graph case.
+Its generating critical values are primitives of
+the same spectral one-forms.  Adjust their constants
+to agree with the actual phase $\vartheta$.
+The resulting direct sum is an ordinary sheaf
+\[
+ \cW_A\subset (\Lambda_A)_{U\times I}
+\]
+with both $\cW_A$ and its quotient stalkwise free over
+$A$, lower value $\Lambda_A$, upper value zero,
+and clean normalized microstalk $A$.
+Its stalk at $m$ is zero.
+For one source germ this follows because all critical
+points coalesce at the central critical value:
+the closed central sublevel includes the whole
+vanishing block and has zero reduced cohomology,
+as in the closed-sublevel argument of \cite{MilnorModel}.
+Direct sums preserve the assertion.
+Consequently
+\[
+ G=\cW_A\otimes_A k\subset(\Lambda_A/2\Lambda_A)_{U\times I}
+\]
+is ordinary, has $G_m=0$, and has the same smooth
+microsupport and microlocal shifts as $F$.
+The shifts agree at ordinary front points, where both
+are decreasing ordinary sheaves with one-dimensional
+jump, and hence agree on the smooth Lagrangian germ.
+
+\begin{theorem}[Actual local Milnor comparison]
+\label{thm:comparison}
+Let $\cP$ be the lattice sheaf of an actual
+$\GL_r(\Q_2)$-building harmonic map, and assume its
+full degree-$r$ spectral surface is reduced, smooth,
+finite over the base, and embedded in the cotangent
+bundle.  Around every base point $x_0$, there is a
+neighborhood $U$ and a constant $\GL_r(\Q_2)$ change
+of basis identifying the actual periodic lattice
+sheaf with a direct sum of the integral Milnor
+norm-lattice models for the spectral germs over
+$x_0$.  Their primitive phases are matched to those
+of the actual map, including their constants modulo
+the period.
+
+In particular, this compares the \emph{given}
+harmonic lattice sheaf, not just some harmonic map
+with the same spectral covectors.
+\end{theorem}
+
+\begin{proof}
+First work in one phase window.
+Corollary~\ref{cor:unique} applied to $F$ and $G$
+gives a unique isomorphism germ at $m$.
+Choose a product neighborhood on which it is
+represented.  Shrink the spatial neighborhood
+further so that all phases of this cluster lie
+strictly between two levels within that product
+neighborhood.  These levels provide lower and
+upper constant collars for both sheaves.
+Lemma~\ref{lem:bottom} then identifies the isomorphism
+with one fixed vector-space isomorphism
+\[
+ a:\Lambda_A/2\Lambda_A\xrightarrow{\ \sim\ }L_-/L_+.
+\]
+In particular their dimensions agree.
+
+Choose a decomposition of the lattice pair
+\[
+ L_-=\Lambda\oplus C,\qquad
+ L_+=2\Lambda\oplus C.
+\]
+Such a decomposition exists by an adapted basis of
+$L_-/2L_-$.
+Every lattice between these two endpoints is
+\[
+ C\oplus
+ \{v\in\Lambda:v\bmod2\Lambda\in F_{(x,t)}\}.
+\]
+Lift $a$ to any $A$-linear isomorphism
+$\widetilde a:\Lambda_A\to\Lambda$.
+Because $\cW_A$ is saturated,
+the inverse image of $G$ in $\Lambda_A$ is
+$\cW_A+2\Lambda_A$.
+Thus $\widetilde a$ identifies this Milnor lattice
+model with the actual active summand of $\cP$.
+This is an integral lattice identification, obtained
+\emph{after} the $k$-sheaf comparison; they are not
+being conflated.
+
+It remains to make the choices for different phase
+clusters compatible.  The central norm has a
+periodic lattice chain.  Choose one basis adapted
+to that chain, and group the basis vectors by their
+distinct central weights modulo $\Z$.
+This gives $K^r=\bigoplus_j V_j$.
+On a sufficiently small neighborhood of $x_0$,
+the lattice endpoints in every intervening gap
+are fixed.
+In the $j$th phase window, only the graded quotient
+belonging to $V_j$ can vary: its endpoints have
+the form $\Lambda_j\oplus C_j$ and
+$2\Lambda_j\oplus C_j$.
+The elementary inverse-image description just used
+therefore splits \emph{all} nearby lattices according
+to this one decomposition.
+No additional building unique-continuation claim is
+required.
+
+Apply the one-window comparison separately to all
+the $V_j$, and take the direct sum of the lifted
+matrices.  It identifies the lattices in every
+phase window and every constant gap.
+It commutes with scalar multiplication by $2$,
+so it identifies the whole periodic sheaf on
+$U\times\R/\Z$.
+\end{proof}
+
+\begin{corollary}[Local towers for the actual sheaf]
+\label{cor:towers}
+For the actual $\cP$ in Theorem~\ref{thm:comparison},
+the refined ramified lattice sheaf over
+$O=\Z_2[1+\sqrt3]$ admits, over a sufficiently small
+$U\times\R/\Z$, all the ordinary ambient lifts of
+\cite{Periodic}.
+Their normalized microstalks are $O/(\varpi^n)$,
+where $\varpi=1+\sqrt3$.
+Their second layer is the canonical ramified descent
+self-extension of the actual sheaf, and their
+rational period is
+\[
+ 2-\frac{2}{\varpi^2}\eta^2
+ \quad\text{over }O[\eta]/(\eta^n).
+\]
+In particular the canonical self-extension has
+square zero on this local base, with the allowed
+higher-order rational deformation.
+\end{corollary}
+
+\begin{proof}
+Apply \cite{Periodic} to the integral Milnor summands,
+translate their time windows to the matched phases,
+and take their direct sum.
+Conjugate by the constant $K$-matrix in
+Theorem~\ref{thm:comparison}.
+Coefficient extension and its conjugation involution
+commute with this matrix, so the identification of
+the canonical second layer is preserved.
+The asserted period and the compatibility of the
+successive layers are those of \cite{Periodic}.
+No claim of unchanged scalar-$2$ rational monodromy
+is made when $n\ge3$.
+\end{proof}
+
+\section{The remaining gluing issue}
+
+In one fixed active window, after identifying the
+two bottom vector spaces, the residue isomorphism
+is unique.  Its integral matrix lifts form a torsor
+under
+\begin{equation}\label{eq:kernel}
+ \ker\bigl(\GL_d(\Z_2)\longrightarrow\GL_d(\F_2)\bigr)
+       =1+2M_d(\Z_2).
+\end{equation}
+Every element of this kernel fixes every actual
+lattice in the window: those lattices are inverse
+images of subspaces modulo $2$.
+Conversely an integral automorphism of this
+active norm germ induces an automorphism of $F$,
+which is the identity by
+Corollary~\ref{cor:unique}; restricting to the
+bottom collar shows that its reduction is the
+identity.  Thus \eqref{eq:kernel} is exactly
+the active-block ambiguity.
+For the full central periodic chain the analogous
+ambiguity is the kernel of the parahoric action
+on its graded residue spaces, again a pro-$2$
+group.
+
+This calculation does not produce integral
+transition maps for $\cW_A$ on overlaps.
+A matrix in \eqref{eq:kernel} fixes
+$\cW_A+2\Lambda_A$ but need not preserve
+$\cW_A$ itself.
+For example, on a stalk with integral line
+$\Z_2e_1\subset\Z_2^2$, the matrix
+$1+2E_{21}$ preserves its inverse image modulo
+$2$ but sends the line to
+$\Z_2(e_1+2e_2)$.
+Moreover the central lattice chains and active
+windows themselves change between different
+base charts, so a single global congruence
+subgroup has not been identified.
+
+Even if one organized a particular overlap
+problem entirely inside a pro-$2$ kernel, this
+would not eliminate a sign obstruction:
+$-1\in1+2\Z_2$, and multiplication by $-1$ is
+invisible modulo $2$ but acts nontrivially on an
+integral rank-one microstalk.
+There is no odd-order averaging argument for
+this kernel.
+The companion calculation \cite{Congruence} lifts
+each individual congruence correction through the
+polynomial tower, with microlocally zero composition
+defect in a fixed model.  Its explicit Cech formula
+shows that these corrections change the global
+sign cocycle only by a coboundary; they do not
+establish its numerical vanishing.  That note also
+gives an actual fold obstruction to a lifting rule
+compatible with all natural restrictions to
+individual regular sheets.
+Accordingly the theorem removes a local
+\emph{comparison} gap, including arbitrary
+smooth caustics, but leaves the global gluing
+and numerical ramification-parity questions open.
+
+\section{Finite dyadic coefficient fields}
+
+The comparison argument is not specific to the residue
+field $\F_2$.
+Let $K_0/\Q_2$ be finite, let $A_0$ be its valuation
+ring, choose a uniformizer $\pi_0$, and write
+$k_0=A_0/(\pi_0)$.
+Normalize the original norm so that multiplication
+by $\pi_0$ shifts time by one.
+
+\begin{corollary}\label{cor:dyadic}
+For an actual harmonic $\GL_r(K_0)$ norm-lattice
+sheaf with full smooth reduced finite embedded
+spectral surface, Theorem~\ref{thm:comparison}
+holds with $A_0,K_0,k_0,\pi_0$ in place of
+$\Z_2,\Q_2,\F_2,2$.
+The residue isomorphism germs form a torsor under
+$(k_0^\times)^s$, where $s$ is the number of
+spectral points in the central phase cluster.
+They need not be unique.
+
+Put
+\[
+ E=K_0(\xi),\qquad \xi^2=\pi_0,\qquad
+ O=A_0[\xi],\qquad B_n=O[\eta]/(\eta^n).
+\]
+For the actual refined $O$-norm sheaf $P_E$,
+there is, locally on $U\times\R/\Z$, a compatible
+ordinary ambient tower $\mathcal E_n$ with free
+$B_n$-stalks of rank $r$, associated graded
+pieces $P_E$, and normalized microstalks
+$O/(\xi^n)$ on both refined components.
+Its second layer is the canonical quadratic
+descent extension
+\begin{equation}\label{eq:dyadic-descent}
+ 0\longrightarrow P_E\xrightarrow{j}
+ O\otimes_{A_0}\operatorname{Res}_{A_0}P_E
+ \xrightarrow{m}P_E\longrightarrow0,
+ \quad
+ \begin{cases}
+ j(p)=\xi\otimes T(p)-1\otimes\xi T(p),\\
+ m(a\otimes p)=ap,
+ \end{cases}
+\end{equation}
+where $T$ is coefficient conjugation, $\sigma(\xi)=-\xi$.
+The rational period of $\mathcal E_n$ is
+$\pi_0-\eta^2$.
+In particular the square of the extension
+\eqref{eq:dyadic-descent} vanishes on this local base.
+\end{corollary}
+
+\begin{proof}
+The clean-microsupport argument of \cite{Forward}
+applies over $K_0$: replace its uniformizer $2$ by
+$\pi_0$ and its finite residue field by $k_0$.
+The norm estimate, finite lattice-quotient
+resolution, local building splitting, and
+smooth-Lagrangian propagation are unchanged.
+Thus the actual isolated residue is an ordinary
+simple $k_0$-sheaf with zero central stalk.
+The integral Milnor sheaf with coefficients
+$A_0$ has free stalks and free quotients, since
+the integral Milnor construction has this
+property before coefficient extension.
+Corollary~\ref{cor:unique}, now over $k_0$, and
+the surjectivity
+$\GL_d(A_0)\to\GL_d(k_0)$ prove the comparison.
+The simultaneous central-chain splitting is
+the same elementary lattice argument as before.
+Its residue automorphisms are
+$(k_0^\times)^s$ by the endomorphism calculation.
+
+The polynomial $z^2-\pi_0$ is Eisenstein, so
+$E/K_0$ is a totally ramified quadratic extension
+and its valuation ring is indeed $O=A_0[\xi]$.
+For one matched Milnor summand, write
+$\cW_{A_0}\subset L=A_0^d$ on a window
+$I=(-a,a)$, $a<1/4$, with endpoint values $L,0$.
+The refined actual model has first and second
+windows
+\[
+ P_E=\cW_O+\xi L_O,\qquad
+ P_E=\xi\cW_O^++\pi_0L_O,
+\]
+where the superscript denotes translation by
+$1/2$.  In an original norm basis, the two
+contributions to each scalar coefficient
+$a+\xi b$ have opposite valuation parity and
+cannot cancel.  Consequently, in doubled
+normalization,
+\[
+ \nu_E(v+\xi w)=
+ \min\{2\nu_0(v),\,1+2\nu_0(w)\}.
+\]
+The whole-vector minima may tie through
+different basis coordinates; this does not
+affect the coordinatewise calculation.
+The formula verifies the two windows and
+shows that conjugation preserves the refined
+norm sheaf.
+
+Define
+\[
+ f=\xi-\eta,\qquad g=\xi+\eta,\qquad
+ h=fg=\pi_0-\eta^2.
+\]
+On the two windows set
+\begin{equation}\label{eq:dyadic-windows}
+ \mathcal E_n=
+ \begin{cases}
+ \cW_{B_n}+fL_{B_n},&t\in I,\\
+ f\cW_{B_n}^{+}+hL_{B_n},&t\in I+1/2.
+ \end{cases}
+\end{equation}
+The intermediate constant values are
+$L_{B_n}, fL_{B_n}, hL_{B_n}$.
+Glue on these collars and impose the deck map
+$(t,v)\mapsto(t+1,hv)$.
+The elements $f,g,h$ are regular in $B_n$ and
+invertible after inverting $\xi$.
+Splitting each stalk of $\cW$ inside $L$ gives
+$W_{B_n}\oplus fW'_{B_n}$ in the first window
+and $fW_{B_n}\oplus hW'_{B_n}$ in the second.
+This proves freeness and the compatible
+$\eta$-filtrations.
+The polynomial exact sequence used in
+\cite{Periodic} gives the local microcomplexes
+\[
+ [B_n\xrightarrow{f}B_n],
+ \qquad [B_n\xrightarrow{g}B_n].
+\]
+Their only normalized cohomology is
+$O/(\xi^n)$, with $\eta$ acting as $\xi$ and
+$-\xi$, respectively.
+The same exact sequence excludes additional
+microsupport; constant collars introduce none.
+
+For completeness, the canonical second-layer
+signs can be checked without using the
+$\Q_2(\sqrt3)$ calculation.
+In bases adapted to $W\subset L$, an arrow
+of the polynomial lattice model is
+$F_0+zF_1$, where $F_0,F_1$ have coefficients
+in $A_0$ and $F_1$ lands in the unscaled
+target $W$-coordinates.
+If $C$ is the semilinear matrix of $T$ in
+the target $O$-basis, then in the left-$O$
+basis $(1\otimes e,1\otimes\xi e)$ the kernel
+map in \eqref{eq:dyadic-descent} is
+$(\xi\sigma(C),-\sigma(C))$.
+The section defect of $F_0+\xi F_1$ is
+$(-\xi F_1,F_1)$.
+Since $C\sigma(C)=1$, its preimage under
+$j$ is $-CF_1$.
+On the first window
+$C=\operatorname{diag}(1,-1)$, giving
+$-F_1$; on the second
+$C=\operatorname{diag}(-1,1)$, giving
+$+F_1$.
+These are precisely the $\eta$-coefficients
+of $F_0+fF_1$ and $F_0+gF_1$.
+
+The identifications agree on the common
+$fL_{B_2}$ collar.  At the period seam
+$h=\pi_0$ in $B_2$, and
+\[
+ 1\otimes\pi_0p=\pi_0(1\otimes p),
+ \qquad j(\pi_0p)=\pi_0j(p),
+\]
+because $\pi_0\in A_0$ is fixed by conjugation.
+Thus the second-layer isomorphism respects
+the subobject, quotient, and whole-circle
+descent, not just individual walls.
+The third layer supplies a blended
+self-extension and proves the stated
+Yoneda-square vanishing.
+Finally take direct sums over phase clusters
+and conjugate back to the actual norm sheaf
+by the constant $K_0$-matrix from the local
+comparison.
+\end{proof}
+
+\begin{remark}
+This corollary uses a different convenient
+quadratic extension, even when $K_0=\Q_2$.
+It does not replace or modify the
+$\Q_2(\sqrt3)$ tower of
+Corollary~\ref{cor:towers}.
+If $a=v_{K_0}(2)$, then $v_E(2)=2a$.
+The coefficients $O/(\xi^n)$ distinguish
+$-1$ from $1$ for the first time at
+$n=2a+1$.
+In particular, when $a>1$, the existence of
+a third layer or the vanishing of this
+Yoneda square must not be identified with
+the vanishing of the microlocal sign
+obstruction.  No such identification or
+global gluing is asserted here.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{KS}
+M.~Kashiwara and P.~Schapira,
+\emph{Microlocal study of sheaves},
+Ast\'erisque \textbf{128} (1985).
+\url{https://webusers.imj-prg.fr/~pierre.schapira/BooksMono/Ast128.pdf}.
+\bibitem{Forward}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf},
+companion note \path{harmonic_lattice_microsupport.tex}.
+\bibitem{MilnorModel}
+\emph{Milnor lattice models for arbitrary smooth local spectra},
+companion note \path{general_local_milnor_lattice_models.tex}.
+\bibitem{Periodic}
+\emph{Periodic polynomial lattice lifts with deformed rational
+monodromy}, companion note
+\path{periodic_polynomial_lattice_lifts.tex}.
+\bibitem{Congruence}
+\emph{Congruence corrections to local polynomial lattice lifts},
+companion note \path{congruence_overlap_lifts.tex}.
+\end{thebibliography}
+\end{document}

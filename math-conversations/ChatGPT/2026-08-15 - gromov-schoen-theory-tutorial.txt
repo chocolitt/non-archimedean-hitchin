@@ -1,0 +1,762 @@
+Gromov-Schoen Theory Tutorial
+=============================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-08-15 17:40 EDT ──
+
+Gromov-Schoen associate, to a p-adic local system on a Riemannian manifold, a harmonic map to an affine building. Can you give me a tutorial on this theory?
+
+
+── ASSISTANT ──
+
+# From a \(p\)-adic local system to a harmonic map into a building
+
+The basic construction is the non-Archimedean analogue of the harmonic-metric construction for real or complex representations:
+
+\[
+\boxed{
+\text{\(K\)-local system}
+\;\longleftrightarrow\;
+\rho:\pi_1(M)\to G(K)
+\;\longrightarrow\;
+\pi_1(M)\curvearrowright \mathscr B(G,K)
+\;\longrightarrow\;
+u_\rho:\widetilde M\to \mathscr B(G,K).
+}
+\]
+
+Here \(K\) is a non-Archimedean local field, \(\mathscr B(G,K)\) is the affine Bruhat–Tits building, and
+
+\[
+u_\rho(\gamma x)=\rho(\gamma)\,u_\rho(x).
+\]
+
+The last arrow is an analytic existence theorem, not a purely formal construction: one minimizes Dirichlet energy among \(\rho\)-equivariant maps. Gromov and Schoen developed the required harmonic-map theory for singular nonpositively curved targets and applied it to \(p\)-adic superrigidity; Korevaar and Schoen subsequently formulated the corresponding Sobolev and variational theory for general metric-space targets. :chatgpt-content-reference{index="0"}
+
+---
+
+## 1. The input: a \(p\)-adic local system
+
+Let \(M\) be a connected Riemannian manifold and put
+
+\[
+\Gamma=\pi_1(M,x_0).
+\]
+
+Let \(K\) be a finite extension of \(\mathbf Q_p\), or more generally a locally compact discretely valued field. Write
+
+\[
+v:K^\times\to\mathbf Z,\qquad
+\mathcal O_K=\{a:v(a)\geq 0\},
+\]
+
+and choose a uniformizer \(\varpi\).
+
+A rank-\(n\) \(K\)-local system \(\mathbb V\) on \(M\) is, after choosing a basis of \(\mathbb V_{x_0}\), equivalent to a representation
+
+\[
+\rho:\Gamma\longrightarrow GL_n(K),
+\]
+
+well-defined up to conjugacy. More generally, a \(G\)-local system gives a representation into \(G(K)\), where \(G\) is a reductive algebraic group over \(K\).
+
+The Archimedean comparison is:
+
+\[
+\begin{array}{ccc}
+\rho:\Gamma\to G(\mathbf R)
+&\rightsquigarrow&
+\widetilde M\to G(\mathbf R)/K_\infty,\\[4pt]
+\rho:\Gamma\to G(K)
+&\rightsquigarrow&
+\widetilde M\to \mathscr B(G,K).
+\end{array}
+\]
+
+Thus the building plays the role of the symmetric space. Unlike the real case, there is generally no single conjugacy class of maximal compact subgroups; different vertices or facets of the building encode different parahoric or compact-open subgroups. :chatgpt-content-reference{index="1"}
+
+---
+
+## 2. What is the affine building?
+
+For a semisimple \(K\)-group \(G\), the building
+
+\[
+X=\mathscr B(G,K)
+\]
+
+is a piecewise Euclidean, complete CAT(0) space. It is covered by **apartments**, each isometric to a Euclidean space
+
+\[
+A\simeq X_*(S)\otimes_{\mathbf Z}\mathbf R,
+\]
+
+where \(S\) is a maximal \(K\)-split torus. Different apartments are glued by affine Weyl-group transformations.
+
+The CAT(0) condition can be expressed by the strong convexity inequality
+
+\[
+d(y,z_t)^2
+\leq
+(1-t)d(y,z_0)^2+t\,d(y,z_1)^2
+-t(1-t)d(z_0,z_1)^2,
+\]
+
+where \(z_t\) is the constant-speed geodesic from \(z_0\) to \(z_1\). In particular, geodesics are unique, distance functions are convex, and energy behaves convexly under pointwise geodesic interpolation. Gromov–Schoen’s analysis exploits precisely these properties. :chatgpt-content-reference{index="2"}
+
+### The model for \(GL_n\)
+
+For \(V=K^n\), an apartment can be described using additive non-Archimedean norms. Given a basis \(e_1,\dots,e_n\) and a vector
+
+\[
+\mathbf x=(x_1,\dots,x_n)\in\mathbf R^n,
+\]
+
+define
+
+\[
+\nu_{\mathbf x}\left(\sum_i a_i e_i\right)
+=
+\min_i\{v(a_i)+x_i\}.
+\]
+
+It satisfies
+
+\[
+\nu(av)=v(a)+\nu(v),\qquad
+\nu(v+w)\geq\min\{\nu(v),\nu(w)\}.
+\]
+
+Changing \(\mathbf x\) by \(c(1,\dots,1)\) rescales the norm. Consequently,
+
+\[
+\mathscr B(PGL_n,K)
+\quad\text{has apartments}\quad
+\mathbf R^n/\mathbf R(1,\dots,1).
+\]
+
+Vertices are represented by homothety classes of \(\mathcal O_K\)-lattices in \(K^n\). The norm model for \(p\)-adic vector spaces was developed by Goldman and Iwahori, while the general building construction is due to Bruhat and Tits. :chatgpt-content-reference{index="3"}
+
+For \(GL_n\) itself one should often use the **enlarged building**
+
+\[
+\mathscr B^e(GL_n,K)
+\simeq
+\mathscr B(PGL_n,K)\times\mathbf R.
+\]
+
+The extra \(\mathbf R\)-coordinate records overall scaling. The reduced \(PGL_n\)-building forgets scalar monodromy.
+
+Concretely, the character
+
+\[
+v\circ\det\circ\rho:\Gamma\to\mathbf Z
+\]
+
+is invisible in \(\mathscr B(PGL_n,K)\), but appears as translation in the extra Euclidean factor. Equivalently, it can be represented by an ordinary real harmonic \(1\)-form on \(M\).
+
+---
+
+## 3. The map is equivariant, not ordinarily defined on \(M\)
+
+The monodromy representation gives an isometric action
+
+\[
+\Gamma\curvearrowright X,
+\qquad
+\gamma\cdot P=\rho(\gamma)P.
+\]
+
+The relevant map is
+
+\[
+u:\widetilde M\longrightarrow X
+\]
+
+satisfying
+
+\[
+u(\gamma x)=\rho(\gamma)u(x).
+\]
+
+Equivalently, form the associated bundle
+
+\[
+\mathcal X_\rho
+=
+(\widetilde M\times X)/\Gamma
+\longrightarrow M,
+\]
+
+where
+
+\[
+\gamma\cdot(x,P)
+=
+(\gamma x,\rho(\gamma)P).
+\]
+
+Then a \(\rho\)-equivariant map is exactly a section of \(\mathcal X_\rho\).
+
+For a \(GL_n(K)\)-local system, such a section can be interpreted as a continuously varying non-Archimedean norm on the fibers of \(\mathbb V\), up to scale if one uses the reduced building. This is why \(u\) is often called a **non-Archimedean harmonic metric**.
+
+A harmonic metric is not generally a choice of lattice at every point. Vertices correspond to lattices, but a nonconstant continuous map from a connected manifold cannot remain in the discrete vertex set. Interior points of simplices correspond to weighted norms or filtrations.
+
+Conjugating \(\rho\) by \(g\in G(K)\) replaces \(u\) by \(g\circ u\), so the construction is intrinsic to the isomorphism class of the local system.
+
+---
+
+## 4. Energy for a metric-space-valued map
+
+There is no smooth tangent bundle \(TX\) at the walls of a building, so the usual expression
+
+\[
+\frac12\int_M |du|^2
+\]
+
+cannot initially be used.
+
+For a map \(u:M\to X\), the Korevaar–Schoen energy is obtained from difference quotients. Schematically,
+
+\[
+E_\varepsilon(u)
+=
+\frac{c_m}{\varepsilon^{m+2}}
+\int_M\int_{B_\varepsilon(x)}
+d_X(u(x),u(y))^2\,dy\,dx,
+\]
+
+and
+
+\[
+E(u)=\limsup_{\varepsilon\to0}E_\varepsilon(u),
+\]
+
+with a dimension-dependent normalization. For smooth Euclidean targets, this recovers
+
+\[
+E(u)=\frac12\int_M |du|^2\,d\operatorname{vol}_M.
+\]
+
+For an equivariant map, the energy density is \(\Gamma\)-invariant, so it descends to \(M\); equivalently, one integrates over a fundamental domain in \(\widetilde M\). Gromov and Schoen already use this equivariant-energy viewpoint, and Korevaar–Schoen place it in a general Sobolev-space framework. :chatgpt-content-reference{index="4"}
+
+A map is **harmonic** when it is locally energy minimizing: for every relatively compact domain \(\Omega\subset\widetilde M\), its restriction minimizes energy among maps with the same boundary values.
+
+This variational definition is stronger and more useful than trying to write a formal Laplace equation at points where the image crosses a wall.
+
+### Convexity
+
+Given two equivariant maps \(u_0,u_1\), define \(u_t(x)\) to be the point at parameter \(t\) on the unique geodesic from \(u_0(x)\) to \(u_1(x)\). CAT(0) convexity gives, up to energy-normalization conventions,
+
+\[
+E(u_t)
+\leq
+(1-t)E(u_0)+tE(u_1)
+-t(1-t)\int_M
+\left|\nabla d_X(u_0,u_1)\right|^2.
+\]
+
+Consequences include:
+
+- uniqueness for the Dirichlet problem;
+- compactness of almost-minimizing sequences once their values at one point remain bounded;
+- if \(u_0,u_1\) are both global minimizers, then \(d_X(u_0,u_1)\) is constant.
+
+Global minimizers need not be literally unique: they may differ by translation along a \(\rho(\Gamma)\)-invariant Euclidean factor, or may take values in a nontrivial fixed-point set. :chatgpt-content-reference{index="5"}
+
+---
+
+## 5. The Gromov–Schoen existence theorem
+
+A convenient form of their theorem is the following.
+
+### Theorem
+
+Let \(M\) be complete, \(\Gamma=\pi_1(M)\), and let \(H\) be an almost simple algebraic group over a non-Archimedean local field. Put
+
+\[
+X=\mathscr B(H,K).
+\]
+
+Suppose
+
+\[
+\rho:\Gamma\to H(K)
+\]
+
+has Zariski-dense image and that there exists at least one finite-energy Lipschitz \(\rho\)-equivariant map
+
+\[
+v:\widetilde M\to X.
+\]
+
+Then there exists a finite-energy Lipschitz \(\rho\)-equivariant map
+
+\[
+u:\widetilde M\to X
+\]
+
+of least energy, and \(u\) is locally energy minimizing. :chatgpt-content-reference{index="6"}
+
+For a closed \(M\), the finite-energy competitor is essentially automatic: choose a triangulation of \(M\), define the map on one lift of each vertex, extend equivariantly, and extend over edges and simplices by geodesic coning. Since the quotient has finitely many simplices, the resulting map has finite energy.
+
+For a noncompact manifold, finite energy at infinity is a genuine additional issue.
+
+### Why the Zariski-density hypothesis occurs
+
+Take a minimizing sequence \(u_i\). By performing harmonic replacement on small balls, one obtains uniform local Lipschitz bounds. There are then two possibilities.
+
+#### Bounded case
+
+If \(u_i(x_0)\) remains in a bounded subset of \(X\), local compactness and Sobolev compactness produce a convergent subsequence and hence a minimizer.
+
+#### Escape-to-infinity case
+
+Suppose instead that
+
+\[
+u_i(x_0)\to \xi\in\partial_\infty X.
+\]
+
+For each \(\gamma\in\Gamma\), choose a path in \(\widetilde M\) from \(x_0\) to \(\gamma x_0\). The energy bound gives
+
+\[
+d_X\!\left(u_i(x_0),u_i(\gamma x_0)\right)
+=
+d_X\!\left(u_i(x_0),\rho(\gamma)u_i(x_0)\right)
+\leq C_\gamma.
+\]
+
+Two sequences at uniformly bounded distance converge to the same ideal point, so
+
+\[
+\rho(\gamma)\xi=\xi
+\]
+
+for every \(\gamma\). Thus \(\rho(\Gamma)\) fixes a point of the spherical building at infinity. The stabilizer of such a point is contained in a proper parabolic subgroup of \(H\), contradicting Zariski density. This is the coercivity mechanism in Gromov–Schoen’s proof. :chatgpt-content-reference{index="7"}
+
+Zariski density is sufficient, not necessary. For example, a diagonal representation preserves an apartment and admits an apartment-valued harmonic map. More generally, one often passes to an appropriate invariant subbuilding or reductive subgroup. What causes analytic difficulty is parabolic or unipotent degeneration that allows minimizing sequences to escape without attaining their infimum.
+
+### The bounded case
+
+If \(\rho(\Gamma)\) fixes a point \(P\in X\), then
+
+\[
+u(x)\equiv P
+\]
+
+is equivariant and has zero energy.
+
+For \(GL_n(K)\), bounded or precompact monodromy is equivalent to preserving a suitable non-Archimedean norm; after conjugation, a compact subgroup preserves an \(\mathcal O_K\)-lattice. Thus a constant harmonic metric is the geometric expression of integral or bounded monodromy.
+
+---
+
+## 6. Local regularity: apartments almost everywhere
+
+An energy-minimizing map to a building is locally Lipschitz. The central regularity question is then:
+
+> How often does the image locally lie in one apartment?
+
+Define the regular set
+
+\[
+\mathcal R(u)
+=
+\left\{
+x\in\widetilde M:
+u(B_r(x))\text{ is contained in one apartment for some }r>0
+\right\},
+\]
+
+and the singular set
+
+\[
+\mathcal S(u)=\widetilde M\setminus\mathcal R(u).
+\]
+
+On \(\mathcal R(u)\), choose Euclidean coordinates on an apartment
+
+\[
+A\simeq\mathbf R^r.
+\]
+
+Then locally
+
+\[
+u=(u^1,\dots,u^r)
+\]
+
+and each \(u^j\) is an ordinary harmonic function:
+
+\[
+\Delta u^j=0.
+\]
+
+Thus the target is singular, but the map is governed by classical elliptic PDE away from the set where its image switches apartments.
+
+For locally finite Euclidean buildings, more generally for the \(F\)-connected complexes considered by Gromov–Schoen,
+
+\[
+\dim_{\mathrm H}\mathcal S(u)\leq \dim M-2.
+\]
+
+In particular, for a surface the singular set is discrete. :chatgpt-content-reference{index="8"}
+
+### The blow-up argument
+
+The main ingredients are analogous to the regularity theory of energy-minimizing maps, but adapted to a singular target.
+
+At \(x\in M\), consider schematically
+
+\[
+E_x(r)=\int_{B_r(x)}|\nabla u|^2,
+\]
+
+\[
+I_x(r)=\int_{\partial B_r(x)}
+d_X(u(y),u(x))^2,
+\]
+
+and the frequency or order ratio
+
+\[
+N_x(r)=\frac{rE_x(r)}{I_x(r)}.
+\]
+
+After the appropriate curvature corrections, \(N_x(r)\) is monotone. Rescaling the domain and target produces a tangent map
+
+\[
+u_\infty:\mathbf R^m\to T_{u(x)}X
+\]
+
+that is energy minimizing and homogeneous:
+
+\[
+u_\infty(\lambda z)=\lambda^\alpha u_\infty(z).
+\]
+
+Order-one tangent maps are essentially linear and apartment-valued. Higher-order or branching behavior is confined by dimension reduction to a set of codimension at least two. Gromov–Schoen’s frequency monotonicity and intrinsic differentiability theorem are the main technical core of their paper. :chatgpt-content-reference{index="9"}
+
+### Why codimension two is enough
+
+On the regular set, one may apply Bochner identities and integration by parts as though the target were Euclidean. The codimension estimate is accompanied by cutoff functions \(\eta_i\) vanishing near \(\mathcal S(u)\) and tending to \(1\), with sufficiently small error terms. This permits the regular-set identities to be integrated over all of \(M\). That analytic removability is the bridge from singular-target regularity to rigidity theorems. :chatgpt-content-reference{index="10"}
+
+---
+
+## 7. The basic example: \(PGL_2(K)\) and a tree
+
+For \(G=PGL_2(K)\), the building is a tree \(T_K\).
+
+Its vertices are homothety classes \([L]\) of \(\mathcal O_K\)-lattices
+
+\[
+L\subset K^2.
+\]
+
+Two vertices are adjacent when they have representatives satisfying
+
+\[
+\varpi L\subset L'\subset L
+\]
+
+with \(L/L'\) one-dimensional over the residue field. If the residue field has cardinality \(q\), every vertex has \(q+1\) neighbors.
+
+An apartment is a bi-infinite geodesic. For a basis \(e_1,e_2\), one such apartment has vertices
+
+\[
+L_j=\mathcal O_K\varpi^j e_1+\mathcal O_K e_2,
+\qquad j\in\mathbf Z.
+\]
+
+The element
+
+\[
+g=
+\begin{bmatrix}
+\varpi^m&0\\
+0&1
+\end{bmatrix}
+\in PGL_2(K)
+\]
+
+translates this apartment by \(m\) edges.
+
+### A one-dimensional harmonic map
+
+Let \(M=S^1=\mathbf R/\mathbf Z\) and let
+
+\[
+\rho(1)=g.
+\]
+
+Identify the translation axis of \(g\) with \(\mathbf R\), in edge-length units. Then
+
+\[
+u:\mathbf R\to T_K,\qquad
+u(t)=mt
+\]
+
+satisfies
+
+\[
+u(t+1)=g\,u(t).
+\]
+
+It is a geodesic, hence harmonic. With the conventional \(\frac12\)-normalization,
+
+\[
+E(u)=\frac12m^2.
+\]
+
+This example shows concretely that a nontrivial harmonic metric records valuation growth of monodromy.
+
+### Maps from surfaces to trees
+
+Let \(\Sigma\) be a Riemann surface and
+
+\[
+u:\widetilde\Sigma\to T
+\]
+
+an equivariant harmonic map. Away from its discrete singular set, the image lies in a geodesic. After choosing an orientation of that geodesic, \(u\) is represented locally by a harmonic function \(f\).
+
+Changing orientation replaces
+
+\[
+f\longmapsto -f+c.
+\]
+
+Therefore \(\partial f\) is only defined up to sign, but
+
+\[
+q=(\partial f)^2
+\]
+
+is well-defined. It is a holomorphic quadratic differential. Singular branching can occur only over its zero set. This is the rank-one prototype of the Weyl-invariant differential construction in higher rank. :chatgpt-content-reference{index="11"}
+
+---
+
+## 8. Kähler domains: pluriharmonicity and symmetric differentials
+
+Suppose now that \(M\) is Kähler. Gromov and Schoen prove that a finite-energy equivariant harmonic map into a Euclidean building is **pluriharmonic**.
+
+On a regular neighborhood, where
+
+\[
+u=(u^1,\dots,u^r):U\to A\simeq\mathbf R^r,
+\]
+
+this means
+
+\[
+\partial\bar\partial u^j=0
+\]
+
+for each \(j\). Equivalently, the restriction of \(u\) to every complex curve is harmonic. :chatgpt-content-reference{index="12"}
+
+Let
+
+\[
+\mathfrak a=X_*(S)\otimes_{\mathbf Z}\mathbf R
+\]
+
+be the vector space underlying an apartment. On the regular set one can form
+
+\[
+\theta=\partial u
+\in
+\Omega^{1,0}\otimes\mathfrak a_{\mathbf C}.
+\]
+
+The form \(\theta\) is holomorphic locally, but it depends on the choice of apartment coordinates. Changing apartment acts through the finite Weyl group \(W\). Hence \(\theta\) should be viewed as a **Weyl-valued holomorphic one-form**.
+
+For every homogeneous invariant polynomial
+
+\[
+P\in \mathbf C[\mathfrak a_{\mathbf C}]^W
+\]
+
+of degree \(d\), the expression
+
+\[
+P(\theta)
+\]
+
+is independent of the apartment and gives a symmetric \(d\)-differential on the regular locus. In rank one, \(W=\{\pm1\}\) and the basic invariant is \(P(z)=z^2\), recovering the quadratic differential above.
+
+Extending these tensors across the branching locus is a substantial part of the theory, not merely a formal Hartogs argument. Modern work constructs global symmetric differentials, and in the quasi-projective setting logarithmic symmetric differentials, from unbounded non-Archimedean representations. :chatgpt-content-reference{index="13"}
+
+This is closely analogous to the Higgs field in ordinary nonabelian Hodge theory:
+
+\[
+\begin{array}{c|c}
+\text{Archimedean} & \text{non-Archimedean}\\ \hline
+G(\mathbf R)/K_\infty & \mathscr B(G,K)\\
+\text{harmonic reduction} & \text{harmonic norm}\\
+\text{Higgs field }\theta & \text{Weyl-valued }\partial u\\
+\text{characteristic polynomials} & W\text{-invariant symmetric differentials}.
+\end{array}
+\]
+
+This analogy should not be confused with arithmetic \(p\)-adic Hodge theory or with a full \(p\)-adic Simpson correspondence. The building-valued harmonic map is the metric-geometric part of the picture.
+
+---
+
+## 9. The Gromov–Schoen superrigidity argument
+
+The original application concerns lattices
+
+\[
+\Gamma<Sp(n,1),\qquad n\geq2,
+\]
+
+and lattices in the real rank-one group \(F_4^{-20}\).
+
+Let \(\widetilde M\) be quaternionic hyperbolic space or the Cayley hyperbolic plane, and let
+
+\[
+\rho:\Gamma\to H(K)
+\]
+
+be a representation into an almost simple \(p\)-adic algebraic group.
+
+The proof has four stages.
+
+### 1. Construct a finite-energy competitor
+
+For a nonuniform lattice, the quotient \(M=\Gamma\backslash\widetilde M\) has cusps. Gromov and Schoen construct an equivariant map that is independent of the radial variable far out in each cusp. The exponential decay of cusp volume compensates for the growth of tangential derivatives, yielding finite energy. :chatgpt-content-reference{index="14"}
+
+### 2. Minimize energy
+
+Zariski density prevents escape to the boundary of the building, so the existence theorem produces an equivariant harmonic map
+
+\[
+u:\widetilde M\to\mathscr B(H,K).
+\]
+
+### 3. Apply a Bochner–Corlette vanishing argument
+
+On the regular set, \(u\) is Euclidean-valued, so Corlette’s differential-geometric identities apply. The codimension-two regularity theory supplies cutoff functions allowing the identities to be integrated across the singular set.
+
+For quaternionic hyperbolic space and the Cayley plane, the resulting vanishing theorem forces the Hessian of \(u\) to vanish. A nonconstant map with parallel differential would produce a local Euclidean splitting of the domain, which these negatively curved symmetric spaces do not admit. Therefore
+
+\[
+u\equiv P_0
+\]
+
+is constant. :chatgpt-content-reference{index="15"}
+
+### 4. Convert constancy into bounded monodromy
+
+Equivariance gives
+
+\[
+P_0=u(\gamma x)
+=\rho(\gamma)u(x)
+=\rho(\gamma)P_0.
+\]
+
+Thus \(\rho(\Gamma)\) fixes \(P_0\). Point stabilizers in a Bruhat–Tits building are bounded, so \(\rho(\Gamma)\) is bounded. Gromov and Schoen conclude, in particular, that every representation
+
+\[
+\rho:\Gamma\to GL_N(\mathbf Q_p)
+\]
+
+has precompact image for these lattices. :chatgpt-content-reference{index="16"}
+
+The logical structure is worth remembering:
+
+\[
+\boxed{
+\text{representation}
+\Rightarrow
+\text{building action}
+\Rightarrow
+\text{harmonic map}
+\Rightarrow
+\text{Bochner vanishing}
+\Rightarrow
+\text{constant map}
+\Rightarrow
+\text{fixed point}
+\Rightarrow
+\text{bounded image}.
+}
+\]
+
+---
+
+## 10. Important qualifications
+
+### The construction is not automatic for every noncompact \(M\)
+
+For a closed manifold, finite-energy competitors are easy to construct. For a general complete noncompact manifold, one must prescribe asymptotics or prove energy estimates at the ends. There is also an infinite-energy theory, but it requires additional normalization.
+
+### Zariski density is a coercivity hypothesis
+
+It prevents minimizing sequences from escaping to a parabolic fixed point at infinity. It is not necessary in examples where the representation preserves an apartment or a smaller reductive subbuilding.
+
+### Reduced versus enlarged building matters
+
+For a \(GL_n\)-local system, the reduced \(PGL_n\)-building ignores scalar monodromy. Use the enlarged building, or separately retain the harmonic function corresponding to
+
+\[
+v\circ\det\rho.
+\]
+
+### Harmonicity is variational at the walls
+
+On an apartment, the equation is the ordinary harmonic-map equation. At a wall or branch point, the correct statement is an energy-minimizing condition, not a naïve coordinatewise Laplace equation.
+
+### The affine building and its boundary are different objects
+
+The map takes values in the affine or Euclidean building
+
+\[
+\mathscr B(G,K).
+\]
+
+Its visual boundary is a spherical building. Points of the spherical building correspond to parabolic directions and enter the compactness argument.
+
+### Canonicity requires uniqueness
+
+The action of \(\rho\) is canonical, but the minimizing map may be nonunique if there is an invariant Euclidean factor or a nontrivial fixed-point set. Under appropriate irreducibility assumptions it is unique up to the expected parallel translations.
+
+---
+
+## 11. A useful mental model
+
+A point of the building is a \(p\)-adic norm, lattice filtration, or parahoric datum. Thus a section of \(\mathcal X_\rho\) is a choice
+
+\[
+x\longmapsto \|\cdot\|_x
+\]
+
+of a non-Archimedean norm on the local-system fiber at \(x\), compatible with monodromy.
+
+The harmonic map is the choice that varies as little as possible:
+
+\[
+\boxed{
+\text{Choose norms on the fibers, subject to monodromy, minimizing total variation.}
+}
+\]
+
+CAT(0) convexity gives the variational theory. The only new geometric phenomenon is that the optimal norm may move from one apartment to another. Gromov–Schoen regularity says that this apartment-switching locus has codimension at least two. On a Kähler manifold, the derivative of the optimal norm becomes holomorphic data modulo the Weyl group.
+
+---
+
+## 12. Reading sequence
+
+A productive order is:
+
+1. **Gromov–Schoen**, introduction and §§1–4 for energy, CAT(0) convexity, and minimization; §§5–6 for intrinsic differentiability and the codimension-two theorem; §7 for equivariant maps and the Bochner method; §8 for \(p\)-adic superrigidity.  [Numdam: Harmonic maps into singular spaces and $p, https://www.numdam.org/item/PMIHES_1992__76__165_0/?utm_source=chatgpt.com, 2 additional sources]
+
+2. **Korevaar–Schoen**, *Sobolev spaces and harmonic maps for metric space targets*, for the intrinsic metric-space Sobolev theory.  [Intl Press: SOBOLEV SPACES AND HARMONIC MAPS FOR METRIC ..., https://intlpress.com/site/pub/files/_fulltext/journals/cag/1993/0001/0004/CAG-1993-0001-0004-a004.pdf?utm_source=chatgpt.com]
+
+3. **Bruhat–Tits** and **Goldman–Iwahori**, for the algebraic-group and norm models of buildings.  [Numdam: Groupes réductifs sur un corps local, https://www.numdam.org/item/PMIHES_1972__41__5_0/?utm_source=chatgpt.com, 1 additional source]
+
+4. **Brotbek–Daskalopoulos–Deng–Mese**, for the modern quasi-projective, pluriharmonic, and symmetric-differential theory.  [arXiv: Pluriharmonic maps into buildings and symmetric differentials, https://arxiv.org/abs/2206.11835?utm_source=chatgpt.com, 1 additional source]
+
+The natural next step is to work through the \(PGL_2(K)\)-tree case in full detail, including the Korevaar–Schoen energy, the quadratic differential, and the local model near a branch point.

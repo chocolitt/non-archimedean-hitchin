@@ -1,0 +1,446 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Spec}{\operatorname{Spec}}
+
+\title{Discreteness and arithmetic reduction of nonarchimedean spectral data}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+Fix a compact smooth projective complex variety, a rank, and
+a finite extension of $\Q_p$ with a fixed valuation normalization.
+The spectral data of equivariant building harmonic maps are
+locally constant in the representation and form a locally finite
+subset of the Hitchin base.  Every spectral point of a semisimple
+representation can be realized by a number-field-valued
+representation inside the \emph{same} local field, with exactly
+the same spectral data.  No smoothness or branch hypothesis is
+used for the discreteness assertions.
+These facts do not give a comparison with complex harmonic maps
+and do not prove the missing dyadic ramification parity.
+
+\section{Fixed field and the spectral map}
+
+Let $X$ be a connected smooth projective complex variety,
+equipped with a fixed K\"ahler metric, and let
+$\Gamma=\pi_1(X)$.  Fix a rank $r$ and a finite extension
+$K/\Q_p$.  Write $G=\mathrm{GL}_r(K)$ and let $\mathscr B$
+be its \emph{enlarged} Bruhat--Tits building, including the
+real determinant direction.  Fix its standard metric and
+the valuation normalization once and for all.
+
+The three properties of this action used below are:
+\begin{enumerate}
+\item $\mathscr B$ is a proper metric space and the $G$-action
+is proper and cocompact;
+\item the pointwise stabilizer in $G$ of every compact subset
+of $\mathscr B$ is open;
+\item bounded-energy harmonic maps from a fixed relatively
+compact domain have a uniform Lipschitz bound.
+\end{enumerate}
+For the first two, the reduced building is a locally finite
+simplicial complex with compact open vertex stabilizers.
+A compact set meets finitely many simplices, and fixing their
+vertices fixes those simplices pointwise.  The extra real
+direction is translated by the discrete valuation of the
+determinant; its translation kernel is open, and its inclusion
+makes the full action proper.  Cocompactness follows from
+a compact alcove and a compact interval in the central direction.
+For the third property we use the local energy-to-Lipschitz
+estimate of Korevaar--Schoen \cite[Theorem 2.4.6]{KS}; see also
+the direct application to building maps in \cite[Lemma 5.2]{BDM}.
+
+For a semisimple representation $\rho:\Gamma\to G$, choose
+a $\rho$-equivariant pluriharmonic map
+\[
+ u:\widetilde X\longrightarrow\mathscr B.
+\]
+It is harmonic for the fixed metric.  Its unordered standard
+weight differentials give a point
+\[
+ b(\rho)\in B_r(X):=
+       \bigoplus_{j=1}^r H^0(X,\operatorname{Sym}^j\Omega_X^1).
+\]
+Existence is the standard reductive extension of
+Gromov--Schoen's compact existence and pluriharmonicity results
+\cite[Theorems 7.1 and 7.3]{GS}.  More explicitly, decompose
+the semisimple representation into $K$-irreducible blocks.
+An irreducible block fixes no point at infinity in its reduced
+building: such a point would give an invariant proper flag.
+Thus the existence argument of Theorem 7.1 applies to that
+block; its determinant direction is an ordinary real harmonic
+map.  Take the product in the convex Levi subbuilding for all
+blocks and apply pluriharmonicity.  This explains the reductive
+extension rather than attributing its full scope to the
+Zariski-dense statement of that theorem.
+Spectral uniqueness follows from \cite[Theorem B]{DM},
+which has no Zariski-density hypothesis: any two such maps
+have the same apartment differentials locally almost everywhere.
+The energy $E(\rho)=\int_X e(u)$ is likewise independent of
+this choice.  For $\mathrm{SL}_r$ the determinant direction
+and the degree-one spectral coordinate may be omitted.
+
+\section{Exact persistence on local charts}
+
+\begin{proposition}\label{prop:local}
+The map $\rho\mapsto b(\rho)$ on semisimple representations
+is locally constant for the $K$-adic topology on
+$\Rep(\Gamma,\mathrm{GL}_r)(K)$.
+More strongly, near any chosen equivariant pluriharmonic map,
+the same finitely many local maps can be glued with the nearby
+representation's transition functions.
+\end{proposition}
+\begin{proof}
+Take a finite good cover $\{U_i\}$ of the compact manifold
+$X$, with compact closures inside slightly larger evenly
+covered coordinate neighborhoods, and choose lifts of these
+neighborhoods to $\widetilde X$.  There are finitely many
+deck transformations $\gamma_{ij}\in\Gamma$ identifying
+the lifts on nonempty overlaps.  The local maps $u_i$ satisfy
+\begin{equation}\label{eq:glue}
+ u_i(x)=\rho(\gamma_{ij})u_j(x)
+       \qquad(x\in U_i\cap U_j).
+\end{equation}
+Their images on the relevant compact closures lie in a
+compact subset $C\subset\mathscr B$.
+
+The pointwise stabilizer $H_C$ of $C$ is open.  Evaluation
+of each word $\gamma_{ij}$ is continuous in the
+representation.  There is therefore a neighborhood of
+$\rho$ such that every $\rho'$ in it satisfies
+\[
+ \rho(\gamma_{ij})^{-1}\rho'(\gamma_{ij})\in H_C
+       \quad\text{for all }i,j.
+\]
+Consequently \eqref{eq:glue} holds with $\rho'$ in place
+of $\rho$, with the local maps $u_i$ completely unchanged.
+The deck cocycle, hence also its image under $\rho'$, satisfies
+the triple-overlap relations.  These maps define a section
+of the new flat building bundle, or equivalently a
+$\rho'$-equivariant map $u'$.
+
+Harmonicity and pluriharmonicity are local properties and
+are preserved by the isometric transition maps.  Thus $u'$
+is pluriharmonic, with exactly the original local
+apartment differentials.  If $\rho'$ is semisimple,
+spectral uniqueness identifies these with its associated
+spectral point.  Hence $b(\rho')=b(\rho)$.
+The construction itself does not require asserting that
+semisimplicity is an open condition at every representation.
+\end{proof}
+
+\section{Finite data at bounded energy}
+
+\begin{theorem}\label{thm:energy}
+For every real $E_0\ge0$, the set
+\[
+ \{b(\rho):\rho\text{ semisimple},\ E(\rho)\le E_0\}
+\]
+is finite.
+\end{theorem}
+\begin{proof}
+Fix the cover and lifts from Proposition~\ref{prop:local},
+and a base point $\tilde x_0\in\widetilde X$.
+The local Lipschitz estimate, on a finite collection of
+coordinate balls of radius below the injectivity radius
+of $X$, gives
+\begin{equation}\label{eq:Lip}
+ \operatorname{Lip}(u)\le C_X\sqrt{E_0}
+\end{equation}
+for every map under consideration.  Each lifted ball
+has energy at most $E_0$; compactness of $X$ makes the
+constants uniform.  The local estimates give the global
+estimate on the universal cover by following paths.
+
+Conjugate the pair $(\rho,u)$ so that $u(\tilde x_0)$
+lies in a fixed compact set $C_0$ meeting every $G$-orbit
+in $\mathscr B$.  The finitely many chosen chart lifts
+have bounded distance from $\tilde x_0$.
+Equation~\eqref{eq:Lip} therefore puts all their images
+in one fixed compact metric neighborhood $C_1$ of $C_0$.
+
+For each of the finitely many words $\gamma_{ij}$,
+equivariance gives
+\[
+ d\bigl(u(\tilde x_0),\rho(\gamma_{ij})u(\tilde x_0)\bigr)
+ \le C_X\sqrt{E_0}\,
+        d(\tilde x_0,\gamma_{ij}\tilde x_0).
+\]
+Properness of the $G$-action then puts every transition
+matrix $\rho(\gamma_{ij})$ in a fixed compact subset
+$C_2\subset G$.
+Explicitly, the set of elements taking some point of
+$C_0$ to a fixed compact neighborhood of $C_0$ is compact.
+
+Let $H$ be the pointwise stabilizer of $C_1$.
+It is open, so $C_2$ meets only finitely many right
+cosets of $H$.  The tuple of restrictions
+\[
+ \bigl(\rho(\gamma_{ij})|_{C_1}\bigr)_{i,j}
+\]
+therefore has only finitely many possible values.
+If two conjugated representations have the same tuple,
+the local harmonic maps of the first glue for the second,
+since their images lie in $C_1$.
+Proposition~\ref{prop:local}'s gluing argument and
+spectral uniqueness give identical spectral data.
+There is at most one spectral point for each of the
+finitely many tuples, proving the theorem.
+
+This proof does not pass to a limiting representation
+or assume that a limit of semisimple representations
+in a fixed matrix framing remains semisimple.
+\end{proof}
+
+\begin{corollary}\label{cor:discrete}
+For fixed $X,r,K$, the set of nonarchimedean spectral
+points meets every bounded subset of $B_r(X)$ in a
+finite set.  In particular it is closed, locally finite,
+and discrete in the ordinary complex topology of the
+Hitchin base.
+\end{corollary}
+\begin{proof}
+It suffices to bound energy in terms of bounded spectral
+coordinates.  At a regular point choose a unit tangent
+vector $v$.  The numbers $\lambda_i(v)$, where the
+$\lambda_i$ are the local weight one-forms, are the
+roots of
+\[
+ t^r+\sum_{j=1}^r(-1)^j b_j(v^{\otimes j})t^{r-j}.
+\]
+All norms on the finite-dimensional section spaces are
+equivalent.  Bounded spectral coordinates thus bound
+these coefficients uniformly over $X$ and unit $v$.
+The elementary Cauchy root bound bounds all
+$|\lambda_i(v)|$.  Applying this to an orthonormal
+complex tangent frame bounds $\sum_i|\lambda_i|^2$.
+Up to the fixed normalization constant, this is the
+energy density of $u$ on its full-measure regular locus.
+The energy is therefore bounded uniformly.
+Apply Theorem~\ref{thm:energy}.
+\end{proof}
+
+\begin{remark}
+The coefficient field and its valuation normalization
+are fixed.  No uniform assertion is made while allowing
+unbounded ramification degrees of coefficient extensions
+and changing the available value group.
+Local finiteness also does not by itself place the image
+inside a finitely generated additive subgroup of the
+Hitchin base.
+\end{remark}
+
+\section{Algebraic approximation without changing the spectrum}
+
+\begin{lemma}\label{lem:density}
+Let $V$ be an affine scheme of finite type over $\Q$,
+and let $K/\Q_p$ be finite.  Put
+$K_{\mathrm{alg}}=\{x\in K:x\text{ is algebraic over }\Q\}$.
+Then $V(K_{\mathrm{alg}})$ is dense in $V(K)$ for the
+$K$-adic topology.
+No smoothness assumption on $V$ at the original point
+is needed.
+\end{lemma}
+\begin{proof}
+Fix $x\in V(K)$ and let $Z\subset V$ be its reduced
+$\Q$-Zariski closure.  Its coordinate ring injects into
+$K$, so $Z$ is integral and $x$ maps to its generic point
+as a point of the $\Q$-scheme $Z$.
+Since the ground field has characteristic zero, $Z$
+has a nonempty smooth locus containing this point.
+Choose an etale coordinate map
+\[
+ f:U\longrightarrow\mathbb A^d_{\Q}
+\]
+on an open neighborhood through which $x$ factors.
+The nonarchimedean inverse-function theorem makes
+$f:U(K)\to K^d$ a homeomorphism on sufficiently small
+neighborhoods of $x$ and $f(x)$.
+
+The field $K_{\mathrm{alg}}$ is dense in $K$.
+For example, approximate the minimal polynomial of a
+primitive element of $K/\Q_p$ by a polynomial over $\Q$;
+Hensel's lemma and Krasner's lemma give an algebraic
+element $\theta\in K$ with $\Q_p(\theta)=K$.
+Then $\Q(\theta)$ is dense in $K$.
+Choose points $t\in K_{\mathrm{alg}}^d$ arbitrarily
+close to $f(x)$ and take their nearby inverse images
+$x_t\in U(K)$.
+An etale morphism is quasi-finite; its fiber over $t$
+is zero-dimensional of finite type over the number
+field generated by the coordinates of $t$.
+The coordinates of $x_t$ are consequently algebraic
+over $\Q$.  Thus $x_t\in V(K_{\mathrm{alg}})$ and
+$x_t\to x$.
+\end{proof}
+
+\begin{lemma}\label{lem:irreducible-open}
+The $K$-irreducible locus in
+$\Rep(\Gamma,\mathrm{GL}_n)(K)$ is open for the $K$-adic
+topology.
+\end{lemma}
+\begin{proof}
+For each $0<d<n$, the set of pairs consisting of a
+representation and a preserved $d$-dimensional $K$-subspace
+is closed in
+$\Rep(\Gamma,\mathrm{GL}_n)(K)\times\operatorname{Gr}_d(K^n)$.
+The Grassmannian's $K$-points are compact, so its projection
+to the representation space is closed.  The reducible locus
+is the finite union of these closed projections.
+\end{proof}
+
+\begin{theorem}\label{thm:number-field}
+Let $\rho:\Gamma\to\mathrm{GL}_r(K)$ be semisimple.
+There is a number field $F\subset K$ and a semisimple
+representation
+\[
+ \rho_0:\Gamma\longrightarrow\mathrm{GL}_r(F)
+\]
+such that $b(\rho_0\otimes_F K)=b(\rho)$ exactly.
+The field may be chosen so that its completion at the
+place induced by $K$ is $K$.
+If $\rho$ is absolutely irreducible, $\rho_0$ can be
+chosen absolutely irreducible as well.
+In particular its spectral cycle, smoothness, and
+ramification divisibility are unchanged.
+\end{theorem}
+\begin{proof}
+The finitely presented group $\Gamma$ has an affine
+representation scheme of finite type over $\Q$.
+Conjugate $\rho$ into a direct sum of $K$-irreducible blocks.
+This does not change its spectrum.  By
+Lemmas~\ref{lem:density} and \ref{lem:irreducible-open},
+each block can be approximated arbitrarily closely by
+a $K$-irreducible representation with algebraic entries.
+Choose these approximations so that their direct sum
+lies in the neighborhood of Proposition~\ref{prop:local}.
+Their finitely many generator entries generate a number
+field $F\subset K$.  Each approximating block is irreducible
+over $F$, since an invariant proper $F$-subspace would
+give one after extension to $K$.  Their direct sum
+$\rho_0$ is therefore semisimple, and its extension to
+$K$ has exactly the required spectral point.
+
+If the original representation is absolutely irreducible,
+one can retain that property: choose finitely many group
+words whose matrices span $M_r(K)$ by Burnside's theorem,
+and keep their nonzero spanning determinant nonzero during
+the approximation.  The same determinant proves absolute
+irreducibility over $F$.
+Finally adjoin to $F$ an algebraic $\theta\in K$ with
+$\Q_p(\theta)=K$, as in the proof of
+Lemma~\ref{lem:density}.  The closure of this enlarged
+$F$ in $K$ is $K$, proving the completion assertion.
+Semisimplicity is preserved by this characteristic-zero
+field extension.
+\end{proof}
+
+This is a reduction of the whole semisimple question,
+not a new assumption that the original matrix entries
+were algebraic.  In the unresolved full smooth spectral
+case on a surface of general type, strong absolute
+irreducibility is also retained: the unchanged spectrum
+and the compact-cycle monodromy argument of \cite{Mono}
+give it for the approximating representation.
+Strong absolute irreducibility was not asserted to be
+an open condition in general.  The cases of Kodaira
+dimension at most one are covered separately in \cite{NG}.
+
+\section{What arithmetic reduction does not supply}
+
+An embedding $F\hookrightarrow\C$ gives a complex
+representation, but does not identify its harmonic
+spectral point with the one at the chosen $p$-adic
+place.  Likewise a smooth algebraic deformation
+space over $\Z_p$ is not by itself a comparison
+between $p$-adic valuations and complex degenerations.
+
+A simple algebraic test is the smooth flat scheme
+\[
+ V=\Spec\Z_2[x^{\pm1},y^{\pm1}]/(x+y+2).
+\]
+The point $(x,y)=(2,-4)$ has dyadic valuations
+$(1,2)$.  There are no complex Laurent-series
+solutions with these two positive orders: if
+$x(t)$ and $y(t)$ both tend to zero, then
+$x(t)+y(t)+2$ tends to $2$, not zero.
+This is only a test of that general approximation
+principle, not a representation-variety or spectral
+counterexample.  It shows why algebraicity and
+flatness alone do not supply the needed passage
+from a mixed-characteristic point to a complex
+degeneration.
+
+A stronger test inside an actual representation variety
+is given in \cite{Flags}.  A rational, Zariski-dense
+$\mathrm{SL}_3$ representation of a compact genus-eleven
+curve is a smooth representation-scheme point and realizes
+a finite Fano flag pattern over $\Q_2$.  That pattern
+cannot be realized over any valued field with residue
+characteristic different from two.  The same representation
+is unbounded at two and bounded at every odd prime, so its
+spectral points at different places need not coincide.
+This does not disprove a comparison of spectra using
+different representations or different flag patterns:
+the Fano pattern has not been shown to be required by
+the harmonic map.  It rules out inferring the needed
+characteristic change from a general transfer principle
+for finite flag data on smooth representation spaces.
+
+Neither discreteness nor the number-field reduction
+proves that the spectral point belongs to the
+zero-Chern-class Hitchin image.  The remaining
+requirement for a smooth full spectral surface
+is still the actual numerical ramification parity
+\[
+ [R]\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GS} M. Gromov and R. Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic
+superrigidity for lattices in groups of rank one},
+Publ. Math. IHES \textbf{76} (1992), 165--246,
+Theorems 7.1 and 7.3 and the proof of compact existence.
+\url{https://www.numdam.org/item/PMIHES_1992__76__165_0/}.
+\bibitem{KS} N. J. Korevaar and R. M. Schoen,
+\emph{Sobolev spaces and harmonic maps for metric space targets},
+Comm. Anal. Geom. \textbf{1} (1993), 561--659,
+Theorem 2.4.6.
+\url{https://doi.org/10.4310/CAG.1993.v1.n4.a4}.
+\bibitem{BDM} C. Breiner, B. K. Dees, and C. Mese,
+\emph{Harmonic maps into Euclidean buildings and
+non-Archimedean superrigidity}, Lemma 5.2,
+\url{https://arxiv.org/abs/2408.02783}.
+\bibitem{DM} Y. Deng and C. Mese,
+\emph{Existence and unicity of pluriharmonic maps to
+Euclidean buildings and applications}, Theorem B,
+\url{https://arxiv.org/abs/2410.07871}.
+\bibitem{Mono} Companion note,
+\emph{Monodromy and limits of functorial reduction for smooth spectra},
+\path{smooth_spectral_monodromy.tex}.
+\bibitem{NG} Companion note,
+\emph{Smooth spectral parity on surfaces not of general type},
+\path{non_general_type_spectral_parity.tex}.
+\bibitem{Flags} Companion note,
+\emph{A characteristic obstruction in finite flag data of representations},
+\path{finite_flag_pattern_characteristic_obstruction.tex}.
+\end{thebibliography}
+\end{document}

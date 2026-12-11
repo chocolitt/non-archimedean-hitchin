@@ -1,0 +1,427 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Id}{\operatorname{id}}
+
+\title{Generic-angle disc vanishing on a holomorphic cotangent bundle}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This note proves a differential-geometric statement, without assuming a
+complete hyperk\"ahler metric.  A compact complex Lagrangian in the
+holomorphic cotangent bundle of a compact K\"ahler manifold bounds no
+nonconstant holomorphic discs for a suitable geometrically bounded
+almost-complex structure that is \emph{tame} for the fixed real
+symplectic form.  The constructed generic-angle structure is generally
+not compatible with that fixed form.
+The last section explains why the sphere-free filtered continuation
+construction over characteristic two applies to the resulting tame
+path.  It gives an unobstructed object for compatible data, without
+changing the fixed symplectic form.  No Fukaya-to-sheaf comparison is
+proved here.
+
+\section{The global almost hyper-Hermitian structure}
+
+Let $(X,I_X,g)$ be a compact K\"ahler manifold and put
+\[
+ W=T^{*\,1,0}X,\qquad
+ \lambda=\text{the holomorphic tautological one-form},\qquad
+ \Omega=d\lambda,\qquad \omega=\Rea\Omega .
+\]
+The sign convention is $\omega=d\Rea\lambda$.
+Identify $W$, as a real vector bundle, with $T^*X_{\R}$ by
+taking the real part of a holomorphic covector.
+Thus a point of $W$ is written $(q,\xi)$ and
+\[
+ \lambda(v,\eta)=\xi(v)-i\xi(I_Xv).
+\]
+Use the Levi--Civita connection to split the tangent bundle of $W$
+into horizontal and vertical parts.  The vertical component $\eta$
+of a tangent vector is the covariant variation of $\xi$.
+Write
+\[
+ r=|\xi|_g,\qquad
+ g_f((v,\eta),(w,\zeta))
+   =f(r)g(v,w)+f(r)^{-1}g^{-1}(\eta,\zeta),
+\]
+where $f:[0,\infty)\to(0,\infty)$ is smooth, constant near zero,
+and equal to $r$ for $r\geq r_0>0$.
+This defines a smooth metric across the zero section.
+
+\begin{lemma}\label{lem:triple}
+The horizontal distribution is invariant under the holomorphic complex
+structure $I$ on $W$ and is $\Omega$-Lagrangian.  In the splitting above,
+\[
+ I(v,\eta)=(I_Xv,\eta\circ I_X).
+\]
+The endomorphisms
+\begin{align*}
+ J(v,\eta)&=(f^{-1}\eta^\sharp,-f v^\flat),\\
+ K(v,\eta)&=(f^{-1}I_X\eta^\sharp,f(I_Xv)^\flat)
+\end{align*}
+satisfy $J^2=K^2=-\Id$, $K=IJ=-JI$, and preserve $g_f$.
+If $\omega_J=g_f(J\,\cdot,\cdot)$ and
+$\omega_K=g_f(K\,\cdot,\cdot)$, then
+\[
+ \Omega=\omega_J+i\omega_K.
+\]
+Neither integrability of $J,K$ nor closedness of
+$g_f(I\,\cdot,\cdot)$ is asserted or needed.
+\end{lemma}
+
+\begin{proof}
+The Levi--Civita connection of a K\"ahler metric is its complex-linear
+Chern connection.  The associated horizontal distribution on a
+holomorphic vector bundle is therefore $I$-invariant.
+In holomorphic coordinates, the horizontal lift to the cotangent bundle
+has vertical coefficients $\Gamma^k_{ij}p_k$.
+The Christoffel symbols are symmetric in $i,j$, so evaluation of
+$d\lambda$ on two horizontal vectors is zero.
+The vertical distribution is also $\Omega$-Lagrangian.
+Equivalently, using covariant vertical components,
+\begin{align*}
+ \Rea\Omega((v,\eta),(w,\zeta))&=\eta(w)-\zeta(v),\\
+ \Ima\Omega((v,\eta),(w,\zeta))
+   &=-\eta(I_Xw)+\zeta(I_Xv).
+\end{align*}
+Metric compatibility gives
+$(\eta\circ I_X)^\sharp=-I_X\eta^\sharp$.
+Substitution in the displayed definitions proves the quaternionic
+identities and the two identities for the fundamental forms.
+\end{proof}
+
+For $\theta\in\R$ define
+\[
+ J_\theta=\cos\theta\,J+\sin\theta\,K,\qquad
+ \omega_\theta=\Rea(e^{-i\theta}\Omega).
+\]
+Then $J_\theta$ is an almost-complex structure and is
+$\omega_\theta$-compatible, with metric $g_f$.
+For the \emph{fixed} form $\omega=\omega_J$ one has
+\begin{equation}\label{eq:tame}
+ \omega(v,J_\theta v)=\cos\theta\,|v|_{g_f}^2 .
+\end{equation}
+In particular it is $\omega$-tame for
+$-\pi/2<\theta<\pi/2$.
+For nonzero $\theta$ in this interval it is in general not
+$\omega$-compatible: the bilinear form
+$\omega(\,\cdot,J_\theta\,\cdot)$ has a nonzero skew part.
+
+\section{The exact radial identity and geometry at infinity}
+
+We use the convention $d^c_Jr=-dr\circ J$.
+
+\begin{proposition}\label{prop:radial}
+On $W$ away from the zero section,
+\begin{equation}\label{eq:radial}
+ d^c_{J_\theta}r=\frac{f(r)}r\Rea(e^{-i\theta}\lambda).
+\end{equation}
+Consequently, on $r\geq r_0$,
+\[
+ dd^c_{J_\theta}r=\omega_\theta,\qquad
+ dd^c_{J_\theta}r(v,J_\theta v)=|v|_{g_f}^2.
+\]
+Thus $r$ is strictly $J_\theta$-plurisubharmonic there.
+The metric $g_f$ is complete, has bounded sectional curvature,
+and has injectivity radius bounded below by a positive constant.
+On every closed subinterval of $(-\pi/2,\pi/2)$ the structures
+$J_\theta$ satisfy uniform geometric-boundedness and taming estimates
+for $\omega$ with respect to this one metric.
+\end{proposition}
+
+\begin{proof}
+The connection is metric, so horizontal derivatives of $r$ vanish, while
+\[
+ dr(v,\eta)=\frac{\eta(\xi^\sharp)}r.
+\]
+It follows directly that
+\[
+ dr\circ J=-\frac fr\Rea\lambda,\qquad
+ dr\circ K=-\frac fr\Ima\lambda.
+\]
+This proves \eqref{eq:radial}.  Where $f=r$, differentiating gives
+the asserted Levi form.  This computation is valid for an
+almost-complex structure; integrability is not used.
+
+Let $Y$ be the compact unit real cotangent sphere bundle of $X$,
+with the connection metric $g_Y$ consisting of $g$ horizontally
+and the unit-sphere metric vertically.
+On the end, the decomposition
+$\nabla\xi=\widehat\xi\,dr+r\nabla\widehat\xi$ gives exactly
+\[
+ g_f=\frac{dr^2}{r}+r g_Y
+     =dR^2+R^2\frac{g_Y}{4},\qquad R=2\sqrt r .
+\]
+This is a metric cone outside a compact set.
+It is complete; its curvature is bounded on the end and decays
+quadratically in $R$.
+Rescaling annuli to a fixed compact annulus of this cone gives
+an injectivity-radius bound from below by a positive multiple of
+$R$ for sufficiently large $R$.
+On the compact remaining region all metric bounds are uniform.
+
+The operators $J_\theta$ are $g_f$-isometries, the norm of
+$\omega$ with respect to $g_f$ is uniformly bounded, and
+\eqref{eq:tame} supplies a uniform positive taming constant on
+the stated closed angle intervals.
+These give the claimed geometric-boundedness estimates.
+\end{proof}
+
+\begin{corollary}\label{cor:noescape}
+Let $L\subset W$ be compact.
+Every $J_\theta$-holomorphic disc with boundary on $L$ is contained in
+\[
+ \{r\leq \max(r_0,\sup_L r)\}.
+\]
+\end{corollary}
+\begin{proof}
+The radial function composed with such a disc is subharmonic wherever
+$r>r_0$, by Proposition~\ref{prop:radial}.
+The maximum principle gives the assertion.
+\end{proof}
+
+\section{Generic-angle vanishing}
+
+\begin{theorem}\label{thm:nodiscs}
+Let $S\subset W$ be a compact complex Lagrangian submanifold for
+$\Omega$.
+Outside a countable set of angles in $(-\pi/2,\pi/2)$, there are
+no nonconstant $J_\theta$-holomorphic discs with boundary on $S$.
+For every angle, there are no nonconstant $J_\theta$-holomorphic
+spheres.
+\end{theorem}
+
+\begin{proof}
+Since $\Omega|_S=0$, integration of $\Omega$ defines a period
+homomorphism
+\[
+ H_2(W,S;\Z)\longrightarrow\C.
+\]
+Its image is countable.
+For example $W$ retracts onto the compact manifold $X$, and
+$S$ is compact, so the relative group is finitely generated by
+the long exact sequence of the pair.
+
+For a $J_\theta$-holomorphic map $u$ from a Riemann surface, take
+positively oriented conformal coordinates $(s,t)$.
+Writing $v=du(\partial_s)$, one has
+$du(\partial_t)=J_\theta v$ and
+\[
+ \Omega(v,J_\theta v)=e^{i\theta}|v|_{g_f}^2.
+\]
+Thus
+\begin{equation}\label{eq:area}
+ \int u^*\Omega=e^{i\theta}\operatorname{Area}_{g_f}(u).
+\end{equation}
+For a nonconstant disc the area is positive.
+Its relative period must therefore lie on the positive ray
+$e^{i\theta}\R_{>0}$.
+There are only countably many such rays among the nonzero relative
+periods.  Choosing an angle outside them proves disc vanishing.
+Proposition~\ref{prop:radial} and Corollary~\ref{cor:noescape}
+provide the global geometric bounds for the chosen structure.
+
+For a sphere, exactness of $\Omega$ makes the left side of
+\eqref{eq:area} zero, so the map is constant.
+\end{proof}
+
+\section{Sphere-free continuation over characteristic two}
+
+The path $s\mapsto J_{s\theta}$ joins the chosen tame structure to
+the $\omega$-compatible structure $J_0=J$.
+Along this path the symplectic form remains \emph{fixed};
+the taming constants stay uniformly positive and the same radial
+no-escape argument applies.
+The path need not stay disc-free.
+
+If $\Rea\lambda|_S$ has integral periods, every relative class satisfies
+\[
+ \int_\beta\omega
+   =\int_{\partial\beta}\Rea\lambda\in\Z.
+\]
+Thus positive disc areas for the fixed symplectic form are positive
+integers.  This is the relevant discrete energy normalization for
+a prospective coefficient ring $k[[t]]$.
+
+The relevant continuation statement has the following sphere-free
+form.  We state explicitly how the tame analytic construction and the
+characteristic-two perturbation construction fit together; the
+de Rham pseudo-isotopy formulas over $\R$ are not being reduced
+modulo two.
+
+\begin{proposition}\label{prop:continuation}
+Let $L$ be a compact Lagrangian in an exact symplectic manifold
+$(M,\omega=d\ell)$, and let $\{J_s\}_{0\leq s\leq1}$ be a smooth
+path of $\omega$-tame almost-complex structures.
+Assume uniform geometric-boundedness estimates and that discs with
+boundary on $L$, throughout this path and at every fixed energy
+bound, stay in a compact subset of $M$.
+The usual chain-level filtered $A_\infty$ construction and
+continuation homotopy equivalences are then available over
+$k=\mathbf F_2$.
+
+If the Maslov index is zero and the periods of $\ell|_L$ are
+integral, these constructions use the discrete coefficient ring
+$k[[t]]$, with $t$ of degree zero and recording area one.
+If $J_0$ has no nonconstant discs, the zero bounding cochain at
+$J_0$ transports to a bounding cochain in
+$t\,C^1(L;k)[[t]]$ at $J_1$.
+Here $C(L;k)$ denotes a fixed chain-level cochain model for
+$L$, with its energy-zero $A_\infty$ operations; one may
+transfer to a finite cellular model over $k$.
+In particular $J_1$ may be compatible with $\omega$; it need
+not itself be disc-free.
+\end{proposition}
+
+\begin{proof}
+There are no nonconstant spheres for any $J_s$: exactness gives
+zero symplectic area, whereas tameness makes the area of a
+nonconstant sphere positive.
+The Lagrangian boundary condition is totally real for each $J_s$.
+The tame Fredholm and gluing construction therefore gives the
+usual Kuranishi charts for the disc moduli spaces and their
+one-parameter versions.  For an explicit primary-source
+construction with \emph{tame}, rather than compatible, structures,
+see \cite[Remark 2.1 and \S11, Lemmas 11.1--11.2]{Fukaya}.
+Those chart constructions precede the choice of coefficient ring.
+The assumed uniform estimates and compactness provide the
+Gromov compactifications used there.
+
+Every moduli space used for the $A_\infty$ operations or the
+continuation has a distinguished output boundary mark.
+Since there are no sphere bubbles, every stable map in these
+compactifications has trivial automorphism group.  This is
+\cite[Lemma 34.9 and Corollary 34.10]{FOOO}.
+Concretely, root the disc tree at the output mark.
+A finite-order automorphism of a disc that fixes a boundary
+point is the identity; the cyclic order at each vertex then
+propagates the assertion throughout the tree.
+There are no unmarked constant sphere trees: a terminal such
+component would violate stability.
+This assertion concerns the rooted moduli used for the ordinary
+chain-level operations.  It is not an assertion about unmarked
+disc moduli, which can have isotropy and are unnecessary here.
+
+Consequently the charts have no isotropy, and the compatible
+single-valued perturbations of the chain-level construction can
+be chosen relative to the boundary and the two parameter
+endpoints, inductively in energy and number of inputs.
+Their zero sets define chains over $k$, without orientation
+choices or division by finite stabilizer orders.
+This is precisely the coefficient issue isolated in
+\cite[\S34, discussion preceding Lemma 34.9]{FOOO};
+see also \cite[\S12]{FOOOInt}.
+For the actual continuation morphism, use the rooted disc
+trees with componentwise time allocations in
+\cite[\S13.2, Proposition 13.7 and equations (90)--(91)]{FOOOInt},
+and the completion in its \S13.3.
+The endpoint and boundary compatibility of the tame charts
+above is exactly what this construction requires.
+Each component has its own parameter $s$; the assumed
+no-escape estimate applies uniformly to every component.
+Although the stated theorem in \cite{FOOOInt} uses compatible,
+spherically positive structures, we are applying its
+isotropy-free perturbation construction to these tame charts,
+not claiming a verbatim application of that theorem.
+No spherical-positivity perturbation argument is needed here,
+because the entire sphere locus is empty.
+
+The boundary identities give the filtered $A_\infty$ morphism
+and the homotopies for its reverse-path inverse exactly as in
+the time-allocation construction.  An ordinary one-parameter
+cobordism by itself would not supply these identities.
+This uses mod-two fundamental
+chains and Stokes' boundary identity, not the de Rham integration
+formulas or the unmarked moduli for cyclic pseudo-isotopies.
+At energy zero the continuation may be chosen to be the
+identity on the classical model.  In particular its zeroth
+Taylor term has strictly positive energy.
+
+Finally, every relative class has area
+$\int_{\partial\beta}\ell\in\Z$.
+All positive-energy operations, continuation maps and the
+energy induction therefore have integer exponents.  Vanishing
+of the Maslov index makes the energy variable degree zero.
+Completion gives the asserted $k[[t]]$ models, without a
+universal real-exponent extension.
+At each fixed energy and arity bound, compactness gives
+finitely many contributing relative classes, so this
+completion retains the usual gapped filtration.
+When the source has no nonconstant discs its curvature is
+zero, and the $A_\infty$ morphism sends its zero Maurer--Cartan
+element to its positive-energy zeroth Taylor term.
+This is the asserted bounding cochain at the endpoint.
+\end{proof}
+
+\begin{corollary}\label{cor:unobstructed}
+If $S\subset W$ is as in Theorem~\ref{thm:nodiscs} and
+$\Rea\lambda|_S$ has integral periods, then $S$, with the
+constant rank-one $k$ local system, is unobstructed over
+$k[[t]]$ for the $\omega$-compatible structure $J$.
+Here $k=\mathbf F_2$; no relative-spin assumption is required.
+\end{corollary}
+
+\begin{proof}
+The hypotheses on the tame path were checked above.
+For completeness the Maslov index is zero in the natural
+cotangent grading.
+Put $\omega_I=g_f(I\,\cdot,\cdot)$.
+The nowhere-vanishing smooth $(2n,0)$-form
+$(\omega_K+i\omega_I)^n$ for the complex structure $J$
+trivializes its canonical bundle, where $n=\dim_{\C}X$.
+On the complex Lagrangian $S$ its phase is the constant
+$i^n$, because $\omega_K|_S=0$ and $\omega_I|_S$ is positive.
+The same phase is constant on the zero section, so this
+trivialization agrees up to homotopy with the cotangent grading.
+Thus every relative Maslov index is zero.
+Apply Proposition~\ref{prop:continuation} from a generic
+disc-free $J_\theta$ to $J$.
+\end{proof}
+
+This corollary supplies an object for a Fukaya comparison formulated
+using compatible structures.  Its bounding cochain at $J$ may be
+nonzero.  It does not alter the fixed symplectic form or its periods:
+replacing $\omega$ by $\omega_\theta$ would not be an equivalent
+way to keep the discrete energy normalization.
+
+\begin{thebibliography}{9}
+\bibitem{Fukaya}
+K.~Fukaya,
+\emph{Cyclic symmetry and adic convergence in Lagrangian Floer theory},
+Kyoto J.\ Math.\ \textbf{50} (2010), 521--590,
+\href{https://arxiv.org/abs/0907.4219}{arXiv:0907.4219}.
+Only the tame Kuranishi and parameterized-chart constructions
+are used here, not the real-coefficient de Rham formulas.
+
+\bibitem{FOOO}
+K.~Fukaya, Y.-G.~Oh, H.~Ohta and K.~Ono,
+\emph{Lagrangian intersection Floer theory: anomaly and obstruction},
+Chapter~8, \emph{Floer theory of Lagrangian submanifolds over $\Z$},
+especially \S34, Theorem~34.7, Lemma~34.9 and Corollary~34.10;
+\href{https://www.math.kyoto-u.ac.jp/~fukaya/Chap82009ref.pdf}
+{author-hosted chapter}.
+
+\bibitem{FOOOInt}
+K.~Fukaya, Y.-G.~Oh, H.~Ohta and K.~Ono,
+\emph{Lagrangian Floer theory over integers:
+spherically positive symplectic manifolds},
+\href{https://arxiv.org/abs/1105.5124}{arXiv:1105.5124},
+especially \S12 and \S\S13.2--13.3, Proposition 13.7.
+\end{thebibliography}
+
+\end{document}

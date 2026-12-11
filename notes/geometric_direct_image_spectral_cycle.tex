@@ -1,0 +1,758 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\RHom}{R\mathcal Hom}
+\newcommand{\muhom}{\mu\!\operatorname{hom}}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\length}{\operatorname{length}}
+\title{The full harmonic spectral cycle of a geometric direct image}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For a rank-one $\Q_2$ local system on a smooth projective family,
+we identify the harmonic spectral cycle of its middle direct image
+with the full relative critical cycle, including multiplicities.
+The only fiberwise hypothesis is that the valuation one-form have
+isolated zeros.  Neither smoothness of the critical scheme nor
+generic Morse or distinct-critical-covector assumptions are imposed.
+This is a geometric class of representations, not a construction
+of such a family for an arbitrary representation.
+The spectral-cycle and Higgs assertions also hold over every finite
+extension of $\Q_p$, as explained in Corollary~\ref{cor:coefficients}.
+
+\section{Statement and conventions}
+
+Let $f:Y\to X$ be a smooth projective morphism between connected
+smooth projective complex varieties, with connected fibers of
+complex dimension $m\geq1$, and with $X$ a surface.  Let
+$\theta\in H^0(Y,\Omega_Y^1)$ have integral real periods
+\[
+ [\operatorname{Re}\theta]=\chi\in H^1(Y,\Z).
+\]
+The form is closed.  Fix its circle-valued primitive
+$\phi:Y\to\R/\Z$.  Assume that $\theta|_{Y_x}$ has only isolated
+zeros for every $x\in X$.
+
+Let
+\[
+ T=Z(\theta_{Y/X}),\qquad \pi=f|_T,
+ \qquad M=\omega_{Y/X}|_T.
+\]
+The critical scheme $T$ is finite over $X$.  It is cut out by
+$m$ equations in the smooth $(m+2)$-fold $Y$ and has codimension
+$m$, so these equations form a regular sequence.  Thus $T$ is
+Cohen--Macaulay, and its finite map to the smooth surface $X$ is
+flat.  Write $r=\deg\pi$ and assume $r>0$; when $r=0$ the middle
+direct image below is zero.
+The relative cotangent sequence defines a morphism
+\begin{equation}\label{eq:kappa}
+ \kappa:T\longrightarrow T^*X,\qquad
+ \theta|_T=df^*\kappa.
+\end{equation}
+It is defined on the whole scheme, including nilpotents.
+
+Fix a unit-valued character $u:\pi_1(Y)\to\Z_2^\times$.
+Define $\cL$ by descending the constant $\Q_2$ line on
+$\widetilde Y$ with \emph{deck factors}
+\begin{equation}\label{eq:character}
+ \xi(\gamma)=2^{-\chi(\gamma)}u(\gamma).
+\end{equation}
+For a positive loop whose lift ends at $\gamma y$, ordinary
+parallel transport in $\cL$ has the inverse factor
+$2^{\chi(\gamma)}u(\gamma)^{-1}$.
+All representations and building-equivariance formulas below
+use deck descent, consistently with \cite{Converse}.
+
+\begin{theorem}\label{thm:cycle}
+The local system $\cV=R^mf_*\cL$ is semisimple of rank
+\[
+ r=\sum_{z\in Z(\theta|_{Y_x})}\mu_z
+      =(-1)^m\chi_{\mathrm{top}}(Y_x),
+\]
+where $\mu_z$ is the Milnor number of a local holomorphic primitive.
+The harmonic spectral cycle of its descent representation is
+\begin{equation}\label{eq:cycle}
+ \operatorname{Spec}_{\mathrm{harm}}(\cV)=\kappa_*[T].
+\end{equation}
+The corresponding point of the Hitchin base is realized by
+\[
+ (\mathcal E,\vartheta)=\pi_*M,
+\]
+where the Higgs action is induced by \eqref{eq:kappa}.
+This Higgs bundle is polystable and has vanishing rational
+Chern classes.  Its spectral point depends on $\chi$, but not
+on the unit character $u$.
+\end{theorem}
+
+Here $[T]$ includes the lengths at its generic points.  Thus
+\eqref{eq:cycle} retains both persistent multiplicities and
+coincidences between critical covectors.  The normalization of
+spectral forms is $2\partial\operatorname{Re}G=dG$.
+If the resulting cycle is not supported on the zero section,
+the representation is unbounded.
+
+\section{The ordinary integral sheaf and a global local-Lipschitz estimate}
+
+On $\widetilde Y\times\R$ lift $\phi$ to
+$\widetilde\phi$ and put
+\begin{equation}\label{eq:input}
+ (\cP_Y)_{(y,t)}
+   =\{v\in\Q_2:v_2(v)+\widetilde\phi(y)>t\}
+   =2^{\lfloor t-\widetilde\phi(y)\rfloor+1}\Z_2.
+\end{equation}
+Locally constant rational sections satisfying these inequalities
+define an ordinary sheaf.  It descends by
+\[
+ (\gamma,d):(y,t,v)\longmapsto
+ (\gamma y,t+d,2^{d-\chi(\gamma)}u(\gamma)v).
+\]
+The time deck factor is $2^d$; its positive-loop parallel
+transport is $2^{-d}$.
+Set $q=f\times\mathrm{id}$ and
+\[
+ \cP=Rq_*\cP_Y[m].
+\]
+
+The cut-band theorem of \cite[Section~2]{Higher} applies at
+\emph{every} time cut, including a critical one.  It gives
+\begin{equation}\label{eq:freefiber}
+ R\Gamma(Y_x,\cP_Y|_{Y_x\times\{t\}})
+                      \simeq\Z_2^r[-m].
+\end{equation}
+The unit character does not change its residue calculation,
+since every $\Z_2$-unit is $1$ modulo $2$.
+Recall the ingredients of that theorem: the residue is the
+identity/zero circle sheaf pulled back by $\phi$; cutting the
+full pullback $Y_x\times_{\R/\Z}\R$ (possibly disconnected)
+gives relative cohomology of compact bands; the strict convention
+identifies a critical cut with
+the regular right-limit pair.  Holomorphic morsification then
+attaches only real index-$m$ cells, with total number $\sum\mu_z$.
+A finite free integral complex whose reduction is concentrated
+in degree $m$ is free in that degree.  This also proves
+coefficient base change and the displayed rank formula.
+No smoothness or reducedness of $T$ enters this argument.
+
+Proper base change now shows that $\cP$ is ordinary, with free
+rank-$r$ $\Z_2$-stalks.  Its rationalization has spatial
+background $\cV$ and scalar-two time deck action.  In particular
+$\cP$ injects into its rationalization.
+Proper microlocal direct image gives
+\begin{equation}\label{eq:SS}
+ \SS(\cP)\setminus0\ \subset
+ \{(\pi(z),\phi(z);-\tau\operatorname{Re}\kappa(z),\tau):
+                         z\in T,\ \tau>0\}.
+\end{equation}
+The set on the right is closed away from the zero section:
+$\kappa$ is bounded above compact base subsets, so a limiting
+covector with $\tau=0$ is zero.  Hence vertical restriction is
+noncharacteristic and positive.
+
+It follows, exactly as in the norm-reconstruction argument of
+\cite[Section~2]{Converse}, that the stalks give strict decreasing
+lattice chains $L_x(t)$ with $L_x(t+1)=2L_x(t)$ and splittable
+norms
+\[
+ \nu_x(v)=\sup\{t:v\in L_x(t)\}.
+\]
+The finite chain between $L$ and $2L$ is a flag in $L/2L$;
+lifting an adapted basis proves splittability.  This argument
+needs positivity and ordinary free stalks, not a smooth spectrum.
+
+We record a direct regularity estimate.  Ehresmann-trivialize $f$
+over a small coordinate ball $B\subset X$, with compact fiber
+$F$, and identify the rational coefficient system with its
+restriction to $F$.  The phases $\phi_x$ have compatible real
+differences: $\phi_x-\phi_{x_0}$ is a null-homotopic circle-valued
+function on $F$ and has a smooth real lift, zero at $x=x_0$.
+Compactness gives a constant $C$ such that
+\[
+ \sup_{y\in F}|\phi_x(y)-\phi_{x'}(y)|\leq C|x-x'|.
+\]
+The coefficient identifications are compatible with lifts to the
+universal cover; the additional unit transports preserve the
+coefficient lattice.  With $\delta=C|x-x'|$, \eqref{eq:input}
+therefore gives inclusions of fiber sheaves in a common rational
+local system:
+\[
+ \cP_{Y_{x'}}(t+\delta)\subset\cP_{Y_x}(t)
+                              \subset\cP_{Y_{x'}}(t-\delta).
+\]
+Each degree-$m$ cohomology group embeds in the common rational
+cohomology by \eqref{eq:freefiber}.  The induced cohomology maps
+are consequently injective: their rationalizations are the
+identity and their sources are free.  Thus
+\[
+ L_{x'}(t+\delta)\subset L_x(t)\subset L_{x'}(t-\delta),
+ \qquad
+ \sup_{v\ne0}|\nu_x(v)-\nu_{x'}(v)|\leq C|x-x'|.
+\]
+This norm metric is equivalent in fixed rank to the enlarged
+building metric.  The resulting equivariant building map is
+therefore locally Lipschitz everywhere, without a generic
+critical-point hypothesis.
+
+\section{The generic critical multiplicity is the microlocal multiplicity}
+
+Since the characteristic is zero, after removing a proper
+algebraic subset of $X$ the finite reduced cover $T_{\mathrm{red}}$
+is etale.  On a simply connected analytic ball in this open set,
+its support consists of sections.  Fix one such section and
+choose coordinates $(x_1,x_2,z_1,\ldots,z_m)$ with the section
+$z=0$ and $f(x,z)=x$.  Choose a local primitive $\theta=dG$
+whose real part equals the chosen real lift of the phase, and put
+\[
+ a(x)=G(x,0),\quad R=\C\{x_1,x_2\},\quad
+ A=\C\{x,z\}/(G_{z_1},\ldots,G_{z_m}).
+\]
+The local critical algebra $A$ is a finite flat $R$-algebra of
+some rank $e$, is Cohen--Macaulay of dimension two, and has
+$A_{\mathrm{red}}=R$.  The reduced critical covector is $da$.
+
+\begin{lemma}\label{lem:CM}
+Let $g_i=[G_{x_i}-a_{x_i}]\in A$.  At the origin the holomorphic
+function
+\[
+ H(x,z)=G(x,z)-a(x)-\tfrac12(x_1^2+x_2^2)
+\]
+has an isolated critical point of Milnor number $e$.
+\end{lemma}
+
+\begin{proof}
+Each $g_i$ is nilpotent because its image in $A_{\mathrm{red}}$
+is zero.  The Jacobian algebra of $H$ is
+\begin{equation}\label{eq:Jacobian}
+ A/(g_1-x_1,g_2-x_2).
+\end{equation}
+Its reduction is $\C$, so the critical point is isolated.  The
+two generators form a system of parameters in the two-dimensional
+Cohen--Macaulay ring $A$, hence a regular sequence.  Let
+$I=(g_1-x_1,g_2-x_2)$ and let $\mathfrak p$ be the unique minimal
+prime of $A$.  The parameter-ideal formula and associativity of
+Hilbert--Samuel multiplicity give
+\[
+ \length(A/I)
+   =e_I(A)
+   =\length(A_{\mathfrak p})\,e_I(A/\mathfrak p)
+   =e\cdot1.
+\]
+Indeed $A/\mathfrak p=R$, the image of $I$ is $(x_1,x_2)$,
+and the generic length of $A$ is its flat rank $e$.
+These multiplicity formulas are, for example,
+\cite[Lemma~43.15.3 and Theorem~43.15.5]{Stacks}.
+The dimension of the Jacobian algebra is the Milnor number.
+\end{proof}
+
+Use $t-\operatorname{Re}(a+\tfrac12(x_1^2+x_2^2))$ as a
+microlocal test at the graph $t=\operatorname{Re}a$.
+It is nondegenerate as a test of that smooth graph.  Proper
+microlocal Morse localization reduces its contribution to the
+isolated critical point of Lemma~\ref{lem:CM}.
+An isolated holomorphic critical point of Milnor number $e$
+contributes $e$ generators in the middle Morse degree.  The
+total complex dimension of the test is $m+2$, while its base
+Morse degree is $2$; the shift $[m]$ in $\cP$ leaves precisely
+the shift of an ordinary positive graph sheaf.
+
+Crucially, the coefficient module is $k^e$, $k=\F_2$, not a
+length-$e$ cyclic $\Z_2$-module.  On a small input front window,
+quotient by the constant smaller lattice $2L$.  The quotient
+is a $k$-sheaf on one side of the front, and the constant lattice
+has no nonzero time microlocal contribution.  The entire local
+Morse calculation is therefore $k$-linear.  It gives one copy
+of $k^e$ in the stated degree.
+If several critical points have the same covector and phase,
+proper localization is a direct sum over their disjoint critical
+neighborhoods, so their multiplicities add.  No assertion of
+topological triviality of a $\mu$-constant family is used.
+
+\section{A weighted apartment lemma from the Sato triangle}
+
+The following form of the zero-stalk comparison is useful because
+it treats simultaneous phase crossings without excluding them.
+
+\begin{lemma}\label{lem:apartment}
+Let $b_i$ be finitely many real-analytic phases on a base ball,
+with $b_i(x_0)=0$ and pairwise distinct differentials at $x_0$.
+Let $F$ be an ordinary $k$-subsheaf of a constant finite-dimensional
+space $W$ on a neighborhood of $(x_0,0)$, with the following
+properties:
+\begin{enumerate}
+\item $F$ is $W$ below all the graphs $t=b_i(x)$, is zero above
+ all of them, and uses the smaller future-side stalk;
+\item $F_{(x_0,0)}=0$, and its nonzero microsupport is contained
+ in their positive conormals;
+\item its normalized microstalk on graph $i$ is $k^{e_i}$,
+ in the ordinary positive-graph degree.
+\end{enumerate}
+Then, after shrinking, a constant linear identification of $W$
+puts $F$ in the form
+\begin{equation}\label{eq:weighted}
+ F\simeq\bigoplus_i k_{\{t<b_i(x)\}}^{e_i}
+       \ \subset\ \bigoplus_i k^{e_i}.
+\end{equation}
+Consequently a norm-lattice sheaf with this residue has one
+apartment on the neighborhood, with phase $b_i$ repeated $e_i$
+times in that block.
+\end{lemma}
+
+\begin{proof}
+Denote the right side of \eqref{eq:weighted} by $G$.  Both $F$
+and $G$ have zero ordinary stalk at $(x_0,0)$.  After shrinking,
+the positive graph conormals are smooth and disjoint in the
+cotangent bundle, with a finite cosphere fiber at that point.
+Their microlocal objects are $k^{e_i}$ in the same degree.
+
+The Sato triangle
+\[
+ D'F\otimes^L G\longrightarrow\RHom(F,G)
+       \longrightarrow R\dot\pi_*\muhom(F,G)\xrightarrow{+1}
+\]
+uses $D'F=\RHom(F,k)$ and the punctured cotangent projection
+$\dot\pi$.  Its first stalk is zero, since $G_{(x_0,0)}=0$.
+Properness of the unit cosphere projection identifies the third
+stalk with the direct sum of the microlocal Hom complexes at
+the finitely many graph covectors.  At graph $i$ its degree-zero
+maps are $\operatorname{Mat}_{e_i}(k)$.
+Choose an invertible matrix at each graph.  The triangle lifts
+these choices to an actual sheaf morphism germ $F\to G$.
+Its cone has no nonzero microsupport on the central cosphere
+fiber; by closedness and compactness of that fiber it has none
+on a smaller neighborhood.  The cone is locally constant there
+and has zero central stalk, hence is zero.
+This is precisely the zero-stalk argument of
+\cite[Section~1]{Actual}, with matrices in place of nonzero
+scalars; its Sato-triangle references are
+\cite[Proposition~5.6.3, proof of Corollary~5.6.4]{KS}.
+Existence, not uniqueness of the isomorphism, is asserted.
+
+On a bottom collar the isomorphism is one constant map
+$W\to\bigoplus_i k^{e_i}$.  Positivity and the strict convention
+propagate every stalk vector down its vertical line into that
+collar.  Naturality of the isomorphism along these inclusions
+shows that it is the restriction of that same constant map at
+every stalk.  This proves the assertion as subsheaves of a
+constant space, not merely as abstract objects.
+
+For a lattice block $L_-\supset L_+$ with
+$2L_-\subset L_+$, lift the resulting residue basis of
+$L_-/L_+$ to an adapted $\Z_2$-basis.  Doing so compatibly with
+the fixed coarse lattice flag for the other phase blocks gives
+a basis of the rational space, and hence the asserted apartment.
+\end{proof}
+
+\section{Proof of the spectral-cycle and Higgs assertions}
+
+Choose a nonempty Zariski open set $U$ where $T_{\mathrm{red}}$
+is etale.  On a connected finite etale labeling cover, consider
+each pair of reduced critical covector sections.  If they are
+not identical, their equality locus is a proper closed algebraic
+subset.  Remove from $U$ the images of these finitely many proper
+loci.  Finiteness of the labeling cover makes the images proper
+closed algebraic subsets.  After this further shrink, any two
+critical covectors are either identically equal or unequal
+at every point.
+We may work on small analytic balls in $U$.
+
+The preceding critical calculation describes the normalized
+microstalk on each phase graph: its rank is the generic length
+of the corresponding critical component.  Group together
+identical phase graphs.  If two critical covector sections are
+identically equal, their phase difference is locally constant;
+they either belong to the same phase group or never meet.
+Thus at any given phase collision the remaining distinct
+graphs have distinct differentials.
+
+At a point of $U$ choose small time windows around its finitely
+many phase values.  The endpoint lattices are constant in
+collars, by \eqref{eq:SS}.  A window of length less than one
+has bounds $2L_-\subset L_+\subset\cP\subset L_-$.
+The residue $F=\cP/L_+$ is a $k$-subsheaf of $L_-/L_+$,
+and its central stalk is zero by the strict convention.
+Lemma~\ref{lem:apartment} applies to each phase block.
+Hence the norm map lies locally in an apartment at \emph{every}
+point of $U$, even at simultaneous phase crossings.
+Its weights are the critical phases, repeated with their
+critical multiplicities; their derivatives are
+$\operatorname{Re}\kappa_i$.  These weights are pluriharmonic,
+so the map is harmonic on $U$.
+
+It is already locally Lipschitz on all of $X$ by Section~2.
+The complement $X\setminus U$ is a closed analytic set of real
+codimension at least two.  The capacity-zero harmonic-removability
+argument in \cite[Section~4]{Converse} therefore makes the map
+harmonic everywhere.  Agreement of its generic weights proves
+\eqref{eq:cycle}.
+
+This spectral cycle is independent of the choice of harmonic
+map.  Indeed, for two equivariant harmonic maps $h_0,h_1$,
+the distance $d(h_0,h_1)$ descends to a weakly subharmonic
+function on compact $X$ by \cite[Lemma~5.3]{GS}, hence is constant.
+On a full-measure open set each map locally has image in one
+closed chamber: use local apartment regularity
+\cite[Theorem~6.4]{GS}, then discard the zero sets of the
+non-identically-zero harmonic wall coordinates; see also
+\cite[Section~3.3, discussion of (3.14)]{DM}.
+Any two chambers lie in a common apartment.  In its Euclidean
+coordinates, including the enlarged building's central real
+factor, both maps are harmonic, and
+\[
+ 0=\Delta d(h_0,h_1)^2=2|dh_0-dh_1|^2.
+\]
+Their apartment differentials therefore agree there.  Apartment
+coordinate changes only permute the coordinate differentials,
+so the Weyl-invariant holomorphic symmetric differentials agree
+almost everywhere and hence everywhere.  Uniqueness of the
+harmonic map itself is neither assumed nor asserted.
+
+Semisimplicity is checked independently.  The finitely many
+source-character values on generators belong to a finitely
+generated field $K\subset\Q_2$, which embeds in $\C$.
+The local system and its direct image are defined over $K$;
+finite cochain calculations commute with coefficient extension.
+Simpson's smooth projective direct-image theorem
+\cite[Proposition~7.10]{Simpson} gives semisimplicity after
+embedding into $\C$.  The finite-dimensional $K$-algebra
+generated by the resulting monodromy matrices is consequently
+geometrically semisimple in characteristic zero.  Extension to
+$\Q_2$ proves the assertion for $\cV$.
+If its spectrum is nonzero, the harmonic map has positive
+energy.  Bounded monodromy would fix a building point, and
+subharmonic squared distance to that point on compact $X$
+would force zero energy.  This proves the unboundedness statement.
+
+For the complex realization use the rank-one Higgs bundle
+$(\OO_Y,\theta)$.  The regular-section hypothesis established
+in Section~1 makes its relative Koszul complex
+\[
+ [\,\OO_Y\xrightarrow{\theta\wedge}\Omega_{Y/X}^1
+       \longrightarrow\cdots\longrightarrow\omega_{Y/X}\,]
+                        \simeq M[-m].
+\]
+Since $\pi$ is finite flat, $\pi_*M$ is a rank-$r$ vector bundle.
+Smooth projective direct-image compatibility
+\cite[Section~4, Proposition~7.10]{Simpson} makes it polystable
+with vanishing rational Chern classes.
+The induced horizontal Higgs action is multiplication by
+$G_{x_i}$ modulo $(G_{z_1},\ldots,G_{z_m})$, which is exactly
+\eqref{eq:kappa}.  There is no additional global term hidden
+by this local calculation: the relative complex has only the
+single cohomology sheaf $M[-m]$, so its degree-zero connecting
+Higgs map is an actual sheaf map, determined by these local
+descriptions.  This proves the Higgs assertion of the theorem.
+
+The usual complex flat holonomy for $(\OO_Y,\theta)$ is
+$\exp(-2\chi)$.  It is chosen independently of the $2$-adic
+character \eqref{eq:character}, including its unit part.
+We identify the two spectral points by the explicit weight and
+Koszul calculations, not by comparing absolute values through
+a coefficient-field embedding.
+
+\section{A smooth full spectral cycle forces a smooth critical scheme}
+
+\begin{corollary}\label{cor:smooth}
+Suppose the full harmonic spectral cycle of $\cV$ is a smooth
+reduced finite embedded surface $S\subset T^*X$, of full degree
+$r$.  Thus the full cycle is $[S]$, not merely a cycle with
+smooth reduced support.  Then $\kappa:T\to S$ is an isomorphism.  In particular, if
+$R_\pi$ is the ramification divisor of $S\to X$, there is an
+actual square root
+\[
+ \OO_S(R_\pi)\simeq(\omega_{Y/X}|_S)^{\otimes2}.
+\]
+The harmonic lattice sheaf has the compatible global ramified
+microlocal lift tower of \cite{Higher}, including its canonical
+second layer.  No smooth-critical-scheme hypothesis has to be
+added to the assumption on the actual harmonic spectral cycle.
+\end{corollary}
+
+\begin{proof}
+Write the source fundamental cycle as $[T]=\sum e_i[T_i]$.
+By \eqref{eq:cycle}, the coefficient of a component of $S$ is
+the sum of the positive integers
+$e_i\deg(T_i\to S_j)$ over components mapping to it.
+Every coefficient is one.  Thus every $e_i=1$ and there is
+exactly one birational source component above each target
+component.  There are no vertical components: $T$ is finite
+flat over $X$ and pure of dimension two.
+
+The finite flat algebra of $T$ injects into its localization at
+the generic point of $X$.  That localization is reduced by the
+preceding multiplicity statement, so $T$ is reduced.  The map
+$\kappa$ factors scheme-theoretically through $S$, since the
+pullback of its ideal vanishes on the reduced scheme $T$.
+It is finite, as both schemes are finite over $X$, and is
+birational on corresponding components.  Inside their common
+product of function fields, $\OO_T$ is integral over the normal
+algebra $\OO_S$.  Hence the two algebras are equal.
+
+Now the original critical scheme is smooth and its critical
+map is a closed immersion.  Adjunction for the regular section
+of $\Omega_{Y/X}^1$ gives
+\[
+ \omega_{S/X}
+ =\bigl(\omega_{Y/X}\otimes\det\Omega_{Y/X}^1\bigr)|_S
+ =(\omega_{Y/X}|_S)^2.
+\]
+For a finite map between smooth surfaces,
+$\omega_{S/X}=\OO_S(R_\pi)$.
+The hypotheses of the global tower theorem of \cite{Higher}
+are now automatic.  Its coefficient construction also commutes
+with the unit factors $u$, since they lie in $\Z_2^\times$.
+\end{proof}
+
+\begin{remark}
+Concretely that tower uses
+$O=\Z_2[\varpi]$, $\varpi=1+\sqrt3$,
+$c=2/\varpi^2$, and
+\[
+ A_j=O[\eta]/(\eta^j),\quad
+ a_j=\varpi-\eta,\quad b_j=c(\varpi+\eta),\quad
+ q_j=a_jb_j=2-c\eta^2.
+\]
+Its source has two front maps $a_j,b_j$, time deck period $q_j$,
+and spatial deck factors $u(\gamma)q_j^{-\chi(\gamma)}$.
+Proper direct image and shift $[m]$ give the global tower.
+On the smooth critical spectrum its microstalks are
+$O/(\varpi^j)$ on the two half-period translates.
+For $j\geq3$ the rational spatial and time backgrounds deform
+together.  No fixed-rationalization lifting assertion is made.
+\end{remark}
+
+\section{Other nonarchimedean coefficient fields}
+
+\begin{corollary}\label{cor:coefficients}
+Let $K/\Q_p$ be any finite extension, with valuation ring $O_K$,
+residue field $k_K$, and uniformizer $\varpi_K$.  Normalize
+$v_K(\varpi_K)=1$.  Replace \eqref{eq:character} by a rank-one
+$K$-system with deck factors
+\[
+ \xi(\gamma)=\varpi_K^{-\chi(\gamma)}u(\gamma),\qquad
+ u:\pi_1(Y)\longrightarrow O_K^\times.
+\]
+Under the same isolated-fiber-zero hypothesis, all the assertions
+of Theorem~\ref{thm:cycle} hold with these coefficients.
+If the full actual harmonic spectral cycle is smooth and reduced,
+the critical-scheme identification and actual ramification square
+root of Corollary~\ref{cor:smooth} hold as well.
+\end{corollary}
+
+\begin{proof}
+Use $O_K$-lattices and replace the scalar-two time period by
+$\varpi_K$.  There is one change in the fiber calculation:
+reduction is the half-open-band sheaf tensored with the rank-one
+$k_K$ local system given by $\bar u$, which need not be trivial.
+On a regular cut band $(W,B)$ the relative Morse presentation
+still attaches only $m$-cells.  With any local coefficients
+extending over $W$, the relative cellular cochain complex therefore
+has only degree $m$, with one coefficient fiber for each handle.
+It follows that the reduced cohomology is $k_K^r[-m]$.
+The critical-endpoint deformation and excision argument applies
+with these local coefficients too.  Alternatively positive time
+microsupport identifies the derived stalk at a critical cut with
+its immediate future stalk, before asserting concentration.
+The perfect-complex argument over $O_K$ now gives free integral
+cohomology in degree $m$.
+
+The local critical calculation gives $k_K^e$ in its single Morse
+degree, and Lemma~\ref{lem:apartment} already allows an arbitrary
+field and invertible matrices.  Its lattice quotient uses
+$\varpi_K L_-\subset L_+$.  Thus norm reconstruction, the
+Lipschitz estimate, harmonicity, and the weighted spectral-cycle
+identity are unchanged.  Semisimplicity again follows by embedding
+a finitely generated characteristic-zero coefficient subfield
+into $\C$.  The separate complex Koszul realization and the
+normality and adjunction arguments are independent of $K$.
+
+If instead the chosen building normalization is $v(p)=1$, put
+$e_K=v_K(p)$ and scale every spectral form and the constructed
+complex Higgs field by $e_K^{-1}$.  The critical scheme and its
+ramification square root are unchanged.  This corollary makes no
+additional assertion about the canonical ramified lift tower
+over these more general coefficient fields.
+\end{proof}
+
+\section{The unconditional curve-family consequence}
+
+\begin{corollary}\label{cor:curves}
+Let $f:Y\to X$ be a smooth projective family of connected curves
+of genus $a\geq2$ over a smooth projective surface.  Let $\cL$
+be any rank-one $\Q_2$ local system on $Y$.
+The harmonic spectral point of $R^1f_*\cL$ lies in the Hitchin
+image for polystable Higgs bundles with vanishing rational
+Chern classes.
+If its full spectral cycle is smooth and reduced, the critical
+scheme of its valuation one-form is automatically that smooth
+embedded spectral surface, and the actual ramification square
+root and global lift tower of Corollary~\ref{cor:smooth} exist.
+\end{corollary}
+
+\begin{proof}
+In the deck convention write its character as $2^{-\chi}u$,
+where $\chi=-v_2\circ\xi$ and $u$ is unit-valued.  Let $\theta$
+be the unique holomorphic one-form whose real class is $\chi$.
+If $\chi$ restricts nontrivially to a fiber, the same is true
+on every fiber, and $\theta$ restricts to a nonzero holomorphic
+one-form.  Its zeros on each curve are isolated, so
+Theorem~\ref{thm:cycle} and Corollary~\ref{cor:smooth} apply
+without any other hypotheses.  The rank in this case is $2a-2$.
+
+If $\chi$ is zero on fiber fundamental groups, the exact
+homotopy sequence of the smooth fiber bundle implies
+$\chi=f^*\chi_X$ for an integral character on $X$.
+By Hodge decomposition $\theta=f^*\beta$ for the holomorphic
+form representing $\chi_X$.  Projection formula gives
+\[
+ R^1f_*\cL\simeq\cL_{X,\chi_X}\otimes R^1f_*\cL_u.
+\]
+The unit system $\cL_u$ has a global free rank-one $\Z_2$ local
+system.  Its integral degree-one direct image is locally
+constant with finitely generated stalks; quotient by torsion
+is a free lattice preserved by its monodromy.  Thus
+$R^1f_*\cL_u$ is bounded.
+The output has only a central scalar displacement, so its
+harmonic spectrum is the graph of $\beta$, repeated with the
+output rank.  This point is realized by
+$(\OO_X^{\oplus r},\beta\,\mathrm{id})$.
+The rank is $2a$ if $u$ is trivial on the fiber and $2a-2$
+otherwise, hence is at least two.  Consequently this case
+cannot have a full smooth reduced spectral cycle.
+\end{proof}
+
+The same curve-family Hitchin-image and ramification-square-root
+conclusions hold for every finite $K/\Q_p$, by
+Corollary~\ref{cor:coefficients} and the identical integral-lattice
+argument in the zero fiber-valuation case.  The explicit canonical
+tower assertion above is stated for $K=\Q_2$.
+
+\section{A compact etale example in every rank}
+
+The geometric presentation is nonempty in every output rank,
+already with surface fibers.  These examples have disconnected
+etale spectra and abelian monodromy, so do not address the
+remaining branched, almost-simple case.
+
+Let $E_0=\C/(\Z+i\Z)$, put $X=E_0^2$ and $A=E_0^2$, and use
+$x_1,x_2$ and $z_1,z_2$ for their additive local coordinates.
+Choose $r$ distinct integer pairs $(n_i,m_i)$ and $r$ distinct
+points $c_i\in E_0$.  The graphs of the morphisms
+\[
+ \sigma_i:X\longrightarrow A,\qquad
+ (x_1,x_2)\longmapsto(n_i x_1+m_i x_2,c_i)
+\]
+are disjoint sections of $X\times A\to X$.
+Blow up their union, and let $f:Y\to X$ be the resulting family.
+It is smooth and projective, with fibers the abelian surface $A$
+blown up at $r$ distinct points.  Pull back $dz_1$ to a form
+$\theta$ on $Y$; its real periods are integral.  Take the pure
+valuation source character, with unit factor $u=1$.
+
+Locally near section $i$, write $a_i=n_i x_1+m_i x_2$,
+$w=z_2-c_i$, and $z=z_1-a_i$.  On the blowup chart
+$w=s$, $z=st$, the form is
+\[
+ \theta=da_i+t\,ds+s\,dt.
+\]
+Its relative zero scheme has ideal $(s,t)$ and is a reduced
+section.  The other blowup chart has a nowhere-zero relative
+coefficient, and there are no zeros off the exceptional divisors.
+Consequently
+\[
+ T=\coprod_{i=1}^r X,\qquad
+ \kappa(T_i)=\operatorname{graph}(\lambda_i),\qquad
+ \lambda_i=n_i\,dx_1+m_i\,dx_2.
+\]
+The distinct constant covectors give disjoint graphs, so this is
+a full smooth embedded etale spectrum of degree $r$.
+The normal bundle of each section in $X\times A$ is trivial;
+the relative critical section of its exceptional $\mathbf P^1$
+bundle selects the fixed kernel line of $dz_1$.
+Since $\omega_{Y/X}$ is the sum of the exceptional divisors
+and their normal bundles are tautological $\OO(-1)$, its
+restriction to each $T_i$ is trivial.  Thus the explicit Higgs
+realization is
+\[
+ (\mathcal E,\vartheta)
+     =\bigoplus_{i=1}^r(\OO_X,\lambda_i).
+\]
+One can also check the representation directly.  The source
+rank-one system has zero cohomology on the unblown-up $A$:
+one circle generator of its first elliptic factor acts by
+$2^{\pm1}\ne1$, so the cellular Koszul complex contracts.
+The exceptional Gysin maps give
+\[
+ R^2f_*\cL\simeq\bigoplus_i\sigma_i^*\cL_0,
+ \qquad
+ \rho=\bigoplus_i2^{-(n_i\chi_1+m_i\chi_2)},
+\]
+where $\cL_0$ is the source system on $X\times A$ and
+$\chi_j=[\operatorname{Re}dx_j]$.  The globally labeled
+exceptional divisors and their complex orientations introduce
+no permutation or sign factors.
+The relative Euler characteristic is $r$, in agreement with
+the rank formula for $m=2$.  For $r\geq3$, choose pairs which
+are not contained in an affine line; after subtracting the
+average covector, their differences span both cotangent directions.
+For example the three pairs $(1,0),(0,1),(-1,-1)$ give an
+already trace-free spectrum of this kind.
+
+\begin{thebibliography}{9}
+\bibitem{Higher}
+\emph{Geometric lattice lifts in arbitrary relative dimension},
+companion note,
+\path{geometric_higher_dimensional_lattice_lifts.tex}, Section~2.
+\bibitem{Actual}
+\emph{Local comparison of an actual harmonic lattice sheaf
+with an integral Milnor model},
+companion note,
+\path{actual_harmonic_milnor_local_comparison.tex}, Section~1.
+\bibitem{Converse}
+\emph{From clean positive lattice sheaves to harmonic building maps},
+companion note,
+\path{clean_lattice_sheaf_harmonic_converse.tex}, Sections~2 and~4.
+\bibitem{KS}
+M.~Kashiwara and P.~Schapira,
+\emph{Sheaves on Manifolds}, Grundlehren \textbf{292}, Springer,
+1990, Chapter~5 and Sections~6.1--6.2.
+\bibitem{GS}
+M.~Gromov and R.~Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity
+for lattices in groups of rank one},
+Publ. Math. IHES \textbf{76} (1992), 165--246,
+Lemma~5.3 and Theorem~6.4.
+\url{https://www.numdam.org/item/PMIHES_1992__76__165_0.pdf}.
+\bibitem{DM}
+G.~Daskalopoulos and C.~Mese,
+\emph{Uniqueness of equivariant harmonic maps to symmetric spaces
+and buildings}, arXiv:2111.11422, Section~3.3.
+\url{https://arxiv.org/abs/2111.11422}.
+\bibitem{Stacks}
+The Stacks Project, \emph{Algebraic multiplicities},
+Lemma~43.15.3 and Theorem~43.15.5.
+\url{https://stacks.math.columbia.edu/tag/0AZU}.
+\bibitem{Simpson}
+C.~Simpson, \emph{Subspaces of moduli spaces of rank one local systems},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{26} (1993), 361--401,
+Section~4 and Proposition~7.10.
+\url{https://numdam.org/item/10.24033/asens.1675.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,394 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+
+\title{Global nefness of spectral trace bundles}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+These are geometric positivity statements for smooth finite embedded
+spectral surfaces.  The dual trace algebra is globally nef if the
+projection has no corank-two points.  For a triple cover there is
+also a proof using only the universal nefness of ramification and
+the canonical cubic embedding.  In the ordinary cuspidal triple
+case we compute two exact restrictions to the ramification curve;
+they are ample, whereas a different intrinsic cotangent sequence
+is necessarily nonsplit.  No arithmetic representation is used.
+Neither global ampleness of the trace bundle nor numerical flatness
+is asserted, and these results do not prove ramification parity.
+
+\section{From restricted algebras to global nefness}
+
+Let $X$ be a connected smooth projective complex surface and let
+\[
+ p:T\hookrightarrow T^*X\longrightarrow X
+\]
+be a full smooth reduced finite spectral surface of degree $r$.
+Every component of $T$ dominates $X$; connectedness of $T$ is not
+required in this section.  The map is finite flat, and its
+tautological holomorphic one-form is closed.  In particular the
+embedding is Lagrangian.  Use the trace splitting
+\begin{equation}\label{eq:trace}
+ A=p_*\OO_T=\OO_X\oplus E^\vee,
+ \qquad A^\vee=\OO_X\oplus E,
+ \qquad e=c_1(E).
+\end{equation}
+Here the scalar summand is split by $\Tr/r$.
+A vector bundle is nef if its tautological quotient line on its
+projective bundle is nef.  Equivalently all line quotients after
+pullback by maps from smooth projective curves have nonnegative
+degree.
+
+\begin{lemma}\label{lem:reduced}
+Let $q:D\to C$ be reduced finite flat over a smooth projective
+complex curve.  Then $(q_*\OO_D)^\vee$ is nef.
+\end{lemma}
+\begin{proof}
+Make any finite smooth curve base change $C'\to C$.
+The new algebra is flat and generically reduced in characteristic
+zero, hence reduced.  A positive-degree line subbundle of
+$(q_*\OO_D)|_{C'}$ would, by adjunction, give a generically nonzero
+map from its pullback to the structure sheaf on some normalized
+component of $D\times_C C'$.  That component is finite over
+$C'$, so the pullback line has positive degree.  Such a map is
+impossible.  Dualizing the line-quotient criterion proves nefness.
+The argument allows singular and disconnected $D$.
+\end{proof}
+
+\begin{theorem}\label{thm:global}
+Suppose $dp$ has rank at least one everywhere.  Then $A^\vee$
+and its trace-free summand $E$ are nef on $X$.
+There is no bound on the generic ramification indices or on the
+number of ramified points above a branch component.
+\end{theorem}
+\begin{proof}
+Test $A^\vee$ on a map $h:C\to X$ from a smooth projective
+connected curve.  A constant map gives a trivial bundle, so
+assume its image is a curve.
+
+If the image is not a component of the branch divisor, the
+algebra $h^*A$ is finite flat and generically reduced.  It is
+therefore reduced, and Lemma~\ref{lem:reduced} applies.
+
+Otherwise let $B$ be that branch component.  Choose a ramification
+component $R_j\subset T$ dominating $B$, and write $C_j$ for
+its normalization.  The map $C_j\to B^\nu$ is finite surjective.
+A normalized component of
+$C\times_{B^\nu}C_j$ gives a common finite smooth curve cover
+$C'\to C$.  The all-index relation theorem
+\cite[Theorem 1]{All} says that
+$(A|_{C_j})^\vee$ is nef: its hypothesis is precisely corank one
+on the reduced ramification divisor.  Pulling to $C'$ makes
+$(h^*A)^\vee$ nef after finite surjective pullback, hence already
+nef on $C$.
+
+All curve tests have been verified, proving that $A^\vee$ is
+nef on $X$.  The direct summand $E$ in \eqref{eq:trace} is a
+quotient of a nef bundle, so it too is nef.
+\end{proof}
+
+\begin{remark}
+The only nonautomatic part of the argument is the curve test
+\emph{inside} the branch divisor.  Outside the branch,
+Lemma~\ref{lem:reduced} works for any finite flat cover.  We do
+not apply it to the nonreduced self-relation along ramification;
+that is where the all-index theorem is needed.
+\end{remark}
+
+\section{An independent proof in degree three}
+
+For any smooth finite embedded spectral surface, its full
+ramification divisor $R$ is nef.  The universal Jacobian-jet
+argument in \cite[Section 2]{General} proves this even at corank-two
+points: on a normalized component of weight $w$, writing
+$2k=a-R\cdot R_j$ for the kernel degree and effective rank-zero
+defect, the leading Jacobian jet gives
+\[
+ (w+2)R\cdot R_j\ge wa\ge0.
+\]
+The discriminant identity is
+\begin{equation}\label{eq:discriminant}
+ p_*R=2e
+\end{equation}
+as divisor classes.  It follows by projection that $e$ is nef
+as well, without a corank assumption.
+
+\begin{proposition}\label{prop:cubic}
+If $r=3$, the bundle $E$ in \eqref{eq:trace} is nef without any
+branch or ramification regularity hypothesis.
+\end{proposition}
+\begin{proof}
+The canonical cubic embedding for a finite flat Gorenstein triple
+cover gives
+\begin{equation}\label{eq:cubic}
+ T\hookrightarrow\PP_X(E),\qquad
+ \OO_{\PP(E)}(T)=\OO_{\PP(E)}(3)\otimes p_{\PP}^*(\det E)^{-1},
+ \qquad \OO_{\PP(E)}(1)|_T=\OO_T(R).
+\end{equation}
+We use the quotient convention for $\PP(E)$.
+These identities, including their untwisted line-bundle forms,
+are established in \cite[Section 4]{Triple}.
+
+If $E$ were not nef, some smooth projective curve map $h:C\to X$
+would have a negative-degree line quotient $h^*E\twoheadrightarrow Q$.
+Its section $\sigma:C\to\PP_C(h^*E)$ pulls the cubic equation
+back to a section of
+\[
+ Q^3\otimes h^*(\det E)^{-1}.
+\]
+This line has degree $3\deg Q-\deg h^*\det E<0$, since $e$ is
+nef.  The section is therefore zero, so $\sigma$ factors
+scheme-theoretically through $T\times_X C$.
+The last identity in \eqref{eq:cubic} now identifies $Q$ with
+the pullback of $\OO_T(R)$.  Its degree is nonnegative by
+nefness of $R$, a contradiction.
+\end{proof}
+
+This proof does not invoke the all-index filtration.  As another
+route to the same conclusion, a finite smooth-surface map of
+degree three has no rank-zero point: in local source coordinates
+both target parameters would have order at least two, giving
+local intersection multiplicity at least four.  Thus
+Theorem~\ref{thm:global} applies as well.
+
+\section{Exact restrictions in the ordinary cuspidal triple case}
+
+From now on assume $T=S$ is connected, $r=3$, and the projection
+$\pi:S\to X$ has only etale points, ordinary folds, and ordinary
+cusps, with at least one cusp.  Let $R$ be its ramification curve,
+$C$ the reduced cusp divisor on $R$, and $c=\deg C>0$.
+Put
+\[
+ f=\pi|_R,
+ \qquad N=\OO_S(R)|_R,
+ \qquad W=f^*\Omega_X^1.
+\]
+We center all spectral covectors by subtracting the common trace.
+The tautological covector defines
+$\beta:E\to\Omega_X^1$ and a holomorphic one-form $\lambda$ on $S$.
+
+We use the following previously established geometric inputs,
+with their exact scopes.  The global cusp theorem \cite{Global}
+makes $R$ smooth irreducible, nef and big.  Its residual curve
+$D_0$ in $\pi^*\pi(R)=2R+D_0$ is also smooth and isomorphic to
+$R$, both being the normalization of the branch curve.
+The normal-bundle calculation \cite{Normal} and the zero-divisor
+calculation \cite[Proposition 5]{Residual} give
+\begin{equation}\label{eq:inputs}
+ N^3=\OO_R(2C),\qquad
+ \deg N=\frac{2c}{3},\qquad
+ \operatorname{div}(\lambda|_R)=3C+Z,
+\end{equation}
+where $Z$ is effective and supported at ordinary folds.  If
+$\chi=c_2(X)$, then
+\[
+ 2g(R)-2=6\chi+c,
+ \qquad \deg Z=6\chi-2c\ge0.
+\]
+The symbol $\chi$ here is the second Chern number, not a
+holomorphic Euler characteristic.
+
+\begin{theorem}\label{thm:restrictions}
+There are exact sequences of vector bundles on $R$
+\begin{align}
+ 0&\longrightarrow\OO_R(C)\longrightarrow E|_R
+        \longrightarrow N\longrightarrow0,\label{eq:Eseq}\\
+ 0&\longrightarrow\OO_R(C)\longrightarrow W
+        \longrightarrow N(Z)\longrightarrow0.\label{eq:Wseq}
+\end{align}
+The map $\beta|_R$ identifies the left subbundles, and its induced
+map on the right is the inclusion $N\to N(Z)$ with zero divisor
+$Z$.  In particular both $E|_R$ and $W$ are ample.
+
+On the other hand, the intrinsic cotangent sequence
+\begin{equation}\label{eq:negative}
+ 0\longrightarrow N(-C)\longrightarrow W
+      \longrightarrow\omega_R(-C)\longrightarrow0
+\end{equation}
+is nonsplit.
+\end{theorem}
+
+\subsection{The restricted algebra and its nilradical}
+
+Set $A_R=f^*(\pi_*\OO_S)$ and let $J\subset A_R$ be its
+nilradical.  Its reduced quotient is denoted by $B$.
+The normalization of $\Spec_R B$ is the disjoint union of
+the diagonal copy of $R$ and the residual copy corresponding
+to $D_0\simeq R$.
+At an ordinary fold the algebra is
+$\OO_R[\epsilon]/(\epsilon^2)\oplus\OO_R$.
+At a cusp, with parameter $t$ on $R$, it is
+\begin{equation}\label{eq:local-algebra}
+ A_R=\OO_R[z]/((z-t)^2(z+2t)),\qquad
+ J=((z-t)(z+2t)),\qquad
+ B=\OO_R[z]/((z-t)(z+2t)).
+\end{equation}
+The last algebra embeds in $\OO_R\oplus\OO_R$ by evaluation
+at $t,-2t$.  Its image consists of pairs whose difference
+is divisible by $t$.  Hence globally
+\begin{equation}\label{eq:reduced}
+ B/\OO_R\simeq\OO_R(-C).
+\end{equation}
+The two ordered components make this identification unambiguous
+as a line-bundle assertion; there is no unspecified flat twist.
+
+Let $K=\ker(d\pi|_R)=N(-C)$, as in \cite{Normal}.
+The conormal of the diagonal section of $\Spec_R A_R$ is
+$\Omega_{S/X}^1|_R=K^\vee$.
+Mapping $J$ to that conormal is an isomorphism away from cusps.
+In \eqref{eq:local-algebra}, its coefficient is
+$(z+2t)|_{z=t}=3t$.
+Thus its zero divisor is exactly $C$, giving
+\begin{equation}\label{eq:J}
+ J=K^\vee(-C)=N^{-1}.
+\end{equation}
+The nilradical meets the scalar summand trivially.  Taking
+quotients by scalars in $0\to J\to A_R\to B\to0$ and using
+trace splitting yields
+\[
+ 0\longrightarrow N^{-1}\longrightarrow E^\vee|_R
+       \longrightarrow\OO_R(-C)\longrightarrow0.
+\]
+Dualizing proves \eqref{eq:Eseq}.
+
+\subsection{The evaluation line and the cotangent restriction}
+
+Evaluation at the diagonal point, restricted to the trace-zero
+algebra, is a section $v$ of $E|_R$.  It factors through the
+left line $\OO_R(C)$ in \eqref{eq:Eseq}.
+Indeed the generic trace on the two reduced components has
+weights two and one.  On its trace-zero part a pair is
+$(a,-2a)$, with $a\in\OO_R(-C)$ by \eqref{eq:reduced}.
+Evaluation is therefore the natural inclusion of that ideal
+in $\OO_R$, up to the nonzero constant used to identify
+$B/\OO_R$ with the difference of the two entries.
+The section $v$ consequently has zero divisor exactly $C$.
+
+Its image $\beta(v)$ is the centered repeated covector
+$\ell|_R\in H^0(R,W)$.
+At a fold it is nonzero: otherwise the distinct third covector,
+which is $-2\ell$, would coincide with it.
+At a cusp $\beta$ is invertible.  One direct check writes the
+covector as $P(t,x)\,dx+Q(t,x)\,dy$, with
+$y=-t^3-xt$.
+Closedness gives
+\[
+ P_t=tQ_t-(3t^2+x)Q_x.
+\]
+At the cusp $P_t=0$, $P_{tt}=Q_t$, and immersion gives
+$Q_t\ne0$.  In the trace-free fiber basis $t,t^2$, the
+coefficient determinant is $-Q_t^2/2\ne0$.
+Thus $\beta(v)$ has a simple zero at every cusp and no
+other zero as a section of $W$.
+Dividing out $C$ proves that
+\[
+ \OO_R(C)\longrightarrow W
+\]
+is a line subbundle, and that $\beta$ identifies it with
+the left line in \eqref{eq:Eseq}.
+
+Let $Q_R$ be the quotient line of $W$ by this subbundle.
+The induced map $N\to Q_R$ is generically nonzero.  Its
+zero divisor is the determinant divisor of $\beta|_R$.
+At a fold a local dual-algebra basis can be taken to be
+evaluation and the first nilpotent-coefficient functional.
+The latter maps, by immersion, to a nowhere-zero conormal
+vector in $K\subset W$.  The former maps to $\ell|_R$.
+Since $R$ maps immersively to the branch at a fold,
+their determinant is a unit times the coefficient of
+$\lambda|_R$.  At a cusp the determinant is a unit by
+the preceding calculation.  Its divisor is therefore
+exactly $Z$, not merely a divisor of the same degree.
+It follows that $Q_R=N(Z)$, proving \eqref{eq:Wseq} and
+the asserted compatibility.
+
+\subsection{Ampleness and nonsplitting}
+
+An extension of two positive-degree line bundles on a smooth
+projective curve is ample.  For completeness, any line quotient
+on a finite smooth curve cover receives a nonzero map from one
+of those two lines and hence has positive degree, bounded below
+by the smaller pulled-back degree.  Thus the tautological line
+on the rank-two projective bundle has positive intersection
+with every horizontal curve, as well as with the fibers.
+Its square is the positive degree of the bundle.  The
+Nakai--Moishezon criterion proves ampleness.
+
+The two lines in \eqref{eq:Eseq} have degrees $c$ and $2c/3$.
+The two in \eqref{eq:Wseq} have degrees $c$ and
+$2c/3+\deg Z$.  They are all positive, so the claimed
+ampleness follows.
+Finally the image of $d\pi|_{T_R}$ is $T_R(C)$ and the
+kernel is $N(-C)$.  The Lagrangian vertical derivative
+therefore gives exactly \eqref{eq:negative}.
+Its left line has degree $-c/3<0$.
+A splitting would make it a negative-degree quotient of
+the ample bundle $W$, which is impossible.  This finishes
+the proof of Theorem~\ref{thm:restrictions}.
+
+\section{What the positivity does not imply}
+
+Theorem~\ref{thm:global} asserts global \emph{nefness}, not
+global ampleness.  In the cuspidal triple case, ampleness
+has only been proved for the restrictions in
+Theorem~\ref{thm:restrictions}.
+Neither theorem asserts numerical flatness or semistability.
+Indeed \eqref{eq:Eseq} is the Harder--Narasimhan filtration
+of $E|_R$: its line degrees are $c>2c/3$.
+
+There is also no conflict between the ample filtration
+\eqref{eq:Wseq} and the negative subline in
+\eqref{eq:negative}.  The latter is not a quotient, and
+its nonsplitting is essential.  In the tensor argument
+an independent spectral factor supplies an additional
+monic-generation equality that would split this negative-line
+sequence.  The self-relation here supplies no such equality.
+
+Finally these positivity statements do not control the
+primitive integral class of $R$ modulo two.  For example
+the established triple identities remain
+\[
+ 2e^2=5c_2(E),\qquad R^2=2c_2(E).
+\]
+They are compatible with strictly positive
+$4c_2(E)-e^2=\tfrac32c_2(E)$.
+No ramification square root, characteristic-zero microlocal
+lift, or representation-specific vanishing is obtained here.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{All} Companion note,
+\emph{Nefness of ramification relations with arbitrary multiplicities},
+\path{all_index_ramification_relation_nefness.tex}.
+\bibitem{General} Companion note,
+\emph{Arbitrary-rank tensor spectra and mixed-characteristic parity},
+\path{general_tensor_spectral_parity.tex}.
+\bibitem{Triple} Companion note,
+\emph{Geometric constraints on smooth triple spectral surfaces},
+\path{smooth_triple_spectral_constraints.tex}.
+\bibitem{Global} Companion note,
+\emph{Global constraints in the ordinary spectral-cusp case},
+\path{global_cusp_constraints.tex}.
+\bibitem{Normal} Companion note,
+\emph{The normal-bundle correction at a spectral cusp},
+\path{cusp_ramification_normal_bundles.tex}.
+\bibitem{Residual} Companion note,
+\emph{The residual double cover is not a smooth spectral surface},
+\path{residual_double_spectral_obstruction.tex}.
+\end{thebibliography}
+\end{document}

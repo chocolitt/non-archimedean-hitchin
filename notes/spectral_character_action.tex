@@ -1,0 +1,491 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Char}{\operatorname{Char}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pr}{\operatorname{pr}}
+
+\title{Spectral-character actions: two constructions and the general gap}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The zero-period abelianization does not itself give an action of
+spectral characters on deformations with nonzero period.
+We construct such an action for an \'etale spectral cover, including
+an identification of the entire integral deformation ring.
+We also obtain a noncanonical formal action for representations
+pulled back from a curve on a product of curves, conditional on
+the full smooth spectral hypothesis.
+In general, even a suitable orbit family through the original
+integral sheaf would imply numerical ramification parity.
+The constructions below do not produce that family for an
+arbitrary ramified spectral surface.
+
+\section{The deformation functors}
+
+Retain the actual sheaf and microlocal conventions of
+\cite{Zero,Residual}.  Thus $A=\Z_2$, $k=\F_2$,
+$N=X_{\mathbb R}\times S^1$, and the ordinary lattice sheaf $P_0$
+has finite free $A$-stalks and actual full-period continuation
+$2\id$.  Its full spectral surface
+\[
+ \pi:S\hookrightarrow T^*X\longrightarrow X
+\]
+is smooth, connected, reduced, embedded, and finite over $X$.
+Its single-phase Legendrian $\Lambda\simeq S$ has phase
+$\phi:S\to S^1$.  Set
+\[
+ Q=P_0/2P_0,\qquad
+ \alpha=c_1(\omega_{S/X})\bmod2,\qquad
+ B=\RHom_A(P_0,P_0).
+\]
+Write $\mathfrak D_Q(D)$ for the groupoid of ordinary
+free-stalk deformations of $Q$ over an Artin local
+$A$-algebra $D$ with residue field $k$, retaining a specified
+reduction.  Full-period continuation is a scalar $z_F$ on
+each such deformation $F$, by residual Schur.
+The unframed isomorphism-class functor is represented by the
+complete Noetherian local ring $\mathcal R_Q$; its universal
+scalar period is denoted $z$.
+
+Let $\Char_S(D)$ be the group of rank-one $D$ local systems
+on $S$ reducing to the trivial $k$ local system, up to
+isomorphism.  Its complete integral character ring is
+\begin{equation}\label{eq:character}
+ \mathcal C_S=
+ A[[x_1,\ldots,x_b,y_1,\ldots,y_s]]/
+ \big((1+y_i)^{2^{n_i}}-1:1\leq i\leq s\big),
+\end{equation}
+where
+\[
+ H_1(S,\Z)=\Z^b\oplus\bigoplus_{i=1}^s\Z/2^{n_i}
+                    \oplus T_{\mathrm{odd}}.
+\]
+The odd-primary part contributes no infinitesimal characters
+with trivial residue.  The ring \eqref{eq:character} is
+$A$-flat: each displayed polynomial is distinguished
+and monic in its own variable, giving a finite free extension of
+$A[[x_1,\ldots,x_b]]$.
+
+The established zero-period equivalence is
+\begin{equation}\label{eq:zero}
+ \{F\in\mathfrak D_Q(D):z_F=0\}
+ \simeq
+ \{\text{sign-twisted rank-one $D$ local systems on }S\}.
+\end{equation}
+Its right-adjoint construction is denoted $G_D=\mu_D^r$.
+Over $k$ the sign twist vanishes and $Q=G_k(k_S)$.
+Tensoring the right side of \eqref{eq:zero} by an ordinary
+spectral line is always defined.  Extending this operation
+to the left side without the condition $z_F=0$ is the
+additional question.
+
+\section{An orbit family would already suffice}
+
+\begin{lemma}\label{lem:flat-target}
+Let $R,C$ be complete Noetherian local $A$-algebras.
+Suppose a local map $f:R\to C$ of $A$-algebras induces
+an isomorphism $R/2R\to C/2C$.
+If $C$ is $A$-flat, then $f$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+Successively lift modulo $2,2^2,\ldots$ to prove surjectivity;
+the required sums converge in the complete local ring $R$.
+If $I=\ker f$, the special-fiber isomorphism gives $I\subset2R$.
+For $2r\in I$, injectivity of multiplication by two on $C$
+gives $r\in I$.  Thus $I=2I$, and Nakayama's lemma gives
+$I=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:orbit}
+Suppose there is a coefficient-compatible family of deformations
+of $Q$, parametrized by the formal integral character space
+$\Char_S$, whose value at the trivial character is $P_0$,
+and whose restriction to Artin local $k$-algebras is the
+zero-period family $L\mapsto G_D(L)$.
+Then
+\[
+ c_1(\omega_{S/X})\in
+ 2\bigl(H^2(S,\Z)/\tors\bigr).
+\]
+In particular, a spectral-character action on the full
+integral deformation functor extending \eqref{eq:zero}
+would imply this parity.  An action law is not needed
+for the first assertion.
+\end{proposition}
+\begin{proof}
+Suppose numerical parity fails.  Formal period divisibility
+\cite{Formal} then makes every characteristic-two deformation
+zero-period.  Equation \eqref{eq:zero} consequently identifies
+the entire special-fiber functor with $\Char_{S,k}$.
+The assumed family induces a local homomorphism
+\[
+ \mathcal R_Q\longrightarrow\mathcal C_S
+\]
+which is an isomorphism modulo two.  Lemma~\ref{lem:flat-target}
+makes it an isomorphism integrally, so $\mathcal R_Q$ is
+$A$-flat.  The flatness parity theorem of \cite{Flat}
+contradicts the supposed failure of numerical parity.
+\end{proof}
+
+Here a family through $P_0$ means compatible families through
+$P_0/2^nP_0$ for every $n$; equivalently, a family over the
+complete character ring.  In particular, the statement is
+not only about the tangent space at the residual point.
+
+\section{The \'etale case: a genuine action on the full groupoid}
+
+\begin{theorem}\label{thm:etale}
+If $\pi:S\to X$ is \'etale, there is a coefficient-compatible
+action of rank-one spectral local systems on the full
+deformation groupoid $\mathfrak D_Q$.  It preserves the
+actual scalar period and restricts to tensoring in
+\eqref{eq:zero}.  Moreover
+\begin{equation}\label{eq:etale-ring}
+ \mathcal R_Q\simeq\mathcal C_S[[z]].
+\end{equation}
+The assertion includes the possible two-primary torsion
+in $H_1(S,\Z)$.
+\end{theorem}
+\begin{proof}
+Choose a finite \'etale Galois cover $X'\to X$ splitting
+the spectral cover.  The pullback Legendrian is a disjoint
+union of phase graphs $\Gamma_i$ with global phases
+$\phi_i:X'\to S^1$.  The labeled covectors are distinct
+at every point: this uses both embeddedness and \'etaleness.
+Hence
+\[
+ \Big(\bigcup_j\Gamma_j\Big)\cap T_u\Gamma_i=\varnothing,
+ \qquad 0<u<1.
+\]
+For each phase graph take the actual rank-one strict
+lattice sheaf $P_i$, and put $Q_i=P_i/2P_i$.
+It can be constructed directly by straightening the
+circle-valued phase and using the one-front scalar-two
+sheaf.
+
+Apply the two-variable positive-gap and negative-Sato
+comparison of \cite[Section 1]{Zero} inside the category
+with microsupport in $\bigcup_j\Gamma_j$.
+The same actual half-period maps used there give
+\begin{equation}\label{eq:component-adjoint}
+ Q_i\simeq G_{\mathrm{union},A}(k_{\Gamma_i}).
+\end{equation}
+This is a direct universal-property calculation on $X'$;
+it is not a claim that the right adjoint $G$ commutes
+with pullback.
+Since $\mu_AQ_i$ is supported on $\Gamma_i$, adjunction
+and disjointness give
+\begin{equation}\label{eq:orthogonal}
+ \RHom_A(Q_i,Q_j)=0\quad (i\ne j).
+\end{equation}
+The coefficient-linear versions vanish as well.
+The same universal property for the actual pullback of
+$P_0$ identifies
+\[
+ Q|_{X'\times S^1}\simeq\bigoplus_iQ_i.
+\]
+
+All cross extension groups in \eqref{eq:orthogonal} vanish.
+Consequently the finite-extension category generated by
+the $Q_i$ is their product.  Every Artin deformation of
+this direct sum therefore splits canonically into its
+labeled summands.  Its coefficient action preserves the
+splitting, and each summand has rank-one free stalks:
+it is a direct summand of a free stalk and has residual
+rank one.
+The Galois group permutes these summands canonically.
+
+For a line $L$ on $S$, pull it back to the labeled spatial
+lines $L_i$ on $X'$.  Replace each summand $F_i$ by
+$F_i\otimes L_i$, with $L_i$ pulled back constantly in
+the time direction.  The resulting sum has its genuine
+Galois descent data, and descends to $N$.
+This constructs the action, including its tensor
+associativity and unit.  It preserves full continuation
+because the tensor factor is spatial.
+No averaging over the Galois group, or invertibility
+of its order, is used.
+Its microlocal restriction is the prescribed spectral
+tensoring, so it agrees with \eqref{eq:zero}.
+
+For the ring assertion, choose one label and descend its
+summand under its stabilizer.  The quotient of $X'$ by
+that stabilizer is $S$.  The existing genuine descent
+data introduce no projective scalar cocycle.
+Thus the full deformation problem is equivalent to the
+rank-one phase-graph problem on $S\times S^1$, with
+inverse finite \'etale pushforward.
+The global diffeomorphism
+\[
+ (s,t)\longmapsto(s,t-\phi(s))
+\]
+straightens its front.  A rank-one free-stalk sheaf at
+this one front consists of a spatial rank-one local
+system and its one remaining scalar arrow: the other
+arrow is invertible on reduction and hence invertible
+over every Artin coefficient ring.  Use it to identify
+the spatial systems on the front and the open time arc.
+The remaining arrow is a scalar $z$, constant on
+connected $S$, and is exactly full-period continuation.
+This gives \eqref{eq:etale-ring}.
+\end{proof}
+
+\begin{remark}
+The same canonical splittings for $P_0/2^nP_0$ are
+compatible in $n$.  Passing to the inverse limit and
+then inverting two shows that the original representation
+splits into rank-one characters on $X'$.
+This conclusion is specific to the full, reduced,
+microlocal-rank-one \'etale situation; it is not asserted
+for a repeated smooth spectral support.
+\end{remark}
+
+\section{A ramified product-of-curves case}
+
+The next construction is formal and noncanonical.
+It does not construct a tensor operation on the ambient
+sheaf category.
+
+\begin{lemma}\label{lem:maximal}
+Let $R$ be a complete Noetherian local $A$-algebra with
+residue $k$, an $A$-valued section, and relative embedding
+dimension $e$.  If the completed generic germ at that
+section has Krull dimension $e$, then
+\[
+ R\simeq A[[u_1,\ldots,u_e]].
+\]
+\end{lemma}
+\begin{proof}
+Choose a minimal presentation
+$V=A[[u_1,\ldots,u_e]]\twoheadrightarrow R$.
+The images of $u_i$ under the section lie in $2A$.
+Translation by these values is an automorphism of $V$,
+so arrange that the section sends all $u_i$ to zero.
+If $I$ is the defining ideal, the completed generic
+section germ is
+\[
+ \Q_2[[u_1,\ldots,u_e]]/
+ I\Q_2[[u_1,\ldots,u_e]].
+\]
+The map $A[[u_1,\ldots,u_e]]\to
+\Q_2[[u_1,\ldots,u_e]]$ is injective.
+A nonzero $I$ would therefore give a nonzero ideal in
+the regular local domain of dimension $e$, forcing
+the displayed quotient to have smaller dimension.
+Thus $I=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:curves}
+Suppose $X=C\times D$ is a product of smooth projective
+curves and $\rho=\pr_C^*\rho_C$ for an absolutely
+irreducible representation $\rho_C$.
+Suppose its full spectral curve
+$\Sigma\subset T^*C$ is smooth and connected, so that
+$S=\Sigma\times D$ satisfies the standing full spectral
+hypotheses.
+Then
+\begin{equation}\label{eq:curve-ring}
+ \mathcal R_Q\simeq\mathcal C_S[[z]]
+\end{equation}
+noncanonically, compatibly with the zero-period quotient.
+In particular there is a noncanonical period-preserving
+spectral-character action on the full unframed formal
+deformation functor.  This assertion permits ramification
+of $\Sigma\to C$.
+\end{proposition}
+\begin{proof}
+Adjunction for the degree-$r$ spectral curve gives
+\[
+ g(\Sigma)=r^2(g(C)-1)+1,\qquad
+ \omega_{\Sigma/C}\simeq\pi^*\omega_C^{\,r-1}.
+\]
+A theta characteristic on $C$ therefore supplies a
+square root of $\omega_{\Sigma/C}$.
+Thus $\alpha=0$ on $S$, and $H_1(S,\Z)$ is torsion free.
+Put
+\[
+ b=b_1(S)=2r^2(g(C)-1)+2+2g(D).
+\]
+The full-period microlocal comparison
+\cite{Period,Residual} gives
+\[
+ \dim_k\Ext^1_k(Q,Q)=b+1.
+\]
+This is the relative embedding dimension of $\mathcal R_Q$.
+
+At the integral point $P_0$, the characteristic-zero
+deformation problem is that of $\rho$ together with
+one scalar-time coordinate.
+The irreducible $\mathrm{GL}_r$ character germ of $C$
+is smooth of dimension $2r^2(g(C)-1)+2$
+\cite[Lemma 11.2]{SimpsonII}, after quotienting by the
+smooth $\mathrm{PGL}_r$ orbit.
+If $g(C)\leq1$, absolute irreducibility forces $r=1$,
+and the same dimension formula is immediate.
+In every infinitesimal deformation, the restriction
+to $\pi_1(C)$ remains Schur.  The commuting
+$\pi_1(D)$-action is therefore scalar.
+Consequently the spatial germ is the product of that
+curve character germ with the rank-one character germ
+of $D$, of dimension $2g(D)$.
+Adding time gives a smooth generic germ of dimension
+$b+1$.
+Lemma~\ref{lem:maximal} proves that
+$\mathcal R_Q$ is a power series ring over $A$ on
+$b+1$ variables.
+
+Since $\alpha=0$, the residual period derivative is
+nonzero \cite{Residual}; hence $z$ is a primitive
+relative formal coordinate.
+Choose the square-root trivialization of the sign gerbe.
+The zero-period equivalence \eqref{eq:zero} then gives
+\[
+ \mathcal R_Q/(z)\simeq\mathcal C_S
+       =A[[x_1,\ldots,x_b]].
+\]
+Lift these character coordinates and adjoin $z$.
+The formal inverse-function theorem gives
+\eqref{eq:curve-ring}, respecting this specified quotient.
+Translation in the character factor, with $z$ fixed,
+is the asserted action.
+\end{proof}
+
+\begin{remark}
+Unlike Theorem~\ref{thm:etale}, Proposition~\ref{prop:curves}
+asserts an action on the represented isomorphism-class
+functor after choosing compatible formal coordinates.
+No canonical geometric tensor operation on individual
+ramified sheaves is supplied by that choice.
+The proposition is conditional on the stated actual
+representation and smooth spectral curve; it makes no
+claim that an arbitrary chosen complex spectral curve
+is a $\Q_2$ spectrum.
+\end{remark}
+
+\section{What the right adjoint and ordinary tensoring do not give}
+
+The following are obstructions to particular constructions,
+not counterexamples to numerical parity.
+
+\subsection*{The naive right-adjoint formula fails the unit axiom}
+The natural full-period triangle is
+\[
+ F\xrightarrow{z_F}F\longrightarrow G\mu F\longrightarrow F[1].
+\]
+Consequently the proposed rule
+$F\mapsto G(\mu F\otimes L)$ gives $G\mu F$, not $F$,
+when $L$ is trivial.  At the original integral point it
+gives $G\mu P_0=Q$, not $P_0$.
+A repair must preserve additional attaching or unit
+data; tensoring in the microlocal category alone does
+not specify those data.
+
+\subsection*{A necessary integral first-order condition}
+Any full action extending \eqref{eq:zero}, evaluated at
+$P_0$ and the character $1+\epsilon\beta$ for
+$\beta\in H^1(S,A)$, supplies an integral self-extension
+whose reduction is $G_*(\bar\beta)$.
+The coefficient exact sequence therefore imposes
+\begin{equation}\label{eq:bockstein}
+ \partial G_*(\bar\beta)=0
+       \quad\text{in }H^2(B)[2],
+\end{equation}
+where
+\[
+ H^1(B)/2\longrightarrow\Ext^1_k(Q,Q)
+       \xrightarrow{\partial}H^2(B)[2]
+\]
+is the actual coefficient sequence.
+The zero-period functor $G$ by itself does not prove
+\eqref{eq:bockstein}.  This statement does not assert
+that its left side is nonzero for any actual spectral
+surface.
+
+There is a related restriction on microlocal constructions
+that are required to be the identity on rational local
+systems.  Such a construction would make the integral
+extension just described rationally zero.
+But $H^1(B)$ is torsion free \cite{Period}, whereas
+$G_*(\bar\beta)\ne0$ for a primitive integral $\beta$:
+the identity $\Phi G_*=\iota$ of \cite{Finite} and
+injectivity of $\iota$ in degree one imply this.
+Thus, if $b_1(S)>0$, a full spectral action cannot both
+extend all these translations and act trivially on
+the rational local-system part of the ambient category.
+
+\subsection*{Dependence only on the restricted ambient line fails}
+Ordinary tensoring by an ambient line on $X\times S^1$
+is always an actual operation.  Spatial lines preserve
+$z$; time-circle lines scale $z$ by their continuation
+holonomy.  Their spectral restriction is pullback by
+$(\pi,\phi):S\to X\times S^1$.
+This ambient operation need not factor through that
+restriction.
+
+Indeed take the actual rank-one trivial representation,
+so $S$ is the zero section and $\phi$ is constant.
+Over $D=(\Z/4)[\epsilon]/(\epsilon^2)$, tensor its
+one-front scalar-two sheaf by a time-circle line of
+continuation holonomy $1+\epsilon$.
+The restricted spectral line is trivial, but the
+period changes from $2$ to $2+2\epsilon$.
+These sheaves are not isomorphic, since their scalar
+periods differ.
+Thus no action depending only on the spectral line
+can agree with \emph{all} ambient tensor operations
+having that restriction.
+The rank-one spatial action, and the constructions
+above, are not contradicted by this normalization test.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Zero}
+\emph{Zero-period residual deformations are rank-one microlocal
+local systems}. Companion note
+\path{zero_period_abelianization.tex}.
+\bibitem{Period}
+\emph{Full-period continuation and a deformation-theoretic parity
+criterion}. Companion note
+\path{full_period_deformation_parity.tex}.
+\bibitem{Residual}
+\emph{Residual full-period derivatives and the complete sign obstruction}.
+Companion note \path{residual_period_derivative_parity.tex}.
+\bibitem{Formal}
+\emph{Numerical ramification and the full formal period map}.
+Companion note \path{formal_period_divisibility.tex}.
+\bibitem{Finite}
+\emph{Finite-order nonzero period detects numerical ramification parity}.
+Companion note \path{finite_order_period_characterization.tex}.
+\bibitem{Flat}
+\emph{Flatness of the integral deformation ring suffices for ramification
+parity}. Companion note \path{flat_deformation_ring_parity.tex}.
+\bibitem{SimpsonII}
+C.~T.~Simpson,
+\emph{Moduli of representations of the fundamental group of a
+smooth projective variety II},
+Publ. Math. IH\'ES \textbf{80} (1994), 5--79,
+\href{https://www.numdam.org/item/PMIHES_1994__80__5_0.pdf}
+{Lemma 11.2}.
+\end{thebibliography}
+\end{document}

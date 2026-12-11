@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\renewcommand{\SS}{\operatorname{SS}}
+
+\title{A periodic index obstruction to contact-cycle extraction}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+A contact neighborhood can separate spectral covectors which
+collapse under ordinary pullback to a surface cycle.  It does not
+follow that a microlocal cutoff or contact-kernel transform supplies
+an integral periodic lattice object for the selected component.
+We prove a circle index identity for bounded complexes with perfect
+stalks, and use it to obstruct such an additive extraction already
+for an actual compact harmonic example with etale spectrum.
+The obstruction is to the simultaneous preservation of the stated
+rational, periodic, and full microsupport conditions.  It is not
+an obstruction to forming a contact neighborhood or selecting a
+component in a microlocal category, and it does not refute
+ramification parity.
+
+\section{The circle index with its normalization}
+
+Let $O$ be a discrete valuation ring, with fraction field $K$,
+residue field $k$, and normalized valuation $v$.  A perfect
+torsion $O$-complex $D$ has the integer
+\[
+ \chi_{\mathrm{len}}(D)=
+       \sum_q(-1)^q\len_O H^q(D).
+\]
+Let $C$ be a bounded constructible $O$-complex on an oriented
+time circle, with perfect stalks.  Suppose its rationalization
+is a local system complex and its nonzero microsupport is positive.
+Choose finitely many front points containing its singularities.
+At the $j$th front write the derived stalk diagram as
+\[
+ C_{j,-}\longleftarrow C_{j,0}\longrightarrow C_{j,+}.
+\]
+The negative local Morse complex is
+$\Cone(C_{j,0}\to C_{j,+})[-1]$.
+Consequently positivity makes the future-side arrow a
+quasi-isomorphism.  Define the \emph{front-normalized} microcomplex
+by
+\begin{equation}\label{eq:normalization}
+ \overline\mu_j(C)=
+       \Cone(C_{j,0}\longrightarrow C_{j,-}).
+\end{equation}
+It is the positive local Morse complex shifted by $[1]$.
+For an ordinary lattice jump $O\xrightarrow{\varpi}O$ it
+is $k$ in degree zero.  The rational local-system assumption
+makes \eqref{eq:normalization} a perfect torsion complex.
+
+After the future-side identifications, the backward
+generizations go cyclically between the interval complexes.
+Their product is an endomorphism $T:C_*\to C_*$ in $D(O)$
+of a chosen interval stalk.  Its rationalization is the
+\emph{deck} operator.  Thus in the convention
+$(t,v)\mapsto(t+1,av)$ it is $a\operatorname{id}$;
+positive parallel-transport holonomy with endpoint identification
+would instead be $a^{-1}\operatorname{id}$.
+
+\begin{theorem}\label{thm:index}
+With these hypotheses,
+\begin{equation}\label{eq:general-index}
+ \sum_j\chi_{\mathrm{len}}\overline\mu_j(C)
+ =\sum_q(-1)^q v\!\left(\det H^q(T\otimes_O K)\right).
+\end{equation}
+In particular, if the rational deck operator is scalar
+$a\in K^\times$ in every cohomological degree, then
+\begin{equation}\label{eq:scalar-index}
+ \boxed{\quad
+ \sum_j\chi_{\mathrm{len}}\overline\mu_j(C)
+       =v(a)\,\chi(C_*\otimes_O K).
+ \quad}
+\end{equation}
+The Euler characteristic on the right is that of a
+\emph{rational stalk}, not of global circle cohomology.
+\end{theorem}
+\begin{proof}
+Every backward generization is a rational quasi-isomorphism.
+The cofiber triangles for composition give, by successive
+octahedral triangles,
+\[
+ [\Cone(T)]=\sum_j[\overline\mu_j(C)]
+       \quad\text{in }K_0(\operatorname{Perf}_{\mathrm{tors}}O).
+\]
+Applying torsion Euler length reduces the assertion to the
+index of one endomorphism of a perfect complex.
+
+The cohomology sequence of its cone gives
+\[
+ 0\longrightarrow\operatorname{coker}H^q(T)
+ \longrightarrow H^q\Cone(T)
+ \longrightarrow\ker H^{q+1}(T)\longrightarrow0.
+\]
+Hence its Euler length is
+\[
+ \sum_q(-1)^q\bigl(
+       \len\operatorname{coker}H^q(T)
+       -\len\ker H^q(T)\bigr).
+\]
+For an endomorphism of a finitely generated $O$-module
+which is rationally invertible, this index is the valuation
+of its determinant on the rational vector space.
+Indeed the finite torsion submodule contributes zero
+(its kernel and cokernel have equal length); the torsion-free
+quotient is free, where the assertion is the elementary
+determinant-index formula.  This proves
+\eqref{eq:general-index}, and scalar multiplication gives
+\eqref{eq:scalar-index}.
+\end{proof}
+
+\begin{corollary}\label{cor:single}
+Over $O=\Z_2$, suppose the rational deck operator is $2$.
+If there is just one nonzero front-normalized microcomplex
+and it is $k[d]$, then
+\[
+ \chi(C_*\otimes\Q_2)=(-1)^d.
+\]
+In particular this Euler characteristic is $1$ or $-1$,
+even if $C$ is not ordinary and its integral cohomology
+stalks are not torsion-free.
+\end{corollary}
+
+If $C$ lives on $B\times S^1$ and every nonzero microsupport
+covector has positive time component, each vertical circle
+is noncharacteristic.  At regular front graphs restriction
+preserves the microcomplex \eqref{eq:normalization}; thus
+the theorem applies fiber by fiber.  This includes a proposed
+contact thickening in which the selected Legendrian becomes
+one phase graph over the new base $B$.
+
+\section{The obstruction to an additive extraction}
+
+The next proposition isolates the functorial assumptions.
+An integral-kernel transform here is used only when its
+coefficient extension commutes with rationalization.
+For example this holds for finite constructible perfect
+kernels with proper support for the pushforward, by the
+tensor and proper-base-change formulas.  We do not assume
+it for every completed or infinite wrapping operation.
+
+\begin{proposition}\label{prop:extraction}
+Let $P$ be an $O=\Z_2$-complex on a source neighborhood
+such that
+\begin{equation}\label{eq:repeated}
+ P\otimes_O\Q_2\simeq L^{\oplus r},\qquad r>1,
+\end{equation}
+for one rank-one rational local system $L$.
+Let $\Phi$ be an additive integral transform, with an
+additive rational transform $\Phi_K$ and a natural identification
+\[
+ (\Phi P)\otimes_O K\simeq\Phi_K(P\otimes_O K).
+\]
+It is impossible for $C=\Phi P$ to have all the following
+properties on a target time circle:
+\begin{enumerate}
+\item it is bounded constructible with perfect $O$-stalks;
+\item its rationalization is a local system complex with
+      scalar-$2$ deck operator;
+\item its nonzero microsupport is positive, and precisely
+      one front-normalized microcomplex is nonzero,
+      equal to $\F_2[d]$ for some $d$.
+\end{enumerate}
+The same conclusion holds after noncharacteristic restriction
+from a target thickening $B\times S^1$.
+\end{proposition}
+\begin{proof}
+Additivity and \eqref{eq:repeated} imply
+\[
+ C\otimes_O K\simeq(\Phi_K L)^{\oplus r}.
+\]
+The rational stalks are perfect, so their Euler
+characteristics are divisible by $r$.
+Corollary~\ref{cor:single} requires that integer to be
+$1$ or $-1$, a contradiction.
+\end{proof}
+
+The proposition does not require the integral output to be
+an ordinary free lattice sheaf: passing to bounded complexes
+with finite perfect stalks does not evade it.
+An ordinary free output of rank one would already contradict
+the simpler rational-rank divisibility in its proof.
+The circle index also explains what a finite torsion cutoff
+must do: if its rationalization is zero, the total signed
+micro-length is zero.  Thus a nonzero selected microstalk
+must be accompanied by compensating microsupport, unless
+some hypothesis of the theorem is dropped.
+
+For a ramified coefficient ring with $v_O(2)=e$, the same
+argument applies whenever the selected full-period collection
+has total signed micro-length $\pm e$.  For example the
+two simple half-period microstalks belonging to one spectral
+sheet over $\Q_2(\sqrt3)$ have total length two, again
+forcing rational stalk Euler characteristic one.
+
+\section{An actual compact harmonic cycle test}
+
+Let $E=\C/(\Z+i\Z)$ and $X=E\times E$.
+For the deck transformation with integer coordinates
+$(m_1,n_1,m_2,n_2)$ put
+\[
+ \rho(\gamma)=
+ \begin{pmatrix}2^{-m_1}&0\\0&2^{m_1}\end{pmatrix},
+ \qquad s=\operatorname{Re}z_1,
+ \qquad
+ \nu_z(v_1e_1+v_2e_2)
+    =\min\{v_2(v_1)+s,v_2(v_2)-s\}.
+\]
+Then
+$\nu_{\gamma z}(\rho(\gamma)v)=\nu_z(v)$.
+This is a genuine apartment-valued pluriharmonic map.
+Its full spectral surface is the disjoint union of the
+graphs of $dz_1$ and $-dz_1$, smooth and etale over $X$.
+Its actual strict lattice sheaf is
+\begin{equation}\label{eq:actual}
+ \cP_{(z,t)}=
+ 2^{\lfloor t-s\rfloor+1}\Z_2e_1
+ \oplus2^{\lfloor t+s\rfloor+1}\Z_2e_2,
+\end{equation}
+with deck action
+$(\gamma,n):(z,t,v)\mapsto(\gamma z,t+n,2^n\rho(\gamma)v)$.
+These formulas and clean microsupport are also recorded
+in \cite{Determinant}.
+
+In the positive spectral graph take the integral oriented
+surface cycle
+\[
+ \Sigma=\{z_1=0\}\times E.
+\]
+Choose a small disk $D\subset E$ about $0$ and set
+$U=D\times E$.  The spatial representation is trivial
+on $\pi_1(U)$, so on the \emph{whole} source time circle
+\begin{equation}\label{eq:tube}
+ (\cP|_{U\times S^1})\otimes\Q_2\simeq L\oplus L,
+\end{equation}
+where $L$ is spatially trivial and has deck period two.
+The two spectral covectors remain distinct on $U$.
+Above $\Sigma$ their phases both equal zero, but their
+positive conormals are $dt-ds$ and $dt+ds$.
+Thus a cotangent/contact neighborhood can distinguish them
+even though ordinary pullback to $\Sigma$ collapses both
+spatial covectors to zero.
+
+Nevertheless, Proposition~\ref{prop:extraction} applies
+to \eqref{eq:tube}.  An additive coefficient-compatible
+contact-kernel construction cannot isolate just the positive
+graph and simultaneously produce the stipulated finite
+perfect, positive, scalar-two periodic target.
+This remains true if the target is a contact thickening
+of the selected cycle and the graph is taken over that
+new base.
+
+There \emph{does} exist an ordinary rank-one lattice
+summand in this example: the first summand of
+\eqref{eq:actual}.  The conclusion is not that such
+objects do not exist.  Extracting it using a chosen flat
+idempotent of this particular representation is different
+from an additive transform on the ordinary scalar-coefficient
+sheaf category.  Such an idempotent extraction is not supplied
+by a microlocal neighborhood alone.
+
+\section{Precise limitations}
+
+The finite-perfect hypothesis matters.  For example put
+$A=\Q_2/\Z_2$ and form a one-front circle diagram with
+interval and front stalk $A$, future arrow the identity,
+and past arrow multiplication by two.
+It has positive microsupport and zero rationalization, but
+\[
+ \overline\mu=\Cone(2:A\to A)\simeq\F_2[1]
+\]
+has signed length $-1$.  The stalk is not finitely generated
+or perfect, so Theorem~\ref{thm:index} does not apply.
+This diagram is precisely the p-divisible quotient $V/P$
+of the one-dimensional actual constant-norm lattice sheaf,
+after identifying its successive quotient lattices.
+
+The transformation proposition has specified a scalar-two
+rational period and a complete list of the nonzero
+microsupport on the time circle.  A localized contact
+equivalence does not by itself provide either global
+condition.  Additional fronts, changed periodic problems,
+nonperfect completions, or an operation using extra
+idempotent data are outside the asserted conclusion.
+In particular the example has $R=0$ and supplies no
+counterexample to numerical ramification parity.  It
+shows why retaining a separated microlocal component in
+a contact neighborhood is not yet the finite integral
+cyclewise object required for a determinant argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Determinant}
+\emph{Three obstructions to direct microlocal determinant
+constructions}, companion note
+\path{microlocal_determinant_no_go.tex}.
+\bibitem{Converse}
+\emph{From clean positive lattice sheaves to harmonic building
+maps}, companion note
+\path{clean_lattice_sheaf_harmonic_converse.tex}.
+\end{thebibliography}
+\end{document}

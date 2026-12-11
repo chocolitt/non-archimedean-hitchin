@@ -1,0 +1,656 @@
+Microlocal Perverse Sheaves Tutorial
+====================================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-12-06 13:56 EST ──
+
+Can you give me a tutorial on the stack of microlocal perverse sheaves?
+
+
+── ASSISTANT ──
+
+The central picture is this:
+
+> **A microlocal perverse sheaf assigns linear data to cotangent directions. Along a smooth Lagrangian support, this data behaves like a possibly twisted local system; at singularities of the support, one needs additional gluing maps.**
+
+The stack of microlocal perverse sheaves organizes these local descriptions and their gluing. Its defining feature is that **perversity becomes a degree-zero condition on suitably normalized Morse groups**.
+
+I’ll work in the complex analytic setting, with coefficients in a field \(k\), and use the convention that a local system \(L\) on a smooth complex \(d\)-fold gives a perverse sheaf \(L[d]\). There are two distinctions worth keeping visible:
+
+- A stack of categories over cotangent space is different from a moduli stack parametrizing sheaves.
+- A neighborhood of one nonzero covector is different from a neighborhood of its entire \(\mathbb C^\times\)-scaling orbit. The latter can retain extra monodromy.
+
+The disk example below makes both the construction and the second distinction quite explicit.
+
+## 1. Why perverse sheaves have a cotangent-space description
+
+Let \(X\) be a complex manifold of dimension \(n\), and let
+\[
+F\in D^b_{\mathbb C\text{-c}}(X;k).
+\]
+
+Its singular support, or microsupport,
+\[
+SS(F)\subset T^*X,
+\]
+records the directions in which local cohomology can change.
+
+Operationally, take a real-valued function \(h\) near \(x\). Moving the level set of \(h\) across \(x\) probes the sheaf in the direction \(dh_x\). The relevant local object is
+\[
+\bigl(R\Gamma_{\{h\ge h(x)\}}F\bigr)_x.
+\]
+A covector lies outside \(SS(F)\) if these local cohomology groups vanish uniformly for nearby tests. For a complex-constructible sheaf, the resulting microsupport is a complex conic Lagrangian subset of \(T^*X\). Here one identifies a holomorphic covector with its real part when making real Morse-theoretic tests. :chatgpt-content-reference{index="0"}
+
+Three basic examples orient the discussion:
+
+| Sheaf | Microsupport |
+|---|---|
+| A nonzero local system on \(X\) | The zero section \(T_X^*X\) |
+| \(i_*L\), for \(i:Y\hookrightarrow X\) a smooth closed submanifold | The conormal bundle \(T_Y^*X\) |
+| A skyscraper sheaf \(k_x\) | The cotangent fiber \(T_x^*X\) |
+
+The second example explains the appearance of conormals. A sheaf supported on \(Y\) can change when a test function moves across \(Y\), so normal covectors detect it.
+
+For a Whitney stratification \(X=\bigsqcup S_\alpha\), any sheaf constructible for that stratification has microsupport contained in
+\[
+\Lambda=\bigcup_\alpha \overline{T^*_{S_\alpha}X}.
+\]
+Thus one can study the sheaf by examining its behavior along the smooth pieces of these conormal varieties and then understanding their intersections.
+
+### From a characteristic cycle to categorical data
+
+The characteristic cycle records generic microlocal ranks:
+\[
+CC(P)=\sum_\alpha m_\alpha[\Lambda_\alpha].
+\]
+With the convention
+\[
+CC(k_X[n])=[T_X^*X],
+\]
+a perverse sheaf has
+\[
+m_\alpha=\dim_k(\text{generic normalized Morse group on }\Lambda_\alpha).
+\]
+In particular, these multiplicities are nonnegative. :chatgpt-content-reference{index="1"}
+
+But the integers \(m_\alpha\) forget most of the information. There are actual vector spaces of these dimensions, parallel transport along the smooth support, and gluing maps where branches meet. Microlocal perverse sheaves retain that richer structure.
+
+## 2. Perversity as a condition on Morse groups
+
+Take a smooth point
+\[
+p=(x,\xi)\in SS(F).
+\]
+Choose a holomorphic function \(f\), with
+\[
+f(x)=0,\qquad df_x=\xi,
+\]
+such that the graph of \(df\) meets \(SS(F)\) transversely and only at \(p\), locally.
+
+Define the **perversely normalized Morse microstalk**
+\[
+\mu_{p,f}(F):=(\phi_fF)_x[-1].
+\]
+
+Equivalently, for a sufficiently small Milnor ball \(B\) and small nonzero \(\varepsilon\), this is the relative cohomology complex
+\[
+R\Gamma\bigl(B,B\cap f^{-1}(\varepsilon);F\bigr).
+\]
+
+The microlocal characterization of perversity says:
+\[
+\boxed{
+F\text{ is perverse}
+\quad\Longleftrightarrow\quad
+\mu_{p,f}(F)\text{ is concentrated in degree }0
+}
+\]
+for all the appropriate generic Morse tests. This includes tests along the zero-section components of the support. :chatgpt-content-reference{index="2"}
+
+This gives a useful explanation of the shift \([d]\) in \(L[d]\).
+
+### Example: a smooth support
+
+Let \(Y\subset X\) be smooth of complex dimension \(d\), and take
+\[
+P=i_*L[d].
+\]
+At a generic conormal point \(p\in T_Y^*X\), choose \(f\) so that \(f|_Y\) has a nondegenerate critical point at \(x\).
+
+The relative cohomology of a complex Morse critical point on a \(d\)-fold is concentrated in degree \(d\). Shifting the coefficient sheaf by \([d]\) puts the resulting Morse group in degree zero:
+\[
+\mu_{p,f}(i_*L[d])\simeq L_x,
+\]
+up to the choice involved in identifying the Morse orientation line.
+
+This also shows why the genericity of \(f\) matters. A normal coordinate that vanishes identically on \(Y\) is not a Morse test on \(Y\): its critical locus is all of \(Y\). One must add a nondegenerate quadratic term in the tangent directions.
+
+For example, if
+\[
+Y=\{z_{d+1}=\cdots=z_n=0\},
+\]
+one can use
+\[
+f=z_{d+1}+z_1^2+\cdots+z_d^2.
+\]
+
+The perverse condition is therefore adapted to complex Morse theory: all these local contributions occur in the same normalized degree.
+
+## 3. What is being localized, and why a stack appears
+
+Here is the classical construction.
+
+For an open subset \(U\subset T^*X\), let
+\[
+\mathcal N_U
+=
+\{F\in D^b_{\mathbb R\text{-c}}(X;k):
+SS(F)\cap U=\varnothing\}.
+\]
+Form the Verdier quotient
+\[
+D^b_{\mathbb R\text{-c}}(X;U)
+=
+D^b_{\mathbb R\text{-c}}(X;k)/\mathcal N_U.
+\]
+
+A morphism \(F\to G\) becomes an isomorphism in this category precisely when its cone has no microsupport in \(U\). Thus the quotient retains only behavior detectable by cotangent directions in \(U\).
+
+The use of real-constructible representatives is intentional: a representative need only become complex-constructible in the microlocal region under consideration.
+
+For the classical complex theory, take \(U\) to be \(\mathbb C^\times\)-conic. Inside the quotient, select the objects that are **microlocally complex-constructible and perverse on \(U\)**, using the Morse condition above. This gives a prestack
+\[
+U\longmapsto \mathcal P^{\mathrm{pre}}_\mu(U).
+\]
+Its stackification is the stack of microlocal perverse sheaves. This is the construction developed by Waschkies; Gelfand–MacPherson–Vilonen give a closely related presentation emphasizing Morse data. :chatgpt-content-reference{index="3"}
+
+### What stackification does
+
+Suppose
+\[
+U=\bigcup_i U_i.
+\]
+A microlocal perverse sheaf on \(U\) can be specified by:
+
+1. Objects \(P_i\) on the \(U_i\).
+2. Microlocal isomorphisms
+   \[
+   \alpha_{ij}:P_i|_{U_i\cap U_j}\xrightarrow{\sim}
+   P_j|_{U_i\cap U_j}.
+   \]
+3. The cocycle condition on triple overlaps.
+
+The \(P_i\) can have different sheaf representatives on the base. The overlap maps need only be isomorphisms after microlocalization.
+
+This is why ordinary sheaves on \(X\) are insufficient as the global definition: **local representatives in cotangent space need not come from one sheaf representative on \(X\)**.
+
+Here “stack” means a sheaf of categories with effective descent. Morphisms need not be invertible; the categories are abelian. Taking only isomorphisms, or considering families over parameter spaces, leads toward related moduli problems, but that is a further construction.
+
+### Why the categories are abelian
+
+The key compatibility is
+\[
+SS(F)=\bigcup_j SS({}^pH^jF)
+\]
+for complex-constructible \(F\). Consequently, microsupport conditions are compatible with perverse truncation. Locally, the microlocal category is obtained by a \(t\)-exact localization, and its heart is a corresponding Serre quotient. The resulting hearts glue to an abelian stack. :chatgpt-content-reference{index="4"}
+
+### The zero section matters
+
+In the usual cotangent convention, retaining the whole cotangent bundle recovers ordinary perverse sheaves:
+\[
+\mu\operatorname{Perv}_X(\pi^{-1}V)
+\simeq \operatorname{Perv}(V)
+\]
+for an open \(V\subset X\). :chatgpt-content-reference{index="5"}
+
+Removing the zero section kills local systems, because their microsupport lies there. This is a categorical localization: it can identify extensions and change morphism spaces, rather than merely remove a locally constant direct summand.
+
+## 4. Smooth Lagrangian support: local systems and the twist
+
+Fix a smooth complex conic Lagrangian
+\[
+\Lambda\subset\dot T^*X,
+\qquad
+\dot T^*X=T^*X\setminus T_X^*X.
+\]
+
+At an individual smooth cotangent point, after choosing a local normalization, objects supported on \(\Lambda\) are described by vector spaces. Moving the point along \(\Lambda\) gives parallel transport.
+
+Globally, however, the result can be a **twisted** local system.
+
+In the ordinary cotangent convention, the relevant twist is the square-root gerbe of the relative canonical line
+\[
+K_{\Lambda/X}
+=
+K_\Lambda\otimes\pi^*K_X^{-1}.
+\]
+The smooth-support classification identifies microlocal perverse sheaves with local systems twisted by this gerbe. A choice of square root trivializes the gerbe and identifies the category with ordinary local systems. Over general \(k\), the sign cocycle acts through \(\{\pm1\}\to k^\times\). :chatgpt-content-reference{index="6"}
+
+There are two useful ways to see why this is reasonable.
+
+### A consistency check for conormals
+
+Let
+\[
+\Lambda=T_Y^*X=\operatorname{Tot}(N_{Y/X}^*),
+\qquad q:\Lambda\to Y.
+\]
+The canonical bundle of the total space gives
+\[
+K_\Lambda
+\simeq q^*(K_Y\otimes\det N_{Y/X}).
+\]
+Adjunction gives
+\[
+K_X|_Y
+\simeq K_Y\otimes(\det N_{Y/X})^{-1}.
+\]
+Therefore
+\[
+K_{\Lambda/X}
+\simeq q^*(\det N_{Y/X})^{\otimes2}.
+\]
+
+So the relative canonical line has a natural square root in this model. This agrees with the existence of the globally defined simple sheaf
+\[
+k_Y[\dim_{\mathbb C}Y]
+\]
+along the conormal.
+
+### A concrete sign calculation
+
+Take
+\[
+X=\mathbb C^2_{z,w},\qquad Y=\{w=0\},\qquad
+P=k_Y[1].
+\]
+Fix
+\[
+p=(0,dw).
+\]
+For each \(a\in\mathbb C^\times\), consider
+\[
+f_a(z,w)=w+az^2.
+\]
+All these functions have \(df_a(0)=dw\), and all are valid transverse Morse tests.
+
+Their normalized Morse groups are one-dimensional. On \(Y\), the Milnor fiber consists of the two points
+\[
+az^2=\varepsilon.
+\]
+When \(a\) goes once around zero, these two points are interchanged. The induced action on their reduced \(H^0\) is multiplication by \(-1\).
+
+Thus even at the same covector:
+
+- The normalized cohomological degree stays fixed.
+- Identifications between different Morse presentations can acquire a sign.
+
+This is the local square-root-of-the-Hessian phenomenon behind the half-form twist. Complex geometry makes the perverse degree well behaved; it does not automatically give canonical identifications of every Morse group.
+
+## 5. The fundamental example: a disk with one singular point
+
+Let
+\[
+j:D^\times\hookrightarrow D
+\]
+be a punctured disk, and consider perverse sheaves whose only possible singularity is at \(0\).
+
+Set
+\[
+\Psi=\psi_z(P)[-1],
+\qquad
+\Phi=\phi_z(P)[-1].
+\]
+These are finite-dimensional vector spaces, with canonical and variation maps
+\[
+u:\Psi\longrightarrow\Phi,
+\qquad
+v:\Phi\longrightarrow\Psi.
+\]
+
+The category is equivalent to diagrams
+\[
+\Psi\;\underset{v}{\overset{u}{\rightleftarrows}}\;\Phi
+\]
+such that
+\[
+T_\Psi=1+vu,
+\qquad
+T_\Phi=1+uv
+\]
+are invertible. Some conventions replace the plus signs with minus signs. One invertibility condition implies the other, since
+\[
+(1+uv)^{-1}
+=
+1-u(1+vu)^{-1}v.
+\]
+This is the classical nearby/vanishing-cycle quiver description. :chatgpt-content-reference{index="7"}
+
+The singular support lies in
+\[
+T_D^*D\;\cup\;T_0^*D.
+\]
+These are two Lagrangian branches meeting at the origin of \(T^*D\).
+
+The quiver has a direct geometric interpretation:
+
+- \(\Psi\) describes the generic data on the zero-section branch.
+- \(\Phi\) describes the generic data on the cotangent-fiber branch.
+- \(u,v\) describe their interaction at the intersection.
+
+### Some explicit objects
+
+If \(L\) has fiber \(V\) and monodromy \(T\), the diagrams are:
+
+| Perverse sheaf | \(\Psi\) | \(\Phi\) | \(u\) | \(v\) |
+|---|---|---|---|---|
+| \(k_D[1]\) | \(k\) | \(0\) | \(0\) | \(0\) |
+| \(k_0\) | \(0\) | \(k\) | \(0\) | \(0\) |
+| \(j_!L[1]\) | \(V\) | \(V\) | \(1\) | \(T-1\) |
+| \(Rj_*L[1]\) | \(V\) | \(V\) | \(T-1\) | \(1\) |
+| \(j_{!*}L[1]\) | \(V\) | \(\operatorname{im}(T-1)\) | \(T-1\), onto its image | inclusion |
+
+For example, the map \(u\) is an isomorphism for \(j_!L[1]\) because its stalk at \(0\) vanishes. Dually, \(v\) is an isomorphism for \(Rj_*L[1]\).
+
+The middle-extension formula also explains a familiar fact: if \(T=1\), then \(\Phi=0\), so the middle extension is nonsingular.
+
+### Why local systems on the smooth support do not suffice
+
+Compare
+\[
+j_!k_{D^\times}[1]
+\quad\text{and}\quad
+Rj_*k_{D^\times}[1].
+\]
+Their diagrams are
+\[
+(k,k,u=1,v=0),
+\qquad
+(k,k,u=0,v=1).
+\]
+
+They have the same generic ranks and trivial monodromy on both smooth branches, but they are different perverse sheaves. The difference is entirely in the gluing at the intersection.
+
+This is already the essential phenomenon for singular Lagrangian supports.
+
+## 6. What survives after removing the zero section?
+
+The disk model lets us compute the microlocal localization explicitly.
+
+The locally constant perverse sheaves are precisely the diagrams with
+\[
+\Phi=0.
+\]
+Consider the exact functor
+\[
+Q:(\Psi,\Phi,u,v)
+\longmapsto
+(\Phi,1+uv).
+\]
+Its target is the category of finite-dimensional vector spaces equipped with an invertible automorphism:
+\[
+\operatorname{Rep}_{\mathrm{fd},k}(\mathbb Z).
+\]
+
+Its kernel is exactly \(\operatorname{Loc}(D)[1]\). Moreover, it has a fully faithful right adjoint
+\[
+(V,T)\longmapsto
+(\Psi=V,\Phi=V,u=1,v=T-1).
+\]
+
+Indeed, a map to this diagram is determined by a map \(b:\Phi\to V\), and the compatibility condition is exactly
+\[
+b(1+uv)=Tb.
+\]
+
+Hence
+\[
+\boxed{
+\operatorname{Perv}(D,\{0\})/
+\operatorname{Loc}(D)[1]
+\simeq
+\operatorname{Rep}_{\mathrm{fd},k}(\mathbb Z).
+}
+\]
+
+So microlocalizing away from the zero section retains **the vanishing-cycle space and its monodromy**.
+
+### One covector versus its scaling orbit
+
+Why does one sometimes hear that a smooth microlocal category is just \(\operatorname{Vect}_k\)?
+
+Because there are two different neighborhoods:
+
+1. A small ordinary neighborhood of an actual nonzero covector
+   \[
+   (0,\xi)\in T_0^*D.
+   \]
+   With support fixed to the smooth fiber and a local normalization chosen, the category is \(\operatorname{Vect}_k\).
+
+2. A complex-conic neighborhood containing the entire orbit
+   \[
+   \mathbb C^\times(0,\xi)=T_0^*D\setminus0.
+   \]
+   That orbit is \(\mathbb C^\times\), and local systems on it have monodromy.
+
+The classical stack on
+\[
+\mathbb P^*X=\dot T^*X/\mathbb C^\times
+\]
+uses the second convention: its stalks are microlocal germs around entire scaling orbits. Projectivization therefore retains the orbit monodromy; it does not impose trivial monodromy. :chatgpt-content-reference{index="8"}
+
+In the disk example, the projectivized cotangent fiber is a point, but its category is still \(\operatorname{Rep}(\mathbb Z)\). The automorphism above is vanishing-cycle monodromy; identifying it with positive rotation in the covector variable may invert it, depending on the chosen loop convention.
+
+## 7. Singular supports, morphisms, and extension
+
+For a fixed possibly singular conic Lagrangian \(\Lambda\), write
+\[
+\mu\operatorname{Perv}_\Lambda
+\]
+for the substack of objects supported in \(\Lambda\).
+
+A practical strategy is:
+
+1. Describe the twisted local systems on \(\Lambda^{\mathrm{sm}}\).
+2. Identify transverse local models along its singular strata.
+3. Express those models using vanishing cycles and linear maps.
+4. Impose compatibility where singular strata meet.
+
+The disk quiver is the first such transverse model. More complicated supports require more elaborate relations; one should not assume that arbitrary local systems on the normalization extend to microlocal perverse sheaves.
+
+### Morphisms also have a microlocal description
+
+Kashiwara–Schapira’s microlocal Hom complex
+\[
+\mu hom(F,G)
+\]
+is a sheaf of complexes on cotangent space. At an actual covector \(p\),
+\[
+H^0\bigl(\mu hom(F,G)_p\bigr)
+\simeq
+\operatorname{Hom}_{D^b(k_X;p)}(F,G).
+\]
+Thus localization concerns morphisms as well as objects. :chatgpt-content-reference{index="9"}
+
+This helps explain why a characteristic cycle is such a coarse invariant: it sees neither these morphism spaces nor the extension data they control.
+
+### A strong extension theorem
+
+With complex coefficients, Kashiwara–Vilonen prove a striking result: removing a closed analytic subset of codimension at least three in the Lagrangian support does not change the category of microlocal perverse sheaves. In suitable notation,
+\[
+\mu\operatorname{Perv}_\Lambda(U)
+\xrightarrow{\sim}
+\mu\operatorname{Perv}_\Lambda(U\setminus Z),
+\qquad
+\operatorname{codim}_\Lambda Z\ge3.
+\]
+The codimension is measured **inside the support**, not inside ambient cotangent space. :chatgpt-content-reference{index="10"}
+
+This makes the emphasis on smooth, codimension-one, and codimension-two geometry quite substantive. It does not supply an automatic quiver presentation, but it says that higher-codimension analytic subsets do not introduce further extension choices or obstructions in this setting.
+
+## 8. Contact transformations and microlocal Riemann–Hilbert
+
+The cotangent projection is useful for constructing the theory, but the microlocal category is locally invariant under complex contact transformations.
+
+A homogeneous symplectic transformation between cotangent charts can be implemented by a suitable sheaf kernel. The associated integral transform induces an equivalence of microlocal categories; with the proper normalization, it preserves the perverse condition. :chatgpt-content-reference{index="11"}
+
+Geometrically, this changes the choice of position and cotangent coordinates. A complicated projection of a Lagrangian can become simpler in another chart. The category follows the contact geometry, with the normalization and twisting recorded in the quantization.
+
+### The differential-equation interpretation
+
+For \(k=\mathbb C\), there is an equivalence between:
+
+- Microlocal perverse sheaves.
+- Regular holonomic modules over the sheaf \(\mathcal E_X\) of microdifferential operators.
+
+This is the microlocal Riemann–Hilbert correspondence. Using a solution functor makes it contravariant; duality or a de Rham convention gives a covariant formulation. :chatgpt-content-reference{index="12"}
+
+The analogy with ordinary Riemann–Hilbert is close:
+
+| Sheaf side | Differential-equation side |
+|---|---|
+| Perverse sheaf on \(X\) | Regular holonomic \(\mathcal D_X\)-module |
+| Microlocal perverse sheaf | Regular holonomic \(\mathcal E_X\)-module |
+| Microsupport | Characteristic variety |
+| Generic microlocal rank | Generic multiplicity along the characteristic variety |
+
+Microlocal differential operators allow one to invert operators whose principal symbols are nonzero in the chosen direction. This is the differential-equation counterpart of discarding sheaf behavior invisible in that cotangent region.
+
+On an abstract complex contact manifold, the local rings of microdifferential operators are replaced by a canonical **algebroid**, which records their gluing up to coherent isomorphism. Côté–Kuo–Nadler–Shende establish the corresponding canonical Riemann–Hilbert equivalence with perverse microsheaves. Their comparison also explains why the intrinsic canonical convention can differ from the ordinary cotangent convention by a base orientation, or half-form, twist. :chatgpt-content-reference{index="13"}
+
+## 9. Relation to Fukaya categories and abelianization
+
+### The derived category comes first
+
+In modern language, one first constructs a sheaf of stable categories of microsheaves. In the complex contact setting, a perverse \(t\)-structure gives the abelian stack as its heart.
+
+The scope matters. The established general results include complex contact manifolds and exact complex symplectic manifolds with a suitable weight-one \(\mathbb C^\times\)-action, using the invariant topology. The current Côté–Kuo–Nadler–Shende treatment explicitly leaves open whether the analogous microstalk inequalities define a \(t\)-structure on all complex-constructible microsheaves of an arbitrary exact complex symplectic manifold.  [arxiv.org: Perverse microsheaves, https://arxiv.org/html/2209.12998v4?utm_source=chatgpt.com]
+
+Thus one should distinguish the existence of a microlocal category from the existence of a canonical perverse heart in it.
+
+### The Fukaya interpretation
+
+Constructible and microlocal sheaf categories are related to Fukaya categories. A precise cotangent-bundle result identifies a partially wrapped Fukaya category, with a prescribed stop, with compact objects in a corresponding category of sheaves satisfying a microsupport condition.  [annals.math.princeton.edu: Microlocal Morse theory of wrapped Fukaya categories, https://annals.math.princeton.edu/2024/199-3/p01?utm_source=chatgpt.com]
+
+Under such comparisons, local Morse probes have symplectic counterparts. The perverse condition can then be understood as asking that the appropriately normalized complexes against these probes be concentrated in one degree.
+
+This explains why the heart is meaningful symplectically, while also showing why one must track grading and orientation conventions: “degree zero” depends on how those probes are normalized.
+
+### What this suggests about abelianization
+
+For your interests in local systems and abelianization, the appealing feature is that a smooth Lagrangian support carries local-system data. If the microlocal rank is one, that data is rank one—subject to the twist discussed above. Singularities then prescribe how these rank-one pieces interact.
+
+But there is an essential limitation. If \(V\) is an ordinary local system on \(X\), then
+
+\[
+SS(V)=T_X^*X.
+\]
+
+Its ordinary microlocalization therefore does not itself produce a nontrivial spectral cover.
+
+Likewise, a usual spectral curve
+
+\[
+\Sigma\subset T^*X
+\]
+
+is generally nonconic, whereas the microsupport of an ordinary complex-constructible sheaf is conic. To connect these objects, one needs additional structure or a different framework—such as a family with a semiclassical parameter, contactification, or an appropriate quantization category.
+
+The stack described here supplies a precise language for the local systems and gluing data **once a suitable Lagrangian realization has been constructed**. Producing that realization is a separate mathematical problem.
+
+## 10. A reading route
+
+I would approach the literature in this order:
+
+1. **Gelfand–MacPherson–Vilonen, [*Microlocal Perverse Sheaves*](https://arxiv.org/abs/math/0509440?utm_source=chatgpt.com).**
+  Best for the geometric picture of Morse data and its compatibility.
+
+2. **Waschkies, [*The stack of microlocal perverse sheaves*](https://www.numdam.org/item/BSMF_2004__132_3_397_0/?utm_source=chatgpt.com).**
+  The detailed classical construction, including why stackification produces an abelian stack.
+
+3. **Bezrukavnikov–Kapranov, [*Microlocal sheaves and quiver varieties*](https://www.numdam.org/item/10.5802/afst.1502.pdf?utm_source=chatgpt.com).**
+  Useful concrete models, especially if you want to see how local gluing produces quiver and character-variety structures.
+
+4. **Côté–Kuo–Nadler–Shende, [*Perverse microsheaves*](https://arxiv.org/abs/2209.12998?utm_source=chatgpt.com), followed by [their microlocal Riemann–Hilbert paper](https://arxiv.org/abs/2406.16222?utm_source=chatgpt.com).**
+  The modern treatment of stable categories, perverse hearts, contact geometry, and the global twisting conventions.
+
+A particularly productive first exercise is to work entirely through the disk quiver: recover \(j_!\), \(j_*\), and \(j_{!*}\); calculate their characteristic cycles; and then verify the quotient
+
+\[
+\operatorname{Perv}(D,\{0\})/\operatorname{Loc}(D)[1]
+\simeq \operatorname{Rep}(\mathbb Z).
+\]
+
+That calculation contains, in a manageable form, the distinction between a sheaf, its microlocal data, and the gluing that the full stack remembers.
+
+
+── USER  2   ·   2026-12-06 14:24 EST ──
+
+Stupid question: is there an equivalence of categories between perverse sheaves on X and microlocal perverse sheaves on T^*X?
+
+
+── ASSISTANT ──
+
+**Yes—provided you include the zero section and use the usual cotangent version of the stack.** There is a canonical equivalence
+\[
+\boxed{
+\operatorname{Perv}(X;k)
+\xrightarrow{\;\sim\;}
+\Gamma\!\left(T^*X,\mu\operatorname{Perv}_X\right).
+}
+\]
+The right-hand side means **global sections of the stack of microlocal perverse sheaves**. More generally, for every open \(V\subset X\),
+\[
+\operatorname{Perv}(V;k)
+\simeq
+\mu\operatorname{Perv}_X(\pi^{-1}V).
+\]
+Gelfand–MacPherson–Vilonen state precisely this equivalence in the introduction to their paper. :chatgpt-content-reference{index="0"}
+
+I should have made this more prominent in the tutorial.
+
+### Why stackification does not introduce extra global objects
+
+There is a useful explanation in the classical conic topology.
+
+If a conic open set \(U\subset T^*X\) contains a zero covector \((x,0)\), then it contains
+\[
+\pi^{-1}(V)
+\]
+for some neighborhood \(V\) of \(x\). Indeed, openness gives a small ball around zero in every fiber over sufficiently nearby points, and conicity expands those balls to entire fibers.
+
+Consequently, a global microlocal object can be represented, near each zero covector, by an ordinary perverse sheaf \(P_i\) on a base neighborhood \(V_i\). On overlaps, the microlocal identifications over the full cotangent bundles are ordinary identifications of the perverse sheaves. Descent then glues the \(P_i\) into a perverse sheaf \(P\) on \(X\), whose microlocalization is the original object.
+
+So the additional flexibility of stackification on small cotangent opens produces no extra objects when one takes global sections over **all** of \(T^*X\).
+
+### What the microlocal viewpoint adds
+
+It gives a finer notion of locality. Besides restricting a perverse sheaf to an open subset of \(X\), you can restrict its microlocalization to a region
+\[
+U\subset T^*X
+\]
+that selects particular cotangent directions. Such a region need not be of the form \(\pi^{-1}(V)\).
+
+Objects defined on these smaller regions need not extend to all of \(T^*X\). **That was the scope of my earlier remark that a microlocal object need not come from a single global sheaf.** It does not apply to global objects on the full cotangent bundle.
+
+Likewise, for a prescribed conic Lagrangian \(\Lambda\), the equivalence identifies
+\[
+\{P\in\operatorname{Perv}(X;k):SS(P)\subseteq\Lambda\}
+\]
+with global sections of the microlocal stack supported in \(\Lambda\).
+
+### What changes if you remove the zero section
+
+For
+\[
+\dot T^*X=T^*X\setminus T_X^*X
+\quad\text{or}\quad
+\mathbb P^*X,
+\]
+the natural microlocalization functor is generally **not** an equivalence. Every shifted local system \(L[\dim X]\) becomes zero, since
+\[
+SS(L[\dim X])=T_X^*X.
+\]
+
+Thus the full cotangent stack retains the entire perverse sheaf, including its nonsingular part and how that part attaches to the singularities. Passing to the punctured or projectivized cotangent bundle discards some of that information.

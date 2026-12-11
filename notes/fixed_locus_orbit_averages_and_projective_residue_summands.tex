@@ -1,0 +1,194 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbf F}
+\DeclareMathOperator{\Hom}{Hom}
+\title{Fixed loci, orbit averages, and integral residue summands}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{fixed}
+Let a finite group $G$ act on a smooth projective complex variety $Z$
+and let $F$ be a connected component of $Z^G$. Let $V$ be a semisimple
+characteristic-zero local system on $[Z/G]$, with complex coefficients
+or coefficients in a finite extension of $\mathbf Q_p$. At $x\in F$,
+partition the ambient spectral covectors by their $G$-averages $a$.
+After a splitting field extension, there are ordinary $G$-modules $R_a$
+such that
+\[
+          V|_G\simeq\bigoplus_a R_a,\qquad
+          \dim R_a=\#\{\text{ambient sheets with average }a\}
+\]
+with all spectral multiplicities counted. In an ordinary building
+apartment chart at $x$, let $M_a$ denote the sum, over all norm phases,
+of the residue covector spaces with that average. Then the Brauer
+character of $M_a$ equals the reduction character of $R_a$.
+\end{theorem}
+\begin{proof}
+The fixed locus is smooth, $T_xF=(T_xZ)^G$, and restriction gives
+$(T_x^*Z)^G\simeq T_x^*F$. Thus two covectors restrict equally
+exactly when their averages agree. The morphism
+$F\times BG\to[Z/G]$ gives commuting $\pi_1(F,x)$ and $G$ actions.
+Write $V=\bigoplus_\tau U_\tau\otimes W_\tau$ there, where $U_\tau$
+are the irreducible ordinary $G$-representations and
+$W_\tau=\Hom_G(U_\tau,V)$. The restriction to $Z$ is semisimple
+by finite index. Its further restriction to $F$ is semisimple by
+projective functoriality of nonabelian Hodge theory \cite{Simpson};
+for characteristic-zero valued coefficients one can apply this after
+embedding a finitely generated field of definition into $\C$.
+The same conclusion holds for the summands $W_\tau$.
+
+Restriction of harmonic spectral data along $F\to Z$ and compatibility
+with direct sum identify the restricted spectrum with the union of
+$\dim U_\tau$ copies of the spectrum of $W_\tau$ \cite{Restrict}.
+If the multiplicity of $a|_{T_xF}$ there is $n_{\tau,a}$, set
+$R_a=\bigoplus_\tau U_\tau^{n_{\tau,a}}$. Summation gives the two
+assertions on ordinary representations.
+
+For the residue assertion take an element $h\in G$ of order $d$
+prime to $p$. Choose all $d$-th roots of unity in the coefficient
+field. At every point of $F$ the norm is $h$-invariant. The projectors
+\[
+      P_\zeta=\frac1d\sum_{j=0}^{d-1}\zeta^{-j}h^j
+\]
+and their complements are contractions for each of these norms, so the
+norm on $V$ is the orthogonal sum of its restrictions to the
+$h$-eigenspaces $V_\zeta$. They furnish harmonic norm maps there:
+the map on $F$ takes values in the convex product of the extended
+buildings of these eigenspaces and harmonicity into a product is
+factorwise. Each $V_\zeta$ is invariant under $\pi_1F$.
+
+Here is the first-order count on an ordinary chart. Use an adapted
+apartment basis and a real tangent to $F$ for which the distinct
+functionals $\Re(a|_{T_xF})$ have distinct values. Along a short
+real arc with this tangent, an apartment height is its phase at
+$x$ plus $t\Re a(v)+o(t)$, up to the common differential
+normalization. On each central phase the two signs of $t$ give
+opposite flags of the slope values. The action of $h$ preserves
+both, hence its reduction and the $P_\zeta$ preserve their common
+graded blocks. Their action there is exactly the aggregation of the
+ordinary chart residue spaces over the covectors with that average.
+
+Choose graded eigenbases for $\overline P_\zeta$ in all these blocks.
+Lift a basis vector by applying $P_\zeta$ to an apartment lift with
+the prescribed initial vector. Its central phase is unchanged, and
+all other terms of that same phase have the same slope; all terms
+of higher height have strictly positive gap. The resulting adapted
+vectors in $V_\zeta$ give the indicated first-order slopes with
+precisely the ranks of the residue projectors. Indeed replacing
+all heights within a common phase and slope by that phase plus its
+linear variation perturbs the norm by $o(|t|)$. In this first-order
+norm any basis change within one such block preserves orthogonality.
+Equivalently the
+norm-change filtration along the short arc, restricted to the image
+of a contraction projector, has graded pieces the corresponding
+projector images. One can choose the tangent to separate also all
+actual spectral values of the restricted summands, a finite list.
+It follows that the multiplicity of $\bar\zeta$ on $M_a$ equals
+the spectral multiplicity of $a$ on $V_\zeta$. The decomposition
+by $U_\tau\otimes W_\tau$ identifies this with the multiplicity of
+$\zeta$ on $R_a$. When $F$ is a point there is just one average,
+and this is ordinary reduction on the successive phases. Evaluating
+at every $p$-regular $h$ proves the Brauer character identity.
+\end{proof}
+
+The identity is a semisimplified modular assertion. For example, if
+a fixed average consists of a single modular simple which has no
+ordinary lift of its dimension, the putative projective chart is
+excluded; any ordinary lattice with this reduction character would
+have that simple as its entire reduction. Moving covectors can have
+the same average as a fixed covector. The theorem then constrains
+their sum.
+
+Apply the construction to every subgroup $H\le G$, denoting the
+result by $R_{a,H}$ and the Reynolds average by $p_H$. For $D\le H$,
+the fixed components through $x$ satisfy $F_H\subset F_D$, and
+$p_Hp_D=p_H$. Restricting the $D$-isotypic multiplicity local
+systems on $F_D$ to $F_H$ and grouping their spectral covectors gives
+\[
+  R_{a,H}|_D\ \simeq\bigoplus_{b:\,p_H(b)=a}R_{b,D}.
+\]
+Here the averages are identified with invariant covectors on $T_x Z$.
+In particular, if $\alpha$ is an exposed vertex of the real convex
+hull of the original covectors, only $\alpha$ can have average
+$\alpha$ under its stabilizer. Its own packet then has the reduction
+character of an ordinary module for that stabilizer.
+
+\begin{lemma}\label{projective}
+In an ordinary equivariant apartment chart at a fixed point, take
+one orbit of distinct central covectors in one norm phase. Write
+$U$ for one covector's residue space and $H$ for its stabilizer.
+If $U$ is projective over $k[H]$, the induced orbit packet
+$P=\operatorname{Ind}_H^G U$ lifts to a $G$-equivariant ordinary
+summand with that residue packet and with a $G$-equivariant
+complement. The sums are orthogonal for the nearby norms, and have
+the respective original covector clusters. This holds for any finite
+collection of such packets, including different norm phases.
+\end{lemma}
+\begin{proof}
+Write $A$ for the complete discrete valuation ring, $\varpi$ for its
+uniformizer and $k$ for its residue field. Lift the projective $U$
+to a projective $A[H]$-module by lifting a matrix idempotent. Induction
+gives a projective $A[G]$-lift $\widetilde P$. Normalize basis heights
+to $0\le s<1$, and put $L=L_{\ge0}$ for the central lattice. The
+surjection $L_{\ge s}\to\operatorname{gr}_s L$ and projectivity give
+a $G$-map $i:\widetilde P\to L_{\ge s}$ lifting the prescribed
+residue inclusion. Its columns have the prescribed initial covector
+spaces, using the induced basis from $H$ and its translates.
+
+To produce a retraction, project $\operatorname{gr}_s L$ onto $P$
+along the other central covectors at that phase. Since $k[G]$ is
+Frobenius, $P$ is injective as well as projective. Extend this
+projection to $L/L_{>s}$, and hence to a $k[G]$-map $L/\varpi L\to P$
+annihilating $L_{>s}$. Lift it to an $A[G]$-map
+$b:L\to\widetilde P$: $\operatorname{Ext}^1_{A[G]}(L,\widetilde P)=0$,
+since $\widetilde P$ is a summand of a free group module,
+$A[G]\simeq\operatorname{Coind}_{1}^{G}A$, and $L$ is $A$-free.
+Assign the target lattice height $s$. This makes $b$ contractive,
+since $L_{>s}$ maps into $\varpi\widetilde P$. Its only nonzero
+initial map is the prescribed phase-$s$ projection.
+
+Do this for each selected packet and combine the maps as $i,b$.
+The resulting $bi$ has identity on every initial phase. Its difference
+from the identity has strictly smaller operator norm, so it is
+invertible. The equivariant projection $i(bi)^{-1}b$ has the chosen
+initial projections. Replace the selected adapted vectors by the
+corresponding columns of $i$, and each complementary vector $v$ by
+$v-i(bi)^{-1}bv$. Compare with apartment lifts of their initial
+vectors within their covector clusters. Each replacement has the
+same initial term, so the change between these two bases is $1+D$
+with $\|D\|_{x}<1$. This inequality persists for nearby norms, for
+which $1+D$ is still an isometry. In an ordinary chart the original
+apartment cluster spaces are orthogonal throughout the neighbourhood;
+changing bases inside them does not affect that property. This proves
+the assertion about the summand and its complement.
+\end{proof}
+
+In particular an orbit with prime-to-$p$ stabilizer gives such a
+summand, as does a free orbit. When every moving packet is projective,
+the fixed complement is an actual characteristic-zero module with
+the prescribed residue filtration. A nonprojective modular summand
+cannot in general be removed by the same argument.
+
+At an effective surface orbifold point a subgroup fixing a nonzero
+covector is cyclic: its tangent representation splits into a trivial
+line and a faithful character. Thus full fixed-locus averages for a
+noncyclic stabilizer at such a point are all zero. If the tangent
+action has no pseudoreflections, all nonzero orbits are free.
+
+\begin{thebibliography}{9}
+\bibitem{Simpson} C.~Simpson, \emph{Higgs bundles and local systems},
+\href{https://www.numdam.org/articles/10.1007/BF02699491/}{Publ.
+Math. IHES 75 (1992)}.
+\bibitem{Restrict} Project note,
+\href{rank_one_locus_fixed_scale_hitchin_images.tex}{The rank-one
+spectral locus in fixed-scale Hitchin images}, restriction and
+direct-sum functoriality and references therein.
+\end{thebibliography}
+\end{document}

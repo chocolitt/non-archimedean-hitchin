@@ -1,0 +1,498 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Cp}{\mathbf C_p}
+\newcommand{\GG}{\mathbf G_m}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\val}{\operatorname{val}}
+\title{Radial scaling on projected Hitchin skeleta}
+\date{}
+\begin{document}
+\maketitle
+
+Fix a compact Riemann surface \(X\) of genus \(g\ge2\) and normalize
+\(v(p)=1\). Let \(M=M_B(X,\mathrm{SL}_2)\), \(Y=M_{\Cp}^{\an}\), and
+\(h:Y\to B=H^0(X,K_X^2)\) be the harmonic Hopf map. Set \(d=6g-6\)
+and \(D_aq=a^2q\). The input from the project is the finite list of
+regular functions over \(\Q\) detecting \(h\) and its dilation
+\cite{det}. In particular, proportional valuations of the whole list
+give the corresponding scaled quadratic differential, with infinite
+valuations allowed. We also use surjectivity and properness \cite{degree}.
+
+\begin{theorem}\label{carrier}
+Outside a finite set of primes depending on the arithmetic models
+chosen below there is a closed subspace \(C\subset Y\) with
+\(h(C)=B\) and a jointly continuous \(\R_{>0}\)-action on \(C\)
+such that \(h(a\cdot x)=D_a h(x)\). One can choose \(C\) so that
+over one nonzero ray it contains an equivariantly embedded family
+\[
+ (u,\mathbf w)\in\R_{>0}\times\R_{>0}^{d-1},\qquad
+ h(u,\mathbf w)=u^2q_*,\qquad
+ a\cdot(u,\mathbf w)=(au,a\mathbf w)
+\]
+for some \(q_*\ne0\). Every individual orbit in \(C\) has a limit
+in \(h^{-1}(0)\) as \(a\downarrow0\).
+\end{theorem}
+
+We establish the auxiliary descent result for the compactified
+skeleton. Its point is that an exceptional divisor can have more
+than one skeletal point over a single analytic point of the target.
+Scaling upstairs has to respect all such identifications.
+
+\begin{lemma}\label{relation}
+Over a number field fix finitely many morphisms \(\pi_i:P_i\to Z\)
+of projective varieties. Equip each smooth \(P_i\) with a simple
+normal crossings divisor \(H_i\). After a finite number field
+extension, split the geometric strata and spread these data over a
+localization of its ring of integers with smooth proper models,
+relative normal crossings, and geometrically integral stratum
+components. Outside a further finite set of rational primes,
+simultaneous dilation on the disjoint union of their compactified
+skeleta descends to a jointly continuous \(\R_{>0}\)-action on its
+image in \(Z_{\Cp}^{\an}\).
+\end{lemma}
+
+\begin{proof}
+The compactified skeleton of such a model has finitely many faces
+described in horizontal weights in \([0,\infty]\), glued by the
+stratum incidences \cite[4.9--4.13]{GRW}. Multiplication by \(a>0\)
+is a homeomorphism fixing every zero and infinite coordinate and
+preserving the face labels. We prove that coincidence of projected
+points on any two fixed faces is expressed, at all sufficiently large
+primes, by one finite Boolean combination of homogeneous rational
+linear conditions on the finite weights.
+
+First pass to the horizontal intersection \(W\) specified by the
+infinite coordinates; omit the zero coordinates from the list of
+positive ones. For the relative interior of the resulting face let
+\(S\) denote its smooth irreducible residual stratum and
+\(t_1,\ldots,t_k\) the transverse parameters of positive weights.
+Work on a dense affine chart of \(S\) where the parameters are single
+equations and complete to \'etale coordinates on a neighborhood in
+\(W\). These finitely many charts and their defining equations can be
+spread over the same number ring. Denote their affine coordinate
+algebra on that neighborhood by \(A\), shrinking so the intersection
+of \(t_i=0\) there is the chosen open of \(S\) on reduction.
+
+For a complete algebraically closed valued extension \(L\) whose
+value group contains the weights \(w_i>0\), choose \(\alpha_i\) with
+\(\val(\alpha_i)=w_i\). The normalized chart is the integral model
+with algebra
+\[
+ (A\otimes\mathcal O_L)[T_1^{\pm1},\ldots,T_k^{\pm1}]
+                 /(t_i-\alpha_iT_i)_{i=1}^k .
+\]
+Its special fiber is \(S\times\GG^k\) on the chosen chart. The
+generic point of this irreducible reduction determines the unique
+Shilov point of the corresponding analytic domain. This is precisely
+the monomial point of the face at \(w\): the \(t_i\) have the
+prescribed weights, the center is generic on \(S\), and their
+normalized residues are independent over the function field of \(S\).
+Equivalently, a field-valued tuple whose reduction is generic over
+\(\widetilde L\) defines that point on restriction to \(L\).
+These descriptions follow either from the smooth integral model with
+irreducible reduction or from the monomial chart construction of the
+skeleton \cite{GRW}. Allowing the weights to be outside the value group
+of \(\Cp\) causes no ambiguity. Enlarge to a complete algebraically
+closed \(L\) with value group \(\R\). Canonical scalar extension of
+points over \(\Cp\) is functorial \cite[Lemma 2.9, Theorem 2.10]{PP}.
+For the monomial point it is the same weighted Gauss point over \(L\).
+In local \'etale coordinates the canonical lift projects to the
+weighted Gauss point over \(L\) by functoriality. Its normalized
+reduction is therefore generic on the target coordinate chart and
+hence on the irreducible source reduction of the same dimension.
+Equality of projected points can consequently be tested over \(L\).
+
+For a second face use primed notation and the normalizers \(\alpha'_i\).
+Consider the relation \(R_{\alpha,\alpha'}\) on the product of the two
+normalized reductions. It consists of pairs of reductions of integral
+points of the two normalized charts with equal images in \(Z\). This
+is a single formula in algebraically closed valued fields, using the
+existential quantifier for the two lifts. Projective equalities may be
+tested on finitely many affine charts. Let \(P\) and \(P'\) denote
+the two irreducible varieties \(S\times\GG^k\) and \(S'\times\GG^{k'}\)
+in the residue field. We claim that the two skeletal images coincide
+if and only if
+\[
+ \text{some irreducible component of }
+ \overline{R_{\alpha,\alpha'}}^{\,\mathrm{Zar}}\subset P\times P'
+ \text{ dominates both }P\text{ and }P'.
+ \tag{1}
+\]
+To see this, work in a sufficiently saturated valued extension of \(L\).
+The generic normalized reductions give the two Gauss types over \(L\).
+Equal target seminorms have the same complete valued-field type by
+quantifier elimination, since their valuations take values in the
+value group of \(L\). An automorphism over \(L\) can then arrange that
+the target tuples are equal. This yields a pair in the relation with
+both reductions individually generic. Conversely, a component in
+(1) has a generic point in the constructible relation and the two
+lifts there have generic reductions, hence the prescribed source
+types. Their target points coincide. Changing the normalizers with
+the weights fixed simply multiplies the residual torus coordinates
+by units and preserves (1).
+
+Here is the uniformity needed to use (1) across primes. In
+equicharacteristic zero the residue field is stably embedded with
+its pure algebraically closed field structure, and the value group
+is stably embedded with its pure divisible ordered abelian group
+structure \cite{HL}. For the one fixed formula defining \(R\),
+compactness gives finitely many constructible residue-field
+presentations covering all parameter values, with parameters allowed
+in the residue field. After residue-field quantifier elimination their
+polynomial degrees and numbers of equations have a common bound.
+The availability of these presentations is first-order and hence
+holds for all sufficiently large residue primes by ultraproducts.
+Use affine embeddings of \(P,P'\), including the inverse torus
+coordinates. For these bounded presentations condition (1) is
+itself a single first-order condition. Indeed, if every component
+fails one of the two dominance tests, cover the components by
+\[
+    (V(f)\times P')\ \cup\ (P\times V(f'))
+\]
+with neither polynomial identically zero on its own factor. The
+degrees required are uniformly bounded. The number and degrees of
+the components of a constructible closure are bounded from its
+presentation by B\'ezout, as are the degrees of their projected
+closures. A proper projected closure of bounded degree in \(P\)
+is contained in a hypersurface of bounded degree missing a point of
+\(P\), by a generic linear projection separating a point from that
+closure. Take products over the boundedly many components. A cover
+of the displayed form also precludes a component dominating both
+factors. This proves the bounded test, including the cases of empty
+relations or zero-dimensional factors.
+
+Quantify over the normalizers with the specified valuations. The
+result is a uniform formula in the weights with only the original
+number-field parameters. In the theory where their number field is
+trivially valued and the residue characteristic is zero, value-group
+elimination expresses it by a Boolean combination of homogeneous
+rational linear comparisons. One can see the absence of constants
+directly by representing group variables by valuations of generic
+field elements. After valued-field elimination the finitely many
+polynomials in these representatives have Gauss valuations for a
+generic choice of their units. Their minima have offsets given by the
+valuations of number-field coefficients, all zero in this theory.
+The equivalence between this finite combination and the bounded
+test is first-order. If it failed at infinitely many rational primes,
+their ultraproduct would have residue characteristic zero and the
+number field of parameters would be trivially valued, a contradiction.
+Apply this to the finitely many face pairs. At the remaining primes
+every coincidence is preserved by simultaneous positive dilation and
+by its inverse. The projected skeleton is the continuous image of
+a compact space in a Hausdorff space. Its topology is the quotient
+topology, also after taking the product with a compact interval of
+positive times. This proves joint continuity of the descended action.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{carrier}]
+Choose a projective compactification \(\bar M\) of \(M\) and a smooth
+projective birational modification \(\pi:P\to\bar M\).
+Resolve the graphs of the maps to \(\mathbb P^1\) of the nonzero
+detectors and of one nonconstant word trace. Arrange that their
+zero and pole divisors, the boundary at infinity, and the exceptional
+locus are contained in a simple normal crossings divisor \(H\).
+Over a common dense open of \(M\) the map is an isomorphism.
+Spread out so that the functions have no vertical multiplicities.
+Let \(C\) be the image of the compactified skeleton under \(\pi\),
+intersected with \(Y\). It is closed in \(Y\). Dilation on each face
+preserves the algebraic support, hence membership of the image in
+\(Y\); Lemma \ref{relation} supplies the continuous action there.
+In the integral coordinates of \(P\) a detector is a horizontal
+monomial times a unit wherever it is finite and nonzero. Its valuation
+on a skeleton face scales by \(a\); its zero locus is also preserved.
+Resolving the maps to \(\mathbb P^1\) avoids indeterminacy at deeper
+strata. The finite determining theorem \cite{det} now gives
+\(h(a\cdot x)=D_a h(x)\).
+
+For every \(x\in Y\), lift it to \(\tilde x\) on the proper modification
+and retract \(\tilde x\) to the compactified skeleton. The skeleta
+of all horizontal strata occur in the compactified skeleton and the
+retraction preserves the detector valuations. It preserves membership
+in \(\pi^{-1}(Y)\) as well, because the boundary of that open set
+was included in \(H\). The projected retracted point belongs to
+\(C\) and has spectrum \(h(x)\). Thus \(h(C)=B\). For each fixed
+point, as \(a\downarrow0\) its finite horizontal weights go to zero
+and its infinite weights stay infinite. The resulting point is still
+in the same horizontal algebraic support, so its image lies in \(Y\)
+and has \(h=0\) by continuity. This asserts an orbitwise limit.
+
+To obtain the family in the statement, choose a pole component \(D\)
+of the nonconstant word trace. Near a general point of \(D\), add
+\(d-1\) general very ample hypersurfaces. Bertini yields a relative
+normal crossings pair after spreading out further. One may arrange
+that an intersection point on \(D\) avoids all other original
+divisors, and that none of the new components supports a detector.
+The interior of the associated cone has coordinates
+\((u,w_1,\ldots,w_{d-1})\). Each detector valuation there equals
+\(u\) times its order along \(D\), independently of \(\mathbf w\).
+All these finite-weight monomial points have generic algebraic
+support and lie in the open where \(\pi\) is an isomorphism.
+Consequently their image has the genuine subspace topology of the
+open orthant and no points are identified. The selected trace has
+negative valuation there. Its monodromy therefore acts hyperbolically
+on the tree, whereas zero Hopf differential gives a constant harmonic
+map and bounded monodromy. Thus the spectrum at \(u=1\) is nonzero.
+The formula for all \(u\) follows from finite determination.
+\end{proof}
+
+The exceptional set of Lemma \ref{relation} can include primes of
+good reduction of the pair. For example take the blowdown
+\[
+ \mathbb P^1_y\times\operatorname{Bl}_o\mathbb P^2
+ \longrightarrow \mathbb P^1_y\times\mathbb P^2
+\]
+and let \(t\) denote the ruling on the blown-up plane. Mark the
+exceptional divisor, \(t=0\), and \(y=t^2+Nt\), where the monic
+polynomial gives a morphism \(\mathbb P^1\to\mathbb P^1\) over
+\(\mathbb Z\). The exceptional curve of the blown-up plane is a
+section of the ruling. The three divisors and their intersections
+are smooth and relatively transverse over \(\mathbb Z\).
+Fix \(N=p\). On the exceptional surface set \(U=y-t^2-pt\) and
+\(V=t\). The projected monomial point of weights \((u,v)\) is the
+Gauss point in \(y\) of weight \(\min(u,2v,1+v)\). Indeed the
+initial form of \(U+V^2+pV\) is a nonconstant homogeneous polynomial
+in independent Gauss initial variables, so it gives no cancellation
+in the induced one-variable Gauss valuation. The weights \((3,10)\)
+and \((10,2)\) have the same image of weight \(3\). After dilation
+by \(1/2\) their image weights are \(3/2\) and \(2\). This illustrates
+the reason for the additional finite exclusion in the lemma.
+
+Compatibility across all choices of auxiliary divisors at one fixed
+prime is a different issue. Even in one coordinate \(z\) the closed
+discs of radius \(|p|\) around \(0\) and \(p\) have the same Gauss
+point. Doubling their depths with the respective centers fixed
+gives the distinct discs of radius \(|p|^2\). The same calculation
+in an auxiliary transverse coordinate of a cone leaves its original
+detector weights fixed before dilation. The finite-model result does
+not give a compatible action on the projective limit of all such
+models, nor an extension to \(Y\). Such compatibility is unnecessary
+for a homeomorphism required only to scale \(h\).
+
+\section*{Attaching neighborhoods of classical points to the skeleton}
+
+For the same model write \(V=P\setminus H\), shrinking the
+isomorphism locus in the construction so that \(V\) identifies with a
+smooth dense Zariski open of \(M\). Write \(S\subset V^{\an}\) for
+the skeleton with all weights finite, and \(\tau:V^{\an}\to S\) for
+the retraction. We use a bounded compatible metric \(d_P\) on
+\(P^{\an}\), which exists because \(\Cp\) has a countable dense subset.
+For \(w\in S\) identify \(w\) with its monomial point and put
+\[
+       F_w=\tau^{-1}(w),\qquad
+       M(w)=\max_{x\in F_w}d_P(x,w).
+\]
+The maximum exists by compactness of the fiber of the extended
+retraction. Over a finite weight this fiber lies entirely in \(V^{\an}\).
+
+\begin{theorem}\label{attached}
+There is a dense analytic open \(U\subset V^{\an}\), disjoint from
+\(S\) and containing \(V(\Cp)\), such that the discrete group
+\(\Q_{>0}\) acts by homeomorphisms on \(U\cup S\) with its subspace
+topology in \(Y\). On \(S\) its action is the given cone dilation,
+on \(U\) each map is analytic, and on the union it satisfies
+\(h(a\cdot x)=D_a h(x)\). The choices of \(U\) and of its maps
+depend on the model and on a partition into polydiscs.
+\end{theorem}
+
+\begin{proof}
+First we compare distances to the skeleton on exact-weight fibers.
+For rational weights \(w_n\) converging to a finite weight \(w\),
+and \(a\in\Q_{>0}\), we claim
+\[
+                 M(w_n)\to0\quad\Longleftrightarrow\quad M(aw_n)\to0 .
+                 \tag{2}
+\]
+There are finitely many open cones, so it suffices to check sequences
+in one open cone and all their subsequences. If the cone dimension is
+\(k<d\), its residual stratum has positive dimension. At a closed
+point of that stratum choose a formal affine building block and
+an étale coordinate chart with horizontal parameters
+\(t_1,\ldots,t_k\) and a tangential parameter \(z\) reducing to zero
+at the chosen point. Translating the standard tangential coordinate
+by an integral constant preserves its unit-disc Gauss norm.
+The formal fiber at that closed point is an open polydisc by
+étaleness. It contains a classical point with \(\val(t_i)=w_{n,i}\)
+and \(z=0\) for every \(n\). The building block has compact generic
+fiber. At its skeletal points, including its finite faces, \(z\) has
+norm one, by the étale description of the skeleton
+\cite[4.3--4.6]{GRW}. Hence a limit of these classical points cannot
+be \(w\), and their distances to \(w_n\) stay bounded below. The same
+reasoning applies to \(aw_n\).
+
+If the open cone has dimension \(d\), its stratum is a closed point.
+Its exact-weight fibers lie in the residue tube of that point.
+Use a fixed affine formal building block about it and its étale chart
+to the standard closed polydisc in the \(t_i\). The chart is an
+isomorphism on this open residue tube. In the compact building block
+the inverse image of each standard skeletal point is the corresponding
+single skeletal point \cite[4.3, 4.14--4.15]{GRW}. Thus for
+\(x_n\in F_{w_n}\), convergence to \(w\) is equivalent to convergence
+of the coordinate images to the standard Gauss point at \(w\).
+This continues to hold when some limiting weights vanish.
+
+In the standard chart, \(M(w_n)\) fails to tend to zero precisely
+when some subsequence lies on a single affine hyperplane
+\[
+                   m\cdot w_n=c,\qquad
+          m\in\mathbf Z^d\setminus\{0\},\quad c\in\Q.
+                  \tag{3}
+\]
+Indeed choose points remaining separated and take a convergent
+subsequence in the building block. A polynomial separates their
+coordinate limit from the Gauss point at \(w\), since polynomials
+are dense in the closed polydisc algebra. For all sufficiently large
+indices the polynomial has norm strictly below its Gauss norm for
+the same radii. Two different dominant monomials must then tie
+exactly, and a fixed pair occurs on a subsequence. This gives (3).
+Conversely take \(\alpha\in\Cp^\times\) with \(\val(\alpha)=c\).
+For each rational weight on (3), choose classical coordinates with
+those valuations and \(t^m=\alpha\), possible by algebraic closure.
+They lift through the residue tube. The resulting points lie on a
+fixed binomial hypersurface after clearing negative exponents.
+The Gauss point at the finite limiting weights gives this binomial
+positive norm. This proves the criterion. Dilation by \(a\) replaces
+\(c\) by \(ac\), and \(a^{-1}\) gives the converse. This proves (2).
+
+Each exact rational fiber \(F_w\) is connected. In a standard chart
+the torus homotopy giving the skeletal retraction preserves each
+horizontal coordinate norm throughout, since it multiplies that
+coordinate by a norm-one variable. The lifted homotopy on building
+blocks thus stays in \(F_w\) and contracts it to \(w\)
+\cite[4.3, 4.9, proof of 4.13]{GRW}. Classical points are dense
+\emph{in \(F_w\)}. In a finite covering by formal building blocks the
+pieces for that face are given by equalities fixing the norms of
+horizontal parameters (including norm one for the zero weights).
+These are strict affinoid domains for rational weights, so every
+nonempty relatively open in such a piece meets a classical point.
+Moreover at each classical point of \(V\) the reduction stratum and
+the horizontal norms are constant on a sufficiently small open
+polydisc, by smooth local coordinates in its residue tube.
+Thus every classical point lies in the ordinary interior of its
+\(F_w\). Every rational \(w\) has \(M(w)>0\), since its fiber
+contains a classical point whereas \(w\) has generic algebraic
+support and \(d>0\).
+
+On a rational fiber put \(r_w(x)=d_P(x,w)/M(w)\). Cover its
+classical points by pairwise disjoint ordinary open coordinate
+polydiscs contained in \(F_w\), on each of which \(r_w\) varies
+by a multiplicative factor at most \(1.05\). Here are details of
+disjointification. Each classical point has a coordinate polydisc
+with this property by positivity and continuity. In the separable
+classical locus choose a countable clopen basis refining these
+charts (smaller closed coordinate balls inside a chart give such
+neighborhoods). Enumerate a covering subfamily, subtract the
+finitely many preceding clopen sets from each member, and partition
+each resulting chart subset into maximal open balls from a discrete
+sequence of radii decreasing to zero. This partitions the classical
+points. The corresponding analytic polydiscs are disjoint, since
+an intersection of two ordinary opens would contain a classical
+point. All estimates hold on the entire analytic polydiscs by
+construction inside the original charts. Distinct rational fibers
+give disjoint charts as well.
+
+Give each polydisc a label \(j\ge0\) using the bin
+\((2^{-j-1},2^{-j}]\) of one representative. Every bin occurs.
+Connectedness gives all intermediate values of \(r_w\) from zero
+to one. Classical density gives a point with normalized distance
+between \(0.70\,2^{-j}\) and \(0.80\,2^{-j}\); its representative
+has the same bin. Split one polydisc per bin into countably infinitely
+many smaller equal-radius open polydiscs covering its classical
+points, and let these inherit the label. All pieces of any one
+label now form a countably infinite collection of analytically
+isomorphic polydiscs. Every point in a piece of label \(j\) has
+normalized distance between \(2^{-j-1}/1.05\) and \(1.05\,2^{-j}\).
+
+Their union over \(w,j\) is the desired dense open \(U\).
+Fix enumerations and identifications with the standard open
+polydisc. Send \(w\) to \(aw\) while retaining the label, the
+index and the polydisc coordinate. This defines a group action,
+analytic on \(U\). The retraction preserves detector norms, hence
+this action lifts \(D_a\) on \(U\cup S\). To check continuity at a
+finite skeletal point \(w\), suppose \(x_n\in U\) tends to \(w\).
+Then \(w_n=\tau(x_n)\to w\) and \(d_P(x_n,w_n)\to0\). On every
+subsequence for which \(M(aw_n)\) is bounded below, (2) forces
+\(M(w_n)\) to be bounded below as well, by passage to a further
+subsequence otherwise. Hence \(r_{w_n}(x_n)\to0\) there. Matching
+labels bounds the target normalized distance by \(2(1.05)^2\)
+times the source normalized distance. Since the metric is bounded,
+this proves \(d_P(a\cdot x_n,aw_n)\to0\) on these subsequences.
+On subsequences with \(M(aw_n)\to0\) this follows immediately.
+Thus \(a\cdot x_n\to aw\); the same check with \(a^{-1}\) proves
+the homeomorphism assertion.
+\end{proof}
+
+Theorem \ref{attached} checks convergence at every finite skeletal
+point, including points on common faces of cones. Extension to the
+whole character variety would in particular require the chosen maps
+to respect common limits at the remaining off-skeleton points, in
+both directions. Density of \(U\) gives uniqueness of a continuous
+extension once the action on \(U\) has been chosen.
+
+\section*{The group on the whole space}
+
+For comparison, let \(G_h\) be the group of homeomorphisms of \(Y\)
+permuting the fibers of \(h\) as sets. Since \(h\) is a proper
+surjection between locally compact Hausdorff spaces, it is a quotient
+map. A member of \(G_h\) therefore induces a unique homeomorphism of
+\(B\). Write \(L_h\) for the image and \(N_h\) for the subgroup
+preserving every fiber individually. Then
+\[
+               1\longrightarrow N_h\longrightarrow G_h
+                \longrightarrow L_h\longrightarrow 1,\qquad
+            |N_h|=|G_h|=2^{\aleph_0}.
+\]
+Indeed \(\operatorname{Gal}(\overline{\Q}_p/\Q_p)\) acts through
+isometries of the coefficient field. It fixes the valuations of all
+the rational detector functions at corresponding points, and hence
+acts over \(B\). Its action is faithful. Using a surjection of the
+surface group onto \(\mathbf Z\), take a cyclic semisimple character
+whose generator has any prescribed trace \(t\in\overline{\Q}_p\)
+(take the diagonal matrix with entries the two roots of
+\(z^2-tz+1\)). The Galois action sends the trace to its conjugate.
+The unramified quotient \(\widehat{\mathbf Z}\) already has cardinal
+\(2^{\aleph_0}\). Conversely, \(Y\) is second countable and Hausdorff,
+so has cardinal at most \(2^{\aleph_0}\), and its continuous self-maps
+are determined on a countable dense subset. The same cardinal argument
+works in higher rank whenever the chosen Hitchin map is invariant under
+coefficient Galois isometries (append an identity block to the cyclic
+representation).
+
+For the radial subgroup \(R_X=\{a>0:D_a\in L_h\}\) the period
+obstruction gives \(\{1\}\subseteq R_X\subseteq\Q_{>0}\). For example,
+take a nonzero integral class in \(H^1(X,\mathbf Z)\), realize its
+harmonic representative as \(\Re\omega\) for a holomorphic one-form,
+and set \(q=\omega^2\). Its fiber has interior by the diagonal
+construction and local constancy. Any descending homeomorphism
+lifting \(D_a\) preserves nonemptiness of fiber interiors. Such an
+interior contains a finite-extension character, so all real periods
+of \(a\omega\) are rational by the period criterion
+\cite{plateaux}. Some period of \(\Re\omega\) is a nonzero integer,
+forcing \(a\in\Q\). Neither of the two subspace actions above
+establishes that \(D_2\in L_h\).
+
+\begin{thebibliography}{9}
+\bibitem{degree} \emph{A compactly supported degree argument for
+fixed-scale Hitchin images}, project note.
+\bibitem{det} \emph{Definability of a fixed-prime Hitchin image},
+project note, finite determining theorem.
+\bibitem{GRW} W. Gubler, J. Rabinoff and A. Werner,
+\href{https://arxiv.org/abs/1404.7044}{Skeletons and tropicalizations}.
+\bibitem{HL} E. Hrushovski and F. Loeser,
+\href{https://arxiv.org/abs/1009.0252}{Non-archimedean tame topology
+and stably dominated types}, especially \S2.
+\bibitem{PP} J. Poineau and A. Pulita,
+\href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6803-11511_2015_Article_127.pdf}{The convergence Newton polygon of a
+\(p\)-adic differential equation II}, \S2.2.
+\bibitem{plateaux} \emph{Rational dilations near classical characters
+and homotopy along positive Hitchin rays}, project note,
+Lemma on interiors of Hitchin fibers.
+\end{thebibliography}
+\end{document}

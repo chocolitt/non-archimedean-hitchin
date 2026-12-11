@@ -1,0 +1,788 @@
+Audit note correctness
+======================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-09-02 18:14 EDT ──
+
+[Files: global_constructible_gluing.pdf]
+
+Audit this note carefully for correctness.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 18:14 EDT ──
+
+I’ll audit the arguments and hypotheses carefully, and separate definite errors from gaps that need clarification. I’m using the PDF skill to check the note’s formulas and references in context.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 18:14 EDT ──
+
+The main theorem depends on three particularly delicate steps: the angular exact sequence, the contraction used to remove gluing obstructions, and the claimed uniform bound on period labels. I’m checking those against the explicit local models as well as checking the local construction and completion argument.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 20:06 EDT ──
+
+The staircase model, its \(t^{-1}\) circle holonomy, and the graph-case angular sequence check out. I’m now checking whether the constructions near ramification really provide the maps and uniform estimates needed to iterate the gluing argument; that is where the proof makes its strongest claims.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 20:13 EDT ──
+
+The finite-order completion argument also looks sound, including the whole-circle witnesses used to retain monodromy. The remaining question is whether the angular comparisons and the mixed-transport bound are actually proved at the strength the iteration needs. I’m keeping that distinction explicit: a gap in this proof would not itself disprove the existence theorem.
+
+
+── ASSISTANT   ·   2026-09-02 20:18 EDT ──
+
+I would not yet certify Theorem A from this note. I found no counterexample to the theorem, and several delicate conventions check out, but three substantial steps in the global argument remain insufficiently justified.
+
+I reviewed all 15 pages of :codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/global_constructible_gluing.pdf" purpose="source"}. The concerns below are proof gaps or unverified steps, not demonstrated counterexamples.
+
+### 1. The uniform label bound needs a stronger quantitative argument
+
+**Lemma 6.1, pp. 12–14, especially (6.1)–(6.4).**
+
+The algebra of the complexity recurrence is correct, assuming the asserted input bounds. What I could not validate is the uniform geometric estimate feeding that recurrence.
+
+The argument needs to control arbitrarily long histories alternating between scalar continuation, branch transfers, normal paths, and changes of cohomological representatives. The gradient estimate controls individual trajectories; extending it to these mixed histories, uniformly over all subsequent refinements, is an additional substantive assertion. [Kurdyka’s Theorem 2](https://aif.centre-mersenne.org/item/10.5802/aif.1638.pdf) supplies the trajectory estimate, not this mixed-history statement.
+
+In particular, the note needs to establish explicitly:
+
+- a uniform positive cost for leaving a buffered primitive neighborhood under every permitted combination of operations;
+- the claimed refinement-independent bound on local operations between an input and an output;
+- that the actual correction operators constructed earlier satisfy these restrictions.
+
+Choosing radii \(2^{-2^j}\) makes individual local errors small, but does not by itself establish their asserted total cost.
+
+This is essential: without the uniform label bound, Proposition 6.2 has not established a positive step size independent of the iteration. Successive improvements could otherwise fail to reach the target precision. The note recognizes this danger, but its proposed resolution needs a complete lemma.
+
+### 2. The ramified contraction is not specified sufficiently precisely
+
+**Proposition 4.1, pp. 9–10, particularly the argument involving \(\mathcal R\).**
+
+The decisive assertion is
+\[
+\mathcal R(\mathscr B_b)\longrightarrow\mathcal R(\mathscr B_a)
+\quad\text{is an isomorphism}.
+\]
+
+However, \(\mathcal R\) is described verbally rather than defined by an explicit projection and relative-boundary construction. Consequently, the required properness, boundary conditions, and noncharacteristic hypotheses cannot be checked from the displayed formulas.
+
+The estimate \(|a_\zeta-1|<1/8\) addresses interior stationary contributions. One still needs a precise microsupport calculation for the actual cap complex, including its boundary and corner terms, to obtain the asserted local constancy. Proper base change alone does not supply that local constancy; the standard result requires both properness and a microsupport hypothesis. See [Schapira, Corollary 2.10](https://webusers.imj-prg.fr/~pierre.schapira/LectNotes/MuShv.pdf).
+
+The subsequent argument using the closed parameter triangle is formally sound **if** those locally constant families and their comparison morphism have been established. That antecedent is the missing verification.
+
+### 3. The angular complexes are not adequately identified with the acting coefficient sheaves
+
+**§3.3 and Lemma 3.2, pp. 6–7.**
+
+The identification
+\[
+\mathscr F(d)\simeq \text{the corresponding summand of }\mathcal I_d
+\]
+is asserted through “relative duality and then the addition map.” At ramification, this needs an actual construction compatible with the entire family of sublevel maps.
+
+Identifying a central coefficient space with \(\operatorname{Hom}_k(V_j,V_i)\) is not enough: the proof needs compatibility with gain inclusions, cap restrictions, and changes of generating function.
+
+Likewise, Mayer–Vietoris gives a derived triangle. Obtaining the displayed short exact sequence of ordinary sheaves requires the claimed concentration and injectivity results for these ramified coefficient objects. Those assertions deserve a separate proof.
+
+The graph case does check out: the closed-cut calculation gives the strict lower endpoint and closed upper endpoint in \((a,b]\). My concern is its extension to the full ramified diagrams.
+
+### Parts that check out
+
+I found no problem with:
+
+- the local generating-function formulas and the basic Milnor lattice calculation;
+- the gain identities (2.6), adjoint identity (3.7), and formal correction identity (5.4);
+- the algebraic telescoping from (6.3) to (6.4), conditional on its geometric inputs;
+- the finite-diagram completion argument, including the whole-circle witnesses;
+- the holonomy convention \(t^{-1}\), and the distinction between restriction of scalars and reduction modulo \(t\).
+
+My assessment is therefore: **a plausible construction with substantial unverified global steps, rather than an established proof or a disproved theorem.** The highest-priority issue is Lemma 6.1; completion cannot compensate for failure to reach every finite precision. I left the note unchanged.
+
+
+── USER  2   ·   2026-09-02 20:50 EDT ──
+
+Can you verify the unverified steps?
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 20:50 EDT ──
+
+I’ll work through those three steps directly, using the supporting notes where they give more detail. I’ll distinguish omissions in the PDF from genuine gaps, and revise the audit wherever the argument checks out.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 20:53 EDT ──
+
+The supporting notes do specify the relative pushforward and its boundary conditions; that addresses one omission in the PDF. I’m now checking the cap-to-gain comparison and whether every operation in the iteration satisfies the claimed transport bound.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 20:55 EDT ──
+
+The local checks now look sound: the cap model gives the actual gain sheaf, including at ramification, and the full forward collar gives the boundary sign needed for contraction. The remaining question is whether repeated corrections can introduce infinitely many period labels below a fixed precision; I’m checking the coefficient bookkeeping against the geometric bound.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 21:00 EDT ──
+
+The uniform bound also checks out for the prescribed lifts. Two details are essential: a branch transfer stays in the same block-and-label summand and costs at most \((b-a)/\cos\theta\); higher-order terms retain their original expressions. With those rules, the complexity estimate telescopes independently of the number of correction steps. I’ll revise the earlier assessment accordingly.
+
+
+── ASSISTANT   ·   2026-09-02 21:01 EDT ──
+
+Yes. After working through the supporting notes, I can justify all three steps I previously left unverified. **I should revise my earlier assessment: I do not find a remaining gap at those three points for the prescribed construction.** The qualifications about prescribed lifts and retained boundary data are essential.
+
+### 1. The cap complexes do compute the actual gain coefficients
+
+The key distinction is between the fixed-gain sheaf \(I_d\) and the universal gain sheaf \(\mathscr I\) on \(U\times\mathbb R_d\).
+
+For a homogeneous coefficient \(t^mM\), periodization gives
+\[
+t^mM F^{s}_r\subset F^{t}_{r+d}\quad\text{for every }r
+\iff
+M W_s(u)\subset W_t(u+d-m)\quad\text{for every }u.
+\]
+On a vertical fiber, split the finite filtrations temporarily. A matrix entry between disappearance heights \(h_s,h_t\) is permitted precisely when
+\[
+m+h_t-h_s\ge d.
+\]
+For \(\mathscr I\), the same matrix must work at slightly larger \(d\), making this inequality strict.
+
+The convolution construction produces a canonical map
+\[
+\underline{\operatorname{Hom}}(V_s,V_t)\longrightarrow K_{\mathrm{real}}
+\]
+whose kernel has exactly this strict filtration condition. Noncharacteristic restriction justifies the fiber calculation through ramification. Because the map into the ambient Hom space is specified, this identifies sheaves and their maps—not merely stalk dimensions. See the [universal-gain comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/universal_gain_parameter_and_difference_caps.md:43).
+
+Passing back to \(I_d\) is also justified:
+
+- At separated endpoints, a nonzero zero-margin block cannot persist on a neighborhood: a base direction decreasing the real action violates the gain inequality.
+- At a same-source point, the exceptional central gains are integral. The chosen nonintegral endpoints avoid them.
+
+Finally, the value-bin decomposition identifies restriction to the aligned line with the aligned coefficient projection. Relative Mayer–Vietoris therefore gives the claimed ordinary short exact sequence. I checked this using the [actual cap construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/ramified_angular_mayer_vietoris_triangle.md:132), not an assumed Thom–Sebastiani identification.
+
+### 2. The ramified contraction has the required boundary control
+
+The relative operator can be specified explicitly:
+\[
+\mathcal R(G)=
+\operatorname{Cone}\!\left(Rp_{D*}G\longrightarrow Rp_{E*}G\right)[-1],
+\]
+where \(D\) is the complete longitudinal rectangle and \(E\) its **full forward collar**. Its spatial kernel is
+\[
+k_{[u_-,r)}\boxtimes k_{[-V,V]}.
+\]
+
+Both longitudinal boundary conormals point in the positive \(du\)-direction. Writing the tangential action coefficient as
+\[
+b_w=e^{i\theta}\beta,\qquad |\beta-1|<1/8,
+\]
+boundary cancellation gives
+\[
+\tau_d=\frac{\nu\,\operatorname{Re}(1/\beta)}{\cos\theta}\ge0,
+\qquad \nu\ge0.
+\]
+The horizontal faces and corners miss all aligned critical values. Thus they contribute no additional parameter singularities. These applications satisfy the properness and noncharacteristic hypotheses of the [standard microsupport estimates](https://webusers.imj-prg.fr/~pierre.schapira/LectNotes/MuShv.pdf).
+
+With the normalization terms retained, the resulting relative complex is locally constant on the buffered central action window. Crucially, the **actual gain inclusions** are its continuation maps: form
+\[
+\mathscr B(v)\longrightarrow\mathscr B(u)
+\]
+over the closed triangle \(a\le u\le v\le b\). After relative pushforward, its cone is locally constant and vanishes on \(u=v\), where the map is the identity. Hence
+\[
+\mathcal R\bigl(\mathscr B(a)/\mathscr B(b)\bigr)=0.
+\]
+This verifies the maps, not just an abstract isomorphism between endpoint complexes. The argument is made explicit in the [gain-inclusion calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/forward_packet_gain_band_contraction.md:13).
+
+Proper base change also retains the prescribed normal boundary. Taking a cellular primitive in the kernel of restriction to a thick collar makes extension by zero legitimate. Thus my earlier concern about an uncontrolled lateral boundary is resolved.
+
+### 3. The uniform label bound survives the full iteration
+
+This required the most checking. Three ingredients make it work.
+
+**First, branch contraction has a controlled label relation even though it need not be causal.** The finite action-coordinate map \((\mathcal Z,n)\) permits a normal collapse holding \(\mathcal Z\) fixed. Two active points in the same pair-and-label strip can therefore be joined by two zero-action normal paths and a central arc of absolute action length at most
+\[
+\frac{b-a}{\cos\theta}.
+\]
+A linear branch solution chosen separately in each pair-and-label summand inherits this bound. It need not itself be continuation along that path. This distinction is correctly handled in the [contraction’s support estimate](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/compact_current_packet_contraction.md:452).
+
+**Second, the permitted zero-action moves cannot accumulate arbitrary periods.** They remain in fibers of the fixed retraction
+\[
+\rho=z_C^{-1}\circ\mathcal Z.
+\]
+Buffered neighborhoods control exits on regular parts; primitive-value separation controls exits near zeros. For the intervening scalar portions, telescoping \(\operatorname{sgn}(w)|w|^\mu\) extends the [Łojasiewicz gradient-length estimate](https://aif.centre-mersenne.org/item/10.5802/aif.1638.pdf) to short endpoint errors. Consequently bounded charged action and bounded \(\sum d_\nu^\mu\) give a bounded number of primitive-transition letters. This does not assume discreteness of the period group.
+
+**Third, the actual update preserves that bookkeeping.** The specified comparison lift
+\[
+\widetilde b=(P_++P_0)m_+ +P_-m_-
+\]
+adds no independently chosen higher-order coefficient. Old residuals retain their expressions; nonlinear terms retain all their factors. I checked this against the [full update formulas](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/full_update_lifts_and_label_provenance.md:106).
+
+For an active word,
+\[
+\sum e_\nu+\sum p_\nu\le b,
+\]
+including native positive-comparison charges. Thus the new complexity satisfies
+\[
+L_{j+1}\le L_j\frac{b_j}{a_j}
++C_1\frac{b_j-a_j}{a_j}+\frac{\epsilon_j}{a_j}.
+\]
+Since \(a_{j+1}=b_j\), this becomes
+\[
+\frac{L_{j+1}+C_1}{a_{j+1}}
+\le
+\frac{L_j+C_1}{a_j}
++\frac{\epsilon_j}{a_ja_{j+1}}.
+\]
+The summable collar errors therefore give a bound independent of the number or widths of the steps. Bounded expression complexity yields finitely many labels. Only **afterward**, absorbing internal ramified conversions into whole blocks, does one obtain the uniform positive comparison gap and a finite precision grid.
+
+That resolves the circularity/Zeno concern.
+
+Overall, these are arguments needing fuller exposition in the short PDF, rather than mathematical gaps I can substantiate. I would make the relative operator, the closed-triangle argument, and the prescribed-lift bookkeeping explicit. I have not changed any files.
+
+
+── USER  3   ·   2026-09-02 21:09 EDT ──
+
+Can you simply explain the basic idea of the construction?
+
+
+── ASSISTANT   ·   2026-09-02 21:09 EDT ──
+
+Think of it as **building local lattices whose jumps trace \(Y\), then repairing their gluing to higher and higher precision.**
+
+Write \(B=\mathbb F_2[[t]]\).
+
+1. **One sheet gives one lattice jump.**  
+   A local sheet of \(Y\) has a phase \(f_i(x)\). As the circle coordinate \(s\) crosses that phase, shrink its lattice from \(B\) to \(tB\). The quotient
+   \[
+   B/tB=\mathbb F_2
+   \]
+   is the desired one-dimensional microlocal contribution. For several unramified sheets, take the direct sum of these models.
+
+2. **At branching, replace individual sheets by Milnor cohomology.**  
+   The separate-sheet description breaks down when sheets collide. A local generating function supplies a cohomological model that handles all the colliding sheets together. This gives a genuine local sheaf through the branch locus.
+
+3. **Local comparisons exist, but initially fail the cocycle condition.**  
+   The local sheaves can be identified on overlaps. On triple overlaps, however, their identifications need not compose to the identity. The important point is that these errors have positive gain: they are already small in the filtration associated with powers of \(t\).
+
+4. **Use the complex phases to remove those errors.**  
+   This is the central idea. Although the desired sheaf only sees real phases, retain their imaginary parts too. Choose a generic direction in the complex action plane and split the comparison data into its two angular sides. The remaining mismatch is concentrated where phase differences align with that direction.
+
+   Away from branching, those aligned errors can be transported toward increasing real action, beyond the precision currently being considered, where they disappear. At branching, a relative-cohomology calculation provides the analogous cancellation for whole Milnor blocks.
+
+   This solves the linearized gluing problem. Nonlinear products of the corrections have higher gain, so the corrected comparisons agree to better precision.
+
+5. **Repeat and take a limit.**  
+   The label and complexity bounds ensure that only finitely many corrections are needed below any fixed precision. Thus one obtains honest gluings modulo every \(t^n\). Finite-choice compactness over \(\mathbb F_2\) supplies compatible gluings, whose inverse limit is the desired \(B\)-sheaf.
+
+In short: **Milnor theory builds the local pieces; complex-phase transport removes the gluing obstructions; \(t\)-adic completion assembles the result.** The hardest part is controlling ramification and repeated corrections well enough to make that last sentence rigorous.
+
+
+── USER  4   ·   2026-09-02 21:41 EDT ──
+
+Can you explain steps (3) and (4)?
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 21:41 EDT ──
+
+I’ll use the overlap maps to explain the error, then show how the angular construction produces a correction.
+
+
+── ASSISTANT   ·   2026-09-02 21:43 EDT ──
+
+Yes. **Step (3) produces a gluing obstruction; step (4) converts it into an error supported on alignment walls, where a geometric contraction kills it.**
+
+### (3) What exactly fails to glue?
+
+Let \(F_i\) be the local sheaf over \(U_i\times S^1\). On overlaps, choose isomorphisms
+\[
+g_{ij}:F_j\longrightarrow F_i.
+\]
+To glue, we need
+\[
+g_{ij}g_{jk}=g_{ik}.
+\]
+The defect is therefore
+\[
+g_{ij}g_{jk}g_{ik}^{-1}=1+c_{ijk}.
+\]
+
+The local comparison theorem lets us normalize the \(g_{ij}\) so that these defects have **positive gain**. Think of gain as a refined \(t\)-adic order: at integer gain \(n\), the error is divisible by \(t^n\).
+
+Now work in a thin gain band
+\[
+\mathcal C=\mathcal I_a/\mathcal I_b,\qquad a<b<2a.
+\]
+Products of two errors disappear in this quotient, because their gain is at least \(2a>b\). Consequently the nonlinear gluing problem becomes linear:
+
+- Associativity says that \(c\) is a Čech \(2\)-cocycle.
+- We want an overlap correction \(u=(u_{ij})\) satisfying
+  \[
+  du=c.
+  \]
+- Replacing the comparisons by
+  \[
+  g'_{ij}=(1-\widetilde u_{ij})g_{ij}
+  \]
+  changes the leading defect from \(c\) to \(c-du=0\).
+
+Here \(d\) includes the necessary transport between the local endomorphism spaces.
+
+So the issue is exactly: **why is this particular \(2\)-cocycle a coboundary?** Positivity alone does not answer that.
+
+### (4) How do complex phases remove the obstruction?
+
+There are three parts.
+
+**First, we already know how to solve the problem chamber by chamber.**
+
+Away from ramification and the relevant alignment walls, compare every \(F_i\) with the same reference object: the direct sum of the separate-sheet models. If those comparisons are \(B_i\), then
+\[
+h_{ij}=B_iB_j^{-1}
+\]
+automatically satisfy the cocycle condition.
+
+Thus, within a chamber,
+\[
+r_{ij}=[g_{ij}h_{ij}^{-1}-1]
+\]
+satisfies \(dr=c\). We already have a candidate correction!
+
+The problem is that the \(B_i\), and hence \(r\), jump when the chosen vanishing paths cross alignment walls. So \(r\) need not extend as an ordinary correction across the whole overlap.
+
+**Second, the imaginary parts organize precisely these jumps.**
+
+A coefficient from sheet \(j\) to sheet \(i\) carries a complex action
+\[
+Z=H_i-H_j+\gamma,
+\]
+where \(H_i,H_j\) are holomorphic primitives and \(\gamma\) records the period. Its real part measures gain.
+
+Choose a direction \(\theta\), with \(\cos\theta>0\), and set
+\[
+w=\operatorname{Re}Z,\qquad
+\eta=\operatorname{Im}(e^{-i\theta}Z).
+\]
+For each coefficient separately, there is a positive angular side \(\eta>0\), a negative side \(\eta<0\), and an alignment wall \(\eta=0\).
+
+The Milnor cap constructions let the chamberwise correction extend separately to the two **closed** angular sides. The two extensions may disagree on their common alignment wall. This is encoded by
+\[
+0\longrightarrow\mathcal C
+\xrightarrow{\iota}\mathcal E_+\oplus\mathcal E_-
+\xrightarrow{\partial}\mathcal A
+\longrightarrow0.
+\]
+Informally:
+
+- \(\mathcal E_\pm\) remember the corresponding side;
+- \(\mathcal A\) remembers the mismatch between the sides;
+- matching side data come from an actual \(\mathcal C\)-valued correction.
+
+The separate extensions give a \(1\)-cochain \(\beta\) with
+\[
+d\beta=\iota c.
+\]
+Its mismatch
+\[
+v=\partial\beta
+\]
+is a \(1\)-cocycle, since \(dv=\partial\iota c=0\).
+
+This is the important reduction: **the original \(2\)-cocycle has become a \(1\)-cocycle supported on aligned actions.**
+
+**Third, aligned errors can be moved out of the current gain band.**
+
+On an unramified graph chart, the relevant aligned coefficient is
+\[
+k_{\{\eta=0,\;a<w\le b\}}.
+\]
+Holomorphicity supplies a normalized flow along which
+\[
+\frac{dZ}{d\tau}=e^{i\theta}.
+\]
+Hence \(\eta\) remains zero, while
+\[
+\frac{dw}{d\tau}=\cos\theta>0.
+\]
+
+So an aligned contribution moves toward larger gain. Eventually it passes beyond \(b\), where it is zero in the current quotient. With the specified endpoint conventions, sweeping along this flow gives a cochain contraction.
+
+The generic-angle and compactness arguments ensure that the relevant flow does not get stuck before leaving the band. At ramification, one cannot simply follow independent sheets: the analogous contraction is performed on whole Milnor blocks using relative cohomology and a complete forward collar.
+
+The result is a primitive
+\[
+d\alpha=v.
+\]
+
+Now lift \(\alpha\) to a side cochain \(\lambda\). Then
+\[
+\partial(\beta-d\lambda)=v-d\alpha=0,
+\]
+so exactness gives
+\[
+\beta-d\lambda=\iota u.
+\]
+Taking \(d\) yields \(du=c\): precisely the overlap correction needed in step (3).
+
+The conceptual chain is therefore:
+
+\[
+\boxed{\text{gluing defect}
+\;\longrightarrow\;
+\text{mismatch of angular sides}
+\;\longrightarrow\;
+\text{aligned error}
+\;\longrightarrow\;
+\text{contraction and correction}.}
+\]
+
+The real parts provide the filtration; the imaginary parts provide the geometry that makes its gluing obstruction manageable.
+
+
+── USER  5   ·   2026-09-02 21:44 EDT ──
+
+Sorry, can you explain steps (3) and (4) from scratch, recalling notation as you do?
+
+
+── ASSISTANT   ·   2026-09-02 21:47 EDT ──
+
+Of course. Let’s start at the point where the local sheaves have already been constructed, and introduce each piece of notation when it is needed.
+
+We have a finite spectral cover \(\pi:Y\to X\), where \(X\) is the complex surface. We want a sheaf on \(X\times S^1\), with coefficients in
+\[
+B=\mathbb F_2[[t]].
+\]
+Choose small open sets \(U_i\subset X\). The local Milnor construction has supplied a sheaf \(F_i\) on each \(U_i\times S^1\), with the required local behavior. The remaining problem is to glue the \(F_i\).
+
+## (3) The overlap maps and their error
+
+On an overlap, choose an isomorphism
+\[
+g_{ij}:F_j\longrightarrow F_i.
+\]
+These glue the sheaves only if, on every triple overlap,
+\[
+g_{ij}g_{jk}=g_{ik}.
+\]
+In words: going from chart \(k\) to chart \(i\) through chart \(j\) must agree with going directly.
+
+The discrepancy is the automorphism
+\[
+g_{ij}g_{jk}g_{ik}^{-1}
+\]
+of \(F_i\). We want it to be the identity.
+
+### What does “positive gain” mean?
+
+Lift the circle coordinate to a real coordinate \(s\). After inverting \(t\) and choosing flat coordinates, write \(F_i(s)\) for the lattice at height \(s\), suppressing the base point.
+
+These lattices decrease as \(s\) increases, and
+\[
+F_i(s+1)=tF_i(s).
+\]
+A map \(M\) has **gain at least \(a\)** if
+\[
+M(F_i(s))\subset F_i(s+a)
+\qquad\text{for every }s.
+\]
+Thus it sends everything further into the decreasing lattice filtration. Denote the sheaf of such maps by \(\mathcal I_a\). For integer \(n\), this is exactly
+\[
+\mathcal I_n=t^n\operatorname{End}(F_i).
+\]
+Gain is therefore a real-valued refinement of \(t\)-adic order. Composing maps adds their gain.
+
+The local comparison lemma lets us choose the \(g_{ij}\) so that
+\[
+g_{ij}g_{jk}g_{ik}^{-1}-1\in\mathcal I_a
+\]
+for some \(a>0\). They are not yet compatible, but their incompatibility starts at positive order.
+
+### Correcting just the next band
+
+Choose \(b\) with \(a<b<2a\), and work in
+\[
+\mathcal C=\mathcal I_a/\mathcal I_b.
+\]
+This remembers errors of gain at least \(a\), while ignoring those of gain at least \(b\).
+
+Products of two errors vanish in \(\mathcal C\), since they have gain at least \(2a>b\). Consequently the problem becomes linear.
+
+Let
+\[
+c_{ijk}=[g_{ij}g_{jk}g_{ik}^{-1}-1]\in\mathcal C
+\]
+be the leading triple-overlap error. Associativity makes \(c\) a \(2\)-cocycle.
+
+We seek corrections \(u_{ij}\in\mathcal C\) on double overlaps satisfying
+\[
+u_{ij}+g_{ij}u_{jk}g_{ij}^{-1}-u_{ik}=c_{ijk}.
+\]
+This equation is abbreviated \(du=c\), where \(d\) is the overlap differential, including transport of coefficients between charts.
+
+If we can solve it, choose actual representatives \(\widetilde u_{ij}\) and put
+\[
+g'_{ij}=(1-\widetilde u_{ij})g_{ij}.
+\]
+Their leading error is \(c-du=0\). Thus the new comparisons agree modulo \(\mathcal I_b\).
+
+**Step (4) explains why this equation \(du=c\) can be solved.**
+
+## (4) Turning the gluing error into something movable
+
+### First: there is already a correction away from certain walls
+
+Away from branching, label the sheets of \(Y\) by \(p,q,\ldots\). Each sheet has a local holomorphic phase \(H_p\); its real part gives the height of the corresponding lattice jump.
+
+A coefficient mapping sheet \(q\) to sheet \(p\) carries the complex action
+\[
+Z=H_p-H_q+\gamma,
+\]
+where \(\gamma\) is a constant recording the period used in identifying the phases. Its real part is the coefficient’s gain.
+
+Choose a generic angle \(\theta\), with \(\cos\theta>0\), and write
+\[
+w=\operatorname{Re}Z,
+\qquad
+\eta=\operatorname{Im}(e^{-i\theta}Z).
+\]
+The equation \(\eta=0\) is an **alignment wall**: the action points along the chosen line in the complex plane. Each coefficient has its own such wall.
+
+On a region avoiding branching and these walls—a *chamber*—the local models can all be compared with the same separate-sheet reference object \(\mathcal M\). Write these comparisons as
+\[
+B_i:\mathcal M\longrightarrow F_i.
+\]
+Then
+\[
+h_{ij}=B_iB_j^{-1}
+\]
+satisfy the cocycle condition automatically, because they come from one common reference.
+
+Therefore, on a chamber, the difference
+\[
+r_{ij}=[g_{ij}h_{ij}^{-1}-1]
+\]
+already satisfies \(dr=c\).
+
+Why not simply use \(r\)? Because the chosen Milnor bases \(B_i\) jump across alignment walls. Hence \(r\) need not extend across those walls.
+
+### Second: extend from the two sides and record their mismatch
+
+For each coefficient, distinguish the angular sides \(\eta>0\) and \(\eta<0\).
+
+The Milnor cap construction lets us extend the chamberwise correction separately from these two sides. Introduce:
+
+- \(\mathcal E_+\): coefficients retained on the closed positive angular side;
+- \(\mathcal E_-\): coefficients retained on the closed negative angular side;
+- \(\mathcal A\): the discrepancy between the two side values on the alignment wall.
+
+They fit into
+\[
+0\longrightarrow\mathcal C
+\xrightarrow{\iota}\mathcal E_+\oplus\mathcal E_-
+\xrightarrow{\partial}\mathcal A
+\longrightarrow0.
+\]
+Here \(\iota\) sends a genuine correction to its two side images, while \(\partial\) takes their difference on the wall. Exactness says that matching side data come from a genuine correction.
+
+The two extensions of \(r\) form an overlap cochain \(\beta\), satisfying
+\[
+d\beta=\iota c.
+\]
+Their mismatch is
+\[
+v=\partial\beta.
+\]
+It is a \(1\)-cocycle: \(dv=\partial\iota c=0\).
+
+So we have replaced the original triple-overlap obstruction \(c\) by an overlap obstruction \(v\) carried by alignment walls.
+
+### Third: move the aligned mismatch out of the band
+
+For a single unramified coefficient, \(\mathcal A\) is the coefficient sheaf on
+\[
+\{\eta=0,\quad a<w\le b\}.
+\]
+It remembers an aligned error only while its gain lies in the current band.
+
+Holomorphicity supplies a normalized flow along which
+\[
+\frac{dZ}{d\tau}=e^{i\theta}.
+\]
+Along this flow, \(\eta\) stays zero, while \(w\) increases at rate \(\cos\theta>0\).
+
+Thus the flow stays on the alignment wall and moves toward higher gain. Once \(w>b\), the coefficient disappears from the current quotient. Sweeping along this flow gives a cochain contraction.
+
+The generic-angle and compactness arguments ensure that the relevant flow does not stop prematurely. At branching, the analogous contraction is performed on whole Milnor blocks using relative cohomology, rather than by following individual sheets.
+
+The result is local wall data \(\alpha\) satisfying
+\[
+d\alpha=v.
+\]
+
+### Finally: turn this back into overlap corrections
+
+Lift \(\alpha\) locally to two-sided data \(\lambda\), so that \(\partial\lambda=\alpha\). Then
+\[
+\partial(\beta-d\lambda)=v-d\alpha=0.
+\]
+By exactness, the corrected side data now match, so
+\[
+\beta-d\lambda=\iota u
+\]
+for a genuine overlap correction \(u\). Taking \(d\) gives
+\[
+du=c.
+\]
+
+That is exactly the correction needed in step (3).
+
+The basic idea is: **solve the gluing problem chamberwise, measure the failure to cross the walls, push that wall-supported failure to higher gain, and then glue the corrected chamberwise solutions.**
+
+
+── USER  6   ·   2026-09-02 21:50 EDT ──
+
+Can you simply explain the local comparison lemma?
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 21:50 EDT ──
+
+I’ll check the statement so I can distinguish what the lemma guarantees from what still has to be solved by gluing.
+
+
+── ASSISTANT   ·   2026-09-02 21:51 EDT ──
+
+The local comparison lemma says:
+
+> Different generating functions describing the same piece of \(Y\), with the same phase, give isomorphic local sheaves. Once their effects on the basic jumps are fixed, the remaining ambiguity has positive gain.
+
+There are two ideas behind this.
+
+### 1. Changing the generating function does not change the essential local model
+
+A generating function \(S(x,u)\) uses auxiliary variables \(u\) to describe \(Y\): its critical points in \(u\) represent the sheets, and its critical values give their phases.
+
+The local sheaf is built from the relative cohomology of sublevel sets
+\[
+\{\operatorname{Re}S\le s\}.
+\]
+
+Another generating function \(T(x,v)\) might use different auxiliary variables. But if it describes the same Lagrangian germ and the same critical phase, the two descriptions become equivalent after:
+
+- changing coordinates;
+- adding nondegenerate quadratic forms in extra variables.
+
+Adding a quadratic form changes the cohomology by a standard Thom shift, which the construction’s normalization cancels. Over \(\mathbb F_2\), there is no orientation-sign choice.
+
+After removing the part of the cohomology that does not change with the value, these operations identify the **whole sublevel-cohomology diagrams**, including their restriction maps. Consequently they identify the resulting local sheaves—not merely the dimensions of their stalks.
+
+### 2. Fixing the jumps makes the remaining ambiguity small
+
+At the center of a chart, the successive phase heights give a chain of lattices
+\[
+L^0\supset L^1\supset\cdots\supset L^q=tL^0.
+\]
+The quotient \(L^{j-1}/L^j\) records what disappears at the \(j\)-th jump. At ramification, this can be an entire higher-dimensional Milnor cohomology group.
+
+Suppose two comparisons induce the same maps on all these quotients. Their ratio is an automorphism \(P\) acting as the identity on every quotient. Therefore
+\[
+R:=P-1
+\]
+sends each filtration level into the next one: it is invisible on the associated graded.
+
+For one jump, this is just familiar linear algebra:
+\[
+P\equiv1\pmod t
+\quad\Longrightarrow\quad
+P=1+tA.
+\]
+
+With several phase heights, “small” is measured by **gain**, rather than just powers of \(t\). After shrinking the neighborhood, the strict filtration shift gives some \(\varepsilon>0\) such that
+\[
+R(F_s)\subset F_{s+\varepsilon}
+\qquad\text{for every height }s.
+\]
+That is precisely positive gain. Keeping colliding branches in one whole central quotient is important: it avoids relying on gaps between phases that shrink to zero at ramification.
+
+The consequence for gluing is straightforward: normalized comparison maps compose to the identity on the jump quotients, so their triple-overlap defect is **identity plus a positive-gain error**. The lemma does not make that error zero; it makes it small enough for the subsequent correction procedure.
+
+
+── USER  7   ·   2026-09-02 22:04 EDT ──
+
+Right now the note is very poorly explained, and introduces a lot of unclear terminology and notation. Please go through it and improve the writing; use a subagent to critique for clarity. Try to pitch it towards a graduate student unfamiliar with this area. Write it in the style of one of my surveys.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:04 EDT ──
+
+I’ll rewrite the note around the motivating examples and the gluing problem, introducing notation as it becomes necessary. I’ll also ask a subagent to critique the exposition for a graduate student new to the subject, and look for one of your surveys to use as a style reference.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:05 EDT ──
+
+I’m using the PDF skill to rebuild and visually check the revised note. I’ll keep the LaTeX source editable, preserve the current version, and treat this as an exposition rewrite rather than a change to the mathematical claims.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:07 EDT ──
+
+I found your survey *Motives, mapping class groups, and monodromy*. I’m using its concrete-example-first approach and reader’s guide as models. In particular, I’m bringing the overlap equation \(g_{ij}g_{jk}=g_{ik}\) forward, so the reader knows what the angular machinery is supposed to solve.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:10 EDT ──
+
+The main structural change is to explain the gluing problem before introducing the machinery that solves it. I’m adding worked examples of a lattice jump, a simple branch point, and a positive-gain matrix entry, then separating the obstruction calculation from the technical arguments near ramification.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:11 EDT ──
+
+The subagent’s critique agrees with the main diagnosis: the note introduces its machinery before explaining why it is needed. It also caught confusing changes of coefficient rings and several overloaded symbols. I’m addressing those explicitly, including why the chamberwise “reference” does not already solve the gluing problem.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:15 EDT ──
+
+The opening now starts with explicit stalks and restriction maps, and the local comparison lemma has its filtration explanation before its technical proof. I’ve also written out the full obstruction calculation early, so the later symbols \(c,\beta,v,\alpha,u\) each have a stated role.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:20 EDT ──
+
+The angular construction now begins with a single coefficient and the elementary sequence \(0\to k\to k\oplus k\to k\to0\). I’ve also separated the cap–gain comparison into its own lemma and explained the open/closed endpoint convention; that convention is what makes the later contraction work.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:24 EDT ──
+
+I’ve split the contraction into three parts: the flow away from the branch divisor, the relative-cohomology calculation along it, and the boundary correction needed to combine them. The branch-strip calculation now names the spaces, projection, and relative boundary explicitly, so the vanishing statement has a concrete meaning.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:27 EDT ──
+
+The uniformity section now explains why “we can improve a little” does not by itself finish the proof. It follows the dependency order explicitly: bounded correction complexity, finitely many period labels, a uniform comparison gap, then finitely many steps to reach each \(t\)-adic precision.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:29 EDT ──
+
+The rewritten note now compiles as a 29-page draft with no unresolved references or layout warnings. I’m doing the final pass now: checking that the mathematical statements survived the rewrite, incorporating the subagent’s second critique, and inspecting the rendered pages.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:32 EDT ──
+
+The mathematical preservation check found two wording issues worth tightening: a graph phase must use \(h=\operatorname{Re}S\), and the temporary labelled coefficients must be distinguished from the final \(\mathbb F_2[[t]]\)-sheaf. The theorem’s hypotheses and conclusions are unchanged.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:34 EDT ──
+
+I’ve checked all 29 rendered pages; the equations, tables, and references are readable and unclipped. The remaining pass is focused on a few transitions a new reader might still find abrupt, especially how the cochains become ordinary overlap maps and how the branch-strip notation relates to the gain parameter.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:37 EDT ──
+
+The subagent’s second pass confirmed that the examples and overall argument are much easier to follow. Its remaining suggestions are concrete: show the map in the cap–gain comparison, explain how comparison maps acquire period labels, and state the boundary conditions on the residual cocycle. I’m incorporating those now; the cochain-to-overlap-map issue is already addressed.
+
+
+── ASSISTANT UPDATE   ·   2026-09-02 22:42 EDT ──
+
+All six points from the second critique are now addressed. The final draft is 30 pages, with explicit comparison maps, period-label choices, and relative boundary conditions. I’m checking this last rendering and replacing the PDF; the original source and PDF are preserved in archive folders.
+
+
+── ASSISTANT   ·   2026-09-02 22:45 EDT ──
+
+Rewritten throughout, using your *Motives, mapping class groups, and monodromy* survey as the stylistic model. Added worked examples, a reader’s guide, earlier definitions, and fuller explanations of local comparison and gluing. Incorporated two rounds of subagent clarity critique.
+
+The theorem statement is unchanged. The revised 30-page PDF builds without warnings and was visually checked. Originals are archived.
+
+[Editable LaTeX](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/global_constructible_gluing.tex)
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/global_constructible_gluing.pdf" purpose="output"}

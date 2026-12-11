@@ -1,0 +1,908 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cV}{\mathcal V}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{A geometric source of global harmonic lattice sheaves\newline
+and ramified microlocal lifts}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We construct the integral lattice sheaf by a proper direct image,
+not by gluing abstract microlocal lifts.  The fiber calculation works
+at arbitrary critical values of a holomorphic map from a curve.
+For smooth embedded critical spectral covers it gives the actual
+harmonic spectrum and a compatible global ramified lift tower.
+We also identify the actual harmonic spectral cycle when the
+critical cover or its image is singular, assuming only generically
+simple vertical critical points and generically distinct critical
+covectors.
+The later companion note \cite{FullCycle} removes both generic
+assumptions, treats arbitrary relative dimension, and proves that
+a full smooth reduced \emph{actual harmonic spectrum} forces the
+critical scheme to be that spectrum.  For curve fibers it gives
+the Hitchin-image conclusion for every rank-one source local system.
+The construction is conditional on the geometric family below:
+we do not produce here a compact, genuinely two-dimensional example
+with a full smooth embedded spectrum and non-SNC caustics.
+
+\section{The geometric input and conclusions}
+
+Let $f:Y\to X$ be a smooth projective morphism with connected curve
+fibers of genus $a\geq2$, where $X$ is a connected smooth projective complex
+surface.  Suppose $\theta\in H^0(Y,\Omega_Y^1)$ is a holomorphic
+one-form, nonzero on every fiber, with integral real periods:
+\[
+ [\operatorname{Re}\theta]=\chi\in H^1(Y,\Z)
+                      \subset H^1(Y,\R).
+\]
+Integration gives a circle-valued function
+$\phi:Y\to\R/\Z$ with $d\phi=\operatorname{Re}\theta$.
+For example, take a morphism $g:Y\to E$ to a fixed elliptic curve,
+finite on every fiber, and $\theta=g^*\omega$, where
+$\operatorname{Re}\omega$ represents a nonzero integral class on
+$E$.  The proof does not require this elliptic-target specialization.
+
+Let $S$ be the scheme-theoretic zero divisor of the relative form
+$\theta_{Y/X}\in H^0(Y,\omega_{Y/X})$.  Assume that $S$ is smooth.
+It is finite over $X$: its intersection with each fiber is the finite
+zero scheme of a nonzero holomorphic one-form.  Write
+\[
+ \pi=f|_S:S\longrightarrow X,\qquad n=2a-2.
+\]
+This is a finite flat map of degree $n$.  At $s\in S$ there is a
+unique $\kappa(s)\in T^*_{\pi(s)}X$ with
+$\theta_s=df_s^*\kappa(s)$.  Assume further that
+\begin{equation}\label{eq:embed}
+ \kappa:S\longrightarrow T^*X
+ \quad\text{is a closed immersion.}
+\end{equation}
+Its image is Lagrangian, and the pullback of the Liouville form is
+$\lambda=\theta|_S$.  Its circle-valued primitive is $\phi|_S$.
+
+Let $\cL_\Q$ be the rank-one rational local system obtained by
+descending the constant line on $\widetilde Y$ with spatial
+\emph{deck matrices}
+\begin{equation}\label{eq:rankone}
+ \gamma\longmapsto 2^{-\chi(\gamma)}.
+\end{equation}
+Thus for a positive loop whose lift ends at $\gamma y$, parallel
+transport in this local system has the inverse factor
+$2^{\chi(\gamma)}$.  All representations and equivariance formulas
+for the building below use deck descent, as in \cite{Converse};
+we do not identify deck factors with those parallel-transport
+matrices.
+Set $\cV_\Q=R^1f_*\cL_\Q$ and
+$\cV=\cV_\Q\otimes_\Q\Q_2$.
+
+\begin{theorem}\label{thm:main}
+Under these hypotheses the following statements hold.
+\begin{enumerate}
+\item $\cV$ is a semisimple rank-$n$ local system.  Its descent representation
+ $\rho:\pi_1(X)\to\mathrm{GL}_n(\Q_2)$ has harmonic spectral cover
+ exactly $\kappa(S)$, with the normalization
+ $2\partial\operatorname{Re}F=dF$ for holomorphic $F$.
+ In particular $\rho$ is unbounded.
+\item Its strict lattice sheaf can be constructed as
+ \[
+   \cP=R(f\times\mathrm{id})_*\cP_Y[1],
+ \]
+ where $\cP_Y$ is the rank-one strict lattice sheaf defined below.
+ This is an ordinary sheaf of free rank-$n$ $\Z_2$-modules,
+ including at all higher critical values.
+\item After passage to $O=\Z_2[1+\sqrt3]$ and the standard two-front
+ refinement, $\cP$ has compatible global lifts with microlocal
+ modules $O/(\varpi^m)$ for every $m\geq1$.
+ The second layer is the canonical ramified self-extension.
+ The rational background is allowed to deform at order two;
+ that deformation is supplied explicitly by the family.
+\item If $R$ is the ramification divisor of $\pi$, then
+ \[
+  \mathcal O_S(R)\simeq
+  \bigl(\omega_{Y/X}|_S\bigr)^{\otimes2}.
+ \]
+ Moreover the critical spectral point is realized by the polystable
+ Higgs bundle $\pi_*(\omega_{Y/X}|_S)$ with tautological Higgs field.
+ Its rational Chern classes vanish.
+\end{enumerate}
+\end{theorem}
+
+The last assertion can also be obtained directly from proper
+direct images in complex nonabelian Hodge theory; it does not depend
+on a parity conjecture.  No claim that arbitrary $p$-adic
+representations have this geometric origin is being made.
+
+\section{A fiber calculation at every critical level}
+
+We first give the elementary topological calculation needed for
+ordinary freeness.  Let $C$ be a compact connected Riemann surface
+and $h:C\to\R/\Z$ have differential the real part of a nonzero
+holomorphic one-form.  All its critical germs are, after a
+holomorphic coordinate change and addition of a constant,
+$\operatorname{Re}(z^d)$ with $d\geq2$.
+
+Fix a finite nonempty set $T\subset\R/\Z$.  Let $F$ be a
+constructible $k$-sheaf, $k=\F_2$, obtained by pulling back a
+rank-one circle sheaf which has a one-dimensional stalk everywhere,
+is constant between the points of $T$, and has at each point of $T$
+one identity and one zero generization.  Use the same side for the
+identity at every point.  There are no other monodromy factors.
+
+\begin{lemma}\label{lem:fiber}
+For this sheaf, including when $T$ contains critical values of $h$,
+\[
+ H^i(C,F)=0\ (i\ne1),\qquad
+ \dim_k H^1(C,F)=2g(C)-2.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma=h^{-1}(T)$ and $U=C\setminus\Gamma$, with inclusions
+$i$ and $j$.  The set $\Gamma$ is a finite graph; add vertices on
+any circular components if necessary.  On every component $U_b$
+of $U$, the map $h$ lifts to one of the real intervals between
+consecutive points of $T$, with endpoints understood on the
+universal cover of the circle.
+
+Every $U_b$ has nonempty boundary at both ends of its interval.
+Otherwise its harmonic lift would have constant boundary value
+on its compact closure; the maximum principle would make it
+constant.  Under this missing-endpoint hypothesis the lift extends
+continuously to the ordinary closure, since every boundary limit
+is the same endpoint.  Thus this argument is valid for a critical
+boundary graph as well: any maximum or minimum strictly different
+from that boundary value occurs in the interior.  No assertion
+that the lift extends to the ordinary closure when both endpoints
+occur is needed.
+
+A section of $F$ is constant on each $U_b$.  The boundary on the
+zero-generization side forces that constant to be zero.
+Every point of $\Gamma$ has an adjacent identity-generization
+sector, also at a critical vertex.  Thus the section is zero
+there too, proving $H^0(C,F)=0$.
+
+There is an exact sequence
+\[
+ 0\longrightarrow j_!k_U\longrightarrow F
+   \longrightarrow i_*k_\Gamma\longrightarrow0.
+\]
+Consequently $H^2(C,F)$ is the cokernel of
+\begin{equation}\label{eq:boundary}
+ H^1(\Gamma,k)\longrightarrow H_c^2(U,k)
+       =\bigoplus_b k.
+\end{equation}
+For each $U_b$, take the sum $\gamma_b$ of the edges of $\Gamma$
+which bound $U_b$ on the identity-generization side.  This is a
+cycle.  At a vertex with local model $\operatorname{Re}(z^d)$,
+the edges bounding each selected sector pair up, so their boundary
+contributions cancel.  The cycles $\gamma_b$ have pairwise disjoint
+nonempty edge supports: each regular edge has precisely one
+selected side.  Hence they are linearly independent in
+$H_1(\Gamma,k)$, since a graph has no two-boundaries.
+
+The map \eqref{eq:boundary} sends a cohomology class to its
+evaluations on the $\gamma_b$.  This follows either from the
+relative boundary map or from a triangulation adapted to the level
+graph: only identity generizations contribute from a boundary
+edge to the adjacent two-cells.  Independence of the $\gamma_b$
+makes this map surjective.  Thus $H^2(C,F)=0$.
+
+There is no cohomology above degree two.  Every stalk of $F$ has
+dimension one, so the constructible Euler-characteristic formula
+gives $\chi(C,F)=\chi(C)$.  The asserted dimension follows.
+\end{proof}
+
+\begin{corollary}\label{cor:free}
+Let $A$ be a complete noetherian local ring with residue field
+$k=\F_2$.  Suppose a constructible sheaf $G$ on $C$ has free
+rank-one $A$-stalks and reduces to a sheaf as in
+Lemma~\ref{lem:fiber}.  Then
+\[
+ R\Gamma(C,G)\simeq A^{2g(C)-2}[-1].
+\]
+\end{corollary}
+
+\begin{proof}
+An adapted finite triangulation shows that $R\Gamma(C,G)$ is a
+perfect $A$-complex and that reduction computes $R\Gamma(C,F)$.
+In a bounded finite free complex over a local ring, successively
+split off every differential entry which is a unit.  The remaining
+minimal complex has zero differentials modulo the maximal ideal.
+Lemma~\ref{lem:fiber} therefore leaves only a free term of rank
+$2g(C)-2$ in degree one.  The same proof gives compatibility with
+every coefficient base change used below.
+\end{proof}
+
+For a regular level and a single cut there is a familiar equivalent
+description.  Cut $C$ to a compact surface $W$ with incoming and
+outgoing boundary $A_-$ and $A_+$.  The integral cochain complex is
+the shifted cone of
+$R\Gamma(W,\Z_2)\xrightarrow{\mathrm{res}_{-}-2\mathrm{res}_{+}}
+R\Gamma(A_-,\Z_2)$, after identifying the two boundary copies.
+Modulo two it is the relative complex of $(W,A_-)$.  The graph
+proof above supplies the version at singular levels, without
+assuming a Morse function or distinct critical values.
+
+\section{The integral proper direct image and its spectrum}
+
+On $\widetilde Y\times\R$, lift $\phi$ to a real function
+$\widetilde\phi$.  In the constant rational line define the
+stalk lattices
+\begin{equation}\label{eq:input}
+ (\cP_Y)_{(y,t)}
+  =\{v\in\Q_2:v_2(v)+\widetilde\phi(y)>t\}
+  =2^{\lfloor t-\widetilde\phi(y)\rfloor+1}\Z_2.
+\end{equation}
+They define a subsheaf of the constant rational sheaf by locally
+constant sections satisfying these inequalities.  The strict
+inequality gives the smaller stalk at the front.  The descent
+action is
+\[
+ (\gamma,m):(y,t,v)\longmapsto
+ (\gamma y,t+m,2^{m-\chi(\gamma)}v).
+\]
+Thus \eqref{eq:input} descends to $Y_\R\times\R/\Z$.
+Its rationalization has spatial background $\cL_\Q\otimes\Q_2$
+and scalar-two time deck action.  Both spatial and time factors
+in this formula are deck factors.  For an input loop with lift
+ending at $(\gamma y,t+m)$, positive-loop parallel transport is
+the inverse factor $2^{\chi(\gamma)-m}$.
+
+Put $q=f\times\mathrm{id}$.  Proper base change identifies the
+stalks of $Rq_*\cP_Y$ with the fiber complexes in
+Corollary~\ref{cor:free}.  Reduction of \eqref{eq:input} at a fixed
+time has precisely the identity/zero generizations of that lemma.
+It follows that
+\[
+ \cP:=Rq_*\cP_Y[1]=R^1q_*\cP_Y
+\]
+is an ordinary constructible sheaf with free $\Z_2$-stalks of rank
+$n$.  Its rationalization is the spatial local system $\cV$ with
+the same scalar-two time deck action.  In particular there is a
+natural injection $\cP\hookrightarrow\cP[1/2]$.
+
+For completeness the rational rank can also be checked without
+the lattice calculation.  A nonzero holomorphic one-form on a
+compact curve has a nonzero real cohomology class.  Thus $\chi$
+and \eqref{eq:rankone} are nontrivial on every fiber.
+$H^0(Y_x,\cL_\Q|_{Y_x})=H^2(Y_x,\cL_\Q|_{Y_x})=0$, and Euler
+characteristic gives rank $2a-2$ in degree one.
+
+\begin{proposition}\label{prop:micro}
+The full nonzero microsupport of $\cP$ is
+\[
+ \Lambda^+=\{(\pi(s),\phi(s);
+          -\tau\operatorname{Re}\kappa(s),\tau):
+             s\in S,\ \tau>0\}.
+\]
+Its microlocal stalk at every point of this smooth conic
+Lagrangian is a single $\F_2$, with the usual local Morse shift.
+\end{proposition}
+
+\begin{proof}
+The input sheaf has the positive conormal to the smooth front
+$t=\phi(y)$ and microstalk $\Z_2/2$.  The proper-direct-image
+microsupport estimate therefore permits precisely those covectors
+for which $\theta$ annihilates the fiber tangent of $f$.
+These are exactly the points of $S$, and gives the inclusion into
+the displayed set.
+
+Here is also the local nonvanishing and rank calculation, including
+higher degeneracy.  Choose holomorphic coordinates $(x_1,x_2,z)$
+on $Y$ with $f(x,z)=x$, and a local primitive $G$ of $\theta$.
+Then $S=\{G_z=0\}$ and
+$\kappa=(G_{x_1},G_{x_2})$ on $S$.  Smoothness of the
+scheme-theoretic divisor means $dG_z\ne0$ on $S$.
+
+At a prescribed point choose a holomorphic base function $\psi$
+with $d\psi=\kappa$ there.  Its Hessian can be chosen so that the
+complex Hessian of $G-\psi\circ f$ is nonsingular: the row involving
+$z$ is nonzero, and a symmetric base block can always complete it
+to an invertible matrix.  If $G_{zz}\ne0$, use the Schur complement.
+If $G_{zz}=0$, change base coordinates so that $G_{zx_1}\ne0$ and
+choose a nonzero quadratic term in the remaining base direction.
+
+This is a nondegenerate microlocal test at the chosen covector.
+Proper microlocal Morse localization reduces its direct-image
+Morse group to the critical points with that image covector and
+phase.  Assumption \eqref{eq:embed} leaves exactly this one point.
+The holomorphic Morse lemma for $G-\psi\circ f$ now gives one copy
+of the input microstalk $\F_2$, up to the Morse shift.  The shift
+$[1]$ in $\cP$ is the fiber complex-dimension shift.  This argument
+does not require $G_{zz}\ne0$ or simple vertical critical points.
+It is the elementary Morse form of proper microlocal direct image
+\cite[Chapter~5]{KS}.
+\end{proof}
+
+The clean-lattice converse proved in \cite{Converse} applies to
+$\cP$.  It supplies the actual equivariant harmonic building map
+and identifies its spectral forms with $\kappa(S)$.
+Semisimplicity is not being inferred from the construction of a
+map alone.  The local system $\cV_\Q\otimes\C$ is semisimple by
+proper direct image for semisimple complex local systems, applied
+to the rank-one system \eqref{eq:rankone}; see, for example,
+\cite[Proposition~7.10]{Simpson}.
+In characteristic zero semisimplicity over $\C$ of this rational
+representation implies geometric semisimplicity over $\Q$, hence
+semisimplicity after extension to $\Q_2$.
+
+Finally $n\geq2$ and \eqref{eq:embed} imply that the critical
+covectors are not all zero.  Hence the constructed harmonic map
+has positive energy.  A bounded representation fixes a point
+of the building; the squared distance to that fixed point is a
+subharmonic function on compact $X$, whose Laplacian controls the
+energy density.  It would force zero energy.  Thus $\rho$ is
+unbounded.
+
+\section{A compatible global ramified tower}
+
+Set
+\[
+ O=\Z_2[\varpi],\qquad \varpi=1+\sqrt3,
+ \qquad \varpi^2=2\varpi+2,\qquad c=2/\varpi^2\in O^\times.
+\]
+For $m\geq1$ write
+\[
+ A_m=O[\eta]/(\eta^m),\qquad
+ a_m=\varpi-\eta,\quad b_m=c(\varpi+\eta),\quad
+ q_m=a_mb_m=2-c\eta^2.
+\]
+These three elements are non-zero-divisors in $A_m$, and $q_m$
+is a unit in $A_m[1/2]$.
+
+Define a rank-one lattice sheaf $\cQ_{Y,m}$ on
+$\widetilde Y\times\R$ as follows.  For
+$s=t-\widetilde\phi(y)$ and $j\in\Z$, its stalk is
+\begin{equation}\label{eq:twofront}
+ \begin{cases}
+  q_m^j a_m A_m,&j\leq s<j+\tfrac12,\\
+  q_m^{j+1}A_m,&j+\tfrac12\leq s<j+1.
+ \end{cases}
+\end{equation}
+These are free rank-one $A_m$-modules inside $A_m[1/2]$.
+The two front maps, in their free generators, are multiplication
+by $a_m$ and $b_m$.  The descent action is
+\begin{equation}\label{eq:qdescent}
+ (\gamma,j):(y,t,v)\longmapsto
+ (\gamma y,t+j,q_m^{j-\chi(\gamma)}v).
+\end{equation}
+It preserves \eqref{eq:twofront}, so the sheaf is global.
+All reductions $A_{m+1}\to A_m$ are compatible.
+
+\begin{proposition}\label{prop:tower}
+The sheaves
+\[
+ \cQ_m=Rq_*\cQ_{Y,m}[1]
+\]
+are ordinary constructible sheaves of free rank-$n$ $A_m$-modules.
+They form a compatible tower.  Their positive microsupport is the
+union of the two half-period translates of $\Lambda^+$, with
+microstalks
+\[
+ A_m/(a_m)\simeq O/(\varpi^m),\qquad
+ A_m/(b_m)\simeq O/(\varpi^m),
+\]
+respectively.  The first layer is the usual ramified refinement of
+$\cP$, and the second is its canonical ramified self-extension.
+\end{proposition}
+
+\begin{proof}
+Reduce \eqref{eq:twofront} modulo the maximal ideal $(\varpi,\eta)$.
+Both front maps become zero on one side and retain an identity on
+the other.  Lemma~\ref{lem:fiber} applies with the two circle levels
+$t$ and $t-\tfrac12$.  Corollary~\ref{cor:free}, proper base change,
+and its coefficient compatibility prove ordinary freeness and
+compatibility of the tower.  The proof of
+Proposition~\ref{prop:micro} works with the front modules
+$A_m/(a_m)$ and $A_m/(b_m)$ in place of $\F_2$; the holomorphic
+Morse group is still one copy.  Quotienting by $\varpi-\eta$, or by
+$\varpi+\eta$, proves the displayed identifications.
+
+At $m=1$ the two lattices in a period are $\varpi O$ and $2O$.
+As sheaves of $\Z_2$-modules one has
+\begin{equation}\label{eq:refinement}
+ \cQ_{Y,1}(t)=\cP_Y(t)\oplus
+                   \varpi\cP_Y(t-\tfrac12).
+\end{equation}
+Indeed the basis $1,\varpi$ of the ramified coefficient field is
+orthogonal for the valuation, with valuations $0$ and $1/2$.
+The coefficient multiplication respects \eqref{eq:refinement}.
+Pushing forward proves the identical formula with $\cP$ and
+$\cQ_1$.  For a splittable $\Q_2$-norm this is exactly its scalar
+extension and half-step refinement; it is not an additional
+assumption about commutation of norms and cohomology.
+
+At $m=2$ one has $q_2=2$.  On a rational trivialization the canonical
+coefficient comparison is
+\begin{equation}\label{eq:Psi}
+ O\otimes_{\Z_2}\operatorname{Res}_{\Z_2}\cQ_{Y,1}
+       \longrightarrow\cQ_{Y,2},\qquad
+ u\otimes(v+\varpi w)\longmapsto
+       u\bigl(v+(\varpi-\eta)w\bigr).
+\end{equation}
+Here $v,w$ lie in the original rational line, with their appropriate
+lattice bounds.  This preserves the two lattice windows, whose
+images are $a_2A_2$ and $2A_2$.  It commutes with all powers of $2$,
+so is compatible with the spatial and time descent and is global.
+
+To identify the self-extension, let $T$ be coefficient conjugation,
+so $T(\varpi)=2-\varpi$.  The canonical injection is
+\[
+ j(p)=\varpi\otimes T(p)-1\otimes\varpi T(p).
+\]
+Under \eqref{eq:Psi}, $j(p)$ is $\eta p$, while the canonical
+quotient is reduction modulo $\eta$.  Thus the resulting extension
+is the canonical one.  Finite free restriction/extension of
+coefficients, coefficient conjugation, and this comparison commute
+with proper direct image.  Since the fiber complexes are concentrated
+in degree one, the pushed comparison identifies the canonical
+second layer for $\cQ_1$ as well.
+\end{proof}
+
+\begin{remark}
+The rational time deck action in this tower is $q_m$, not fixed
+equal to $2$ once $m\geq3$.  The spatial background simultaneously
+deforms to $R^1f_*\cL_m$, where the rank-one coefficient system
+$\cL_m$ is defined by spatial deck descent
+\[
+ \gamma\longmapsto q_m^{-\chi(\gamma)}.
+\]
+This linked deformation is the global information furnished by
+the family and $\chi$.  Therefore this construction neither contradicts the
+fixed-rationalization obstruction nor claims that a local
+microlocal lift can be glued for an arbitrary representation.
+\end{remark}
+
+\section{The square root and the complex Higgs bundle}
+
+Since $S$ is the zero divisor of $\theta_{Y/X}$,
+$\mathcal O_Y(S)=\omega_{Y/X}$.  Adjunction gives
+\[
+ \omega_{S/X}
+ =\bigl(\omega_{Y/X}\otimes\mathcal O_Y(S)\bigr)|_S
+ =\bigl(\omega_{Y/X}|_S\bigr)^2.
+\]
+For the finite generically etale map between smooth surfaces,
+$\omega_{S/X}=\mathcal O_S(R)$.  This proves an actual square root,
+not only divisibility modulo torsion; no SNC assumption enters.
+
+There is also an explicit complex realization.  The harmonic
+rank-one Higgs bundle $(\mathcal O_Y,\theta)$ corresponds to the
+complex local system with usual positive-loop parallel transport
+$\gamma\mapsto\exp(-2\chi(\gamma))$.
+Its relative Dolbeault complex is
+\[
+ [\,\mathcal O_Y\xrightarrow{\theta_{Y/X}}\omega_{Y/X}\,]
+       \simeq (\omega_{Y/X}|_S)[-1].
+\]
+Proper direct image in nonabelian Hodge theory
+\cite[Section~4 and Proposition~7.10]{Simpson} therefore gives the polystable Higgs bundle
+\[
+ \mathcal E=\pi_*(\omega_{Y/X}|_S)
+\]
+with vanishing rational Chern classes.  In coordinates $(x,z)$,
+the base Higgs action on the relative cokernel is multiplication
+by $G_{x_i}$ modulo $G_z$.  Hence it is precisely the tautological
+action of $\kappa$; changes of coordinates induce the same action
+on the cokernel.  Thus its Hitchin point is the harmonic spectral
+point constructed above.  The complex and $2$-adic rank-one
+characters used here are different, with the conventions just
+specified: their exponential and norm normalizations give the
+same form $\theta$.  This is a separate complex realization of
+the spectral point, not an identification of the complex and
+$2$-adic local systems by a coefficient embedding.
+
+\section{Singular critical covers and spectral images}
+
+In this section drop both smoothness of $S$ and the closed-immersion
+assumption \eqref{eq:embed}.  Retain the smooth projective curve
+family $f$, the integral-real-period form $\theta$, and the
+assumption that its restriction to every fiber is nonzero.
+Its relative zero scheme $S$ remains an effective Cartier divisor
+finite flat of degree $n=2a-2$ over $X$.  For example, flatness
+follows because a Cartier divisor in the smooth threefold $Y$ is
+Cohen--Macaulay and its finite map to the smooth surface $X$ has
+zero-dimensional fibers.  The exact relative cotangent sequence
+still defines a morphism $\kappa:S\to T^*X$, scheme-theoretically.
+
+Assume that there is a nonempty Zariski open set $U\subset X$ such
+that
+\begin{enumerate}
+\item $S_U\to U$ is etale, equivalently every vertical critical
+ point over $U$ is simple; and
+\item the $n$ critical covectors over each point of $U$ are pairwise
+ distinct.
+\end{enumerate}
+These are only generic hypotheses: $S$ may be singular, and
+$\kappa$ may fail to be an immersion or be injective over $X\setminus U$.
+
+\begin{proposition}\label{prop:singular}
+The local system $\cV=R^1f_*\cL_\Q\otimes\Q_2$ is semisimple of
+rank $n$, and its harmonic spectral cycle is $\kappa_*[S]$.
+Consequently its spectral point is in the image of the Hitchin map
+on polystable Higgs bundles with vanishing rational Chern classes.
+An explicit Higgs bundle realizing it is
+\[
+ \mathcal E=\pi_*(\omega_{Y/X}|_S),
+\]
+with the action induced by $\kappa$.  If the critical covectors are
+not identically zero, the representation is unbounded; in
+particular this holds under the stated generic hypotheses since
+$n\geq2$.
+\end{proposition}
+
+\begin{proof}
+The fiber graph calculation, ordinary freeness of
+$\cP=Rq_*\cP_Y[1]$, rationalization, and semisimplicity did not use
+smoothness or embeddedness of $S$.  We give the additional analytic
+argument needed to identify the actual harmonic spectrum.
+
+\smallskip\noindent
+\emph{Norms at every base point.}
+Work on a small simply connected base chart and lift the time
+circle to $\R$.  The proper microsupport estimate still gives
+\begin{equation}\label{eq:singular-SS}
+ \SS(\cP)\setminus0\ \subset\
+ \{(\pi(s),\phi(s);-\tau\operatorname{Re}\kappa(s),\tau):
+                   s\in S,\ \tau>0\}.
+\end{equation}
+No nonzero horizontal covectors arise as limiting covectors:
+$\kappa$ is bounded over compact base subsets, since $S$ is finite
+and proper there.  Thus a limit with $\tau=0$ is the zero covector.
+Vertical restriction is noncharacteristic.  Positivity, the
+injection into the constant rational background, and scalar-two
+periodicity give a strict decreasing lattice chain $L_x(t)$,
+with $L_x(t+1)=2L_x(t)$.  As in the norm-reconstruction lemma of
+\cite[Section~2]{Converse}, the formula
+\[
+ \nu_x(v)=\sup\{t:v\in L_x(t)\}
+\]
+defines a splittable norm.  Only positivity and the finite lattice
+chain between $L$ and $2L$ enter this step, not regularity of $S$.
+References to the arguments of \cite{Converse} below mean the
+specified local proofs; we are not invoking that note's global
+theorem with weakened hypotheses.
+
+\smallskip\noindent
+\emph{A direct Lipschitz estimate.}
+Ehresmann-trivialize $f$ over a sufficiently small coordinate ball
+$B$, with compact fiber $C$, and identify the rational coefficient
+system with the pullback of its restriction to $C$.  Write $\phi_x$
+for the resulting circle phase on $C$.  The differences
+$\phi_x-\phi_{x_0}$ have a single-valued smooth real lift, zero at
+$x=x_0$: their cohomology class on $C$ is zero and $B$ is
+contractible.  Compactness of $C$ and smoothness of the trivialization
+give a constant $M$ with
+\[
+ \sup_{y\in C}|\phi_x(y)-\phi_{x'}(y)|\leq M|x-x'|,
+ \qquad x,x'\in B,
+\]
+where differences are taken with these compatible real lifts.
+The flat coefficient identification is chosen compatibly with the
+phase lifts.  Since the input is the pure character $2^{-\chi}$,
+the same flat generator on the universal cover of $C$ is used in
+the norm formula on every fiber.
+
+Put $\delta=M|x-x'|$.  The strict input inequalities give inclusions
+of sheaves on $C$ inside the same rational local system:
+\[
+ \cP_{Y_{x'}}(t+\delta)\ \subset\
+ \cP_{Y_x}(t)\ \subset\
+ \cP_{Y_{x'}}(t-\delta).
+\]
+Each of their $H^1$ groups embeds into the common rational
+cohomology group: the fiber calculation makes it free and
+rationalization identifies it with a full lattice.  The induced
+maps on $H^1$ are therefore injections, not merely maps in the
+derived category.  Consequently
+\[
+ L_{x'}(t+\delta)\subset L_x(t)\subset L_{x'}(t-\delta).
+\]
+It follows that
+\begin{equation}\label{eq:interleave}
+ \sup_{v\ne0}|\nu_x(v)-\nu_{x'}(v)|\leq M|x-x'|.
+\end{equation}
+The left-hand metric is equivalent to the usual building metric
+in fixed rank.  Thus the equivariant norm map is locally Lipschitz
+everywhere, independently of all generic hypotheses.
+
+\smallskip\noindent
+\emph{Harmonicity and the spectral cycle.}
+Over $U$ the local critical cover is a union of holomorphic
+sections with distinct covectors.  The ordinary vertical Morse
+lemma and proper microlocal localization give equality in
+\eqref{eq:singular-SS} there, with one $\F_2$ microstalk on each
+sheet.  The local opposite-flags calculation of
+\cite[Section~3]{Converse} therefore puts the norm map in an
+apartment across a generic phase-equality hypersurface.  Coincident
+phase-wall germs are handled by that calculation's simultaneous
+multi-flag version, not discarded as an exceptional divisor.
+The weights in these apartments have derivatives
+$\operatorname{Re}\kappa_i$ and are pluriharmonic.
+
+Only intersections of unequal phase-wall germs need be added to
+$X\setminus U$ to obtain the exceptional set.  A stratification
+of the finite real-analytic phase data gives, locally in $X$, a
+closed subanalytic exceptional set of real codimension at least
+two, exactly as in \cite[Section~4]{Converse}.  Properness of $S$
+ensures subanalyticity across $X\setminus U$ as well; taking
+closures does not increase the dimension of these subanalytic
+sets.  The map is harmonic off this set and is already locally
+Lipschitz by \eqref{eq:interleave}.  The capacity-zero removability
+lemma of \cite[Section~4]{Converse} makes it harmonic everywhere.
+Its generic weights are the $n$ critical covectors, so its
+spectral cycle is $\kappa_*[S]$.
+
+Finally the relative Higgs complex remains
+$[\mathcal O_Y\to\omega_{Y/X}]
+\simeq(\omega_{Y/X}|_S)[-1]$ for a singular Cartier divisor $S$.
+Finite flatness makes $\pi_*(\omega_{Y/X}|_S)$ a rank-$n$ vector
+bundle.  The complex proper-direct-image argument in the preceding
+section therefore supplies precisely the asserted polystable
+Higgs bundle and spectral cycle, with vanishing rational Chern
+classes.  The same fixed-point argument proves unboundedness.
+\end{proof}
+
+\begin{remark}
+The ordinary sheaves $\cQ_m$ and their coefficient-compatible tower
+also exist without smoothness or embeddedness of $S$, by the same
+fiber graph proof.  In this generality the assertion that their
+microstalk is a single $O/(\varpi^m)$ is justified on the clean
+generic locus only.  No rank-one microstalk assertion at singular
+or coincident image covectors is needed for
+Proposition~\ref{prop:singular}.
+\end{remark}
+
+\begin{corollary}\label{cor:units}
+The conclusions of Theorem~\ref{thm:main} and
+Proposition~\ref{prop:singular} remain valid if the rank-one
+source system is instead defined by any deck character
+\[
+ \xi(\gamma)=2^{-\chi(\gamma)}u(\gamma),\qquad
+ u:\pi_1(Y)\longrightarrow\Z_2^\times.
+\]
+In particular, subject to their respective critical-spectrum
+hypotheses, these results apply to every rank-one $\Q_2$ source
+character whose valuation class is nonzero on the fibers.
+The spectral cycle and the complex Higgs bundle realizing it
+depend only on the valuation class, not on $u$.
+\end{corollary}
+
+\begin{proof}
+Units preserve the input lattices, so insert $u(\gamma)$ into the
+spatial deck descent of $\cP_Y$.  Since every element of
+$\Z_2^\times$ reduces to $1$ in $\F_2$, the entire mod-two fiber
+sheaf is unchanged, including its monodromy.  The graph calculation,
+ordinary freeness, and local microlocal calculations are therefore
+unchanged.  The Ehresmann comparison also remains valid: parallel
+transport by the unit factors preserves the rank-one coefficient
+lattice and does not change the phase bounds.
+
+For the ramified tower use the spatial deck factors
+$u(\gamma)q_m^{-\chi(\gamma)}$.  Their reductions and the time
+period are compatible at every layer.  The canonical second-layer
+comparison \eqref{eq:Psi} commutes with $u(\gamma)\in\Z_2^\times$,
+so the tower conclusion holds with the same qualifications at
+singular microcovectors as above.
+
+To check semisimplicity without a rational realization, let
+$F\subset\Q_2$ be the field generated over $\Q$ by the finitely
+many character values on generators of $\pi_1(Y)$.  It is finitely
+generated and admits an embedding into $\C$.  The rank-one system
+and its degree-one direct image are defined over $F$; finite
+cochain calculations commute with extension to $\C$ and $\Q_2$.
+Its complex direct image is semisimple by
+\cite[Proposition~7.10]{Simpson}.  The finite-dimensional
+$F$-algebra generated by the monodromy matrices is consequently
+geometrically semisimple in characteristic zero, so its
+$\Q_2$-representation is semisimple as well.
+
+The norm, harmonicity, and spectral arguments now apply verbatim.
+The separate complex Higgs realization uses
+$(\mathcal O_Y,\theta)$ and the pure exponential character of
+$\chi$, not an embedding of the unit character into $\C$.
+For a general rank-one $\Q_2$ deck character, take
+$\chi=-v_2\circ\xi$ and its unique holomorphic representative
+with real part representing $\chi$; the unit factor is then as
+displayed.  Nonzero restriction of this class to the fibers is
+equivalent to nonzero restriction of that holomorphic form.
+\end{proof}
+
+\section{What the compact-example question still requires}
+
+There are important compactness and embedding qualifications.
+The first three observations concern the special case
+$\theta=g^*\omega$ for $g:Y\to E$.
+\begin{enumerate}
+\item If all branch points of $g_x$ are distinct and simple,
+ a complete family has constant relative branch configuration
+ after ordering and subtracting one branch point.  Indeed the
+ differences map the complete base to $E\setminus\{0\}$ and are
+ constant.  The branch morphism has finite fibers, so only
+ simultaneous translation and finite monodromy remain.
+ The critical covectors then coincide, violating
+ \eqref{eq:embed} for $n>1$.
+\item This argument does not apply when higher ramification is
+ allowed.  Smooth nonisotrivial complete families with a fixed
+ elliptic target do exist: genus-three Kodaira fibrations with
+ a fixed elliptic Hodge factor are constructed in \cite{Flapan},
+ and \cite[Theorem~A]{Bregman} supplies a map to the product of
+ the base and an elliptic curve.  These results do not assert
+ \eqref{eq:embed}.
+\item The complete Hurwitz families of \cite{BP} allow nodal
+ source curves (Definition~2.1).  They therefore cannot be used
+ as smooth families $f$ here without further work.
+\item Taking the product of a one-dimensional family with a second
+ curve and adding an elliptic translation does not remedy
+ collisions of critical covectors: it adds the same one-form
+ to every sheet.  No genuinely two-dimensional compact family
+ satisfying all the hypotheses has been verified in this note.
+\end{enumerate}
+
+One can sharpen the last warning for one-dimensional bases.
+
+\begin{proposition}\label{prop:curveobstruction}
+Suppose instead that the base is a compact curve $B$, and keep
+$f$ smooth with fiber genus $a\geq2$.  Its full critical divisor
+cannot be a smooth embedded degree-$2a-2$ spectral curve in $T^*B$.
+\end{proposition}
+
+\begin{proof}
+An isotrivial family becomes a product after a finite etale base
+change.  A holomorphic one-form on that product is the sum of
+a fixed fiber form and a base form.  Thus all critical covectors
+coincide.  Genus-two
+smooth complete families are isotrivial: order the six
+Weierstrass points after a finite etale base change and normalize
+three to $0,1,\infty$; the other three maps into an affine punctured
+line are constant.  A nonisotrivial smooth complete family has
+base genus $b\geq2$ and fiber genus $a\geq3$.
+
+Write $K=K_{Y/B}$ and $n=2a-2$.  The critical divisor is linearly
+equivalent to $K$, so adjunction gives
+\[
+ \deg\omega_S=2K^2+n(2b-2).
+\]
+A smooth embedded full degree-$n$ spectral curve in $T^*B$ has
+$\deg\omega_S=n^2(2b-2)$, by adjunction in the symplectic surface
+$T^*B$.  Consequently
+\[
+ K^2=n(n-1)(b-1).
+\]
+On the other hand the total surface is minimal of general type,
+and the Bogomolov--Miyaoka--Yau inequality, together with
+$c_2(Y)=4(a-1)(b-1)$, gives
+\[
+ K^2+8(a-1)(b-1)\leq12(a-1)(b-1),\qquad
+ K^2\leq2n(b-1).
+\]
+Thus $n\leq3$, contradicting $n\geq4$.
+\end{proof}
+
+The proposition does not apply to a general surface base:
+restriction of an embedded surface in $T^*X$ to a curve and
+projection to its cotangent bundle can create new collisions.
+It does explain why compact curve families and their product
+extensions are not examples of the full embedded hypothesis.
+
+There is a rank restriction even over a surface base in the
+remaining general-type case.
+
+\begin{proposition}\label{prop:surface-rank-bound}
+Assume all the smooth embedded critical-spectrum hypotheses of
+Theorem~\ref{thm:main}, and assume $X$ is minimal of general type.
+Then, with $n=2a-2$ and $c=c_2(X)$,
+\[
+ R^2+2nK_X^2\leq n(17-n)c.
+\]
+In particular $n\leq16$, or equivalently $a\leq9$.
+This restricts this particular curve-family construction;
+it is not a bound on arbitrary smooth spectral covers.
+\end{proposition}
+
+\begin{proof}
+Put $A=K_{Y/X}$, $H=f^*K_X$, and write
+$b=A^2H$, $d=A^3$.  The divisor $S$ is linearly equivalent
+to $A$ and $A|_S=R/2$.  Ramification nefness for a full smooth
+finite embedded Lagrangian surface, proved in \cite{Nef},
+makes $A$ nef: a curve in $S$ has nonnegative degree against
+$A|_S$, and a curve not contained in $S$ has nonnegative
+intersection with the effective divisor $S$.
+Thus $K_Y=A+H$ is nef and is big, since
+$K_Y^3\geq3AH^2=3nK_X^2>0$.
+
+The tangent sequence of the smooth curve family gives
+\[
+ c_2(Y)=f^*c_2(X)+AH.
+\]
+Adjunction for $S\in|A|$ consequently gives
+\[
+ c_2(S)=nc+2b+2d.
+\]
+The Lagrangian Chern identity $c_2(S)=n^2c$ of \cite{Nef}
+therefore implies
+\[
+ b+d=\frac{n(n-1)}2c,\qquad R^2=4d.
+\]
+The threefold Miyaoka--Yau inequality
+$3K_Y^3\leq8K_Yc_2(Y)$ applies to the smooth variety with
+nef and big canonical divisor \cite[Theorem~1.1]{GKPT}.
+Here
+\[
+ K_Y^3=d+3b+3nK_X^2,\qquad
+ K_Yc_2(Y)=nc+b+nK_X^2.
+\]
+After subtraction, the inequality is
+$3d+b+nK_X^2\leq8nc$.  Substitute the preceding formula
+for $b+d$ and multiply by two to obtain the assertion.
+Since $R^2\geq0$, $K_X^2>0$, and $c>0$, it implies
+$n<17$.  Finally $n$ is even.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{FullCycle}
+\emph{The full harmonic spectral cycle of a geometric direct image},
+companion note, \path{geometric_direct_image_spectral_cycle.tex}.
+
+\bibitem{Nef}
+\emph{Arbitrary-rank tensor spectra and mixed-characteristic parity},
+companion note, \path{general_tensor_spectral_parity.tex},
+the Lagrangian Chern identities and ramification-nefness lemma.
+
+\bibitem{GKPT}
+D. Greb, S. Kebekus, T. Peternell, and B. Taji,
+\emph{The Miyaoka--Yau inequality and uniformisation of canonical
+models}, Theorem~1.1.
+\url{https://arxiv.org/abs/1511.08822}.
+
+\bibitem{KS}
+M. Kashiwara and P. Schapira,
+\emph{Sheaves on Manifolds}, Grundlehren der mathematischen
+Wissenschaften \textbf{292}, Springer, 1990, Chapter~5.
+
+\bibitem{Converse}
+\emph{From clean positive lattice sheaves to harmonic building maps},
+companion note, \path{clean_lattice_sheaf_harmonic_converse.tex}.
+
+\bibitem{Simpson}
+C. Simpson, \emph{Subspaces of moduli spaces of rank one local systems},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{26} (1993), 361--401,
+Section~4 and Proposition~7.10.
+\url{https://numdam.org/item/10.24033/asens.1675.pdf}.
+
+\bibitem{Flapan}
+L. Flapan, \emph{Monodromy of Kodaira fibrations of genus $3$},
+arXiv:1709.03164, Sections~8--9.
+\url{https://arxiv.org/pdf/1709.03164}.
+
+\bibitem{Bregman}
+C. Bregman, \emph{On Kodaira fibrations with invariant cohomology},
+arXiv:1811.00584, Theorem~A.
+\url{https://arxiv.org/pdf/1811.00584}.
+
+\bibitem{BP}
+G. Bujokas and A. Patel,
+\emph{Complete families of generic covers of elliptic curves},
+Moduli \textbf{2} (2025), e17, Definition~2.1.
+\url{https://doi.org/10.1112/mod.2025.10010}.
+\end{thebibliography}
+\end{document}

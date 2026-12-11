@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ad}{Ad}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\OO}{\mathcal O}
+\title{Fargues--Fontaine sections for perfected character spaces\\
+and overconvergent lifts of surface characters}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Let $C$ be a smooth projective complex curve of genus at least two,
+$\Gamma=\pi_1(C)$, and $F$ an algebraically closed perfectoid field of
+characteristic $p$ with a fixed real additive valuation $v_F$.
+There are two questions about an arithmetic analogue of a preferred
+twistor section. Can a single analytic family of genuine representations
+recover a given $F$-character at the characteristic-$p$ end? What picks
+out such a family and relates its values across Frobenius? We give an
+existence theorem for the first question and a construction with a
+chosen Frobenius lift for the second. A general construction with
+enlarged fibers explains the relation between these questions.
+
+\section{A general family with canonical sections}
+For any smooth projective complex $X$ and any rank, let $P$ be the
+completed perfection of the reduced analytic character variety over
+$F$. Affinoid locally one adjoins all $p$-power roots to the reduced
+affinoid algebra in characteristic $p$ and completes for the extended
+spectral norm. The resulting uniform Tate algebra is perfect, hence
+perfectoid. Equivalently, maps from characteristic-$p$ perfectoid test
+spaces into the character variety factor uniquely through $P$.
+Write $S=\operatorname{Spa}(F,\OO_F)$ and for a characteristic-$p$
+perfectoid space $T$ use the relative Fargues--Fontaine construction
+in diamonds
+\[
+     D_T=(T\times \operatorname{Spd}\Q_p)/\varphi_T^\Z .
+\]
+The product is taken in v-sheaves on characteristic-$p$ perfectoid spaces.
+Functoriality gives $D_P\to D_S=D_F$. Every $F$-character $x$ gives
+$S\to P$ and hence a canonical section $D_x:D_F\to D_P$. Pullback
+to a marked untilt $y$ gives the perfectoid untilt $P^{\sharp_y}$
+of $P$ over $K_y$, as follows from the untilt interpretation of the
+product and the tilting equivalence \cite[II.1]{FS}, \cite{Sch}.
+The statement also works for geometric characters over $L/F$ with
+base $D_L$. One can apply the construction before quotienting, to the
+framed representation space.
+
+The meaning of this fiber can be seen on a single matrix product.
+A scalar in the perfected affine line over a marked untilt is a
+sequence $a=(a_0,a_1,\ldots)$ with $a_{n+1}^p=a_n$ in $K_y$.
+Multiplication is coordinatewise and the transported addition is
+\[
+             (a\mathbin{\oplus} b)_n
+                 =\lim_{m\to\infty}(a_{n+m}+b_{n+m})^{p^m}.
+\]
+All matrix identities hold with this addition. Projection to $a_0$
+preserves multiplication, giving ordinary evaluation on a split
+torus. It cannot preserve addition since the sum of $p$ copies of
+the multiplicative identity under $\oplus$ is zero.
+Thus the section retains the entire input character and its building
+invariant by retilting. Producing the building invariant of an
+ordinary $K_y$-linear character requires an additional realization.
+
+\section{One germ for all marked untilts}
+Write $Y_F$ for the marked period space over $\Q_p$ and
+$D_F=Y_F/\varphi^\Z$ for the adic Fargues--Fontaine curve.
+The partial compactification obtained by adjoining $V(p)$ has
+characteristic-$p$ boundary $\operatorname{Spa}(F,\OO_F)$
+\cite[II.1.1]{FS}. At a marked untilt $y$ write $K_y$ for its field,
+normalize $\nu_y(p)=1$, and define $s_y>0$ by
+$\nu_y([a])=s_y v_F(a)$ for $a\in F^\times$.
+Here $[a]$ is a Teichm\"uller representative, whose evaluation is the
+sharp associated to the marking. Our convention gives
+$s_{\varphi^{-n}y}=p^{-n}s_y$. The end under consideration is $s\to0$.
+
+\begin{theorem}\label{main}
+Every semisimple $\rho:\Gamma\to\GL_r(F)$ has a lift to a representation
+over the overconvergent Witt ring $R=W_{\rm con}(F)$, with determinant
+$[\det\rho]$. It defines an analytic family $G$ of representations on
+$0<s<\epsilon$ for some $\epsilon>0$, with reduction $\rho$ in $R/p$.
+For $\rho$ valued in $\SL_2$, put $q=h_F(\rho)$, its harmonic quadratic
+differential in the valuation $v_F$. After decreasing $\epsilon$, every
+marked untilt $y$ on this end satisfies
+\[
+                  h_{K_y}(G(y))=s_y^2q .
+\]
+This includes singular spectral curves and $q=0$.
+\end{theorem}
+
+\paragraph{The coefficient ring.}
+An element of $R$ is a Witt vector $u=\sum_{i\ge0}p^i[a_i]$ for which
+$v_F(a_i)\ge -Ai-B$ for some $A,B\ge0$, with $v_F(0)=+\infty$.
+This is a henselian discrete valuation ring with uniformizer $p$ and
+residue field $F$ \cite[2.1, especially Lemma 2.1.12]{Ked}.
+For $sA<1$ the valuations of the terms are bounded below by
+$i(1-sA)-sB$, giving convergence on closed subannuli, uniformly on
+each such annulus. These series give analytic functions there by the
+annular period-ring construction \cite[II.1]{FS}. If $a_0\ne0$, for
+all sufficiently small $s_y$ the constant Witt term strictly dominates.
+Consequently
+\[
+  \nu_y(u(y))/s_y=v_F(a_0)\quad(a_0\ne0),\qquad
+  \nu_y(u(y))/s_y\longrightarrow+\infty\quad(a_0=0).
+  \tag{1}\label{leading}
+\]
+The second assertion uses the same bound starting at $i=1$.
+One interval works simultaneously for any specified finite set of
+elements and any specified finite lower bounds in the zero case.
+
+\paragraph{Lifting with prescribed determinant.}
+First suppose $\rho$ is irreducible of dimension $d$. Fix the
+determinants of its $2g$ standard generator matrices at their
+Teichm\"uller lifts in $R$. These determinant fibers are smooth over
+$R$. On their product impose the equation that the product of the $g$
+commutators is the identity in $\SL_d$. In the special fiber its
+differential, in translated tangent coordinates, is the last
+differential of the cellular cochain complex of the closed surface
+with coefficients $\mathfrak{sl}_d$ and the adjoint action.
+Its cokernel is $H^2(\Gamma,\mathfrak{sl}_d)$, dual by surface
+duality to $(\mathfrak{gl}_d/FI)^\Gamma$ via the trace pairing.
+If this group vanishes, smoothness at $\rho$ follows from the
+Jacobian criterion, and henselian lifting gives an $R$-point.
+On a chosen \'etale coordinate chart at $\rho$ one can specify the
+lift uniquely by prescribing the free coordinates to be the
+Teichm\"uller lifts of their residues.
+
+Here is a determinant argument that also covers $p\mid d$. Induct on
+$d$, beginning with Teichm\"uller lifting of a line character. If the
+invariant group above is nonzero, choose a nonscalar matrix $T$
+representing a fixed class. Then
+\[
+       \rho(\gamma)T\rho(\gamma)^{-1}=T+c_\gamma I
+\]
+for a homomorphism $c:\Gamma\to(F,+)$. Its image $\Lambda$ is nonzero
+by Schur's lemma, and finite since it permutes a finite set of
+eigenvalues by translations. The sum of the ordinary eigenspaces of
+$T$ is an invariant nonzero subspace and hence is the entire space.
+The eigenspaces form one orbit by irreducibility. Thus
+$\rho=\operatorname{Ind}_H^\Gamma\tau$ where $H=\ker c$ is a closed
+surface group, $\tau$ is irreducible, and $d=m e$ with
+$m=|\Lambda|>1$ and $e=\dim\tau$. Indeed, translates of any proper
+nonzero $H$-stable subspace of one eigenspace would give a proper
+$\Gamma$-stable sum. Lift $\tau$ by induction and induce the lift.
+The determinant of an induced representation is the transfer of the
+determinant times the sign of the coset permutation to the power $e$.
+Teichm\"uller lifting commutes with the transfer, which uses only
+products. It also commutes with the sign at odd $p$.
+
+At $p=2$ each nonidentity translation of $\Lambda$ is a product of
+$m/2$ transpositions. The only sign discrepancy occurs when $m=2$
+and $e$ is odd. Choose a homomorphism $k:\Gamma\to\Z$ lifting the
+quotient to $\Z/2$ using the free abelianization of $\Gamma$.
+On $H$ twist the lifted $\tau$ by $\eta(h)=(-1)^{k(h)/2}$, whose
+reduction is trivial. The transfer of $\eta$ takes the value
+$(-1)^{k(\gamma)}$ at $\gamma$, since the sum of the $k$-values of
+the factors in the transfer is $2k(\gamma)$. As $e$ is odd the twist
+cancels the sign. This proves the induction. Direct sums give the
+semisimple assertion, and a change of basis over $F$ lifts to an
+invertible change of basis over $R$. The finitely many generator
+matrices and their inverses converge on a common end, where their
+surface relation holds identically.
+
+\paragraph{Recovering the harmonic spectrum.}
+We use the finite polygon test in the project notes
+\cite[\S2]{asymptotic}, \cite[section on the polygon test]{polygon}.
+For $q\ne0$ choose a flat triangulation for $q$, crossing
+quadrilaterals at its edges, and the frames and real height shifts
+from the harmonic map. In a polygon frame the two heights are
+primitives of $\pm\operatorname{Re}\sqrt q$ plus shifts. Gluing uses
+only finitely many deck words and comparisons of two norms at
+vertices. For a transition $T$ these comparisons are
+$v(T_{ji})+h'_j\ge h_i$ and the corresponding inverse inequalities.
+If necessary choose the finitely many frames over a complete
+algebraically closed valued extension of $F$. Its untilt over each
+marked $y$ is an isometric extension in the corresponding valuation
+units, and the harmonic differential is invariant under scalar
+extension as in the polygon test.
+
+Lift the frames entrywise by Teichm\"uller and take their actual
+inverses over the overconvergent ring. The transitions from these
+frames and the lifted representation have the required reductions.
+By \eqref{leading} all the nonzero entries have exactly their old
+valuation times $s_y$. All entries reducing to zero satisfy any of
+the finitely many required lower bounds after dividing by $s_y$.
+The heights multiplied by $s_y$ therefore pass every comparison,
+including the inverse comparisons. The polygon maps glue and are
+harmonic by the same crossing-quadrilateral and removable-singularity
+argument. Their sheets are $\pm s_y\sqrt q$, proving the formula.
+For $q=0$ use one fixed norm, after scalar extension if necessary,
+and the finite inequalities for the generators and their inverses.
+It remains a fixed norm after scaling its heights. This proves
+Theorem~\ref{main}. The representation lifting statement works in
+all ranks. The harmonic assertion here uses the rank-two test.
+
+\paragraph{What descends to the curve.}
+Let $V$ be the analytified mixed-characteristic character variety.
+On $Y_F$ take the sheafification of
+\[
+ U\longmapsto\varinjlim_N\prod_{n\ge N}
+                  \operatorname{Mor}_{\Q_p}(U,V),
+\]
+where restriction in $N$ drops a finite prefix. Shift is an
+automorphism. On each relatively compact annulus the maps
+$G_n=G\circ\varphi^{-n}$ (followed by passage to characters) are
+defined for all sufficiently large $n$. They give a section with
+$G_n(\varphi y)=G_{n-1}(y)$ under the Frobenius identification of
+fields. Descent with this shift gives a section of the resulting
+sheaf on $D_F$. Its value, after a marking, is a tail of actual
+$K_y$-characters with differentials $p^{-2n}s_y^2 q$ in rank two.
+When a lift was defined by a marked \'etale chart with free
+coordinates $t$ over $\Z_p$ and $t(G)=[t(\rho)]$, the tail obeys
+the algebraic correspondence $t(G_n)=t(G_{n+1})^p$ coordinatewise.
+This assertion is in framed coordinates; it supplies no
+chart-independent morphism of character varieties. The theorem
+concerns $F$-valued characters. A general Berkovich point can be
+treated over a completed algebraic closure of its completed residue
+field; descent back to the original period space is a separate issue.
+
+\section{A Frobenius lift gives preferred towers on integral charts}
+Let $A$ be a $p$-adically complete $p$-torsion-free $\Z_p$-algebra
+with an endomorphism $\Phi$ lifting absolute Frobenius modulo $p$.
+Think of $\operatorname{Spf} A$ as an integral chart of a framed
+representation space. The following construction applies to any
+such chart in any rank and for any group.
+
+\begin{proposition}
+For any $x:A/p\to\OO_F$ there is a preferred tower of integral
+points $b_{y,n}:A\to\OO_{K_y}$, $n\ge0$, at each marked untilt $y$,
+with $b_{y,n+1}\circ\Phi=b_{y,n}$. At each $y$ the assignment is a
+bijection between such $x$ and such towers.
+\end{proposition}
+\begin{proof}
+The chosen $\Phi$ makes $A$ a $\delta$-ring. The cofree
+$\delta$-ring property of Witt vectors \cite[\S2]{BS} gives a unique
+map of $\delta$-rings $\widetilde x:A\to W(\OO_F)$ lifting $x$.
+Writing $\theta_y:W(\OO_F)\to\OO_{K_y}$ for evaluation, set
+\[
+        b_{y,n}=\theta_y\circ\varphi_W^{-n}\circ\widetilde x .
+\]
+The bonding equation follows from
+$\varphi_W\widetilde x=\widetilde x\Phi$. The Witt functions are
+integral on the entire marked space, and a change of marking by
+Frobenius shifts the tower. This gives sections with values in the
+inverse tower, descended using shift.
+
+Conversely, reduction of a compatible tower gives a map
+$A/p\to\varprojlim_{\mathrm{Frob}}\OO_{K_y}/p=\OO_F$.
+The displayed construction has exactly those reductions. For
+uniqueness, two maps agreeing modulo $p^j$, $j\ge1$, agree modulo
+$p^{j+1}$ after precomposing with $\Phi$, by
+$\Phi(a)=a^p+p\delta(a)$. Starting arbitrarily far up the tower
+shows equality at each level by $p$-adic separatedness.
+\end{proof}
+
+On a torus $\Phi(t)=t^p$ gives the Kummer tower. An integral chart
+of framed lattice-preserving representations gives genuine
+nonabelian examples in the zero Hitchin fiber. A smooth affine
+chart admits Frobenius lifts on its $p$-adic completion by formal
+smoothness, with no intrinsic choice asserted. On an unbounded
+representation the integrality requirement may fail.
+
+\section{The missing compatibility}
+Already on the affine line, prescribing Frobenius by the $p$th power
+in the coordinate $t$ gives $[x]$, whereas prescribing it in $t+1$
+gives $[x+1]-1$. In fact no Frobenius lift on the $p$-adically
+completed affine $\Z_p$-line commutes with translation by $1$, even
+modulo $p^2$. Such a lift $f(t)=t^p+pg(t)$ would have
+$f(p)-f(0)=p$ modulo $p^2$ by iterating translation. Substitution in
+the formula gives $f(p)-f(0)=0$ modulo $p^2$.
+For two lifts $\rho_1,\rho_2$ of the same framed
+representation the first discrepancy is
+\[
+       c(\gamma)=
+       \frac{\rho_2(\gamma)\rho_1(\gamma)^{-1}-I}{p}\pmod p .
+\]
+It is an adjoint $1$-cocycle, and strict change of basis adds a
+coboundary. Thus $H^1(\Gamma,\Ad\rho)$ measures the first-order
+ambiguity modulo strict conjugation. Higher-order lifts and their
+compatibility also matter. For example the trivial $\SL_2$ character
+and the lift sending one surface generator to
+$\operatorname{diag}(1+p,(1+p)^{-1})$ and the rest to $I$ have the
+same reduction and zero harmonic differential, with distinct
+mixed-characteristic traces.
+
+A candidate for preferred sections would supply a Frobenius
+correspondence on nonabelian deformation charts, compatible with
+change of framing and spectral wall crossing, with branches that
+converge at unbounded points. In rank two a branch relating two
+successive ordinary evaluations $b_n,b_{n+1}$ at a fixed marked
+untilt should satisfy $h(b_n)=p^2h(b_{n+1})$. This imposes a check
+on a proposed correspondence even on the smooth spectral locus.
+The proposition shows exactly how
+such data select a tower on an integral chart. The boundary theorem
+supplies test families at singular differentials. Neither result
+establishes that these data glue, or identifies the germ chosen by
+arbitrary coordinates with a given smooth spectral construction.
+There are intrinsic restrictions on any globalization.
+The identity $H^0(D_F,\OO)=\Q_p$ \cite[II.2]{FS} makes every
+analytic map from $D_F$ to an affine $\Q_p$-variety constant.
+Thus a nonconstant family needs a twisted or enriched target.
+Moreover \cite[\S4]{asymptotic} gives a wild
+finite-image surface character for which simultaneous agreement
+with sharp on all split finite-cover restrictions is impossible.
+For arbitrary smooth projective complex varieties even lifting can
+fail, as shown there by the rank-two characteristic-two
+representation of a variety with fundamental group $A_5$.
+
+\begin{thebibliography}{9}
+\bibitem{Ked} K. Kedlaya, \href{https://arxiv.org/abs/math/0504204}
+{Slope filtrations revisited}, \S2.1.
+\bibitem{FS} L. Fargues and P. Scholze,
+\href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf}
+{Geometrization of the local Langlands correspondence}, Chapter II.
+\bibitem{Sch} P. Scholze,
+\href{https://www.numdam.org/articles/10.1007/s10240-012-0042-x/}
+{Perfectoid spaces}, Lemma 3.4 and the tilting equivalence.
+\bibitem{BS} B. Bhatt and P. Scholze,
+\href{https://www.math.uni-bonn.de/people/scholze/prisms.pdf}
+{Prisms and prismatic cohomology}, \S2.
+\bibitem{asymptotic} Project note, \emph{Asymptotic sharpening of
+surface characters}, especially the exact quadratic differential and
+finite-monodromy sections.
+\bibitem{polygon} Project note, \emph{Deforming half-translation
+spectra at a prescribed prime}, section on the polygon test.
+\end{thebibliography}
+\end{document}

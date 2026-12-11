@@ -1,0 +1,369 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\renewcommand{\SS}{\operatorname{SS}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cP}{\mathcal P}
+
+\title{Clean microsupport of a harmonic norm-lattice sheaf}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status and scope.}
+The clean-support conclusion has subsequently been extended to arbitrary
+singular, nonnormal, and multiple spectral cycles; see
+\path{clean_harmonic_norm_microsupport_arbitrary_spectra.md}.
+That extension retains the actual harmonic norm sheaf and does not
+construct complex coefficients.
+This note establishes a structural step for the periodic lattice sheaf
+associated with a harmonic map to a building.  It does \emph{not} prove
+the numerical evenness of ramification in residue characteristic two.
+In particular, it is not a solution of the full mixed-characteristic
+$(0,2)$ Hitchin-image problem.
+
+\section{Setup and statement}
+
+Let $X$ be a smooth projective complex surface and
+$\rho:\pi_1(X)\to\GL_r(\Q_2)$ a semisimple representation.  Write
+$V=\Q_2^r$ and let $u$ be its equivariant pluriharmonic map to the
+enlarged building, regarded as a family of additive norms $\nu_x$ on
+$V$.  Thus $\nu_x(cv)=v_2(c)+\nu_x(v)$.
+
+On $\widetilde X\times\R$ define $\cP$ to be the sheaf of locally
+constant $V$-valued sections satisfying the strict condition
+\[
+ \nu_x(v)>t.
+\]
+Continuity of the norms implies that its stalk at $(x,t)$ is precisely
+the lattice
+\[
+ L_x(t)=\{v:\nu_x(v)>t\}.
+\]
+It descends by equivariance in $x$ and by the identification
+$(x,t,v)\sim(x,t+1,2v)$ to a sheaf of $\Z_2$-modules on
+$M=X_{\R}\times\R/\Z$.  Its stalks are free of rank $r$.
+
+In a local apartment, choose a norm basis and write
+\[
+ \nu_x\Bigl(\sum c_i e_i\Bigr)=\min_i\{v_2(c_i)+a_i(x)\}.
+\]
+Our convention for the spectral one-forms is
+$\lambda_i=2\partial a_i$, so $\operatorname{Re}\lambda_i=da_i$.
+Assume the full degree-$r$ spectral cycle is reduced and defines a
+smooth embedded surface $i:S\hookrightarrow T^*X$, finite over $X$.
+Write $\pi:S\to X$, let $\ell(q)\in T^*_{\pi(q)}X$ be its tautological
+covector, and let $\lambda=i^*\lambda_{\mathrm{Liouv}}$ be its image
+as a one-form on $S$.  It is closed.
+
+\begin{theorem}\label{thm:ss}
+For the chosen harmonic norm map and its lattice sheaf $\cP$, there is
+a canonical real-analytic phase map
+$\vartheta:S\to\R/\Z$ satisfying
+\[
+ d\vartheta=\operatorname{Re}\lambda.
+\]
+Define
+\[
+ \Lambda^+=\bigl\{
+ (\pi(q),\vartheta(q);-\tau\operatorname{Re}\ell(q),\tau):
+ q\in S,\ \tau>0\bigr\}\subset T^*M.
+\]
+Then $\Lambda^+$ is a smooth embedded conic Lagrangian, $\cP$ is
+real-constructible, and
+\[
+ \SS(\cP)\setminus0_M=\Lambda^+.
+\]
+Its microlocal object along $\Lambda^+$ is locally a single copy of
+$\F_2$, in the degree specified by the local Morse normalization.
+This includes points lying over ramification and higher-order
+caustics of $\pi$.
+\end{theorem}
+
+The proof separates an elementary sheaf estimate from the analytic
+local splitting theorem.  In particular, it does not infer the
+microsupport assertion merely from generic microstalks.
+
+\section{A Lipschitz estimate for norm-lattice sheaves}
+
+For additive norms on a fixed vector space set
+\[
+ d_\infty(\nu,\nu')=\sup_{v\ne0}|\nu(v)-\nu'(v)|.
+\]
+Locally this metric is uniformly comparable to the usual enlarged
+building metric.  All statements in the next lemma are local on the
+real coordinate domain $B$.
+
+\begin{lemma}\label{lem:cone}
+Suppose $x\mapsto\nu_x$ is $L$-Lipschitz for $d_\infty$, and let
+$\cP_\nu$ be its strict lattice sheaf on $B\times\R$.  Then
+\[
+ \SS(\cP_\nu)\subset
+ \{(x,t;\xi,\tau):\tau\ge0,\ |\xi|\le L\tau\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Shrink about a fixed point $(x_0,t_0)$ and choose a constant lattice
+$\Lambda$ and an integer $N$ such that
+\[
+ 2^N\Lambda\subset\cP_\nu\subset2^{-N}\Lambda.
+\]
+Set $Q=2^{-N}\Lambda/2^N\Lambda$ and
+$F=\cP_\nu/2^N\Lambda$, a subsheaf of the finite constant module $Q$.
+For each $\Z_2$-submodule $A\subseteq Q$, let
+\[
+ U_A=\{(x,t):A\subset F_{(x,t)}\}.
+\]
+Choose lifts $v_1,\ldots,v_s$ of generators of $A$.  On the chosen
+neighborhood the constant lower lattice is contained in every stalk,
+so membership is independent of these lifts.  Consequently
+\[
+ U_A=\{(x,t):t<h_A(x)\},\qquad
+ h_A(x)=\min_j\nu_x(v_j).
+\]
+For $A=0$ take $U_A$ to be the whole neighborhood.  Each $h_A$ is
+$L$-Lipschitz.
+
+For a strict $L$-Lipschitz subgraph $U$, extension by zero of a constant
+coefficient module has microsupport in the cone in the statement.
+Indeed $U$ is locally invariant under translations in the downward
+cone $\{(v,s):s\le-L|v|\}$, whose antipodal polar is
+$\{(\xi,\tau):\tau\ge0,\ |\xi|\le L\tau\}$.
+The usual cone criterion for extension by zero gives the assertion;
+see \cite[Lemmas 2.3--2.4]{Sch}.  The reference permits coefficient
+rings of finite global dimension, and a finite free resolution of
+any finite $\Z_2$-module gives the same bound with that module as
+coefficient.  For $L=0$ one can use every positive $L'$ and intersect
+the resulting bounds.
+
+Here is a finite resolution that transfers the bound to $F$.
+For $k\ge0$ put
+\[
+ C_k=\bigoplus_{A_0\subsetneq\cdots\subsetneq A_k\subseteq Q}
+       (A_0)_{U_{A_k},!}.
+\]
+Use the usual alternating bar differential: deleting the first
+submodule uses $A_0\to A_1$, deleting an intermediate one uses the
+identity, and deleting the last one uses extension by zero along
+$U_{A_k}\subset U_{A_{k-1}}$.  There is an augmentation $C_0\to F$.
+At a stalk $(x,t)$, the surviving chains are exactly the chains of
+submodules of $F_{(x,t)}$.  Their poset has terminal object
+$F_{(x,t)}$, so its augmented bar complex is exact.  This proves
+that $C_\bullet$ resolves $F$.  It is bounded because $Q$ has only
+finitely many submodules.  Every summand has the asserted cone bound,
+and thus so does $F$.  The exact sequence with the constant lower
+lattice proves the claim for $\cP_\nu$.
+\end{proof}
+
+\section{The local building splitting at the sheaf level}
+
+We use the following precise consequences of Gromov--Schoen's local
+theory for locally finite buildings.  At a point with nonzero intrinsic
+derivative, its derivative has image a flat $F_0$ in the tangent cone.
+The union of tangent-cone apartments containing $F_0$ is a product
+$F_0\times Y$.  The \emph{entire nearby image} of the harmonic map is
+contained in this local product, and the residual map to $Y$ has order
+greater than one.  These are \cite[Lemma 6.2 and Theorem 6.3(ii)]{GS}.
+Moreover, the residual Lipschitz constants on shrinking balls tend
+to zero, by the gradient estimate of \cite[Theorem 2.4]{GS}; see its
+explicit use on page 229 of that paper.  At a point of order greater
+than one the same estimate applies directly to the whole map.
+
+\begin{lemma}\label{lem:blocks}
+Near a point $(x_0,t_0)$, the lattice sheaf of a harmonic norm map
+admits a noncanonical direct-sum decomposition into locally constant
+lattice sheaves and active blocks with the following property.
+Each active block has a smooth flat height $a_\beta(x)$; after the
+coordinate change $t'=t-a_\beta(x)$ it is a norm-lattice sheaf whose
+norm map has Lipschitz constants tending to zero as the neighborhood
+of $x_0$ shrinks.  The covectors $da_\beta(x_0)$ are the distinct
+first-order weight functionals of the harmonic map that are active
+at height $t_0$.
+\end{lemma}
+
+\begin{proof}
+First suppose $u(x_0)$ is a lattice vertex $[\Lambda]$.  In a
+sufficiently small building neighborhood, norms are described by
+weighted filtrations of $W=\Lambda/2\Lambda$ and their central
+coordinate.  Generic opposite directions in the derivative flat
+$F_0$ give opposite partial flags in $W$.  Their intersections give
+a decomposition
+\[
+ W=\bigoplus_\beta W_\beta
+\]
+indexed by the distinct weight functionals on $F_0$.  Every apartment
+containing $F_0$ respects this decomposition: an adapted basis must
+respect both opposite flags, hence their intersections.  Therefore
+every filtration in the local parallel-set germ splits under this
+same decomposition.
+
+Choose arbitrary lattice lifts $\Lambda=\bigoplus_\beta\Lambda_\beta$.
+They split every sufficiently nearby norm in that germ.  To see this,
+take a neighborhood of radius less than $1/2$ in $d_\infty$.
+The norm of a vector is determined by its leading valuation layer
+and its residue in the weighted filtration.  Terms from different
+residue blocks cannot cancel in that leading layer; terms in higher
+valuation layers cannot change it.  Hence the norm of a sum is the
+minimum of the norms of its lifted block components.
+
+At a nonvertex, use instead the fixed periodic lattice chain of the
+facet containing $u(x_0)$.  Choose the neighborhood radius smaller than
+half the minimum positive cyclic gap between its distinct norm values
+modulo $\Z$.
+Apply the preceding residue argument in each graded piece of the
+chain.  Near the specified height $t_0$, only its corresponding
+graded piece can jump; the other pieces give constant lattice blocks.
+Lifting the residue decompositions compatibly with the chain gives
+the same splitting of the local lattice sheaf.  No equivariant or
+functorial choice of these lifts is claimed.
+
+Now use the actual local product containment from Gromov--Schoen.
+The component in $F_0$ supplies the smooth heights $a_\beta$.
+After subtracting them, each block is a projection of the residual
+map, with metric distortion bounded by a rank-dependent constant.
+Its Lipschitz constants therefore tend to zero.  If the intrinsic
+derivative is zero, use the whole active block and $a_\beta=0$.
+\end{proof}
+
+By Lemmas~\ref{lem:cone} and \ref{lem:blocks}, at any $(x_0,t_0)$
+the only possible nonzero microsupport directions are
+\begin{equation}\label{eq:directions}
+ \tau\bigl(dt-da_\beta(x_0)\bigr),\qquad \tau>0.
+\end{equation}
+Here one applies the cone estimate on each shrinking neighborhood,
+then intersects the resulting cones at the fixed point.  Also, if
+$t_0$ is not a norm jump modulo $\Z$, the sheaf is locally constant
+there.  Thus \eqref{eq:directions} only concerns actual active phases.
+
+\section{The phase and the full microsupport}
+
+First identify the intrinsic derivative weights with the limiting
+spectral weights, without assuming that the etale locus is already
+apartment-regular.  Fix any $x_0$ and approach it through the dense
+apartment-regular locus of the harmonic map.  In the fixed blocks of
+Lemma~\ref{lem:blocks}, the flat-factor contribution to every weight
+in block $\beta$ tends to $da_\beta(x_0)$, while the residual
+contributions tend to zero by the gradient estimate.  Thus the
+multiset of real parts of regular spectral covectors tends to
+the multiset of these derivative weights, with their block
+multiplicities.  The finite spectral cycle has the same limiting
+multiset by continuity of its symmetric coefficients.  Therefore
+these two multisets agree at $x_0$.
+
+Let $U\subset X$ be the open locus where $S\to X$ is etale.
+The spectral covectors there are pairwise distinct, since the
+spectral map is a closed embedding.  By the preceding comparison,
+all derivative-weight blocks there have dimension one.  The
+derivative flat consequently has distinct weights, so its local
+parallel set is an apartment.  In its norm basis,
+\[
+ \cP_{(x,t)}=
+ \bigoplus_i 2^{\lfloor t-a_i(x)\rfloor+1}\Z_2 e_i.
+\]
+The front belonging to $\lambda_i$ is at $t=a_i(x)\bmod\Z$, and its
+nonzero microstalk is a shifted copy of $\F_2$.
+Distinct roots label distinct conormal directions, even when their
+front heights coincide.  The labeled front phases are therefore
+intrinsic, giving a map
+\[
+ \vartheta:S_U\longrightarrow\R/\Z,
+ \qquad d\vartheta=\operatorname{Re}\lambda.
+\]
+
+Take a small connected complex coordinate ball $B\subset S$ and a
+holomorphic primitive $H$ of $\lambda|_B$.  Removing the inverse image
+of the discriminant leaves $B\cap S_U$ connected: a proper complex
+analytic subset cannot separate this ball.  The difference
+$\vartheta-\operatorname{Re}H$ is locally constant there, hence is
+one constant in $\R/\Z$.  Extending by that constant extends
+$\vartheta$ real-analytically across ramification.  These extensions
+agree on overlaps by density.  This proves existence and uniqueness
+relative to the regular-front phases of the chosen $\cP$.
+The differential alone does not fix these constants: a central
+translation of the harmonic norm map translates all the phases.
+
+The real-part map identifies the complex cotangent bundle of $X$
+with the real cotangent bundle of $X_{\R}$ as real vector bundles.
+Thus the smooth embedded spectrum gives the smooth embedded positive
+conic lift $\Lambda^+$ in the statement.  The contact equation is
+$d\vartheta-\operatorname{Re}\lambda=0$, so this lift is Lagrangian.
+
+At an arbitrary point, the direction and phase limits must be taken
+with the same label.  Fix an active block $\beta$ at $(x_0,t_0)$,
+choose $x_n\in U$ tending to $x_0$, and choose a regular sheet $q_n$
+in that block.  First-order rescaling and the residual gradient
+estimate give
+\[
+ \operatorname{Re}\ell(q_n)\longrightarrow da_\beta(x_0).
+\]
+Continuity of the norm weights in the same fixed-chain block gives
+$\vartheta(q_n)\to t_0\bmod\Z$.  Properness of $\pi$ supplies a
+subsequence converging to some $q\in S$ over $x_0$.  Continuity of
+both $\ell$ and the extended $\vartheta$ then shows that the
+\emph{paired} candidate direction and phase belong to $\Lambda^+$.
+Consequently \eqref{eq:directions} proves
+\[
+ \SS(\cP)\setminus0_M\subset\Lambda^+.
+\]
+Every regular labeled front has a nonzero microstalk, and their
+closure in the nonzero cotangent bundle is all of $\Lambda^+$.
+Closedness of microsupport gives the reverse inclusion.
+
+The lift is real analytic and subanalytic, and every stalk is a finite
+free $\Z_2$-module.  The criterion for a subanalytic isotropic
+microsupport therefore gives real constructibility; see
+\cite[Section 8.4]{KS}.
+Finally, microlocal objects propagate locally constantly along a
+smooth Lagrangian in the Kashiwara--Schapira stack.  Their generic
+value here is a single $\F_2$ in the local Morse degree, so this is
+their value everywhere, after the corresponding local degree
+normalization.  This finishes the proof of Theorem~\ref{thm:ss}.
+
+\section{The remaining characteristic-two problem}
+
+The theorem rules out extra microsupport at higher-order points of
+an actual harmonic lattice sheaf with smooth embedded spectral
+surface.  It does not replace the global parity problem by a solved
+one.  The local coefficient object is still $\F_2$, not a free
+characteristic-zero rank-one module.  The usual sign obstruction is
+invisible on this coefficient object because $-1=1$.
+
+In particular no step above proves
+\[
+ [R_\pi]\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr),
+\]
+nor constructs a ramified coefficient lift with that consequence.
+A further argument must use global information from the ambient
+free-lattice realization (or from the representation), beyond the
+existence and rank of its clean characteristic-two microstalks.
+
+\begin{thebibliography}{9}
+\bibitem{GS}
+M. Gromov and R. Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity
+for lattices in groups of rank one},
+Publ. Math. IHES \textbf{76} (1992), 165--246,
+\url{https://numdam.org/item/PMIHES_1992__76__165_0.pdf}.
+\bibitem{KS}
+M. Kashiwara and P. Schapira,
+\emph{Sheaves on manifolds}, Grundlehren der mathematischen
+Wissenschaften \textbf{292}, Springer, 1990.
+\bibitem{Sch}
+P. Schapira,
+\emph{Topologies and sheaves on causal manifolds},
+\url{https://arxiv.org/abs/2505.10364}.
+\end{thebibliography}
+\end{document}

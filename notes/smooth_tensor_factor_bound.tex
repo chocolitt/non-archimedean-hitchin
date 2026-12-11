@@ -1,0 +1,347 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{Tensor factors of smooth embedded spectral surfaces}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We prove a restriction on arbitrary full tensor-sum spectra, without
+a hypothesis on their branch divisors.  Smoothness of the full
+embedded spectrum forces every factor and every partial tensor
+product to be a smooth embedded spectral surface.  If the base has
+nonzero Euler number, there are at most two nontrivial factors.
+The algebra argument also applies to a normal full spectral surface,
+but then yields normal, rather than necessarily smooth, factors.
+These results restrict the higher-rank problem; they do not prove
+ramification parity for the remaining simple-group cases.
+
+\section{Spectral algebras and full tensor sums}
+
+Let $X$ be a connected smooth projective complex surface.  For
+$1\le i\le m$, let
+\[
+ T_i\subset T^*X,\qquad p_i:T_i\longrightarrow X
+\]
+be a reduced closed surface, finite of degree $a_i$ over $X$,
+all of whose irreducible components dominate $X$.  Its source is
+not assumed normal or flat over $X$.  Write
+\[
+ A_i=p_{i*}\OO_{T_i},\qquad K=\C(X),\qquad E_i=A_i\otimes K.
+\]
+Then $A_i$ is a finite torsion-free $\OO_X$-algebra, and $E_i$ is
+an etale $K$-algebra of dimension $a_i$.
+
+Form the generic tensor product $E=\bigotimes_{i,K}E_i$.
+Its geometric points are tuples of factor roots.  In a local
+cotangent trivialization write the factor coordinate functions as
+$z_{i,1},z_{i,2}$.  The sum roots have coordinate functions
+\[
+ z_\ell=\sum_i z_{i,\ell},\qquad \ell=1,2.
+\]
+A common translation by a one-form on $X$ changes nothing below.
+Assume these $\prod_i a_i$ generic sum covectors are distinct.
+The subalgebra $A\subset E$ generated over $\OO_X$ by the two
+sum coordinates is finite: all the factor coordinates are integral
+over $\OO_X$.  It defines the reduced full embedded image
+\[
+ S=\Spec_X A\subset T^*X,
+ \qquad \deg(S/X)=r=\prod_i a_i.
+\]
+In particular $A\otimes K=E$.
+All these algebras and coordinate-generation statements glue under
+cotangent coordinate changes.
+
+This formulation uses the closures of the full generic root sets.
+It does not add embedded or purely vertical components to a factor
+algebra, nor does it replace the full tensor product by one chosen
+generic constituent.
+
+\begin{theorem}\label{thm:algebra}
+If $S$ is normal, then each $A_i$ is finite locally free of rank
+$a_i$ over $\OO_X$ and multiplication induces an isomorphism
+\begin{equation}\label{eq:product}
+ \bigotimes_{i,\OO_X} A_i\xrightarrow{\ \sim\ } A.
+\end{equation}
+Every nonempty partial product
+\[
+ T_J=\prod_{i\in J,X}T_i
+\]
+is normal, and its partial sum map is a closed embedding into
+$T^*X$.  If $S$ is smooth, then every $T_J$ is smooth.
+\end{theorem}
+
+\begin{proof}
+We give all the algebra steps, since it would be circular to assume
+flatness of the factors at the outset.
+
+\emph{Integrality puts the factor coordinates in $A$.}
+Every element of $A_i$ lies in $E$ and is integral over $\OO_X$,
+hence over $A$.  Normality says that $A$ is integrally closed in
+its total quotient ring $E$; see \cite[Lemma 10.37.12]{StacksN}.
+Thus $A_i\subset A$.  The resulting homomorphism
+\[
+ B:=\bigotimes_i A_i\longrightarrow A
+\]
+is surjective, since its image contains the sum coordinates that
+generate $A$.  It is an isomorphism generically.
+
+\emph{Conditional traces are integral retractions.}
+For each $i$, define the normalized generic trace
+\[
+ \tau_i=\frac{1}{r/a_i}\Tr_{E/E_i}:E\longrightarrow E_i.
+\]
+Here $E$ is finite etale of constant rank $r/a_i$ over $E_i$,
+including when these algebras are disconnected.  We claim that
+\begin{equation}\label{eq:trace}
+ \tau_i(A)\subset A_i.
+\end{equation}
+For any factor $j$ and any monomial $q$ in its two coordinate
+functions, the element $\Tr_{E_j/K}(q)$ lies in $\OO_X$.
+Indeed its generic conjugates are integral over $\OO_X$, so their
+sum is integral; it lies in $K$, and $X$ is normal.
+
+Expand a polynomial in $z_1,z_2$ using
+$z_\ell=\sum_j z_{j,\ell}$.  The normalized trace of each term
+is its $i$th-factor monomial multiplied by the normalized traces
+of its other factor monomials.  All these other traces are in
+$\OO_X$, since their positive integer denominators are invertible
+over $\C$.  This proves \eqref{eq:trace}.  The map $\tau_i$ is
+$\OO_X$-linear and is the identity on $A_i$.
+
+\emph{Flatness follows, rather than being assumed.}
+A normal complex surface is Cohen--Macaulay.  A finite dominant
+map from a Cohen--Macaulay surface to the smooth surface $X$ is
+flat, by miracle flatness.  Thus $A$ is finite locally free.
+The retraction \eqref{eq:trace} makes $A_i$ a direct summand of
+this locally free $\OO_X$-module, so $A_i$ is locally free as
+well.  Therefore $B$ is locally free.  The kernel of its
+generically isomorphic surjection to $A$ is torsion, while $B$
+is torsion-free.  The kernel is zero, proving
+\eqref{eq:product}.
+
+\emph{Normality and regularity descend to every partial product.}
+For $B_J=\bigotimes_{i\in J} A_i$, the map
+$B_J\to A=B_J\otimes\bigotimes_{i\notin J}A_i$ is finite
+faithfully flat, of positive constant rank.  Normality of $A$
+therefore implies normality of $B_J$.  If $S$ is smooth,
+regularity of $A$ likewise implies regularity of $B_J$.
+These descent facts are \cite[Lemmas 10.164.3--4]{StacksD}.
+Since all the schemes are of finite type over $\C$, regularity
+here is smoothness.
+
+\emph{The partial sum maps are scheme-theoretic embeddings.}
+Fix $x\in X$.  The closed embedding of the full $S$ supplies
+a surjection
+\[
+ \Sym(T_xX)\longrightarrow\bigotimes_i(A_i\otimes\C(x))
+\]
+whose linear generators are the full coordinate sums.  Each
+omitted nonzero finite $\C$-algebra has a $\C$-valued point.
+Evaluate all omitted factors at chosen such points.  The
+resulting surjection onto $B_J\otimes\C(x)$ has generators
+equal to the partial coordinate sums plus scalars.  Subtracting
+the scalars shows that the partial sums generate the entire
+partial fiber algebra.  Nakayama's lemma, applied to the
+coherent cokernel of the partial image algebra in $B_J$, proves
+generation as sheaves.  Thus $T_J\to T^*X$ is a closed embedding.
+\end{proof}
+
+\begin{remark}
+For a smooth full source the algebra proof works in any dimension:
+finite flatness follows from smoothness.  The normal-source version
+above uses dimension two, so that normality implies the required
+Cohen--Macaulay property.  No assertion that arbitrary finite
+normal covers in higher dimension are flat is being made.
+\end{remark}
+
+\section{The Chern-number obstruction to three factors}
+
+We recall the elementary Chern identities for a smooth finite
+embedded spectral surface $T\subset T^*X$ of degree $d$:
+\begin{equation}\label{eq:chern}
+ c_2(T)=d^2c_2(X),\qquad
+ K_T^2=dK_X^2+2d(d-1)c_2(X).
+\end{equation}
+Indeed $T$ is projective, so its tautological holomorphic one-form
+is closed and its embedding is Lagrangian.  Its normal bundle is
+$T^*T$.  Its compact cycle class is $d[X]$, and self-intersection
+gives the first equality.  The degree-four part of
+\[
+ [TT]+[T^*T]=p^*([TX]+[T^*X])
+\]
+gives the second.  This argument also applies to a disconnected
+smooth spectrum.  If $c_2(X)\ne0$, it is in fact connected:
+two disjoint nonempty unions of components of degrees $d_1,d_2$
+would have intersection $d_1d_2c_2(X)\ne0$.
+
+Assume from now on that $S$ is smooth.  Put
+\[
+ c=c_2(X),\qquad R_i=c_1(\omega_{T_i/X}),\qquad
+ B_i=p_{i*}R_i.
+\]
+By Theorem~\ref{thm:algebra}, these are ramification classes of
+smooth finite flat spectral covers.  For a partial product $T_J$,
+write $q_i:T_J\to T_i$ and $d_J=\prod_{i\in J}a_i$.
+Finite-flat duality, or the cotangent complexes of these
+Gorenstein covers and their fiber products, gives
+\begin{equation}\label{eq:canonical}
+ R_J=\sum_{i\in J}q_i^*R_i.
+\end{equation}
+Equivalently, the relative dualizing module of a tensor product
+of finite locally free Gorenstein algebras is the tensor product
+of their relative dualizing modules.
+
+The needed intersection formulas are
+\begin{align}
+ (q_i^*R_i)^2&=\frac{d_J}{a_i}R_i^2,\label{eq:self}\\
+ q_i^*R_i\cdot q_j^*R_j
+     &=\frac{d_J}{a_i a_j}B_i\cdot B_j\quad(i\ne j).
+ \label{eq:cross}
+\end{align}
+For two factors, flat base change gives
+$(q_i)_*q_j^*R_j=p_i^*(p_{j*}R_j)$, and projection gives
+\eqref{eq:cross}; extra factors multiply the degree by
+$d_J/(a_i a_j)$.
+
+\begin{theorem}\label{thm:bound}
+Under the hypotheses of Theorem~\ref{thm:algebra}, suppose $S$
+is smooth and every $a_i>1$.  Then for distinct factors
+\begin{equation}\label{eq:pair}
+ B_i\cdot B_j=a_i a_j(a_i-1)(a_j-1)c_2(X).
+\end{equation}
+For every three distinct factors,
+\begin{equation}\label{eq:three}
+ (a_i-1)(a_j-1)(a_k-1)c_2(X)=0.
+\end{equation}
+In particular, if $c_2(X)\ne0$, there are at most two nontrivial
+tensor factors.  No condition on the branch curves is required.
+\end{theorem}
+
+\begin{proof}
+For a single factor, expanding $K_{T_i}=p_i^*K_X+R_i$ in
+\eqref{eq:chern} gives
+\[
+ 2K_X\cdot B_i+R_i^2=2a_i(a_i-1)c.
+\]
+Use \eqref{eq:canonical}--\eqref{eq:cross} to do the same on
+each partial product.  Divide the resulting identity by $2d_J$.
+The result is
+\begin{equation}\label{eq:partial}
+ (d_J-1)c
+   =\sum_{i\in J}(a_i-1)c+
+      \sum_{\substack{i<j\\i,j\in J}}
+                 \frac{B_i\cdot B_j}{a_i a_j}.
+\end{equation}
+For two factors, this is \eqref{eq:pair}.
+For three, put $t_i=a_i-1$, substitute all three pair
+identities, and compare with
+\[
+ (1+t_i)(1+t_j)(1+t_k)-1
+   =t_i+t_j+t_k+t_it_j+t_it_k+t_jt_k+t_it_jt_k.
+\]
+Equation \eqref{eq:partial} omits exactly the last term, so it
+gives $t_it_jt_kc=0$.  Since all three $t$'s are positive,
+$c\ne0$ excludes three factors.
+\end{proof}
+
+\begin{remark}[Sharpness and scope]
+Two factors do occur: take $X=C_1\times C_2$ and a smooth
+finite spectral curve in each $T^*C_i$.  Their product is a
+smooth full spectrum in $T^*X$.  When both curves have genus
+at least two, $c_2(X)>0$.
+The condition $c_2(X)\ne0$ also matters.  On an abelian surface,
+choose any number of two-sheeted factors that are disjoint
+graphs of constant one-forms, with all tensor sums distinct.
+Their full spectrum is again a disjoint union of smooth graphs.
+\end{remark}
+
+\section{An application to the connected monodromy group}
+
+\begin{corollary}\label{cor:monodromy}
+Let $K_0$ be a nonarchimedean local field of characteristic zero,
+and let $\rho:\pi_1(X)\to\mathrm{GL}_r(K_0)$ be semisimple, where
+$X$ is a smooth projective complex surface with $c_2(X)\ne0$.
+Suppose
+its full reduced embedded spectral surface is smooth.  The
+derived group of the identity component of its Zariski closure
+has at most two almost-simple factors over an algebraic closure.
+\end{corollary}
+
+\begin{proof}
+The rank-one case is immediate.  In higher rank the full spectrum
+remains connected after every connected
+finite etale cover of $X$, by the compact-intersection argument
+following \eqref{eq:chern}.  The monodromy result
+\cite[Theorem 1]{Mon} consequently makes the representation
+of the connected Zariski closure absolutely irreducible.
+Pass to such a cover and a finite coefficient extension to
+make that closure connected and split.  This does not change
+smoothness or the nonvanishing of $c_2(X)$.
+
+An irreducible representation of a connected reductive group
+is, projectively, an external tensor product of irreducible
+representations of its almost-simple derived factors.  These
+give honest projective representations of $\pi_1(X)$ on the
+individual tensor factors; separate linear lifts are unnecessary.
+Every factor has dimension greater than one, since the connected
+Zariski closure acts faithfully.
+
+The harmonic spectra of the projective factors form the full
+tensor-sum spectrum, up to its common scalar one-form.
+This is the tensor-norm apartment calculation and spectral
+uniqueness argument in \cite[Lemma 3]{Curve}; the same calculation
+uses factor harmonic maps on $X$ and does not require curve
+factorization.  Since the full cycle is reduced of its full
+representation degree, each factor cycle is reduced of its
+own full degree and all generic tuple sums are distinct.
+Theorem~\ref{thm:bound} therefore applies and gives the result.
+\end{proof}
+
+\begin{remark}[What this does not prove]
+The bound is on the number of tensor factors, not on $r$ or on
+the rank of a remaining simple group.  In particular it does not
+handle a Zariski-dense $\mathrm{SL}_r$ representation by reducing
+it to rank two.  Nor does it show that two remaining factors
+come from curves.  A separate argument in \cite{ColTensor} now
+shows that if one factor is collinear, the other is collinear
+as well and the base has a finite etale product cover.
+If the factors are initially known to come from curves,
+\cite{Curve} supplies the separate normality-to-smoothness and
+normal-crossing reduction, and hence the mixed-characteristic
+$(0,2)$ affirmative result in that case.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{StacksN} The Stacks Project Authors,
+\emph{The Stacks Project}, Lemma 10.37.12,
+\url{https://stacks.math.columbia.edu/tag/037B}.
+\bibitem{StacksD} The Stacks Project Authors,
+\emph{The Stacks Project}, Lemmas 10.164.3--4,
+\url{https://stacks.math.columbia.edu/tag/033D}.
+\bibitem{Mon} Companion note,
+\emph{Monodromy and limits of functorial reduction for smooth spectra},
+\path{smooth_spectral_monodromy.tex}.
+\bibitem{Curve} Companion note,
+\emph{Normal full spectra of curve tensors are smooth},
+\path{curve_tensor_normal_spectra.tex}.
+\bibitem{ColTensor} Companion note,
+\emph{A collinear tensor factor forces product geometry},
+\path{smooth_tensor_collinear_factor.tex}.
+\end{thebibliography}
+\end{document}

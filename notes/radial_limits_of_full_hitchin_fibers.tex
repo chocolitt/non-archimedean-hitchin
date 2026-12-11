@@ -1,0 +1,531 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Cp}{\mathbf C_p}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\val}{\operatorname{val}}
+\DeclareMathOperator{\spanQ}{span_{\mathbf Q}}
+\title{Which nearby Hitchin fibers approach a given character?}
+\date{}
+\begin{document}
+\maketitle
+
+Let \(X\) be a closed Riemann surface of genus \(g\ge2\).
+Write \(Y=M_B(X,\mathrm{SL}_2)_{\Cp}^{\an}\) and
+\(h:Y\to B=H^0(X,K_X^2)\) for the harmonic Hopf map, normalized
+by \(v(p)=1\) and \(q=4(\partial u)^2\). We use its properness and
+surjectivity and the finite determining functions on \(Y\)
+\cite{degree,det}. For \(q\ne0\) put \(F_t=h^{-1}(t^2q)\),
+\(t>0\). These are compact nonempty subsets of the metrizable
+space \(Y\). On a compact interval of positive times the following
+statements about Hausdorff limits are independent of the choice of
+compatible metric, since all the fibers lie in one compact set.
+
+Let \(\eta=\sqrt q\) on the normalized orienting double cover
+\(\Sigma\), allowing a disconnected cover when \(q\) is a square.
+Let \(Z\subset\Sigma\) be the preimage of the zeros of \(q\).
+Form two finite-dimensional rational vector subspaces of \(\R\)
+\[
+ V_{\rm abs}(q)=\spanQ\left\{\Re\int_\gamma\eta:
+                    \gamma\in H_1(\Sigma,\Z)\right\},\qquad
+ V_{\rm rel}(q)=\spanQ\left\{\Re\int_\gamma\eta:
+                    \gamma\in H_1(\Sigma,Z;\Z)\right\}.
+\]
+
+\begin{theorem}\label{rad}
+At every \(t>0\) the Hausdorff limits \(E_t^+\) and \(E_t^-\)
+of \(F_s\) as \(s\to t\) from above and below exist. Both are
+nonempty closed subsets of \(F_t\).
+\begin{enumerate}
+\item If \(1/t\notin V_{\rm rel}(q)\), then \(E_t^+=E_t^-=F_t\).
+\item If \(1/t\in V_{\rm rel}(q)\), there is a single ordinary
+open set \(O\) meeting \(F_t\) and a \(\delta>0\) such that
+\[
+             O\cap F_s=\varnothing\qquad(0<|s-t|<\delta).
+\]
+Such an \(O\) can be found inside every neighborhood of a character
+realizing the unfolded dual tree of \(t^2q\).
+\item If \(1/t\in V_{\rm abs}(q)\), then \(E_t^+\) and \(E_t^-\)
+are both nowhere dense in \(F_t\). On a relatively open dense
+subset of \(F_t\), each point has an ambient neighborhood meeting
+no \(F_s\) for \(s\ne t\) sufficiently close to \(t\).
+\end{enumerate}
+Consequently \(s\mapsto F_s\) is Hausdorff continuous at \(t\)
+if and only if \(1/t\notin V_{\rm rel}(q)\). At every exceptional
+time even \(E_t^+\cup E_t^-\) is a proper subset of \(F_t\).
+\end{theorem}
+
+\section*{Neighborhood tests along a ray}
+
+Use a basis of ordinary neighborhoods consisting of finitely many
+strict upper or lower norm bounds on polynomial functions with
+nonzero thresholds in \(|\Cp^\times|\). Since \(M_B\) is affine,
+these form a basis by the definition of the Berkovich topology.
+The polynomial coefficients can be taken in a dense algebraic
+subfield of \(\Cp\) by shrinking the bounds on an affinely bounded
+neighborhood. Allowing arbitrary coefficients in \(\Cp\) gives the
+same rationality of their valuations.
+
+\begin{lemma}\label{endpoints}
+For every such basic open \(O\), the set
+\(I_O=\{s>0:F_s\cap O\ne\varnothing\}\) is a finite union of
+intervals and points. Each of its positive finite boundary points
+\(s\) satisfies \(1/s\in V_{\rm rel}(q)\).
+\end{lemma}
+\begin{proof}
+Take a straight triangulation by saddle connections on the
+half-translation surface of \(q\), with vertices at its zeros.
+Such triangulations exist for a compact flat surface with its
+nonempty marked singular set. Write \(e_i=\Re\int_{c_i}\eta\)
+for the real developed edge coordinates, with choices of signs
+and lifts. Each \(e_i\) belongs to \(V_{\rm rel}(q)\).
+Use the rank-two polygon test \cite[section on developed edge
+values]{tri}. It describes an equivariant norm map on triangles
+and on convex quadrilaterals crossing the edges. Auxiliary
+comparison vertices have rational barycentric coordinates.
+At the vertices the candidate heights are finite rational linear
+functions of \(se_i\) and the frame shifts. Conditions for
+matching norms are linear in these and the valuations of frame
+transition entries. The quadrilaterals guarantee straightness
+across ordinary seams. The construction tests the exact spectrum
+of the matrix representation in the graph.
+
+Adjoin the finitely many functions defining \(O\) evaluated at
+that representation's character. On each zero pattern, auxiliary
+affine graph coordinates give a closed subvariety of a torus over
+\(\Cp\). Its valuation vectors, with arbitrary real-valued
+extensions allowed, form a finite union of rational polyhedra
+\cite{Gub}. The valuation group of the constants is \(\Q\), and
+the bounds defining \(O\) introduce only rational constants.
+Intersecting with those strict conditions and the gluing conditions
+and eliminating the real frame shifts and graph valuations yields
+finitely many conjunctions of inequalities in \(s\), possibly
+strict, of the form
+\[
+                       A+sB\ \mathrel{\square}\ 0,\qquad
+                   A\in\Q,\quad B\in\spanQ\{e_i\}.
+\]
+Indeed Fourier--Motzkin elimination multiplies by rational
+coefficients when eliminating these unknowns. The original
+equivalence with represented characters is unchanged by recording
+the extra functions and their inequalities. Every positive finite
+boundary point solves a nonconstant equality of the displayed
+form, with \(A\ne0\). This proves the claim.
+\end{proof}
+
+For the upper one-sided limit, intersect over \(\delta>0\) the
+closures of the unions of the \(F_s\) with \(t<s<t+\delta\);
+call the result \(E\). Compactness gives a nonempty closed subset
+of \(F_t\). Every basic neighborhood of a point of \(E\) meets
+fibers at times arbitrarily close on that side. By Lemma
+\ref{endpoints} it meets \emph{all} sufficiently close fibers
+on that side. This proves the Hausdorff limit assertion. Explicitly,
+a failure of upper containment would give by compactness a
+subsequential limit outside \(E\), and finitely many small
+neighborhoods cover \(E\) for lower containment. The lower
+one-sided assertion follows in the same way. If
+\(1/t\notin V_{\rm rel}(q)\), every basic open meeting \(F_t\)
+has an interval about \(t\) in \(I_O\). This proves part (1).
+
+\section*{Forcing a rational period locally}
+
+We record a field construction that works also when the given
+character itself has transcendental residue field. Let \(L_\Gamma\)
+be the completion of the algebraic closure of a Gauss extension
+of \(\Cp\) with independent generator values giving a rational
+basis of \(\Gamma/\Q\), for any finite-dimensional rational
+subspace \(\Q\subseteq\Gamma\subset\R\). Its value group is
+\(\Gamma\) and its residue field is \(k=\overline{\mathbf F}_p\).
+Indeed distinct monomials have distinct values modulo \(\Q\);
+the Gauss extension introduces no residue extension, algebraic
+closure takes the divisible hull and algebraic residue closure,
+and completion is immediate. The resulting rank-one complete
+field is algebraically closed.
+
+Fix \(b\in B\). In each basic open \(O\) meeting the fiber over
+\(b\), one can keep the exact spectrum and produce a point with
+residue field \(k\). Record the determining functions, affine
+coordinates, and functions for \(O\) at one starting point.
+One can append any specified finite family of regular functions
+and preserve the entire zero pattern and finite valuation vector
+\(w\) of this enlarged list. Take \(\Gamma=\Q+\sum\Q w_i\).
+The affine graph equations, nonvanishing conditions and the
+prescribed norms have a solution over \(L_\Gamma\). For instance
+after extension to that field the vector \(w\) lies in its value
+group, and the exact shell in the tropicalization is a nonempty
+strict affinoid with an \(L_\Gamma\)-rational point. Equivalently
+use valued-field amalgamation over \(\Cp\) followed by existential
+closedness of \(L_\Gamma\), with an element of the prescribed value
+as normalizer for each coordinate. Projection to \(Y\) produces a
+point of \(O\) with the same spectrum by finite determination.
+Its completed residue field embeds in \(L_\Gamma\), so its residue
+field equals \(k\).
+
+For later use one may arrange absolute irreducibility in \(O\)
+first. For a nonsquare \(b\) this is automatic, since a semisimple
+reducible takes values in an apartment with globally signed
+differential. In general use the framed congruence lemma
+\cite[Lemma 1]{maxrk}: realize a given point over an algebraically
+closed spherically complete extension with a harmonic map. In
+a sufficiently small valued neighborhood of its semisimple frame
+the finitely many transition perturbations fix the bounded images
+of a finite system of source charts. The spectrum stays fixed.
+One may further choose the neighborhood to map into \(O\). The
+surface representation variety has a component dominating the
+irreducible character variety and containing a frame of the given
+semisimple character. To see this take a dominating component,
+which is conjugation invariant under the connected group.
+The affine reductive quotient sends it to a closed set, hence
+onto the whole character variety, and it contains the closed
+orbit in each quotient fiber it meets. In this component the
+absolutely irreducible open is dense for the ordinary valued
+topology at algebraically closed field-valued points (one may
+pull back to a smooth resolution and use local étale coordinates).
+Make that perturbation. Absolute irreducibility is a Zariski open
+condition on characters, so the neighborhood for the residue-field
+construction can now be chosen inside this locus.
+
+Suppose \(1/t\in V_{\rm abs}(q)\). A rational combination of
+periods, after clearing its denominators, gives an integral
+cycle \(\gamma\) with \(t\Re\int_\gamma\eta\) nonzero rational.
+Represent it by loops avoiding the exceptional points. Start in
+any open meeting \(F_t\); at an absolutely irreducible character
+of that fiber the local analytic period-unit theorem
+\cite[Theorem 1]{units} supplies a unit \(f\) on a smaller
+neighborhood such that \(v(f)=N P_\gamma\circ h\). Here \(N\)
+is a nonzero integer, accounting also for the sign, and \(P_\gamma\)
+is the locally continued real sheet period. This applies on the
+ordinary path even when \(q\) has multiple zeros. Choose a point
+\(y\) of \(F_t\) in that neighborhood with residue field \(k\)
+by the preceding argument. Since \(v(f(y))\in\Q\), normalize it
+by a constant from \(\Cp\). Its residue is in \(k\), so there is
+\(c\in\Cp^\times\) with
+\[
+                         |f(y)-c|<|c|.
+\]
+On this ordinary open condition \(v(f)\) is constant. Along the
+given ray \(P_\gamma(s^2q)=s\Re\int_\gamma\eta\) near \(t\),
+with nonzero slope. Thus this neighborhood meets no other nearby
+fiber of the ray. Taking the union of all such neighborhoods
+proves part (3), since the points covered form a relatively open
+dense subset of \(F_t\).
+
+If every zero has odd order, every member of \(Z\) is fixed by
+the covering involution \(\iota\). For a relative path \(\delta\)
+with endpoints in \(Z\), the chain \(\delta-\iota\delta\) is
+closed and its period is twice the period of \(\delta\). Thus
+\(V_{\rm rel}(q)=V_{\rm abs}(q)\).
+
+\section*{Relative periods expressed by lengths and absolute periods}
+
+Let \(T_q\) be the dual tree of the vertical measured foliation on
+the universal cover, with transverse measure \(|\Re\sqrt q|\). Write
+\(\ell_q(\gamma)\) for the translation length of a deck transformation.
+The elements \(\gamma\) below can be arbitrary closed words.
+
+\begin{lemma}\label{cone}
+One has
+\[
+ V_{\rm rel}(q)=V_{\rm abs}(q)+
+  \left\{\sum_{j=1}^k a_j\ell_q(\gamma_j):
+       k\ge0,\ a_j\in\Q_{\ge0},\ \gamma_j\in\pi_1 X\right\}.
+\]
+\end{lemma}
+\begin{proof}
+On each connected component of \(\Sigma\), the one-form
+\(\omega=\Re\eta\) is harmonic. Every regular point lies on a
+loop with \(\omega(\dot c)>0\), by the transitivity implication
+of Volkov's harmonicity criterion \cite{volkov}. Any two points
+of the regular locus can be joined by a piecewise smooth positive
+path. Indeed, mutual reachability by positive paths is an
+equivalence relation there. In a flat chart a short initial
+and final piece of a positive loop through a point can be varied
+to start or to end at any sufficiently nearby point. This makes
+each equivalence class open, and removing the finitely many
+zeros leaves the component connected.
+
+Take two distinct points \(A,B\in Z\) in this component and a
+relative path \(c\) from \(A\) to \(B\). Its period modulo
+\(V_{\rm abs}\) depends only on the ordered endpoints.
+Choose two positive paths \(\alpha,\beta\) from \(A\) to \(B\)
+that avoid zeros in their interiors. Prescribe short horizontal
+radial segments in distinct outgoing sectors at \(A\) and distinct
+incoming sectors at \(B\). The two paths are completed by positive
+paths in the regular locus using mutual reachability. The sectors
+can be chosen distinct even after projection to \(X\). At a zero
+of order \(2k\) downstairs, each lift has \(k+1\ge2\) positive
+and \(k+1\) negative sectors. At an odd zero the involution at
+the branch point exchanges opposite signs, so distinct sectors
+of the same sign upstairs project to distinct sectors downstairs.
+
+Lift the projected loop \(\alpha\beta^{-1}\) to the universal
+cover of \(X\). On each regular arc its projection to \(T_q\) is
+locally isometric when parametrized by transverse length. At each
+of its two turns the different sectors determine different directions
+in \(T_q\), also when a vertical saddle connection leaves the zero.
+Indeed the two chosen horizontal radii have angles at least \(\pi\)
+on both sides, measured in the singular flat metric. Their union
+is a flat geodesic in the CAT(0) universal cover. Almost every
+vertical trajectory crossing either radius lifts to a complete
+nonsingular geodesic line. Such a line separates the plane and
+crosses this flat geodesic only once. The crossing leaves therefore
+separate its endpoints. Integrating their transverse measure gives
+the sum of the two radial lengths as a lower bound for every
+connecting path, and the two radii attain it. This proves the
+assertion about tree directions. The same separation argument
+applies to short transversals in regular charts.
+
+The bi-infinite repetition of the loop thus gives a local geodesic
+in a tree, hence a geodesic axis. For its word \(\gamma\),
+\[
+      \ell_q(\gamma)=\int_\alpha\omega+\int_\beta\omega
+                 \equiv 2\int_c\omega\pmod {V_{\rm abs}}.
+\]
+Interchanging \(A,B\) produces a positive length representing
+the negative class modulo \(V_{\rm abs}\). Relative homology is
+generated by absolute cycles and such paths within each connected
+component. This gives one inclusion with nonnegative coefficients.
+For the other, compute the height of a closed word on its flat
+geodesic representative \cite[\S4]{lein}. Its saddle connection
+pieces contribute absolute values of real relative periods. A
+nonsingular closed flat geodesic contributes the absolute value
+of an absolute real period, after passing to its double if needed.
+Thus all the lengths belong to \(V_{\rm rel}\).
+\end{proof}
+
+\section*{Simultaneous exclusion of the two radial directions}
+
+Suppose \(1/t\in V_{\rm rel}(q)\). The unfolded realization
+theorem for closed surfaces \cite[final proposition]{unfold}
+supplies a character \(x_*\in F_t\) whose minimal tree is
+\(T_{t^2q}\). It is absolutely irreducible because the dual tree
+action is irreducible. For every word \(\gamma\), write
+\(T_\gamma\) for its regular trace function. In the usual
+apartment units its positive translation length is
+\(2\max(0,-v(T_\gamma))\). Write \(\kappa>0\) for the rational
+conversion factor from \(\max(0,-v(T_\gamma))\) to the tree-length
+units of \(|\Re\sqrt q|\). The determinant-one apartment has
+weights \(u,-u\), so using their difference rather than a single
+weight changes this factor by two. For a character \(x\in F_s\)
+the harmonic map factors through the transverse leaf projection
+by a 1-Lipschitz map of trees. Consequently
+\[
+  \kappa\max(0,-v_x(T_\gamma))\le s\ell_q(\gamma),
+\]
+with equality at \(x_*\) for \(s=t\). The inequality also follows
+by bounding displacement along each source path by its transverse
+measure and taking the infimum.
+
+Apply Lemma \ref{cone} to \(+1/t\) and \(-1/t\). For each sign
+write \(L_\pm=\pm1/t\) as a sum of a signed rational combination
+of absolute periods and a nonnegative rational combination of
+word lengths. Discard zero lengths. Choose any ordinary
+neighborhood of \(x_*\). Shrink inside it to a common irreducible
+period-unit chart for all the absolute cycles in the expressions,
+and require \(|T_\gamma|>1\) for all the finitely many selected
+words. The period-unit theorem provides analytic units there with
+valuation a nonzero integral multiple of the respective persistent
+period. Using both positive and negative integral powers of these
+units, and nonpositive integral powers of the selected traces,
+we obtain two analytic units \(U_\pm\) and positive integers \(m_\pm\)
+such that
+\[
+   v_x(U_\pm)\le m_\pm sL_\pm\quad(x\in F_s\text{ in the chart}),
+   \qquad v_{x_*}(U_\pm)=m_\pm t L_\pm=\pm m_\pm .
+\]
+Here \(s\) is sufficiently close to \(t\) for the marked cycles to
+continue by radial dilation. To see the powers explicitly, a trace
+term \(a\ell_q(\gamma)\) in \(L_\pm\) gives the factor
+\(T_\gamma^{-m_\pm a\kappa}\). For the signed period terms divide
+their coefficients by the integral multipliers of the period units.
+Clearing these finitely many rational denominators gives \(m_\pm\).
+
+In a basic open about \(x_*\) inside this chart, specialize with
+the same detector values and the same valuations of \emph{all}
+the chosen traces in a single application of the residue-field
+construction above. The resulting \(y\) has residue field \(k\)
+and still belongs to \(F_t\). The period terms at \(y\) agree
+with those at \(x_*\) because their spectra agree. Thus the same
+two rational equalities \(v_y(U_\pm)=\pm m_\pm\) hold. Choose
+\(c_\pm\in\Cp^\times\) with \(|U_\pm(y)-c_\pm|<|c_\pm|\).
+The intersection of the two strict inequalities and the chart is
+one ordinary open neighborhood of \(y\). Any \(x\in F_s\) in
+this neighborhood at a nearby time must satisfy
+\[
+                  tL_+\le sL_+,\qquad tL_-\le sL_- .
+\]
+Since \(L_+>0>L_-\), both inequalities hold only for \(s=t\).
+This proves part (2) of Theorem \ref{rad}.
+
+\section*{Two square tori joined along a slit}
+
+Take two unit square tori and cut each along the same horizontal
+slit from \(0\) to an irrational \(\alpha\in(0,1)\). Glue the
+banks between the two tori crosswise by translations. The resulting
+genus-two surface carries the form \(dz\) with simple zeros at the
+two slit endpoints. Take \(q=dz^2\). Projection of both tori onto
+the square torus is a double cover branched over these endpoints,
+so all absolute real periods of \(dz\) are integral. A horizontal
+circle away from the slit on one torus has period \(1\). The slit
+itself supplies the relative real period \(\alpha\); every path
+between the two branch points differs from it, up to reversal, by
+an absolute cycle. The orienting cover of this square has two
+components, with forms \(dz\) and \(-dz\). Hence
+\[
+                V_{\rm abs}=\Q,\qquad V_{\rm rel}=\Q+\Q\alpha .
+\]
+At every prime the exceptional scales are exactly the positive
+\(t\) for which \(1/t\in\Q+\Q\alpha\). In particular \(t=1/\alpha\)
+gives a single neighborhood missing all other nearby levels even
+though \(1/t\) is outside the absolute period span.
+
+\section*{The smallest local spectral image at a smooth cover}
+
+On the smooth spectral locus use a local real period chart
+\(P=(P_1,\ldots,P_d)\), with \(d=6g-6\), from a rational basis
+of anti-invariant absolute homology. At \(b\) in that chart put
+\(u=P(b)\). Let \(A_u\subset\R^d\) be the smallest rational affine
+subspace containing \(u\), equivalently the intersection of
+the affine hyperplanes \(m\cdot z=m\cdot u\) with \(m\in\Z^d\)
+and \(m\cdot u\in\Q\). Write \(F=h^{-1}(b)\).
+
+\begin{theorem}\label{flat}
+For each \(x\in F\) and every ordinary neighborhood \(O\) of
+\(x\), the set \(P(h(O))\) in the chosen chart contains a relative
+neighborhood of \(u\) in \(A_u\). There is a relatively open dense
+subset \(F^{\min}\subset F\) on which the germ of the spectral
+image of every sufficiently small neighborhood is exactly
+\((A_u,u)\). Thus this smallest germ, of dimension
+\[
+    \dim_\Q\big(\Q+\Q u_1+\cdots+\Q u_d\big)-1,
+\]
+is intrinsic to the topological map, in these coordinates.
+\end{theorem}
+\begin{proof}
+We spell out the local image assertion even for a neighborhood
+specified by polynomial inequalities with new coefficients.
+Append the polynomials defining a basic open inside \(O\) about
+\(x\) to the tropical graph of all affine coordinates and
+detectors. On each zero stratum its finite valuation space is
+rational polyhedral. In a period box with rational boundary the
+original finite determination and piecewise rational affine
+period formulas pull back by coordinate projection
+\cite{persistent,poly}. On the entire preimage of a sufficiently
+small coefficient ball there are finitely many candidate period
+formulas. Cut by their equality hyperplanes, the preimages of the
+period-box faces, and the inequalities for the chosen open.
+The old argument for an embedded period chart works cell by
+cell: on each relative interior a formula lying in the chosen
+chart and box is locally fixed, and its locus is relatively closed
+there by continuity of the inverse period chart and confinement
+of the box closure within that chart. Thus selected whole cells
+give exactly the image in the chart near \(u\). Their affine
+images are relatively open rational polyhedra; a point in such
+an image belongs to its relative interior. The affine span of
+any of these polyhedra containing \(u\) contains \(A_u\). This
+proves the lower inclusion.
+
+For the upper inclusion choose an integral basis of the subgroup
+\(\{m\in\Z^d:m\cdot u\in\Q\}\). Choose local analytic units for
+all these combinations of periods at once as in the proof of
+Theorem \ref{rad}, taking integral multiples of the cycles if
+needed. The spectral curve here is connected and smooth, so every
+character in the fiber is absolutely irreducible. Points of residue
+field \(k\) are dense in \(F\). At each such point a common ordinary
+neighborhood fixes the norms of the finitely many units, hence
+forces \(P h\) into \(A_u\). The union of such neighborhoods
+in \(F\) is open and dense, and the lower inclusion gives equality
+of germs there. The dimension formula follows by linear algebra
+over \(\Q\).
+\end{proof}
+
+There is a more precise density statement on this locus. Set
+\(\Gamma_b=\Q+\sum_i\Q u_i\). Points \(y\in F\) with residue field
+\(k\) and \(\spanQ v(\mathcal H(y)^\times)=\Gamma_b\) are dense
+in \(F\). Indeed in any selected cell above \(u\), the constraints
+are rational linear equalities and strict inequalities with
+constants in \(\Gamma_b\). A real solution can be replaced by one
+in \(\Gamma_b\), by rational elimination and density (or quantifier
+elimination for divisible ordered abelian groups). Apply the
+exact-shell construction over \(L_{\Gamma_b}\). Conversely at
+every point of this fiber the period units put nonzero integral
+multiples of all the \(u_i\) in the value group. This asserts equality
+of rational spans, without requiring the value group itself to
+be divisible.
+
+\begin{corollary}\label{scales}
+On the ray of any nonzero \(q\), set \(V=V_{\rm rel}(q)\).
+The group of positive scalars preserving its Hausdorff
+discontinuity set is exactly
+\[
+       \{a>0:aV=V\}=K_V^\times\cap\R_{>0},\qquad
+       K_V=\{c\in\R:cV\subseteq V\}.
+\]
+It is the positive part of a real number field of degree dividing
+\(\dim_\Q V\). For a smooth ray with rational absolute periods
+it is precisely \(\Q_{>0}\). At any fixed prime, every positive
+scalar admitting a homeomorphism of \(Y\) covering that dilation
+must preserve the indicated sets on every ray.
+\end{corollary}
+\begin{proof}
+Here \(V\ne0\), because a nonzero holomorphic one-form on a
+compact curve has some nonzero real period. By Theorem \ref{rad}
+the discontinuity times are exactly the positive reciprocals of
+the nonzero positive elements of \(V\). Multiplying times by
+\(a\) preserves this set in both directions exactly when
+\(aV=V\). A nonzero \(c\in K_V\) acts injectively on the
+finite-dimensional rational space \(V\), hence bijectively;
+its inverse also preserves \(V\). The injective map
+\(c\mapsto c v_0\), for any fixed \(0\ne v_0\in V\), bounds the
+rational dimension of \(K_V\), and \(V\) is a vector space over
+this field. In the rank-one case the field is \(\Q\). Such
+smooth rays exist: a smooth period chart contains rational
+points. Finally a homeomorphism covering \(b\mapsto a^2 b\)
+takes \(F_t\) to \(F_{at}\) and \(E_t^\pm\) to \(E_{at}^\pm\),
+by uniform continuity on each compact slab. This proves the
+necessary condition.
+\end{proof}
+
+In smooth period coordinates positive rational dilation sends
+\(A_u\) onto \(A_{au}\). Consequently both the smallest local
+image germs and all the discontinuity sets just classified are
+compatible with every positive rational. At purely relative
+resonances the simultaneous exclusion was proved in every
+neighborhood of an unfolded realization; whether the same
+exclusion occurs densely in the whole fiber is a separate question.
+The existence of a homeomorphism of \(Y\) covering a prescribed
+nontrivial positive rational dilation remains open.
+
+\begin{thebibliography}{9}
+\bibitem{degree} \emph{A compactly supported degree argument for
+fixed-scale Hitchin images}, project note.
+\bibitem{det} \emph{Definability of a fixed-prime Hitchin image},
+project note, finite determining theorem.
+\bibitem{Gub} W. Gubler,
+\href{https://arxiv.org/abs/1108.6126}{A guide to tropicalizations}.
+\bibitem{lein} C. J. Leininger,
+\href{https://arxiv.org/abs/math/0302280}{Equivalent curves in surfaces}.
+\bibitem{maxrk} \emph{Maximal rational rank realizations of
+fixed-prime building spectra}, project note.
+\bibitem{persistent} \emph{Persistent spectral periods at a fixed
+prime}, project note, Theorem 1.
+\bibitem{poly} \emph{Local period polyhedra and classical
+representatives of building spectra}, project note.
+\bibitem{tri} \emph{Deforming half-translation spectra at a
+prescribed prime}, project note, section on developed edge values.
+\bibitem{unfold} \emph{Forced folding of an intrinsic Hitchin
+tree in every rank}, project note, final proposition on closed surfaces.
+\bibitem{units} \emph{Analytic units and balancing for persistent
+periods of building spectra}, project note, Theorem 1.
+\bibitem{volkov} E. Volkov,
+\href{https://doi.org/10.1112/jtopol/jtn014}{Characterization of
+intrinsically harmonic forms}, J. Topol. \textbf{1} (2008), 643--650.
+\end{thebibliography}
+\end{document}

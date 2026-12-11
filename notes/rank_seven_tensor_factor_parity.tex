@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PGL}{\mathrm{PGL}}
+
+\title{Higgs realization with a tensor factor of dimension at most seven}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The affirmative mixed-characteristic $(0,2)$ result holds in
+every rank having a nontrivial projective tensor factor of
+dimension between two and seven.  No branch hypothesis is made.
+The new local bound is sharp: at a corank-two Lagrangian point,
+a ramification component of generic index at least four forces
+local degree at least eight.  A second input is the
+all-multiplicity nilradical-nefness theorem of \cite{All}.
+Together they also give an arbitrary-degree tensor theorem
+provided the high-index components avoid corank-two points.
+For tensor geometry and parity these bounds are now superseded by
+\path{general_tensor_spectral_parity.tex}, which removes every
+dimension and ramification restriction; the sharp local bound
+below remains a separate statement.
+Neither result settles the general problem for simple monodromy.
+
+\section{A sharp local degree bound}
+
+\begin{lemma}\label{lem:eight}
+Let $F\in\C\{u,v\}$ have an isolated critical point at
+the origin and zero Hessian there.  If a divisor through
+the origin occurs in $\det\operatorname{Hess}F$ with
+coefficient at least three, then
+\[
+ \mu:=\dim_\C\C\{u,v\}/(F_u,F_v)\ge8.
+\]
+\end{lemma}
+\begin{proof}
+There are no linear or quadratic terms after subtracting
+a constant.  Write $F_3,F_4$ for the cubic and quartic
+homogeneous parts.
+If $F_3=0$, the two partial derivatives have order at
+least three, and the local intersection inequality
+gives $\mu\ge9$.
+If $F_3$ is not a cube, its binary Hessian determinant
+is a nonzero quadratic, so
+$\operatorname{ord}_0\det\operatorname{Hess}F=2$.
+That is incompatible with the stated multiplicity.
+The binary-cubic assertion follows by reducing its
+root types to $u^2v$ and $uv(u-v)$.
+
+It remains to treat a nonzero cube.  A linear change
+of coordinates and a nonzero scalar make $F_3=u^3$.
+Write
+\[
+ F_4=a u^4+b u^3v+c u^2v^2+d uv^3+e v^4.
+\]
+The cubic homogeneous part of the Hessian determinant is
+\begin{equation}\label{eq:cubic-hessian}
+ 12cu^3+36du^2v+72euv^2.
+\end{equation}
+If this is nonzero and the determinant has a factor
+$g^3$, then $g$ has order one and
+\eqref{eq:cubic-hessian} is a cube of a linear form,
+up to a nonzero scalar.  Its divisibility by $u$
+forces that form to be proportional to $u$.
+Thus $d=e=0$.  If \eqref{eq:cubic-hessian} is zero,
+then $c=d=e=0$, so again $d=e=0$.
+
+Consequently
+\[
+ H=F_v-\left(\frac b3u+\frac{2c}3v\right)F_u
+\]
+has order at least four, whereas $F_u$ has order two.
+The ideal $(F_u,H)$ is exactly $(F_u,F_v)$.
+It has finite colength, so the two functions have
+no common curve.  Their local intersection number
+is at least $2\cdot4=8$, proving the claim.
+All coordinate changes used here were linear;
+they preserve the gradient-ideal colength and
+change the Hessian determinant by a nonzero constant.
+\end{proof}
+
+\begin{corollary}\label{cor:seven}
+Let $p:T\to X$ be a smooth finite embedded Lagrangian
+spectral surface of degree at most seven.  A ramification
+component of generic index at least four contains no
+point where $dp$ has rank zero.
+\end{corollary}
+\begin{proof}
+At a rank-zero point the tangent plane of $T$ is
+vertical.  Thus the two fiber covectors are local
+coordinates on $T$, and the Lagrangian condition
+writes $p$ as the gradient of a holomorphic function
+in those coordinates.  The gradient has local
+degree at most the degree of $p$, and its Hessian
+is zero at the point.  A component of generic
+index $m$ has Jacobian multiplicity $m-1$.
+Apply Lemma~\ref{lem:eight}.
+\end{proof}
+
+\begin{remark}[Sharpness of the local threshold]
+The function $F=u^3+v^5$ gives
+\[
+ \nabla F=(3u^2,5v^4),\qquad
+ \mu=8,\qquad
+ \det\operatorname{Hess}F=120uv^3.
+\]
+The index-four component $v=0$ passes through
+the rank-zero point.  The parametrization
+$(u,v)\mapsto(3u^2,5v^4;u,v)$ is a smooth
+embedded local Lagrangian spectral surface.
+This is not a compact global example or a
+counterexample to ramification parity.
+\end{remark}
+
+\section{A geometric theorem without an index bound}
+
+Let $X$ be a connected smooth projective minimal
+complex surface of general type.  Let
+$T_1,T_2\subset T^*X$ be the full reduced closures
+of two generic spectral root sets, finite over $X$ of degrees
+$a,b>1$.  Assume their $ab$ generic covector sums
+are distinct and their full embedded sum spectrum
+is smooth.  The tensor-algebra theorem \cite{Tensor}
+then gives smooth finite flat factors and identifies
+the sum spectrum with $T_1\times_XT_2$.
+The factors are connected because $c_2(X)>0$.
+
+\begin{theorem}\label{thm:general}
+Suppose that for every ramification component of
+$p_1:T_1\to X$ having generic index at least four,
+$dp_1$ has rank one at every point of that component.
+Then both centered factors are collinear, the full
+reduced branch divisor has simple normal crossings,
+and $X$ has a finite etale cover by a product of
+curves of genus at least two.
+
+There is no bound on the indices or on the number
+of simultaneous ramified blocks above one branch.
+No hypothesis is imposed on the second factor's
+ramification.
+\end{theorem}
+
+\begin{proof}
+Write $p=p_1:T=T_1\to X$ and
+$R=\sum_jw_jR_j$, where $w_j+1$ is the generic
+ramification index.  On the normalization
+$\nu_j:C_j\to R_j$, put $f_j=p\nu_j$.
+Let $K_j$ be the kernel line of $\nu_j^*dp$,
+$I_j$ its saturated image, and $A_j$ the effective
+rank-zero defect divisor.  The tangent determinant
+and Lagrangian vertical derivative give
+\begin{equation}\label{eq:K}
+ K_j^2=\nu_j^*\OO_T(-R)(A_j),\qquad
+ 0\to K_j\to f_j^*\Omega_X^1\to M_j\to0,
+ \qquad M_j=I_j^\vee.
+\end{equation}
+
+If $w_j=1$ or $2$, the intrinsic second or third
+differential of \cite{Low} gives a nonzero section
+of $K_j^{-3}$ or $K_j^{-4}$, so $\deg K_j\le0$.
+For $w_j\ge3$, the hypothesis gives $A_j=0$.
+The Jacobian section $s_R$ of $\OO_T(R)$ vanishes
+to order at least $w_j$ along $R_j$.
+Its $w_j$th differential restricted to $K_j^{w_j}$
+is intrinsic and generically nonzero; it is a
+section of
+\[
+ K_j^{-w_j}\otimes\nu_j^*\OO_T(R)=K_j^{-(w_j+2)}.
+\]
+It too gives $\deg K_j\le0$.
+The arbitrary-weight kernel-degree criterion
+\cite[Lemma 4]{Five} now excludes every rank-zero
+point of $dp$.
+
+We can therefore apply the all-index relation
+theorem \cite{All}: on every $C_j$ the bundle
+\begin{equation}\label{eq:nef}
+ \bigl(f_j^*(p_*\OO_T)\bigr)^\vee
+ \quad\text{is nef}.
+\end{equation}
+In particular the trace-free dual summand is nef.
+Put $t_j=R\cdot R_j$.  Since $A_j=0$,
+\[
+ \deg K_j=-t_j/2\le0,\qquad
+ R^2=\sum_jw_jt_j\ge0.
+\]
+
+If $t_j=0$, the same $w_j$th Jacobian differential
+is nowhere zero on $C_j$.  In rank-one coordinates
+$p(x,z)=(x,G(x,z))$, write
+$G_z=Ug^{w_j}H$, where $g$ is a reduced equation
+of $R_j$, $U$ is a unit, and $H$ contains the
+other weighted ramification components.
+On $g=0$ that differential is
+$w_j!U g_z^{w_j}H$, up to a unit frame.
+Nonvanishing makes $R_j$ smooth, disjoint from
+the other components, and transverse to the
+kernel.  It has square zero, and integrating
+$G_z$ gives the cyclic source germ
+$(x,z)\mapsto(x,z^{w_j+1})$.
+
+Suppose $R^2>0$.  Hodge index and the preceding
+zero-degree conclusion force every $t_j>0$,
+so each $K_j$ has negative degree.
+Set $\Gamma_j=p_*R_j$, $B_1=p_*R$, and
+$B_2=(p_2)_*\operatorname{Ram}(p_2)$.
+The second factor is generically etale along
+each first-factor branch.  Its covectors,
+after a finite smooth splitting cover of $C_j$,
+have distinct projections to $M_j$: a difference
+with zero projection would be a section of
+the negative line $K_j$.
+The monic-generation powers map thus has
+nonnegative determinant degree
+\[
+ d_j=\frac{b(b-1)\deg M_j-\Gamma_jB_2}{2}.
+\]
+The Lagrangian tensor Chern identities give
+\[
+ B_1B_2=ab(a-1)(b-1)c_2(X),\qquad
+ \sum_jw_j\deg M_j=a(a-1)c_2(X).
+\]
+Hence $\sum_jw_jd_j=0$.  All the powers maps
+are isomorphisms.  The degree-one coefficient
+of the full second covector in that powers
+basis splits \eqref{eq:K}:
+\[
+ f_j^*\Omega_X^1=K_j\oplus M_j.
+\]
+
+The centered first tautological one-form $\lambda$
+is nonzero, and its class
+$[\sqrt{-1}\lambda\wedge\overline\lambda]$
+is nonzero with square zero.
+Hodge index for $R^2>0$ ensures that $\lambda$
+restricts nontrivially to some $C_j$.
+On that component its value projects nontrivially
+to $M_j$, while its first nilpotent coefficient
+spans $K_j$, by immersion of the spectral surface.
+Thus the nef trace-free bundle in \eqref{eq:nef}
+generically surjects onto $f_j^*\Omega_X^1$.
+The latter is nef, contradicting its negative
+quotient $K_j$.
+
+Therefore $R^2=0$ and every ramified source germ
+is cyclic.  The cyclic-source theorem \cite{Cyclic}
+makes the first factor collinear.  The collinear
+tensor-factor theorem \cite{ColTensor} supplies
+all the stated conclusions.
+\end{proof}
+
+\begin{corollary}\label{cor:geometry-small}
+In this full smooth tensor setup, $2\le a\le7$
+suffices for all the conclusions of
+Theorem~\ref{thm:general}, without any ramification
+or branch hypothesis.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:seven} verifies the sole
+additional hypothesis of Theorem~\ref{thm:general}.
+\end{proof}
+
+\section{The mixed-characteristic theorem}
+
+\begin{theorem}\label{thm:arithmetic}
+Let $X$ be a smooth projective complex surface,
+$K/\Q_2$ finite, and
+\[
+ \rho:\pi_1(X)\longrightarrow\mathrm{GL}_{ab}(K)
+\]
+semisimple, where $a,b>1$.
+Assume its full reduced embedded spectral surface
+$\pi:S\to X$ is smooth.
+Suppose that after finite etale base change
+$X'\to X$ and finite coefficient extension,
+its projectivization factors as the tensor
+product of reductive projective representations
+of dimensions $a$ and $b$.
+Suppose either $2\le a\le7$, or the first
+factor's spectral projection on $X'$ satisfies
+the high-index condition of Theorem~\ref{thm:general}.
+Then, on each connected component of $S$,
+\begin{equation}\label{eq:parity}
+ c_1(\omega_{S/X})\in
+ 2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\end{equation}
+The spectral point is the Hitchin image of a
+polystable Higgs bundle with vanishing rational
+Chern classes.  The individual projective
+factors need not admit linear lifts.
+\end{theorem}
+\begin{proof}
+When $\kappa(X)\le1$, the all-rank theorem
+\cite{NG} applies.  In general type the full
+smooth spectral hypothesis excludes $(-1)$-curves,
+so $X$ and $X'$ are minimal.
+Tensor norms and spectral uniqueness identify
+the pulled-back spectrum with the full tensor
+sum, up to trace translation and nonzero fiber
+scaling.  These operations do not change the
+ramification conditions.  Apply
+Theorem~\ref{thm:general} or
+Corollary~\ref{cor:geometry-small} to obtain
+a finite etale product cover of $X'$ and hence
+of $X$.
+
+The bidisk normal-core construction
+\cite[Section 7]{SNC} presents the original
+surface $X$ as a free finite quotient of a
+product of curves, with possible factor
+exchanges.  Apply the product-quotient theorem
+\cite{Product} to the \emph{actual linear}
+representation $\rho$ on this original base.
+It yields \eqref{eq:parity} on the original
+spectral surface.  This is not an assertion
+that parity descends through an even-degree
+etale cover.
+
+By the integral $(1,1)$ theorem choose a
+holomorphic line bundle $L$ on each spectral
+component with
+$c_1(L)=\tfrac12c_1(\omega_{S/X})$ rationally.
+The finite flat pushforward $\pi_*L$ carries
+the tautological Higgs field.  The Lagrangian
+Todd identity and Grothendieck--Riemann--Roch
+give
+\[
+ \operatorname{ch}(\pi_*L)
+ =\pi_*\exp\bigl(c_1(L)-\tfrac12c_1(\omega_{S/X})\bigr)
+ =\deg\pi.
+\]
+On a connected spectral component the generic
+algebra is a field and the spectral module has
+rank one over it, so the corresponding Higgs
+bundle is stable for every polarization.
+Taking the slope-zero direct sum proves the
+polystable assertion.
+\end{proof}
+
+\begin{corollary}[Monodromy formulation]
+Under the full smooth spectral hypothesis,
+the preceding theorem applies whenever the
+connected derived monodromy has a minuscule
+factor representation of dimension at most
+seven and another nontrivial derived factor.
+Beyond the previously treated dimensions at
+most four, this includes standard or dual
+$A_4,A_5,A_6$ factors, the standard $C_3$
+factor, and the six-dimensional
+$\bigwedge^2$ representation of $A_3$.
+\end{corollary}
+\begin{proof}
+If $\kappa(X)\le1$, first apply \cite{NG}.
+Otherwise $c_2(X)>0$ and
+the smooth-spectrum monodromy theorem
+\cite{Mono} gives the projective tensor
+decomposition after finite etale and
+coefficient extensions.  Apply
+Theorem~\ref{thm:arithmetic}.
+\end{proof}
+
+\begin{remark}[The remaining cases]
+This is a theorem about a nontrivial tensor
+decomposition, not a rank bound for arbitrary
+representations.  A lone simple rank-three
+representation with general branch is still
+not settled.  The local degree-eight example
+shows why the local degree argument alone
+cannot cover all dimensions.  The subsequent
+signed global argument in
+\path{general_tensor_spectral_parity.tex}
+does exclude every corank-two point in a full
+smooth tensor product and settles all such
+tensor cases, without a rank bound.
+\end{remark}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{All} Companion note,
+\emph{Nefness of ramification relations with arbitrary multiplicities},
+\path{all_index_ramification_relation_nefness.tex}.
+\bibitem{Five} Companion note,
+\emph{A degree-five tensor factor and spectral ramification parity},
+\path{rank_five_tensor_factor_parity.tex}.
+\bibitem{Low} Companion note,
+\emph{Low-index ramification in a smooth spectral tensor product},
+\path{reduced_ramification_tensor_reduction.tex}.
+\bibitem{Tensor} Companion note,
+\emph{Tensor factors of smooth embedded spectral surfaces},
+\path{smooth_tensor_factor_bound.tex}.
+\bibitem{Cyclic} Companion note,
+\emph{Cyclic source ramification forces collinear spectral covectors},
+\path{cyclic_source_ramification_fibration.tex}.
+\bibitem{ColTensor} Companion note,
+\emph{A collinear tensor factor forces product geometry},
+\path{smooth_tensor_collinear_factor.tex}.
+\bibitem{NG} Companion note,
+\emph{Smooth spectral parity on surfaces not of general type},
+\path{non_general_type_spectral_parity.tex}.
+\bibitem{SNC} Companion note,
+\emph{Normal-crossing branch divisors of smooth spectral surfaces},
+\path{snc_branch_spectral_reduction.tex}.
+\bibitem{Product} Companion note,
+\emph{Smooth spectral surfaces on quotients of products of curves},
+\path{smooth_spectral_product_quotients.tex}.
+\bibitem{Mono} Companion note,
+\emph{Monodromy and limits of functorial reduction for smooth spectra},
+\path{smooth_spectral_monodromy.tex}.
+\end{thebibliography}
+\end{document}

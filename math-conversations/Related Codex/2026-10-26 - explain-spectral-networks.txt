@@ -1,0 +1,225 @@
+Explain spectral networks
+=========================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-10-26 09:50 EDT ──
+
+Please give me a tutorial on spectral networks. I don't really know anything about them.
+
+
+── ASSISTANT UPDATE   ·   2026-10-26 09:50 EDT ──
+
+I’ll start with branched covers and build up to a simple example, then explain what spectral networks are used for. I’ll check references as I go.
+
+
+── ASSISTANT UPDATE   ·   2026-10-26 09:52 EDT ──
+
+The two-sheeted case is the best starting point: the network comes from a quadratic differential, and its curves become straight lines in a suitable coordinate. I’m using the visualization skill to show how the three curves leaving a branch point move as the phase changes.
+
+
+── ASSISTANT UPDATE   ·   2026-10-26 09:53 EDT ──
+
+A useful distinction is emerging: the network is drawn downstairs on the surface, while its edges carry information about paths upstairs on the cover. I’ll use a finite path between two branch points to show how that distinction leads to periods and, ultimately, the applications.
+
+
+── ASSISTANT   ·   2026-10-26 09:56 EDT ──
+
+A **spectral network is a collection of special curves drawn on a Riemann surface**, with labels recording how different sheets of a branched cover interact. Its main use is to turn questions about matrices and higher-rank connections into questions about paths and one-dimensional data.
+
+I’ll build the picture from a concrete example, assuming a little complex analysis and linear algebra. No physics background is needed.
+
+Start with a Riemann surface \(C\)—a surface with local complex coordinates—and a **quadratic differential**
+\[
+q=f(z)\,dz^2.
+\]
+For now, think of this as a function \(f(z)\) together with the information needed to make our constructions independent of the coordinate \(z\).
+
+Taking its square root gives two local one-forms:
+\[
+\lambda_+=\sqrt{f(z)}\,dz,
+\qquad
+\lambda_-=-\sqrt{f(z)}\,dz.
+\]
+
+These are usually not globally single-valued. For example, going around a simple zero of \(f\) exchanges the square roots. But they become a single well-defined one-form \(\lambda\) on the double cover
+\[
+\Sigma=\{(z,y):y^2=f(z)\},
+\qquad
+\lambda=y\,dz.
+\]
+This is the **spectral cover**. The simple zeros of \(q\) are its branch points.
+
+The distinction to keep in mind is:
+
+- The spectral cover \(\Sigma\) lives **upstairs**.
+- The spectral network is drawn **downstairs**, on \(C\).
+
+The construction we’ll discuss is called a *WKB spectral network*. More abstract definitions retain its topological and combinatorial features.
+
+Now choose an angle \(\theta\), called the **phase**. Away from zeros and poles, introduce a local coordinate
+\[
+w(z)=\int^z\sqrt{f(\zeta)}\,d\zeta.
+\]
+
+Consider curves that become straight lines of direction \(e^{i\theta}\) in the \(w\)-coordinate:
+\[
+\operatorname{Im}\bigl(e^{-i\theta}w(z)\bigr)
+=\text{constant}.
+\]
+
+That is the basic trajectory rule. The curves can look complicated in the original \(z\)-coordinate, but in the right local coordinate they are straight.
+
+There is a whole foliation of such trajectories. **The network selects the special ones issuing from branch points**, rather than drawing every leaf. In the two-sheeted case, this is essentially the critical graph of the quadratic differential. [Hollands–Neitzke, §3](https://arxiv.org/html/1312.2979v2#S3)
+
+Let’s calculate the simplest example:
+\[
+q=z\,dz^2.
+\]
+There is one branch point, at \(z=0\), and
+\[
+w(z)=\frac23z^{3/2}.
+\]
+
+A trajectory leaving the origin must satisfy
+\[
+e^{-i\theta}z^{3/2}\in\mathbb R.
+\]
+Writing \(z=re^{i\phi}\), this becomes
+\[
+3\phi-2\theta\in2\pi\mathbb Z.
+\]
+Thus there are exactly three outgoing rays:
+\[
+\boxed{\displaystyle
+\phi=\frac{2\theta}{3}+\frac{2\pi k}{3},
+\qquad k=0,1,2.}
+\]
+
+At phase \(0\), their angles are \(0^\circ,120^\circ,240^\circ\). Changing the phase rotates them while preserving their \(120^\circ\) separation.
+
+[Visualization: spectral-network-branch-point.html]
+
+This three-pronged picture is the basic local building block. Near any simple branch point, an appropriate coordinate gives the same picture.
+
+A slightly richer example explains why these trajectories contain useful information. Take
+\[
+q=(1-z^2)\,dz^2.
+\]
+The spectral cover has branch points at \(z=-1\) and \(z=1\).
+
+At phase \(\theta=0\), the real segment between them is a trajectory: on its interior, \(\sqrt{1-z^2}\,dz\) is real. A trajectory joining two branch points is called a **saddle connection**.
+
+Upstairs, this segment produces a closed cycle \(\gamma\):
+
+1. Travel from \(-1\) to \(1\) on the \(+\) sheet.
+2. Return from \(1\) to \(-1\) on the \(-\) sheet.
+3. At each endpoint, the sheets join at the ramification point.
+
+Its period is
+\[
+\begin{aligned}
+Z_\gamma:=\oint_\gamma\lambda
+&=\int_{-1}^{1}\sqrt{1-x^2}\,dx
++\int_{1}^{-1}-\sqrt{1-x^2}\,dx\\
+&=2\int_{-1}^{1}\sqrt{1-x^2}\,dx
+=\pi.
+\end{aligned}
+\]
+
+So a finite edge downstairs has encoded a cycle and an integral upstairs. More generally, a saddle connection at phase \(\theta\) produces a period with that phase, up to reversing the cycle’s orientation.
+
+Here we regard the cover with the poles of \(\lambda\) removed; cycles around those punctures can matter.
+
+To understand the word **spectral**, replace the two square roots by the eigenvalues of a matrix-valued one-form
+\[
+\Phi=A(z)\,dz.
+\]
+Such an object is called a Higgs field. Its eigenvalues are local one-forms
+\[
+\lambda_1,\ldots,\lambda_K,
+\]
+and the characteristic equation
+\[
+\det\bigl(yI-A(z)\bigr)=0
+\]
+defines a \(K\)-sheeted spectral cover.
+
+The higher-rank trajectory rule uses **differences of eigenvalues**. An oriented wall of type \(ij\) satisfies
+\[
+\boxed{\displaystyle
+e^{-i\theta}(\lambda_i-\lambda_j)(\dot z)
+\in\mathbb R_{>0}.}
+\]
+Locally, it is straightened by the coordinate
+\[
+w_{ij}=\int(\lambda_i-\lambda_j).
+\]
+
+The label \(ij\) records the pair of sheets involved. Sheet labels are only local: they can be permuted when continued around branch points.
+
+Higher rank introduces a new phenomenon. When suitable walls of types \(ij\) and \(jk\) meet, they can generate an \(ik\) wall. The underlying algebra is
+\[
+(\lambda_i-\lambda_j)+(\lambda_j-\lambda_k)
+=\lambda_i-\lambda_k.
+\]
+One starts with walls at branch points, follows their trajectories, and adds new walls according to these interaction rules. [Neitzke’s illustrated introduction](https://neitzke.github.io/website/talks/spectral-networks-stringmath.handout.pdf)
+
+A useful caution: **branch cuts and network walls are different things**. Branch cuts are choices used to label sheets; network walls obey the trajectory rule.
+
+Why is all this useful? One major answer is **abelianization**.
+
+A flat rank-\(K\) connection transports vectors by \(K\times K\) matrices. These matrices generally do not commute. A flat line bundle transports by nonzero scalars, which are much easier to handle.
+
+A spectral network supplies gluing instructions relating:
+
+\[
+\text{rank-one flat data on }\Sigma
+\quad\longleftrightarrow\quad
+\text{rank-}K\text{ flat data on }C.
+\]
+
+Locally away from the walls and branch points, pushing a line bundle downstairs gives one line for each sheet. Across walls, these lines are mixed by specified transformations. In rank two, a typical transformation has the form
+\[
+\begin{pmatrix}
+1&s\\
+0&1
+\end{pmatrix}.
+\]
+It adds a multiple of one component to another.
+
+The network organizes these transformations so that the resulting transport is consistent. Constructing the higher-rank connection is called **nonabelianization**; recovering the line-bundle data is **abelianization**, with appropriate genericity and framing assumptions. [Hollands–Neitzke, §4](https://arxiv.org/html/1312.2979v2#S4)
+
+The resulting line-bundle holonomies around cycles give **spectral coordinates** on moduli spaces of flat connections. Schematically,
+\[
+X_\gamma=\operatorname{Hol}_\gamma(L).
+\]
+There are twisting and sign conventions in the precise construction. The essential benefit is that scalar holonomies upstairs become coordinates for matrix-valued transport downstairs.
+
+The connection with differential equations is especially concrete. Consider
+\[
+\hbar^2\psi''(z)=f(z)\psi(z).
+\]
+Its leading WKB approximations are
+\[
+\psi_\pm(z)\sim
+f(z)^{-1/4}
+\exp\left(
+\pm\frac1\hbar\int^z\sqrt{f(\zeta)}\,d\zeta
+\right).
+\]
+
+The same square roots, spectral cover, and trajectory integrals have appeared again.
+
+Exact WKB analysis makes suitable versions of these local solutions precise. Across special curves, their distinguished bases change by triangular transformations—the same kind of transformations used in abelianization. Thus, in rank two, spectral networks are closely related to **Stokes graphs**; higher-rank networks extend this picture to systems with more exponential modes. [Hollands–Neitzke, §2](https://arxiv.org/html/1906.04271v2#S2)
+
+Spectral networks were originally developed to study **BPS states** in certain supersymmetric quantum field theories. Roughly, these are special states whose masses are controlled by quantities of the form
+\[
+Z_\gamma=\oint_\gamma\lambda.
+\]
+
+Finite trajectories and more complicated finite webs encode such states. To extract their counts, one needs additional path and integer-weight data on the network; the bare drawing is only part of the construction. Varying \(\theta\) scans different phases of \(Z_\gamma\). Varying the underlying spectral data can change the spectrum, leading to wall-crossing phenomena. [Gaiotto–Moore–Neitzke](https://arxiv.org/abs/1204.4824)
+
+For further reading, the recent monograph [*Spectral Networks: Bridging higher-rank Teichmüller theory and BPS states*](https://arxiv.org/abs/2412.03588) is intended as an introduction. For a focused mathematical route, [Hollands–Neitzke](https://arxiv.org/abs/1312.2979) develops the two-sheeted case and its connection with coordinates on moduli spaces.
+
+A good first exercise is to replace \(q=z\,dz^2\) by \(q=z^m\,dz^2\): integrating its square root shows that **\(m+2\) critical rays** leave the origin. That calculation gives a useful feel for how the differential controls the geometry.

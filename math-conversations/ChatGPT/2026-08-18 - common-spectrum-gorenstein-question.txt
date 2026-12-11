@@ -1,0 +1,213 @@
+Common Spectrum Gorenstein Question
+===================================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-08-18 18:04 EDT ──
+
+Let A_1, \cdots, A_r be n\times n commuting matrices. Is their common spectrum always Gorenstein?
+
+
+── ASSISTANT ──
+
+No—unless “common spectrum” means only the **reduced set** of joint eigenvalues.
+
+Let the scheme-theoretic joint spectrum be
+\[
+X=\operatorname{Spec} k[A_1,\dots,A_r]
+ =\operatorname{Spec}\!\left(
+ \frac{k[x_1,\dots,x_r]}
+ {\{f:f(A_1,\dots,A_r)=0\}}
+ \right).
+\]
+This finite scheme need not be Gorenstein.
+
+For example, take \(r=2\), \(n=3\), and
+\[
+A_1=
+\begin{pmatrix}
+0&0&0\\
+1&0&0\\
+0&0&0
+\end{pmatrix},
+\qquad
+A_2=
+\begin{pmatrix}
+0&0&0\\
+0&0&0\\
+1&0&0
+\end{pmatrix}.
+\]
+They commute—in fact,
+\[
+A_1^2=A_2^2=A_1A_2=A_2A_1=0.
+\]
+Moreover, \(I,A_1,A_2\) are linearly independent, so
+\[
+k[A_1,A_2]\cong
+\frac{k[x,y]}{(x^2,xy,y^2)}
+=\frac{k[x,y]}{(x,y)^2}.
+\]
+
+This is a local Artinian algebra with maximal ideal
+\[
+\mathfrak m=(\bar x,\bar y),
+\qquad \mathfrak m^2=0.
+\]
+Its socle is
+\[
+\operatorname{Soc}(k[A_1,A_2])
+=\operatorname{Ann}(\mathfrak m)
+=\mathfrak m,
+\]
+which has dimension \(2\) over \(k\). A zero-dimensional local algebra is Gorenstein precisely when its socle is one-dimensional over its residue field. Hence this joint spectral scheme is **not Gorenstein**.
+
+More generally, every finite-dimensional commutative \(k\)-algebra \(B\) can be represented by commuting matrices through its regular representation
+\[
+B\hookrightarrow \operatorname{End}_k(B),\qquad
+b\longmapsto (c\mapsto bc).
+\]
+Thus commuting matrices can realize arbitrary finite affine schemes, including non-Gorenstein ones.
+
+Two qualifications are worth noting:
+
+- For a **single matrix** \(A\),
+  \[
+  k[A]\cong k[t]/(m_A(t)),
+  \]
+  which is a hypersurface algebra and therefore Gorenstein.
+- If one discards all nilpotent structure and considers only the reduced finite set of joint eigenvalues, then that reduced zero-dimensional scheme is Gorenstein. The obstruction lies in the scheme-theoretic multiplicities.
+
+
+── USER  2   ·   2026-08-18 18:25 EDT ──
+
+Hmm, can one fix this by looking at characteristic polynomials rather than minimal polynomials?
+
+
+── ASSISTANT ──
+
+Not if the goal is to recover the finite scheme
+\[
+\operatorname{Spec} k[A_1,\dots,A_r].
+\]
+The non-Gorenstein information lies in the **mixed nilpotent relations**, whereas characteristic polynomials see only the semisimplification of the commuting representation.
+
+### Using the individual characteristic polynomials
+
+Cayley–Hamilton gives a surjection
+\[
+C_{\mathrm{char}}
+:=
+\frac{k[x_1,\dots,x_r]}
+{\bigl(\chi_{A_1}(x_1),\dots,\chi_{A_r}(x_r)\bigr)}
+\twoheadrightarrow k[A_1,\dots,A_r],
+\qquad x_i\longmapsto A_i.
+\]
+Since the polynomials involve separate variables, they form a regular sequence. Thus \(C_{\mathrm{char}}\) is an Artinian complete intersection, hence Gorenstein.
+
+But it is merely a **Gorenstein cover** of the joint spectral algebra. It does not impose any mixed relations between the \(A_i\).
+
+For the previous example,
+\[
+k[A_1,A_2]\cong \frac{k[x,y]}{(x,y)^2},
+\]
+while
+\[
+\chi_{A_1}(t)=\chi_{A_2}(t)=t^3,
+\]
+so the characteristic-polynomial construction gives
+\[
+C_{\mathrm{char}}
+=
+\frac{k[x,y]}{(x^3,y^3)}.
+\]
+This is Gorenstein, but it has length \(9\), whereas \(k[A_1,A_2]\) has length \(3\). It is not the common spectral scheme.
+
+Even set-theoretically this construction can introduce false joint eigenvalues. For instance, if
+\[
+A_1=A_2=\operatorname{diag}(0,1),
+\]
+the genuine joint spectrum is
+\[
+\{(0,0),(1,1)\},
+\]
+whereas the two individual characteristic equations give all four points in
+\[
+\{0,1\}\times\{0,1\}.
+\]
+
+### Using characteristic polynomials of all linear combinations
+
+One can instead consider the joint characteristic polynomial
+\[
+\Phi_A(u;t)
+=
+\det\!\left(tI-\sum_{i=1}^r u_iA_i\right).
+\]
+After extending scalars to an algebraic closure, let \(p=(p_1,\dots,p_r)\) range over the joint eigenvalues, and let \(m_p\) be the dimension of the corresponding joint generalized eigenspace. Simultaneous triangularization gives
+\[
+\Phi_A(u;t)
+=
+\prod_p
+\left(t-\sum_i u_ip_i\right)^{m_p}.
+\]
+Thus \(\Phi_A\) records precisely the zero-cycle
+\[
+\sum_p m_p[p].
+\]
+It does not record the local nilpotent algebra at any \(p\).
+
+A concrete comparison makes this decisive. Let
+\[
+A_1=E_{21},\qquad A_2=E_{31},
+\]
+so that
+\[
+k[A_1,A_2]\cong k[x,y]/(x,y)^2,
+\]
+which is not Gorenstein. On the other hand, let
+\[
+B_1=
+\begin{pmatrix}
+0&0&0\\
+1&0&0\\
+0&1&0
+\end{pmatrix},
+\qquad B_2=0.
+\]
+Then
+\[
+k[B_1,B_2]\cong k[t]/(t^3),
+\]
+which is Gorenstein.
+
+Nevertheless, for every \(u,v\),
+\[
+\chi_{uA_1+vA_2}(t)=t^3
+=
+\chi_{uB_1+vB_2}(t).
+\]
+Indeed, more strongly, for every polynomial \(f(x,y)\),
+\[
+\chi_{f(A_1,A_2)}(t)
+=
+\bigl(t-f(0,0)\bigr)^3
+=
+\chi_{f(B_1,B_2)}(t).
+\]
+So even the characteristic polynomials of **all polynomial expressions** in the tuple cannot distinguish a Gorenstein joint algebra from a non-Gorenstein one.
+
+### What characteristic polynomials do make Gorenstein
+
+The homogeneous determinant
+\[
+\det\!\left(u_0I-\sum_{i=1}^r u_iA_i\right)
+\]
+defines a hypersurface in the dual projective space. Its coordinate ring is a hypersurface ring and is therefore Gorenstein. Over an algebraic closure it factors as
+\[
+\prod_p
+\left(u_0-\sum_i u_ip_i\right)^{m_p}.
+\]
+This is essentially the Chow form of the joint spectral cycle.
+
+So characteristic polynomials do produce an always-Gorenstein **determinant hypersurface**, but that object is not the finite common spectral scheme. It retains the joint eigenvalues and their representation-theoretic multiplicities while discarding the infinitesimal structure responsible for failure of the Gorenstein property.

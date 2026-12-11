@@ -1,0 +1,511 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{Numerical ramification parity and a finite nonzero residual period}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For the original $\Q_2$ lattice sheaf with full smooth
+connected reduced spectral surface, numerical ramification
+parity is equivalent to the existence of a nonzero
+characteristic-two period at a finite Artin order.
+The two-primary torsion exponent of $H_1(S,\Z)$ gives
+an explicit sufficient order.  The converse construction
+uses the actual microlocal right adjoint and its action
+on lifting obstructions, not a multiplicative enhancement
+of the residual band comparison.
+This characterizes numerical parity; it does not prove
+that parity always holds, produce a compatible tower to
+all orders, or produce a family over $k[[t]]$ with
+generically nonzero period.
+
+\section{The actual right adjoint on every Ext degree}
+
+Use the geometric and clean microlocal hypotheses of
+\cite{Residual,Zero,Formal}.  Thus $A=\Z_2$, $k=\F_2$,
+$P_0$ is the original ordinary free-stalk lattice sheaf
+on $X_{\mathbb R}\times S^1$, and its full-period
+continuation is $2\id$.  The full spectral surface
+$\pi:S\to X$ is smooth, connected, reduced, and closed
+embedded in $T^*X$.  Put
+\[
+ c=c_1(\omega_{S/X})\in H^2(S,\Z),\qquad
+ \alpha=c\bmod2\in H^2(S,k).
+\]
+The actual half-period maps $a:P_0\to P_1$ and
+$b:P_1\to P_0$, with $ab=ba=2$, give
+\[
+ Q=P_0/2P_0,\qquad K=P_0/bP_1,\qquad
+ P_0\xrightarrow{p}Q\xrightarrow{f}K,
+ \quad q_0=fp.
+\]
+Write
+\[
+ E=\RHom_k(Q,Q),\qquad M=\RHom_A(K,K).
+\]
+By actual microlocal restriction $M$ is the endomorphism
+algebra of $m_A=\mu_A P_0$, locally $k$ in the sign
+category of class $\alpha$.  The comparison of
+\cite{Residual} is an equivalence of complexes
+$\Phi:E\simeq M$, characterized by
+\begin{equation}\label{eq:Phi}
+ x_Kq_0=f[n]xp,\qquad \Phi(x)=x_K,
+ \qquad x:Q\to Q[n].
+\end{equation}
+It is not asserted to preserve products.
+
+Let $G_D=\mu_D^r$ be the actual right adjoint to
+microlocalization with coefficient ring $D$, and put
+$G=G_k$.  The zero-period theorem \cite{Zero} gives
+\begin{equation}\label{eq:adjoint}
+ Q=G(k_S),\qquad Q=G_A(m_A)
+\end{equation}
+with the specified coefficient structures.  Under the
+second identification $p:P_0\to Q$ is the adjunction
+unit.  Its counit is the actual map
+$\mu_Af:\mu_AQ\to\mu_AK=m_A$.
+Coefficient forgetting gives an algebra map
+\[
+ \iota:H^*(S,k)\longrightarrow H^*(M).
+\]
+In degree two its kernel is exactly $k\alpha$, by the
+microlocal edge calculation of \cite{Residual,Product}.
+
+\begin{proposition}\label{prop:all-ext}
+In every degree $n$ the actual right adjoint satisfies
+\begin{equation}\label{eq:all-ext}
+ \Phi\circ G_*=\iota:
+ H^n(S,k)=\Ext^n_{\mu\mathrm{sh}_k}(k_S,k_S)
+       \longrightarrow H^n(M).
+\end{equation}
+In particular $G_*(\alpha)=0$ in $\Ext_k^2(Q,Q)$.
+\end{proposition}
+
+\begin{proof}
+Let $\gamma:k_S\to k_S[n]$ and let $\gamma_A$ be its
+underlying morphism of $A$-microlocal objects.  The
+coefficient-compatible adjunction identifies the
+underlying $A$-morphism of $G\gamma$ with $G_A\gamma_A$.
+Since $p$ is the unit, $(G_A\gamma_A)p$ is adjoint to
+$\gamma_A:m_A\to m_A[n]$.
+
+The actual universal comparison
+\[
+ \RHom_A(P_0,Q)\xrightarrow{f_*}\RHom_A(P_0,K)
+ \simeq\RHom_{\mu\mathrm{sh}_A}(m_A,m_A)
+\]
+therefore sends $(G\gamma)p$ to $\gamma_A$.
+This is exactly the defining comparison
+\eqref{eq:Phi}, proving \eqref{eq:all-ext}.  Equivalently,
+one can apply counit naturality
+$\mu f[n]\,\mu(G\gamma)=\gamma_A\mu f$ and then compose
+with $\mu p$; the map $\mu q_0$ is an equivalence.
+Both arguments use the actual normalized maps and
+work in all Ext degrees.
+Finally $\iota(\alpha)=0$ and $\Phi$ is an isomorphism
+on cohomology, so $G_*(\alpha)=0$.
+\end{proof}
+
+\section{The torsion character and its exact lifting obstruction}
+
+\begin{lemma}\label{lem:character}
+Suppose $c$ is divisible by two modulo integral torsion
+and $\alpha\ne0$.  Write
+\[
+ H_1(S,\Z)[2^\infty]
+       \simeq\bigoplus_{i=1}^s\Z/2^{n_i},\qquad
+ m=\max_i n_i,\qquad N=2^m.
+\]
+Then there is a character
+$\chi\in H^1(S,\Z/N)$ whose Bockstein for
+\begin{equation}\label{eq:cyclic-extension}
+ 0\longrightarrow k\xrightarrow{\,1\mapsto N\,}
+ \Z/(2N)\longrightarrow\Z/N\longrightarrow0
+\end{equation}
+is exactly $\alpha$.
+\end{lemma}
+
+\begin{proof}
+Numerical parity says precisely that $\alpha$ vanishes
+on reductions of all integral two-cycles.  Universal
+coefficients put it in the image of
+\[
+ \Ext^1_{\Z}(H_1(S,\Z),k)\hookrightarrow H^2(S,k).
+\]
+The free and odd-primary parts of $H_1$ contribute
+nothing to this Ext group.  Write $c_i\in k$ for the
+coordinates of $\alpha$ on the displayed two-primary
+cyclic factors.  At least one $c_i$ is nonzero.
+
+Choose a decomposition of $H_1$ and send its $i$th
+two-primary generator to
+\begin{equation}\label{eq:chi}
+ \chi_i=2^{m-n_i}c_i\pmod N;
+\end{equation}
+send the free and odd-primary generators to zero.
+This is a well-defined character.  A lift of $\chi_i$
+to $\Z/(2N)$ has
+\[
+ 2^{n_i}\widetilde\chi_i=Nc_i\pmod{2N}.
+\]
+Thus its obstruction coordinate in
+$\Ext^1_{\Z}(\Z/2^{n_i},k)=k$ is $c_i$.
+Naturality of universal coefficients identifies the
+resulting Bockstein with $\alpha$.
+\end{proof}
+
+Set $R_j=k[t]/(t^j)$.  For the character in
+Lemma~\ref{lem:character}, define a rank-one $R_N$
+local system $L_N$ by
+\begin{equation}\label{eq:line}
+ \gamma\longmapsto(1+t)^{\chi(\gamma)}\in R_N^\times.
+\end{equation}
+It is well-defined because $N$ is a power of two and
+$(1+t)^N=1$ in $R_N$.
+
+\begin{lemma}\label{lem:line-obstruction}
+The obstruction to lifting $L_N$ as a rank-one
+$R_{N+1}$ local system is
+\[
+ \alpha\otimes t^N\in H^2(S,k)\otimes_k(t^N).
+\]
+In particular no such line lift exists.
+\end{lemma}
+
+\begin{proof}
+The kernel of $R_{N+1}^\times\to R_N^\times$ is
+$\{1,1+t^N\}$, identified with $k$.
+The preimage of the cyclic subgroup generated by $1+t$
+is cyclic of order $2N$: its element $1+t$ satisfies
+\[
+ (1+t)^N=1+t^N\ne1,\qquad (1+t)^{2N}=1.
+\]
+This preimage has $2N$ elements, so the extension is
+exactly \eqref{eq:cyclic-extension}.
+Pullback by $\chi$ therefore gives its Bockstein
+$\alpha$.
+
+More explicitly, on a good cover choose representatives
+of a $\Z/N$ transition cocycle for $\chi$.  If
+$\chi_{ij}+\chi_{jk}-\chi_{ik}=N a_{ijk}$, their
+$R_{N+1}$-valued lifts have triple defect
+\[
+ (1+t)^{N a_{ijk}}=1+(a_{ijk}\bmod2)t^N.
+\]
+This is also the ordinary coefficient-lifting
+obstruction in $\Ext^2(k_S,k_S)\otimes(t^N)$, with
+the asserted normalization.
+\end{proof}
+
+\section{Transporting a small-extension obstruction}
+
+We spell out the obstruction-theoretic input, since the
+complex equivalence $\Phi$ alone would not justify it.
+Here the functor used is the genuine enhanced,
+coefficient-compatible functor $G$.
+
+\begin{lemma}\label{lem:naturality}
+For a small extension of local Artin $k$-algebras
+$R'\twoheadrightarrow R$ with kernel $I$ annihilated
+by the maximal ideal, the obstruction of a coefficient
+deformation is natural under an enhanced exact
+coefficient-linear functor.  In the present situation,
+\begin{equation}\label{eq:obstruction-map}
+ o\bigl(G_R(L_R),R'\bigr)
+        =G_*\bigl(o(L_R,R')\bigr)
+ \in\Ext_k^2(Q,Q)\otimes_k I.
+\end{equation}
+If this target obstruction vanishes, the resulting lift
+can be taken to be an ordinary constructible sheaf
+with free $R'$-stalks.
+\end{lemma}
+
+\begin{proof}
+The coefficient obstruction is computed by lifting a
+differential in a projective or cofibrant model: its
+square is an $I$-valued closed degree-two map.  Its
+class vanishes exactly when an $I$-valued degree-one
+correction makes that square zero; see
+\cite[Theorems 3.8 and 6.10]{Lowen} for the general
+complex-lifting formalism (or its projective dual).
+An enhanced exact functor transports this curvature
+class by the induced map on Ext.  One may use
+compatible dg models; with a quasi-functor model,
+every higher correction containing the curvature and
+a deformation coefficient vanishes since
+$\mathfrak m_{R'}I=0$.  Only the special-fiber map
+$G_*$ remains.  This proves
+\eqref{eq:obstruction-map} in characteristic two as
+well: no exponential, logarithm, or characteristic-zero
+dg-Lie correspondence is invoked.
+
+The right adjoint here is coefficient-compatible on
+the finite extensions in question by \cite{Zero}.
+Moreover $G_R(L_R)$ is already an ordinary free-stalk
+deformation of $Q$ by that theorem.  In a finite
+cellular model its lifting obstruction is the one in
+\eqref{eq:obstruction-map}.  A free-stalk finite
+cellular sheaf has a bounded relative projective
+resolution given by the finite incidence bar resolution.
+Thus the vanishing curvature
+construction gives a coefficient-perfect derived lift.
+At every cell stalk, reduction to $k$ is $k^r$ in
+degree zero.  A minimal bounded free complex over the
+Artin local ring $R'$ must therefore consist of
+$(R')^r$ in degree zero only.  The lift is consequently
+an ordinary sheaf with free stalks.  Its maximal-ideal
+filtration has graded copies of $Q$, so it has no
+additional microsupport.
+\end{proof}
+
+\begin{remark}
+Formula \eqref{eq:obstruction-map} is not inferred from
+an abstract map between Ext groups.  It uses the actual
+functor with coefficient actions.  This is precisely
+the extra structure unavailable for an arbitrary
+nonlinear transfer through $\Phi$, as illustrated by
+the Enriques example of \cite{Product}.
+\end{remark}
+
+\section{The finite-order characterization}
+
+\begin{theorem}\label{thm:criterion}
+The following are equivalent:
+\begin{enumerate}
+\item $c\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr)$;
+\item some ordinary free-stalk deformation of $Q$
+      over an Artin local $k$-algebra has nonzero
+      full-period continuation;
+\item for some $j\ge2$, an ordinary free-stalk
+      deformation $F_j$ over $R_j=k[t]/(t^j)$ has
+      full period $t^{j-1}\id$.
+\end{enumerate}
+If $\alpha=0$, one can take $j=2$.
+If $\alpha\ne0$ and condition~\textup{(1)} holds,
+one can take
+\[
+ j=2^m+1,\qquad
+ 2^m=\operatorname{exponent}\bigl(H_1(S,\Z)[2^\infty]\bigr).
+\]
+In the second case the deformation is obtained by
+lifting the actual zero-period object $G_{R_N}(L_N)$
+one further order, where $N=2^m$.  Every such lift has
+period exactly $t^N\id$.
+\end{theorem}
+
+\begin{proof}
+Condition (3) implies (2).  If (1) fails, the full
+formal-period divisibility theorem of \cite{Formal}
+says that every ordinary free-stalk deformation has
+period equal to two times a unit.  Over a
+characteristic-two coefficient ring its period is
+therefore zero.  This proves (2)$\Rightarrow$(1).
+
+Suppose (1) holds.  If $\alpha=0$, the residual
+derivative theorem of \cite{Residual} gives a
+first-order free deformation over $R_2$ with period
+$t\id$.
+Otherwise Lemmas~\ref{lem:character} and
+\ref{lem:line-obstruction} supply $L_N$ with
+obstruction $\alpha\otimes t^N$ to lifting one
+further order.  By the zero-period equivalence of
+\cite{Zero},
+\[
+ Q_N=G_{R_N}(L_N)
+\]
+is an actual ordinary free-stalk deformation of $Q$
+with period zero.  Propositions~\ref{prop:all-ext}
+and Lemma~\ref{lem:naturality} give
+\[
+ o(Q_N,R_{N+1})=G_*(\alpha)\otimes t^N=0.
+\]
+Hence there is an ordinary free-stalk lift $F_{N+1}$.
+
+Its period reduces to zero over $R_N$, so it maps
+$F_{N+1}$ into $t^NF_{N+1}$ and kills $tF_{N+1}$.
+It is therefore induced by an endomorphism of the
+residual sheaf $Q$.  Since $\End_k(Q)=k$, its period
+is $\lambda t^N\id$ for $\lambda\in k$.
+If $\lambda=0$, the coefficient-compatible
+zero-period equivalence sends $F_{N+1}$ back to a
+rank-one $R_{N+1}$ local system lifting $L_N$.
+Lemma~\ref{lem:line-obstruction} excludes this.
+Thus $\lambda=1$.  This argument applies to every
+lift of $Q_N$, proving the final assertion and
+condition (3).
+\end{proof}
+
+\begin{remark}
+When the two-primary torsion has exponent two, the
+construction is the $\alpha=\beta^2$ and period-$t^2$
+case of \cite{Product}.  For larger exponent the
+character \eqref{eq:chi} keeps track of the higher
+Bockstein rather than replacing it by a degree-one
+cup square.  All choices and all lifts here are
+finite-order.  The theorem neither asserts that
+$F_{N+1}$ extends farther nor removes the outstanding
+problem of proving condition (1) for every actual
+$p$-adic representation in the dyadic case.
+\end{remark}
+
+\section{The smallest order and all possible first orders}
+
+The bound can be made intrinsic to the particular torsion
+class, rather than the whole two-primary group.
+
+\begin{proposition}\label{prop:sharp}
+Suppose numerical parity holds and $\alpha\ne0$.  For
+the Bockstein $\delta_m$ of
+$0\to k\to\Z/2^{m+1}\to\Z/2^m\to0$, put
+\[
+ m_\alpha=\min\{m\ge1:\alpha\in\operatorname{im}\delta_m\}.
+\]
+An ordinary free-stalk deformation of $Q$ over
+$k[t]/(t^{d+1})$ with period $t^d\id$ exists if and
+only if $2^{m_\alpha}$ divides $d$.
+In the torsion coordinates $c_i$ used above,
+\[
+ m_\alpha=\max\{n_i:c_i=1\}.
+\]
+In particular $2^{m_\alpha}+1$ is the smallest
+truncation length with nonzero period.
+\end{proposition}
+
+\begin{proof}
+On the summand $\Z/2^{n_i}$, the image of $\delta_m$
+is zero when $n_i>m$, and is the entire $k$ coordinate
+when $n_i\le m$.  This follows directly by lifting
+the image of a cyclic generator to $\Z/2^{m+1}$,
+as in Lemma~\ref{lem:character}.  It proves the formula
+for $m_\alpha$ and shows its independence of the
+chosen decomposition.
+
+For sufficiency, repeat the character construction with
+$m=m_\alpha$: assign $\chi_i=2^{m-n_i}c_i$ when
+$n_i\le m$, and assign zero when $n_i>m$.
+Every latter coordinate has $c_i=0$.
+The proof of Theorem~\ref{thm:criterion} now gives
+period $t^N$ at length $N+1$, where $N=2^{m_\alpha}$.
+For $d=\ell N$, change coefficients by
+\[
+ k[t]/(t^{N+1})\longrightarrow k[u]/(u^{\ell N+1}),
+ \qquad t\longmapsto u^\ell.
+\]
+This map is well-defined, and ordinary free stalks
+remain free after coefficient change.  The resulting
+period is $u^{\ell N}$.
+
+Conversely, suppose $F_{d+1}$ has period $t^d$.
+Its reduction $F_d$ has period zero and corresponds,
+by \cite{Zero}, to a rank-one $R_d$ local system $L_d$.
+Let $\omega\in H^2(S,k)$ be the obstruction to lifting
+$L_d$ to $R_{d+1}$, identifying the kernel $(t^d)$
+with $k$.  Since $F_d$ has the given ambient lift,
+Lemma~\ref{lem:naturality} implies $G_*(\omega)=0$.
+Proposition~\ref{prop:all-ext} and the degree-two
+kernel of $\iota$ therefore give $\omega\in k\alpha$.
+
+In fact $\omega\ne0$.  Otherwise a line lift would,
+under $G$, provide a zero-period lift of the same
+$F_d$.  Isomorphism classes of lifts of a fixed
+$F_d$ across this small extension form a torsor under
+$\Ext_k^1(Q,Q)\otimes(t^d)$.
+Changing a lift by $x\otimes t^d$ changes its period
+by $D(x)t^d$, where $D$ is the original residual
+period derivative.  This last assertion also follows
+directly from a finite cellular matrix presentation:
+the difference of two lifts is $t^d$ times a residual
+cocycle; in the first variation of a cyclic jump
+product all the other factors reduce modulo $t$,
+because $t\,t^d=0$.  This is exactly the defining
+first-order derivative $D$.
+But $\alpha\ne0$ implies $D=0$, so all such lifts
+have the same period.  The hypothetical zero-period
+lift contradicts the period of $F_{d+1}$.
+It follows that $\omega=\alpha$.
+
+For a torsion generator of order $2^{n_i}$, write
+its monodromy in $L_d$ as
+$1+y_i(t)\in R_d^\times$.  The obstruction coordinate
+is the coefficient of $t^d$ in
+$y_i(t)^{2^{n_i}}$, computed in $R_{d+1}$ using
+any lift.  In characteristic two all its monomials
+have degree divisible by $2^{n_i}$.  Thus this
+coordinate is zero unless $2^{n_i}\mid d$.
+Since $\omega=\alpha$, every coordinate with
+$c_i=1$ requires this divisibility.  Therefore
+$2^{m_\alpha}\mid d$.
+\end{proof}
+
+\begin{remark}
+The complete first-order-of-appearance distinction is:
+if $\alpha=0$, every positive $d$ occurs, by the
+first-order theorem and reparameterization; if
+$\alpha\ne0$ is numerically even, exactly the multiples
+of $2^{m_\alpha}$ occur; if numerical parity fails,
+none occurs.  These are separate finite deformations.
+They are not asserted to form an all-orders tower.
+\end{remark}
+
+\begin{corollary}\label{cor:ring}
+Let $\mathcal R_Q$ be the complete Schur deformation ring
+of \cite{Zero}, and let $z\in\mathcal R_Q$ be its
+universal scalar period.  Numerical parity holds if
+and only if
+\[
+ \bar z\ne0\quad\text{in }\mathcal R_Q/2\mathcal R_Q.
+\]
+\end{corollary}
+\begin{proof}
+A nonzero Artin characteristic-two period detects
+$\bar z\ne0$.  Conversely, if $\bar z\ne0$, some
+Artin maximal-ideal quotient of the complete
+Noetherian ring $\mathcal R_Q/2$ retains a nonzero
+image of $\bar z$, by Krull intersection.
+The universal sheaf over that quotient is a
+deformation satisfying condition (2) of
+Theorem~\ref{thm:criterion}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Residual}
+\emph{Residual period deformations detect the full ramification
+sign class}. Companion note
+\path{residual_period_derivative_parity.tex}.
+\bibitem{Product}
+\emph{The nonlinear product defect of the residual band comparison}.
+Companion note \path{residual_period_product_obstruction.tex}.
+\bibitem{Zero}
+\emph{Zero-period residual deformations are rank-one microlocal
+local systems}. Companion note \path{zero_period_abelianization.tex}.
+\bibitem{Formal}
+\emph{Numerical ramification and the full formal period map}.
+Companion note \path{formal_period_divisibility.tex}.
+\bibitem{Lowen}
+W.~Lowen, \emph{Obstruction theory for objects in abelian and
+derived categories}, Communications in Algebra \textbf{33}
+(2005), 3195--3223;
+\href{https://arxiv.org/abs/math/0407019}{arXiv:math/0407019},
+especially Theorems~3.8 and~6.10.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,117 @@
+Exact genus-four obstruction certificates
+=======================================
+
+Run:
+    python3 certificates.py
+
+Requirements: Python 3, NumPy, and a C++17 compiler named c++ (or supplied
+through the CXX environment variable). The driver compiles rank.cpp into a
+temporary directory and deletes that directory afterward. All rank arithmetic
+is exact in a prime field. No floating-point arithmetic is used.
+
+SCOPE
+
+These certificates exclude nonzero finite-orbit classes in H^1(Pi_4,V) for
+five specified coefficient representations. They do not prove the full
+Putman-Wieland conjecture in genus four or rule out other coefficient systems.
+
+REPRESENTATIONS
+
+Let Pi_4 have generators a1,b1,...,a4,b4 and relation
+    [a1,b1][a2,b2][a3,b3][a4,b4]=1.
+Let X e_x=e_(x+1), and Z e_x=zeta^(-x)e_x, indices modulo q.
+Tensor-factor operators are indicated by subscripts.
+
+1. extraspecial2_arf0:
+   V=(Q(i)^2)^tensor4; A_k=i X_k, B_k=i Z_k; zeta=-1.
+   This is the Arf-zero quadratic refinement (four quaternionic handles).
+2. extraspecial2_arf1:
+   Same, except only handle 1 carries the factors i; the other handles use
+   A_k=X_k, B_k=Z_k. This is the Arf-one quadratic refinement.
+3. heisenberg4:
+   V=(Q(i)^4)^tensor4; A_k=X_k, B_k=Z_k; zeta=i.
+4. heisenberg3_mixed:
+   V=(Q(zeta_3)^3)^tensor4; A_k=X_k, B_k=Z_k^(epsilon_k),
+   epsilon=(1,1,2,2).
+5. heisenberg3_stabilized:
+   V=(Q(zeta_3)^3)^tensor3; A_k=X_k, B_k=Z_k for k<=3;
+   A_4=B_4=I. This is the coefficient representation in Fu's genus-three
+   construction with an added trivial handle.
+
+The surface relation holds in each case. The coefficient groups have exponent
+4,4,8,3,3, respectively. Each representation has no invariant vectors: already
+one handle commutator is a nontrivial scalar. Thus the coboundary space has
+exactly dim(V) dimensions.
+
+NECESSARY EQUATIONS FOR A FINITE ORBIT
+
+A cocycle obeys z(gh)=z(g)+rho(g)z(h). For a simple closed curve c and m equal
+to the coefficient-group exponent, c^m lies in ker(rho). Any finite-orbit
+class must satisfy z(c^m)=0.
+
+Here is the justification, which also applies when an untouched handle's
+commutator becomes trivial under a marking change. Restrict a class to the
+regular cover associated with ker(rho), obtaining an equivariant V-valued
+cohomology class. A suitable positive power of the twist about c lifts to a
+positive multitwist along all preimages of c. Finite orbit implies invariance
+under some positive power of this unipotent operator. The fixed space of a
+positive multitwist consists precisely of classes whose periods on all its
+twisting curves vanish. For complex coefficients, this follows from the real
+intersection form by pairing the change of the class with the conjugate dual
+class: the resulting sum is a common nonzero sign times a sum of positive
+weights multiplied by squared absolute values of periods. The same statement
+holds coordinatewise for a V-valued class. Since rho(c)^m=I, those vanishing
+periods give z(c^m)=0. Changing a cocycle by a coboundary does not change this
+value.
+
+The driver imposes these necessary equations for the simple curves
+    a_i, b_i, Theta_k=a_(k+1)b_(k+1)^(-1)a_(k+1)^(-1)b_k,
+and their images under explicitly listed marking changes. These are the usual
+Lickorish twist curves in the conventions used in Fu's manuscript, Section 3,
+and Cousin-Heu, Lemma 6.2.1 and Table 3 (arXiv:1612.05779).
+
+MARKINGS
+
+The list PREFIX_WORD in certificates.py is fixed, with no random choices at
+runtime. The symbols a_i,n_i,t_i there mean alpha_i,nu_i,tau_i, respectively.
+Their substitutions are
+    alpha_i: a_i -> a_i b_i,
+    nu_i: b_i -> b_i a_i,
+    tau_k: a_k -> a_k Theta_k,
+           b_k -> Theta_k^(-1) b_k Theta_k,
+           a_(k+1) -> Theta_k^(-1) a_(k+1).
+All other generators are fixed. At each step the substitutions are evaluated
+in the current representation/cochain. Thus successive states correspond to
+successive prefix compositions phi, and the imposed equations are
+    z(phi(c)^m)=0.
+The identity marking is included.
+
+LINEAR ALGEBRA AND CERTIFICATION
+
+The unknowns are the 8*dim(V) scalar entries of the values of a cocycle on the
+eight generators. The driver includes the dim(V) independent surface-relation
+equations. It then evaluates each curve and its norm sum symbolically as a
+linear map in these unknowns. Monomial operators are stored as permutations
+and phase vectors. Every equation block is checked against the ENTIRE
+original coboundary matrix, so all coboundaries are explicitly verified to
+satisfy every equation.
+
+For the first three cases, calculations are reduced from Z[i] to F_17 using
+i=4. For the last two, they are reduced from Z[zeta_3] to F_19 using zeta_3=7.
+The matrices of the equations have entries in these integral coefficient
+rings. Therefore their characteristic-zero rank is at least their computed
+rank after reduction. On the other hand, the known coboundary subspace gives
+the matching upper bound. Exact equality follows.
+
+Expected results:
+case                         dim V   variables  relation rank  final rank  last prefix
+extraspecial2_arf0               16       128             16         112           43
+extraspecial2_arf1               16       128             16         112           31
+heisenberg4                     256      2048            256        1792           16
+heisenberg3_mixed                 81       648             81         567           13
+heisenberg3_stabilized            27       216             27         189           13
+
+In every case, variables-final_rank=dim(V), so the complete solution space is
+exactly the coboundary space. Consequently no nonzero cohomology class in any
+of these five coefficient systems has finite orbit under a finite-index
+subgroup of the stabilizer of its coefficient representation.

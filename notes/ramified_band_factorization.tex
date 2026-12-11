@@ -1,0 +1,612 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{The canonical ramified extension factors through an actual band sheaf}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The actual refined lattice sheaf has more structure than a
+general sign-twisted microlocal object.  Its canonical first
+extension is annihilated by the uniformizer, and factors through
+a particular characteristic-two half-period band sheaf.
+Full-period continuation makes microlocalization fully faithful
+on that band object, including its coefficient-module structure.
+This gives coherent ambient lifts of the \emph{diagonal} weighted
+classes on the two refined microlocal components.  It proves
+equality of the two corresponding boundary obstructions, not
+vanishing of either one.  No ramification-parity theorem is
+deduced from that equality.
+
+\section{Conventions and the two original lattices}
+
+Put
+\[
+ A=\Z_2,\qquad O=A[\varpi],\qquad
+ \varpi=1+\sqrt3,\qquad k=O/(\varpi)=\F_2.
+\]
+Thus $\varpi^2=2\varpi+2$, and $\sigma(\varpi)=2-\varpi$
+for the nontrivial coefficient conjugation.  All derived
+categories use cohomological shifts.  An element of
+$\Ext^n(U,V)$ is a morphism $U\to V[n]$.
+
+Let $X$ be a smooth projective complex surface and let
+$N=X_{\mathbb R}\times\mathbb R/\Z$.
+Suppose the full harmonic spectral surface is smooth, reduced,
+connected, and embedded in $T^*X$, with finite projection
+$\pi:S\to X$.  Use the clean original lattice sheaf $P_0$
+and its ramified refinement $P$ from \cite{Period,Descent}.
+Time is normalized to retain the scalar-$2$ deck period.
+Specifically,
+\[
+ T_uF(x,t)=F(x,t-u),\qquad L_x(t+1)=2L_x(t).
+\]
+The latter is a deck convention; positive-loop parallel
+transport on the rational system uses its inverse.
+Let
+\[
+ P_1=T_{1/2}P_0,\qquad
+ a:P_0\longrightarrow P_1,\qquad
+ b:P_1\longrightarrow P_0
+\]
+be the two positive half-period continuation maps.  In the
+lifted rational trivialization, $a$ is inclusion and $b$ is
+inclusion followed by multiplication by $2$.  Hence
+\begin{equation}\label{eq:ab}
+ ba=2\id_{P_0},\qquad ab=2\id_{P_1}.
+\end{equation}
+
+Write $\Lambda_0\simeq S$ for the single Legendrian of $P_0$
+and $\Lambda_1=T_{1/2}\Lambda_0$.
+Embeddedness of the spectral surface gives
+\begin{equation}\label{eq:gap}
+ \Lambda_0\cap T_u\Lambda_0=\varnothing\qquad(0<u<1).
+\end{equation}
+The original and refined nonzero microsupports are respectively
+$\Lambda_0$ and $\Lambda_0\sqcup\Lambda_1$, with positive
+time covectors.  The normalized microstalk of $P$ is $k$ on
+each component.  Its sign class is
+\[
+ \alpha=c_1(\omega_{S/X})\bmod2\in H^2(S,k).
+\]
+
+The canonical coefficient decomposition is
+\begin{equation}\label{eq:decomposition}
+ \Res_A P=P_0\oplus P_1,\qquad (v,w)\longmapsto v+\varpi w.
+\end{equation}
+On it, multiplication by $\varpi$ and coefficient conjugation
+are the actual sheaf maps
+\begin{equation}\label{eq:matrices}
+ J=\begin{pmatrix}0&b\\a&2\end{pmatrix},\qquad
+ T=\begin{pmatrix}1&b\\0&-1\end{pmatrix}.
+\end{equation}
+In particular $T^2=1$ and $TJ=(2-J)T$.
+
+\section{Uniformizer annihilation and the band factorization}
+
+The canonical ramified-descent extension is
+\begin{equation}\label{eq:extension}
+ 0\longrightarrow P\xrightarrow{j}
+ E_2:=O\otimes_A\Res_A P\xrightarrow{m}P\longrightarrow0,
+ \qquad \epsilon_P\in\Ext^1_O(P,P),
+\end{equation}
+where
+\[
+ m(c\otimes p)=cp,\qquad
+ j(p)=\varpi\otimes T(p)-1\otimes JT(p).
+\]
+The construction and its exactness are recalled in \cite{Descent}.
+
+\begin{proposition}\label{prop:factor}
+For the actual refined lattice sheaf,
+\[
+ \varpi\epsilon_P=0.
+\]
+There is a canonical decomposition into ordinary $k$-sheaves
+\begin{equation}\label{eq:bands}
+ F:=P/\varpi P=B_0\oplus B_1,\qquad
+ B_0=P_0/bP_1,\qquad B_1=P_1/aP_0.
+\end{equation}
+Let
+\[
+ P\xrightarrow{\varpi}P\xrightarrow{q}F
+       \xrightarrow{\beta}P[1]
+\]
+be the coefficient triangle, and let $i_j:B_j\to F$,
+$p_j:F\to B_j$ be the summand maps.  Put
+\[
+ q_j=p_jq:P\to B_j,\qquad
+ r_j=\beta i_j:B_j\to P[1].
+\]
+Then, with the usual connecting-map convention,
+\begin{equation}\label{eq:factor}
+ \epsilon_P=r_0q_0,\qquad r_1q_1=-\epsilon_P.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $e_0$ be the $A$-linear projector onto $P_0$ in
+\eqref{eq:decomposition}.  Direct multiplication gives
+\begin{equation}\label{eq:commutator}
+ [J,e_0]=\begin{pmatrix}0&-b\\a&0\end{pmatrix},
+ \qquad [J,e_0]T=J.
+\end{equation}
+Define the $O$-linear map
+\[
+ f:E_2\longrightarrow P,\qquad f(c\otimes p)=c\,e_0(p).
+\]
+Equation \eqref{eq:commutator} says $fj=\varpi\id_P$.
+Thus the pushout of \eqref{eq:extension} by multiplication
+by $\varpi$ splits, proving $\varpi\epsilon_P=0$.
+
+The identity $[J,e_0]=JT$ shows that $e_0$ preserves $JP$,
+so it induces an $O$-linear idempotent $\phi_0$ on $F$.
+More explicitly,
+\[
+ J(P_0\oplus P_1)=bP_1\oplus aP_0.
+\]
+For the nontrivial inclusion, $J(-bw,w)=(bw,0)$ and
+$J(v,0)=(0,av)$; the other inclusion uses
+$2P_1=abP_1\subset aP_0$.
+This proves \eqref{eq:bands}.  Both quotients are killed
+by $2$, using \eqref{eq:ab}, and their $O$-actions factor
+through $k$.
+
+Finally $qf=\phi_0qm$.  Hence
+\[
+ (m,f):E_2\longrightarrow
+ \{(p,v)\in P\oplus P:q(v)=\phi_0q(p)\}
+\]
+is an isomorphism of extensions: it induces the identity
+on the quotient $P$ and on the kernel after the latter is
+identified by $p\mapsto(0,\varpi p)$.
+Thus \eqref{eq:extension} is the pullback of the coefficient
+extension by $\phi_0q$, proving
+$\epsilon_P=\beta\phi_0q=r_0q_0$.
+The other equality follows from
+$r_0q_0+r_1q_1=\beta q=0$.
+\end{proof}
+
+This strengthens the general annihilation statement
+$2\epsilon_P=0$ in \cite{Descent}; the stronger conclusion
+uses the particular two-lattice decomposition of the actual
+refined norm sheaf.
+
+\section{Full-period continuation is fully faithful on the band}
+
+Let $m_A$ denote the normalized $A$-microlocal object of $P_0$
+on $S$, and write
+\[
+ C_0=\RHom_A(P_0,P_0),\qquad
+ M_A=R\Gamma(S,\mu\mathrm{hom}_A(m_A,m_A)).
+\]
+The full-period triangle of \cite{Period} is
+\begin{equation}\label{eq:period-triangle}
+ C_0\xrightarrow{2}C_0\longrightarrow M_A
+       \longrightarrow C_0[1].
+\end{equation}
+Here this is an assertion about complexes, not a multiplicative
+formality statement.
+
+\begin{proposition}\label{prop:faithful}
+Restriction to $\Lambda_0$ induces an equivalence of derived
+endomorphism algebras
+\begin{equation}\label{eq:A-faithful}
+ \RHom_A(B_0,B_0)\xrightarrow{\sim}M_A.
+\end{equation}
+Remembering the actual coefficient-module structures gives
+\begin{equation}\label{eq:coefficient-faithful}
+ \RHom_k(B_0,B_0)\simeq R\Gamma(S,k),\qquad
+ \RHom_O(B_0,B_0)\simeq M_O,
+\end{equation}
+where $M_O$ is the derived endomorphism complex of the
+sign-twisted $O$-microlocal object $m_O=k$ on $S$.
+The analogous assertions hold for $B_1$ using $\Lambda_1$.
+\end{proposition}
+
+\begin{proof}
+The positive-continuation equivalences from \eqref{eq:gap}
+give
+\[
+ \RHom_A(P_1,P_1)\xrightarrow{b\circ-}
+ \RHom_A(P_1,P_0)
+\]
+as an equivalence.  Applying $\RHom_A(P_1,-)$ to
+\[
+ P_1\xrightarrow{b}P_0\longrightarrow B_0
+       \longrightarrow P_1[1]
+\]
+therefore yields $\RHom_A(P_1,B_0)=0$.  Applying
+$\RHom_A(-,B_0)$ to the same triangle gives
+\[
+ \RHom_A(B_0,B_0)\xrightarrow{\sim}\RHom_A(P_0,B_0).
+\]
+The latter complex is the cone of
+$\RHom_A(P_0,P_1)\to\RHom_A(P_0,P_0)$.
+Identify the first term with $C_0$ by postcomposition with
+$a$.  The map becomes postcomposition with $ba=2$,
+so this cone is \eqref{eq:period-triangle}.
+
+These identifications give the actual microlocal restriction
+map.  Indeed the negative Sato triangle may be continued
+from a small negative translate to $-1/2$, using
+\eqref{eq:gap}; its first arrow is exactly $b$ under the
+time-deck identification.  On $\Lambda_0$ the quotient
+$P_0\to B_0$ is a microlocal equivalence.  Thus the complex
+equivalence just proved is \eqref{eq:A-faithful}.
+Since this particular map is induced by a functor, it is
+an equivalence of derived endomorphism algebras.  This does
+\emph{not} promote the separate cone description
+\eqref{eq:period-triangle} to an algebra identification.
+
+For the coefficient assertion, the microlocal functor is
+fully faithful on the stable $A$-linear subcategory generated
+by $B_0$, by \eqref{eq:A-faithful}.
+Both $k$ and $O$ are perfect over $A$.
+The bar diagram computing maps between objects carrying a
+given $k$- or $O$-module structure has terms involving
+\[
+ \RHom_A(R^{\otimes_A^L n}\otimes_A^L B_0,B_0),
+ \qquad R=k\ \text{or}\ O.
+\]
+Every source belongs to that generated subcategory.
+Termwise full faithfulness, followed by totalization, proves
+full faithfulness on the given coefficient actions, with all
+their coherences retained.
+In a smooth microlocal chart the resulting coefficient
+category is the corresponding category of modules.
+For $k$ the sign twist disappears, and the local object is
+the rank-one constant $k$ object; its endomorphism sheaf is
+$k_S$.  For $O$ the sign-twisted object is $m_O$.
+This proves \eqref{eq:coefficient-faithful}.
+Interchanging the two half-periods gives the assertion for
+$B_1$.
+\end{proof}
+
+\begin{remark}[No coefficient-change splitting]
+The proof keeps the entire bar diagram and its coefficient
+actions.  It does not split
+$k\otimes_A^L B_0$ as a complex of $k$-sheaves, or split
+$\RHom_A(B_0,B_0)$ into $k$-linear endomorphisms and a shift.
+In fact the coefficient-change transgression is
+\[
+ d_2(1)=\alpha.
+\]
+In degree two, forgetting $k$-linearity can kill the class
+$\alpha\in H^2(S,k)$; see \cite{Period,Bockstein}.
+Thus the existence of the actual $k$-sheaf $B_0$ is entirely
+compatible with nonzero $\alpha$.
+\end{remark}
+
+The microstalks of the two bands are
+\[
+ \begin{array}{c|cc}
+       &\Lambda_0&\Lambda_1\\ \hline
+ B_0   &k&k[1]\\
+ B_1   &k[1]&k.
+ \end{array}
+\]
+For a $k$-linear endomorphism of $B_0$, the two restrictions
+give the same class in $H^*(S,k)$, with the displayed shift
+on the second object.  One way to verify the comparison is
+to shorten the band and use the local half-open-band model.
+Its two endpoint comparisons transport the same coefficient
+map.  These comparisons glue: the simple $k$ object has
+automorphism group $k^\times=\{1\}$ and no negative local
+Ext groups.  Widening the band back to $1/2$ is a gapped
+noncharacteristic movie by \eqref{eq:gap}.  Equivalently this
+is the coefficient-compatible doubling comparison of
+\cite[Theorem 3.20]{KL}.
+
+\section{What lifts, and what remains a boundary obstruction}
+
+Let $\epsilon\in H^1(M_O)$ be the distinguished local-DVR
+extension of the sign-twisted microlocal object.  Its square is
+\begin{equation}\label{eq:micro-square}
+ \epsilon^2=\iota(\alpha),\qquad
+ \iota:H^2(S,k)\hookrightarrow H^2(M_O),
+\end{equation}
+by \cite{Square}.  Microlocalization of $\epsilon_P$ is
+$(\epsilon,\epsilon)$.
+
+\begin{proposition}\label{prop:diagonal}
+For every $\gamma\in H^n(S,k)$, the class
+\[
+ (\epsilon\gamma,\epsilon\gamma)
+       \in H^{n+1}(M_O\oplus M_O)
+\]
+has an actual ambient lift in $\Ext_O^{n+1}(P,P)$.
+No integral-lift assumption on $\gamma$ is needed.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:faithful}, let
+$\gamma_B:B_0\to B_0[n]$ be the $k$-linear endomorphism
+corresponding to $\gamma$, and forget to $O$ coefficients.
+Set
+\begin{equation}\label{eq:lift}
+ c_\gamma=r_0[n]\circ\gamma_B\circ q_0:
+       P\longrightarrow P[n+1].
+\end{equation}
+On $\Lambda_0$, $q_0$ is the nonzero map $k\to k$, hence
+the identity; the relation $r_0q_0=\epsilon_P$ makes $r_0$
+the map $\epsilon:k\to k[1]$.
+On $\Lambda_1$, $r_0:k[1]\to k[1]$ is the identity and
+$q_0:k\to k[1]$ is $\epsilon$.
+These statements also follow directly from the coefficient
+triangle and the two band quotients.
+The preceding endpoint comparison identifies both
+restrictions of $\gamma_B$ with $\gamma$.
+Thus \eqref{eq:lift} restricts to $\epsilon\gamma$ on each
+component.  Possible Koszul signs disappear in these
+$k$-valued groups; the ordinary-cohomology action on the
+microlocal endomorphisms is graded central.
+\end{proof}
+
+For $0<\delta\ll1/2$, set
+\[
+ C=\RHom_O(P,P),\qquad
+ A_-=\RHom_O(P,T_{-\delta}P).
+\]
+The refined Sato triangle is
+\begin{equation}\label{eq:refined-sato}
+ A_-\longrightarrow C\longrightarrow M_O\oplus M_O
+       \xrightarrow{\partial}A_-[1].
+\end{equation}
+The two factors are ordered by $\Lambda_0,\Lambda_1$.
+Let $\iota_j\gamma$ mean the unit-row class supported only
+on the $j$th component.
+
+\begin{corollary}\label{cor:equal}
+For $\gamma\in H^2(S,k)$ the two obstructions
+\[
+ o_j(\gamma)=\partial\bigl(\iota_j(\epsilon\gamma)\bigr)
+       \in H^4(A_-)
+\]
+satisfy
+\begin{equation}\label{eq:equal-obstructions}
+ o_0(\gamma)=o_1(\gamma).
+\end{equation}
+Equivalently, with the usual right-module boundary convention,
+these are the two classes denoted
+$\epsilon_P\,\partial(\iota_j\gamma)$, up to the immaterial
+sign on a group annihilated by $\varpi$.
+\end{corollary}
+
+\begin{proof}
+The sum of their arguments has the lift
+\eqref{eq:lift}, so $o_0(\gamma)+o_1(\gamma)=0$.
+Each is annihilated by $\varpi$, either from the microlocal
+coefficient action or from Proposition~\ref{prop:factor}
+and the module compatibility of the Sato boundary.
+Their negatives therefore equal themselves, giving
+\eqref{eq:equal-obstructions}.
+\end{proof}
+
+Equation \eqref{eq:equal-obstructions} is not the vanishing
+$o_j(\gamma)=0$ required for the single-component weighted
+cycle-lifting argument.  In particular the construction
+does not isolate $(\epsilon\gamma,0)$.
+If $\gamma$ is the reduction of an integral class, its
+ordinary coefficient Bockstein on $S$ vanishes.  However,
+the connecting map of \eqref{eq:period-triangle} is the
+Bockstein associated with $C_0$, not with $R\Gamma(S,A)$.
+No comparison identifying those Bocksteins on all integral
+unit-row classes has been established here.
+
+\section{The coefficient Bockstein as a two-by-two matrix}
+
+There is a useful exact record of the interaction between
+the two bands.  Define
+\[
+ D=q[1]\beta:F\longrightarrow F[1],\qquad
+ D_{ij}=q_i[1]r_j:B_j\longrightarrow B_i[1].
+\]
+The composition $D[1]D$ is zero in the derived category:
+it factors through $(\beta q)[1]=0$ in the coefficient
+triangle.  Its nullhomotopy comes from that triangle; no
+claim of a coefficient-linear diagonalization is needed.
+
+\begin{proposition}\label{prop:blocks}
+Let $\epsilon_{B_j}$ be the coefficient extension
+\[
+ 0\longrightarrow B_j\xrightarrow{\varpi}
+       (O/(2))\otimes_k B_j\longrightarrow B_j
+       \longrightarrow0.
+\]
+Then $D_{jj}=\epsilon_{B_j}$ in $\Ext_O^1(B_j,B_j)$,
+and
+\begin{align}
+ D_{01}[1]\circ D_{10}&=-\epsilon_{B_0}^2,
+       \label{eq:block-zero}\\
+ D_{10}[1]\circ D_{01}&=-\epsilon_{B_1}^2.
+       \label{eq:block-one}
+\end{align}
+Under the fully faithful microlocal identifications, each
+square on the right is the class $\iota(\alpha)$.
+\end{proposition}
+
+\begin{proof}
+The ring $O/(2)$ has characteristic two, so the displayed
+extension is defined for the actual $k$-sheaf $B_j$.
+On $\Lambda_0$, the calculation of $q_0,r_0$ in
+Proposition~\ref{prop:diagonal} identifies $D_{00}$ with
+the distinguished coefficient generator $\epsilon$.
+Proposition~\ref{prop:faithful} over $O$ therefore gives
+$D_{00}=\epsilon_{B_0}$ globally.
+The same argument for $B_1$ gives a possible minus sign,
+which is the same class: all Ext groups between these
+$k$-coefficient objects are annihilated by $\varpi$.
+The two diagonal entries of $D[1]D=0$ are exactly
+\eqref{eq:block-zero} and \eqref{eq:block-one}, with the
+displayed shifts.  Finally apply \eqref{eq:micro-square}.
+\end{proof}
+
+Thus the off-diagonal compositions retain the sign class;
+the square-zero coefficient Bockstein does not erase it.
+The statement is also compatible with the actual circle
+calculation in \cite{Trace}, where the canonical extension
+acts nontrivially on negative-Reeb Hom.  Neither
+$\varpi\epsilon_P=0$ nor the factorization through $B_0$
+annihilates that whole Hom complex.
+
+\section{A bounded test of integral signs in the trace}
+
+We test whether an integral lift of $\gamma$ alone could
+turn the off-diagonal block identities into a vanishing
+statement.  The following checks exclude that particular
+sign argument, not every possible use of the ambient geometry.
+
+Already \eqref{eq:equal-obstructions} concerns classes annihilated
+by $\varpi$.  Any linear trace or pairing evaluated on those
+classes has values annihilated by two, so a sign cannot
+distinguish the two values.  A torsion-free coefficient target
+kills them automatically, but then cannot retain a nonzero
+linking-residue normalization.  An integral lift of $\gamma$
+does not change this annihilator or its cohomological degree.
+This observation does not rule out a genuinely additional
+secondary refinement of the \emph{whole} pairing.
+
+\subsection{The local circle normalization}
+
+Let $K=\operatorname{Frac}(O)$.  In the rank-one circle model,
+the normalized local linking residue is
+\[
+ t=\varpi^{-1}\bmod O\in K/O.
+\]
+It is nonzero, but $t=-t$, since $2/\varpi\in O$.
+Thus putting opposite signs on the two endpoint contributions
+does not distinguish them in the residue group.  This remains
+true after multiplying by the reduction of an integral
+cohomology class.
+
+Restriction to $A$ does not repair the sign.  The ordinary
+field trace satisfies
+\[
+ \operatorname{Tr}_{K/\Q_2}(\varpi^{-1})=-1\in A,
+\]
+because the sum and product of $\varpi,\sigma(\varpi)$ are
+$2,-2$.  It therefore kills this residue in $\Q_2/A$.
+There is also the integral Frobenius functional
+\[
+ \ell:O\longrightarrow A,\qquad \ell(u+v\varpi)=v.
+\]
+Its pairing matrix on the basis $(1,\varpi)$ is
+$\left(\begin{smallmatrix}0&1\\1&2\end{smallmatrix}\right)$,
+which is unimodular.  Its extension to $K$ gives
+\[
+ \ell(\varpi^{-1})=1/2,
+ \qquad \varpi^{-1}=\varpi/2-1.
+\]
+This retains the nonzero normalized residue in $\Q_2/A$,
+but that residue again equals its negative.  The two
+functionals should not be confused: the ordinary field
+trace loses the local residue, whereas the normalized
+Frobenius functional retains it without producing an
+alternating sign.  These statements concern precisely
+these coefficient traces, not all relative Calabi--Yau
+constructions.
+
+\subsection{A square-zero block matrix with nonzero free-cycle value}
+
+Use the abstract sign-twisted category of \cite{Linking} on
+$S=E\times\mathbf P^1$, with
+\[
+ \alpha=ab,\qquad
+ a,b\in H^1(E,k),\qquad
+ c\in H^2(\mathbf P^1,k).
+\]
+All three classes have integral lifts, and
+$\langle abc,[S]\rangle=1$.
+For its object $m=k$, the actual Ext algebra in that
+specified twisted category is
+\[
+ \Ext^*(m,m)=
+ k[a,b,c,\epsilon]/(a^2,b^2,c^2,\epsilon^2-ab),
+ \qquad |a|=|b|=|\epsilon|=1,\quad |c|=2.
+\]
+On $m\oplus m$, the degree-one matrix
+\begin{equation}\label{eq:abstract-matrix}
+ D_{\mathrm{test}}=
+ \begin{pmatrix}\epsilon&a\\b&\epsilon\end{pmatrix}
+\end{equation}
+satisfies $D_{\mathrm{test}}[1]D_{\mathrm{test}}=0$ in the
+derived category.  Indeed its diagonal products are
+$\epsilon^2+ab=0$, and its off-diagonal products are zero
+in characteristic two.  Nevertheless the normalized
+perfect linking trace satisfies
+\[
+ \Theta(\epsilon^3c)=\Theta(ab\epsilon c)=1.
+\]
+Thus a square-zero block identity of the displayed form,
+even with integral lifts of the off-diagonal classes and
+of $\gamma=c$, does not force the desired free-cycle value
+to vanish.
+
+The degree is important.  On the real four-manifold $S$,
+local torsion duality contributes one additional degree,
+so the linking trace is in degree five.  Moving a
+degree-one factor past its degree-four complement has
+Koszul sign $(-1)^4=+1$, not $-1$.  Choosing an integral
+lift of the degree-two factor $c$ does not change that
+calculation.  Nor does it lift the \emph{whole} torsion
+pairing to a torsion-free integral pairing.
+
+The object and matrix \eqref{eq:abstract-matrix} are not
+asserted to arise from the actual periodic free-lattice
+sheaf on $X\times S^1$.  In particular this is not a
+counterexample to ramification parity or to additional
+geometric constraints on that sheaf.  It only shows that
+the block identities and an integral lift of the testing
+class do not themselves supply the missing sign argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Period}
+\emph{Full-period continuation and a deformation-theoretic
+parity criterion}. Companion note
+\path{full_period_deformation_parity.tex}.
+\bibitem{Descent}
+\emph{Ramified descent gives a microlocally nontrivial
+self-extension}. Companion note
+\path{ramified_descent_self_extension.tex}.
+\bibitem{Square}
+\emph{A ramified Yoneda square and numerical ramification
+parity}. Companion note
+\path{ramified_yoneda_square_parity.tex}.
+\bibitem{Bockstein}
+\emph{The integral microlocal Bockstein and its coefficient
+obstruction}. Companion note
+\path{integral_microlocal_bockstein_obstruction.tex}.
+\bibitem{Trace}
+\emph{An actual lattice wall obstructs an integral derived
+trace}. Companion note
+\path{integral_derived_trace_obstruction.tex}.
+\bibitem{Linking}
+\emph{Linking duality does not annihilate the microlocal square}.
+Companion note \path{microlocal_linking_duality_no_go.tex}.
+\bibitem{KL}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization---
+An approach by contact isotopies},
+\href{https://arxiv.org/html/2408.04085v1}{arXiv:2408.04085v1},
+Propositions 3.10--3.11 and Theorems 3.15 and 3.20.
+\end{thebibliography}
+\end{document}

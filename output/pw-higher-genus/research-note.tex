@@ -1,0 +1,691 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\V}{V}
+\newcommand{\z}{\zeta}
+\newcommand{\del}{\delta}
+\begin{document}
+\title{Higher-genus tests of Fu's Heisenberg construction}
+\author{}
+\date{November 4, 2026}
+\begin{center}
+{\Large\bfseries Higher-genus tests of Fu's Heisenberg construction\par}
+\vspace{0.8em}
+November 4, 2026
+\end{center}
+\vspace{0.6em}
+
+\begin{abstract}
+These calculations investigate extensions of the genus-three construction
+in Yixuan Fu's \emph{On the (in)finiteness of fixed characters in genus 3},
+version 2 supplied November 4, 2026. They do not produce a higher-genus
+counterexample. Instead, they prove an obstruction for the entire standard
+cubic Heisenberg cover in every genus divisible by three and greater than
+three, and give exact computational obstructions for several alternative
+coefficient systems. The calculations concern finite orbits themselves,
+not merely common invariant lines. They do not settle Putman--Wieland
+for arbitrary higher-genus covers.
+An additional analysis of the Raynaud construction rules out finite
+orbits on the standard degree-$g^{g+1}$ Prill-exceptional cover in every
+genus $4\leq g\leq13$, including all its irreducible summands.
+\end{abstract}
+
+\section{A necessary condition used in the computations}
+Let $\rho:\Pi_g\to\mathrm{GL}(V)$ have finite image, with kernel $N$.
+If $[z]\in H^1(\Pi_g,V_\rho)$ has finite orbit under the finite-index
+subgroup preserving $\rho$ literally, then
+\begin{equation}\label{eq:period-test}
+ z(c^m)=0
+\end{equation}
+for every based representative $c$ of a simple closed curve and every
+positive $m$ divisible by the order of $\rho(c)$.
+
+Here is a proof that also explains why this condition can be used without
+assuming invariance under every mapping class generator. Restriction
+identifies $z|_N$ with a $V$-valued homomorphism. Every scalar coordinate
+is a finite-orbit cohomology class on the regular covering surface.
+A suitable positive power of the Dehn twist about $c$ lifts to a positive
+multitwist about the disjoint preimages $c_j$. Its action is unipotent,
+so finite orbit implies fixedness. For a real class $\eta$, the
+Picard--Lefschetz formula is, up to a common orientation sign,
+\[
+ T^*\eta-\eta=\sum_j n_j\eta(c_j)\operatorname{PD}[c_j],
+ \qquad n_j>0.
+\]
+Pairing with $\eta$ implies $\sum_j n_j\eta(c_j)^2=0$.
+Thus every period is zero. Apply this separately to the real and
+imaginary parts of each coordinate of $z|_N$ to obtain
+\eqref{eq:period-test}. The argument takes place on a closed cover.
+
+For a fixed finite coefficient system, \eqref{eq:period-test} is a
+linear equation in the values of $z$ on the surface generators.
+All coboundaries satisfy it. If a finite collection of these equations,
+together with the surface cocycle relation, has kernel consisting exactly
+of coboundaries, that coefficient system has no nonzero finite-orbit
+cohomology classes. Full rank modulo a prime of the coefficient ring
+certifies the necessary lower bound on rank in characteristic zero;
+the coboundary subspace supplies the matching upper bound.
+
+\section{The standard cubic system}
+
+Let $g\geq 3$ be divisible by $3$, let $F=\mathbf Q(\zeta)$ with
+$\zeta^2+\zeta+1=0$, and let
+\[
+ \Pi_g=\langle a_1,b_1,\ldots,a_g,b_g\mid
+ C_1\cdots C_g=1\rangle,\qquad C_i=[a_i,b_i].
+\]
+On $U=F^3$, with basis indexed by $\mathbf Z/3$, put
+$Ae_x=e_{x+1}$ and $Be_x=\zeta^{-x}e_x$.
+On $V=U^{\otimes g}$ put $\rho(a_i)=A_i$, $\rho(b_i)=B_i$.
+Thus $\rho(C_i)=\zeta I$ and $\rho$ is well-defined.
+Write $\Gamma_\rho$ for the finite-index subgroup of the pointed mapping
+class group preserving the literal homomorphism $\rho$. It acts on
+$H^1(\Pi_g,V_\rho)$ by pullback. (It has finite index because $\rho$ has
+finite image and the surface group is finitely generated.)
+
+\begin{theorem}
+If $3\mid g$ and $g\geq6$, then every nonzero element of
+$H^1(\Pi_g,V_\rho)$ has infinite $\Gamma_\rho$-orbit.
+In particular, Fu's standard cubic Heisenberg coefficient system has
+no nonzero finite part in these genera, even when arbitrary cocycles
+are allowed.
+\end{theorem}
+
+This does not assert the Putman--Wieland conjecture for all finite covers
+in these genera. It rules out this particular irreducible coefficient
+system and hence this route to extending the genus-three construction.
+
+We use cocycles $z(xy)=z(x)+\rho(x)z(y)$ and coboundaries
+$\delta w(x)=(\rho(x)-I)w$. A finite-orbit vector for a unipotent operator
+in characteristic zero is fixed by that operator.
+
+\begin{lemma}[Reduction to handle potentials]
+Suppose $g\geq2$ and $[z]\in H^1(\Pi_g,V_\rho)$ has finite
+$\Gamma_\rho$-orbit. For each $i$ there exists $c_i\in V$ such that
+\[
+ z(a_i)=(A_i-I)c_i,\qquad z(b_i)=(B_i-I)c_i.
+\]
+Equivalently, $z$ restricts to a coboundary on every standard handle.
+\end{lemma}
+\begin{proof}
+Let $\alpha_i$ and $\nu_i$ be the standard handle automorphisms
+$a_i\mapsto a_ib_i$ and $b_i\mapsto b_ia_i$, respectively; all other
+surface generators are fixed. Both $\alpha_i^3$ and $\nu_i^3$ preserve
+$\rho$ literally. If $x=z(a_i)$ and $y=z(b_i)$, then
+\[
+ (z\circ\alpha_i^3-z)(a_i)=A_i(I+B_i+B_i^2)y,
+\]
+with zero difference on all other generators. The corresponding operator
+on cochains, hence on cohomology, has square-zero difference from the
+identity. Finite orbit therefore implies that the displayed difference
+is a coboundary $\delta w$. On another handle $j\ne i$ it vanishes, so
+$A_jw=B_jw=w$. Since $[A_j,B_j]=\zeta I$, this forces $w=0$.
+The analogous argument for $\nu_i^3$ gives
+\begin{equation}\label{eq:cubes}
+ (I+A_i+A_i^2)x=0,\qquad (I+B_i+B_i^2)y=0.
+\end{equation}
+
+Set $c=z(C_i)/(\zeta-1)$, and replace $z$ by the cohomologous cocycle
+$z-\delta c$. This makes $z(C_i)=0$. Conditions \eqref{eq:cubes} are
+unchanged by this replacement. Write $V=U_i\otimes W$, with
+$W=\bigotimes_{j\ne i}U_j$, and write $x=(x_0,x_1,x_2)$,
+$y=(y_0,y_1,y_2)$ with entries in $W$.
+Since
+\[
+ z(C_i)=(I-\zeta B_i)x+(A_i-\zeta I)y,
+\]
+conditions \eqref{eq:cubes} and $z(C_i)=0$ become
+\[
+ x_0+x_1+x_2=0,\quad y_0=0,\quad
+ (1-\zeta)x_0+y_2=0,\quad -\zeta y_1=0,\quad
+ (1-\zeta^2)x_2+y_1-\zeta y_2=0.
+\]
+Their complete solution is
+\begin{equation}\label{eq:local-line}
+ x=(t,\zeta t,\zeta^2t),\qquad y=(0,0,(\zeta-1)t),\qquad t\in W.
+\end{equation}
+
+Let $D=\operatorname{diag}(1,1,\zeta^2)$ on $U_i$, tensored with the
+identity elsewhere. Then
+$\rho\circ\alpha_i=D\rho D^{-1}$, so
+\[
+ S_{\alpha_i}[z]=[D^{-1}(z\circ\alpha_i)]
+\]
+is an automorphism of the same cohomology space. It preserves the set
+of finite-orbit vectors: $\alpha_i$ normalizes $\Gamma_\rho$, and
+$S_{\alpha_i}$ conjugates its pullback action by the corresponding group
+automorphism. Explicitly, $\rho\circ\alpha_i=D\rho D^{-1}$ implies
+$\rho\circ\alpha_i\sigma\alpha_i^{-1}=\rho$ for every
+$\sigma\in\Gamma_\rho$.
+Consequently \eqref{eq:cubes} also applies to $S_{\alpha_i}[z]$.
+For the residual cocycle in \eqref{eq:local-line}, its $a_i$-value after
+this transformation is
+\[
+ x'=D^{-1}(x+A_i y)=(\zeta t,\zeta t,t).
+\]
+Thus $(I+A_i+A_i^2)x'=0$ says $(1+2\zeta)t=0$.
+As $1+2\zeta\ne0$, we get $t=0$. The residual cocycle vanishes on the
+handle, proving the assertion.
+\end{proof}
+
+\begin{lemma}[Separating twist test]
+Let $\gamma$ be a separating simple closed curve such that
+$\rho(\gamma)=I$. Suppose the restrictions of $V_\rho$ to both sides
+of $\gamma$ have zero $H^0$. If $[z]$ has finite $\Gamma_\rho$-orbit,
+then $z(\gamma)=0$.
+\end{lemma}
+\begin{proof}
+The Dehn twist $T_\gamma$ preserves $\rho$ literally, since every
+inserted loop around $\gamma$ has trivial monodromy. Let $S,S'$ be the
+two sides of the cut surface. The Mayer--Vietoris connecting map
+\[
+ \partial:H^0(\gamma,V)=V\longrightarrow H^1(\Sigma_g,V)
+\]
+is injective, since $H^0(S,V)=H^0(S',V)=0$. The usual annular gluing
+calculation for a Dehn twist gives, up to a sign convention,
+\[
+ T_\gamma-I=\partial\circ\operatorname{res}_\gamma,
+ \qquad \operatorname{res}_\gamma:H^1(\Sigma_g,V)\longrightarrow
+ H^1(\gamma,V)=V.
+\]
+The restriction of a connecting class to the annulus is zero, so
+$(T_\gamma-I)^2=0$. Finite orbit forces
+$\partial(\operatorname{res}_\gamma[z])=0$, and injectivity of
+$\partial$ gives $\operatorname{res}_\gamma[z]=0$.
+Because $\rho(\gamma)=I$, this restriction is precisely $z(\gamma)$;
+it is unchanged by a coboundary.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+By the first lemma, write $z$ using handle potentials $c_i$. Then
+\[
+ z(C_i)=(\zeta-1)c_i.
+\]
+For every three-element subset $\{i,j,k\}$, with $i<j<k$, the conjugacy
+class of $C_iC_jC_k$ is represented by a separating simple closed curve
+bounding a genus-three subsurface. One way to see this is to use the
+standard ribbon spine of the surface: the regular neighborhood of the
+sub-bouquet consisting of the three chosen handle pairs has genus three
+and one boundary component, whose boundary word is the ordered product
+of those three commutators. Its complement has genus $g-3$.
+Both sides have positive genus. The commutator pairing of the
+Heisenberg quotient is the mod-$3$ algebraic intersection form:
+$[\rho(x),\rho(y)]=\zeta^{\langle[x],[y]\rangle}I$.
+A symplectic handle pair in either side therefore has monodromy
+commutator $\zeta I$, so neither side has a nonzero invariant vector.
+The boundary has monodromy $\zeta^3 I=I$.
+The separating twist test consequently gives
+\[
+ 0=z(C_iC_jC_k)
+   =(\zeta-1)(c_i+\zeta c_j+\zeta^2c_k).
+\]
+Thus
+\begin{equation}\label{eq:triples}
+ c_i+\zeta c_j+\zeta^2c_k=0\qquad(i<j<k).
+\end{equation}
+These equations imply that all $c_i$ are equal whenever $g\geq4$:
+compare triples $(1,2,k)$ for $k\geq3$ to see that
+$c_3=\cdots=c_g$; compare $(1,2,4)$ with $(1,3,4)$ to get $c_2=c_3$;
+and compare $(1,3,4)$ with $(2,3,4)$ to get $c_1=c_2$.
+Writing their common value as $c$, we obtain $z=\delta c$ on all surface
+generators, hence $[z]=0$.
+\end{proof}
+
+\begin{corollary}
+For $3\mid g$ and $g\geq6$, the regular cover corresponding to
+$N=\ker\rho$ has no nonzero finite homology or cohomology orbits.
+The same is true of every intermediate cover between this cover and
+$\Sigma_g$, including the analogue of Fu's degree-$81$ cover, whose
+higher-genus degree is $3^{g+1}$.
+\end{corollary}
+\begin{proof}
+The group $G=\rho(\Pi_g)$ is the extraspecial exponent-three Heisenberg
+group of order $3^{2g+1}$. Its irreducible complex representations are
+its $3^{2g}$ one-dimensional characters and the two representations of
+dimension $3^g$, with central characters $\zeta$ and $\zeta^2$.
+The theorem treats the latter two, since complex conjugation gives the
+second case.
+
+For completeness, the one-dimensional cases have no finite part either.
+For a nontrivial character $\chi:\Pi_g\to\mu_3$, a symplectic change of
+basis makes $\chi(a_1)=\zeta$ and every other generator have character
+value $1$. The cocycle relation then forces $z(b_1)=0$, and a coboundary
+kills $z(a_1)$. Thus $H^1(\Pi_g,\mathbf C_\chi)$ is identified with the
+ordinary cohomology of the remaining $g-1$ handles. The mapping class
+group supported on those handles preserves $\chi$ and acts by its
+standard symplectic representation, which has no nonzero finite-orbit
+vectors. The trivial character similarly gives the standard genus-$g$
+symplectic representation. Restricting any of these actions to a
+finite-index subgroup does not change whether a vector has finite
+orbit.
+
+Pass to the finite-index mapping class subgroup preserving the quotient
+$\Pi_g\to G$ literally. The usual Shapiro/isotypic decomposition writes
+$H^1(N,\mathbf C)$ as a direct sum of the irreducible $G$-modules tensored
+with their twisted-cohomology multiplicity spaces
+$H^1(\Pi_g,V_\chi)$ (with a harmless dual convention). The subgroup
+acts trivially on the $G$-module factors. None of the multiplicity spaces
+has a nonzero finite part, so neither does $H^1(N,\mathbf C)$.
+For intermediate covers, pullback is injective on rational or complex
+cohomology by transfer. A finite-orbit class on an intermediate cover
+would therefore give one on the regular cover after intersecting the
+relevant finite-index stabilizers.
+\end{proof}
+
+The genus-three construction escapes this argument because a genus-three
+separating subsurface with a positive-genus complementary side does not
+exist there.
+
+\section{An explicit infinite orbit in genus six}
+Extend Fu's scalar-potential formula to six handles, with
+\[
+ v=(e_0-\zeta e_1)^{\otimes6},\qquad
+ (c_1,c_2,c_3,c_4,c_5,c_6)=(v,-\zeta^2v,0,0,0,0).
+\]
+It is still a nonzero cocycle. Let $\ell=e_{000000}^*$ and
+$H=\rho^{-1}(\langle B_1,\ldots,B_6\rangle)$, of index $3^7=2187$.
+The integral class is $\beta=\operatorname{Tr}_{F/\mathbf Q}\ell z|_H$.
+Put
+\[
+ \gamma=C_1C_3C_4,\qquad D=C_3C_4,\qquad h_0=[a_1,a_2].
+\]
+Then $\rho(\gamma)=I$ and
+\[
+ z(\gamma)=(\zeta-1)v,\qquad \beta(\gamma)=-3.
+\]
+Thus the period test already rules out finite orbit. There is also an
+explicit formula, choosing one orientation for the separating twist:
+\begin{equation}\label{eq:explicit-orbit}
+ \boxed{\ \beta(T_\gamma^n h_0)=-1+3n\quad(n\in\mathbf Z).\ }
+\end{equation}
+
+Here are marking details for this formula. The adjacent-handle exchange
+$H_i$ sends the $i$th handle pair to the $(i+1)$st pair, and the latter
+pair to $C_{i+1}^{-1}(a_i,b_i)C_{i+1}$. It is an invertible free-group
+automorphism preserving the total boundary word, hence is geometric.
+For $\phi=H_2\circ H_3$ one has
+$\phi(C_1C_2C_3)=\gamma$. Transport the standard twist about
+$C_1C_2C_3$ by $\phi$. Then
+\[
+ T_\gamma^n(a_1)=\gamma^n a_1\gamma^{-n},\qquad
+ T_\gamma^n(a_2)=L_n a_2 L_n^{-1},\quad L_n=[\gamma^n,D].
+\]
+Since $\rho(D)=\zeta^2 I$,
+$z(L_n)=n(1-\zeta^2)(\zeta-1)v=-3nv$.
+The transformed first two potentials are therefore
+$(1-n(\zeta-1))v$ and $(-\zeta^2+3n)v$.
+Evaluating their difference on $h_0$ gives
+$\ell z(T_\gamma^n h_0)=\zeta+n(2+\zeta)$, proving
+\eqref{eq:explicit-orbit}. The script
+\texttt{certificates/genus6\_witness.py} verifies the first four values
+over $\mathbf Q(\zeta)$.
+
+\section{Other genus-four coefficient systems}
+The following systems were tested using \eqref{eq:period-test} for
+explicitly marked simple curves. Here $d=\dim V$, there are $8d$ cochain
+variables, and $\dim B^1=d$ in every case. The rank includes the surface
+cocycle relation. Thus the displayed ranks leave only coboundaries.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Coefficient system & $d$ & Variables & Rank\\
+\midrule
+Extraspecial $2$-group, Arf $0$ & 16 & 128 & 112\\
+Extraspecial $2$-group, Arf $1$ & 16 & 128 & 112\\
+Order-four Heisenberg, central character $i$ & 256 & 2048 & 1792\\
+Cubic Heisenberg, handle weights $(1,1,2,2)$ & 81 & 648 & 567\\
+Fu's coefficients with a trivial fourth handle & 27 & 216 & 189\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the extraspecial $2$-group cases, use $U=\mathbf Q(i)^2$ with
+shift $X$ and clock $Z$. Arf $0$ is represented by
+$A_j=iX_j,B_j=iZ_j$ for all four handles; Arf $1$ uses this choice only
+on the first handle and $A_j=X_j,B_j=Z_j$ on the other three.
+For the order-four case use the ordinary shift and clock on $U=\mathbf Q(i)^4$.
+For the mixed cubic case use $U=\mathbf Q(\zeta)^3$ and
+$B_j e_{\boldsymbol x}=\zeta^{-\epsilon_jx_j}e_{\boldsymbol x}$,
+where $(\epsilon_1,\ldots,\epsilon_4)=(1,1,2,2)$.
+The last case keeps the original three-factor representation and sends
+$a_4,b_4$ to the identity. Every listed representation satisfies the
+genus-four surface relation.
+
+The calculations take place over $\mathbf F_{17}$ with $i=4$, or
+$\mathbf F_{19}$ with $\zeta=7$. These are exact rank certificates,
+not floating-point experiments. Each equation is obtained by evaluating
+the cocycle on a power of a known simple curve, and is checked to
+annihilate the entire coboundary matrix. The tested curves are the
+standard $a_j,b_j,\Theta_j$ and their images under prefixes of explicit
+words in the same Lickorish generators used by Fu.
+
+For example, the order-four case reaches full rank using the identity
+marking and prefixes of
+\[
+ \tau_3,\nu_2,\nu_3,\nu_3,\nu_4,\tau_2,\alpha_1,\nu_2,
+ \alpha_4,\alpha_1,\tau_3,\tau_1,\tau_2,\tau_2,\nu_1,\nu_4.
+\]
+The mixed cubic and trivial-handle cases reach full rank after the first
+thirteen of these prefixes. The portable driver and exact elimination
+source are supplied in \texttt{certificates/genus4/}.
+
+\section{Fifth-root coefficients: a two-handle obstruction}
+For a primitive fifth root $\xi$, take $U=\mathbf Q(\xi)^5$ with
+$Ae_x=e_{x+1}$ and $Be_x=\xi^{-x}e_x$. The standard representation on
+$U^{\otimes g}$ satisfies the closed-surface relation when $5\mid g$.
+This case has more local possibilities than the cubic argument suggests:
+on a one-holed torus, the local class represented by
+$z(a)=e_2-e_4$, $z(b)=0$ spans a line on which the standard normalized
+Heisenberg intertwiners act by $\xi$ and $\xi^4$. Thus one cannot simply
+reuse the cubic handle-potential lemma.
+
+Nevertheless, a calculation on \emph{two} handles rules out every
+global finite-orbit class for this coefficient system. Work first with
+the free group on $a_1,b_1,a_2,b_2$ and coefficients $U\otimes U$.
+There are $100$ arbitrary cochain coordinates and no surface relation.
+Impose $z(c^5)=0$ for the five standard simple curves
+$a_1,b_1,a_2,b_2,\Theta_1$ and their images under the identity marking
+and prefixes of
+\[
+ \nu_1,\alpha_2,\alpha_2,\nu_2,\tau_1,
+ \alpha_1,\nu_1,\nu_2,\alpha_1,\tau_1.
+\]
+Over $\mathbf F_{11}$, with $\xi=3$, the cumulative ranks are
+\[
+ 24,33,38,43,47,56,60,67,73,73,75.
+\]
+All equations annihilate the $25$-dimensional coboundary subspace, so
+their common kernel consists exactly of coboundaries, also in
+characteristic zero.
+
+Now restrict a global finite-orbit class to each adjacent pair of
+handles. The period test applies to every simple curve in that
+subsurface. Tensoring the preceding certificate with the other factors
+shows that the restriction is a coboundary, with potential $w_{j,j+1}$.
+Two adjacent pairs overlap in a handle. Their potentials differ by a
+vector fixed by both $A_j,B_j$, which must vanish because their
+commutator is $\xi I$. All pair potentials therefore agree, and the
+global cocycle is a coboundary.
+
+Consequently the standard fifth-root Heisenberg coefficient system has
+no nonzero finite-orbit classes in any closed genus divisible by five.
+The full-cochain certificate is independently checked by a second
+calculation using normalized intertwiners. As a control, the same
+two-handle period method with cubic coefficients leaves a
+one-dimensional cohomology subspace, consistent with Fu's construction.
+
+The same full-cochain method also gives certificates for $p=7$ and
+$p=11$: the ranks are respectively $147$ on $196$ variables over
+$\mathbf F_{29}$ ($\xi=16$), and $363$ on $484$ variables over
+$\mathbf F_{23}$ ($\xi=2$). The remaining kernels have dimensions
+$49$ and $121$, precisely the coboundary dimensions. The same
+local-to-global proof applies in every genus divisible by the indicated
+prime. These are separate exact certificates; no assertion for every
+prime $p\geq5$ is inferred from them.
+
+\section{The standard Prill covers in genera four through thirteen}
+For $m\mid g$, let $G_m$ be the finite Heisenberg group generated by
+the standard shift and clock matrices $A_i,B_i$ on
+$(\mathbf C^m)^{\otimes g}$, with $[A_i,B_i]=\zeta_m I$.
+It has order $m^{2g+1}$. Put $K=\langle B_1,\ldots,B_g\rangle$ and let
+$f_m:X_m\to C$ be the cover corresponding to the inverse image of $K$.
+Its degree is $m^{g+1}$.
+
+When $m=g$, this is a Prill-exceptional cover. To recall the connection,
+the Raynaud bundle $P_m$ has rank $m^g$, slope $g/m$, and
+$H^0(C,P_m\otimes L)\ne0$ for every degree-zero line bundle $L$.
+Its projective monodromy is the theta-group Schr\"odinger representation,
+obtained by descending
+$H^0(J,\mathcal O_J(m\Theta))^\vee\otimes\mathcal O_J(m\Theta)$
+under multiplication by $m$. At $m=g$, a degree-$-1$ twist can be chosen
+so that its linear monodromy is the standard Heisenberg representation
+or its dual. Both occur in $\mathbf C[G_m/K]$, since their $K$-fixed
+spaces have dimension one. Consequently $f_{m*}\mathcal O_{X_m}$ contains
+$\mathcal O_C$ and a summand $E$ satisfying $H^0(C,E(y))\ne0$ for every
+$y\in C$. Projection formula proves Prill exceptionality.
+
+For the Raynaud description see A. Beauville, \emph{Vector bundles on
+curves and theta functions}, \S2.3,
+\href{https://arxiv.org/abs/math/0502179}{arXiv:math/0502179}.
+The all-genus Prill argument is explained in
+\href{https://github.com/Tomodovodoo/Erdosproblems/blob/main/Problemsilike/14/prills_problem_every_genus.tex}{the note linked from Problem 14}.
+The identification with the specific standard Heisenberg cover and the
+finite-orbit tests below are deductions made in this investigation.
+
+\begin{theorem}\label{thm:prill-small}
+For every $4\leq g\leq13$, the standard degree-$g^{g+1}$
+Prill-exceptional cover $f_g$ has no nonzero finite homology or
+cohomology orbits under its finite-index mapping class stabilizer.
+\end{theorem}
+
+Here are the representation-theoretic reduction and the exact
+certificates supporting this statement. Fix a central character of
+exact order $d\mid m$, and put $r=m/d$. Its portion of
+$\mathbf C[G_m/K]$ is a multiplicity-free sum of $r^g$ irreducibles,
+each of dimension $d^g$. They are indexed by
+\[
+ A_i^d=\lambda_i I,\quad \lambda_i\in\mu_r,
+ \qquad B_i^d=I.
+\]
+These are all the summands: their total dimension is
+\[
+ \sum_{d\mid m}\varphi(d)(m/d)^g d^g=m^{g+1}.
+\]
+The $d=1$ summands are one-dimensional characters, which have no finite
+part by the same cyclic-character argument used above (with arbitrary
+finite order in place of order three).
+
+For $d>1$, one can concentrate the scalar labels on one handle.
+Indeed, realize an integral symplectic transformation
+$\operatorname{diag}(P,(P^{-1})^t)$, $P\in\mathrm{SL}_g(\mathbf Z)$,
+by a mapping class. Its generator images, after applying the class-two
+Heisenberg representation, are pure products of the $A_j$, or pure
+products of the $B_j$, multiplied by central powers. Taking $d$th
+powers kills those central factors, so the $\lambda_i$ transform by
+$P$, while all $B_i^d$ remain $1$. Elementary integer operations put a
+vector modulo $r$ into the form $(k,0,\ldots,0)$.
+This argument also works for even $d$: there are no cross terms among
+commuting pure-$A$ or pure-$B$ products. Uniqueness of the Schr\"odinger
+representation with the prescribed scalars then gives the normal form
+\[
+ A_1=t^k S_1,\quad A_j=S_j\ (j>1),\quad B_j=D_j,
+ \qquad t=\zeta_m,\quad 0\leq k<r,
+\]
+where $S_j,D_j$ are the standard order-$d$ shift and clock, with
+commutator $t^r$. Central characters with another primitive $d$th root
+are covered by cyclotomic Galois conjugation and the same scalar-label
+list.
+
+On the free group of a genus-two surface with one boundary, the
+coefficient space for two handles has dimension $d^2$. There are
+$4d^2$ cochain variables and $d^2$ independent coboundaries. Applying
+the simple-curve period equations from \eqref{eq:period-test} gives
+the following exact ranks for the untwisted primitive systems:
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrrrrrr}
+$d$ &4&5&6&7&8&9&10&11&12&13\\
+\hline
+Rank &48&75&108&147&192&243&300&363&432&507
+\end{tabular}
+\end{center}
+Every entry is $3d^2$, leaving exactly the coboundaries. The coefficient
+fields and roots, the fixed word in mapping class generators, and
+successive ranks are recorded in
+\texttt{certificates/prill\_covers/}.
+
+For proper divisors of the composite levels, the one-twisted-handle
+certificates give the following lists, in order $k=0,\ldots,r-1$:
+\begin{center}
+\small
+\begin{tabular}{ccl}
+\toprule
+$m$ & $d$ & Ranks on $4d^2$ cochain variables\\
+\midrule
+4 &2 & $12,12$\\
+6 &2 & $12,12,12$\\
+6 &3 & $26,27$\\
+8 &2 & $12,12,12,12$\\
+8 &4 & $48,48$\\
+9 &3 & $26,27,27$\\
+10 &2 & $12,12,12,12,12$\\
+10 &5 & $75,75$\\
+12 &2 & $12,12,12,12,12,12$\\
+12 &3 & $26,27,27,27$\\
+12 &4 & $48,48,48$\\
+12 &6 & $108,108$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All ranks are full except the untwisted cubic case. Norm exponents are
+$m$ for odd $m$ and $2m$ for even $m$, so they kill the monodromy of
+every tested curve. Every equation is checked against the entire
+coboundary matrix, and no surface relation is imposed in these local
+calculations. Thus a full modular rank certifies the asserted
+characteristic-zero statement for all cocycles, rather than for a
+chosen ansatz.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:prill-small}]
+For each normalized summand with a full local rank, restrict to
+the genus-two subsurfaces consisting of handle $1$ together with handle
+$j$, for every $j>1$. These subsurfaces can be obtained by taking
+regular neighborhoods of the corresponding pairs in the standard
+ribbon spine. Each restriction is a coboundary. The potentials agree
+on their common first handle, since $[A_1,B_1]$ is a nontrivial scalar
+and hence that handle has no invariant vectors. Therefore the global
+cocycle is a coboundary. Tensoring with the other handle factors does
+not change the local argument.
+
+The only remaining summands are the untwisted cubic systems when
+$m=g\in\{6,9,12\}$. The cubic theorem proved earlier rules out their
+finite part. This covers every irreducible summand of
+$\mathbf C[G_m/K]$. Shapiro's lemma, after restricting to the
+finite-index subgroup fixing the finite quotient literally, completes
+the proof.
+\end{proof}
+
+This is a statement about the specified degree-$g^{g+1}$ covers.
+It is not a classification of arbitrary finite scalar twists of the
+Raynaud local systems, arbitrary larger trivializing covers, or all
+genera. In particular, Prill exceptionality by itself does not furnish
+a finite cohomology orbit.
+
+\section{The cubic exception and its constant elliptic factor}
+There are two separate reasons that the cubic construction is special.
+First, its local symmetry has a one-dimensional constituent. The
+handle intertwiners $D,Q$ fix $u=e_0-\zeta e_1$. This is the odd
+constituent of the finite Weil representation, after a Heisenberg
+change of basis. More precisely, at an odd prime level $p$, put
+$h=1/2\in\mathbf F_p$ and $W=B^hA^h$. Conjugating $D,Q$ by $W$
+recenters their quadratic phases and gives the standard Weil operators
+up to scalars. At $p=3$,
+\[
+ W(e_1-e_2)=B^2A^2(e_1-e_2)=e_0-\zeta e_1.
+\]
+The odd Weil constituent has dimension $(p-1)/2$, so it is a line
+exactly when $p=3$. For the standard decomposition and irreducibility
+see B. Liu and Q. Zhang, \emph{Uniqueness of certain Fourier--Jacobi
+models over finite fields}, \S2.2,
+\href{https://arxiv.org/abs/1810.11901}{arXiv:1810.11901}.
+This explains Fu's tensor line; it does not rule out other
+cohomological constructions at larger levels, and the prime-level
+statement should not be applied to even or composite levels.
+
+Second, genus three is the smallest closed genus for the standard
+cubic central commutators. A finite-orbit cocycle is locally exact on
+each handle, with potentials $c_i$. In genus three its surface relation
+is just $c_1+\zeta c_2+\zeta^2c_3=0$; the potentials can differ, giving
+a nonzero global class. In larger admissible cubic genus, the same
+three-handle boundary occurs as a proper separating curve. Its twist
+forces the same equation on every triple of handles. These additional
+conditions make all local potentials agree, as proved above. Thus a
+global closing condition in genus three becomes an obstructing family
+of separating-curve periods in larger genus.
+
+There is also a precise geometric interpretation of the surviving
+class. The following is an additional deduction, rather than a
+statement explicitly proved in Fu's manuscript.
+\begin{theorem}
+The total rational finite part of the degree-$81$ cover in Fu's
+construction has dimension exactly two. After a finite base change
+of the family, its maximal constant Jacobian part is an elliptic curve
+with $j=0$.
+\end{theorem}
+\begin{proof}
+For the cubic two-handle coefficient space $U\otimes U$, the norm
+equations for the identity marking and prefixes of
+\[
+ \nu_1,\alpha_2,\alpha_2,\nu_2,\tau_1,\alpha_1
+\]
+have successive ranks $14,19,22,22,24,25,26$ modulo $7$, with
+$\zeta=2$. There are $36$ cochain variables and nine coboundaries.
+A tenth independent solution has first handle potential zero and
+second handle potential $u\otimes u$. Its norm periods vanish
+over $\mathbf Q(\zeta)$, and its period on $[a_1,a_2]$ has
+$e_{00}$ coordinate $1$, proving it is not a coboundary.
+The exact verification is supplied in the certificate directory:
+\begin{center}
+\small\texttt{cubic\_local\_survivor\_exact.py}.
+\end{center}
+Consequently the characteristic-zero kernel is exactly the
+coboundaries plus this one line.
+
+Now let a finite global class in genus three have handle potentials
+$c_1,c_2,c_3$. Set $d=c_2-c_1$ and $d'=c_3-c_2$.
+Restricting to handles $1,2$ and $2,3$ and applying the local kernel
+description gives
+\[
+ d\in Fu_1\otimes Fu_2\otimes U_3,
+ \qquad d'\in U_1\otimes Fu_2\otimes Fu_3.
+\]
+The surface relation gives $d'=\zeta d$. Thus both belong to
+$F(u_1\otimes u_2\otimes u_3)$, and the global finite part has
+dimension at most one over $F$. Fu's class proves equality.
+
+The permutation representation of the degree-$81$ cover decomposes
+into $27$ one-dimensional characters and one copy each of $V_\rho$
+and $V_{\rho^\vee}$. The character summands have zero finite part;
+each of the last two contributes one complex dimension. Hence the
+total rational finite part has dimension two. After killing its finite
+monodromy, the fixed-part theorem gives a constant polarized Hodge
+structure of weight one, and hence a constant elliptic isogeny factor.
+
+Finally, the central element $\zeta I$ normalizes $K$, so it gives an
+actual order-three deck automorphism of the degree-$81$ cover.
+On the constant part its eigenvalues are $\zeta,\zeta^2$.
+The associated constant elliptic abelian subvariety therefore has a
+nontrivial order-three automorphism preserving the origin, forcing
+$j=0$.
+\end{proof}
+
+This identifies the constant elliptic factor, but does not yet give an
+explicit algebraic formula or degree for a map from the covering
+curve to that elliptic curve. The Raynaud section nonvanishing alone
+does not provide such a constant Hodge substructure. For the changing
+levels $m=g\geq4$, the finite-orbit vanishing established in this note
+still uses the stated certificates; no uniform theorem for all levels
+is claimed.
+
+\section{Reproduction and limits}
+The exact scripts are in \texttt{certificates/}. The genus-four and
+Prill-cover drivers require NumPy and a C++17 compiler; the other
+drivers use the Python standard library. Finite-field ranks certify
+characteristic-zero lower bounds, not finiteness of orbits.
+The conclusions concern the specified covers and coefficient systems;
+they do not settle Putman--Wieland for arbitrary higher-genus covers.
+
+\paragraph{Sources for the starting construction and conventions.}
+Y. Fu, \emph{On the (in)finiteness of fixed characters in genus 3},
+version 2, supplied November 4, 2026, Sections 2--4 and Appendix A.
+The mapping class substitutions agree with G. Cousin and V. Heu,
+\emph{Algebraic isomonodromic deformations and the mapping class group},
+Lemma 6.2.1 and Table 3,
+\href{https://arxiv.org/abs/1612.05779}{arXiv:1612.05779}.
+The obstruction arguments and rank calculations above were developed
+during this investigation.
+\end{document}

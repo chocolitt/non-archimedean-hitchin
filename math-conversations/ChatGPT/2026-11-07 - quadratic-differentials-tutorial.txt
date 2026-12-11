@@ -1,0 +1,1395 @@
+Quadratic Differentials Tutorial
+================================
+ChatGPT web chats
+
+
+── USER  1   ·   2026-11-07 08:36 EST ──
+
+Can you give me a tutorial on quadratic differentials on Riemann surfaces?
+
+
+── ASSISTANT ──
+
+A quadratic differential is a holomorphic tensor
+\[
+q\in H^0(X,K_X^{\otimes 2}),
+\]
+but it is useful to understand it simultaneously as **a flat geometry, a pair of measured foliations, and deformation data for the complex structure of \(X\)**.
+
+The construction connecting these viewpoints is
+\[
+\boxed{w=\int\sqrt q.}
+\]
+Away from zeros and poles, this gives a local coordinate in which \(q=dw^2\). Much of the theory comes from understanding how these coordinates fit together and what happens where they break down.
+
+I’ll assume familiarity with Riemann surfaces, line bundles, and Riemann–Roch, but develop the geometric terminology from scratch. Unless otherwise specified, \(X\) is compact and \(q\neq 0\).
+
+## 1. The definition and its first consequences
+
+In a local holomorphic coordinate \(z\), a quadratic differential has the form
+\[
+q=\phi(z)\,dz^2.
+\]
+Here \(dz^2\) means \(dz\otimes dz\). Under a coordinate change \(z=z(u)\), its coefficient transforms by
+\[
+q=\phi(z(u))\left(\frac{dz}{du}\right)^2du^2.
+\]
+
+Thus a quadratic differential assigns a complex number \(q(v,v)\) to a real tangent vector \(v\), quadratically in \(v\). We will extract a metric and distinguished tangent directions from this complex number.
+
+Write
+\[
+Q(X)=H^0(X,K_X^2).
+\]
+Riemann–Roch gives
+\[
+\dim_{\mathbf C}Q(X)=
+\begin{cases}
+0,&g=0,\\
+1,&g=1,\\
+3g-3,&g\ge 2.
+\end{cases}
+\]
+
+The other immediate fact is
+\[
+\deg K_X^2=4g-4.
+\]
+Consequently, for any nonzero meromorphic quadratic differential,
+\[
+\boxed{\sum_{p\in X}\operatorname{ord}_p(q)=4g-4.}
+\]
+Poles count with negative order. A holomorphic quadratic differential on a genus-two curve, for example, has four zeros counted with multiplicity.
+
+One basic distinction will recur throughout: although \(q\) is **locally** the square of a holomorphic one-form away from its zeros, it need not be a square globally.
+
+---
+
+## 2. Natural coordinates, flat metrics, and foliations
+
+### The natural coordinate
+
+On a simply connected open set where \(\phi\neq 0,\infty\), choose a square root and define
+\[
+w(z)=\int^z\sqrt{\phi(\zeta)}\,d\zeta.
+\]
+Then
+\[
+dw=\sqrt{\phi(z)}\,dz,
+\qquad q=dw^2.
+\]
+
+Two such coordinates differ by
+\[
+w_2=\pm w_1+c.
+\]
+The sign comes from the choice of square root; the constant comes from integration.
+
+These are Euclidean translations and half-turns. For this reason, a quadratic differential gives what is called a **half-translation structure** on the complement of its singularities.
+
+If \(q=\alpha^2\) globally, we can consistently use primitives of \(\alpha\), and all the transition maps are translations. This is a *translation surface*.
+
+### The flat metric
+
+The Euclidean metric in the \(w\)-coordinate becomes
+\[
+ds_q^2=|dw|^2=|\phi(z)|\,|dz|^2.
+\]
+Thus lengths and areas are computed by
+\[
+\ell_q(\gamma)=\int_\gamma |\sqrt q|,
+\qquad
+\operatorname{Area}(X,q)=\int_X|q|
+=\int_X|\phi(z)|\,dx\,dy.
+\]
+
+The metric is flat away from zeros and poles. Its singularities will be cone points or infinite ends.
+
+For a holomorphic quadratic differential, the area is finite. The expression
+\[
+\|q\|_1=\int_X|q|
+\]
+is a norm on \(Q(X)\), and will later become the natural cotangent norm in Teichmüller theory.
+
+### Horizontal and vertical trajectories
+
+Write \(w=x+iy\). The two distinguished foliations are:
+
+| Foliation | Leaves in a natural coordinate | Transverse measure |
+|---|---|---|
+| Horizontal | \(y=\text{constant}\) | \(|dy|=|\operatorname{Im}\sqrt q|\) |
+| Vertical | \(x=\text{constant}\) | \(|dx|=|\operatorname{Re}\sqrt q|\) |
+
+Equivalently, a parametrized curve is horizontal when
+\[
+q(\dot\gamma,\dot\gamma)>0,
+\]
+and vertical when this quantity is negative real.
+
+In the original coordinate, the horizontal direction satisfies
+\[
+\arg\dot z=-\frac12\arg\phi(z)\pmod{\pi}.
+\]
+It is an **unoriented line field**: replacing \(\dot z\) by \(-\dot z\) makes no difference.
+
+The transverse measure is essential. A foliation records the leaves; a measured foliation also records how far apart nearby leaves are.
+
+For example, the horizontal foliation on
+\[
+(\mathbf R/c\mathbf Z)\times(0,h)
+\]
+has transverse width \(h\). The circumference \(c\) measures length **along** its leaves.
+
+### Scaling and rotation
+
+Multiplying \(q\) by \(a^2\), with \(a>0\), multiplies all lengths and transverse measures by \(a\), and area by \(a^2\).
+
+Multiplying \(q\) by \(e^{2i\theta}\) leaves the metric unchanged, but rotates the distinguished horizontal direction by \(-\theta\). In particular,
+\[
+\mathcal F_h(-q)=\mathcal F_v(q).
+\]
+
+So the flat metric alone forgets the phase of \(q\). The differential also specifies distinguished directions in that metric.
+
+---
+
+## 3. Zeros and poles: the local geometry
+
+### A zero of order \(k\)
+
+At a zero of order \(k\ge 0\), one can choose a holomorphic coordinate with
+\[
+q=z^k\,dz^2.
+\]
+On a suitable sector, the natural coordinate is
+\[
+w=\frac{2}{k+2}z^{(k+2)/2}.
+\]
+
+As \(\arg z\) turns through \(2\pi\), \(\arg w\) turns through \((k+2)\pi\). Therefore the metric has cone angle
+\[
+\boxed{(k+2)\pi.}
+\]
+
+You can also see this directly. Writing \(z=re^{i\theta}\) and
+\[
+\rho=\frac{2}{k+2}r^{(k+2)/2},
+\]
+the metric becomes
+\[
+ds_q^2
+=d\rho^2+
+\left(\frac{k+2}{2}\right)^2\rho^2\,d\theta^2.
+\]
+
+The horizontal trajectories incident to the zero lie along the rays
+\[
+\arg z=\frac{2\pi j}{k+2},
+\qquad j=0,\ldots,k+1.
+\]
+Thus an order-\(k\) zero is a **\((k+2)\)-pronged singularity** of the horizontal foliation. The vertical prongs lie halfway between the horizontal ones.
+
+For example, if
+\[
+q=z^2dz^2,
+\qquad w=\frac{z^2}{2},
+\]
+then the horizontal leaves satisfy
+\[
+\operatorname{Im}(z^2/2)=xy=\text{constant}.
+\]
+They are hyperbolas, with the coordinate axes forming the four horizontal prongs through the zero.
+
+The pictures below are in the original \(z\)-coordinate; the flat metric itself has the cone angles just computed.
+
+
+
+::chatgpt-content-reference{index="0" is_streaming="false"}
+
+
+
+### Simple poles are finite cone points
+
+The same calculation applies to
+\[
+q=\frac{dz^2}{z},
+\]
+with \(k=-1\). Its natural coordinate is \(w=2\sqrt z\), and the metric completion adds a cone point of angle \(\pi\).
+
+A simple pole is therefore at finite distance and has finite area near it.
+
+More generally, near a pole of order \(m\),
+\[
+ds_q\asymp r^{-m/2}|dz|,
+\qquad
+dA_q\asymp r^{-m}r\,dr\,d\theta.
+\]
+The relevant integrals are
+\[
+\int_0^\epsilon r^{-m/2}\,dr,
+\qquad
+\int_0^\epsilon r^{1-m}\,dr.
+\]
+Both are finite precisely when \(m<2\).
+
+This explains why **quadratic differentials with at most simple poles form the finite-area theory**.
+
+### Double poles are cylindrical ends
+
+A double pole has a local normal form
+\[
+q=a\,\frac{dz^2}{z^2},
+\qquad a\neq 0.
+\]
+Its natural coordinate is
+\[
+w=\sqrt a\,\log z.
+\]
+Going once around the puncture changes \(w\) by \(2\pi i\sqrt a\). The metric is consequently a half-infinite Euclidean cylinder, of circumference
+\[
+2\pi|\sqrt a|.
+\]
+
+The horizontal foliation depends on the phase of \(a\): negative real \(a\) gives circles, positive real \(a\) gives radial trajectories, and general \(a\) gives spirals. These distinctions are part of the local theory of meromorphic quadratic differentials. :chatgpt-content-reference{index="1"}
+
+A particularly useful normalization is
+\[
+\boxed{
+q=-\left(\frac{L}{2\pi}\right)^2\frac{dz^2}{z^2}.
+}
+\]
+Its horizontal circles all have circumference \(L\).
+
+### The divisor formula as Gauss–Bonnet
+
+For a differential with at most simple poles, an order-\(k\) singularity has curvature defect
+\[
+2\pi-(k+2)\pi=-k\pi.
+\]
+Summing gives
+\[
+\sum_p\bigl(2\pi-\text{cone angle at }p\bigr)
+=-\pi(4g-4)=2\pi\chi(X).
+\]
+
+Thus the algebraic identity \(\deg K_X^2=4g-4\) is exactly Gauss–Bonnet for the associated flat metric.
+
+---
+
+## 4. The canonical square-root cover
+
+The sign ambiguity in \(\sqrt q\) can be removed by passing to a double cover.
+
+Over the complement of the zeros and poles, let
+\[
+\pi:\widehat X\longrightarrow X
+\]
+parametrize the two choices of square root of \(q\). This extends to a compact, possibly disconnected, double cover carrying a meromorphic one-form \(\omega\) such that
+\[
+\boxed{\pi^*q=\omega^2.}
+\]
+The deck involution \(\iota\) satisfies
+\[
+\iota^*\omega=-\omega.
+\]
+
+This is often called the **canonical double cover**, **orientation cover**, or **square-root cover**.
+
+### Where does it branch?
+
+Suppose \(q\) has order \(k\) at a point.
+
+If \(k\) is even, a local square root exists on the punctured neighborhood and returns to itself around the point. There are two unramified points above it.
+
+If \(k\) is odd, the square root changes sign around the point, so the cover branches there.
+
+Hence
+\[
+\boxed{\text{The cover branches exactly at odd-order zeros and poles.}}
+\]
+
+At a branch point, write \(z=t^2\). Then, ignoring a nonvanishing holomorphic factor,
+\[
+\pi^*q
+=(t^2)^k(2t\,dt)^2
+=4t^{2k+2}dt^2,
+\]
+so
+\[
+\omega=2t^{k+1}dt.
+\]
+
+This gives useful checks:
+
+- A simple zero of \(q\) becomes a **double zero** of \(\omega\).
+- A simple pole of \(q\) becomes a **regular point** of \(\omega\).
+- An even-order singularity of order \(2r\) gives two points where \(\omega\) has order \(r\).
+
+In particular, if \(q\) has at most simple poles, \(\omega\) is holomorphic on the compact cover.
+
+### The genus
+
+If the cover is connected and there are \(b\) odd-order singularities, Riemann–Hurwitz gives
+\[
+2g(\widehat X)-2=2(2g(X)-2)+b,
+\]
+or
+\[
+\boxed{g(\widehat X)=2g-1+\frac b2.}
+\]
+
+For a holomorphic quadratic differential with \(4g-4\) simple zeros,
+\[
+g(\widehat X)=4g-3.
+\]
+
+### Even zeros do not guarantee a global square
+
+The cover is disconnected exactly when \(q=\alpha^2\) for a global meromorphic one-form \(\alpha\). Then
+\[
+\widehat X=X\sqcup X,
+\]
+with forms \(\alpha\) and \(-\alpha\).
+
+All orders being even only implies that the cover is unramified; it can still be a nontrivial connected étale cover.
+
+Algebraically, if
+\[
+\operatorname{div}(q)=2D,
+\]
+then
+\[
+L=K_X\otimes\mathcal O_X(-D)
+\]
+is a two-torsion line bundle. A global square root exists precisely when \(L\) is trivial.
+
+### Relation to the spectral curve
+
+When \(q\) is holomorphic, consider
+\[
+Y_q=\{(x,\xi)\in T^*X:\xi^2=q(x)\}.
+\]
+Locally this is
+\[
+p^2=\phi(z).
+\]
+
+If all zeros of \(q\) are simple, \(Y_q\) is smooth and equals the canonical cover. The one-form \(\omega\) is the restriction of the Liouville form
+\[
+\lambda=p\,dz.
+\]
+
+At a multiple zero, however, the local equation is
+\[
+p^2=z^k,
+\]
+which is singular for \(k\ge 2\). The canonical cover is then the **normalization** of the spectral curve. This distinction matters whenever zeros collide.
+
+For meromorphic \(q\), this cotangent-bundle picture applies over the complement of the poles; the compactified cover generally does not lie in \(T^*X\) above them.
+
+---
+
+## 5. Two global examples
+
+### Example A: a flat torus
+
+Let
+\[
+X=\mathbf C/\Lambda.
+\]
+Every holomorphic quadratic differential is
+\[
+q=c\,dz^2.
+\]
+It is globally a square, and has no zeros.
+
+For \(q=dz^2\), the trajectories are straight lines modulo \(\Lambda\). Horizontal trajectories are closed exactly when
+\[
+\Lambda\cap\mathbf R\neq\{0\}.
+\]
+Otherwise they are dense.
+
+Already on a torus, changing the direction changes the global dynamics dramatically, even though the local geometry remains Euclidean everywhere.
+
+### Example B: a sphere with four simple poles
+
+On \(\mathbf P^1\), consider
+\[
+q=\frac{c\,dz^2}{z(z-1)(z-t)},
+\qquad
+c\neq 0,\quad t\notin\{0,1\}.
+\]
+It has simple poles at
+\[
+0,\quad 1,\quad t,\quad\infty
+\]
+and no zeros. This matches the divisor degree \(-4\).
+
+Its canonical cover is the elliptic curve
+\[
+E_t:\quad y^2=z(z-1)(z-t),
+\]
+and
+\[
+\omega=\sqrt c\,\frac{dz}{y}
+\]
+satisfies
+\[
+\omega^2=\pi^*q.
+\]
+
+Thus the singular flat sphere is the quotient of a flat torus by its involution. It has four cone points of angle \(\pi\): the familiar **pillowcase geometry**.
+
+This example connects almost every construction so far: meromorphic differentials, finite-area cone metrics, branching, elliptic curves, and square roots.
+
+---
+
+## 6. Periods and coordinates on moduli spaces
+
+A quadratic differential itself is not integrated along curves in the way a one-form is. The relevant integrals are periods of \(\sqrt q\), made single-valued on the canonical cover:
+\[
+Z_\gamma=\int_\gamma\omega.
+\]
+
+Assume here that \(q\) has at most simple poles, so \(\omega\) is holomorphic.
+
+### Periods as Euclidean displacement
+
+A **saddle connection** is a straight geodesic segment joining singularities, with no singularity in its interior.
+
+Choose a lift of such a segment to \(\widehat X\). Then
+\[
+Z_\gamma=\int_\gamma\omega
+\]
+is its displacement in a developed Euclidean coordinate. Therefore
+\[
+\ell_q(\gamma)=|Z_\gamma|,
+\qquad
+\text{direction}=\arg Z_\gamma\pmod{\pi}.
+\]
+
+Horizontal saddle connections have real periods; vertical ones have purely imaginary periods.
+
+For an arbitrary curved path, however, its length is \(\int|\omega|\), which need not equal \(|\int\omega|\). Likewise, transverse measure involves \(\int|\operatorname{Im}\omega|\), where cancellation is forbidden.
+
+### Relative periods
+
+Let \(\Sigma\subset X\) be the singularities, and
+\[
+\widehat\Sigma=\pi^{-1}(\Sigma).
+\]
+Paths between these points contribute **relative** periods, so the natural cohomology space is
+\[
+H^1(\widehat X,\widehat\Sigma;\mathbf C).
+\]
+Because \(\iota^*\omega=-\omega\), the relevant part is
+\[
+H^1(\widehat X,\widehat\Sigma;\mathbf C)^-.
+\]
+
+After making local markings, these periods give local coordinates on a stratum of quadratic differentials with prescribed singularity orders. One uses orbifold charts when automorphisms are present. :chatgpt-content-reference{index="2"}
+
+Geometrically, one can triangulate the surface by saddle connections. Their complex displacement vectors specify the Euclidean triangles and their gluings. Small compatible changes of these vectors deform the surface and differential.
+
+### Dimension of a stratum
+
+Let
+\[
+\mathcal Q(k_1,\ldots,k_n),
+\qquad
+k_i\ge-1,\quad
+\sum_i k_i=4g-4,
+\]
+denote a nonempty stratum of **nonsquare** quadratic differentials, with \(n\) singularities.
+
+Its complex dimension is
+\[
+\boxed{\dim_{\mathbf C}\mathcal Q(k_1,\ldots,k_n)=2g-2+n.}
+\]
+This formula is for nonsquares; square differentials belong to Abelian-differential strata with a different dimension formula. :chatgpt-content-reference{index="3"}
+
+Here is the cohomological count. If \(b\) singularities have odd order and \(e=n-b\) have even order, then
+\[
+\dim H^1(\widehat X;\mathbf C)^-
+=2g(\widehat X)-2g=2g-2+b.
+\]
+Each pair of lifts of an even-order singularity contributes one further relative anti-invariant dimension. The total is
+\[
+2g-2+b+e=2g-2+n.
+\]
+
+For the principal holomorphic stratum, all \(4g-4\) zeros are simple, giving
+\[
+\dim_{\mathbf C}\mathcal Q(1^{4g-4})=6g-6.
+\]
+
+These coordinates vary **both \(X\) and \(q\)**. On a fixed \(X\), the space \(Q(X)\) still has dimension \(3g-3\).
+
+---
+
+## 7. Why quadratic differentials govern Teichmüller theory
+
+There are two complementary explanations: an infinitesimal algebraic one and an explicit geometric one.
+
+### Cotangent vectors via Serre duality
+
+For \(g\ge2\), deformation theory gives
+\[
+T_X\mathcal T_g\simeq H^1(X,T_X).
+\]
+Serre duality then gives
+\[
+T_X^*\mathcal T_g
+\simeq H^0(X,K_X\otimes T_X^\vee)
+=H^0(X,K_X^2).
+\]
+
+Thus
+\[
+\boxed{T_X^*\mathcal T_g=Q(X).}
+\]
+
+Analytically, a tangent vector is represented by a Beltrami differential
+\[
+\mu(z)\,\frac{d\bar z}{dz},
+\]
+and the pairing with \(q=\phi(z)dz^2\) is
+\[
+\langle\mu,q\rangle
+=\int_X\mu(z)\phi(z)\,dx\,dy.
+\]
+The \(L^1\)-norm \(\int_X|q|\) is the cotangent norm dual to the infinitesimal Teichmüller norm. :chatgpt-content-reference{index="4"}
+
+For a pointed surface with marked divisor \(D\), the same argument replaces \(T_X\) by \(T_X(-D)\), giving
+\[
+T^*_{(X,D)}\mathcal T_{g,n}
+\simeq H^0(X,K_X^2(D)).
+\]
+This is why at most **simple** poles occur in the cotangent bundle of punctured Teichmüller space.
+
+### Stretching the natural coordinates
+
+Starting with \(q=dw^2\), \(w=x+iy\), define new coordinates
+\[
+w_t=e^t x+i e^{-t}y.
+\]
+
+These stretch horizontal lengths by \(e^t\) and shrink vertical lengths by \(e^{-t}\). Since the original transitions were \(w\mapsto\pm w+c\), the new coordinates again fit together to define a complex structure \(X_t\).
+
+Writing
+\[
+w_t=\cosh(t)w+\sinh(t)\bar w,
+\]
+we find
+\[
+\mu_w=\tanh t.
+\]
+In the original \(z\)-coordinate,
+\[
+\mu_z=\tanh(t)\frac{\overline{\phi(z)}}{|\phi(z)|}
+\]
+away from the zeros.
+
+For \(t\ge0\), the maximal quasiconformal dilatation is
+\[
+K=e^{2t}.
+\]
+Teichmüller’s extremal-map theorem implies that this construction gives geodesics:
+\[
+d_{\mathcal T}(X_s,X_t)=|t-s|.
+\]
+Every pair of distinct marked compact surfaces is joined by a Teichmüller map of this form, determined by a quadratic differential and a stretch factor. :chatgpt-content-reference{index="5"}
+
+There is a useful convention check here. Although horizontal **lengths** grow by \(e^t\), the horizontal **measured foliation** scales by \(e^{-t}\), because its transverse measure is \(|dy|\):
+\[
+\mathcal F_h(q_t)=e^{-t}\mathcal F_h(q),
+\qquad
+\mathcal F_v(q_t)=e^t\mathcal F_v(q).
+\]
+
+The same polygonal construction allows an action of \(\mathrm{GL}^+(2,\mathbf R)\) on half-translation surfaces. Teichmüller flow is the diagonal subgroup
+\[
+\begin{pmatrix}e^t&0\\0&e^{-t}\end{pmatrix}.
+\]
+
+---
+
+## 8. Hubbard–Masur: recovering a differential from one foliation
+
+So far, \(q\) has produced two measured foliations. A striking theorem says that, **once the complex structure is fixed, either one determines \(q\)**.
+
+Let \(S\) be the underlying marked topological surface. The space \(\mathcal{MF}(S)\) consists of measured foliations up to isotopy and Whitehead equivalence, which allows certain saddle connections to be collapsed or expanded.
+
+**Hubbard–Masur theorem.** For a fixed compact Riemann surface \(X\) of genus \(g\ge2\), the map
+\[
+Q(X)\longrightarrow\mathcal{MF}(S),
+\qquad q\longmapsto\mathcal F_h(q),
+\]
+is a homeomorphism, including the zero object on both sides. The same holds with the vertical foliation. :chatgpt-content-reference{index="6"}
+
+The equivalence relation matters: the theorem concerns measured-foliation classes, rather than a prescribed literal arrangement of every singular leaf.
+
+One way to understand what a measured foliation remembers is through its intersection function. For a simple closed curve class \(\gamma\),
+\[
+i(\mathcal F_h(q),\gamma)
+=
+\inf_{\gamma'\simeq\gamma}
+\int_{\gamma'}|\operatorname{Im}\sqrt q|.
+\]
+The absolute value makes this independent of local choices of square root.
+
+This suggests an analogy with Hodge theory. A real cohomology class determines a harmonic one-form once the conformal structure is fixed. Hubbard–Masur gives a nonlinear counterpart in which a measured foliation determines a quadratic differential.
+
+---
+
+## 9. Jenkins–Strebel differentials and extremal length
+
+### Closed trajectories and cylinder decompositions
+
+A holomorphic Jenkins–Strebel differential is one whose horizontal trajectories, outside a finite critical graph, fill Euclidean cylinders.
+
+Each cylinder has the form
+\[
+C_i=(\mathbf R/c_i\mathbf Z)\times(0,h_i),
+\qquad q=dw^2.
+\]
+Its core curves are horizontal, with circumference \(c_i\), and its height is \(h_i\).
+
+The associated measured foliation is represented by the weighted multicurve
+\[
+\mathcal F_h(q)=\sum_i h_i\gamma_i,
+\]
+where \(\gamma_i\) is the core curve of \(C_i\).
+
+Applying Hubbard–Masur to a weighted collection of disjoint essential curves gives a unique such differential on a fixed \(X\). In this formulation, the prescribed weights are **cylinder heights**.
+
+### Extremal length
+
+For an essential simple closed curve \(\gamma\), define
+\[
+\operatorname{Ext}_X(\gamma)
+=
+\sup_\rho
+\frac{\ell_\rho(\gamma)^2}{\operatorname{Area}_\rho(X)}.
+\]
+Here \(\rho\) ranges over conformal metrics of finite positive area, and \(\ell_\rho(\gamma)\) is the infimum of lengths in its free homotopy class.
+
+Extremal length extends to measured foliations, homogeneously of degree two. If \(q\) is the Hubbard–Masur differential of \(F\), then
+
+\[
+\boxed{\operatorname{Ext}_X(F)=\int_X|q|.}
+\]
+
+Thus the area of a quadratic differential has an intrinsic conformal interpretation.  [math.uchicago.edu: latticepoints7.dvi, https://math.uchicago.edu/~eskin/latticepoints7.pdf?utm_source=chatgpt.com]
+
+The cylinder calculation makes the normalization transparent. A Euclidean cylinder of circumference \(c\) and height \(h\) has modulus \(h/c\), so its core curve has extremal length
+
+\[
+\operatorname{Ext}(\gamma)=\frac ch.
+\]
+
+Its horizontal measured foliation is \(h\gamma\), and therefore
+
+\[
+\operatorname{Ext}(h\gamma)
+=h^2\frac ch
+=ch
+=\operatorname{Area}(C).
+\]
+
+### Strebel differentials with prescribed puncture perimeters
+
+There is another standard version of Strebel’s theorem.
+
+Fix a pointed compact surface
+
+\[
+(X;p_1,\ldots,p_n),
+\qquad n\ge1,\quad 2g-2+n>0,
+\]
+
+and positive numbers \(L_1,\ldots,L_n\). There is a unique meromorphic quadratic differential whose complement of the critical graph consists of \(n\) punctured disks, each filled by closed horizontal trajectories of circumference \(L_i\), with a double pole at \(p_i\).  [ems.press: 2197_21-2_#564-538 115..158, https://ems.press/content/serial-article-files/39689?nt=1&utm_source=chatgpt.com]
+
+Near \(p_i\), its principal term is
+
+\[
+q=-\left(\frac{L_i}{2\pi}\right)^2\frac{dz^2}{z^2}.
+\]
+
+Each punctured disk is a half-infinite cylinder.
+
+The critical graph is a **metric ribbon graph**:
+
+- Vertices are zeros of \(q\).
+
+- An order-\(k\) zero has valence \(k+2\).
+
+- Edges are horizontal saddle connections, with their \(q\)-lengths.
+
+- The orientation of \(X\) gives a cyclic order of half-edges at each vertex.
+
+Conversely, one can reconstruct the pointed Riemann surface by attaching the appropriate cylinders to this metric ribbon graph. This gives combinatorial descriptions of moduli spaces with positive perimeter data.  [math.ucdavis.edu: https://www.math.ucdavis.edu/~mulase/texfiles/1997moduli.pdf, https://www.math.ucdavis.edu/~mulase/texfiles/1997moduli.pdf?utm_source=chatgpt.com]
+
+These double-pole Strebel differentials have infinite area. They are distinct from the finite-area differentials used as cotangent vectors to punctured Teichmüller space.
+
+### Closed trajectories do not imply rational periods
+
+Periodic trajectories impose geometric conditions on periods, without an automatic arithmetic rationality condition.
+
+For example, take the area-one torus
+
+\[
+X=\mathbf C/
+\left(\sqrt2\,\mathbf Z+\frac{i}{\sqrt2}\mathbf Z\right),
+\qquad q=dz^2.
+\]
+
+Every horizontal trajectory is closed, but \(\omega=dz\) has the real period
+
+\[
+\int_A\omega=\sqrt2.
+\]
+
+More generally, replacing \(q\) by \(a^2q\) preserves its unmeasured horizontal trajectories and multiplies every square-root period by \(a\). Any rationality assertion requires additional data or constraints.
+
+---
+
+## 10. Connections to Higgs bundles and harmonic maps
+
+### Rank-two Higgs bundles
+
+Let
+
+\[
+\theta:E\longrightarrow E\otimes K_X
+\]
+
+be a trace-free rank-two Higgs field. Set
+
+\[
+q=-\det\theta=\frac12\operatorname{tr}(\theta^2).
+\]
+
+Then
+
+\[
+\det(\lambda-\theta)=\lambda^2-q,
+\]
+
+so the spectral curve is exactly
+
+\[
+\lambda^2=q.
+\]
+
+Thus the square-root cover introduced to orient the flat geometry is also the cover on which the Higgs field has eigenforms
+
+\[
++\sqrt q,\qquad-\sqrt q.
+\]
+
+For generic \(q\), fixing the determinant of \(E\) makes the Hitchin fiber a torsor for the Prym variety of \(\widehat X\to X\). Its dimension is
+
+\[
+g(\widehat X)-g=(4g-3)-g=3g-3,
+\]
+
+matching the dimension of the Hitchin base \(Q(X)\).  [pagine.dm.unipi.it: https://pagine.dm.unipi.it/~a019210/Hitchin_Self-duality%20Equation%20on%20a%20Riemann%20surface.pdf, https://pagine.dm.unipi.it/~a019210/Hitchin_Self-duality%20Equation%20on%20a%20Riemann%20surface.pdf?utm_source=chatgpt.com]
+
+There is also a very explicit construction in the reverse direction. Choose a square root \(K_X^{1/2}\), and put
+
+\[
+E=K_X^{1/2}\oplus K_X^{-1/2},
+\qquad
+\theta=
+\begin{pmatrix}
+0&q\\
+1&0
+\end{pmatrix}.
+\]
+
+The bundle degrees make each entry meaningful, and
+
+\[
+-\det\theta=q.
+\]
+
+### Hopf differentials of harmonic maps
+
+For a harmonic map
+
+\[
+u:X\longrightarrow M
+\]
+
+to a Riemannian manifold, define the Hopf differential by
+
+\[
+\operatorname{Hopf}(u)
+=
+\langle u_z,u_z\rangle_{\mathbf C}\,dz^2,
+\]
+
+using the complex-bilinear extension of the target metric.
+
+Harmonicity implies that this quadratic differential is holomorphic. Its vanishing is the condition that \(u\) be weakly conformal; where it is nonzero, its foliations describe principal stretching directions.
+
+For a fixed compact \(X\) of genus \(g\ge2\), Wolf’s theorem says that the Hopf differentials of the harmonic maps from \(X\) to marked hyperbolic surfaces give a homeomorphism
+
+\[
+\mathcal T_g\longrightarrow Q(X).
+\]
+
+This provides another global parametrization involving the same vector space of quadratic differentials.  [pagine.dm.unipi.it: https://pagine.dm.unipi.it/~a019210/Wolf_Teichmuller%20theory%20of%20harmonic%20maps.pdf, https://pagine.dm.unipi.it/~a019210/Wolf_Teichmuller%20theory%20of%20harmonic%20maps.pdf?utm_source=chatgpt.com]
+
+Measured foliations also lead to harmonic maps to trees. Collapsing the lifted leaves on the universal cover, using transverse measure as distance, produces the dual \(\mathbf R\)-tree. Locally, collapsing vertical leaves is the map
+
+\[
+w\longmapsto\operatorname{Re}w.
+\]
+
+With the Hopf convention above, its Hopf differential is \(q/4\). This relationship between foliations, trees, and quadratic differentials is central to harmonic-map approaches to the subject.  [mwolf40.math.gatech.edu: Meromorphic quadratic differentials and measured foliations on a Riemann surface, https://mwolf40.math.gatech.edu/meroQD.pdf?utm_source=chatgpt.com]
+
+---
+
+## 11. Three useful exercises
+
+These calculations bring together several parts of the tutorial.
+
+1. **A polynomial differential on the sphere.**
+  Let \(q=P(z)dz^2\), with \(\deg P=d\). Compute its order at infinity using \(u=1/z\), and check that the total divisor degree is \(-4\).
+  *Hint:* \(dz^2=u^{-4}du^2\).
+
+2. **A collision of zeros in genus two.**
+  Start with a holomorphic \(q\) having four simple zeros. Compute the genus of its square-root cover. Now let two zeros collide to form a double zero. Compute the genus of the normalization of the new spectral curve, and explain the change using the local equation \(p^2=z^2\).
+
+3. **Lattice periods and maps to elliptic curves.**
+  Suppose a holomorphic one-form \(\omega\) on a compact connected curve \(Y\) has every absolute period in a lattice \(\Lambda\subset\mathbf C\). Show that
+
+  \[
+  f(y)=\int_{y_0}^y\omega\pmod{\Lambda}
+  \]
+
+  defines a holomorphic map \(Y\to\mathbf C/\Lambda\), with \(\omega=f^*dz\). Identify its ramification in terms of the zeros of \(\omega\).
+
+### Further reading
+
+- **Subhojoy Gupta, [*Holomorphic quadratic differentials in Teichmüller theory*](https://arxiv.org/abs/1902.06406?utm_source=chatgpt.com).** A good continuation for the connections among flat geometry, Teichmüller maps, harmonic maps, and measured foliations.
+
+- **Alex Wright, [*Translation surfaces and their orbit closures: An introduction for a broad audience*](https://public.websites.umich.edu/alexmw/StonyBrookSurvey.pdf?utm_source=chatgpt.com).** Particularly useful for polygonal constructions, period coordinates, and dynamics.  [public.websites.umich.edu: https://public.websites.umich.edu/alexmw/StonyBrookSurvey.pdf, https://public.websites.umich.edu/alexmw/StonyBrookSurvey.pdf?utm_source=chatgpt.com]
+
+- **Arbarello–Cornalba, [*Jenkins–Strebel differentials*](https://ems.press/journals/rlm/articles/4095?utm_source=chatgpt.com).** A detailed treatment with a self-contained proof of the prescribed-double-pole theorem.  [EMS Press: Jenkins−Strebel differentials, https://ems.press/journals/rlm/articles/4095?utm_source=chatgpt.com]
+
+
+── USER  2   ·   2026-11-07 09:48 EST ──
+
+Can you explain more about saddle connections?
+
+
+── ASSISTANT ──
+
+Yes. **Saddle connections are finite straight segments joining singularities of the flat metric defined by a quadratic differential.** They provide the edges of triangulations, turn period integrals into visible geometry, and identify the parts of a surface that can collapse in a degeneration.
+
+There are several useful distinctions here: their endpoints can be the same zero; they can occur in any direction; and their straightness is measured in the coordinate \(w=\int\sqrt q\).
+
+## 1. The precise definition
+
+Let \(q\neq0\) be a holomorphic quadratic differential on a compact Riemann surface \(X\), and let \(\Sigma\) be its zero set. Recall that away from \(\Sigma\), the coordinates
+\[
+w=\int\sqrt q
+\]
+have transition maps \(w\mapsto\pm w+c\), and the associated metric is Euclidean:
+\[
+ds_q^2=|dw|^2.
+\]
+
+A **saddle connection** is a positive-length path
+\[
+\gamma:[0,L]\longrightarrow X
+\]
+such that:
+
+1. Its endpoints lie in \(\Sigma\).
+2. Its interior avoids \(\Sigma\).
+3. Its interior is straight in the natural coordinates.
+
+The endpoints are allowed to coincide. This is the standard definition used in the study of flat surfaces and their degenerations. :chatgpt-content-reference{index="0"}
+
+If parametrized by flat arc length, it has the local form
+\[
+w(\gamma(s))=w_0+e^{i\theta}s.
+\]
+Because coordinate changes can reverse the sign of \(w\), its direction is naturally
+\[
+\theta\in\mathbf R/\pi\mathbf Z.
+\]
+
+If simple poles are allowed, they are also included in \(\Sigma\): they are finite-distance cone points of angle \(\pi\). Poles of order at least two are at infinite distance and do not serve as endpoints of finite saddle connections.
+
+### Local straightness versus global distance
+
+A saddle connection need not minimize distance between its endpoints on \(X\). For example, a positive-length saddle connection from a zero \(p\) back to \(p\) certainly does not realize the distance \(d(p,p)=0\).
+
+It is a geodesic on its regular interior. It can travel around the topology of the surface before reaching its terminal singularity.
+
+### Why stop at a zero?
+
+At a regular point, a straight trajectory has a unique continuation. At a zero, the flat metric has cone angle greater than \(2\pi\), and there is no distinguished continuation of the regular straight-line flow through the cone point.
+
+Thus a path that goes
+\[
+p\longrightarrow r\longrightarrow s
+\]
+through three zeros is treated as a **chain of saddle connections**. The condition excluding interior singularities separates the individual pieces.
+
+### Why the name “saddle”?
+
+Consider
+\[
+q=z^2\,dz^2.
+\]
+Its natural coordinate is \(w=z^2/2\), so its horizontal trajectories satisfy
+\[
+\operatorname{Im}(z^2/2)=xy=\text{constant}.
+\]
+These are the familiar hyperbolas of a saddle, with the coordinate axes as separatrices. A horizontal trajectory connecting two such singularities is a saddle connection.
+
+Higher-order zeros give more-pronged versions of the same picture.
+
+---
+
+## 2. A concrete example: the regular octagon
+
+Take a regular Euclidean octagon and identify opposite sides by translations. The differential \(dw\) on the polygon descends to a holomorphic one-form \(\omega\), and
+\[
+q=\omega^2
+\]
+defines its flat geometry.
+
+All eight vertices become a single point \(p\). There is one face, four edges, and one vertex after identification, so
+\[
+\chi(X)=1-4+1=-2.
+\]
+Thus \(X\) has genus \(2\).
+
+Each octagon angle is \(3\pi/4\), so the angle at \(p\) is
+\[
+8\cdot\frac{3\pi}{4}=6\pi.
+\]
+Consequently, \(\omega\) has a double zero at \(p\), and \(q\) has an order-four zero.
+
+Now look at the segments in the diagram. Both a side and an interior diagonal joining vertices give saddle connections from \(p\) back to \(p\). The polygon displays their endpoints separately, while the quotient identifies them.
+
+
+
+::chatgpt-content-reference{index="1" is_streaming="false"}
+
+
+
+This example makes an important point: **a saddle connection is an arc in the singular flat surface, and its endpoints need not be distinct points of that surface.**
+
+An ordinary straight segment whose endpoints are regular points fails the endpoint condition. A regular closed geodesic also has a different role: it belongs to a cylinder of parallel closed geodesics, which we will discuss below.
+
+---
+
+## 3. Length and direction are encoded by one complex number
+
+Choose an orientation of a saddle connection \(\gamma\), and continue a choice of \(\sqrt q\) along its interior. Define its **holonomy vector**
+\[
+Z_\gamma=\int_\gamma\sqrt q.
+\]
+
+Equivalently, on the canonical cover
+\[
+\pi:\widehat X\to X,\qquad \pi^*q=\omega^2,
+\]
+choose a lift \(\widetilde\gamma\) and set
+\[
+Z_\gamma=\int_{\widetilde\gamma}\omega.
+\]
+
+Since the developed path is straight,
+\[
+Z_\gamma=e^{i\theta}L.
+\]
+Therefore
+\[
+\boxed{
+L_q(\gamma)=|Z_\gamma|,
+\qquad
+\theta=\arg Z_\gamma\pmod\pi.
+}
+\]
+
+The sign of \(Z_\gamma\) depends on the choices of orientation and square root. Its modulus and direction modulo \(\pi\) do not.
+
+In particular:
+
+- A horizontal saddle connection has real holonomy.
+- A vertical saddle connection has purely imaginary holonomy.
+- A saddle connection of direction \(\theta\) becomes horizontal for the rotated differential \(e^{-2i\theta}q\).
+
+Thus “saddle connection” usually allows all directions. When studying a specific foliation, one specifies *horizontal* or *vertical* saddle connections.
+
+### A period condition alone does not certify straightness
+
+For an arbitrary path \(\eta\),
+\[
+\left|\int_\eta\sqrt q\right|
+\leq \int_\eta|\sqrt q|.
+\]
+The right side is its length; the left side is its net developed displacement.
+
+Equality holds when the developed path travels in one direction without backtracking. This is exactly what makes the holonomy vector so informative for a saddle connection.
+
+For example, a general path can have real period while making vertical excursions whose contributions cancel. The reality of its period does not by itself say that the path is horizontal.
+
+### The relative-homology interpretation
+
+A lifted saddle connection gives a class in
+\[
+H_1(\widehat X,\widehat\Sigma;\mathbf Z),
+\qquad
+\widehat\Sigma=\pi^{-1}(\Sigma).
+\]
+This is why relative periods occur naturally: the path generally has boundary at zeros.
+
+Let \(\gamma_+\) and \(\gamma_-\) be the two lifts, with the same orientation downstairs. Since the deck involution sends \(\omega\) to \(-\omega\),
+\[
+\int_{\gamma_-}\omega=-\int_{\gamma_+}\omega.
+\]
+The anti-invariant relative cycle
+\[
+\delta_\gamma=\gamma_+-\gamma_-
+\]
+therefore satisfies
+\[
+\boxed{
+\int_{\delta_\gamma}\omega=2Z_\gamma.
+}
+\]
+
+If both endpoints of \(\gamma\) have odd order, they are branch points of the cover. The boundaries of the two lifts then agree, so
+\[
+\partial\delta_\gamma=0.
+\]
+In this case, a saddle connection downstairs produces an **absolute closed cycle upstairs**, and
+\[
+L_q(\gamma)=\frac12\left|\int_{\delta_\gamma}\omega\right|.
+\]
+
+For a connection between two simple zeros, this is the cycle that becomes a vanishing cycle when the zeros collide.
+
+---
+
+## 4. How many saddle connections are there?
+
+There are three different questions: how many in a fixed direction, how many of bounded length, and how many altogether.
+
+### Finitely many in one direction
+
+Fix a direction \(\theta\). At an order-\(k\) zero, there are \(k+2\) outgoing prongs in that direction. Each can either eventually hit a singularity or continue indefinitely.
+
+A saddle connection uses two prongs: one at each end. If it returns to its starting zero, it still uses two distinct prongs there.
+
+If the singularities have orders \(k_1,\ldots,k_n\), including simple poles with order \(-1\), then
+\[
+\#\{\text{saddle connections in direction }\theta\}
+\leq \frac12\sum_{i=1}^n(k_i+2).
+\]
+Using \(\sum_i k_i=4g-4\), this becomes
+\[
+\boxed{
+\#\{\text{saddle connections in a fixed direction}\}
+\leq 2g-2+n.
+}
+\]
+
+For the octagon surface, \(g=2\) and \(n=1\), so there are at most three in any given direction.
+
+There can also be none in a specified direction.
+
+### Finitely many of bounded length
+
+For every fixed flat surface and every \(R<\infty\),
+\[
+N_q(R):=\#\{\gamma:\gamma\text{ is a saddle connection},\ L_q(\gamma)\le R\}
+\]
+is finite. In particular, a surface with saddle connections has a positive shortest saddle-connection length. :chatgpt-content-reference{index="2"}
+
+For holomorphic \(q\), there is a useful geometric explanation. All cone angles are at least \(2\pi\), so the universal cover with its lifted metric is CAT(0). A lifted geodesic is determined by its endpoints. Fixing a lift of the initial zero, only finitely many lifts of zeros lie in a bounded metric ball. That gives finiteness. For simple poles, one can pass to the square-root cover, where the pulled-back one-form is holomorphic, retaining the preimages of poles as marked points.
+
+A deeper theorem of Masur gives a quadratic upper bound in the compact holomorphic setting:
+\[
+N_q(R)=O_q(R^2).
+\]
+So the number of long connections has a controlled growth rate. :chatgpt-content-reference{index="3"}
+
+### Their directions form a countable dense set
+
+Bounded-length finiteness implies countability of all saddle connections. For compact finite-area flat surfaces with singularities, their directions are nevertheless dense in the circle of directions. One can obtain this from the density of periodic-cylinder directions and the saddle connections on cylinder boundaries. :chatgpt-content-reference{index="4"}
+
+Thus a fixed direction typically has no saddle connection, even though every interval of directions contains directions that do.
+
+The unmarked flat torus is an exception to keep separate: it has no singularities, hence no saddle connections under this definition. One can include a regular point as a marked endpoint, as is often done.
+
+### Why this does not make the whole period group discrete
+
+The set of saddle-connection holonomy vectors is locally finite, but the group of **all periods** can be nondiscrete.
+
+The regular octagon already illustrates this. Normalize its side length to one. Its edge cycles have periods generating the same group as
+\[
+1,\quad i,\quad e^{i\pi/4},\quad e^{3i\pi/4}.
+\]
+Their integer combinations include
+\[
+\sqrt2=e^{i\pi/4}-e^{3i\pi/4},
+\qquad
+i\sqrt2=e^{i\pi/4}+e^{3i\pi/4}.
+\]
+The period group therefore contains
+\[
+(\mathbf Z+\sqrt2\,\mathbf Z)
++i(\mathbf Z+\sqrt2\,\mathbf Z),
+\]
+which is dense in \(\mathbf C\).
+
+So there are arbitrarily small nonzero periods, while every actual saddle connection has length bounded below. Those small periods come from cancellation in homology classes; the corresponding classes do not have representatives consisting of a single straight segment between singularities.
+
+---
+
+## 5. Saddle connections are the edges of flat triangulations
+
+A compact finite-area flat surface with a nonempty singular or marked set can be triangulated by saddle connections. More generally, a collection with disjoint interiors can be extended to such a triangulation. The resulting faces are genuine Euclidean triangles in natural coordinates. :chatgpt-content-reference{index="5"}
+
+These triangulations can have loop edges and repeated vertices. For instance, on the octagon surface every vertex of every triangle represents the same point \(p\).
+
+If there are \(n\) singularities, let \(E\) be the number of edges and \(F\) the number of triangles. Then
+\[
+3F=2E,\qquad n-E+F=2-2g,
+\]
+so
+\[
+E=6g-6+3n,\qquad F=4g-4+2n.
+\]
+
+For the octagon, \(g=2,n=1\), giving nine edges and six triangles. This is exactly what one gets by triangulating the octagon using five diagonals, together with its four pairs of boundary sides.
+
+### How this produces period coordinates
+
+Develop a triangle into \(\mathbf C\). Its three oriented edge vectors satisfy
+\[
+Z_1+Z_2+Z_3=0.
+\]
+Their complex values determine its Euclidean shape.
+
+For an entire triangulation, record the edge vectors, subject to triangle closure and compatibility across identified edges. For a quadratic differential, square-root choices introduce signs; on the canonical cover, these are handled by the anti-invariant condition.
+
+Small compatible changes of the vectors produce new Euclidean triangles. As long as the triangles remain nondegenerate, they glue to a nearby flat surface with the same combinatorics.
+
+This is the geometric content of period coordinates: one deforms a complex curve and differential by deforming finitely many Euclidean displacement vectors.
+
+### Persistence under deformation
+
+Choose a triangulation containing a particular saddle connection \(\gamma\). Small deformations of its triangle shapes preserve that edge. Thus **a saddle connection persists under sufficiently small deformations inside its stratum**, with its length and direction varying. :chatgpt-content-reference{index="6"}
+
+Its being horizontal imposes an additional equation:
+\[
+\operatorname{Im}Z_\gamma=0.
+\]
+Locally in period coordinates, this is a real linear condition.
+
+This separates two ideas that can otherwise seem contradictory:
+
+- Having this saddle connection in some direction is locally stable.
+- Having it in the prescribed horizontal direction is a real codimension-one condition.
+
+As one moves farther in moduli, a connection can cease to be represented by a single segment—for example, when its straight representative meets another zero and breaks into several pieces.
+
+---
+
+## 6. Their role in cylinders and directional dynamics
+
+Fix a direction, say horizontal.
+
+Suppose there is a regular horizontal closed geodesic. Nearby parallel trajectories are also closed, and together they fill a maximal flat cylinder
+\[
+C=(\mathbf R/c\mathbf Z)\times(0,h).
+\]
+
+At the boundaries, this family encounters singularities. The boundaries consist of horizontal saddle connections, possibly several concatenated together. :chatgpt-content-reference{index="7"}
+
+The distinction is geometric:
+
+- The cylinder’s core trajectories are smooth closed curves avoiding the zeros.
+- Its boundary saddle connections begin and end at zeros.
+
+For example, a boundary circle might be made of three saddle connections of lengths \(\ell_1,\ell_2,\ell_3\), with
+\[
+\ell_1+\ell_2+\ell_3=c.
+\]
+The circumference is the sum of the boundary edge lengths.
+
+### Periodic and minimal components
+
+For a translation surface, cutting along all saddle connections in a fixed direction decomposes the directional flow into pieces that are either cylinders or minimal components. In a minimal component, every trajectory defined for all time is dense in that component. The corresponding picture for quadratic differentials can be studied on the orientation cover. :chatgpt-content-reference{index="8"}
+
+This explains the role of saddle connections as boundaries between distinct dynamical regions.
+
+In particular, on a compact translation surface with zeros, absence of saddle connections in a direction implies that the directional flow is minimal. Minimality alone does not imply unique ergodicity: density of trajectories and uniqueness of an invariant probability measure are different properties. :chatgpt-content-reference{index="9"}
+
+For a Jenkins–Strebel differential, all the complementary pieces are cylinders. Its horizontal saddle connections form the edges of the critical ribbon graph.
+
+---
+
+## 7. What happens when a saddle connection shrinks?
+
+This is where the flat geometry connects especially directly to degeneration of differentials and spectral curves.
+
+### An explicit local calculation
+
+Consider the local family
+\[
+q_t=(t-z^2)\,dz^2,
+\qquad t>0.
+\]
+Its simple zeros are
+\[
+z=-\sqrt t,\qquad z=\sqrt t.
+\]
+
+The real segment
+\[
+\gamma_t=[-\sqrt t,\sqrt t]
+\]
+is a horizontal saddle connection: along its interior,
+\[
+q_t(\partial_x,\partial_x)=t-x^2>0.
+\]
+
+Choose the positive square root on the segment. Its holonomy is
+\[
+Z_{\gamma_t}
+=\int_{-\sqrt t}^{\sqrt t}\sqrt{t-x^2}\,dx.
+\]
+This is the area under a semicircle of radius \(\sqrt t\), so
+\[
+\boxed{
+Z_{\gamma_t}=L_{q_t}(\gamma_t)=\frac{\pi t}{2}.
+}
+\]
+
+Notice the different scales:
+\[
+\text{coordinate separation}=2\sqrt t,
+\qquad
+\text{flat length}=\frac{\pi t}{2}.
+\]
+The metric becomes small near the colliding zeros, so the flat length tends to zero faster than their coordinate separation.
+
+At \(t=0\),
+\[
+q_0=-z^2\,dz^2,
+\]
+and the two simple zeros merge into one double zero.
+
+This is a degeneration of the **zero pattern of the differential**. The underlying local Riemann surface remains a smooth disk. Such collisions can occur globally while the underlying compact curve remains smooth.
+
+### The spectral cover develops a node
+
+The corresponding local spectral curve is
+\[
+Y_t:\quad p^2=t-z^2.
+\]
+At \(t=0\),
+\[
+p^2+z^2=0,
+\]
+which is nodal. Indeed, with
+\[
+u=p+iz,\qquad v=p-iz,
+\]
+the family becomes
+\[
+uv=t.
+\]
+
+Lift the saddle connection to the two sheets and take their difference:
+\[
+\delta_t=\gamma_{t,+}-\gamma_{t,-}.
+\]
+Since the endpoints are branch points, this is a closed cycle. It is the vanishing cycle of the node.
+
+The tautological one-form is
+\[
+\omega_t=p\,dz,
+\]
+and the period is
+\[
+\boxed{
+\int_{\delta_t}\omega_t
+=2Z_{\gamma_t}
+=\pi t.
+}
+\]
+
+Thus the collapsing saddle connection downstairs gives a closed vanishing cycle upstairs, with an explicit period tending to zero. The base curve remains smooth in this local model, while the spectral curve becomes singular.
+
+### Several connections can be forced to shrink together
+
+A different example comes from gluing two flat tori along matching slits. Cutting each torus along a segment and gluing the slit banks crosswise gives a genus-two translation surface with two simple zeros of the one-form.
+
+The two seams are distinct saddle connections between those zeros. With compatible orientations, their difference bounds one of the slit tori, so they represent the same relative homology class. Their periods, and hence lengths, agree.
+
+Shrinking the slit therefore shrinks both connections simultaneously. In this example, the base surface tends to two tori joined at a node. The slit construction is a standard way to see this geometry explicitly. :chatgpt-content-reference{index="10"}
+
+More general shrinking configurations can collapse cylinders, pinch handles, or split the surface into components. The pattern of connections matters; one cannot determine the limiting stable curve merely from the fact that one visible segment is short. The analysis of these configurations is a main subject of Masur–Zorich’s work on the principal boundary. :chatgpt-content-reference{index="11"}
+
+---
+
+## 8. Short saddle connections detect escape in moduli
+
+To separate degeneration from simply scaling the whole metric, normalize
+\[
+\operatorname{Area}(X,q)=1.
+\]
+Define
+\[
+\operatorname{sys}_{\mathrm{sc}}(X,q)
+=\min_\gamma L_q(\gamma),
+\]
+the shortest saddle-connection length.
+
+The compactness criterion for a fixed stratum says that a closed family of unit-area surfaces in moduli is compact precisely when this quantity has a positive uniform lower bound. Thus short saddle connections detect escape toward the boundary of a stratum. :chatgpt-content-reference{index="12"}
+
+This boundary includes collisions of zeros, so it contains more phenomena than degeneration of the underlying Riemann surface alone.
+
+The effect of Teichmüller flow on a connection is particularly transparent. If
+\[
+Z_\gamma=a+ib,
+\]
+then under
+\[
+(x,y)\longmapsto(e^s x,e^{-s}y)
+\]
+its holonomy becomes
+\[
+Z_\gamma(s)=e^s a+i e^{-s}b.
+\]
+Consequently,
+\[
+\boxed{
+L_\gamma(s)^2=e^{2s}a^2+e^{-2s}b^2.
+}
+\]
+
+A vertical saddle connection contracts exponentially in forward time. A connection with both components nonzero first contracts and then expands, with its shortest length occurring at
+\[
+s=\frac12\log\left|\frac ba\right|.
+\]
+At that time,
+\[
+L_{\min}=\sqrt{2|ab|}.
+\]
+
+This gives a direct geometric way to study excursions of Teichmüller geodesics toward the boundary: follow the complex periods of saddle connections and ask when their Euclidean norms become small.

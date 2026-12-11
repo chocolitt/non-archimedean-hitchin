@@ -1,0 +1,3126 @@
+Verify rigid local systems integrality…
+=======================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-12-04 15:19 EST ──
+
+Check the proof of integrality of rigid local systems in spectral_lines_by_relative_trajectory_integration.tex exceedingly carefully. Use subagents to scrutinize every claim.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:20 EST ──
+
+I’ll locate the proof and its dependencies, then divide the argument among independent reviewers. I’ll check the cited results against their precise hypotheses and work through the proof myself before reporting any gaps.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:22 EST ──
+
+The arithmetic deduction from the proposed family checks out, including the case of a nonreduced isolated point. I also verified the harmonic-map citations. I’m now testing the geometric construction of the family, especially what happens when walls coincide or a curve in a pencil degenerates.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:23 EST ──
+
+The reviewers and I have traced the proof through curve existence, vanishing at apparent collisions, and the weighted transport. So far we haven’t found a fatal gap. I’ll use the PDF skill to prepare a separate, line-referenced report with the calculations behind that judgment. The manuscript will stay unchanged.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:26 EST ──
+
+I found a concrete exception to one sentence about the enlarged wall graph. An unused ray can end at a collision even though it is nonprimary. The length estimate rules out any contribution from that ray near the collision, which is what the proof needs. I’ll include the example and the precise correction in the report.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:29 EST ──
+
+The curve calculation checks out, including the dimension count and the Newton estimates. I also found a sign slip in the restriction lemma. The displayed reasoning uses the additive norm \(\nu=-\log\|\cdot\|\), and the text there says “log norm.” The proof of integrality only needs the ordinary case, where the sign is already fixed by the norm formula.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:30 EST ──
+
+I checked the uniformity needed for the pencil argument. Nearby wall intersections can have arbitrarily small positive action. What the proof needs is a lower bound for positive *limiting split actions*. A fixed annulus around each mark gives that bound, and I’ve written out why it still works when ray directions coalesce.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:33 EST ──
+
+The three independent reviews are complete. I’ve also checked that weighting the transport preserves relations around the discriminant and that the argument handles nonreduced isolated characters. I’m verifying the report’s references and equations against the unchanged source.
+
+
+── ASSISTANT   ·   2026-12-04 15:36 EST ──
+
+**I found no fatal gap in the proof of Theorem 20.3.1.** Three independent subagents and I scrutinized the argument, including its geometric dependencies and the cited harmonic-map theorems.
+
+I prepared a 13-page referee report with detailed checks and suggested corrections.
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/integrality_proof_review.pdf" purpose="output"}
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/integrality_proof_review.tex" purpose="output"}
+
+Two corrections are warranted.
+
+- **Lines 2546–2556.** The enlarged graph can contain nonprimary rays ending at a collision. I give an explicit counterexample in the report. The assertion is correct for rays supporting actual contributions, which suffices for the proof.
+- **Lines 3347–3350.** There is a sign slip if “log norm” means \(\log\|u\|\). The stated estimate holds for the additive norm \(-\log\|u\|\).
+
+The point I would most strongly recommend expanding is **Lemma 16.2.1**, particularly the uniform lower bound for positive limiting split actions. The report supplies an argument using fixed annuli that accommodates coalescing ray directions.
+
+The arithmetic conclusion checks out, including for nonreduced isolated characters. I also verified that the integrality argument is independent of the proposed full spectral correspondence and conditional dilation theorem.
+
+I left the original manuscript unchanged.
+
+
+── USER  2   ·   2026-12-04 15:42 EST ──
+
+Can you explain why the "abelianization" procedure in the note (for arbitrary spectral varieties) produces a microlocal sheaf?
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:42 EST ──
+
+I’ll trace how the note passes from the abelianized data to a sheaf, and check exactly what it proves about the microsupport at singular points.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:43 EST ──
+
+The key distinction is between the two transports in §17. The diagonal transport gives the local system on the ordinary sheets. The second transport keeps the jumps needed at collisions. There’s a direct way to see why its local sheaves agree on overlaps, using a quotient that removes the higher sheets.
+
+
+── ASSISTANT   ·   2026-12-04 15:43 EST ──
+
+The key point is that **the abelianization produces a filtration of a locally constant vector space by the real parts of the spectral primitives.** The individual summands jump as one crosses a wall, but the filtration does not. This filtration is precisely what one needs to construct a microlocal sheaf.
+
+Let me explain this, including what happens at singularities of the spectral variety.
+
+## 1. What abelianization produces
+
+Write \(S\subset T^*X\) for the reduced spectral variety. Fix a point \(y=(p,\xi)\in S\), and work over a small ball \(D\) about \(p\). Consider the group \(I\) of sheets specializing to \(y\).
+
+The tautological one-form admits a local primitive \(H\) near \(y\), normalized to vanish at \(y\). Write
+\[
+H_i(x)=H(x,\lambda_i(x)),\qquad h_i(x)=\operatorname{Re}H_i(x).
+\]
+
+Recall the two operations on crossing matrices in [§17.2 of the note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L4806).
+
+- Keeping the diagonal entries gives a local system \(L\) on the ordinary locus of \(S\).
+- Keeping also the entries whose charges are \(H_j-H_i\) gives a **constant vector space** \(W=W^p_I\) on \(D\), together with chamberwise decompositions
+  \[
+  W=\bigoplus_{i\in I}W_i(x),
+  \qquad W_i(x)\simeq L_{(x,\lambda_i(x))}.
+  \]
+
+The second construction is essential. It supplies the information needed to extend the microlocal object across the singularities of \(S\).
+
+## 2. The filtration is independent of the walls
+
+At a wall, the change of decomposition is given by a unipotent matrix \(J\), whose off-diagonal entries satisfy
+\[
+J_{ji}\ne 0
+\quad\Longrightarrow\quad
+H_j-H_i=e^{i\theta}a,\qquad a>0.
+\]
+Since \(\cos\theta>0\), this implies
+\[
+h_j>h_i.
+\]
+
+Consequently every wall crossing preserves the subspaces
+\[
+\boxed{\quad F_{>t}(x)=\bigoplus_{h_i(x)>t}W_i(x).\quad}
+\]
+
+For example, suppose there are two sheets, with \(h_1<h_2\), and the crossing replaces
+\[
+e_1\longmapsto e_1+ae_2,\qquad e_2\longmapsto e_2.
+\]
+The filtration on either side is
+\[
+F_{>t}=
+\begin{cases}
+W&t<h_1,\\
+Ke_2&h_1\le t<h_2,\\
+0&t\ge h_2.
+\end{cases}
+\]
+The shear is invisible in this filtration.
+
+Moreover, the strict inequality between heights persists in a neighborhood of the crossing. Thus the two descriptions of the filtration agree on a whole collar of the wall.
+
+## 3. Constructing the sheaf
+
+On \(D\times\mathbb R\), define a subsheaf of the constant sheaf \(\underline W\) by
+\[
+\mathcal F_{(x,t)}=F_{>t}(x).
+\]
+Its sections are locally constant vectors satisfying the indicated membership condition everywhere.
+
+The microlocal representative is
+\[
+\mathcal F[1].
+\]
+
+Indeed, in an ordinary splitting chart we have
+\[
+\mathcal F[1]\simeq
+\bigoplus_i W_i\otimes K_{\{t<h_i(x)\}}[1],
+\]
+where the sheaves on open subgraphs are extended by zero.
+
+Equivalently, in the localization at positive \(dt\)-covectors, the exact triangle
+\[
+\mathcal F\longrightarrow\underline W
+\longrightarrow\underline W/\mathcal F
+\xrightarrow{+1}
+\]
+identifies \(\mathcal F[1]\) with the quotient sheaf. In a splitting chart this quotient is
+\[
+\bigoplus_i W_i\otimes K_{\{t\ge h_i(x)\}}.
+\]
+
+This is the familiar sheaf quantization of a collection of graphs of exact one-forms.
+
+Its nonzero microsupport consists of the positive conormals
+\[
+(x,h_i(x);-\tau\,dh_i(x),\tau),\qquad \tau>0.
+\]
+Since \(dh_i=\operatorname{Re}\lambda_i\), these are exactly the conic lifts of the spectral sheets, with the sign convention of the note.
+
+The microstalk along the \(i\)th sheet is \(W_i\) in degree zero. Across a wall its continuation is the induced map on the corresponding graded quotient of the filtration, which is precisely ordinary continuation in \(L\).
+
+Thus we recover the abelianized local system microlocally.
+
+## 4. Why there are no additional singularities at collisions
+
+This is the substantive microsupport assertion.
+
+At the center \(p\), all sheets in our group have the same limiting covector \(\xi\). Subtract from the heights a common real linear function \(\ell\) with
+\[
+d\ell=\operatorname{Re}\xi.
+\]
+
+After shrinking \(D\), the resulting heights have derivatives of norm at most \(\epsilon\), for any prescribed \(\epsilon>0\).
+
+It follows that the allowed subspaces increase as one moves downwards sufficiently steeply in \(D\times\mathbb R\). More precisely, in the adjusted coordinates,
+\[
+t'-t<-\epsilon|x'-x|
+\quad\Longrightarrow\quad
+F_{>t}(x)\subseteq F_{>t'}(x').
+\]
+
+On each chamber this follows from the derivative bound. Across walls it follows from preservation of the filtration. At collisions one obtains the same assertion by approximation, using the strict height cuts.
+
+This means that \(\mathcal F\) comes from the topology of open sets stable under the corresponding downward cone. The [microsupport criterion for cone topologies, Lemma 2.6 of Schapira](https://arxiv.org/pdf/2505.10364#page=6), gives
+\[
+(\eta,\tau)\in\operatorname{SS}(\mathcal F)
+\quad\Longrightarrow\quad
+\tau\ge0,\qquad |\eta|\le\epsilon\tau.
+\]
+
+Letting \(\epsilon\) tend to zero and restoring the common linear function shows that the only possible nonzero covectors over the collision are
+\[
+\tau(dt-\operatorname{Re}\xi),\qquad \tau>0.
+\]
+
+These covectors actually occur by closedness of microsupport and the calculation on ordinary sheets.
+
+**In particular, neither the walls nor the singular locus of the spectral variety introduce extraneous components of the microsupport.** This is why the construction works for arbitrary collisions.
+
+## 5. Why the local representatives glue microlocally
+
+There is one further issue. The construction depended on the choice of center \(p\), and we must compare it with the construction centered at a nearby point \(q\).
+
+Group the sheets according to their actual points \(z\in S_q\), and write
+\[
+c_z=\operatorname{Re}H^p(z).
+\]
+
+The compatibility condition in [Definition 14.1.1](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L3682) says that near \(q\),
+
+- changes within a group are exactly the changes prescribed by the construction centered at \(q\),
+- changes between groups strictly increase the central height \(c_z\).
+
+Hence \(W^p_I\) has a locally constant filtration by these central heights, with canonical graded pieces
+\[
+\operatorname{gr}_c W^p_I
+\simeq
+\bigoplus_{z:\,c_z=c}W^q_z.
+\]
+
+Now microlocalize near the positive conormal corresponding to one particular \(z\).
+
+The groups of lower central height contribute zero there. The groups of strictly higher central height contribute a constant sheaf there, which vanishes upon microlocalization. Groups of the same height but different covectors are separated by their cotangent directions.
+
+We are therefore left precisely with the representative constructed at \(z\), translated in the \(t\)-coordinate by \(c_z\).
+
+This identification is canonical because it is induced by taking a graded quotient. For three nested charts the identifications agree by transitivity of taking successive quotients.
+
+This is the descent argument in [lines 3718–3745](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L3718).
+
+---
+
+## 6. What exactly is the resulting object?
+
+There is a distinction worth emphasizing. The construction gives compatible local \(K\)-valued microlocal sheaves on the spectral variety, using translation to identify different choices of primitives. It retains the microlocal extension data at singularities.
+
+It need not give a canonical single \(K\)-valued sheaf on \(X\times\mathbb R\). Indeed, the spectral primitives can have nonzero periods, and changes of splitting which are invisible at an individual microlocal germ can remain nontrivial in the global positive localization.
+
+The separate construction in §13.3 using
+\[
+\mathcal P_{(x,t)}=\{u\in E_x:\nu_x(u)>t\}
+\]
+does give a global object, with coefficients in the valuation ring. That is a different construction.
+
+The conceptual point of the abelianization procedure is that it replaces this non-archimedean norm filtration by a **finite-dimensional \(K\)-linear filtration whose jumps occur at the spectral primitives**. The triangularity of the wall crossings makes that filtration well-defined, and the cone estimate makes its microsupport precisely the spectral variety.
+
+
+── USER  3   ·   2026-12-04 15:52 EST ──
+
+Can you rigorously explain the construction in detail, as if to a graduate student unfamiliar with our context here?
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:52 EST ──
+
+I’ll build the construction from the ordinary one-sheet example, then work through the two points that need proof at a collision. Those are the existence of the sheaf with the prescribed stalks and the compatibility of its microlocal germs when the center changes.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 15:53 EST ──
+
+I found a way to write the overlap argument as a short exact sequence of ordinary sheaves before localizing. That makes the choice of splitting unnecessary. I’ll also use a two-sheet node to show how a shear can preserve every cut near a wall and still affect the sheaf at the collision.
+
+
+── ASSISTANT   ·   2026-12-04 15:56 EST ──
+
+Let me explain the construction from the beginning. I will assume familiarity with local systems, sheaves, and a little homological algebra, but no familiarity with microlocal sheaf theory, spectral networks, or non-archimedean harmonic maps.
+
+The main point is that there is a fairly elementary construction underlying the microlocal interpretation in the note. Once one has obtained the appropriate linear algebra from abelianization, the non-archimedean analysis plays essentially no further role.
+
+I will explain the passage from [Definition 14.1.1](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L3689) to a microlocal sheaf in detail. In particular, we will prove that the construction introduces no extraneous microsupport at singular points of the spectral variety and that the local constructions agree microlocally on overlaps.
+
+# 1. What is a microlocal sheaf on a spectral variety?
+
+## 1.1. The spectral variety
+
+Let \(X\) be a smooth complex variety, and let
+\[
+\pi:S\longrightarrow X
+\]
+be a finite subvariety of \(T^*X\). We suppose that every irreducible component of \(S\) dominates \(X\).
+
+Let \(U\subset X\) be the open set over which the number of distinct points of the fibers of \(S\) is maximal. Locally on \(U\), we can write
+\[
+S=\bigcup_{i=1}^d\Gamma_{\lambda_i},
+\]
+where the \(\lambda_i\) are distinct holomorphic one-forms on \(X\).
+
+We suppose that these one-forms are closed. Equivalently, \(S\) is generically Lagrangian for the usual holomorphic symplectic structure on \(T^*X\).
+
+We also allow each component of \(S\) to be equipped with a positive integer multiplicity. Write \(m_i\) for the multiplicity of the \(i\)th sheet.
+
+We would like to construct something resembling a local system on \(S\), of rank \(m_i\) on the \(i\)th sheet.
+
+If \(S\) is smooth, this is a reasonable description of what one expects, subject to the usual sign conventions in microlocal sheaf theory. If \(S\) is singular, a local system on the smooth locus is generally insufficient. There is additional information describing how the different branches interact at a singularity.
+
+Microlocal sheaf theory provides a natural home for precisely this additional information.
+
+## 1.2. Why introduce an extra real coordinate?
+
+Suppose first that
+\[
+S=\Gamma_\lambda
+\]
+is the graph of a single closed holomorphic one-form. Locally write
+\[
+\lambda=dH
+\]
+for a holomorphic function \(H\), and put
+\[
+h=\operatorname{Re}H.
+\]
+
+Consider the hypersurface
+\[
+\Sigma_h=\{(x,t)\in X\times\mathbb R:t=h(x)\}.
+\]
+
+Here and throughout the discussion of sheaves, we regard \(X\) as a real manifold.
+
+The conormal bundle to this hypersurface consists of multiples of the differential of its defining equation:
+\[
+d(t-h(x))=dt-dh.
+\]
+
+Its **positive conormal bundle** is
+\[
+\Lambda_h^+
+=
+\{(x,h(x);-\tau\,dh(x),\tau):\tau>0\}
+\subset T^*(X\times\mathbb R).
+\]
+
+Since
+\[
+dh=\operatorname{Re}\lambda,
+\]
+we can recover the original spectral sheet from this conormal bundle. Indeed, the real-part map identifies complex cotangent vectors on \(X\) with real cotangent vectors on the underlying real manifold.
+
+Explicitly, the map
+\[
+\begin{aligned}
+\{\tau>0\}\subset T^*(X\times\mathbb R)
+&\longrightarrow T^*X_{\mathbb R}\\
+(x,t;\eta,\tau)&\longmapsto (x,-\eta/\tau)
+\end{aligned}
+\]
+takes \(\Lambda_h^+\) to the graph of \(\operatorname{Re}\lambda\).
+
+The reason for introducing the extra variable \(t\) is that microsupports of sheaves are conic subsets of cotangent bundles. A spectral variety is generally not conic. The extra coordinate allows us to replace it locally by a conic Lagrangian.
+
+This operation is often called **contactification**, followed by passage to the positive conic lift.
+
+## 1.3. Local primitives at singular points
+
+We will need the preceding construction even when several sheets collide.
+
+Fix a point
+\[
+y=(p,\xi)\in S.
+\]
+After shrinking a ball \(D\) around \(p\), let \(S_y\) denote the part of \(S\) lying near \(y\), separated from the other points of \(S_p\).
+
+There is a continuous function
+\[
+H^p:S_y\longrightarrow\mathbb C
+\]
+which is holomorphic on the normalization, satisfies
+\[
+dH^p=\lambda_{\mathrm{taut}},
+\qquad H^p(y)=0,
+\]
+where \(\lambda_{\mathrm{taut}}\) denotes the tautological one-form restricted to \(S\).
+
+Here is one way to see this. Take a resolution
+\[
+f:\widetilde S\longrightarrow S.
+\]
+The pullback of the tautological form is a closed holomorphic one-form on \(\widetilde S\). It vanishes on tangent vectors to the fiber \(f^{-1}(y)\). A sufficiently small triangulated neighborhood of this fiber retracts onto it, so all periods of the form on this neighborhood vanish.
+
+We can therefore integrate the form, normalizing the resulting primitive to be zero on the fiber. The primitive descends after shrinking. Indeed, on the fiber product of two copies of the resolution, the difference of the two primitives is locally constant on each connected smooth stratum. Those strata whose closures meet the central fiber have difference zero. Properness and local finiteness allow us to discard the remaining strata by shrinking.
+
+Write
+\[
+H_i^p(x)=H^p(x,\lambda_i(x)),\qquad
+h_i^p(x)=\operatorname{Re}H_i^p(x)
+\]
+on the ordinary sheets belonging to this group.
+
+The corresponding positive conic lift is
+\[
+\boxed{
+\Lambda_y^+
+=
+\left\{
+(x,\operatorname{Re}H^p(z);
+-\tau\operatorname{Re}\zeta,\tau):
+z=(x,\zeta)\in S_y,\ \tau>0
+\right\}.
+}
+\]
+
+Our goal is to construct a sheaf on \(D\times\mathbb R\) whose nonzero microsupport is exactly \(\Lambda_y^+\).
+
+# 2. A little microlocal sheaf theory
+
+Let \(M\) be a real manifold and \(K\) a field. We work with sheaves of \(K\)-vector spaces, and, when necessary, their bounded derived category
+\[
+D^b(K_M).
+\]
+
+For the moment the field \(K\) can be arbitrary.
+
+## 2.1. Microsupport
+
+Very roughly, the microsupport of a sheaf records the directions in which its sections fail to propagate.
+
+More precisely, let
+\[
+\mathcal G\in D^b(K_M).
+\]
+Given a differentiable real-valued function \(\phi\) near \(x\in M\), consider the local cohomology complex
+\[
+\left(
+R\Gamma_{\{\phi\ge\phi(x)\}}\mathcal G
+\right)_x.
+\]
+
+This measures the failure of sections on the open side
+\[
+\{\phi<\phi(x)\}
+\]
+to determine sections near \(x\), including the corresponding higher cohomological obstructions.
+
+The microsupport
+\[
+\operatorname{SS}(\mathcal G)\subset T^*M
+\]
+is characterized as follows. A covector \((x,\eta)\) lies outside the microsupport if there is a neighborhood of \((x,\eta)\) in \(T^*M\) on which all such local cohomology complexes vanish for test functions with differential in that neighborhood.
+
+There are several basic facts we will use.
+
+1. The microsupport of a locally constant sheaf is contained in the zero section.
+2. Microsupport is closed and invariant under positive rescaling of cotangent vectors.
+3. For a direct sum,
+   \[
+   \operatorname{SS}(\mathcal G_1\oplus\mathcal G_2)
+   =
+   \operatorname{SS}(\mathcal G_1)\cup
+   \operatorname{SS}(\mathcal G_2).
+   \]
+4. For an exact triangle, the microsupport of any one term is contained in the union of the microsupports of the other two.
+
+## 2.2. The fundamental example
+
+Let us take
+\[
+M=\mathbb R
+\]
+with coordinate \(t\), and consider the sheaf
+\[
+K_{(-\infty,0)}.
+\]
+
+As usual, this denotes the constant sheaf on the indicated open subset extended by zero.
+
+Its stalks are
+\[
+(K_{(-\infty,0)})_t=
+\begin{cases}
+K&t<0,\\
+0&t\ge0.
+\end{cases}
+\]
+
+Its only nonzero microsupport directions are the **positive** multiples of \(dt\) at the origin.
+
+One can see the sign and the cohomological degree directly. Put
+\[
+\mathcal G=K_{(-\infty,0)}
+\]
+and let \(j:(-\infty,0)\hookrightarrow\mathbb R\) be the inclusion. The local cohomology triangle gives
+\[
+R\Gamma_{\{t\ge0\}}\mathcal G
+\longrightarrow
+\mathcal G
+\longrightarrow
+Rj_*j^*\mathcal G
+\xrightarrow{+1}.
+\]
+
+Taking the stalk at zero, the middle term is zero, and the third term is \(K\) in degree zero. Consequently
+\[
+\left(R\Gamma_{\{t\ge0\}}\mathcal G\right)_0
+\simeq K[-1].
+\]
+
+It follows that
+\[
+K_{(-\infty,0)}[1]
+\]
+has microstalk \(K\) in degree zero in the positive direction.
+
+The same calculation in the coordinate
+\[
+s=t-h(x)
+\]
+gives
+\[
+\operatorname{SS}\left(K_{\{t<h(x)\}}[1]\right)
+\setminus 0
+=
+\{(x,h(x);-\tau\,dh(x),\tau):\tau>0\}.
+\]
+
+Here \(\setminus 0\) means that we omit the zero section. The general open and closed half-space computations are recalled in [Guillermou–Schapira, Example 1.4](https://arxiv.org/pdf/1106.1576#page=7).
+
+Thus a single spectral sheet, equipped with a local system \(L\), has the natural local sheaf representative
+\[
+\boxed{
+p_X^{-1}L\otimes_K K_{\{t<h(x)\}}[1].
+}
+\]
+
+Its microstalk is precisely the fiber of \(L\).
+
+## 2.3. What does it mean to work microlocally?
+
+For a conic open subset \(\Omega\subset T^*M\), one considers the localization
+\[
+D^b(K_M;\Omega)
+=
+D^b(K_M)/
+\{\mathcal G:\operatorname{SS}(\mathcal G)\cap\Omega=\varnothing\}.
+\]
+
+In this category a morphism becomes an isomorphism whenever its cone has microsupport disjoint from \(\Omega\).
+
+In particular, when \(\Omega\) is contained in the region \(\tau>0\), locally constant sheaves become zero.
+
+This explains a useful alternative description of the fundamental example. The exact sequence
+\[
+0\longrightarrow K_{\{t<h\}}
+\longrightarrow K_{X\times\mathbb R}
+\longrightarrow K_{\{t\ge h\}}
+\longrightarrow0
+\]
+gives an isomorphism
+\[
+K_{\{t<h\}}[1]\simeq K_{\{t\ge h\}}
+\]
+in positive localization.
+
+A microlocal sheaf along a conic Lagrangian is, roughly, a collection of such local representatives, with compatible identifications after localization in neighborhoods of the individual covectors of the Lagrangian. One formalizes this by passing to the stack of microlocal categories.
+
+For our spectral variety we also identify charts differing by translation of the primitive in the \(t\)-coordinate.
+
+# 3. The output of abelianization
+
+Let us now return to the problem in the note.
+
+We begin with a \(K\)-local system \(E\) on \(X\), equipped with its harmonic norm. The spectral variety arises from the complex differentials of the apartment coordinates of this norm.
+
+The difficult geometric part of the abelianization argument produces the following data. For the present discussion, we take their existence as given.
+
+## 3.1. A local system on the ordinary spectral locus
+
+We have a local system
+\[
+L\quad\text{on}\quad S^\circ=S|_U
+\]
+of rank \(m_i\) on the \(i\)th sheet.
+
+In a neighborhood where the sheets are ordered, write
+\[
+L_i(x)=L_{(x,\lambda_i(x))}.
+\]
+
+This is the part of the abelianization one would expect even in the absence of singularities.
+
+## 3.2. A constant space at each collision
+
+Fix \(y=(p,\xi)\in S\), and consider the group \(I\) of sheets near \(y\).
+
+The construction produces a finite-dimensional vector space
+\[
+W=W^p_y
+\]
+of dimension
+\[
+\dim W=\sum_{i\in I}m_i.
+\]
+
+Over the ordinary part of a small ball \(D\) about \(p\), away from certain real hypersurfaces called walls, one has identifications
+\[
+\bigoplus_{i\in I}L_i(x)\xrightarrow{\sim} W
+\]
+which are locally parallel.
+
+Write \(W_i(x)\subset W\) for the image of the \(i\)th summand. Thus
+\[
+W=\bigoplus_{i\in I}W_i(x).
+\]
+
+Within a chamber these are constant subspaces. On crossing a wall, the decomposition may change.
+
+Let me recall where this constant space comes from. In [§17.2](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L4815), one considers the coordinate change \(T\) between the decompositions of the original local system on the two sides of a wall.
+
+There are two rules for modifying \(T\).
+
+- Retain only its diagonal blocks. This gives the transport of \(L\).
+- Retain its diagonal blocks and those off-diagonal blocks whose charges equal \(H_j^p-H_i^p\) within the group under consideration. This gives the transport defining \(W^p_y\).
+
+Lemma 17.2.1 proves that the second transport is flat on the entire ball, including across its discriminant. Since the ball is contractible, it gives a constant space.
+
+This is an important input. It allows us to compare the different subspaces \(W_i(x)\) as subspaces of one and the same vector space.
+
+## 3.3. The triangularity property
+
+Fix the phase \(\theta\) used in abelianization, with
+\[
+\cos\theta>0.
+\]
+
+The walls under consideration have equations
+\[
+H_j^p-H_i^p\in e^{i\theta}\mathbb R_{>0}.
+\]
+
+After identifying the ordinary sheet transports, the change of decomposition across a wall is given by a matrix
+\[
+J=1+(n_{ji})
+\]
+whose nonzero off-diagonal entries satisfy
+\[
+n_{ji}\ne0
+\quad\Longrightarrow\quad
+H_j^p-H_i^p=e^{i\theta}a,\qquad a>0.
+\]
+
+Taking real parts gives
+\[
+\boxed{
+n_{ji}\ne0\quad\Longrightarrow\quad h_j^p>h_i^p.
+}
+\tag{1}
+\]
+
+Thus an off-diagonal entry can only add a vector of strictly greater height.
+
+This elementary inequality is the principal algebraic ingredient in the construction of the microlocal sheaf.
+
+## 3.4. Compatibility when the center changes
+
+There is one further condition, which will be essential at singularities.
+
+Suppose \(q\in D\), and group the sheets near \(y\) according to the actual points
+\[
+z\in S_y\cap\pi^{-1}(q).
+\]
+
+Put
+\[
+c_z=\operatorname{Re}H^p(z).
+\]
+
+Near \(q\), the changes of decomposition have the following properties.
+
+1. Within the group specializing to \(z\), the changes agree with those defining the centered space \(W^q_z\).
+2. Between two different such groups, a nonzero change from the group of \(z\) to the group of \(z'\) requires
+   \[
+   c_{z'}>c_z.
+   \]
+
+This is condition (3) of Definition 14.1.1. Its verification for the output of abelianization appears at [the end of §17.3](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L4998).
+
+The strict inequality in the second condition is stronger than pointwise triangularity at nearby ordinary points. In particular, it rules out a change between distinct limiting groups whose height difference tends to zero at \(q\).
+
+# 4. Constructing the sheaf from the spectral data
+
+We now forget the original harmonic norm. All we will use is the preceding linear algebra.
+
+Fix \(y\) and \(p\) as above, and suppress the superscript \(p\) when there is no danger of confusion.
+
+## 4.1. The height filtration
+
+At an ordinary point \(x\) away from the walls, define
+\[
+V(x,t)=\bigoplus_{\substack{i\in I\\h_i(x)>t}}W_i(x)
+\subseteq W.
+\tag{2}
+\]
+
+For each \(x\), this is a decreasing filtration of the vector space \(W\), indexed by the real numbers.
+
+For example, if
+\[
+h_1(x)<h_2(x)<h_3(x),
+\]
+the filtration is
+\[
+W
+\supseteq W_2(x)\oplus W_3(x)
+\supseteq W_3(x)
+\supseteq 0.
+\]
+
+The first observation is the following.
+
+**Lemma 1.** *The filtration (2) is unchanged on crossing a wall, in the sense that the two chamberwise descriptions give the same subspace at the wall.*
+
+**Proof.** Fix \(t\). If \(h_i(x)>t\) and \(n_{ji}\ne0\), then by (1),
+\[
+h_j(x)>h_i(x)>t.
+\]
+Consequently
+\[
+J\left(\bigoplus_{h_i(x)>t}W_i\right)
+\subseteq
+\bigoplus_{h_i(x)>t}W_i.
+\]
+
+Since \(J\) is invertible, this inclusion is an equality.
+
+Moreover, every inequality \(h_j>h_i\) involved in this argument is strict. The same inequalities therefore persist on a sufficiently small neighborhood of the crossing. The two splittings give the same filtration on that neighborhood. \(\square\)
+
+Here is the simplest example. Suppose
+\[
+W=Ke_1\oplus Ke_2
+\]
+and the splitting changes across a wall by
+\[
+e_1\longmapsto e_1+ae_2,\qquad e_2\longmapsto e_2.
+\]
+
+If \(h_2>h_1\), then the filtration on both sides is
+\[
+V(x,t)=
+\begin{cases}
+W&t<h_1(x),\\
+Ke_2&h_1(x)\le t<h_2(x),\\
+0&t\ge h_2(x).
+\end{cases}
+\]
+
+The line indexed by the first sheet has changed. The filtration remembers the same upper line and the same quotient by that line.
+
+## 4.2. Defining the filtration at arbitrary points
+
+We must still give a meaning to (2) at points where the sheets collide, or where several walls meet.
+
+Fix \(q\in D\). As in §3.4, group the sheets by the points \(z\) above \(q\), and let \(c_z\) be their limiting heights.
+
+Suppose first that
+\[
+s\notin\{c_z:z\in S_y\cap\pi^{-1}(q)\}.
+\]
+
+After shrinking a neighborhood of \(q\), every sheet belonging to the group of \(z\) has height greater than \(s\) if \(c_z>s\), and less than \(s\) otherwise.
+
+It follows from compatibility under change of center that the subspace
+\[
+\bigoplus_{c_z>s}\ \bigoplus_{i\text{ specializing to }z}W_i(x)
+\]
+is constant for nearby general \(x\).
+
+Indeed, within a group we are taking either the whole group or zero. Between groups every permitted change goes upwards in the ordering by \(c_z\). Thus all changes preserve this subspace. We can join nearby general points by paths avoiding the discriminant and crossing the finitely many relevant faces generically.
+
+Denote this constant subspace by \(A_s\).
+
+For an arbitrary real number \(t\), choose \(s>t\) sufficiently close to \(t\) that
+\[
+(t,s]\cap\{c_z\}=\varnothing.
+\]
+Define
+\[
+V(q,t)=A_s.
+\tag{3}
+\]
+
+The result is independent of the choice of \(s\), since two such choices select precisely the same groups.
+
+At our original center \(p\), all the heights in the chosen group are zero. Thus
+\[
+V(p,t)=
+\begin{cases}
+W&t<0,\\
+0&t\ge0.
+\end{cases}
+\tag{4}
+\]
+
+This construction is the reason that the strict inequality in (2) is convenient.
+
+## 4.3. From subspaces to a sheaf
+
+An assignment of vector spaces to points does not by itself define a sheaf. We must specify its sections and prove that the prescribed vector spaces are its stalks.
+
+Let \(\underline W\) denote the constant sheaf with fiber \(W\) on \(D\times\mathbb R\).
+
+For an open subset \(B\subseteq D\times\mathbb R\), put
+\[
+\mathcal F(B)=
+\left\{
+f\in\underline W(B):
+f(x,t)\in V(x,t)
+\text{ for every }(x,t)\in B
+\right\}.
+\tag{5}
+\]
+
+Here \(f\) is simply a locally constant \(W\)-valued function.
+
+The sheaf axiom follows immediately from the corresponding axiom for locally constant functions and the fact that our membership condition is pointwise.
+
+We obtain a subsheaf
+\[
+\mathcal F\subseteq\underline W.
+\]
+
+**Lemma 2.** *Evaluation induces an isomorphism*
+\[
+\mathcal F_{(q,t)}\xrightarrow{\sim}V(q,t).
+\]
+
+**Proof.** Injectivity is immediate. A germ of a locally constant function is determined by its value.
+
+For surjectivity, let \(w\in V(q,t)\). Choose \(s>t\) as in (3). We have
+\[
+w\in A_s=V(q,s).
+\]
+Since \(s\) avoids all the central heights, after shrinking around \(q\) we have
+\[
+V(x,s)=A_s
+\]
+for all \(x\) in that neighborhood.
+
+By monotonicity of the filtration,
+\[
+V(x,u)\supseteq V(x,s)=A_s
+\qquad\text{whenever }u<s.
+\]
+
+In particular, the constant function with value \(w\) defines a section of \(\mathcal F\) on a neighborhood of \((q,t)\). \(\square\)
+
+We have now constructed an honest sheaf of finite-dimensional \(K\)-vector spaces on \(D\times\mathbb R\).
+
+The desired microlocal representative is
+\[
+\boxed{\mathcal M^p_y=\mathcal F[1].}
+\tag{6}
+\]
+
+Equivalently, in positive localization, we can use the ordinary quotient sheaf
+\[
+\mathcal Q^p_y=\underline W/\mathcal F.
+\]
+
+Its stalks are
+\[
+\mathcal Q^p_{y,(x,t)}=W/V(x,t).
+\]
+
+# 5. The microsupport at ordinary points
+
+Suppose \(x\in U\), and consider a sufficiently small neighborhood in which the sheets are labeled.
+
+Away from the walls, the decomposition
+\[
+W=\bigoplus_i W_i
+\]
+is constant. We immediately obtain
+\[
+\mathcal F
+=
+\bigoplus_i W_i\otimes K_{\{t<h_i(x)\}}.
+\tag{7}
+\]
+
+In fact such a description holds in a neighborhood of every ordinary point, including points on the walls.
+
+To see this, fix an ordinary point \(q\). Each group over \(q\) now consists of a single sheet. Choose a decomposition in one nearby chamber and continue it as a constant decomposition of \(W\). All the changes between chambers near \(q\) strictly raise the central heights by compatibility condition (3). Since these strict inequalities persist on shrinking, every such change preserves the height filtration throughout a sufficiently small ball.
+
+Thus the fixed decomposition chosen in the first chamber computes the filtration everywhere in the ball.
+
+This proves (7) locally on the entire ordinary locus.
+
+It follows from the one-sheet calculation that
+\[
+\operatorname{SS}(\mathcal M^p_y)\setminus 0
+=
+\bigcup_{i\in I}
+\left\{
+(x,h_i(x);-\tau\,dh_i(x),\tau):
+\tau>0
+\right\}
+\]
+over \(U\).
+
+There are two consequences.
+
+First, **the walls themselves contribute no additional microsupport**. They are loci where one convenient splitting is replaced by another splitting of the same filtration.
+
+Second, the microstalk along the \(i\)th sheet is \(L_i\), in degree zero.
+
+To see the statement about parallel transport, suppose first that the heights are distinct. Then the microstalk of the \(i\)th sheet is naturally the corresponding graded quotient
+\[
+\frac{V_{\ge h_i(x)}(x)}{V_{>h_i(x)}(x)}.
+\]
+
+Across a wall, every additional term in the image of a vector in \(W_i\) has strictly greater height, so it vanishes in this quotient. The resulting identification is exactly the ordinary transport of \(L_i\).
+
+When two heights agree at an ordinary point, their differentials are distinct. The two corresponding conormals can therefore be distinguished microlocally even though their heights agree.
+
+# 6. A local decomposition near a singular fiber
+
+Before proving the microsupport assertion at a collision, it is useful to establish a precise compatibility statement.
+
+This will also give the gluing maps between the different local representatives.
+
+Fix again a point \(q\in D\), possibly on the discriminant. Write
+\[
+z_1,\ldots,z_k
+\]
+for the points of \(S_y\) above \(q\), and put
+\[
+c_a=\operatorname{Re}H^p(z_a).
+\]
+
+For each \(z_a\) we have another centered construction, giving a constant space \(W^q_{z_a}\) and a sheaf \(\mathcal F^q_{z_a}\) on a small neighborhood of \(q\) times \(\mathbb R\).
+
+The primitives satisfy
+\[
+H_i^p(x)=H^p(z_a)+H_i^q(x)
+\]
+on the sheets specializing to \(z_a\).
+
+Consequently their real parts satisfy
+\[
+h_i^p(x)=c_a+h_i^q(x).
+\tag{8}
+\]
+
+Let \(c\) be one of the distinct central heights. Using the decomposition at a nearby general point, form the two subspaces
+\[
+\begin{aligned}
+V_{\ge c}
+&=\bigoplus_{c_a\ge c}W_{(a)},\\
+V_{>c}
+&=\bigoplus_{c_a>c}W_{(a)},
+\end{aligned}
+\]
+where \(W_{(a)}\) denotes the sum of the summands specializing to \(z_a\).
+
+Both subspaces are independent of the nearby general point, by compatibility under change of center.
+
+The same compatibility gives a canonical identification
+\[
+V_{\ge c}/V_{>c}
+\simeq
+\bigoplus_{c_a=c}W^q_{z_a}.
+\tag{9}
+\]
+
+Indeed, the terms in a change of splitting which go to groups of greater central height disappear in the quotient. Within an individual group, the remaining change is precisely the centered change for that group. Distinct groups of equal central height do not mix.
+
+For a sheaf \(\mathcal G\) on \(D\times\mathbb R\), write \(T_c\mathcal G\) for its translation upwards by \(c\), so that
+\[
+(T_c\mathcal G)_{(x,t)}
+=
+\mathcal G_{(x,t-c)}.
+\]
+
+**Proposition 3.** *In a sufficiently small neighborhood of \((q,c)\), there is a canonical short exact sequence*
+\[
+\boxed{
+0\longrightarrow
+\underline{V_{>c}}
+\longrightarrow
+\mathcal F^p_y
+\longrightarrow
+\bigoplus_{c_a=c}T_c\mathcal F^q_{z_a}
+\longrightarrow0.
+}
+\tag{10}
+\]
+
+**Proof.** Shrink the neighborhood so that all groups of central height greater than \(c\) have every height strictly greater than \(t\), and all groups of central height less than \(c\) have every height strictly less than \(t\).
+
+This is possible because the finitely many distinct central heights are separated by positive gaps.
+
+Consequently
+\[
+V_{>c}\subseteq V(x,t)\subseteq V_{\ge c}.
+\]
+
+Project to the quotient (9). At a general point the image of \(V(x,t)\) is exactly
+\[
+\bigoplus_{c_a=c}
+\bigoplus_{\substack{i\text{ specializing to }z_a\\
+h_i^q(x)>t-c}}
+W_i^q(x)
+\]
+by (8).
+
+The same equality holds at arbitrary points by the slightly raised threshold argument of §4.2.
+
+The quotient map therefore induces the asserted morphism of sheaves. On stalks its kernel is \(V_{>c}\) and it is surjective. This proves exactness. \(\square\)
+
+The advantage of (10) is that **no choice of a splitting of the central filtration is needed**.
+
+It reduces both the microsupport calculation and the gluing problem to the case of a single group of sheets having the same limiting covector and the same limiting height.
+
+# 7. Why singularities introduce no additional microsupport
+
+This is perhaps the most interesting part of the argument.
+
+A priori, even if one knows the microsupport of a sheaf away from a singular locus, there can be additional microsupport over that locus.
+
+For example, one could take a perfectly good sheaf on the complement of a point, extend it across the point, and then add a skyscraper sheaf supported at that point. The skyscraper would contribute every cotangent direction at the point.
+
+We need an argument excluding this phenomenon.
+
+## 7.1. Reduction to a vanishing differential
+
+Consider a centered group at
+\[
+y=(p,\xi)\in S.
+\]
+
+The associated heights satisfy
+\[
+h_i(p)=0,
+\qquad
+dh_i(x)=\operatorname{Re}\lambda_i(x)
+\longrightarrow\operatorname{Re}\xi
+\]
+as \(x\to p\) through the ordinary locus.
+
+Choose a real linear function \(\ell\) in local coordinates with
+\[
+\ell(p)=0,\qquad d\ell=\operatorname{Re}\xi.
+\]
+
+Make the change of variable
+\[
+s=t-\ell(x)
+\]
+and replace \(h_i\) by
+\[
+\widetilde h_i=h_i-\ell.
+\]
+
+In these coordinates all limiting differentials are zero.
+
+Given any \(\epsilon>0\), we may therefore shrink to a convex ball \(D_\epsilon\) on which
+\[
+\|d\widetilde h_i\|<\epsilon/2
+\tag{11}
+\]
+on every ordinary branch.
+
+We will show that in these coordinates every microsupport covector \((\eta,\tau)\) satisfies
+\[
+\tau\ge0,\qquad
+\|\eta\|\le\epsilon\tau.
+\tag{12}
+\]
+
+Since \(\epsilon\) is arbitrary, this will leave only the positive multiples of \(ds\) over the center.
+
+## 7.2. Propagation down a cone
+
+For ease of notation, continue to write \(V(x,s)\) for the filtration in the adjusted coordinates.
+
+Consider the closed convex cone
+\[
+C_\epsilon=
+\{(v,a):a\le-\epsilon\|v\|\}
+\subset\mathbb R^{2\dim_{\mathbb C}X}\times\mathbb R.
+\]
+
+Geometrically, this is a downward-pointing cone. Its elements describe displacements which decrease the height coordinate faster than any of the functions \(\widetilde h_i\) can decrease.
+
+**Lemma 4.** *Suppose*
+\[
+(x',s')-(x,s)\in C_\epsilon.
+\]
+*Then*
+\[
+V(x,s)\subseteq V(x',s').
+\tag{13}
+\]
+
+**Proof.** First suppose the straight segment joining these points is general, so that its projection avoids the discriminant and crosses the walls transversely at general points.
+
+Parametrize it by
+\[
+(x(u),s(u))=(x,s)+u(v,a),
+\qquad 0\le u\le1.
+\]
+
+On each segment in a chamber, we have
+\[
+\begin{aligned}
+\frac{d}{du}
+\big(\widetilde h_i(x(u))-s(u)\big)
+&=d\widetilde h_i(v)-a\\
+&\ge-\frac{\epsilon}{2}\|v\|+\epsilon\|v\|\\
+&\ge0.
+\end{aligned}
+\]
+
+Hence every summand permitted at the beginning of a chamber segment remains permitted at its end.
+
+At a wall the subspaces on the two sides agree, by Lemma 1. Thus the allowed subspace can only increase along the entire segment.
+
+For arbitrary endpoints there is a small subtlety. We cannot simply pass to the limit in a strict inequality defining a stalk.
+
+Instead choose sufficiently small numbers
+\[
+\delta_1>\delta_2>0
+\]
+so that
+\[
+V(x,s)=V(x,s+\delta_1),
+\qquad
+V(x',s')=V(x',s'+\delta_2),
+\]
+and both raised thresholds avoid their respective finite sets of heights.
+
+This is possible by the definition of the strict cuts.
+
+The segment joining the raised endpoints now lies strictly inside the allowed cone of displacements. The subspaces at its endpoints are constant in neighborhoods of the endpoints, because we have put the thresholds in gaps.
+
+We can therefore perturb the segment into general position, apply the calculation above, and obtain (13) for the original subspaces. \(\square\)
+
+Notice that this proof works just as well if several sheets ramify simultaneously or if their multiplicities are greater than one.
+
+## 7.3. The cone criterion
+
+We now use one standard result from microlocal sheaf theory.
+
+Let \(B\) be a convex open subset of a real vector space and let \(C\) be a closed convex proper cone with nonempty interior.
+
+Equip \(B\) with the coarser topology whose open sets are the ordinary open sets stable under addition by elements of \(C\), relative to \(B\). Denote the resulting topological space by \(B_C\), and write
+\[
+\varphi:B\longrightarrow B_C
+\]
+for the identity map.
+
+The cone criterion says that if
+\[
+\mathcal G\simeq\varphi^{-1}\mathcal H
+\]
+for some sheaf \(\mathcal H\) on \(B_C\), then
+\[
+\operatorname{SS}(\mathcal G)
+\subseteq
+B\times C^{\circ a},
+\]
+where
+\[
+C^{\circ a}
+=
+\{\alpha:\langle\alpha,v\rangle\le0
+\text{ for every }v\in C\}.
+\]
+
+This is [Lemma 2.6 of Schapira, *Topologies and sheaves on causal manifolds*](https://arxiv.org/pdf/2505.10364#page=6).
+
+Let us check its hypothesis in our situation.
+
+By Lemma 2, any vector \(w\) belonging to the stalk of \(\mathcal F\) at a point belongs to the allowed subspaces on some small open ball \(B_0\) about that point.
+
+By Lemma 4, it then belongs to the allowed subspaces throughout
+\[
+(B_0+C_\epsilon)\cap B.
+\]
+
+This is an open set in the cone topology and is connected, indeed convex. Thus the constant section with value \(w\) extends to a cone-open neighborhood.
+
+It follows that the natural morphism
+\[
+\varphi^{-1}\varphi_*\mathcal F
+\longrightarrow\mathcal F
+\]
+is surjective on stalks. It is injective on stalks as well, since we may use connected cone-open neighborhoods, on which a locally constant section is determined by its value at one point.
+
+The cone criterion therefore applies.
+
+It remains to calculate the antipolar of \(C_\epsilon\). A covector \((\eta,\tau)\) belongs to the antipolar precisely when
+\[
+\eta(v)+\tau a\le0
+\qquad\text{for all }a\le-\epsilon\|v\|.
+\]
+
+Taking \(v=0\) gives \(\tau\ge0\). Taking \(a=-\epsilon\|v\|\) then gives
+\[
+\eta(v)\le\epsilon\tau\|v\|
+\]
+for every \(v\), which is equivalent to
+\[
+\|\eta\|\le\epsilon\tau.
+\]
+
+This proves (12).
+
+## 7.4. The conclusion
+
+Letting \(\epsilon\) tend to zero, we see that the only possible nonzero microsupport directions over \((p,0)\) in the adjusted coordinates are
+\[
+\tau\,ds,\qquad\tau>0.
+\]
+
+Returning to the original coordinates gives
+\[
+\tau(dt-\operatorname{Re}\xi),\qquad \tau>0.
+\]
+
+At points \((p,t)\) with \(t\ne0\), the sheaf is locally constant, since all the heights tend to zero at \(p\).
+
+The same argument applies at every nearby spectral point, using the exact sequence (10) to separate the groups. It follows that
+\[
+\operatorname{SS}(\mathcal M^p_y)\setminus0
+\subseteq\Lambda_y^+.
+\]
+
+The reverse inclusion holds over the ordinary locus by the calculation of §5. Since the ordinary sheets are dense and the microsupport is closed, it holds everywhere.
+
+We have proved the following.
+
+**Theorem.** *The sheaf constructed in (6) has precisely the desired nonzero microsupport:*
+\[
+\boxed{
+\operatorname{SS}(\mathcal M^p_y)\setminus0
+=
+\left\{
+(x,\operatorname{Re}H^p(z);
+-\tau\operatorname{Re}\zeta,\tau):
+z=(x,\zeta)\in S_y,\ \tau>0
+\right\}.
+}
+\]
+
+*Its microstalk along an ordinary sheet is the corresponding fiber of \(L\), in degree zero.*
+
+This is the microlocal assertion in [lines 3754–3765 of the note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L3754).
+
+# 8. Gluing the local representatives
+
+We have so far constructed a sheaf for each centered neighborhood. Let us explain carefully why these sheaves give a single microlocal object.
+
+Consider a point
+\[
+z=(q,\zeta)\in S_y.
+\]
+We have two representatives.
+
+- The representative \(\mathcal M^p_y\), constructed using the primitive centered at \(y\).
+- The representative \(\mathcal M^q_z\), constructed using the primitive centered at \(z\).
+
+Their primitives differ by the constant
+\[
+c=\operatorname{Re}H^p(z).
+\]
+
+Thus we should compare
+\[
+\mathcal M^p_y
+\qquad\text{and}\qquad
+T_c\mathcal M^q_z
+\]
+microlocally near the covector
+\[
+\alpha=(q,c;-\operatorname{Re}\zeta,1).
+\]
+
+Recall the exact sequence (10):
+\[
+0\longrightarrow
+\underline{V_{>c}}
+\longrightarrow
+\mathcal F^p_y
+\longrightarrow
+\bigoplus_{c_a=c}T_c\mathcal F^q_{z_a}
+\longrightarrow0.
+\]
+
+The first term is locally constant, so it vanishes upon microlocalization at \(\alpha\).
+
+We obtain an isomorphism
+\[
+\mathcal M^p_y
+\simeq
+\bigoplus_{c_a=c}T_c\mathcal M^q_{z_a}
+\]
+in a neighborhood of \(\alpha\) in the microlocal category.
+
+Now suppose \(z_a\ne z\) but \(c_a=c\). These are two distinct points of the spectral variety lying over \(q\), with the same height. Write
+\[
+z_a=(q,\zeta_a).
+\]
+Since \(\zeta_a\ne\zeta\), we have
+\[
+(q,c;-\operatorname{Re}\zeta_a,1)
+\ne
+(q,c;-\operatorname{Re}\zeta,1).
+\]
+
+By the microsupport calculation, we can choose a sufficiently small conic neighborhood of \(\alpha\) on which the summand associated with \(z_a\) vanishes microlocally.
+
+Projecting to the remaining summand gives a canonical isomorphism
+\[
+\boxed{
+\mathcal M^p_y
+\xrightarrow{\sim}
+T_c\mathcal M^q_z
+\quad\text{microlocally near }\alpha.
+}
+\tag{14}
+\]
+
+In particular, this works even when the two spectral points have the same height.
+
+## 8.1. The cocycle condition
+
+Suppose we have three nested centered neighborhoods, with centers \(p,q,r\).
+
+We must check that the identification obtained by passing from \(p\) to \(q\) and then from \(q\) to \(r\) agrees with the direct identification from \(p\) to \(r\).
+
+The translations of the primitives agree because integration is additive:
+\[
+H^p(w)=H^p(z)+H^q(w)
+\]
+for a point \(w\) in the smaller spectral neighborhood of \(z\).
+
+For the sheaves, the maps used in (14) are induced by actual quotient maps of filtered vector spaces, followed by projection onto the indicated group.
+
+In a nearby general chamber, use the original \(L_i\) coordinates. The first map retains the coordinates belonging to the intermediate spectral group. The second retains those belonging to the final group. Their composition is the projection directly onto the final group.
+
+These maps agree before microlocalization wherever the three comparisons are defined on a sufficiently small box about the final lifted point. The agreement extends from general chambers to sections by local constancy.
+
+Thus the comparison maps satisfy the cocycle condition.
+
+This gives compatible microlocal representatives along the spectral variety, with translation of the primitive understood.
+
+# 9. An example illustrating the information at a node
+
+It is worth seeing explicitly what the construction remembers beyond the local system on the ordinary spectral locus.
+
+Let \(X\) be a small complex disk with coordinate \(z\), and take the two spectral sheets
+\[
+\lambda_1=0,\qquad \lambda_2=2z\,dz.
+\]
+
+They meet in an ordinary node at \(z=0\).
+
+Take primitives
+\[
+H_1=0,\qquad H_2=z^2.
+\]
+Thus
+\[
+h_1=0,\qquad h_2=\operatorname{Re}(z^2).
+\]
+
+Choose phase \(\theta=0\).
+
+Let
+\[
+W=Ke\oplus Kf.
+\]
+
+Fix a scalar \(a\in K\), with \(|a|\le1\) if we wish to retain the norm conditions of the note.
+
+Define
+\[
+W_2(z)=Kf
+\]
+everywhere, and set
+\[
+W_1(z)=
+\begin{cases}
+K(e+af)&\operatorname{Im}z>0,\\
+Ke&\operatorname{Im}z<0.
+\end{cases}
+\]
+
+The two real half-axes are walls on which \(H_2-H_1\) is positive real. The change of splitting across them is given by a shear from the first sheet to the second, with the two crossings inverse to one another.
+
+The imaginary half-axes carry zero corrections.
+
+Both ordinary sheet local systems are trivial. The corrected monodromy around the origin is also trivial.
+
+Let us compute the filtration.
+
+### Near the real axis
+
+Here
+\[
+h_2>h_1=0.
+\]
+The filtration is
+\[
+V(z,t)=
+\begin{cases}
+W&t<0,\\
+Kf&0\le t<h_2(z),\\
+0&t\ge h_2(z).
+\end{cases}
+\]
+
+It is independent of \(a\), as required for the wall crossing to preserve it.
+
+### Near the positive imaginary axis
+
+Here
+\[
+h_2<h_1=0.
+\]
+The filtration is
+\[
+V(z,t)=
+\begin{cases}
+W&t<h_2(z),\\
+K(e+af)&h_2(z)\le t<0,\\
+0&t\ge0.
+\end{cases}
+\]
+
+### Near the negative imaginary axis
+
+We still have \(h_2<0\), but now
+\[
+V(z,t)=
+\begin{cases}
+W&t<h_2(z),\\
+Ke&h_2(z)\le t<0,\\
+0&t\ge0.
+\end{cases}
+\]
+
+Thus the two sectors in which the first sheet has greater height remember two possibly different lines
+\[
+Ke,\qquad K(e+af)
+\]
+inside the same constant space \(W\).
+
+When \(a=0\), the construction is globally the direct sum of the two graph sheaves. When \(a\ne0\), the filtration cannot be described by one fixed splitting into the two labeled lines throughout the disk.
+
+This is how the additional gluing information at the node appears in the sheaf.
+
+At the origin both limiting derivatives vanish. The cone argument shows that the only nonzero microsupport directions over the origin are positive multiples of \(dt\), regardless of the value of \(a\).
+
+The example illustrates an important feature of the construction. A shear which preserves the filtration in a neighborhood of the wall where it occurs can nevertheless affect the filtration in other sectors near the singularity.
+
+# 10. What has been proved?
+
+Let me summarize the argument in a form which separates the geometric input from the sheaf-theoretic construction.
+
+**Proposition.** Suppose that a finite spectral variety \(S\subset T^*X\), generically a union of graphs of closed one-forms, is equipped with the data of Definition 14.1.1 of the note. Then these data canonically determine local \(K\)-valued microlocal representatives on the positive conic lifts of the spectral variety, compatible under changes of centered primitive. Their ordinary microstalks recover the specified local system \(L\), and their nonzero microsupport is exactly the positive conic lift of \(S\).
+
+The proof consists of four steps.
+
+1. **Triangularity** gives the well-defined filtration
+   \[
+   V(x,t)=\sum_{h_i(x)>t}W_i(x).
+   \]
+
+2. **Strict height cuts** give a sheaf with precisely these stalks.
+
+3. **The cone estimate** excludes additional microsupport over the singular locus.
+
+4. **Compatibility under change of center** gives canonical quotient maps identifying the microlocal germs on overlaps.
+
+There is also an evident functoriality. A morphism of the spectral data respects the summands and therefore carries every height filtration into the corresponding height filtration of the target. It induces a morphism of the sheaves, compatible with the local identifications just constructed.
+
+Two qualifications are worth keeping in mind.
+
+- The construction gives local microlocal representatives. A global choice of primitive need not exist, and the argument does not require a single global \(K\)-valued sheaf on \(X\times\mathbb R\).
+- The assertion that these data produce microlocal sheaves is considerably easier than the assertion that one has characterized their essential image among all microlocal sheaves on the spectral variety. The latter is a further question, as the note points out.
+
+Finally, the reason the construction seems particularly natural to me is the following. A local system on a smooth spectral sheet is quantized by the sheaf
+\[
+L_i\otimes K_{\{t<h_i(x)\}}[1].
+\]
+At a collision one would like to allow these elementary sheaves to interact, while retaining precisely the original spectral variety as microsupport.
+
+**The abelianization construction supplies exactly the linear algebra needed to do this.** It supplies a common ambient vector space, together with sectorwise splittings whose changes strictly increase the height. Passing from these splittings to their filtrations converts the wall-crossing data into an ordinary sheaf. The microlocal interpretation then follows from the geometry of the height functions.
+
+
+── USER  4   ·   2026-12-04 16:06 EST ──
+
+Can you explain the filtration in detail, using coordinate free language (i.e. working on S\times_X S)?
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 16:06 EST ──
+
+I’ll rewrite the filtration using the two projections from \(S\times_X S\), then explain how to define its steps at a ramified fiber without choosing or numbering branches.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 16:09 EST ──
+
+The key distinction is between two points with equal height and several branches meeting at one point of \(S\). I’ll spell out how the diagonal in \(S\times_X S\) separates the first case, and why the second requires the centered spaces from the note.
+
+
+── ASSISTANT   ·   2026-12-04 16:11 EST ──
+
+Yes. I think the cleanest way to formulate the construction is to regard the filtration as **a filtration indexed by the spectral variety itself**, with the ordering of the indices given by a relation on
+\[
+                         S\times_X S.
+\]
+The passage to a filtration indexed by \(\mathbb R\), which is what we use to construct the microlocal sheaf, is then quite straightforward.
+
+There is a small subtlety here. The ordering is naturally defined locally about the diagonal in \(S\times_X S\). This is important both for understanding the role of the centered primitives in the note and for understanding what happens at singular points of \(S\).
+
+Let me explain this from the beginning.
+
+## 1. The relative primitive
+
+Let \(X\) be a smooth complex variety, and let
+\[
+                         \pi:S\longrightarrow X
+\]
+be our reduced spectral variety, finite over \(X\). Write \(\lambda\) for the restriction to \(S\) of the tautological one-form on \(T^*X\).
+
+Consider the diagram
+\[
+\begin{array}{ccc}
+S\times_X S&\xrightarrow{\ p_2\ }&S\\
+{\scriptstyle p_1}\downarrow&&\downarrow{\scriptstyle\pi}\\
+S&\xrightarrow{\ \pi\ }&X.
+\end{array}
+\]
+
+There is a canonical relative one-form on the fiber product,
+\[
+                  \omega=p_2^*\lambda-p_1^*\lambda.
+\]
+It vanishes on the diagonal.
+
+Fix \(y\in S\), with image \(p\in X\). Take a sufficiently small ball \(D\) about \(p\), and let \(B\subset S|_D\) be the part of the spectral variety specializing to \(y\). Thus
+\[
+                              B_p=\{y\}.
+\]
+We continue to write \(\pi:B\to D\) for the projection.
+
+As explained in [the note, in the construction of the centered primitives](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L3668), there is a continuous primitive
+\[
+                         H:B\longrightarrow\mathbb C
+\]
+of \(\lambda\), holomorphic on the normalization, with \(H(y)=0\).
+
+Put
+\[
+                    R=B\times_D B
+\]
+and define
+\[
+              Z=p_2^*H-p_1^*H:R\longrightarrow\mathbb C.
+\]
+
+Thus \(Z\) is a primitive of \(\omega\), vanishing on the diagonal. Importantly, the choice of additive constant in \(H\) has disappeared.
+
+We will be interested primarily in the real-valued function
+\[
+                    \boxed{\delta=\Re Z.}
+\]
+
+There are three elementary identities which underlie the construction. Writing \(\Delta\) for the diagonal, \(\sigma\) for the involution exchanging the two factors, and \(p_{ij}\) for the projections from the triple fiber product, we have
+\[
+\begin{aligned}
+ \Delta^*\delta&=0,\\
+ \sigma^*\delta&=-\delta,\\
+ p_{13}^*\delta&=p_{12}^*\delta+p_{23}^*\delta.
+\end{aligned}
+\]
+The last identity is an equality of functions on
+\[
+                         B\times_D B\times_D B.
+\]
+
+These identities give the ordering we need.
+
+## 2. A partial order on the spectral fibers
+
+Consider the following open subset of the fiber product:
+\[
+                         R_{>}:=\{\delta>0\}\subset R.
+\]
+
+For \(u,v\in B_x\), write
+\[
+                 u\prec v\quad\Longleftrightarrow\quad
+                          (u,v)\in R_{>}.
+\]
+In other words, \(v\) is strictly higher than \(u\) if the real part of the relative integral from \(u\) to \(v\) is positive.
+
+The identities above imply that \(\prec\) is a strict partial order on each fiber of \(\pi\). Indeed, transitivity is precisely the assertion that
+\[
+        p_{12}^{-1}(R_{>})\cap p_{23}^{-1}(R_{>})
+                            \subset p_{13}^{-1}(R_{>}).
+\]
+
+There are two slightly different relations that it is useful to distinguish:
+\[
+\begin{aligned}
+ R_{\succcurlyeq}&:=R_{>}\cup\Delta_B,\\
+ R_{\ge}&:=\{\delta\ge 0\}.
+\end{aligned}
+\]
+
+The first gives the reflexive partial order associated to \(\prec\). The second gives a total preorder.
+
+The difference between them occurs when two *distinct* points of the spectral variety have the same real primitive. Such points are incomparable for the first order and equivalent for the second.
+
+This distinction will allow us to recover the individual spectral local systems even when several front heights coincide.
+
+## 3. What is being filtered?
+
+Write \(D^\circ=D\cap U\) for the ordinary locus and \(B^\circ=B|_{D^\circ}\). Thus
+\[
+                       \pi:B^\circ\longrightarrow D^\circ
+\]
+is a finite covering space.
+
+Let \(L\) be the local system on \(B^\circ\) produced by abelianization. Its direct image is the local system
+\[
+                              V=\pi_*L
+\]
+on \(D^\circ\), with fibers
+\[
+                         V_x=\bigoplus_{u\in B_x}L_u.
+\]
+
+The other output of the construction in the note is a constant vector space \(W=W_y^p\) on \(D\), together with locally parallel isomorphisms
+\[
+                         \alpha_C:V|_C\xrightarrow{\sim}
+                                      \underline W|_C
+\]
+on the chambers of the centered wall arrangement.
+
+Recall that these two objects arise from the [two different projections of the changes of summands](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L4828). Keeping the diagonal gives \(L\). Keeping the diagonal and the centered off-diagonal terms gives \(W\).
+
+The filtration we wish to construct is a filtration of \(W\). Each \(\alpha_C\) provides a splitting of this filtration on its chamber.
+
+The essential point is that **although the splittings change upon crossing walls, the filtration is independent of these changes.**
+
+## 4. The filtration on the fiber product
+
+Let us first work in a chamber \(C\).
+
+For \(u\in B_x\), define
+\[
+\boxed{
+ F_{>u}W=
+ \alpha_C\left(
+       \bigoplus_{\substack{v\in B_x\\(u,v)\in R_{>}}}L_v
+          \right).
+}
+\]
+Similarly, put
+\[
+\boxed{
+ F_{\succcurlyeq u}W=
+ \alpha_C\left(
+       \bigoplus_{\substack{v\in B_x\\(u,v)\in R_{\succcurlyeq}}}L_v
+          \right).
+}
+\]
+
+These are subspaces of \(W\), indexed by points of \(B\).
+
+In particular,
+\[
+                   F_{>u}W\subset F_{\succcurlyeq u}W,
+\]
+and the splitting gives a canonical identification
+\[
+                F_{\succcurlyeq u}W/F_{>u}W\simeq L_u.
+\]
+
+We can express this entirely in the language of sheaves on the fiber product.
+
+Restrict for the moment to
+\[
+                         R^\circ=B^\circ\times_{D^\circ}B^\circ.
+\]
+There is a canonical identification
+\[
+                     \pi^{-1}\pi_*L
+                           \simeq (p_1)_*p_2^{-1}L.
+\]
+Indeed, the stalk of either side at \(u\) is the direct sum of the \(L_v\) over all points \(v\) lying above \(\pi(u)\).
+
+Let
+\[
+                  j:R_{>}^\circ\hookrightarrow R^\circ
+\]
+be the open inclusion. Then the strict step of the filtration in the split model is the subsheaf
+\[
+                (p_1)_*j_!j^{-1}p_2^{-1}L
+                       \subset (p_1)_*p_2^{-1}L.
+\]
+Transport this subsheaf by \(\pi^{-1}\alpha_C\) into \(\underline W\) on \(B^\circ|_C\).
+
+Thus the coordinate-free formula for the strict filtration is
+\[
+\boxed{
+ \mathscr F_{>}
+ =
+ (\pi^{-1}\alpha_C)
+ \left((p_1)_*j_!j^{-1}p_2^{-1}L\right)
+ \subset\underline W_{B^\circ|_C}.
+}
+\]
+
+Here \(j_!\) denotes extension by zero. The strict inequality in the definition of \(R_{>}\) is important.
+
+There is an analogous formula for \(\mathscr F_{\succcurlyeq}\), since the diagonal is open and closed in \(R^\circ\). In fact,
+\[
+                  R_{\succcurlyeq}^\circ
+                         =R_{>}^\circ\sqcup\Delta_{B^\circ}.
+\]
+Consequently we have, in the split model, a short exact sequence
+\[
+      0\longrightarrow\mathscr F_{>}
+       \longrightarrow\mathscr F_{\succcurlyeq}
+       \longrightarrow L\longrightarrow0.
+\]
+
+We will see that this exact sequence is independent of the chamber splitting.
+
+## 5. Why the filtration is independent of the splitting
+
+This is the main linear algebra observation in the construction.
+
+A useful feature of working on the fiber product is that we can describe endomorphisms of \(\pi_*L\) intrinsically. On \(R^\circ\) consider the local system
+\[
+             \mathcal H=
+             \mathcal Hom(p_1^{-1}L,p_2^{-1}L).
+\]
+Its fiber at \((u,v)\) is
+\[
+                           \operatorname{Hom}(L_u,L_v).
+\]
+
+Thus an endomorphism of \(V_x\) amounts to a kernel
+\[
+                         A(u,v):L_u\longrightarrow L_v
+\]
+on \(B_x\times B_x\).
+
+Composition is convolution along the triple fiber product,
+\[
+                (A'\circ A)(u,w)
+                    =\sum_{v\in B_x}A'(v,w)\circ A(u,v).
+\]
+
+Consider the subspace of kernels
+\[
+        \mathfrak n_x=
+        \{A\in\operatorname{End}(V_x):
+                  A(u,v)=0\text{ unless }\delta(u,v)>0\}.
+\]
+
+The cocycle identity for \(\delta\) implies that \(\mathfrak n_x\) is an associative nilpotent algebra. Indeed, a nonzero term in a product of \(k\) such kernels requires a chain
+\[
+                         u_0\prec u_1\prec\cdots\prec u_k.
+\]
+The number of points in \(B_x\) bounds the length of such a chain.
+
+In particular,
+\[
+                              1+\mathfrak n_x
+\]
+is a group.
+
+**Lemma.** Every element of \(1+\mathfrak n_x\) preserves the two filtrations above and induces the identity on
+\[
+                       F_{\succcurlyeq u}W/F_{>u}W
+\]
+for every \(u\).
+
+**Proof.** Work in one splitting. Let \(J=1+N\), with \(N\in\mathfrak n_x\).
+
+Suppose that \(v\succ u\). Every nonzero component of \(N(L_v)\) lies in an \(L_w\) with \(w\succ v\). By transitivity, \(w\succ u\). Hence
+\[
+                   N\left(\bigoplus_{v\succ u}L_v\right)
+                      \subset\bigoplus_{v\succ u}L_v.
+\]
+Moreover,
+\[
+                              N(L_u)\subset\bigoplus_{v\succ u}L_v.
+\]
+
+It follows that \(J\) preserves both steps and acts trivially on their quotient. Applying the same argument to \(J^{-1}\) gives equality of the steps before and after applying \(J\). \(\square\)
+
+Now recall the condition on the changes of summands in the note. Define the centered wall relation
+\[
+                   \mathcal A_\theta=
+                   Z^{-1}(e^{i\theta}\mathbb R_{>0})
+                   \subset R.
+\]
+
+After removing ordinary continuation of \(L\), the change of splitting across a wall is an operator
+\[
+                              J=1+N
+\]
+whose off-diagonal kernel is supported on \(\mathcal A_\theta\) at the crossing.
+
+But if \((u,v)\in\mathcal A_\theta\), then
+\[
+                       Z(u,v)=ae^{i\theta}
+                       \qquad(a>0),
+\]
+and consequently
+\[
+                       \delta(u,v)=a\cos\theta>0.
+\]
+We have proved the inclusion
+\[
+                       \boxed{\mathcal A_\theta\subset R_{>}.}
+\]
+
+This is precisely what we need.
+
+Since the inequality is strict, it continues to hold for each of the relevant entries in a sufficiently small neighborhood of the crossing. At intersections and endpoints of walls we use the compatibility condition (3) in [the definition of the spectral data](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L3702).
+
+Hence the locally defined subsheaves glue to subsheaves on \(B^\circ\), and we obtain a canonical exact sequence
+\[
+\boxed{
+ 0\longrightarrow\mathscr F_{>}
+ \longrightarrow\mathscr F_{\succcurlyeq}
+ \longrightarrow L\longrightarrow0.
+}
+\]
+
+This is, in particular, an intrinsic interpretation of the abelianized local system as an associated graded object.
+
+The same elementary mechanism occurs in the relationship between Stokes gradings and Stokes filtrations. See, for instance, Boalch's [*Topology of the Stokes phenomenon*](https://arxiv.org/abs/1903.12612).
+
+## 6. The filtration by arbitrary upper sets
+
+There is a slightly more general formulation which I find particularly useful at singular points.
+
+For \(x\in D\), call a subset \(A\subset B_x\) an *upper set* if
+\[
+             u\in A,\quad (u,v)\in R_{>}
+                           \quad\Longrightarrow\quad v\in A.
+\]
+
+At an ordinary point put
+\[
+                        F_x(A)=
+                  \alpha_C\left(\bigoplus_{u\in A}L_u\right)
+                  \subset W.
+\]
+
+Exactly the same proof as above shows that this is independent of the splitting used to compute it.
+
+Thus we have assigned to every upper set in the finite partially ordered set \(B_x\) a subspace of \(W\). This assignment satisfies
+\[
+\begin{aligned}
+ F_x(\varnothing)&=0,\\
+ F_x(B_x)&=W,\\
+ F_x(A\cap A')&=F_x(A)\cap F_x(A'),\\
+ F_x(A\cup A')&=F_x(A)+F_x(A').
+\end{aligned}
+\]
+
+All these identities may be checked in any one splitting.
+
+The two steps in the preceding discussion are recovered by taking
+\[
+\begin{aligned}
+ A_{>u}&=p_2\bigl(p_1^{-1}(u)\cap R_{>}\bigr),\\
+ A_{\succcurlyeq u}&=A_{>u}\cup\{u\}.
+\end{aligned}
+\]
+
+This formulation makes sense without choosing any ordering of the sheets. It also makes clear exactly how much of a splitting is remembered by the filtration.
+
+## 7. What happens at a collision?
+
+We now allow \(q\in D\) to be arbitrary, possibly belonging to the discriminant.
+
+The fiber \(B_q\) is still a finite set, and the relation \(R_{>}\) still defines a strict partial order on it. However, the local system \(L\) was only defined on the ordinary locus. We therefore have to explain what replaces the expression
+\[
+                              \bigoplus_{u\in A}L_u
+\]
+at \(q\).
+
+Choose a sufficiently small ball \(D'\) around \(q\). There is a canonical decomposition, as germs,
+\[
+                         B|_{D'}=\coprod_{z\in B_q}B_z,
+\]
+where \(B_z\) consists of the points specializing to \(z\).
+
+Equivalently, we have a locally constant map
+\[
+                    \operatorname{sp}_q:B|_{D'}\longrightarrow B_q
+\]
+whose restriction to the central fiber is the identity.
+
+For an upper set \(A\subset B_q\), define
+\[
+ \boxed{
+ F_q(A)=
+ \alpha_C\left(
+ \bigoplus_{\substack{u\in B_x\\
+                       \operatorname{sp}_q(u)\in A}}L_u
+                       \right)
+ }
+\]
+using a sufficiently nearby ordinary point \(x\) off the walls.
+
+We must check that this is independent of \(x\) and of the chamber.
+
+This is precisely where the recentering condition in the note is used. That condition says that every change of summands sufficiently near \(q\) has one of the following two forms.
+
+1. It takes place within one fiber of \(\operatorname{sp}_q\).
+
+2. It takes a summand specializing to \(z\) into one specializing to \(z'\), where
+   \[
+                              \delta(z,z')>0.
+   \]
+
+Changes of the first kind preserve the indicated sum because we have included the whole group specializing to \(z\). Changes of the second kind preserve it because \(A\) is an upper set.
+
+Ordinary continuation preserves the grouping by specialization as well. The displayed subspace is therefore constant in \(W\) as the nearby general point varies.
+
+This proves that \(F_q(A)\) is well-defined.
+
+In particular, for every \(z\in B_q\), we obtain
+\[
+                 F_{>z}W\subset F_{\succcurlyeq z}W\subset W.
+\]
+
+Let \(W_z^q\) denote the constant space obtained by carrying out the centered construction at \(z\) itself. Then there is a canonical isomorphism
+\[
+\boxed{
+                   F_{\succcurlyeq z}W/F_{>z}W
+                                  \simeq W_z^q.
+}
+\]
+
+Indeed, in the quotient all changes to strictly higher groups disappear. The changes within the group specializing to \(z\) are exactly the changes defining \(W_z^q\), by the same recentering condition.
+
+At an ordinary point this recovers \(L_z\). At a genuine collision it retains the entire space associated to the colliding group.
+
+This is the part of the construction that allows arbitrary singular spectral varieties.
+
+## 8. Passing to a real-indexed filtration
+
+We have so far used only the relative primitive. To construct a representative of the microlocal sheaf, choose the original primitive \(H\) on \(B\) and write
+\[
+                              h=\Re H.
+\]
+
+For \(x\in D\) and \(t\in\mathbb R\), let
+\[
+                         A_{x,t}=\{u\in B_x:h(u)>t\}.
+\]
+
+This is an upper set, since
+\[
+                         h(v)=h(u)+\delta(u,v).
+\]
+We may therefore put
+\[
+                   \boxed{F_x^{>t}W=F_x(A_{x,t}).}
+\]
+
+We have obtained a decreasing real-indexed filtration of \(W\), varying with \(x\).
+
+There is a useful way of expressing even this construction directly on the fiber product. Introduce a relative real parameter \(s\), and for \(u\in B\) put
+\[
+                 \mathscr V(u,s)=
+                 F_{\pi(u)}\bigl(\{v:\delta(u,v)>s\}\bigr).
+\]
+Then
+\[
+                       \mathscr V(u,s)=
+                       F_{\pi(u)}^{>h(u)+s}W.
+\]
+
+The cocycle identity for \(\delta\) gives
+\[
+              \boxed{
+              \mathscr V(v,s)=\mathscr V(u,s+\delta(u,v))
+              }
+              \qquad ((u,v)\in R).
+\]
+
+Thus the choice of a point of the spectral fiber as the origin for measuring heights changes the filtration parameter by precisely the relative primitive.
+
+This is all the dependence on the choice of origin.
+
+### Equal heights
+
+For \(c\in\mathbb R\), put
+\[
+                 F_x^{\ge c}W=F_x(\{u:h(u)\ge c\}).
+\]
+
+Then the preceding construction gives
+\[
+\boxed{
+ \operatorname{gr}_x^c W
+ :=F_x^{\ge c}W/F_x^{>c}W
+ \simeq
+ \bigoplus_{\substack{z\in B_x\\h(z)=c}}W_z^x.
+}
+\]
+
+In particular, several distinct points of the spectral variety may contribute to a single real-graded piece. The decomposition of that piece by the distinct points is canonical.
+
+There need be no canonical splitting of the filtration of \(W\) itself.
+
+## 9. The actual sheaf
+
+We can now define the sheaf on \(D\times\mathbb R\) which appears in the note.
+
+For an open subset \(\Omega\subset D\times\mathbb R\), put
+\[
+ \mathcal F(\Omega)=
+ \left\{
+ \begin{array}{l|l}
+ f:\Omega\longrightarrow W&
+ \begin{array}{l}
+ f\text{ is locally constant},\\
+ f(x,t)\in F_x^{>t}W
+ \end{array}
+ \end{array}
+ \right\}.
+\]
+
+This is a subsheaf of \(\underline W_{D\times\mathbb R}\). We claim that its stalks are precisely
+\[
+                            \mathcal F_{(x,t)}=F_x^{>t}W.
+\]
+
+The only point to check is that every vector in the right-hand side extends locally.
+
+Fix \(w\in F_q^{>t}W\). Since \(B_q\) is finite, we may choose \(\epsilon>0\) such that there are no heights in \((t,t+2\epsilon]\). In particular,
+\[
+                      F_q^{>t}W=F_q^{>t+\epsilon}W.
+\]
+
+The cut at \(t+\epsilon\) separates entire groups specializing to points of \(B_q\). By continuity of the primitive and the argument of Section 7, the corresponding subspace of \(W\) is constant in a neighborhood of \(q\).
+
+Consequently,
+\[
+                       w\in F_x^{>s}W
+\]
+for all \((x,s)\) sufficiently near \((q,t)\). The constant section with value \(w\) gives the desired extension.
+
+This proves the claim.
+
+The microlocal representative in the note is \(\mathcal F[1]\).
+
+There is a worthwhile distinction here. The strict steps on \(B\) form an actual subsheaf, namely the inverse image of \(\mathcal F\) by
+\[
+                        B\longrightarrow D\times\mathbb R,
+                    \qquad u\longmapsto(\pi(u),h(u)).
+\]
+The steps defined by weak inequalities generally only make sense pointwise as subspaces of \(W\). Similarly, the description of the individual graded pieces using \(R_{>}\cup\Delta_B\) as an open relation applies on the ordinary locus. At ramification the diagonal need no longer be open. This is why the construction at a collision requires the argument with groups specializing to a point.
+
+## 10. An example with simple ramification
+
+Suppose \(B\to D\) is a double cover with simple ramification at \(y\), and let \(\iota\) be its involution. Suppose also that \(L\) has rank one.
+
+The reduced fiber product is the union
+\[
+                       B\times_D B
+                          =\Delta_B\cup\Gamma_\iota,
+\]
+where the two components meet at \((y,y)\).
+
+The relative primitive vanishes on the diagonal. On the other component it is the function
+\[
+                           u\longmapsto H(\iota u)-H(u).
+\]
+
+Thus the strict order relation is simply the open subset
+\[
+                  \{(u,\iota u):\Re(H(\iota u)-H(u))>0\}
+                               \subset\Gamma_\iota.
+\]
+
+At a point where \(h(u)<h(\iota u)\), the filtration is
+\[
+                         0\subset \ell_{\iota u}\subset W,
+\]
+where \(\ell_{\iota u}\) is the line corresponding to the higher point. A centered wall crossing can change the complementary line by adding a multiple of \(\ell_{\iota u}\). It leaves the displayed flag unchanged.
+
+At a point where \(h(u)=h(\iota u)\), with \(u\ne\iota u\), the real filtration has just one nonzero graded piece, but that piece has a canonical decomposition
+\[
+                              W\simeq L_u\oplus L_{\iota u}.
+\]
+
+Finally, at the ramification point \(y\), the spectral fiber consists of a single point. The filtration is
+\[
+                   F_p^{>t}W=
+                   \begin{cases}
+                     W&t<0,\\
+                     0&t\ge0.
+                   \end{cases}
+\]
+
+The unique graded piece is the two-dimensional centered space \(W_y^p\). There is no preferred decomposition of this space into two lines at the ramification point.
+
+This example illustrates the distinction between a coincidence of heights and a collision of spectral points.
+
+## 11. Why the construction is local on \(S\)
+
+Finally, suppose we shrink about some \(z\in B_q\) and repeat the construction there. Let \(H^p\) and \(H^q\) denote the two centered primitives. On the part specializing to \(z\), we have
+\[
+                           H^q=H^p-H^p(z).
+\]
+Consequently their relative primitives agree identically on
+\[
+                              B_z\times_{D'}B_z.
+\]
+
+The ordering is unchanged. The ambient space for the new filtration is canonically
+\[
+                           W_z^q=
+                      F_{\succcurlyeq z}W/F_{>z}W,
+\]
+and the new real filtration is the induced filtration on this quotient, translated by \(-h^p(z)\).
+
+These identifications are compatible under further shrinking, since taking successive subquotients is associative and the translations add.
+
+In general there is no globally single-valued primitive on \(S\), and hence no reason to expect a single global real-indexed filtration of a fixed vector space. The relative primitive gives a canonical germ along the diagonal of \(S\times_X S\). The centered spaces and their filtered subquotients supply the compatible local data needed for microlocal descent.
+
+---
+
+To summarize, I would regard the following as the intrinsic content of the construction:
+\[
+\boxed{
+\begin{gathered}
+ R_{>}=\left\{\Re\int_{p_1}^{p_2}\lambda>0\right\}
+                  \subset S\times_X S
+                  \quad\text{locally about the diagonal},\\[4pt]
+ \text{changes of splitting are supported on }\Delta\cup R_{>},\\[4pt]
+ \text{upper sets for }R_{>}\text{ determine canonical subspaces},\\[4pt]
+ F_{\succcurlyeq u}W/F_{>u}W\simeq W_u^{\pi(u)}.
+\end{gathered}
+}
+\]
+Here the integral in the first line is taken using the local centered primitive.
+
+The essential geometric input from the relative trajectory construction is that, after the prescribed erasures, every surviving off-diagonal change strictly raises the relative real primitive. Once one knows this and its compatibility under recentering, the construction of the filtration is entirely formal.
+
+
+── USER  5   ·   2026-12-04 16:12 EST ──
+
+Can you explain philosophically what's actually happening in the construction, say at a smooth point of the spectral variety? Again to someone not familiar with the context.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 16:13 EST ──
+
+I’ll use a single smooth sheet to explain what the construction extracts from the original local system, then show what changes when the spectral variety stays smooth but its projection ramifies.
+
+
+── ASSISTANT   ·   2026-12-04 16:14 EST ──
+
+I think the right way to think about the construction is as an analogue of the passage from a Higgs bundle to its eigenline bundle, in which **eigenspaces are replaced by jumps in a filtration**.
+
+Let me explain why one might be led to do this, and why microlocal sheaves appear so naturally in the answer.
+
+## 1. What we would like to do
+
+Suppose first that we have a Higgs bundle \((E,\Phi)\) on a smooth complex variety \(X\).
+
+At a general point \(x\in X\), we have a simultaneous eigenspace decomposition
+\[
+                         E_x=\bigoplus_{\xi\in S_x}E_{x,\xi},
+\]
+where \(S\subset T^*X\) is the spectral variety, and
+\[
+                E_{x,\xi}=\ker(\Phi_x-\xi\cdot\mathrm{id}).
+\]
+
+Thus a point \(y=(x,\xi)\) of the spectral variety tells us two things.
+
+- The covector \(\xi\) tells us the eigenvalue.
+- The vector space \(E_{x,\xi}\) tells us the corresponding eigenspace.
+
+In the multiplicity-one case, these eigenspaces form a line bundle on the ordinary locus of \(S\).
+
+Now suppose instead that we have a \(p\)-adic local system \(E\) on \(X\). We would like to perform exactly the same construction.
+
+The difficulty is that we don't have an endomorphism \(\Phi\) whose eigenspaces we can take.
+
+We do, however, have something which behaves remarkably like one.
+
+## 2. The harmonic metric remembers the eigenvalues
+
+The harmonic map associated to \(E\) gives us a family of non-archimedean norms
+\[
+                            \|\cdot\|_x
+\]
+on its fibers.
+
+Write
+\[
+                         \nu_x(v)=-\log\|v\|_x.
+\]
+
+One should think of this as a measure of the size of a vector, varying as we parallel transport it around \(X\).
+
+Near an ordinary point, we can choose a parallel decomposition
+\[
+                            E=\bigoplus_i A_i
+\]
+which is orthogonal for all these norms. In particular,
+\[
+                \nu_x\left(\sum_i v_i\right)
+                              =\min_i\nu_x(v_i).
+\]
+
+For a nonzero parallel section \(v_i\) of \(A_i\), we have
+\[
+                          d\nu_x(v_i)=\Re\lambda_i,
+\]
+where the \(\lambda_i\) are precisely the covectors defining the spectral variety.
+
+This is a rather beautiful fact.
+
+**The spectral variety records the possible infinitesimal rates of change of the sizes of parallel vectors.**
+
+A point \(y=(x,\xi)\) of the spectral variety should therefore correspond to a collection of vectors whose additive norms vary infinitesimally according to \(\Re\xi\).
+
+This suggests an obvious candidate for the eigenline upstairs. Take the corresponding summand \(A_i\).
+
+Unfortunately, there is a problem.
+
+## 3. The metric does not distinguish the eigenlines
+
+Consider the simplest possible example. Suppose \(E\) has rank two, with parallel basis \(e_1,e_2\), and that
+\[
+ \nu_x(ae_1+be_2)
+    =\min\bigl\{v(a)+h_1(x),v(b)+h_2(x)\bigr\}.
+\]
+
+Here
+\[
+                         dh_i=\Re\lambda_i.
+\]
+
+Suppose we replace \(e_1\) by
+\[
+                            e_1'=e_1+ce_2,
+\]
+where \(c\in K\) has sufficiently large valuation.
+
+More precisely, suppose that throughout our neighborhood
+\[
+                         v(c)+h_2(x)>h_1(x).
+\]
+
+Then
+\[
+                            \nu_x(e_1')=h_1(x).
+\]
+In fact, the entire family of norms has exactly the same expression in the new basis,
+\[
+ \nu_x(ae_1'+be_2)
+    =\min\bigl\{v(a)+h_1(x),v(b)+h_2(x)\bigr\}.
+\]
+
+This follows immediately from the ultrametric inequality.
+
+Thus the metric cannot distinguish the two lines
+\[
+                            Ke_1,\qquad K(e_1+ce_2).
+\]
+
+It can detect the rates of change of the norms with great precision, while retaining a substantial ambiguity in the vectors realizing those rates.
+
+This is the basic difficulty in the abelianization problem.
+
+## 4. Relative trajectories try to resolve this ambiguity
+
+Here is where the geometry of \(S\times_X S\) enters.
+
+Suppose we are trying to distinguish the line corresponding to \(y\in S_x\) from a small perturbation of it in the direction corresponding to \(z\in S_x\).
+
+The ambiguity is measured by an element of
+\[
+                            \operatorname{Hom}(L_y,L_z).
+\]
+
+Now the crucial observation is that the norm of such a homomorphism has a known rate of change. It is governed by the *difference* of the two spectral covectors.
+
+Indeed, for a parallel map \(f:A_y\to A_z\),
+\[
+                 d\log\|f\|=\Re(\lambda_y-\lambda_z).
+\]
+
+This is why the natural space on which to work is the space of pairs of spectral points.
+
+On a curve, follow a trajectory along which
+\[
+                     \int_0^T(\lambda_y-\lambda_z)
+                                  =e^{i\theta}T.
+\]
+Then
+\[
+                         \|f\|_0=e^{-T\cos\theta}\|f\|_T.
+\]
+
+Provided \(\cos\theta>0\), an uncertainty at the far end of the trajectory becomes exponentially smaller when transported back to the starting point.
+
+This gives a way of improving an approximate eigenline.
+
+One moves to a place where the discrepancy between two possible eigenlines would be much more visible, uses the metric there to constrain the discrepancy, and transports the resulting information back.
+
+The relative trajectory integration procedure in the note makes this idea precise. In the simplest case, it successively improves an approximation to the spectral lines by doing this simultaneously for every pair of spectral points.
+
+There is a genuinely global aspect to this procedure. The metric on a small ball cannot determine the desired lines, as our example showed. Information from further away can resolve ambiguities that are invisible locally.
+
+But even after doing this, an interesting phenomenon remains.
+
+## 5. The eigenlines jump
+
+The recovered spectral lines, viewed as subspaces of \(E_x\), can jump as \(x\) crosses certain real hypersurfaces.
+
+Consider again a rank-two example. Suppose that on one side of a wall the decomposition is
+\[
+                              W=Ke_1\oplus Ke_2,
+\]
+and on the other side it is
+\[
+                              W=K(e_1+ce_2)\oplus Ke_2.
+\]
+
+Here I have passed to the locally corrected constant space \(W\) of the note.
+
+Suppose further that the centered primitives satisfy
+\[
+                              h_1<h_2
+\]
+near the wall.
+
+Observe that the two decompositions induce exactly the same filtration
+\[
+                              0\subset Ke_2\subset W.
+\]
+
+Moreover, the two possible lower lines
+\[
+                             Ke_1,\qquad K(e_1+ce_2)
+\]
+have the same image in
+\[
+                              W/Ke_2.
+\]
+
+Thus there is a perfectly well-defined vector space corresponding to the first spectral point, namely the quotient \(W/Ke_2\). Its realization as a subspace of \(W\) changes.
+
+This is the elementary observation underlying much of the construction.
+
+In general, the jumps in the centered construction have the property that they add vectors of strictly greater height to vectors of smaller height. Consequently they preserve the height filtration and act trivially on its associated graded.
+
+So we are led to think of the spectral fiber at \(y\) as
+\[
+                    \boxed{L_y=\operatorname{gr}_y W.}
+\]
+
+This is already very close in spirit to the usual spectral correspondence.
+
+There is an additional feature, however. The filtration itself varies with the point of \(X\). Understanding what this variation means leads to microlocal sheaves.
+
+## 6. A moving filtration is a sheaf
+
+Let us forget everything about non-archimedean geometry for a moment.
+
+Suppose that we have a fixed vector space \(W\) and, for each \(x\in X\), a decreasing filtration
+\[
+                          F_x^{>t}W,\qquad t\in\mathbb R.
+\]
+
+Suppose its jumps occur at real-valued functions
+\[
+                              h_1(x),\ldots,h_r(x).
+\]
+
+For example, in a local splitting we might have
+\[
+                         F_x^{>t}W=\bigoplus_{h_i(x)>t}W_i.
+\]
+
+There is an obvious way of remembering all these filtrations simultaneously. Construct a sheaf on \(X\times\mathbb R\) whose stalk at \((x,t)\) is
+\[
+                            \mathcal F_{(x,t)}=F_x^{>t}W.
+\]
+
+In our situation the strictness of the inequalities and the triangularity of the changes of splitting ensure that this really is a sheaf, as we discussed previously.
+
+For fixed \(x\), moving upwards in the \(t\)-direction, we see a sequence of vector spaces
+\[
+                        W\supset F_1\supset F_2\supset
+                                \cdots\supset 0.
+\]
+
+Every time we pass through a height \(h_i(x)\), a piece of the vector space disappears.
+
+That piece is the associated graded of the filtration at that height.
+
+Now ask what information is carried by such a disappearance.
+
+There are two things we can measure.
+
+1. **What disappears?** We obtain a vector space.
+2. **How does the location of the disappearance move as we vary \(x\)?** We obtain a covector.
+
+These are exactly the two pieces of information we were looking for in Section 1.
+
+## 7. What happens at a smooth spectral point?
+
+Let us now work near a smooth point \(y=(x,\xi)\in S\) where \(\pi\) is étale.
+
+Locally, the spectral variety is the graph of a closed holomorphic one-form \(\lambda\). Choose a primitive
+\[
+                             H=\int\lambda
+\]
+and put
+\[
+                             h=\Re H.
+\]
+
+Thus
+\[
+                              dh=\Re\lambda.
+\]
+
+After isolating the contribution of this spectral point, the entire construction reduces to the following extremely simple sheaf:
+\[
+                  \mathcal F_{(x,t)}=
+                  \begin{cases}
+                    L_x&t<h(x),\\
+                    0&t\ge h(x).
+                  \end{cases}
+\]
+
+Equivalently, if \(j\) denotes the inclusion of the open subgraph \(t<h(x)\), the sheaf is the extension by zero
+\[
+                              j_!\operatorname{pr}_X^{-1}L.
+\]
+
+Its only interesting behavior occurs along the hypersurface
+\[
+                              t=h(x).
+\]
+
+This hypersurface has a canonical positive conormal direction
+\[
+                              dt-dh.
+\]
+
+Since \(dh=\Re\lambda\), this is precisely
+\[
+                              dt-\Re\xi
+\]
+at the point under consideration.
+
+Thus the geometry of the discontinuity of the sheaf recovers the original spectral covector.
+
+The vector space which disappears at the discontinuity recovers \(L_y\).
+
+In the language of microlocal sheaf theory, these statements say that the nonzero microsupport of \(\mathcal F[1]\) is the positive conormal to the graph of \(h\), and that its microstalk there is \(L_y\), concentrated in degree zero.
+
+So, at an ordinary smooth point, the construction has the following dictionary.
+
+| Spectral geometry | Sheaf theory |
+|---|---|
+| Primitive of the eigenvalue | Position of the jump |
+| Eigenvalue \(\xi\) | Slope of the jump, encoded by its conormal |
+| Eigenline \(L_y\) | Vector space disappearing at the jump |
+| Multiplicity of the eigenvalue | Dimension of the microstalk |
+| Parallel transport of the eigenline | Continuation of the microstalk |
+
+This is the basic reason microlocal sheaves enter the picture.
+
+## 8. Why microlocalize?
+
+There is still a slight mystery. We have constructed an ordinary sheaf on \(X\times\mathbb R\). Why should we pass to its microlocalization?
+
+Consider again the rank-two example. Near a point of the lower graph \(t=h_1(x)\), the sheaf looks like
+\[
+                  \mathcal F=
+                  \begin{cases}
+                  W&t<h_1(x),\\
+                  Ke_2&t\ge h_1(x),
+                  \end{cases}
+\]
+provided we work in a sufficiently small neighborhood disjoint from the upper graph.
+
+The summand \(Ke_2\) is present everywhere in this neighborhood. It contributes nothing to the discontinuity we are studying.
+
+Quotienting by this constant subsheaf leaves
+\[
+                  \begin{cases}
+                  W/Ke_2&t<h_1(x),\\
+                  0&t\ge h_1(x).
+                  \end{cases}
+\]
+
+This quotient is the contribution of the first spectral point.
+
+Microlocalization formalizes exactly this operation. When examining a sheaf in a specified cotangent direction, we disregard everything that has no singularity in that direction.
+
+There is an additional advantage. Suppose two heights coincide,
+\[
+                           h_1(x)=h_2(x),
+\]
+but the spectral points are distinct,
+\[
+                           \lambda_1(x)\ne\lambda_2(x).
+\]
+
+The ordinary filtration at \(x\) now has a single jump of dimension two.
+
+Nevertheless, the two graphs have different tangent hyperplanes, and hence different conormals,
+\[
+                          dt-\Re\lambda_1,\qquad
+                          dt-\Re\lambda_2.
+\]
+Microlocalization separates the two contributions.
+
+This is exactly what one wants from a construction living on \(S\). Two distinct spectral points should remain distinguishable even when their real primitives happen to agree.
+
+## 9. What if the spectral variety is smooth but ramified?
+
+This is perhaps the most illuminating example.
+
+Consider the smooth spectral curve
+\[
+                             \xi^2=z
+\]
+in \(T^*\mathbb C\), with tautological form \(\lambda=\xi\,dz\).
+
+Using \(w=\xi\) as a parameter on the spectral curve, we have
+\[
+                             z=w^2,\qquad
+                             \lambda=2w^2\,dw.
+\]
+Thus we may take
+\[
+                              H=\frac23w^3.
+\]
+
+Away from the origin there are two heights
+\[
+                         h_\pm(z)=\pm\Re\left(\frac23z^{3/2}\right).
+\]
+
+At the origin, both the heights and the corresponding covectors come together.
+
+From the perspective of the base \(X\), something singular is happening. It is impossible to continue the two eigenvalues separately around the origin. The individual lines in the decompositions of the constant two-dimensional space change from sector to sector.
+
+From the perspective of \(S\), however, the point \(w=0\) is perfectly smooth.
+
+There is a familiar manifestation of this discrepancy in the note. The ordinary spectral line on the punctured \(w\)-disk has monodromy \(-1\) about the ramification point. Consequently it does not extend across the origin as an ordinary rank-one local system on \(S\).
+
+Yet the microlocal object extends across the origin. The three sectorial changes of lines in a plane occurring in the simple ramification calculation are precisely the local data which make this possible.
+
+The microlocal description accommodates the change in the geometry of the projection. It allows us to regard the two ordinary spectral lines as portions of a single object on the smooth spectral curve, with the appropriate microlocal twisting.
+
+This is already a reason to prefer the microlocal formulation even when the spectral variety itself is smooth.
+
+## 10. The philosophical picture
+
+I would summarize the construction as follows.
+
+In the classical spectral correspondence, the Higgs field gives a way of sorting vectors according to their eigenvalues.
+
+In the non-archimedean setting, the harmonic metric gives a way of sorting vectors according to their rates of growth. Relative trajectories allow us to refine this information into spectral summands. These summands can jump, but the jumps are sufficiently constrained that they preserve a filtration.
+
+The filtration varies over \(X\). Its jumps trace out hypersurfaces in \(X\times\mathbb R\). The slopes of these hypersurfaces recover the spectral variety, and the vector spaces appearing at the jumps give the abelianized local system. Microlocalization packages these two pieces of information into a single geometric object.
+
+In particular, the microlocal sheaf is doing the job that the coherent spectral sheaf does in the usual Higgs bundle story.
+
+There is a particularly appealing way of expressing the analogy:
+\[
+\boxed{
+\begin{array}{ccc}
+\text{Higgs field}
+  &&\text{Harmonic metric}\\[3pt]
+\downarrow&&\downarrow\\[3pt]
+\text{Eigenvalues}
+  &&\text{Rates of growth}\\[3pt]
+\downarrow&&\downarrow\\[3pt]
+\text{Eigenspaces}
+  &&\text{Graded pieces of a filtration}\\[3pt]
+\downarrow&&\downarrow\\[3pt]
+\text{Coherent sheaf on }S
+  &&\text{Microlocal sheaf on }S.
+\end{array}
+}
+\]
+
+For me, the most interesting point is that one can arrive at this picture without having microlocal sheaves in mind at the outset. One starts by trying to find eigenlines using the harmonic metric. The failure of those eigenlines to vary continuously leads one to filtrations. Once one asks how the jumps of those filtrations move, the cotangent geometry, and hence microlocal sheaf theory, emerges almost inevitably.
+
+
+── USER  6   ·   2026-12-04 16:30 EST ──
+
+Is it possible to give a simple description of what the filtration one gets is, say at a very general point?
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 16:30 EST ──
+
+I’ll check how the note treats the choice of center. At a general point, that choice determines whether you see one jump or a whole flag.
+
+
+── ASSISTANT   ·   2026-12-04 16:32 EST ──
+
+Yes. I think the simplest description is that **the filtration orders the abelianized summands according to their accumulated change in norm**.
+
+There is a slight subtlety concerning the choice of a basepoint.
+
+## 1. The filtration at a general point
+
+Fix a point \(p\in X\), a point \(y\in S_p\), and a small neighborhood \(B\subset S\) of \(y\) containing the sheets which come together at \(y\).
+
+Take a very general nearby point \(x\in X\). For each \(u\in B_x\), put
+\[
+                         a(u)=\Re\int_y^u\lambda,
+\]
+where the integral is taken in \(B\).
+
+Suppose for simplicity that the spectral variety has multiplicity one. Abelianization gives a decomposition of the centered space
+\[
+                         W=\bigoplus_{u\in B_x}L_u.
+\]
+
+At a general point the numbers \(a(u)\) are distinct. Order the points so that
+\[
+                        a(u_1)>a(u_2)>\cdots>a(u_r).
+\]
+
+Then the filtration is simply
+\[
+ \boxed{
+  0\subset L_{u_1}
+   \subset L_{u_1}\oplus L_{u_2}
+   \subset\cdots\subset
+   \bigoplus_{i=1}^rL_{u_i}=W.
+ }
+\]
+
+The jumps are at the numbers \(a(u_i)\).
+
+In higher multiplicity one obtains a partial flag in exactly the same way.
+
+## 2. What does this mean metrically?
+
+Suppose \(v\) is a nonzero parallel section of the abelianized local system along a path approaching \(y\) and ending at \(u\). The defining property of its norm is
+\[
+                      \nu_u(v)-\nu_y^{\mathrm{lim}}(v)
+                                =\Re\int_y^u\lambda,
+\]
+where the second term denotes the limiting additive norm at the center along that path.
+
+Thus \(a(u)\) measures how much the additive norm of a vector in the \(u\)-summand has increased since leaving the center.
+
+Equivalently, in multiplicative notation,
+\[
+                 \frac{\|v\|_u}{\|v\|_y^{\mathrm{lim}}}
+                              =e^{-a(u)}.
+\]
+
+So the first step of the filtration is the summand which has contracted the most. The next step adds the summand which has contracted the second most, and so on.
+
+More intrinsically, for a nonzero vector \(w\in W\), write
+\[
+                            w=\sum_{u\in B_x}w_u.
+\]
+Define
+\[
+                 \mu_x(w)=\min_{w_u\ne0}\Re\int_y^u\lambda.
+\]
+Then
+\[
+                       \boxed{F_x^{>t}W=\{w:\mu_x(w)>t\},}
+\]
+with \(\mu_x(0)=+\infty\).
+
+In words, a vector belongs to the filtration at level \(t\) precisely when **every spectral component of that vector has contracted by a factor greater than \(e^t\)**, in the sense of the ratio above.
+
+The triangularity of the changes of splitting implies that \(\mu_x\) is independent of the splitting used to compute it.
+
+## 3. An important distinction from the harmonic norm
+
+One might hope that the filtration is simply
+\[
+                         \{v\in E_x:\nu_x(v)>t\}.
+\]
+
+There is a closely related construction in the note which does exactly this. But this gives a filtration by \(\mathcal O_K\)-modules, whereas the filtration we are discussing is by \(K\)-vector spaces.
+
+The distinction is particularly transparent in the formulas
+\[
+\begin{aligned}
+ \nu_x(cv)&=v_K(c)+\nu_x(v),\\
+ \mu_x(cv)&=\mu_x(v)\qquad(c\ne0).
+\end{aligned}
+\]
+
+The latter measures relative growth, independently of the initial size of the vector.
+
+One could think of the abelianization procedure as extracting from the harmonic metric a filtration which remembers the growth of the individual spectral components while forgetting their initial sizes.
+
+## 4. What if we center at the general point itself?
+
+There is an important qualification to all of this.
+
+If \(x\) is itself an ordinary point, and we take \(x\) as our center, every spectral point over \(x\) constitutes its own group. The primitive on each group is normalized to vanish at that point.
+
+Consequently, the filtration associated to a single spectral point \(u\in S_x\) is simply
+\[
+                    F^{>t}L_u=
+                    \begin{cases}
+                      L_u&t<0,\\
+                      0&t\ge0.
+                    \end{cases}
+\]
+
+There is no intrinsic ordering of the different spectral points over an ordinary point supplied by their individual microlocal germs.
+
+The interesting flags arise when we view a general point **from the perspective of a nearby collision**. The collision supplies a common origin from which the accumulated growth of the different spectral components can be compared.
+
+I think this is the most useful geometric interpretation of the filtration. It records how a collection of spectral summands, initially indistinguishable by their spectral covectors at the collision, separate according to their relative rates of growth as one moves away from it.
+
+
+── USER  7   ·   2026-12-04 16:36 EST ──
+
+Can you define it without presupposing the existence of abelianization?
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 16:36 EST ──
+
+I’ll check what can be defined directly from \(E\) and its harmonic norm, and where the construction needs more than the norm at a single point.
+
+
+── USER  8   ·   2026-12-04 16:37 EST ──
+
+(tbc I want a totally canonical description, not depending on choosing an ordering of sheets or w/ever)
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 16:37 EST ──
+
+I’ll formulate it as a membership test for a vector, with no ordering of the sheets. I’ll also separate the choices that disappear from the answer from the local normalization needed to give the jumps numerical heights.
+
+
+── ASSISTANT UPDATE   ·   2026-12-04 18:22 EST ──
+
+I found a way to state the full \(K\)-linear flag as a test against every finite splitting of the harmonic norm. The test measures how much each splitting fails to fit across its boundaries. I’m checking the estimate that makes the result independent of all those splittings.
+
+
+── ASSISTANT   ·   2026-12-04 18:25 EST ──
+
+Yes. I think there is a fairly satisfactory answer to this question. In fact, one can give a **variational characterization of the filtration directly in terms of the normed local system**, without first constructing the abelianization.
+
+There are two versions of this statement. The residue-field version is particularly simple and completely local. The \(K\)-valued version involves a global condition, for a reason I'll explain.
+
+Let me fix the phase \(\theta\) of the construction throughout.
+
+## 1. A completely intrinsic construction over the residue field
+
+Suppose for simplicity that \(X\) is a curve, that \(p\in X\) is a collision point, and that all the spectral points over \(p\) coincide.
+
+Take a nearby general point \(x\). Identify \(E_p\) and \(E_x\) by parallel transport in a small disk, and write \(V\) for the resulting vector space.
+
+We have two additive norms on \(V\),
+\[
+                             \nu_p,\quad \nu_x.
+\]
+
+Put
+\[
+       \Lambda_p=\{v:\nu_p(v)\geq 0\},\qquad
+       \Lambda_p^+=\{v:\nu_p(v)>0\},
+\]
+and let
+\[
+                       \overline V_p=\Lambda_p/\Lambda_p^+
+\]
+be the residue vector space of the norm at \(p\).
+
+**Definition.** Put
+\[
+\boxed{
+ \overline F_x^{>t}
+ =
+ \operatorname{im}\left(
+       \Lambda_p\cap\{v:\nu_x(v)>t\}
+                   \longrightarrow\overline V_p
+                    \right).
+}
+\]
+
+That's it. This definition makes no reference to the spectral variety, let alone to an abelianization.
+
+It is simply the relative position of two non-archimedean norms.
+
+To see what it gives, choose, just for the purposes of the proof, a basis \(e_1,\ldots,e_r\) simultaneously splitting the two norms in a sector, normalized at \(p\). Then
+\[
+\begin{aligned}
+ \nu_p\left(\sum a_i e_i\right)&=\min_i v(a_i),\\
+ \nu_x\left(\sum a_i e_i\right)&=\min_i\{v(a_i)+h_i(x)\},
+\end{aligned}
+\]
+where
+\[
+                       h_i(x)=\Re\int_p^x\lambda_i.
+\]
+
+It follows immediately that
+\[
+                 \overline F_x^{>t}
+                    =\operatorname{span}_k
+                      \{\overline e_i:h_i(x)>t\}.
+\]
+
+This is precisely the residue filtration used in [the local construction at an arbitrary collision](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L2317).
+
+In the language of buildings, we are taking the filtration determined by the direction from the point \(\nu_p\) towards the point \(\nu_x\).
+
+I find this a very appealing description.
+
+## 2. Why the same local construction cannot give the \(K\)-valued filtration
+
+There is a fundamental obstruction.
+
+**Observation.** A germ of a normed local system cannot functorially determine a nonzero proper \(K\)-linear subspace of its fiber.
+
+Indeed, trivialize the local system on a relatively compact ball. All the norms on this ball are uniformly equivalent.
+
+Consequently, for any
+\[
+                         A\in\operatorname{End}_K(V)
+\]
+and any sufficiently small nonzero \(c\in K\), the automorphism
+\[
+                              1+cA
+\]
+preserves every norm in the ball, by the ultrametric inequality.
+
+Any canonically determined subspace \(F\subset V\) would therefore satisfy
+\[
+                              (1+cA)F=F.
+\]
+It follows that \(AF\subset F\). Since \(A\) was arbitrary, we must have
+\[
+                              F=0\quad\text{or}\quad F=V.
+\]
+
+This explains exactly why the residue-field construction works. All these sufficiently small automorphisms act trivially on the residue space.
+
+It also explains why some global ingredient is necessary to lift the filtration canonically to \(K\).
+
+## 3. A canonical global prescription over \(K\)
+
+Here is a possible way of formulating the global ingredient. I think it gives a useful reformulation of the last section of the note.
+
+For now suppose \(X\) is a compact curve. Write \(S^\circ\to U\) for the ordinary spectral cover.
+
+Consider **all** finite piecewise parallel orthogonal decompositions of the harmonic norm with the prescribed spectral derivatives.
+
+More precisely, such a decomposition is a family of projectors
+\[
+                          P_u\in\operatorname{End}(E_x),
+                          \qquad u\in S_x,
+\]
+defined on the open pieces of a finite subanalytic subdivision, satisfying
+\[
+ \sum_{u\in S_x}P_u=1,\qquad
+ P_uP_v=0\quad(u\ne v),
+\]
+with the prescribed ranks, such that the projectors are locally parallel on each piece, give an orthogonal decomposition, and satisfy
+\[
+                       d\nu(w)=\Re\lambda_u
+\]
+for every nonzero parallel section of \(\operatorname{im}P_u\).
+
+These are elementary local choices of apartments for the harmonic metric. We impose no spectral continuation or wall-crossing conditions on them.
+
+We will measure how well such a choice fits together globally.
+
+### Measuring the failure to fit together
+
+On \(S^\circ\times_U S^\circ\), consider the real one-form
+\[
+              \beta=\Im\bigl(e^{-i\theta}
+                           (p_2^*\lambda-p_1^*\lambda)\bigr).
+\]
+
+Let \(D\) be an open separating arc of the subdivision. At a general point \(x\in D\), define an equivalence relation on \(S_x\) by
+\[
+                       u\sim_D v
+                 \quad\Longleftrightarrow\quad
+                       \beta_{(u,v)}|_{T_xD}=0.
+\]
+
+For an equivalence class \(A\subset S_x\), write
+\[
+                         P_A=\sum_{u\in A}P_u.
+\]
+
+There are two limiting projectors \(P_A^+\) and \(P_A^-\) on approaching the arc from its two sides.
+
+Define
+\[
+\boxed{
+                     \epsilon(P)=
+                 \sup_{D,x,A}\|P_A^+(x)-P_A^-(x)\|_x.
+}
+\]
+
+This is a number between zero and one.
+
+It measures the failure of the decomposition to respect the relative trajectories. We allow arbitrary changes between summands whose transverse spectral differentials agree along the arc. We penalize every other change.
+
+Everything in this definition is intrinsic. In particular, there is no ordering of the sheets and no prescribed spectral network.
+
+## 4. The filtration as a universal membership condition
+
+Now fix a general point \(x\) near \(p\), as before.
+
+For any subset \(A\subset S_x\), define
+\[
+\boxed{
+ \begin{aligned}
+ V_x(A)=\{w\in E_x:\ 
+        &\|(1-P_A(x))w\|_x\\
+        &\qquad\leq\epsilon(P)\|w\|_x
+                         \text{ for every }P\}.
+ \end{aligned}
+}
+\]
+At an artificial boundary of a subdivision use either incident limit, imposing the condition for both.
+
+This definition only involves the original harmonic norm, ordinary parallel transport, and the spectral one-form.
+
+Finally, put
+\[
+                A_t=\left\{u\in S_x:
+                            \Re\int_y^u\lambda>t\right\},
+\]
+where \(y\) is the collision point upstairs and the integral uses the centered primitive.
+
+Then my proposed answer is
+\[
+                        \boxed{F_x^{>t}=V_x(A_t).}
+\]
+
+Here we are realizing the centered space using \(x\) as its reference fiber.
+
+Even the integral from the center can be eliminated if we only want the filtration indexed by the spectral fiber. Namely, for \(u\in S_x\), take
+\[
+                    A_{>u}=
+                    \left\{v\in S_x:
+                       \Re\int_u^v\lambda>0\right\}
+\]
+using the local relative primitive on \(S\times_X S\), and put
+\[
+                            F_{>u}=V_x(A_{>u}).
+\]
+
+**The intuition is that a vector belongs to a spectral subspace if every approximate decomposition places it in that subspace to within the error of the decomposition itself.**
+
+This formulation does not require us to know that there exists an exact decomposition.
+
+There is, of course, something to prove here. It isn't even obvious from the definition that \(V_x(A)\) is a vector space.
+
+## 5. Why this prescription works
+
+I think the following useful estimate can be extracted from the arguments in the note. It is a strengthening of the uniqueness argument in [the section on limits and comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L8428).
+
+**Claim.** For any two finite decompositions \(P,Q\) as above, one has
+\[
+ \boxed{
+ \sup_{x,u}\|P_u(x)-Q_u(x)\|_x
+                  \leq\max\{\epsilon(P),\epsilon(Q)\}.
+ }
+\]
+As usual take the supremum on the open pieces of a common refinement.
+
+Here is an argument.
+
+First observe that if both errors are strictly less than one, then
+\[
+                       \sup_{x,u}\|P_u-Q_u\|_x<1.
+                       \tag{1}
+\]
+
+Indeed, work about any point \(q\), centering all the primitives there. Reduce the two decompositions in the central norm. Both reduced decompositions split the same real filtrations, by the formula of Section 1 above.
+
+Moreover, all their changes of summands on reduction are primary. The error condition implies that a surviving entry along an incident arc joins two points for which
+\[
+                    \Im(e^{-i\theta}(H_v-H_u))=0
+\]
+on the arc, since the difference is constant there and vanishes at the center. The norm inequality implies that
+\[
+                              \Re(H_v-H_u)\geq0
+\]
+there. Away from the center this inequality is strict for a surviving off-diagonal entry, after shrinking.
+
+Thus the two reduced decompositions are the primary decompositions associated with the same family of residue flags. They agree by the [uniqueness argument using rotation of filtrations](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L7401).
+
+This proves the strict inequality locally at every center. Finiteness of the subdivisions and compactness give (1).
+
+Now comes a useful trick. Put
+\[
+          d=\sup_{x,u}\|P_u-Q_u\|_x,\qquad
+          \epsilon=\max\{\epsilon(P),\epsilon(Q)\}.
+\]
+Suppose \(d>\epsilon\). Working over the large coefficient field of the note, choose \(a\in K\) with \(|a|=d\).
+
+On \(E\oplus E\), with its maximum norm, consider the two decompositions given by the projectors
+\[
+ D_u=
+ \begin{pmatrix}
+ P_u&0\\
+ 0&Q_u
+ \end{pmatrix},
+ \qquad
+ R_u=
+ \begin{pmatrix}
+ P_u&0\\
+ (Q_u-P_u)/a&Q_u
+ \end{pmatrix}.
+\]
+
+The second is again an orthogonal decomposition with the prescribed derivatives. Indeed, let
+\[
+                      C=\frac{\sum_u Q_uP_u-1}{a}.
+\]
+Orthogonality gives \(\|C\|\leq1\), and direct calculation gives
+\[
+ R_u=
+ \begin{pmatrix}1&0\\C&1\end{pmatrix}
+ D_u
+ \begin{pmatrix}1&0\\-C&1\end{pmatrix}.
+\]
+The conjugating matrix is a parallel isometry on each piece.
+
+But
+\[
+                  \epsilon(D)\leq\epsilon,\qquad
+                  \epsilon(R)\leq\epsilon/d<1.
+\]
+Applying (1) to these two decompositions gives
+\[
+                            \sup_{x,u}\|R_u-D_u\|_x<1.
+\]
+
+On the other hand, by construction this supremum is exactly
+\[
+                                  d/|a|=1.
+\]
+This is a contradiction, proving the claim.
+
+## 6. Existence and identification
+
+The remaining input is the existence of finite decompositions \(P^{(n)}\) with
+\[
+                              \epsilon(P^{(n)})\longrightarrow0.
+\]
+
+This is exactly what the [successive improvement construction in the note](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L8230) supplies, starting from the harmonic metric. That construction does not require an abelianization as input.
+
+The estimate above immediately implies that the projectors form a Cauchy sequence, with a limit \(P^\infty\) independent of every choice.
+
+Moreover, for **every** finite trial decomposition \(P\),
+\[
+                         \|P_A-P_A^\infty\|\leq\epsilon(P).
+\]
+
+It follows that
+\[
+                             V_x(A)=\operatorname{im}P_A^\infty.
+\]
+
+Indeed, the inclusion from right to left follows from this estimate. For the reverse inclusion, apply the defining inequality for \(V_x(A)\) to \(P^{(n)}\) and let \(n\to\infty\).
+
+This proves, in particular, that the proposed definition really does give vector spaces, and that these are exactly the desired steps of the filtration.
+
+For higher-dimensional \(X\), one can perform this characterization on smooth projective curves through \(x\) separating the spectral covectors. The [comparison on a single curve](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_lines_by_relative_trajectory_integration.tex#L8646) gives independence of the curve under the hypotheses of the note. Equivalently, one can impose the membership condition for every such curve.
+
+---
+
+I think this gives a rather nice conceptual answer to your question.
+
+The harmonic metric gives a canonical filtration over the residue field by the elementary relative-position construction. The global geometry of the relative one-form on \(S\times_X S\) dictates how accurately one can lift that filtration over \(K\). The full filtration is characterized by requiring compatibility, to every precision, with every approximate realization of that geometry.
+
+The phase \(\theta\) remains a parameter of the construction, as in the note. Apart from that and the centering needed to specify numerical heights, the prescription involves no choices.
+
+In particular, one can **define the filtration first and obtain the abelianization as its associated graded**.

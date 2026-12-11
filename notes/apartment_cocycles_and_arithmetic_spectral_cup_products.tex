@@ -1,0 +1,365 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbf R}\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}\newcommand{\Z}{\mathbf Z}
+\title{Apartment cocycles and real cup products of building spectra}
+\date{}
+\begin{document}\maketitle\raggedbottom
+
+Let $X$ be smooth connected projective over $\C$, let $\Gamma=\pi_1X$, and
+write $W_X\subset H^2(X,\R)$ for the image of $H^2(\Gamma,\R)$.
+An additive map $l:\R\to\R$ need only be $\Q$-linear. For
+$u\in H^1(Z,\R)=\operatorname{Hom}(H_1(Z,\Z),\R)$ write $l_*u$ for
+the class obtained by postcomposition on periods.
+
+\begin{theorem}\label{main}
+Suppose $b$ is in the full building Hitchin image for $\mathrm{SL}_r$
+over a finite extension of $\Q_p$. Write $m_i$ for the generic
+multiplicity of each irreducible component of its reduced support.
+On smooth projective models $Z_i$ of these components let
+$p_i:Z_i\to X$ denote the projections and let $u_i=[\operatorname{Re}
+\lambda_i]$ be the real classes of the sheet forms, normalized to be
+the differentials of the real apartment coordinates. Then
+\[
+ \sum_i m_i p_{i*}\big(l_*u_i\smile h_*u_i\big)\ \in\ W_X
+                  \qquad(l,h:\R\to\R\text{ additive}).
+\]
+A common nonzero real change in spectral normalization simply changes
+the input maps $l,h$. This pair of classes can distinguish independent
+periods at a nonclassical point. At a point with all periods in one
+rational line the displayed expression is zero.
+\end{theorem}
+
+The group class comes from a combinatorial complex with all real building
+points as vertices. This allows the use of discontinuous additive maps
+on vertex differences without any differentiation or limiting process
+involving those maps.
+
+\section*{A group class}
+For a Euclidean building $D$ of type $A_{r-1}$ with its apartment atlas,
+let $K(D)$ be the abstract simplicial complex with vertex set $D$ in
+which a finite set spans a simplex if all its points belong to a single
+apartment.
+\begin{lemma}\label{acyclic}
+The augmented simplicial chain complex of $K(D)$ is acyclic.
+\end{lemma}
+\begin{proof}
+Fix $o\in D$. Given a finite simplicial cycle, include its faces to
+form a finite complex $P$. Map each ordinary geometric simplex of
+$P$ affinely into an apartment containing its vertices. These maps
+are compatible on faces by the apartment transition axiom and convexity
+of apartment intersections. For each apartment $A$ used in this
+finite construction, choose finitely many apartments containing $o$
+which cover $A$. This is the finite apartment covering property for
+Euclidean buildings \cite[Prop.~7.6 and Cor.~7.7]{BS}. The intersections
+with $A$ are closed Weyl-convex polyhedra, by the apartment axioms
+(the root system is finite).
+
+Subdivide $P$ so each subdivided simplex maps into one of its original
+apartment's covering polyhedra. Use the preimages of their defining
+half spaces and common refinements on faces, then triangulate the
+resulting finite partitions, extending the triangulation on faces.
+Label each new vertex by its affine image in $D$. Sending the oriented
+subdivision to the abstract complex gives a chain map on $P$ (a
+repeated image vertex gives zero). It is chain homotopic to the
+original inclusion: on an original simplex and on all of its faces
+both maps land in the full simplex on the points of its geometric
+convex hull in its apartment. These form compatible acyclic carriers,
+so one can also build the chain homotopy recursively by filling
+cycles there. Every subdivided simplex and $o$ now lie in a common
+apartment. Coning its image to $o$ fills the subdivided cycle. This
+argument works for reduced zero-cycles as well.
+\end{proof}
+
+For vertices $a,b,c$ of a simplex use any common apartment in
+determinant-normalized coordinates. The alternating expression
+\[
+ \Omega(a,b,c)=\tfrac12\sum_{j=1}^r
+ \left(l(b_j-a_j)h(c_j-a_j)-h(b_j-a_j)l(c_j-a_j)\right)
+\]
+is independent of the chart since its changes are simultaneous
+permutations and translations. On an apartment tetrahedron its
+coboundary vanishes by additivity. Thus it is a $G$-invariant
+two-cocycle for any type-preserving group $G$ acting on $D$ by the
+indicated chart transformations. Pull it back by a $G$-chain map
+from the free bar resolution to $C_*(K(D),\Q)$ extending augmentation.
+Such a map exists and is unique up to $G$-chain homotopy by freeness
+and Lemma~\ref{acyclic}. This defines a class in $H^2(G,\R)$.
+In particular, evaluations can instead use a $G$-equivariant
+chain map on a lifted triangulation of a test surface with prescribed
+vertex images, provided every triangle has vertices in a common
+apartment. Indeed the chains of the pulled-back principal $G$-cover
+are free over $\Q[G]$, even if the cover is disconnected. The same
+chain comparison proves equality with the class pulled back by its
+classifying map.
+
+When $D$ is the split-norm building of an infinite real-valued field
+$F$, there is an algebraic description for $G=\mathrm{SL}_r(F)$ with
+$r\ge3$. Matsumoto identifies $H_2(G,\Z)$ with $K_2(F)$ via the
+universal Steinberg extension \cite{M}. In the convention where the
+commutator of lifts of $n(a),m(b)$ is
+$\{a,b\}^{n\cdot m}$ for integral cocharacters of the diagonal torus
+\cite[\S4]{BD}, the functional defined by $\Omega$ is
+\[
+ \{a,b\}\ \longmapsto\
+ l(v(a))h(v(b))-h(v(a))l(v(b)).
+\]
+It respects the Steinberg relation since $v(a)$ and $v(1-a)$ are
+either equal or one is zero. To verify the identification on all
+of $H_2(G,\Z)$, use the fundamental class of the commuting pair
+$n(a),m(b)$. In the common flat its triangulated parallelogram
+has the displayed area times $n\cdot m$. Adjacent simple coroots
+have dot product $-1$, so these classes detect every symbol, and
+the symbols generate the Schur multiplier. Consequently for a
+matrix action on such a building the class can also be evaluated on
+a surface cycle by lifting its generators to the Steinberg group
+and evaluating the product of commutators. The construction on
+$K(D)$ makes no choice of a valued-field model of an ultralimit.
+
+\section*{Ordinary disks and transverse caps}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We recall the ordinary apartment and sector properties needed in
+the argument, including their use at a Berkovich point. Approximate
+$b$ by spectra $b_\nu$ of classical characters, using density and
+continuity. Use their equivariant pluriharmonic maps $f_\nu$ on
+$\widetilde X$ with building basepoints $f_\nu(x_*)$. On compact
+subsets the Lipschitz constants are bounded uniformly: the spectral
+forms are bounded by the bounds on the coefficients, and give all real
+derivatives almost everywhere up to a fixed dimensional constant.
+The maps are locally Lipschitz by harmonic map regularity, so this
+almost-everywhere bound gives the asserted uniform bound by
+integration in coordinate charts. The basepoint displacements of any
+fixed group element are bounded. Pass to a pointed metric ultralimit:
+it is again a Euclidean building of the same type \cite{KL}, with
+type-preserving $\Gamma$-action and an equivariant Lipschitz map $f$.
+We show that on the ordinary locus of the reduced limiting spectrum
+the apartment coordinates of $f$ are the real sheet primitives with
+their multiplicities. Splitting of a repeated sheet in $b_\nu$
+requires taking the spectral limit before ordering the distinct
+blocks. If there is only one generic block, trace zero gives $u_i=0$
+and the theorem is immediate.
+
+First consider an embedded holomorphic coordinate disk and a compact
+smooth path in it on which the differentials of the distinct
+limiting sheet primitives have a fixed strict order, with ties
+within each generic block. Assume the path stays in the ordinary
+locus of the reduced spectrum. We claim that the vector distance of
+its endpoint images under $f$ equals the ordered list of its real
+sheet integrals with repetitions. In coordinates straightening the
+disk, almost every parallel complex-line slice meets each of the
+countably many classical singular sets in a set of zero
+$\mathcal H^1$ measure. Indeed each singular set is locally
+$\mathcal H^{2\dim_\C X-1}$-null by \cite{GS}, and integrating
+the one-dimensional contents of its slices over the perpendicular
+coordinates gives zero by the covering estimate for balls. In
+dimension one use the original disk. On each such slice every
+$f_\nu$ is harmonic. Away from the singular set its coordinates are
+pluriharmonic in a local flat. Across a closed $\mathcal H^1$-null
+set the locally Lipschitz map remains harmonic on a disk: its
+distance to its harmonic Dirichlet replacement is subharmonic off
+the set and across it by cutoffs of arbitrarily small $L^1$ gradient
+and local Lipschitz bounds, so that distance vanishes. The spectrum
+there is the pullback of $b_\nu$ by equality off the singular set.
+
+On this fixed good slice the curve compactness argument
+\cite[lemma on convergence of the spectral coefficients]{Zoom}
+applies locally: the maps on a slightly larger disk are harmonic
+and uniformly Lipschitz. Their ultralimit is harmonic, with the
+limiting holomorphic spectral polynomial on its regular disks.
+That comparison uses local energy minimization, approximation
+of a limiting flat patch by frame apartments, and convergence of the
+retracted derivatives in $L^2$; it imposes no multiplicity condition.
+The singular set on the limiting disk is $\mathcal H^1$-null by
+\cite[Thm.~1.1]{BDM}. Apply the ordered-path lemma in that limiting
+building, in its face-sector form for blocks of identical sheets
+\cite[\S1]{Frames} (the regular-chamber case is
+\cite[\S3.2]{KNPS}). Small translations of the path \emph{within
+the good disk} avoid this null singular set while preserving the
+strict inequalities between distinct blocks. The formula extends
+to the given path there by continuity. Finally let the good
+parallel slices tend to the originally prescribed disk. The same
+interblock inequalities persist on the compact translated paths.
+The multiplicities on these ordinary patches are the fixed
+multiplicities of $b$. Both sides converge, by continuity of $f$,
+of vector distance, and of continued ordinary primitives. This proves
+the claim on the prescribed disk even if some classical map had an
+exceptional restriction there.
+
+On a small coordinate ball in the ordinary locus choose a cone of
+directions strictly ordering the real differentials of the distinct
+blocks. Choose rear and front points $a,c$ such that for every $x$
+in a smaller ball all three straight segments $[a,x],[x,c],[a,c]$
+are directed in this cone. Each is in a complex affine line disk.
+The three ordered integral lists from the disk claim are additive,
+so $f(x)$ belongs to the vector-distance interval of $f(a),f(c)$.
+This interval is in any apartment of the pair; its point is
+uniquely determined there by its vector distance from $f(a)$,
+also when the endpoint vector lies on a Weyl face
+\cite[\S1]{Frames}. This proves the ordinary apartment description.
+
+Discard a closed algebraic subset of complex codimension at least two
+in $X$ so that each of the $p_i$ is finite with smooth source there,
+the exceptional divisors of the ordinary locus are smooth and
+pairwise disjoint, and upstairs their finite maps have the standard
+transversal form $w\mapsto w^e$ at ramification. This is possible by
+normality in codimension one, generic smoothness in characteristic
+zero, and the local coordinate form along the generic point of a
+smooth ramification divisor. One can choose the $Z_i$ isomorphic to
+the normalization over this open set. Other smooth models give the
+same class by pullback to a common resolution.
+
+Represent a two-homology class by a rational combination of maps from
+oriented closed smooth surfaces $\Sigma$ to $X$. Perturb each map to
+avoid the discarded subset and intersect the divisors transversely.
+In disjoint small disks at intersection points it can be taken to
+map to a complex normal disk with the appropriate orientation sign:
+use transverse normal coordinates, straighten the map on a smaller
+disk, and interpolate in the annulus. Choose the transverse complex
+direction general so distinct sheet covectors restrict to distinct
+one-forms on the punctured disk after shrinking. Such directions
+exist: in coordinates the generic radial contraction of a difference
+of local branch forms cannot vanish identically on all transversal
+rays, since the pulled-back form is closed and its primitive on
+the finite local branches is nonconstant whenever the difference
+is nonzero. More explicitly a vanishing radial derivative on a
+dense open set of these rays makes the primitive constant there
+by its value at the centre and continuity. Finitely many
+differences suffice. The surfaces $\Sigma_i=\Sigma\times_X Z_i$
+are smooth oriented surfaces, possibly disconnected, by transversality.
+Their projections to $\Sigma$ are branched covers.
+
+Triangulate the complement of the indicated disks sufficiently finely
+that each triangle lies in an ordinary apartment patch. At a transverse
+disk the fan construction of \cite[Lemma~2]{Frames} gives finitely
+many closed sectors covering a smaller disk, with a single apartment
+on each including its central point. Here are the details needed to
+apply that construction to $f$. On $z=w^e$ splitting all local forms,
+use the real parts of the primitives of the distinct-block differences,
+normalized to zero at $w=0$. The sectors cut by their zero arcs
+admit, for every interior point sufficiently near zero in each sector,
+a piecewise smooth path from zero through that point to one fixed
+exterior point, on which all primitive differences strictly increase
+or decrease in the same order. This is the analytic sector assertion
+in the proof of the cited lemma, depending only on the forms. Use the
+ordered-path formula just proved after deleting an initial piece of
+the path. Sending its new initial point to zero proves by continuity
+of vector distance that the sector maps into the vector interval
+from $f(0)$ to that fixed exterior image. Its coordinate differences
+relative to the centre are exactly the ordered real primitives there.
+They extend to the sector boundary by continuity. Only ordinary real
+primitives and metric coordinates enter this limit. No additive map
+has been applied yet. Refine the finitely many projected sectors
+using all deck conjugates and triangulate the disk compatibly with
+their boundaries and centre. Annuli outside this fan can be
+triangulated using ordinary patches.
+
+On each lifted edge of $\Sigma_i$ integrate
+$\operatorname{Re}\lambda_i$, pulled back from $Z_i$, to form a real
+simplicial one-cocycle. Applying $l$ or $h$ to these numbers gives
+cocycles representing the pullbacks of $l_*u_i$ and $h_*u_i$.
+In each triangle the list of edge integrals along its sheets is
+the labelwise list of the differences of its vertex coordinates in
+the chosen apartment. This also holds up to and including a branch
+vertex by the preceding cap calculation; repeated vertices of a
+branched cover above that vertex cause no ambiguity on a triangle
+interior. The expression $\Omega$ for the three vertex images
+therefore equals the sum over the lifted triangles, counted with
+their generic sheet multiplicities, of the
+antisymmetrized simplicial cup of these two edge cocycles. In fact
+$c_j-a_j$ can be replaced by $c_j-b_j$ in $\Omega$. Antisymmetrizing
+does not change the cohomology class, by graded commutativity.
+Construct the lifted simplicial map to $K(D)$ using $f$ on vertices.
+By the group chain calculation its evaluation on $[\Sigma]$ is that
+of a single class in $H^2(\Gamma,\R)$. The evaluations just computed
+are also those of $\sum_i m_i p_{i*}(l_*u_i\smile h_*u_i)$, by transverse
+base change for the Gysin map and the oriented fundamental classes
+of $\Sigma_i$. This works for every test surface, proving the theorem
+on all of $X$.
+\end{proof}
+
+\section*{A translated pencil}
+Suppose $b_z$ is an actual building pencil with fixed smooth models
+of its distinct general sheets, generic multiplicities $m_i$, and
+generic unordering $z\alpha+\beta$. Here the pairs of forms are
+determined on the individual general sheets. Write
+$\operatorname{Tr}=\sum_i m_i p_{i*}$. Choose $z=x+iy$ so $x,y$ are algebraically
+independent over the countable field generated by all the absolute
+periods' real and imaginary parts. Inside $\R$ the three rational
+subspaces spanned by the corresponding periods of
+$x\operatorname{Re}\alpha,-y\operatorname{Im}\alpha,\operatorname{Re}\beta$
+are in direct sum, including when one is zero. Extend projections
+on their sum additively to $\R$, rescaling to recover the unscaled
+real forms in cohomology. Theorem~\ref{main} gives
+\[
+ \operatorname{Tr}([\alpha]\smile[\operatorname{Re}\beta])
+         \in W_X\otimes_\R\C,\qquad
+ \operatorname{Tr}([\operatorname{Re}\alpha]\smile
+                         [\operatorname{Im}\alpha])\in W_X .
+\]
+The first statement applies at the original finite place with no
+auxiliary large-prime hypothesis. In particular, if the image of
+group cohomology is a Hodge substructure, the $(2,0)$ projection
+shows that $\operatorname{Tr}([\alpha]\smile[\beta])$ is group-derived.
+Without that condition, its sum with
+$\operatorname{Tr}([\alpha]\smile[\bar\beta])$ is group-derived.
+In particular, a nonzero $\operatorname{Tr}(\alpha\wedge\beta)$
+requires $\dim_\R W_X\ge3$ even without Hodge stability. Indeed
+$\operatorname{Tr}([\alpha]\smile[\operatorname{Re}\beta])$ and its
+conjugate have nonzero $(2,0)$ and $(0,2)$ projections respectively,
+and vanishing projections of the opposite types. The additional
+group-derived $(1,1)$-class $i\operatorname{Tr}([\alpha]\smile
+[\bar\alpha])$ is nonzero by pairing with a power of an ample class.
+Likewise pullback of $\operatorname{Tr}(\alpha\wedge\beta)$ to every
+smooth projective probe with finite fundamental-group image is zero:
+the full mixed group class pulls back to zero there and its holomorphic
+part vanishes separately.
+
+In particular, in the fixed-pencil situation where the complex
+component realizes precisely the unordered multiples of $\alpha$,
+there is a sufficient condition for equality of the component images.
+Take the real vector space of trace-free equivariant tuples of
+holomorphic one-forms on the smooth sheet models admissible as
+intercepts (one can use all trace-free equivariant tuples). Map it
+real-linearly to $H^2(X,\C)/(W_X\otimes_\R\C)$ by
+$\gamma\mapsto\operatorname{Tr}([\alpha]\smile[\operatorname{Re}\gamma])$.
+If its kernel is contained in $\C\alpha$, every actual full affine
+pencil in this situation has the same image as the complex component:
+its intercept is in the kernel and is therefore absorbed by translating
+$z$. This is a test using only the original compact sheet geometry
+and the classifying map of $X$.
+
+\begin{thebibliography}{9}
+\bibitem{BDM} C. Breiner, B. Dees and C. Mese,
+\href{https://arxiv.org/abs/2408.02783}{Harmonic maps into Euclidean
+buildings and non-Archimedean superrigidity}.
+\bibitem{BD} J.-L. Brylinski and P. Deligne,
+\href{https://publications.ias.edu/sites/default/files/78_ReductiveGroupsK2.pdf}{Central
+extensions of reductive groups by $K_2$}, Publ. Math. IH\'ES 94 (2001).
+\bibitem{BS} C. Bennett and P. Schwer,
+\href{https://arxiv.org/abs/1003.3050}{On axiomatic definitions of
+non-discrete affine buildings}, Adv. Geom. 14 (2014).
+\bibitem{GS} M. Gromov and R. Schoen,
+\href{https://doi.org/10.1007/BF02699433}{Harmonic maps into
+singular spaces and $p$-adic superrigidity for lattices in groups of
+rank one}, Publ. Math. IH\'ES 76 (1992).
+\bibitem{KL} B. Kleiner and B. Leeb,
+\href{https://www.numdam.org/articles/10.1007/BF02698902/}{Rigidity of quasi-isometries
+for symmetric spaces and Euclidean buildings}, Publ. Math. IH\'ES 86 (1997).
+\bibitem{KNPS} L. Katzarkov, A. Noll, P. Pandit and C. Simpson,
+\href{https://arxiv.org/abs/1311.7101}{Harmonic maps to buildings and
+singular perturbation theory}.
+\bibitem{M} H. Matsumoto,
+\href{https://numdam.org/articles/10.24033/asens.1174/}{Sur les
+sous-groupes arithm\'etiques des groupes semi-simples d\'eploy\'es},
+Ann. Sci. \'Ec. Norm. Sup\'er. 2 (1969).
+\bibitem{Frames} Project proof,
+\href{../../notes/finite_apartment_covers_and_fixed_prime_hitchin_rays.tex}{Finite
+apartment covers and transfer of individual Hitchin rays}.
+\bibitem{Zoom} Project proof,
+\href{../../notes/asymptotic_complex_and_building_hitchin_images.tex}{Limits of
+the complex and building Hitchin images}.
+\end{thebibliography}
+\end{document}

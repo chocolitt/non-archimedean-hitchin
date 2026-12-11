@@ -1,0 +1,811 @@
+Explore microlocal abelianization
+=================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-11-17 09:28 EST ──
+
+In this repository we've been studying a p-adic analogue of the Hitchin map. Let X be a compact Kahler manifold and K a non-archimedean local field. The theory of Gromov-Schoen gives rise to a continuous proper map h_K: M_B(X, r)_K^{an}\to B, where B is the Hitchin base of X. We've argued that this map is continuous and proper.
+
+For points [Y] of B corresponding to smooth spectral varieties Y (say with snc ramification divisor R over X), it seems that there is a nice description of the fiber of h_K over [Y]: a space of rank one local systems on Y\R with specified ramification about R (*). This is the abelianization/non-abelianization process (which has perhaps only been worked out in detail for X a curve). I'd like to better understand what happens for singular Y. It seems like there is a hint coming from microlocal sheaf theory.
+
+The theory of Gromov-Schoen associates to a K-local system V on X a harmonic map to a building and hence a (harmonic) norm on V. One may use this to produce a "norm sheaf" on X\times R_{>0} (whose stalk at (x,s) is sections of V of norm at most s). Microlocalization now yields a microlocal sheaf supported on the spectral variety Y of V (or a conification thereof). If I understand correctly, this is typically a rank one F_p-local system with the same local monodromy restrictions as (*) if Y is smooth. But this suggests that the full abelianization procedure should have a microlocal description (not just for X a curve, or when rk V = 2). I wonder if this drops out of sheaf quantization, or if there is some other recipe. What do you think?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 09:28 EST ──
+
+I’ll check how the repository defines the norm sheaf and the Hitchin base, then compare the local microlocal calculation with what sheaf quantization actually reconstructs.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 09:31 EST ──
+
+The repository has an all-ranks inverse for smooth simply ramified curves that uses the norm lattices modulo every power of the uniformizer. At a node, there’s a concrete way to see what changes: different local harmonic maps can give exactly the same two lines on the punctured branches.
+
+
+── ASSISTANT   ·   2026-11-17 09:34 EST ──
+
+I think part of the inverse **does** come from microlocal sheaf theory. Under a condition on the height lift of \(Y\), the full microlocal object determines the norm-lattice sheaf modulo the uniformizer, even when the lift is singular. Recovering the \(K\)-local system then requires lifting that sheaf through all powers of the uniformizer. An ordinary spectral node gives a concrete picture of what the microlocal object has to remember.
+
+### What microlocalization recovers
+
+Write \(A=\mathcal O_K\), \(k=A/\varpi\), and normalize \(v(\varpi)=1\). In additive notation, use the strict lattice sheaf
+\[
+P_{x,t}=\{w\in V_x:\nu_x(w)>t\},\qquad P_{x,t+1}=\varpi P_{x,t}.
+\]
+On an apartment sheet with norm height \(a_i\), the spectral form is \(\lambda_i=2\partial a_i\). The jump lies at \(t=a_i(x)\bmod\mathbb Z\), with positive conormal ray \(\mathbb R_{>0}(dt-\operatorname{Re}\lambda_i)\). At a simple jump the quotient of consecutive lattices is one copy of **\(k\)**. The repository’s clean-microsupport result gives this description for arbitrary spectral cycles locally in complex dimensions one and two over a characteristic-zero local field. It also shows why the height matters. Two branches through the same point of \(T^*X\) can have different additive constants in their primitives. They then separate in the contact lift. On a component of multiplicity \(m\), the generic microranks at its different heights sum to \(m\). [Clean microsupport theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/clean_harmonic_norm_microsupport_arbitrary_spectra.md:60)
+
+There is a precise reconstruction statement worth extracting from the smooth-curve argument. Let \(\Lambda\) be the compact subanalytic Legendrian lift, and suppose **each spectral covector has a single height modulo one**, including at singularities. Then \(\Lambda\) is disjoint from every height translate \(T_s\Lambda\) for \(0<s<1\). For an actual periodic lattice sheaf \(P\) with this microsupport, the same continuation argument gives
+\[
+\boxed{\qquad \mu_A^{\,r}\mu_A P \simeq P/\varpi P,\qquad}
+\]
+where \(\mu_A^{\,r}\) is the right adjoint to microlocalization in sheaves with microsupport at infinity in \(\Lambda\).
+
+The reason is short. For a test sheaf \(F\) in that category, the Sato–Sabloff sequence computes \(\operatorname{RHom}(\mu_A F,\mu_A P)\) as the cone of the map on \(\operatorname{RHom}\) across the final height crossing. The translates are disjoint throughout the open interval, so this map identifies with full-period continuation, which is multiplication by \(\varpi\) on \(\operatorname{RHom}(F,P)\). Its cone is \(\operatorname{RHom}(F,P/\varpi P)\). The theorem used here allows singular subanalytic Legendrians. If two different heights occur over one covector, there is an intermediate crossing, and this argument needs an additional term. [Kuo–Li, Propositions 3.10–3.11 and Theorem 3.15](https://arxiv.org/pdf/2408.04085#page=19) · [Repository’s periodic-lattice argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1050)
+
+### What changes at a node
+
+Take the spectral branches \(\lambda_\pm=\pm d(z^2)\) on a disk, with equal height at the origin. Put \(h=\operatorname{Re}(z^2)\). Its zero set cuts the disk into four sectors. At a vertex of the Bruhat–Tits tree, choose four cyclically ordered directions \(L_0,\ldots,L_3\in\mathbb P^1(k)\), with consecutive directions distinct. Send each sector distance \(|h|\) along its chosen ray, in the tree metric normalized by the apartment height.
+
+These are **actual local harmonic maps**. Give the even-sector directions positive sign and the odd-sector directions negative sign. Signed distance to the vertex extends to a 1-Lipschitz function on the tree. Its composite with the proposed map is \(h\), with equality of energies. Since \(h\) minimizes energy for its boundary values, the tree map does too. All these maps have the same spectral node. [Four-sector building model](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/quintic_cone_homogeneous_building_reduction.md:131)
+
+Now write the residue directions as
+\[
+ke_1,\quad ke_2,\quad k(e_1+a e_2),\quad k(b e_1+e_2).
+\]
+The remaining complementarity condition is \(1-ab\ne0\). Following the graded lines around the two punctured branches by the successive quotient maps gives holonomies
+\[
+T_+=1-ab,\qquad T_-=(1-ab)^{-1}.
+\]
+In particular, \((a,b)=(0,0)\) and \((1,0)\) give **identical trivial lines on both punctured branches**. The first harmonic germ uses two tree directions and the second uses three. Their lattice diagrams are inequivalent. This calculation works even over \(\mathbb F_2\). [Quotient maps and monodromy formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rank_two_gallery_fixed_boundary_monodromy.md:25)
+
+This is a direct connection to Bezrukavnikov–Kapranov’s microlocal sheaves on nodal curves. Their coordinate-cross model has an arrow in each direction between the two branch spaces. In rank \((1,1)\), after changing the sign of one arrow, its open condition and boundary monodromies are exactly the formulas above. The tree thus gives an arithmetic meaning to the two arrows. Prescribing a line on the normalization and its meridians sees their product. A local harmonic norm can distinguish the arrows themselves. The calculation concerns germs on a disk, so global realization on compact \(X\) is a further question. [Bezrukavnikov–Kapranov, Examples 6.4 and 6.16(c)](https://www.numdam.org/item/10.5802/afst.1502.pdf)
+
+### From the residue object to the Hitchin fiber
+
+Even for smooth \(Y\), the residue object loses principal-unit holonomy. On an elliptic curve, the trivial rank-one character and the character sending one generator to \(1+\varpi\) and the other to \(1\) have the same constant harmonic norm in a flat frame, the same smooth zero-section spectrum, and the same trivial microline. Their integral lattice sheaves distinguish them. This is exactly where the repository’s all-ranks, simply ramified curve result uses successive congruences. For a smooth connected cover of a genus-\(\ge2\) curve over fixed \(K/\mathbb Q_p\), with admissible real periods and a chosen generic phase, it recovers a signed **\(K\)-line** satisfying \(v(\operatorname{Hol}_L\gamma)=\operatorname{Re}\int_\gamma\lambda\) and \(\operatorname{Hol}_L(m)=-1\) at a simple ramification meridian. That sign becomes invisible in residue characteristic two. The theorem classifies actual \(K\)-representations up to isomorphism. The full Berkovich fiber also has points over larger completed residue fields. [Simply ramified fiber theorem and lifting argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172) · [Analytic versus fixed-field fibers](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:98)
+
+For singular \(Y\), I would start with a reduced nodal cover whose branches have equal height at each node. Glue the branch microlines using the two-arrow diagrams, apply the microlocal right adjoint to obtain the candidate residue sheaf, and ask which candidates admit compatible lifts to ordinary sheaves of free \(A/\varpi^n\)-modules with the prescribed height-continuation maps. Given an integral lift \(P\), restricting \(P[1/\varpi]\) to a height slice recovers \(V\), and \(\nu_x(w)=\sup\{t:w\in P_{x,t}\}\) recovers the proposed norm. The remaining geometric assertion is that this norm is harmonic with spectrum \(Y\). The repository proves such a recognition theorem for smooth spectral surfaces over \(\mathbb Q_2\). A fiber description also has to account for choices of harmonic norm, since the heights on distinct invariant summands can be translated independently. [Integral recognition theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/clean_lattice_sheaf_harmonic_converse.tex:60)
+
+So my first target would be **a nodal analogue of the curve congruence-lifting theorem**. Sheaf quantization already recovers nonabelianization in surface settings such as Legendrian weaves. Here the node calculation identifies the local parameters to glue, and the Sato–Sabloff sequence reaches the first congruence layer. The arithmetic question is which lifts of those parameters give global periodic lattice sheaves, and when two lifts give the same semisimple \(K\)-local system. [Casals–Li, §6.2.2](https://arxiv.org/pdf/2210.02039#page=77)
+
+
+── USER  2   ·   2026-11-17 09:39 EST ──
+
+I'm a bit confused. Shouldn't sheaf quantization be an equivalence of categories? Why are we only seeing the monodromy of the abelianization to some finite precision?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 09:40 EST ──
+
+I’ll check which microlocalization functor appears in the equivalence and trace a principal-unit character through it. That should pinpoint where the precision is lost.
+
+
+── ASSISTANT   ·   2026-11-17 09:41 EST ──
+
+Yes. A sheaf-quantization equivalence preserves the **entire** monodromy of its input line. The point I should have made clearer is that the microstalk of the periodic norm sheaf is already a residue line. The loss of precision happens when we take the jump of the lattice filtration.
+
+You can see the distinction on a smooth graph, in rank one. Let \(L\) be an \(A=\mathcal O_K\)-line local system with unit-valued holonomy, and let \(\varpi\) be a uniformizer. Compare two sheaves at a single height wall, using the same Morse convention.
+
+| Sheaf | Map across the wall | Microstalk |
+|---|---|---|
+| Half-space quantization of \(L\) | \(0\longrightarrow L\) | \(L\) |
+| Periodic norm sheaf of \(L\otimes_A K\) | \(\varpi L\hookrightarrow L\) | \(L/\varpi L\) |
+
+In the first row, a loop with holonomy \(u\in A^\times\) acts on the microstalk by \(u\). In the second, it acts by \(\bar u\in k^\times\). **Both calculations take place over \(A\)**. No one chose to reduce coefficients in the second calculation. The quotient \(L/\varpi L\) is the actual Morse group of that sheaf.
+
+Categorically, a normalized quantization functor \(Q\) satisfies \(\mu Q\simeq\mathrm{id}\) on its input category. For instance, the exact-filling construction imposes vanishing at one end of the height axis. The norm sheaf \(P\) has a nonzero lattice at every height. On these periodic sheaves, ordinary microlocalization visibly fails to be faithful even on morphisms: multiplication by \(\varpi\) is nonzero on \(P\) and induces zero on its rank-one microstalk. The right adjoint in my previous answer recovers \(P/\varpi P\) under the stated height hypothesis. That was a claim about this first quotient. [Casals–Li, Theorem 5.5](https://arxiv.org/pdf/2210.02039#page=56) · [Periodic-lattice adjunction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1050)
+
+The **full norm sheaf** still has arbitrary precision. In the constant-height rank-one example, choose a cut with \(P_t=L\). Then
+\[
+P_t/P_{t+n}=L/\varpi^nL.
+\]
+A loop acts on this quotient by \(u\bmod\varpi^n\), and the compatible quotients recover \(u\) exactly. Taking the microstalk separately at every integer height would just repeat the first residue. The higher digits live in **how successive jumps fit together**. That is the extra information the repository’s smooth-curve inverse uses to recover the full signed \(K\)-line. [Congruence reconstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:308)
+
+
+── USER  3   ·   2026-11-17 09:47 EST ──
+
+Can we not apply some existing sheaf quantization theorem to the norm sheaf?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 09:47 EST ──
+
+I’ll check the precise hypotheses of the quantization theorems for periodic sheaves. The main question is whether one of them applies to the whole norm sheaf, including its scalar period.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 09:50 EST ──
+
+Ganatra–Pardon–Shende’s theorem gives a way to keep more than the individual microstalks. I’m checking whether its morphisms, together with the height-period action, detect every congruence quotient of the norm sheaf.
+
+
+── ASSISTANT   ·   2026-11-17 09:52 EST ──
+
+Yes. **The wrapped sheaf–Fukaya correspondence of Ganatra–Pardon–Shende applies to the whole norm sheaf and gives a way to retain all of its \(p\)-adic precision.** My earlier answer focused on ordinary microlocalization. There is a stronger construction that uses the same microstalks and keeps the action of the wrapped morphisms between their representing objects.
+
+Work over \(A=\mathcal O_K\), with uniformizer \(\varpi\). Suppose the norm sheaf \(P\) is constructible on \(N=X_{\mathbb R}\times S^1\) and its microsupport at infinity is a compact subanalytic \(\Lambda\) in the positive height direction. At each smooth point \(p\in\Lambda\), Ganatra–Pardon–Shende identify a **linking disk** \(D_p\) representing the microstalk functor. Thus
+\[
+\operatorname{RHom}(D_p,P)=\mu_pP.
+\]
+Keep the full dg category \(\mathcal D_\Lambda\) of these disks, with morphisms computed in the ambient category. Then \(P\) gives a module \(M_P(D)=\operatorname{RHom}(D,P)\). **For an actual complete norm-lattice sheaf, this module determines \(P\).** This last assertion is a consequence of their stop-removal theorem and the scalar period of \(P\). It allows singular \(\Lambda\). [Ganatra–Pardon–Shende, Theorems 1.1 and 4.14](https://arxiv.org/pdf/1809.08807)
+
+**The one-jump example explains where the higher digits are.** On a height circle with one positive jump, the sheaf diagram is an \(A[z]\)-module, where \(z\) is continuation through one turn. For a norm lattice \(L\), \(z\) acts by \(\varpi\). The linking disk is represented, up to shift, by \(A[z]/(z)\). Its microstalk sees \(L/\varpi L\). But \(A[z]/(z^n)\) is an iterated extension of that same disk, and the two-term free resolution gives
+\[
+\operatorname{Ext}^1_{A[z]}\!\left(A[z]/(z^n),L\right)
+   \cong L/\varpi^nL.
+\]
+The full dg module can be evaluated on these extensions. If \(L\) varies on \(X\) with unit holonomy \(u\), the resulting local system has holonomy \(u\bmod\varpi^n\) for **every** \(n\). This is how a module whose individual microstalks are residue lines can distinguish \(u=1\) from \(u=1+\varpi\). [Repository’s one-front circle model](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/audit_discrete_quantization_dyadic_parity.md:119)
+
+The general reconstruction has a short proof. Positive height translation through one turn gives a natural endomorphism \(z\). It is invertible on locally constant sheaves, where it is parallel transport, and equals multiplication by \(\varpi\) on \(P\). Extend \(M_P\) back to an ambient sheaf \(E\) by derived left Kan extension from the disks. The natural map \(E\to P\) is an equivalence when tested against every linking disk, so stop removal says its cone is locally constant. Taking the cofiber of \(z^n\) kills that cone. Consequently
+\[
+\operatorname{cofib}(z^n:E\to E)\simeq P/\varpi^nP,
+\qquad
+P\simeq R\!\varprojlim_n\operatorname{cofib}(z^n:E\to E).
+\]
+The last step uses completeness of the finite free lattice stalks on a fixed constructible stratification. This argument allows intermediate height chords. [Kuo, *Wrapped sheaves*, §3](https://arxiv.org/pdf/2102.06791#page=26) · [Ganatra–Pardon–Shende, Corollary 4.23](https://arxiv.org/pdf/1809.08807#page=31)
+
+So I would sharpen the question about the Hitchin fiber. **Full-precision microlocal encoding is available. The remaining problem is to describe its image in spectral terms.** For smooth \(Y\), that means identifying these wrapped modules with the signed \(K\)-lines of \((*)\). For singular \(Y\), it means describing the branch data, attachment maps, and relations that characterize modules coming from harmonic norms. The wrapped module gives a precise target for that comparison and, once identified, recovers the original local system by inverting \(\varpi\) on a height slice.
+
+
+── USER  4   ·   2026-11-17 09:59 EST ──
+
+Is there a concrete description of this functor?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:00 EST ──
+
+I’ll work out the functor in terms of lattice maps, including an example where you can see the action that distinguishes two \(p\)-adic units with the same residue.
+
+
+── ASSISTANT   ·   2026-11-17 10:02 EST ──
+
+Yes. For the functor \(P\mapsto M_P\) from the norm sheaf to its wrapped microlocal module, there is a concrete formula. At \(y=(x,t)\), a test built by going \(n\) times around the height circle reads
+\[
+\boxed{\quad
+\frac{\{v\in V_x:\nu_x(v)>t\}}
+     {\{v\in V_x:\nu_x(v)>t+n\}}
+=\frac{P_y}{\varpi^nP_y}.
+\quad}
+\]
+The functor keeps these quotients **with their maps**. Those maps are where the monodromy lives.
+
+### How to compute it from the norm
+
+Fix the positive spectral lift \(\Lambda\) and a triangulation of \(X_{\mathbb R}\times S^1\) adapted to the norm sheaf. Choose a point in each open simplex \(\sigma\) and write \(L_\sigma\) for its norm lattice. For a face incidence \(\sigma\leq\tau\), the sheaf gives a map \(g_{\sigma\tau}:L_\sigma\to L_\tau\). In a local flat frame these are lattice inclusions. When the height coordinate crosses the chosen cut of the circle, use the period identification \(P_{t+1}=\varpi P_t\).
+
+At precision \(n\), the diagram is literally
+\[
+\sigma\longmapsto L_\sigma/\varpi^nL_\sigma,\qquad
+(\sigma\leq\tau)\longmapsto
+\bigl([v]\longmapsto[g_{\sigma\tau}v]\bigr).
+\]
+On an elementary linking disk \(D_p\), take the local Morse complex of the integral diagram at \(p\). At a smooth jump this is the two-term complex \([L_{\rm after}\hookrightarrow L_{\rm before}]\), with the quotient in degree zero. For a morphism \(f:D_p\to D_q\), the module acts by precomposition, \(h\mapsto h\circ f\). The Morse complexes and these maps can be computed on cellular diagrams. [Ganatra–Pardon–Shende, §4, especially Theorem 4.11](https://arxiv.org/pdf/1809.08807#page=28)
+
+**Why the boxed quotient is a microlocal test.** Let \(E_y\) represent ordinary stalk evaluation, and let \(z\) denote continuation through one height period. Form
+\[
+D_{y,n}=\operatorname{fib}(z^n:E_y\to E_y).
+\]
+On a generic vertical circle, subdivide the path into intervals each containing one jump or none. Crossing one jump gives an elementary linking disk, up to shift. Taking the fiber of the composite assembles those disks into \(D_{y,n}\). More generally, stop removal puts \(D_{y,n}\) in the category generated by the linking disks, since \(z\) is invertible on locally constant sheaves. Applying the module gives
+\[
+M_P(D_{y,n})
+ \simeq \operatorname{cofib}(\varpi^n:P_y\to P_y)
+ \simeq P_y/\varpi^nP_y.
+\]
+The maps as \(n\) increases induce the usual reductions. Thus one can also read the construction backwards, cell by cell, by taking the inverse limit of the boxed quotients and their incidence maps. [Ganatra–Pardon–Shende, Theorem 4.14 and Corollary 4.23](https://arxiv.org/pdf/1809.08807#page=29)
+
+### An explicit formula for the module action
+
+On a circle with one jump, the entire calculation fits into two matrices. Write \(R=A[z]\), where \(A=\mathcal O_K\). A sheaf diagram is a module \(L\) with \(z\) acting by an endomorphism \(T\). The linking disk is represented, up to shift, by \(R/(z)\). Its derived endomorphism algebra has the model \(A[\epsilon]/(\epsilon^2)\), with \(\epsilon\) in degree one. Using the free resolution \([R\xrightarrow{-z}R]\), the functor is
+\[
+(L,T)\ \longmapsto\
+\left(
+  L\xrightarrow{\,T\,}L,\qquad
+  \epsilon:L^0\xrightarrow{\ \mathrm{id}\ }L^1
+\right).
+\]
+Here the superscripts label the two copies of \(L\) in degrees zero and one. For a norm lattice, \(T=\varpi\). A spatial loop of holonomy \(u\) acts by \(u\) on **both copies**. The cohomology of this complex sees \(\bar u\). Evaluating the same module on the iterated extension \(R/(z^n)\) sees \(u\bmod\varpi^n\). That degree-one operator is the simplest explicit instance of the extra structure in the wrapped functor. [Repository’s one-jump circle model](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/direct_ambient_sheaf_audit.md:27)
+
+This describes the functor for a **chosen harmonic norm**, including when its positive lift is singular and subanalytic. Extracting a signed rank-one \(K\)-local system on \(Y\) is a further identification of this module. In the simply ramified curve case, the repository supplies that identification through its wall-crossing construction. [Curve abelianization](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172)
+
+
+── USER  5   ·   2026-11-17 10:15 EST ──
+
+Sorry, I meant an explicit description of the putative microlocal description of the signed line.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:15 EST ──
+
+I’ll focus on the holonomy of the signed line itself, and check how the curve construction recovers it from the norm around a loop in \(Y\setminus R\).
+
+
+── ASSISTANT   ·   2026-11-17 10:17 EST ──
+
+I described the functor to wrapped modules. You meant the map from the harmonic norm sheaf \(P\) to the **signed \(K\)-line \(L_\theta(P)\) on \(Y\setminus R\)**.
+
+The microlocal formula I would use is this: **read the directional Morse line while the height period is still a formal variable \(T\), before setting \(T=\varpi\)**. This gives a precise construction in the smooth, simply ramified curve case and identifies the missing input in higher dimension.
+
+Normalize \(v(\varpi)=1\), assume the real periods are integral, and choose a signed reference line \(L_*\) with
+\[
+v(\operatorname{Hol}_{L_*}(\gamma))=\operatorname{Re}\int_\gamma\lambda,
+\qquad \operatorname{Hol}_{L_*}(m_r)=-1.
+\]
+The sign has a geometric description. A choice of square root of \(K_{Y/X}\) lets one take local square roots of the Jacobian of \(Y\to X\) away from \(R\). In the model \(z=w^2\), the Jacobian is \(2w\), so its square root changes sign around \(w=0\). Any two signed lines with the prescribed valuations differ by an \(A^\times\)-local system on **all of \(Y\)**, where \(A=\mathcal O_K\). This unit character is what we need to extract. [Signed-line conventions](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:94)
+
+Suppose we have the period-\(T\) lift \(\widetilde P_\theta\) selected by the nonabelianization construction. It has coefficients in \(A[[T]]\), satisfies \(\widetilde P_\theta(t+1)=T\widetilde P_\theta(t)\), and gives \(P\) at \(T=\varpi\). Form the half-period quotient
+\[
+B(\widetilde P_\theta)_{x,t}
+=\widetilde P_\theta(x,t)/\widetilde P_\theta(x,t+\tfrac12).
+\]
+It is killed by \(T\), so it has coefficients in **\(A\)**. At \(y=(x,\xi)\), take its Morse group in the direction \(dt-\operatorname{Re}\xi\) on the original front. Call the resulting microlocal line \(m_\theta(P)\). On a separated sheet the calculation is simply
+\[
+A[[T]]\big/T A[[T]]=A.
+\]
+Thus continuation around a loop can see a unit \(u\in A^\times\) exactly. The positive-height wall shears act trivially on this directional quotient. Using the same Morse and sign convention for the reference object gives the formula
+\[
+\boxed{\displaystyle
+ \operatorname{Hol}_{L_\theta(P)}(\gamma)
+ =
+ \operatorname{Hol}_{L_*}(\gamma)\,
+ \operatorname{Hol}_{\,m_\theta(P)\otimes m_\theta(P_*)^\vee}(\bar\gamma).}
+\]
+Here \(P_*\) comes from \(L_*\), and \(\bar\gamma\) is the loop after filling the punctures. The ratio cancels the orientation twists. On a ramification meridian the ratio is \(1\), leaving the prescribed \(-1\). [Independent period and unit coefficients](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:777) · [Directional wall calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1138)
+
+**The substantive step is selecting \(\widetilde P_\theta\) from \(P\).** Even on one loop, the formal unit holonomies \(u\) and \(u(1+T-\varpi)\) agree at \(T=\varpi\) and give different Morse-line holonomies at \(T=0\). So an arbitrary formal lift gives an ambiguous answer.
+
+For a smooth connected simply ramified spectral curve, the repository resolves this by fixing a generic network phase \(\theta\). It builds one universal period-\(T\) family with independent unit-character parameters. Given \(P\), the ordinary residue microline first determines those parameters modulo \(\varpi\). If a trial line matches through \(\varpi^n\), compare its lattice arrows with the actual arrows through \(\varpi^{n+1}\). Their common period cancels in the difference. The half-period Morse line of that difference has holonomy \(1+\eta_n(\gamma)\), with \(\eta_n(\gamma)\in\varpi^n A/\varpi^{n+1}A\). Multiplying the trial holonomy by \(1+\eta_n(\gamma)\) gives the next digit. The limit selects the member of the universal family used in the boxed formula. [Loop-by-loop reconstruction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:313)
+
+For higher-dimensional \(X\), **the putative construction is precisely a rule selecting such a period-\(T\) lift with compatible transport on the spectral sheets**. Once that is supplied, the boxed formula says which line to take. I do not know a general construction of that lift from the harmonic norm. For singular \(Y\), the same directional formula makes sense on the smooth multiplicity-one locus, with the additional question of how its lines attach at the singular strata.
+
+
+── USER  6   ·   2026-11-17 10:22 EST ──
+
+[Selected passage]
+The microlocal formula I would use is this: read the directional Morse line while the height period is still a formal variable \(T\), before setting \(T=\varpi\).
+
+What does this mean? Give a rigorous explanation, without introducing non-standard terminology.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:23 EST ──
+
+I’ll write the two coefficient maps and the local Morse group explicitly. This will also specify what extra data the formula requires from the norm sheaf.
+
+
+── ASSISTANT   ·   2026-11-17 10:24 EST ──
+
+:codex-annotation{index="1"} The geometric period stays equal to one. The variable \(T\) records **multiplication on the lattice when the height increases by one**. My sentence presupposed a lift of the norm sheaf to a larger coefficient ring. Here is the precise statement.
+
+Let \(A=\mathcal O_K\), choose a uniformizer \(\varpi\), and normalize \(v(\varpi)=1\). The given norm sheaf \(P\) satisfies
+\[
+P_x(t)=\{w:\nu_x(w)>t\},\qquad P_x(t+1)=\varpi P_x(t).
+\]
+Put \(B=A[[T]]\). A lift of the kind in question is a sheaf \(\widetilde P\) of \(B\)-lattices satisfying
+\[
+\widetilde P_x(t+1)=T\widetilde P_x(t),\qquad
+\widetilde P\otimes_{B,\,T\mapsto\varpi}A\simeq P.
+\]
+Evaluation at \(T=\varpi\) is well defined because \(A\) is complete. Ordinary extension of scalars from \(A\) to \(B\) keeps the original multiplication by \(\varpi\), so constructing \(\widetilde P\) requires extra data. [Formal family in the curve construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:898)
+
+**The local calculation.** Consider an isolated simple sheet whose jump occurs at \(t=a(x)\). On a transverse interval, its contribution to the stalk just below the jump is \(Be\), and its contribution at and just above the jump is \(TBe\). The sheaf map from the stalk at the jump to the stalk below it is the inclusion. The *microstalk* in the conormal direction \(dt-da\), shifted to put the quotient in degree zero, is therefore
+\[
+[\,TBe\hookrightarrow Be\,]\simeq Be/TBe\simeq Ae.
+\]
+This is what I meant by “read the directional Morse line.” If transport around a loop acts in these frames by a unit \(g(T)\in B^\times\), its action on this microstalk is multiplication by \(g(0)\in A^\times\). In the sheaf specialized at \(T=\varpi\), the same calculation gives
+\[
+[\,Ae\xrightarrow{\varpi}Ae\,]\simeq ke,\qquad k=A/\varpi A,
+\]
+with holonomy \(g(\varpi)\bmod\varpi=g(0)\bmod\varpi\). Thus the formal sheaf can have an \(A\)-valued microlocal holonomy where the given norm sheaf has a \(k\)-valued one. [Microstalk calculation by a Morse test](https://arxiv.org/pdf/1809.08807#page=28)
+
+One distinction matters here. The quotient \(Be/TBe\) is already an \(A\)-module. **Specializing the whole sheaf at \(T=0\) first** gives the jump complex \([A\xrightarrow{0}A]\), which has cohomology in two degrees. The formula above takes the microstalk over \(B\).
+
+For the signed line, the curve construction puts a unit character \(u:H_1(Y,\mathbb Z)\to A^\times\) in the coefficients independently of \(T\). Relative to a fixed signed reference line \(L_*\), continuation of the microstalk around \(\gamma\) then acts by \(u([\gamma])\). The wall-crossing terms raise the filtration and vanish on the quotient defining the microstalk. The resulting signed holonomy is \(\operatorname{Hol}_{L_*}(\gamma)\,u([\gamma])\), where the reference supplies the valuation and ramification sign. [Unit characters in the formal family](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:777) · [Wall-crossing calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1138)
+
+**What the formula leaves open is how to choose the lift from \(P\).** Even on one loop, the formal holonomies \(g_1(T)=1\) and \(g_2(T)=1+T-\varpi\) both specialize to \(1\) at \(T=\varpi\), while their microstalk holonomies are \(1\) and \(1-\varpi\). The smooth-curve argument selects the character by comparison inside its specified spectral-network family. The local microstalk calculation alone cannot make that selection. [Inverse construction](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1181)
+
+
+── USER  7   ·   2026-11-17 10:28 EST ──
+
+I wonder if there's a more direct construction. At each smooth point of the spectral variety we have two lattices; microlocalization takes the quotient of one by the other, yielding (typically) a rank 1 F_p-vector space. But maybe we can work on different sheets of the jumping locus of the norm sheaf to get Z/p^kZ-modules?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:28 EST ──
+
+I’ll check what quotient you get between two translated copies of a sheet, and whether the other sheets can be separated well enough to give a rank-one module modulo \(p^k\).
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:32 EST ──
+
+At one base point, the quotient across \(n\) occurrences of a simple jump has one summand of length \(n\), with the other sheets contributing summands of length \(n-1\). Comparing cuts at two base points can remove those other summands. There’s an explicit rank-two calculation.
+
+
+── ASSISTANT   ·   2026-11-17 10:33 EST ──
+
+Yes. Comparing several jumps can give a rank-one \(\mathbf Z/p^n\mathbf Z\)-module directly from the norm sheaf. At a fixed \(x\), the other spectral sheets contribute to the quotient. Moving \(x\) as well as the height gives a way to eliminate those contributions. My earlier suggestion involving \(T\) required an additional lift of the norm sheaf to a sheaf over \(A[[T]]\) specializing at \(T=\varpi\). The construction below uses the given lattices and flat transport. :codex-annotation{index="1"}
+
+Write \(A=\mathcal O_K\) and normalize \(v(\varpi)=1\). At an isolated simple jump of height \(h\), let
+\[
+ B_x=\{w:\nu_x(w)\ge h\},\qquad C_x=\{w:\nu_x(w)>h\}.
+\]
+The ordinary jump is \(B_x/C_x\simeq A/\varpi\). To include \(n\) occurrences of this jump at the same \(x\), take the lattice just before the first occurrence and the lattice just after the \(n\)-th. Their quotient is
+\[
+ B_x/\varpi^{n-1}C_x
+ \simeq A/\varpi^n\;\oplus\;(A/\varpi^{n-1})^{r-1}.
+\]
+Indeed, in a basis of \(B_x\) adapted to \(C_x\), exactly one basis vector is multiplied by \(\varpi\) at the jump. So in rank one your proposal already works. In higher rank there is one summand of the desired length, but the lattice pair does not distinguish a particular copy of it. For \(n=2\), for example, adding a vector from a shorter summand to a generator of the longer one preserves its image in \(B_x/C_x\). [Lattice conventions in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:368)
+
+**Here is a two-point construction.** Follow the chosen sheet along a path from \(x\) to \(y\), choose a continuous real lift of its jump height, and identify the fibers with \(V_x\) by flat transport. With \(B_y\) the lattice just before the jump at \(y\), form
+\[
+ D_n(x,y)=\operatorname{im}\!\left(B_y\longrightarrow V_x/\varpi^{n-1}C_x\right).
+\]
+In particular \(D_1(x,x)=B_x/C_x\).
+
+One can compute exactly when this gives the desired line in a common apartment. Take a parallel basis in which
+\[
+ \nu_z\!\left(\sum_j c_j e_j\right)=\min_j\{v(c_j)+h_j(z)\},
+\]
+with \(h_1\) the chosen height. Since the jump at \(x\) is isolated, we can scale the other basis vectors so that \(0<h_1(x)-h_j(x)<1\) for every \(j>1\). Writing \(\Lambda=\bigoplus_j Ae_j\), we then have \(C_x=\varpi\Lambda\) and
+\[
+ B_y=Ae_1\oplus\bigoplus_{j>1}
+       \varpi^{\lceil h_1(y)-h_j(y)\rceil}Ae_j.
+\]
+Consequently, if **\(h_1(y)-h_j(y)>n-1\) for every \(j>1\)**, the image is precisely
+\[
+ D_n(x,y)=(A/\varpi^n)e_1\ \subset\ \Lambda/\varpi^n\Lambda.
+\]
+Its reduction is the original jump line. The basis proves the formula. The image defining \(D_n(x,y)\) depends only on the two cuts and the transport along the chosen path. A transport acting on \(e_1\) by a unit \(u\) acts on this line by \(u\bmod\varpi^n\). For \(K=\mathbf Q_p\), this is a free rank-one \(\mathbf Z/p^n\mathbf Z\)-module.
+
+In rank two the geometry is particularly transparent. Starting at a lattice vertex in the Bruhat–Tits tree, the first edge selects a line modulo \(\varpi\). Continuing along a geodesic for \(n\) edges selects a lift modulo \(\varpi^n\). Two paths can share the first edge and diverge at the second, giving different lifts modulo \(\varpi^2\) of exactly the same residue line. [Papikian, §3](https://arxiv.org/pdf/1006.3279)
+
+For the signed local system on \(Y\setminus R\), the remaining question is therefore quite concrete. One needs a rule for continuing the chosen sheet far enough to obtain this separation, and a proof that the resulting lines have compatible transports on overlaps and the prescribed monodromy around \(R\). The two-lattice formula gives the higher-precision line whenever such a continuation is available.
+
+
+── USER  8   ·   2026-11-17 10:36 EST ──
+
+OK, try to turn this into a concrete direct recipe for abelianization, without relying on non-abelianization to approximate step by step.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:36 EST ──
+
+I’ll look for a rule that selects the lines from the harmonic norm and defines their transport across walls. I’ll also check where that rule can be proved to recover the signed line.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:39 EST ──
+
+In rank two, a regular trajectory maps to a geodesic in the Bruhat–Tits tree, so its endpoint selects a \(K\)-line. The harder part is comparing lines on different trajectories. I found a return-map formula that does this using only the transport of \(V\), and a way to check the ramification sign from the determinant pairing.
+
+
+── ASSISTANT   ·   2026-11-17 10:41 EST ──
+
+For a **smooth, simply ramified rank-two spectral curve**, there is a direct recipe. The two lattices determine a line to finite precision. A trajectory on the spectral curve determines compatible pairs of lattices at every precision. To get the *transport* of the line, the essential extra operation is projection along the line obtained from the opposite trajectory.
+
+Here is the construction for a compact Riemann surface \(X\). Write \(\sigma\) for the involution of \(Y/X\), and first take the trace-free case, so \(\sigma^*\lambda=-\lambda\). Choose a phase \(\theta\) with \(\cos\theta>0\) for which no trajectory joins two zeros. The output depends on this choice of phase.
+
+### 1. Obtain the line from the norm
+
+Starting at \(y\in Y\setminus R\), follow the trajectory
+\[
+\lambda(\dot y)=e^{i\theta}.
+\]
+First take a trajectory that avoids the zeros in both directions. Use flat transport in \(V\) to put all its norms in the same Bruhat–Tits tree. In a regular apartment the two heights have velocities \(\cos\theta\) and \(-\cos\theta\). Thus the trajectory develops into a locally geodesic path of constant positive speed in a tree, hence into a geodesic. Its forward and backward ends give distinct \(K\)-lines
+\[
+F_y,\quad F_{\sigma y}\ \subset V_{\pi(y)}.
+\]
+This is where the two-lattice construction becomes exact. Starting at a vertex \([\Lambda]\) on the geodesic, normalize the successive forward lattices \(\Lambda_m\subseteq\Lambda\) by requiring \(\Lambda_m\not\subseteq\varpi\Lambda\). In a basis adapted to the geodesic they are \(Af\oplus\varpi^m Ab\), where \(A=\mathcal O_K\). Thus \(\Lambda_m/\varpi^m\Lambda\) gives the line modulo \(\varpi^m\), and \(K\cdot\bigcap_m\Lambda_m=F_y\). [Geodesic calculation in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:71)
+
+### 2. Compute transport by projections
+
+Along a trajectory, use the given flat transport of \(V\). Across trajectories, take a short transverse arc on \(Y\) and identify the ambient fibers by flat transport. For two points \(s,t\) on the arc, let
+\[
+P_{t,s}\colon F_s\longrightarrow F_t
+\]
+be projection along \(F_{\sigma t}\). This is an explicit scalar. If \(f_s,f_t\) generate \(F_s,F_t\) and \(b_t\) generates \(F_{\sigma t}\), then
+\[
+P_{t,s}(f_s)=
+\frac{f_s\wedge b_t}{f_t\wedge b_t}\,f_t.
+\]
+For a subdivision \(t_0,\ldots,t_m\) with vertices on complete regular trajectories, take the ordered product
+\[
+P_{t_m,t_{m-1}}\cdots P_{t_1,t_0}.
+\]
+**The transverse transport is the limit under refinement.** Multiplying these transports and the ordinary trajectory transports around a loop gives its holonomy in \(K^\times\). Every factor comes from the given \(V\) and its harmonic norm.
+
+There is a reason this limit works specifically well over \(K\). Take the transversal to be a short arc on which \(\operatorname{Re}\int\lambda\) is constant. The tree point is constant there. All forward rays start in one direction and all backward rays in the opposite direction. We can therefore use a common lattice in which each forward line and each backward line are complementary modulo \(\varpi\).
+
+Fix \(n\). The first \(n\) edges of a ray determine its line modulo \(\varpi^n\), so only a bounded length of trajectory matters. On the transverse arc the forward line modulo \(\varpi^n\) is consequently a step function. Its possible discontinuities occur where that bounded forward trajectory hits a zero. There are finitely many such crossings on a short compact transversal. The backward line has the analogous property. **The two sets of discontinuities are disjoint** because a trajectory hitting a zero in both directions would be a saddle connection.
+
+Now subdivide finely enough to separate these discontinuities. On each subinterval either the forward line is constant modulo \(\varpi^n\), in which case its projections act as the identity, or the backward line is constant, in which case successive projections along it compose exactly. Every further refinement gives the same product modulo \(\varpi^n\). This proves convergence and also shows that reversing the arc inverts the transport. Sliding the arc along the flow preserves both endpoint lines by ambient flat transport, so transport around a small flow rectangle is trivial. These rectangles define a local system \(L_\theta\) on all of \(Y\setminus R\), including across trajectories for which one endpoint was initially undefined. Fényes’s dynamical abelianization is a close complex analogue. [Fényes](https://arxiv.org/abs/1510.05757)
+
+### 3. The valuation and the ramification sign follow from the recipe
+
+Along a trajectory a vector in the forward line gains exactly \(\operatorname{Re}\int\lambda\) in additive norm. Along the chosen transversal the norm is constant, and each projection is an isometry: the source and target lines both carry the quotient norm from \(V/F_{\sigma t}\). Decomposing a path into these two kinds of arcs gives
+\[
+v\bigl(\operatorname{Hol}_{L_\theta}(\gamma)\bigr)
+=\operatorname{Re}\int_\gamma\lambda.
+\]
+
+The sign follows from the same projection calculation. At each finite precision, an elementary transverse crossing fixes one line and projects the other along it. The resulting map on the direct sum preserves the wedge product. Passing to the limit gives a flat identification
+\[
+\det(\pi_*L_\theta)\simeq\det V
+\]
+off the branch values. Around a simple branch value, one downstairs circuit exchanges the two lines. Its matrix is therefore \(\left(\begin{smallmatrix}0&a\\ b&0\end{smallmatrix}\right)\). Its determinant is \(1\), since \(V\) extends across that point. Hence \(ab=-1\). Two downstairs circuits lift to one meridian upstairs, giving **holonomy \(-1\) in \(K^\times\)**, including over \(\mathbf Q_2\).
+
+For a general rank-two spectral curve, use \(\eta=(\lambda-\sigma^*\lambda)/2\) to define the trajectories and retain the original \(V\) in every transport calculation. The common central height then adds \(\operatorname{Re}\int(\lambda-\eta)\) to the norm gain. At almost every phase there is also a uniqueness test: the character is determined by its measurable transport on complete regular trajectories. Thus comparison with a specified network inverse reduces to checking that it gives this same transport along those trajectories. [Leafwise uniqueness and the return-map formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:340)
+
+**The higher-rank gap is geometric.** The projection formula still works at a wall where just one line changes along another. What rank two supplies is a single foliation that produces both lines and ensures their discontinuities are disjoint. In rank three, a trajectory of \(\lambda_i\) can cross a wall of \(\lambda_i-\lambda_j\) transversely. The line selected by the forward trajectory stays parallel across that crossing, while the required chamber line changes. A general construction therefore needs a way to select compatible lines using the *pairwise differences* of the sheets. The rank-two argument gives a signed local system directly, but it does not establish that extension to arbitrary rank or singular \(Y\). [Higher-rank obstruction in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/positive_growth_on_tautological_leaves.tex:713)
+
+
+── USER  9   ·   2026-11-17 10:42 EST ──
+
+Continue until you have a recipe in higher rank.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:42 EST ──
+
+I’ll look for a higher-rank construction that computes every sheet’s transport from \(V\), including the intermediate sheets. I’ll also check what it proves for a general simply ramified cover and where additional hypotheses enter.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:46 EST ──
+
+I found an all-rank construction for the repository’s simply ramified curve setting. It uses the symbolic wall data for \(Y\) once. For each input \(V\), one linear cokernel gives a rank-one module whose commuting operators record the unit holonomies. I’ll check the proof that this module has rank one, since that’s what makes the recipe determine a character.
+
+
+── ASSISTANT   ·   2026-11-17 10:49 EST ──
+
+There is an arbitrary-rank recipe for the simply ramified curve case. **The signed line can be recovered as a cokernel.** The input is the full diagram of lattices of the harmonic norm, including the maps between them. At any chosen precision \(\varpi^n\), one matrix computation produces a free rank-one \(\mathcal O_K/\varpi^n\)-module. The actions of certain explicit operators on that module are the spectral holonomies.
+
+This works under the hypotheses of the repository’s comparison theorem: \(X\) is a compact Riemann surface of genus at least two, \(K/\mathbf Q_p\) is finite, and \(Y\) is smooth, connected, and simply ramified with admissible real periods. The construction uses the chosen phase of the spectral network. [Simply ramified comparison theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172)
+
+### The construction
+
+Put \(A=\mathcal O_K\). Read the residual character from the norm sheaf relative to a fixed signed reference, and choose a signed lift \(L_0\) in that residual class. Choose a basis \(\beta_1,\dots,\beta_b\) of \(H_1(Y,\mathbf Z)\). The unknown line is \(L_0\otimes M\), where \(M\) extends over \(Y\) and
+\[
+\operatorname{Hol}_M(\beta_j)=1+a_j,\qquad a_j\in\varpi A.
+\]
+The objective is to compute these \(a_j\) from \(V\).
+
+There are two diagrams on a common finite subdivision. The first, \(P\), is the actual norm sheaf of \(V\). The second, \(\Phi\), is fixed once for the spectral curve, phase, and reference \(L_0\). Its coefficients lie in \(S=A[[u_1,\dots,u_b]]\). To form its arrow matrices, keep the unit holonomy on \(\beta_j\) as the symbol \(1+u_j\). A path of homology class \(\sum_j m_j\beta_j\) contributes the factor \(\prod_j(1+u_j)^{m_j}\). The signed detour sums and height shifts give the matrices \(\Phi_e\), with the height period specialized to \(\varpi\). This is the one place where the recipe uses the universal nonabelianization data. It is independent of \(V\). [Construction of the symbolic matrices](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:777)
+
+Now take one copy of \(P_c\otimes_A\Phi_c^\vee\) for each cell \(c\), where \(\Phi_c^\vee=\operatorname{Hom}_S(\Phi_c,S)\). For every arrow \(e:c\to d\), impose the linear relations
+\[
+ [P_e v\otimes\lambda]_d
+   =[v\otimes\Phi_e^\vee\lambda]_c,
+ \qquad v\in P_c,\quad \lambda\in\Phi_d^\vee .
+\]
+Call the resulting \(S\)-module \(C(P)\). The formula for the answer is
+\[
+\boxed{\quad C(P)\ \simeq\ S/(u_1-a_1,\ldots,u_b-a_b).\quad}
+\]
+In particular, \(C(P)\) is a free \(A\)-line. **Read \(a_j\) as the scalar by which \(u_j\) acts on this line.** For a loop \(\gamma\) in \(Y\setminus R\) whose image in \(H_1(Y,\mathbf Z)\) is \(\sum_j m_j\beta_j\), the answer is
+\[
+ \operatorname{Hol}_L(\gamma)
+ =\operatorname{Hol}_{L_0}(\gamma)\prod_j(1+a_j)^{m_j}.
+\]
+This recovers the unit holonomies on every handle. The reference supplies the prescribed valuations and the sign at ramification.
+
+### Why the cokernel is a line
+
+The transpose of the relation matrix is the intertwining map
+\[
+ \Delta(u)(H)_e=H_dP_e-\Phi_e(u)H_c.
+\]
+At the residual point \(u=\varpi=0\), its kernel consists of scalar multiples of an isomorphism. Consequently, if \(\Delta\) has \(d\) columns, it has a unit minor of size \(d-1\). Eliminating that block leaves one column with entries \(f_1(u),\ldots,f_s(u)\). Thus \(C(P)\simeq S/(f_1,\ldots,f_s)\).
+
+The comparison theorem gives an actual parameter \(a\in(\varpi A)^b\) with \(P\simeq\Phi(a)\), so all \(f_i(a)\) vanish. The decisive point is that these equations also cut out \(a\) **to first order**. If their derivatives killed a vector \(t\in k^b\), the residual isomorphism would lift over \(k[\epsilon]/(\epsilon^2)\) between the constant residual diagram and \(\Phi(\epsilon t)\). But the microlocal line of the latter acquires holonomy \(1+\epsilon t_j\) on \(\beta_j\). An isomorphism forces every \(t_j=0\). [First-order microlocal comparison](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1138)
+
+Choose \(b\) entries with invertible Jacobian modulo \(\varpi\). Since they vanish at \(a\), they can be written as \(B(u)(u-a)\), with \(B(u)\) invertible over \(S\). Hence their ideal is exactly \((u_1-a_1,\ldots,u_b-a_b)\). This proves the boxed formula and explains why the cokernel retains the principal units that a single jump loses.
+
+### Computing any precision directly
+
+To obtain precision \(n\), form the same matrix over the finite ring
+\[
+ B_n=(A/\varpi^n)[u_1,\ldots,u_b]/(u_1,\ldots,u_b)^n.
+\]
+Expand in the monomial basis and take the cokernel by linear algebra over \(A/\varpi^n\). Every \(a_j\) belongs to \(\varpi A\), so evaluation at \(a\) kills all monomials of degree \(n\) modulo \(\varpi^n\). The boxed formula therefore gives \(C(P)\otimes_S B_n\simeq A/\varpi^n\), with \(u_j\) acting by \(a_j\bmod\varpi^n\). One can go straight to \(n=10\) from the input matrices at that precision. There are no lower-precision trial characters to construct or correct.
+
+This gives the inverse for the **specified phase** in every rank covered by the theorem. Its geometric cost is the symbolic wall diagram for \(Y\). A construction that also dispenses with that diagram, or that covers singular spectral varieties, would require an additional argument.
+
+
+── USER  10   ·   2026-11-17 10:54 EST ──
+
+Sorry, isn't the whole point to compute the a_j from V? How are you dong so?
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 10:55 EST ──
+
+I’ll make the scalar readout explicit and check whether it can start with the monodromy matrices of \(V\) themselves. That distinguishes what you compute from \(V\) from what has to be prepared from \(Y\).
+
+
+── ASSISTANT   ·   2026-11-17 10:58 EST ──
+
+Yes. I left the numerical readout implicit. **At precision \(\varpi^n\), each \(a_j\) is an entry of a vector obtained by solving linear equations whose coefficients are known from \(V\) and the fixed spectral network.** The \(u_j\) in those equations are formal variables. You never substitute a guess for \(a_j\).
+
+Write \(R=A/\varpi^n\) and \(B=R[u_1,\ldots,u_b]/(u_1,\ldots,u_b)^n\). There are two sets of matrices. The \(P_e\) are the maps between the cut lattices of **your** \(V\). The \(\Phi_e(u)\) are computed symbolically from \(Y\), the phase, and the reference line \(L_0\). They are the same for every \(V\) in that residual class. [Symbolic matrices in the repository](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:777)
+
+1. Form a matrix \(D(V)\) over \(R\). Its columns are the relations
+   \[
+   P_ev\otimes\lambda-v\otimes\Phi_e(u)^\vee\lambda
+   \]
+   and all their monomial multiples, expanded in the monomial basis of \(B\). Here \(v\) and \(\lambda\) range over basis vectors at the ends of the arrow \(e\). Let \(U_j\) be the matrix for multiplication by \(u_j\) in this same basis. Its entries are just zeros and ones.
+
+2. Reduce \(D(V)\) modulo \(\varpi\). By row reduction, choose a standard basis vector \(g\) outside its column span. Over \(R\), solve the linear system for a row vector \(w\)
+   \[
+   wD(V)=0,\qquad wg=1.
+   \]
+   There is a unique solution because the cokernel is a free \(R\)-line and \([g]\) generates it.
+
+3. **Return**
+   \[
+   \boxed{a_j\bmod\varpi^n=w\,U_jg.}
+   \]
+   Indeed, \(w\) gives the coordinate on the quotient line in which \([g]=1\). Thus \(wU_jg\) is the coordinate of \([u_jg]\). The cokernel calculation proves that this scalar is exactly \(\operatorname{Hol}_{L\otimes L_0^{-1}}(\beta_j)-1\). All \(a_j\) come from the *same* solved vector \(w\).
+
+If you start with **only the monodromy matrices of \(V\)**, even the cut lattices can, in principle, be found by finite searches. On the fixed cell diagram, the rational arrows come from parallel transport in \(V\) and the known scalar height period. In cellwise bases, enumerate lattice tuples with \(\varpi^m A^r\subseteq L_c\subseteq\varpi^{-m}A^r\), increasing \(m\). Keep the first tuple preserved by the arrows whose reduced diagram is isomorphic to one of the known residual diagrams. In the simply ramified setting the actual norm lattice guarantees termination. Any tuple passing the test agrees with it up to common scaling: minimally scale the actual lattice into the candidate, and the resulting nonzero residual morphism is an isomorphism. This gives the \(P_e\) for step 1. [Residual test](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:446) · [Minimal-scaling argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:585)
+
+So the dependency you are pressing on is real. This computes the \(a_j\) from \(V\) **by algebraically inverting a precomputed universal nonabelianization family**. It eliminates trial spectral lines and successive corrections. A higher-rank construction that also dispenses with the universal forward family remains open in my argument.
+
+
+── USER  11   ·   2026-11-17 11:18 EST ──
+
+Right, I want a recipe that doesn't rely on non-abelianization. Like, a direct construction of the abelianization from the norm sheaf, which we can already do to precision 1.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:18 EST ──
+
+I’ll examine the deformation theory of the norm sheaf itself, starting from its residue microline. The question is whether that gives higher holonomies directly, and which choices, if any, affect them.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:23 EST ──
+
+The sheaf calculation gives a canonical answer for the difference between two lifts that agree to the previous precision. I also found an all-orders construction on curves using only the sheaf equations. It requires a choice of which matrix entries to hold fixed while changing the period, and that choice can affect the second digit.
+
+
+── ASSISTANT   ·   2026-11-17 11:26 EST ──
+
+There is a construction from the norm sheaf that works to every precision on a smooth, simply ramified spectral curve, in arbitrary rank, **after one auxiliary choice**. It produces an integral spectral line by microlocalization and uses no nonabelianization family. I don’t know how to make that choice intrinsically for general \(Y\), or to prove that an arbitrary choice gives the signed line for a prescribed phase. The ambiguity is visible already modulo \(\varpi^2\).
+
+Let \(A=\mathcal O_K\), let \(P\) be the norm sheaf, and put \(Q=P/\varpi P\). Write \(z\) for full-period continuation. Thus \(z(P)=\varpi\) and \(z(Q)=0\). The idea is to deform **the given sheaf** from period \(\varpi\) to period zero while retaining its other deformation parameters. At period zero, the same microlocal operation you use at precision one works over \(A/\varpi^n\).
+
+### The first new digit
+
+Represent \(P\) by its restriction matrices \(P_e\) on a finite cell decomposition. Compute a first-order deformation \(D=(D_e)\) of \(Q\) for which
+\[
+dz_Q(D)=1.
+\]
+This is linear algebra over the residue field. For example, composition of arrows gives the equations \(D_{fe}=D_fQ_e+Q_fD_e\). The period equation is obtained by differentiating continuation once around the height circle. Fix bases to remove infinitesimal changes of basis.
+
+Now form the following matrices over \(A/\varpi^2\):
+\[
+ E_e=P_e-\varpi D_e\pmod{\varpi^2}.
+\]
+They satisfy the sheaf relations since \(D\) satisfies their linearizations. Their full-period continuation is \(\varpi-\varpi\,dz_Q(D)=0\). Take the half-period continuation \(b_E:T_{1/2}E\to E\), and form
+\[
+ \boxed{\quad m_2(P;D)=
+ \left.\mu_{A/\varpi^2}\bigl(\operatorname{coker}b_E\bigr)\right|_\Lambda .\quad}
+\]
+Here \(\Lambda\) is the Legendrian lift of \(Y\), with the same Morse-degree normalization as at precision one. This is a free rank-one \(A/\varpi^2\)-local system, with the usual microlocal sign convention. Its transport is computed from the matrices of \(E\). The zero-period condition is what makes the half-period cokernel free on stalks and its Morse complex a line over the full coefficient ring. [Half-period cokernel calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/zero_period_abelianization.tex:274)
+
+**The choice of \(D\) matters.** If \(D'\) also has \(dz_Q(D')=1\), then \(D-D'\) is a zero-period tangent vector. Microlocalization reads it as a class in \(H^1(Y,k)\), and that class measures the change in the second digit of the unit holonomies. In particular, the norm-sheaf calculation canonically measures the *difference* between two lifts. An absolute second digit requires a rule for which period-changing direction to subtract. [Microlocal tangent calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1064)
+
+### A single choice works to all orders
+
+For a compact curve and an absolutely irreducible input in the smooth connected spectral locus, choose \(b=2g(Y)\) functions \(h_1,\ldots,h_b\) of the normalized arrow matrices whose differentials form coordinates on \(\ker dz_Q\). These can be chosen by row reduction on the linearized sheaf equations. Fix them once for the residual diagram. For each \(n\), solve **only the cellular sheaf equations** over \(A/\varpi^n\), with
+\[
+ z(E_n)=0,\qquad h_i(E_n)=h_i(P)\quad(1\le i\le b).
+\]
+Then take \(\mu(\operatorname{coker}b_{E_n})|_\Lambda\). These lines are compatible in \(n\). Their limit gives the integral unit line, from which one gets a signed \(K\)-line using a fixed sign and valuation normalization.
+
+The reason the equations have a unique solution on the chosen slice is specific to curves. The zero-period tangent injects into \(H^1(Y,k)\), so the relative tangent dimension of the full diagram deformation space is at most \(b+1\). At \(P\), after inverting \(\varpi\), its germ is the smooth surface-group character germ together with one scalar time monodromy. Its dimension is
+\[
+ 2r^2(g(X)-1)+2+1=b+1.
+\]
+A nonzero relation in a minimal power-series presentation would lower that generic dimension. Thus the deformation ring is \(A[[z,h_1,\ldots,h_b]]\), which justifies the specialization \((\varpi,h(P))\mapsto(0,h(P))\). [Deformation-ring argument](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_character_action.tex:268)
+
+There is even a case where the **second digit needs no coordinate choice**. Suppose the residue characteristic is odd and the time-circle sign local system \(\epsilon\) pulls back trivially to the spectral front. Equivalently, the spectral phase has even winding on every loop in \(Y\). Then \(P\) and \(P\otimes\epsilon\) have isomorphic reductions and periods \(+\varpi\) and \(-\varpi\). Match their residual bases and take the entrywise midpoint of their arrow matrices modulo \(\varpi^2\). Because the two matrices agree modulo \(\varpi\), their midpoint satisfies all the relations modulo \(\varpi^2\) and has period zero. Changing matched bases changes the midpoint only by isomorphism. Its half-period Morse line therefore gives a direct lift of the residual line from \(P\) alone in this case. [Effect of time-circle twisting](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/spectral_character_action.tex:437)
+
+For general winding, the unresolved step is precise: select a geometrically distinguished way of moving \(P\) to period zero. Replacing \(h_1\) by \(h_1+z\) preserves **every** zero-period calculation, yet shifts the specialization of \(P\) by \(\varpi\) in that coordinate. So the construction above gives a direct higher-rank lift and identifies exactly where an argument is still needed to call it *the* abelianization.
+
+
+── USER  12   ·   2026-11-17 11:32 EST ──
+
+Shouldn't abelianization depend on a choice of phase? This should be the only auxiliary choice, I think.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:32 EST ──
+
+I’ll check what a generic phase actually fixes in the curve setting, and whether its oriented walls determine the choice that appeared in the period-zero construction.
+
+
+── ASSISTANT   ·   2026-11-17 11:34 EST ──
+
+Yes. For a smooth, simply ramified spectral cover of a **closed curve**, with the signed branch convention fixed, I would expect the direct construction to take precisely \((P,\theta)\) as input: the norm sheaf and a generic WKB phase. My choice of transverse coordinates \(h_i\) was a workaround for a missing step. Its ambiguity shows that my construction had not recovered the phase-dependent abelianization. A reference signed line and a homology basis are only needed to express the answer in coordinates. [Repository’s fixed-phase theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172)
+
+The phase has a specific geometric role. For sheets \(i,j\), it selects oriented trajectories satisfying
+\[
+e^{-i\theta}(\lambda_j-\lambda_i)(\dot x)\in\mathbb R_{>0}.
+\]
+These are the directions along which the construction should compare the cut lattices. The height filtration of \(P\) still uses \(\operatorname{Re}\lambda\). This also explains how the residue line can be phase-independent while higher digits vary: an elementary wall-crossing factor \(1-X_\gamma\) with \(v(X_\gamma)=1\) is invisible modulo \(\varpi\) and visible modulo \(\varpi^2\). That is a model for the expected dependence in the arithmetic setting. [Gaiotto–Moore–Neitzke, §§3.1, 6.3, 7.1](https://arxiv.org/abs/1204.4824)
+
+**The first test is already modulo \(\varpi^2\).** Put \(Q=P/\varpi P\), and let \(z\) denote full-period continuation. In the deformation approach, the desired rule would use the \(\theta\)-oriented trajectories to select a class
+\[
+D_{\theta,Q}\in T_Q,\qquad dz(D_{\theta,Q})=1.
+\]
+Then \(P-\varpi D_{\theta,Q}\) has period zero modulo \(\varpi^2\), and its half-period quotient gives the spectral line to that precision by microlocalization. The possible \(D\)’s form a torsor for \(H^1(Y,k)\). Thus the concrete question is **which element of this torsor is selected by the \(\theta\)-directed comparisons of the actual norm lattices?** [Microlocal tangent calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1064)
+
+I agree that choosing an element of that torsor by hand misses the point. Extracting it from \(P\) and \(\theta\), already at this first higher digit, is the step I have not established in general rank.
+
+
+── USER  13   ·   2026-11-17 11:35 EST ──
+
+OK, try to find an intrinsic construction that depends only on the phase.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:35 EST ──
+
+I’ll start at the first unknown digit and look for a characterization in terms of the phase-directed walls that can be tested on the given norm sheaf. I’ll check whether those conditions actually force a unique answer.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:37 EST ──
+
+There’s a way to write the unknowns as submodules of the given norm lattices. At a simple branch, projection between three such submodules forces the sign. At a rank-three joint, the same projections force the composite wall coefficient. I’m checking whether those local equations also determine the global holonomy when the phase network has infinitely many walls.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:42 EST ──
+
+I found a uniqueness argument for the finite calculation. Two proposed splittings would have a smallest discrepancy somewhere on the compact curve. At a regular point, the phase trajectory forces a smaller discrepancy nearby. Simple branch points need a separate check, including the entries that mix a ramified sheet with an unramified one. This leaves existence as the one place where the argument uses the repository’s comparison theorem.
+
+
+── ASSISTANT   ·   2026-11-17 11:43 EST ──
+
+I get a phase-dependent construction in arbitrary rank for a **smooth, simply ramified spectral curve over a compact Riemann surface**. The unknowns are projectors on the given local system \(V\). At each precision there is a finite set of equations for them, and a minimum argument shows that the phase determines their images uniquely. The construction uses the repository’s simply ramified comparison theorem for existence. Computing the projectors and their holonomies uses only the norm sheaf and the phase.
+
+My earlier suggestion to keep \(T\) formal left unspecified how to lift the given sheaf to formal coefficients. Here one works directly with its actual lattices \(P_x(h)\) and their quotients \(P_x(h)/\varpi^nP_x(h)\). :codex-annotation{index="1"}
+
+### The equations on \(V\)
+
+Normalize \(v(\varpi)=1\), take \(K/\mathbf Q_p\) finite, and fix a generic phase \(\theta\) with \(\cos\theta>0\). An endomorphism \(A\) vanishes to precision \(n\) at \(x\) if
+\[
+\nu_x(Av)\ \geq\ \nu_x(v)+n\qquad\text{for every }v\in V_x.
+\]
+This is equivalent to vanishing on \(P_x(h)/\varpi^nP_x(h)\) for **every** \(h\). Using every cut matters because different sheets can have different fractional heights.
+
+Draw the phase trajectories issuing from simple branch points. Continue an \(i\to j\) trajectory in the direction in which \(e^{-i\theta}(\lambda_j-\lambda_i)\) is positive. At a joint include the trajectories obtained by composing incident arrows, adding their actions. This only uses the spectral differentials. No transport coefficient is assigned to a trajectory. For precision \(n\), stop at action \(M\) with \(M\cos\theta>n+2\). The compact-curve estimate in the manuscript makes this a finite graph. [Action bound and construction of the graph](</Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:708>) · [Gaiotto–Moore–Neitzke](https://arxiv.org/abs/1204.4824)
+
+On each chamber look for parallel rank-one projectors \(p_i\), indexed by its sheets, which are mutually orthogonal and sum to the identity. Their images must split the **given** norm, with the height on the \(i\)-th image equal, modulo \(\mathbf Z\), to the jump height of sheet \(i\). Impose the following equations to precision \(n\). Across a wall \(s\to t\), identify the two ambient fibers by the given flat transport of \(V\). Then
+\[
+\begin{aligned}
+ p_s^+&=p_s^-+U,& p_t^+&=p_t^- -U,\\
+ p_j^+&=p_j^- \quad(j\ne s,t),&
+ U&=p_t^-U p_s^- .
+\end{aligned}
+\]
+At a point of action \(m\), require that \(U\) have a representative satisfying
+\[
+\nu_x(Uv)\geq \nu_x(v)+m\cos\theta.
+\]
+In particular, **\(U\) is read from \(p_s^+-p_s^-\)**. The equation says precisely that the source line can change by a map into the target line. On an artificial subdivision edge the projectors agree. Coincident commuting arrows use the product of their shears.
+
+This is a finite way to compute the projectors from \(P\). Subdivide into simply connected cells. On a small chart choose a cut \(b\) avoiding all jump heights, so \(P_x(b)\) is one flat lattice \(M_b\). Choose the height lifts in \((b,b+1)\). Enumerate bases of \(M_b/\varpi^{n+1}M_b\), retaining those that split the known lattice flags with the indicated sheet labels, and test the wall equations using the actual transition matrices of \(V\). The extra digit suffices in this chart because the heights differ by less than one. The flags change on finitely many strata. This can be expensive, but none of the variables being enumerated is an upstairs character.
+
+### Why the phase forces uniqueness
+
+Take two solutions. In a chamber, let \(F_{ji}\) be the component of the identity from the first splitting’s \(i\)-line to the second splitting’s \(j\)-line. In parallel generators of respective heights \(h_i,h_j\), this component raises the norm height by
+\[
+v(F_{ji})+h_j(x)-h_i(x).
+\]
+These quantities are nonnegative because both splittings give the actual norm. If the splittings differ to precision \(n\), some off-diagonal component has value below \(n\). Let \(d<n\) be the least such value over all closed chamber germs. It is attained by compactness and finiteness.
+
+Suppose first it is attained at an unramified point \(x\), for the component \(i\to j\). Across another wall the comparison matrix changes, up to diagonal isometries, by \(F\mapsto S'^{-1}FS\). Unless that wall has ordered pair \(i\to j\), every correction to \(F_{ji}\) involves **another off-diagonal component multiplied by a strictly positive-height shear**. Its value at \(x\) is therefore strictly greater than \(d\). The leading contribution to \(F_{ji}\) survives crossing that wall. This also handles an ordinary joint by passing around it through successive chambers.
+
+All walls of the pair \(i\to j\) through \(x\) lie on the same smooth phase trajectory. Along that trajectory \(h_j-h_i\) has strictly positive derivative in the oriented direction. On either side there are consequently nearby points where \(h_j-h_i\) is smaller. We can reach one while staying on the same side of this trajectory and crossing only walls across which the leading contribution survives. There the same entry has value less than \(d\), a contradiction.
+
+At a simple branch there are two cases worth distinguishing. For the two colliding sheets, **each chamber between consecutive primary rays contains both signs of \(h_j-h_i\)**. Indeed, the argument of the difference of the two local primitives runs through an interval of length \(\pi\), with nonzero real parts of opposite sign at its endpoints. Thus a component between those sheets cannot attain its minimum at the branch. For a component between their two-dimensional block and a spectator sheet, the two entries form a row or column. At the branch the colliding heights agree, so the primary changes of basis belong to \(\mathrm{GL}_2(\mathcal O_K)\) and preserve the least valuation in that row or column. Both height differences have the same nonzero linear term, up to the common choice of direction, given by \(\operatorname{Re}(\lambda_{\rm spectator}-\lambda_{\rm branch})\). Move into a half-disk where it decreases. At least one entry retains the least valuation there, again contradicting minimality. Two spectator sheets are handled by their distinct differentials directly.
+
+Hence every off-diagonal component vanishes to precision \(n\). The two splittings give exactly the same indexed summands in every cut lattice modulo \(\varpi^n\).
+
+### Reading off the signed line
+
+Across a wall, the upstairs transport on sheet \(i\) is now explicitly
+\[
+v\ \longmapsto\ p_i^+\,\mathrm{PT}_V(v),
+\qquad v\in\operatorname{im}p_i^-.
+\]
+For the source sheet this projects onto the new source line along the common target line. Inside a chamber use ordinary flat transport. Thus, for a spectral loop \(\gamma_j\), **multiply these maps around \(\gamma_j\)**. In local generators, after accounting for the integer changes of height lifts, their scalar product is the requested unit \(a_j\bmod\varpi^n\).
+
+At an ordinary joint the arrows admit an ordering that makes all shears triangular. Projection acts as the identity on each successive one-dimensional quotient, so the projected meridian is trivial. At a simple branch the projected downstairs meridian \(J\) exchanges the two colliding lines. Its determinant is \(1\), since the actual downstairs meridian is trivial and each removed shear has determinant \(1\). An off-diagonal two-by-two matrix of determinant \(1\) satisfies \(J^2=-I\). This gives the required \(-1\) on the upstairs meridian.
+
+Existence is the one input here from the manuscript’s forward construction. Its integral comparison supplies a splitting of the actual \(P\) at every cutoff satisfying these equations. The uniqueness argument then identifies the result of the finite calculation with that splitting and makes the answers compatible under reduction. Restoring the prescribed valuation gives
+\[
+\operatorname{Hol}_{L_\theta}(\gamma_j)
+=\varpi^{\,\operatorname{Re}\int_{\gamma_j}\lambda}\,
+  \varprojlim_n (a_j\bmod\varpi^n).
+\]
+The cuts, bases and subdivisions serve only to solve the equations. With the signed convention fixed, the phase is the only auxiliary geometric choice. The two specifically curve-theoretic inputs are the finite-action graph and the simple-branch minimum argument. I do not have their counterparts for a singular spectral variety or a general compact Kähler base. [Integral cutoff construction](</Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:850>) · [Simply ramified comparison theorem](</Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:1172>)
+
+
+── USER  14   ·   2026-11-17 11:49 EST ──
+
+This seems to be just another fancy way of inverting the non-abelianization construction. I'd really like an intrinsic description. Continue until you have a construction that doesn't rely on non-abelianization AT ALL.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:49 EST ──
+
+I’ll look for a construction that starts with parallel transport and norm inequalities along phase trajectories. The point to settle is whether those data produce the lines and their transport, including at a three-sheet interaction.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 11:56 EST ──
+
+The direct test using one trajectory per competing sheet fails already in rank three. I found a local harmonic norm for which two of those tests impose incompatible conditions on the same vector. I’m also checking a different approach that propagates the whole set of lines and hyperplanes together.
+
+
+── ASSISTANT UPDATE   ·   2026-11-17 12:06 EST ──
+
+I can prove the growth construction gives a signed line on a product of simply ramified double covers, in ranks \(4,8,\ldots\). The formula reads the line directly in the original fiber of \(V\). The product matters because transport in the different factors commutes, and that gives a proof that the lines glue.
+
+
+── ASSISTANT   ·   2026-11-17 12:10 EST ──
+
+My previous construction used non-abelianization to prove existence. I found a setting where the signed line can instead be read **directly from two lattices of the given norm sheaf**, to any precision. It includes smooth connected ramified spectra in ranks \(4,8,\ldots\). For a general simply ramified spectral curve of rank \(r\ge3\), I still do not have the requested global construction. There is a concrete rank-three example explaining why the same formula does not immediately extend.
+
+### A case where two lattices give the line
+
+Let \(X=C_1\times\cdots\times C_d\), and suppose the spectrum of \(V\) is
+\[
+Y=Y_1\times\cdots\times Y_d\subset T^*X,
+\]
+where each \(Y_a\to C_a\) is a smooth trace-free double spectral cover with simple branching. Thus \(\operatorname{rk}V=2^d\), and the ramification divisor upstairs has simple normal crossings. Write \(\lambda_a\) for the tautological form on \(Y_a\). Assume the harmonic norm locally lies in an apartment over the unramified locus. Tensor products of rank-two harmonic systems give examples. The formula below takes the original norm on \(V\) as input. [Tensor norms and their spectral differentials](</Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/curve_tensor_normal_spectra.tex:293>)
+
+Normalize \(v(\varpi)=1\). Choose one phase \(\theta\) with \(c=\cos\theta>0\) and no saddle connections in any factor. Start at \(y=(y_1,\ldots,y_d)\) where the phase trajectories are complete and regular. Move simultaneously in all factors by
+\[
+\lambda_a(\dot y_a(t))=e^{i\theta}.
+\]
+Let \(x_t\) be the projection to \(X\), and let \(T_t:V_{x_0}\to V_{x_t}\) be the parallel transport of **the given \(V\)**. Then the line at \(y\) is
+\[
+\boxed{\displaystyle
+D_y=\left\{v\in V_{x_0}:
+\inf_{t\ge0}\bigl(\nu_{x_t}(T_tv)-dc\,t\bigr)>-\infty
+\right\}.}
+\]
+
+There is an exact finite version. Put \(P_x(h)=\{v:\nu_x(v)>h\}\). For \(2Tc\ge n\), the image of
+\[
+P_{x_0}(h)\ \cap\ T_T^{-1}P_{x_T}(h+dcT)
+\quad\text{in}\quad P_{x_0}(h)/\varpi^nP_{x_0}(h)
+\]
+is precisely the reduction of \(D_y\cap P_{x_0}(h)\). **It is free of rank one over \(\mathcal O_K/\varpi^n\).** The two cuts are taken at different spatial points. Increasing their separation is what reveals more digits.
+
+Here is the proof. Allow the \(d\) trajectory times to vary independently. In any local apartment the norm coordinates on this \(\mathbf R^d\) have the form
+\[
+b_\epsilon+c\sum_{a=1}^d\epsilon_at_a,
+\qquad \epsilon\in\{\pm1\}^d.
+\]
+Every straight line therefore maps to a local geodesic of constant speed, hence to a geodesic in the building. The resulting complete flat lies in one apartment. Along \(t_1=\cdots=t_d=t\), exactly one coordinate grows at rate \(dc\). Every other coordinate grows at rate at most \((d-2)c\). In a basis for that apartment, membership in the second cut forces every one of those other components to have initial height greater than \(h+2Tc\). They vanish modulo \(\varpi^nP_{x_0}(h)\), proving the formula. The apartment is used only in the proof. [Kleiner–Leeb, Proposition 4.6.1](https://www.numdam.org/item/PMIHES_1997__86__115_0.pdf)
+
+### How to compute holonomy
+
+Run just the \(a\)-th trajectory forward and backward. The same bounded-growth test, with threshold \(ct\) in each direction of travel, gives opposite half-dimensional subspaces \(W_a^+\) and \(W_a^-\). In the apartment above these select \(\epsilon_a=+1\) and \(\epsilon_a=-1\). In particular,
+\[
+D_y=\bigcap_a W_a^+.
+\]
+After flat identification, \(W_a^\pm\) are independent of the other coordinates. Indeed, changing those coordinates changes the norm along the entire \(a\)-th trajectory by a bounded amount. The distance between the two norm fields is invariant under \(\pi_1(C_a)\) and hence bounded by compactness of \(C_a\). A bounded change preserves the defining growth test.
+
+Now vary coordinate \(a\), keeping the others fixed. The space \(S=\bigcap_{b\ne a}W_b^+\) is a fixed two-plane. In it take the future and past lines \(S\cap W_a^+\) and \(S\cap W_a^-\). Along a phase trajectory use the given parallel transport. On a short transversal where \(\operatorname{Re}\int\lambda_a\) is constant, work modulo \(\varpi^n\). Only finitely many points can change the future line, since a finite segment already determines it at this precision. At such a point the past line is common to both sides. A discontinuity on both sides of time would give a saddle connection. **Project the old future line to the new one along this common past line.** Concretely, for old and new generators \(u,u'\) and common past generator \(w\), the scalar is
+\[
+\frac{u\wedge w}{u'\wedge w}.
+\]
+Multiplying these scalars and the ordinary trajectory transports around a loop computes its holonomy. The generators cancel. The calculations commute with reduction in \(n\).
+
+Parallel transport along the flow carries both end lines and intertwines the transverse projections, which gives flatness in a flow box. Transports in different factors commute because their projections commute in the common apartment and each depends only on its own coordinate. Around a simple branch in factor \(a\), one downstairs circuit exchanges the two lines of \(S\). Its determinant is \(1\), since each projection across a discontinuity changes the two-line splitting by a shear and the underlying two-plane extends across the disk. An exchanging matrix of determinant \(1\) squares to \(-I\). Thus the upstairs meridian acts by **\(-1\)**. The line height changes by \(\operatorname{Re}\lambda_a\) in factor \(a\), giving
+\[
+v(\operatorname{Hol}(\gamma))=\operatorname{Re}\int_\gamma\sum_a\lambda_a .
+\]
+This constructs the signed line through ordinary points where a half-trajectory hits a zero as well. Neither its existence nor its transport uses a forward construction.
+
+### What breaks on a single higher-rank curve
+
+One might try to replace the independent factor directions by the trajectories of \(\lambda_i-\lambda_j\), taking one for each competitor \(j\). Two such trajectories can select **different \(K\)-lines for the same sheet**, even when that sheet is strictly fastest on both.
+
+For an explicit example take two narrow open strips in the \(z=x+iy\) plane around the lines \(z=t\) and \(z=(2+i)t/5\). Their intersection is bounded. On their union use the three harmonic heights
+\[
+h_1=x,\qquad h_2=0,\qquad h_3=C-x-y,
+\]
+with \(C\) large enough that \(h_3>h_1\) on the overlap. Use the split norm with basis \((e_1,e_2,e_3)\) on the first strip and \((e_1+e_3,e_2,e_3)\) on the second. These give exactly the same norm on the overlap, since adding the higher-height \(e_3\) to \(e_1\) preserves the norm there. This defines an apartment-regular harmonic norm with three distinct spectral covectors.
+
+At phase zero, the positive \(1,2\) trajectory from the origin is \(z=t\), since \(\lambda_1-\lambda_2=dz\). Its fastest line is \(Ke_1\). The positive \(1,3\) trajectory is \(z=(2+i)t/5\), since \(\lambda_1-\lambda_3=(2-i)\,dz\). Its fastest line is \(K(e_1+e_3)\). Their intersection is zero.
+
+This is a noncompact example, so it leaves open a construction using the full compact curve. It does rule out the specific prescription of intersecting independent pairwise growth tests. The missing step for a general simply ramified curve is a way to couple those tests using the actual norm when three sheets interact.

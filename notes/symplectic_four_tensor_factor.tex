@@ -1,0 +1,332 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PSp}{\mathrm{PSp}}
+\newcommand{\PGL}{\mathrm{PGL}}
+
+\title{A symplectic rank-four tensor factor forces product geometry}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+An actual representation with full smooth reduced spectrum satisfies
+mixed-characteristic $(0,2)$ ramification parity if, possibly after
+finite etale base change and coefficient extension, it has a
+nontrivial projective tensor decomposition with a symplectic
+rank-four factor.  No hypothesis on the branch divisors is imposed.
+The geometric statement is stronger: a degree-four factor whose
+trace-free roots are invariant under negation forces product
+geometry.  The argument uses global tensor intersection theory;
+it does not exclude local symplectic corank-two germs and does not
+settle a lone simple $\mathrm{Sp}_4$ representation.
+
+\section{The geometric result}
+
+Let $X$ be a connected smooth projective minimal complex surface
+of general type.  Let $T_1,T_2\subset T^*X$ be the reduced
+closures of full generic root sets, finite of degrees $4,b>1$.
+Suppose that all $4b$ generic sums are distinct and that their
+full reduced embedded image $S\subset T^*X$ is smooth.
+After subtracting the trace of $T_1$ divided by four, suppose
+its generic root set is invariant under negation.
+
+\begin{theorem}\label{thm:geometry}
+Both factors are collinear after subtracting their traces.
+The full reduced branch of $S\to X$ has simple normal
+crossings, and $X$ has a finite etale cover by a product
+of two smooth projective curves of genus at least two.
+\end{theorem}
+
+Translate $T_1$, and translate $S$ by the same one-form,
+so that the first trace is zero.  The factor theorem
+\cite[Theorem 1]{Tensor} gives smooth finite flat factors
+and an isomorphism
+\[
+ S=T_1\times_X T_2.
+\]
+Since $X$ is of general type, $c_2(X)>0$ by
+Bogomolov--Miyaoka--Yau.  The compact-cycle argument in
+\cite{Tensor} then makes both factors connected.
+Their ramification classes $R_i$ and pushforwards
+$B_i=(p_i)_*R_i$ satisfy
+\[
+ B_1B_2=12b(b-1)c_2(X)>0.
+\]
+In particular both factors are ramified.
+
+\begin{lemma}\label{lem:inertia}
+If $T_1$ is not collinear, its entire ramification
+divisor $R_1$ is reduced.
+\end{lemma}
+
+\begin{proof}
+The generic negation symmetry extends to an involution
+$\tau$ of the embedded reduced surface $T_1$ over $X$.
+On the generic four-element root set it has no fixed
+point.  Indeed a generically fixed point would give
+a component fixed pointwise, on which every cotangent
+coordinate is zero.  Since $T_1$ is connected and
+smooth, it is irreducible; this would make it the
+degree-one zero section, contrary to its degree four.
+Thus $\tau$ acts as a product of two disjoint
+transpositions on the generic roots.
+
+Sheet monodromy commutes with this involution, so it
+lies in its centralizer in $S_4$, the dihedral group
+of order eight.  Its permutations have cycle lengths
+only $1,2,4$.  Generic divisorial inertia in a finite
+complex cover is cyclic, and its cycles give the
+ramification indices.  Consequently a ramification
+index greater than two must be four, and then all
+four sheets are totally ramified along that divisor.
+
+The total-divisorial-ramification theorem
+\cite[Theorem 5]{Triple} excludes this when the
+trace-free spectral covectors span two directions.
+Hence every nontrivial divisorial index is two.
+The ramification divisor on the smooth source is
+therefore reduced.
+\end{proof}
+
+\begin{lemma}\label{lem:branch}
+Assume $R_1$ is reduced.  Then the reduced branch
+divisor of $p_1:T_1\to X$ is smooth, with disjoint
+components.
+\end{lemma}
+
+\begin{proof}
+The reduced-ramification tensor theorem
+\cite[Theorem 1 and Corollary 5]{Reduced},
+using the ramified-point-relation nefness theorem
+of \cite{Relations}, applies.  It says that $R_1$
+is a disjoint union of smooth curves of square zero,
+their projections are immersions, and every ramified
+point is an ordinary fold.  Notice that no assumption
+on the original singularities or corank-two points
+was made in invoking that theorem.
+
+For each irreducible reduced branch component $B$,
+let $m_B$ be the number of folds over its general
+point.  Since the degree is four,
+\[
+ m_B\in\{1,2\}.
+\]
+Each source ramification component lying above $B$
+maps finitely and etale to its normalization:
+its map into $X$ is an immersion, so both its map
+to the normalization and the normalization map of
+each local branch have nonzero differential.
+Thus each local branch of $B$, even at a singular
+point of its image, carries exactly $m_B$ distinct
+fold points above it.  A source fold point belongs
+to just one such local branch.
+
+If $m_B=2$, two folds already contribute length four
+to the fiber.  A second local branch at a self-
+intersection, or any other branch component meeting
+$B$, would contribute at least one additional fold,
+making the fiber length greater than four.
+This is impossible.  A unibranch singularity is
+also impossible because the normalization is an
+immersion.  Hence these components are smooth and
+disjoint from every other branch component.
+
+If $m_B=1$, there is a unique source ramification
+component over $B$, and the involution $\tau$ fixes
+its generic point over every general base point.
+It therefore fixes this curve pointwise.
+All its cotangent coordinates are zero, since
+negation fixes them and the ground field has
+characteristic zero.  Its closed embedding into
+$T^*X$ factors through the zero section.  Thus its
+map to $X$ is a closed immersion, and its branch
+image is a smooth curve.
+Two different such curves cannot meet on $X$:
+their ramification points would both map to the
+same zero covector, contradicting the embeddedness
+of $T_1$ and the disjointness of its ramification
+components.  This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:geometry}]
+Suppose $T_1$ is not collinear.  Lemma~\ref{lem:inertia}
+makes its ramification reduced, and
+Lemma~\ref{lem:branch} makes its branch smooth.
+The geometric normal-crossing dichotomy of
+\cite[Theorem 1]{SNC} then says that, after finite
+etale base change, the noncollinear degree-four
+spectrum is the full tensor sum of two nontrivial
+collinear factors.  Their degrees must both be two.
+Together with the original $T_2$ this gives a full
+smooth tensor spectrum with three nontrivial factors.
+The three-factor Chern obstruction of
+\cite[Theorem 3]{Tensor} rules this out when
+$c_2(X)\ne0$, which remains true after the etale
+base change.
+
+Thus $T_1$ is collinear.  The collinear-factor
+theorem \cite[Theorem 1]{ColTensor} gives collinearity
+of $T_2$, simple-normal-crossing full branch, and
+the asserted product cover of $X$.
+\end{proof}
+
+\section{The mixed-characteristic consequence}
+
+\begin{corollary}\label{cor:arithmetic}
+Let $X$ be any smooth projective complex surface,
+$K/\Q_2$ finite, and
+$\rho:\pi_1(X)\to\mathrm{GL}_{4b}(K)$ semisimple,
+where $b>1$.  Assume its full reduced spectral
+surface $S\subset T^*X$ is smooth.
+Suppose that after a connected finite etale cover
+$X'\to X$ and a finite coefficient extension $K'/K$,
+the projectivization has a tensor decomposition
+\[
+ \mathbf P\rho|_{\pi_1(X')}
+       =\sigma\otimes\eta,
+ \qquad
+ \sigma:\pi_1(X')\to\PSp_4(K'),\quad
+ \eta:\pi_1(X')\to\PGL_b(K'),
+\]
+with reductive factors, using the standard
+four-dimensional projective representation for
+$\sigma$.  Then, componentwise,
+\[
+ c_1(\omega_{S/X})\in
+ 2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+The spectral point is realized by a polystable
+Higgs bundle with vanishing rational Chern classes.
+No linear lift of either separate projective
+factor is required.
+\end{corollary}
+
+\begin{proof}
+If $\kappa(X)\le1$, the result is already the
+non-general-type theorem \cite{NG}.
+Otherwise $X$ is minimal: the existence of a
+smooth full embedded spectrum of degree greater
+than one excludes every $(-1)$-curve by
+\cite[Theorem 3]{Triple}.
+The same applies after finite etale base change.
+
+Tensor norms and spectral uniqueness give the full
+tensor-sum description on $X'$; see \cite{Tensor}.
+The trace-free standard symplectic weights are
+\[
+ \ell_1,\ \ell_2,\ -\ell_1,\ -\ell_2,
+\]
+so the first factor is invariant under negation.
+Full reducedness ensures that both factor root
+sets and all their sums are generically distinct.
+Theorem~\ref{thm:geometry} gives a finite etale
+product cover of $X'$, hence one of $X$.
+
+The bidisk normal-core argument in
+\cite[Section 7]{SNC} gives a free finite
+product-quotient presentation of the original
+$X$, allowing exchanges of the curve factors.
+The product-quotient representation theorem
+\cite[Theorem 1]{Product} applies to the actual
+linear representation $\rho$ on $X$ and proves
+the asserted parity.  This is not descent of
+parity through an even-degree cover.
+
+As usual, choose a line bundle on each smooth
+spectral component with rational first Chern
+class $R/2$.  Its spectral pushforward, with
+tautological Higgs field, has Chern character
+\[
+ \pi_*\exp(c_1(L)-R/2)=\deg\pi
+\]
+by the Lagrangian Todd identity.  Each connected
+component gives a stable Higgs bundle, and their
+direct sum is polystable of slope zero.
+\end{proof}
+
+\begin{corollary}\label{cor:C2}
+Let $\rho$ be a semisimple representation over a
+finite extension of $\Q_2$ with full smooth reduced
+spectral surface.  If its connected derived
+algebraic monodromy has at least two almost-simple
+factors and one has geometric type $C_2$ (equivalently
+$B_2$), then the same parity and Higgs-realization
+conclusions hold.
+\end{corollary}
+
+\begin{proof}
+The non-general-type case is covered by \cite{NG}.
+Otherwise the full-smooth-spectrum monodromy
+theorem \cite{Mono} gives strong absolute
+irreducibility and a minuscule representation.
+After finite etale base change and coefficient
+extension the projectivization factors over the
+almost-simple derived factors.  The nontrivial
+minuscule representation of type $C_2$ is the
+standard symplectic representation of dimension
+four.  The tensor bound leaves just one other
+nontrivial factor.  Apply
+Corollary~\ref{cor:arithmetic}.
+\end{proof}
+
+\begin{remark}[Global scope is essential]
+There is an actual local pluriharmonic map into
+$\mathrm{Sp}_4(\Q_2)$ with full smooth spectrum
+$x=u^2$, $y=v^2$, $\lambda=u\,dx+v\,dy$;
+see \cite{Local}.  It has an isolated negation-fixed
+point and corank-two differential at the origin.
+Thus symplectic structure alone does not exclude
+the local germ used in the argument's reduction.
+The exclusion here uses a nontrivial tensor partner
+and global intersection theory on a compact
+minimal general-type surface.  A lone simple
+$C_2$ representation remains outside this result,
+as do general higher-rank simple monodromy groups.
+\end{remark}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Tensor} Companion note,
+\emph{Tensor factors of smooth embedded spectral surfaces},
+\path{smooth_tensor_factor_bound.tex}.
+\bibitem{Triple} Companion note,
+\emph{Geometric constraints on smooth triple spectral surfaces},
+\path{smooth_triple_spectral_constraints.tex}.
+\bibitem{Reduced} Companion note,
+\emph{Low-index ramification in a smooth spectral tensor product},
+\path{reduced_ramification_tensor_reduction.tex}.
+\bibitem{Relations} Companion note,
+\emph{Ramified-point relations and nefness for spectral tensor factors},
+\path{ramification_relation_nefness.tex}.
+\bibitem{SNC} Companion note,
+\emph{Normal-crossing branch divisors of smooth spectral surfaces},
+\path{snc_branch_spectral_reduction.tex}.
+\bibitem{ColTensor} Companion note,
+\emph{A collinear tensor factor forces product geometry},
+\path{smooth_tensor_collinear_factor.tex}.
+\bibitem{Product} Companion note,
+\emph{Smooth spectral surfaces on quotients of products of curves},
+\path{smooth_spectral_product_quotients.tex}.
+\bibitem{NG} Companion note,
+\emph{Smooth spectral parity on surfaces not of general type},
+\path{non_general_type_spectral_parity.tex}.
+\bibitem{Mono} Companion note,
+\emph{Monodromy and limits of functorial reduction for smooth spectra},
+\path{smooth_spectral_monodromy.tex}.
+\bibitem{Local} Companion note,
+\emph{An isolated negation-fixed point in a local symplectic spectral surface},
+\path{symplectic_corank_two_local_model.tex}.
+\end{thebibliography}
+\end{document}

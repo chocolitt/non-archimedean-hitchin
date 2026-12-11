@@ -1,0 +1,514 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Ksp}{\mathbf K}
+\newcommand{\Sphere}{\mathbb S}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+
+\title{Global reciprocity and a secondary ideal-class obstruction}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We test whether integrality and global Hilbert reciprocity
+trivialize the ramified arithmetic character used in
+\cite{Refinement}.  Explicit integral classes show that real
+or inverted odd places can carry indispensable compensating
+signs.  A different example has trivial integral $K_2$
+character but a nonzero stable restriction, identified here
+with a secondary character of the ideal class group modulo
+two.  This stable class vanishes under ordinary fixed-rank
+classifying maps, but a Thom-class calculation explains why
+that fact alone is not a microlocal parity theorem.
+No spread of a particular representation, no comparison with
+its genuine microlocal compositors, and no nonzero spectral
+obstruction is asserted.
+
+All coefficient groups, including $\C^\times$, are discrete.
+The notation $H^i(E;M)$ for a spectrum means ordinary stable
+cohomology $[E,\Sigma^i HM]$.  It must not be confused with
+the cohomology of its zeroth infinite loop space.
+
+\section{What reciprocity says on an integral ring}
+
+Let $F$ be a number field, $v$ a dyadic place, and
+$A=\cO_F[S^{-1}]$, where $S$ is a finite set of finite places
+not containing $v$.  For each place $w$, let
+\[
+ \chi_w:K_2(F)\longrightarrow\{\pm1\},\qquad
+ \chi_w\{a,b\}=(a,b)_{F_w}
+\]
+be the quadratic Hilbert character.  At a complex place it
+is trivial.  Denote the set of dyadic places by $D_2$.
+Global reciprocity gives, for $z\in K_2(A)$,
+\begin{equation}\label{eq:reciprocity}
+ \chi_v(z)=
+ \prod_{w\in S\cup(D_2\setminus\{v\})}\chi_w(z)
+ \prod_{\sigma\text{ real}}\chi_\sigma(z).
+\end{equation}
+Indeed, at an odd finite place the quadratic Hilbert
+character factors through the tame symbol by the quadratic
+character of the residue field.  The tame symbol of an
+integral $K_2$-class vanishes outside $S$.
+The product of all local Hilbert characters is one, which
+proves \eqref{eq:reciprocity}; see
+\cite[Section 10.4]{BD} for the global product formula and
+\cite[Section 5]{Quillen} for localization.
+Thus reciprocity identifies a relative character.  It does
+not in general make the target-place character trivial.
+
+\subsection*{An integral class compensated at a real place}
+
+Already $\{-1,-1\}\in K_2(\Z)$ has value $-1$ at $2$ and
+at the real place.  For the ramified field relevant here,
+put
+\[
+ F_+=\Q(\sqrt3),\qquad A_+=\Z[\sqrt3],\qquad
+ \varpi=1+\sqrt3,
+ \qquad K=(F_+)_v=\Q_2(\sqrt3).
+\]
+The class $\{\varpi,-1\}\in K_2(F_+)$ is integral over
+$A_+$.  One can see this directly, without just appealing
+to its vanishing finite tame symbols: in the convention
+where a Dennis--Stein symbol satisfies
+\[
+ \langle a,b\rangle=\{-a,1+ab\}
+ \quad\text{after passage to a field},
+\]
+take $a=-1-\sqrt3$ and $b=\sqrt3-1$.
+Both belong to $A_+$ and $1+ab=-1$ is a unit.  Hence
+\begin{equation}\label{eq:dennis-stein}
+ \langle-1-\sqrt3,\sqrt3-1\rangle\in K_2(A_+)
+ \quad\text{maps to }\{\varpi,-1\}.
+\end{equation}
+The defining integral elementary-matrix word and this
+convention are given in \cite[Remark 3.10]{Morrow}.
+In this case the word is particularly short:
+\[
+ \langle a,b\rangle
+   =\bigl(x_{21}(b)x_{12}(a)\bigr)^2h_{12}(-1)^{-1}.
+\]
+Its image is the identity matrix, since $ab=-2$ makes
+the displayed product of elementary matrices square
+to $-I_2$.  Thus this is a finite integral $K_2$-diagram.
+
+Its dyadic value is $-1$, because
+$(\varpi,-1)_K=(-1)^{v_K(\varpi)}=-1$.
+At the embedding $\sqrt3\mapsto-\sqrt3$, both entries
+$\varpi,-1$ are negative, so the real value is also $-1$.
+The other real value and every odd finite value are $+1$.
+Thus the compensation in \eqref{eq:reciprocity} is already
+necessary with $S$ empty.  Triviality on the subgroup
+coming from $K_2(\Q)$ would not eliminate this class:
+it uses the ramified coefficient $\varpi$.
+
+\subsection*{A unit-symbol class compensated at an inverted odd place}
+
+Now work over $A_+[1/3]$.  The two elements
+\[
+ \epsilon=2+\sqrt3,\qquad s=\sqrt3
+\]
+are units, so $\{\epsilon,s\}\in K_2(A_+[1/3])$.
+At the target dyadic place,
+\begin{equation}\label{eq:odd-test}
+ (\epsilon,s)_K
+  =(2,s)_K
+  =(2,N_{K/\Q_2}s)_{\Q_2}
+  =(2,-3)_{\Q_2}=-1.
+\end{equation}
+The first equality uses $\epsilon=\varpi^2/2$;
+the second is norm compatibility.  The final value follows
+from $(2,u)_{\Q_2}=(-1)^{(u^2-1)/8}$ for odd $u$;
+see \cite[Propositions 9.2.7 and 9.3.6]{Sharifi}.
+At the unique place over $3$, $s$ is a uniformizer and
+$\epsilon$ reduces to $2\in\F_3^\times$, giving a second
+value $-1$.  Both real values are $+1$ because $\epsilon$
+is totally positive; all other finite values are $+1$.
+This test uses a symbol of actual units of the integral
+coefficient ring, not only a field symbol with a
+nonconstructive integral lift.
+
+Similarly, the uniformizer $\sqrt3\,\varpi=3+\sqrt3$ is
+positive at both real embeddings.  Its wall symbol with
+$-1$ still has dyadic value $-1$; the compensating sign has
+moved to the inverted place over $3$.  Positivity of the
+chosen global uniformizer therefore does not itself remove
+the problem.
+
+\section{An imaginary example with vanishing integral character}
+
+Put
+\[
+ F_- =\Q(\sqrt{-5}),\qquad R=\Z[\sqrt{-5}],\qquad
+ \mathfrak p=(2,1+\sqrt{-5}).
+\]
+There is a unique dyadic place $v$, with residue field
+$\F_2$, and $\mathfrak p^2=(2)$.
+Moreover
+\begin{equation}\label{eq:class-group}
+ \Pic(R)=\Z/2,\quad [\mathfrak p]\ne0,
+ \qquad K_0(R)=\Z\oplus\Pic(R),\qquad
+ K_1(R)=R^\times=\{\pm1\}.
+\end{equation}
+For completeness, $\mathfrak p$ is not principal because
+$a^2+5b^2=2$ has no integer solution.  The Minkowski bound
+is $2\sqrt{20}/\pi<3$, so every ideal class has a
+representative of norm at most two.  This proves the class
+group assertion; compare \cite[Example 4.3.10]{Sharifi}.
+The rank and determinant description gives $K_0$.
+The $K_1$ assertion follows from
+\cite[Corollary 4.3(a)]{BMS}; the unit calculation is
+$a^2+5b^2=1$.
+
+The completion $(F_-)_v$ is isomorphic to $K=\Q_2(\sqrt3)$:
+the unit $-5/3$ is $1$ modulo $8$ and hence a square in
+$\Q_2$.  Fix such a completion embedding.
+There are no real places.  Formula \eqref{eq:reciprocity}
+therefore gives
+\begin{equation}\label{eq:integral-k2-zero}
+ \chi_v\big|_{K_2(R)}=1.
+\end{equation}
+
+Let $\mathscr P=\Pic^{\Z}(\C)$ be the Picard spectrum of
+graded complex lines with Koszul symmetry.  Thus
+\[
+ \pi_0\mathscr P=\Z,\qquad \pi_1\mathscr P=\C^\times,
+ \qquad \eta(n)=(-1)^n.
+\]
+Use the spectrum map constructed in \cite{Refinement},
+\[
+ \Phi_K:\Ksp(K)\longrightarrow T:=\Sigma\mathscr P,
+ \qquad \pi_1\Phi_K=v_K,\quad \pi_2\Phi_K=\chi_v,
+\]
+and let $\Phi_R$ and $\Phi_{F_-}$ denote its composites
+from $\Ksp(R)$ and $\Ksp(F_-)$.
+
+\begin{proposition}\label{prop:hidden}
+The map $\Phi_R$ is zero on $K_1$ and $K_2$ but is not
+nullhomotopic as a map of spectra.  Its degree projection
+\[
+ \Ksp(R)\xrightarrow{\Phi_R}T\longrightarrow\Sigma H\Z
+\]
+is nevertheless nullhomotopic.
+\end{proposition}
+
+\begin{proof}
+Units have valuation zero, and
+\eqref{eq:integral-k2-zero} proves the assertion on $K_2$.
+The degree map on $\Ksp(F_-)$ is the projection of the
+localization boundary
+\[
+ \Ksp(F_-)\longrightarrow
+       \Sigma\bigoplus_w\Ksp(k_w)
+       \longrightarrow\Sigma H\Z
+\]
+onto the rank at $v$.  Indeed, both maps induce $v$ on
+$K_1(F_-)$, and maps to $\Sigma H\Z$ are determined by
+that homomorphism when $K_0(F_-)=\Z$ is free.
+Its composite from $\Ksp(R)$ is null by localization.
+
+Suppose now that $\Phi_R$ were null.  Localization and
+d\'evissage at the single prime $\mathfrak p$ give the
+cofiber sequence
+\begin{equation}\label{eq:localization-two}
+ \Ksp(\F_2)\longrightarrow\Ksp(R)
+ \longrightarrow\Ksp(R[1/2])
+ \xrightarrow{\partial}\Sigma\Ksp(\F_2).
+\end{equation}
+Thus the restriction of $\Phi_K$ to $\Ksp(R[1/2])$ would
+factor through a map $\Sigma\Ksp(\F_2)\to T$.
+On desuspending, this is a map
+$\Ksp(\F_2)\to\mathscr P$ of some degree $d\in\Z$.
+The boundary of $[2]\in K_1(R[1/2])$ is $2[\F_2]$,
+whereas $v_K(2)=2$, so $2d=2$ and $d=1$.
+But $\eta[\F_2]=[-1]=0$ in $K_1(\F_2)=0$, while
+$\eta(1)=-1$ in $\pi_1\mathscr P$.
+No spectrum map can have this degree.  This contradiction
+proves non-nullity.
+\end{proof}
+
+In particular, the obstruction is not a nonzero degree
+class in $\operatorname{Ext}^1(\Pic(R),\Z)$: the entire
+degree projection in the proposition is null.  Its
+precise location is one degree higher, as follows.
+
+\section{Identification of the secondary class}
+
+\begin{lemma}\label{lem:hurewicz}
+For a connective spectrum $E$ there is a natural exact
+sequence
+\begin{equation}\label{eq:hurewicz}
+ \pi_2E\longrightarrow H_2(E;\Z)
+ \xrightarrow{\nu}\pi_0E/2
+ \xrightarrow{\eta}\pi_1E
+ \longrightarrow H_1(E;\Z)\longrightarrow0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the low-degree stable Whitehead sequence;
+see \cite[Proposition 6.4]{Arlettaz}.
+Explicitly, let $I$ be the cofiber of
+$\Sphere\to H\Z$.  It is $2$-connective and
+$\pi_2I=\Z/2$, from $\pi_1\Sphere=\Z/2$.
+Consequently $\pi_2(I\wedge E)=\pi_0E/2$.
+The homotopy sequence of
+$E\to H\Z\wedge E\to I\wedge E$ gives
+\eqref{eq:hurewicz}; its connecting map is multiplication
+by the Hopf element.
+\end{proof}
+
+The first Postnikov projection of $T$ has fiber sequence
+\begin{equation}\label{eq:target-fiber}
+ \Sigma^2H\C^\times\xrightarrow{j}T
+       \longrightarrow\Sigma H\Z.
+\end{equation}
+Choose a nullhomotopy of the degree projection of $\Phi_R$.
+It gives a lift
+\[
+ \alpha_{\mathrm{st}}\in
+ H^2(\Ksp(R);\C^\times),\qquad
+ j\alpha_{\mathrm{st}}=\Phi_R.
+\]
+
+\begin{proposition}\label{prop:secondary-character}
+The class $\alpha_{\mathrm{st}}$ is independent of this
+choice of nullhomotopy.  Under the universal coefficient
+identification with characters of $H_2(\Ksp(R);\Z)$,
+it is the unique nontrivial character of the quotient
+\begin{equation}\label{eq:secondary-quotient}
+ \operatorname{coker}\bigl(K_2(R)\longrightarrow
+                  H_2(\Ksp(R);\Z)\bigr)
+       \simeq\Pic(R)/2\simeq\Z/2.
+\end{equation}
+In particular its value on the quotient element
+$[\mathfrak p]$ is $-1$.
+\end{proposition}
+
+\begin{proof}
+Since $\C^\times$ is divisible, it is an injective
+abelian coefficient group, and the universal coefficient
+theorem identifies $H^2(E;\C^\times)$ with
+$\operatorname{Hom}(H_2(E;\Z),\C^\times)$.
+The lift $\alpha_{\mathrm{st}}$ kills the image of
+$K_2(R)$ by \eqref{eq:integral-k2-zero} and the fact
+that $j$ is an isomorphism on $\pi_2$.
+For $E=\Ksp(R)$, the Hopf action in
+\eqref{eq:hurewicz} is
+\[
+ K_0(R)/2\longrightarrow K_1(R),\qquad
+ (n,[L])\longmapsto(-1)^n.
+\]
+Indeed, it is the class of minus the identity on the
+projective module, whose determinant is $(-1)^n$;
+\eqref{eq:class-group} identifies $K_1$ with units.
+Its kernel is exactly $\Pic(R)/2$, proving
+\eqref{eq:secondary-quotient}.
+The lift cannot be zero, since its image $\Phi_R$ is
+not zero by Proposition~\ref{prop:hidden}.  There is
+just one nontrivial character of this quotient.
+
+For independence of choices, the possible differences
+of lifts are images of
+\[
+ [\Ksp(R),H\Z]=\operatorname{Hom}(K_0(R),\Z)=\Z
+\]
+under the connecting map of \eqref{eq:target-fiber}.
+These maps are multiples of rank.  Rank lifts to
+$\mathscr P$ by taking the usual graded determinant
+after an embedding $R\hookrightarrow\C$.
+Its connecting class is therefore zero, as is every
+multiple.  The lift is independent of the choice.
+\end{proof}
+
+Let
+\[
+ d:\Ksp(R)\longrightarrow H\Pic(R)=H\F_2
+\]
+be the zeroth Postnikov map followed by the ideal-class
+projection on $K_0$, and let
+$\iota:\F_2\hookrightarrow\C^\times$ send $1$ to $-1$.
+
+\begin{proposition}\label{prop:square}
+The secondary class is
+\begin{equation}\label{eq:square-description}
+ \alpha_{\mathrm{st}}
+   = (\Sigma^2H\iota)\circ\Sq^2\circ d.
+\end{equation}
+For every CW complex $Y$ and ordinary classifying map
+$f:Y\to\Omega^\infty\Ksp(R)$, its ordinary pullback
+satisfies
+\begin{equation}\label{eq:ordinary-zero}
+ f^*\alpha_{\mathrm{st}}=0
+       \quad\text{in }H^2(Y;\C^\times).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:hurewicz} to $H\F_2$.
+It gives $H_2(H\F_2;\Z)=\F_2$.
+The operation $(H\iota)\Sq^2$ is its nontrivial
+$\C^\times$-valued character.  To check nontriviality
+directly, apply it to the degree-two generator of
+$H^*(\mathbf{CP}^2;\F_2)$: its square evaluates to
+$-1$ in $\C^\times$ on the integral fundamental class.
+Naturality of \eqref{eq:hurewicz} shows that $d$ induces
+the ideal-class quotient in \eqref{eq:secondary-quotient}.
+Thus \eqref{eq:square-description} is the unique nonzero
+character identified in Proposition~\ref{prop:secondary-character}.
+
+The adjoint of $f$ is a spectrum map
+$\Sigma^\infty Y_+\to\Ksp(R)$.
+The composite with $d$ is a degree-zero cohomology class
+on $Y$.  The instability axiom gives $\Sq^2=0$ on
+$H^0(Y;\F_2)$, proving \eqref{eq:ordinary-zero}.
+\end{proof}
+
+In particular, pulling the character back to
+$B\GL_r(R)$ gives a split ungraded
+$\C^\times$-central extension for each fixed $r$.
+The same statement holds for ordinary classifying
+spaces of automorphisms of a fixed projective module.
+No choice of these splittings compatible with all
+stable additive constructions is asserted; such a
+stable trivialization would contradict
+Proposition~\ref{prop:hidden}.
+
+\section{The microlocal gap: positive-degree Thom classes}
+
+Equation \eqref{eq:ordinary-zero} applies to a
+\emph{degree-zero ordinary pullback}.  A microlocal
+Morse construction may instead apply the stable
+operation to a positive-degree relative or Thom class.
+Instability then gives no corresponding vanishing.
+Here is a precise formal test.
+
+Let $V$ be the oriented real rank-two bundle underlying
+$\cO_{\mathbf{CP}^1}(1)$, and let
+$u\in\widetilde H^2(\operatorname{Th}(V);\F_2)$
+be its Thom class.  The Thom identity gives
+\begin{equation}\label{eq:thom-test}
+ \Sq^2(u)=w_2(V)u
+       =\overline{c_1(\cO(1))}\,u.
+\end{equation}
+Under the inverse Thom isomorphism, this is the
+generator of $H^2(\mathbf{CP}^1;\F_2)$, with
+nonzero pairing against the integral fundamental
+two-cycle.  The Thom identity and instability axioms
+are recalled in \cite[Chapters 8 and 10]{MS}.
+This example is not claimed to arise from a spectral
+surface or a representation.  It shows why a finite
+ideal-class source is not, by itself, proof that every
+microlocal extraction is an integral-torsion Bockstein.
+The real part of a holomorphic Morse function on a
+complex surface has real Morse index two, precisely
+the degree in which the test
+\eqref{eq:thom-test} is possible.
+
+If the actual spectral sign gerbe were identified in
+$\C^\times$ coefficients with an ordinary pullback
+as in \eqref{eq:ordinary-zero}, its evaluations on
+integral two-cycles would vanish.  The remaining
+$\F_2$-ambiguity would then lie in the universal
+coefficient $\operatorname{Ext}^1$ term and would
+not obstruct numerical divisibility of ramification.
+Neither such an identification nor its compatibility
+with Morse/Thom operations has been proved here.
+
+\section{Why a global uniformizer can restore the omitted places}
+
+The imaginary example retains a nonprincipal dyadic
+ideal.  If an integral coefficient pattern additionally
+requires an element $a\in R$ such that
+\[
+ v(a)=1,\qquad 2/a^2\in R^\times,
+\]
+then $(a)^2=(2)=\mathfrak p^2$.  The fractional-ideal
+group is torsion-free, so $(a)=\mathfrak p$, contrary
+to \eqref{eq:class-group}.  Such a pattern cannot be
+spread over this $R$ with a free global uniformizer.
+One could instead keep projective ideal-valued data,
+or invert places that principalize $\mathfrak p$;
+these are additional choices with different effects.
+
+For example, $a=1+\sqrt{-5}$ has norm $6$, valuation
+one at $v$, and
+$a^2=2(\sqrt{-5}-2)$.
+After inverting $3$, the ratio $2/a^2$ is a unit.
+But $(a,-1)_v=-1$ is now compensated by the place
+over $3$ dividing $a$, where $-1$ is a nonsquare in
+$\F_3$.  There are no real factors.
+The class $\{a,-1\}$ is integral over $R[1/3]$:
+its tame symbols vanish at every retained finite place.
+Thus principalizing the dyadic ideal in this explicit
+way restores a nontrivial other-place contribution.
+
+These calculations concern complete arithmetic
+coefficient categories.  A particular representation
+and its genuine lattice-comparison diagrams may use
+a much smaller collection of classes.  Showing that
+this collection avoids the displayed characters, or
+that its secondary character is extracted only by
+degree-zero ordinary pullback, is a further geometric
+problem.  The examples neither establish such a
+restriction nor disprove it.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Arlettaz}
+D.~Arlettaz, \emph{Algebraic $K$-theory of rings from a
+topological viewpoint}, Publ. Mat. \textbf{44} (2000), 3--84,
+especially Proposition 6.4,
+\href{https://mat.uab.es/pubmat/fitxers/download/FileType:pdf/FolderName:v44(1)/FileName:44100_01.pdf}{primary text}.
+\bibitem{BD}
+J.-L.~Brylinski and P.~Deligne,
+\emph{Central extensions of reductive groups by $K_2$},
+Publ. Math. IHES \textbf{94} (2001), 5--85,
+\href{https://www.numdam.org/item/PMIHES_2001__94__5_0.pdf}{primary text}.
+\bibitem{BMS}
+H.~Bass, J.~Milnor and J.-P.~Serre,
+\emph{Solution of the congruence subgroup problem for
+$SL_n$ ($n\ge3$) and $Sp_{2n}$ ($n\ge2$)},
+Publ. Math. IHES \textbf{33} (1967), 59--137,
+especially Corollary 4.3(a),
+\href{https://www.numdam.org/item/PMIHES_1967__33__59_0.pdf}{primary text}.
+\bibitem{Morrow}
+M.~Morrow, \emph{$K_2$ of localisations of local rings},
+Remark 3.10,
+\href{https://www.imo.universite-paris-saclay.fr/~matthew.morrow/Morrow\%2C\%20M.\%2C\%20K_2\%20of\%20localisations\%20of\%20local\%20rings.pdf}{author's text}.
+\bibitem{MS}
+J.~Milnor and J.~Stasheff, \emph{Characteristic classes},
+Annals of Mathematics Studies \textbf{76}, Princeton
+University Press, 1974, Chapters 8 and 10,
+\href{https://people.math.rochester.edu/faculty/doug/otherpapers/milnor-stasheff2.pdf}{text}.
+\bibitem{Quillen}
+D.~Quillen, \emph{Higher algebraic $K$-theory: I},
+Lecture Notes in Mathematics \textbf{341}, Springer,
+1973, 85--147, Section 5,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf}{primary text}.
+\bibitem{Refinement}
+Companion note, \emph{A ramified repair of the
+odd-valuation Hopf obstruction},
+\path{ramified_odd_valuation_refinement.tex}.
+\bibitem{Sharifi}
+R.~Sharifi, \emph{Algebraic Number Theory},
+Example 4.3.10 and Propositions 9.2.7 and 9.3.6,
+\href{https://www.math.ucla.edu/~sharifi/algnum.pdf}{author's text}.
+\end{thebibliography}
+\end{document}

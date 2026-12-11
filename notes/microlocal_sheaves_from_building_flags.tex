@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=0.97in,vmargin=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Microlocal sheaves from flags at infinity}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Rea}{Re}
+\raggedbottom
+\title{Microlocal sheaves from flags at infinity}
+\date{}
+\begin{document}
+\begin{abstract}
+A ray in the affine building of a general linear group gives a flag in a vector space over the valued field. We construct a sheaf from a collection of such flags around a collision of spectral covectors. Its stalks are the steps of a filtration indexed by the real parts of the spectral primitives. We compute its microsupport through the collision and identify its smooth microlines and their transport. The construction applies on the original curve in rank two at zeros of arbitrary order, and on the labelled curve in arbitrary rank for spectral forms with proportional differences. We give a local gluing criterion which also applies when these proportionality assumptions fail.
+\end{abstract}
+\maketitle
+
+\section{The boundary datum}
+Let $K$ be a complete non-archimedean field with real valuation and let $E$ be a rank-$r$ local system of $K$-vector spaces on a compact Riemann surface $X$. A harmonic norm is a map on the universal cover to the space of norms on a fixed flat fibre $W$, equivariant under the monodromy. Work in the split norm building and remove the common scalar height when describing directions. Its apartments have coordinates given by the additive heights of a splitting basis. A geodesic ray of regular type, viewed from its initial point, gives a full flag in $W$ together with its normalized vector of ordered slopes. The latter specifies a point in the interior of the corresponding chamber of the spherical building at infinity. Equal slopes give a partial flag. A complete regular geodesic has two opposite endpoint flags. If these are $P,Q$, its flat splitting lines are $P_j\cap Q_{r+1-j}$ for $1\le j\le r$. In particular an endpoint is attached to an oriented trajectory. Several trajectories issuing from one point may have different ends.
+
+There is a distinction for the more general pathwise criterion of \cite{flags}. A path for which every adjacent integrated gap tends to infinity determines a flag. Its normalized displacement in an apartment can still oscillate within the chamber. For example take the trace-zero apartment path with heights $(t+y,-2y,-t+y)$, where $y=c t\sin(\log(1+t))$ and $0<c<1/6$. The adjacent gap derivatives $1+3y'$ and $1-3y'$ stay positive and uniformly bounded away from zero. The ratio $y/t$ has no limit. In the geodesic case the vector of slopes is constant, and the visual endpoint exists.
+
+We use the linear realization of the flags in the flat fibre. Even the full building action forgets part of the linear transport. For example over $K=\mathbb C_p$ the representations of $\mathbb Z^2$ given by
+\[
+ (m,n)\longmapsto D^m,\qquad (m,n)\longmapsto (-1)^nD^m,\qquad
+ D=\operatorname{diag}(p,p^{-1})
+\]
+have determinant one and induce identical actions on every additive norm, since $v(-1)=0$. On a square elliptic curve they admit the same equivariant apartment map with heights $\pm\Rea z$ in the parallel convention. Their linear transports on $(0,1)$ differ. The construction below uses the actual endpoint subspaces in $W$ and, for global continuation, the exterior line transports.
+
+\section{A sheaf at a collision}
+Let $B\subset\mathbb C$ be a small disk centered at $0$. The real variable $t$ records a primitive of a real covector. In a local graph chart a closed real one-form $dh$ on $B$ determines the front $t=h(x)$ on $B\times\mathbb R$. We use its positive conormals, the covectors $\tau(dt-dh)$ for $\tau>0$. A microlocal sheaf on this conic set means a section of the stack obtained by localizing constructible sheaves in open cotangent neighborhoods, with objects microsupported away from the neighborhood identified with zero. An ordinary constructible sheaf on $B\times\mathbb R$ with the indicated microsupport gives such a section. The projection $(x,t;\xi,\tau)\mapsto(x,-\xi/\tau)$ recovers the spectral covector. A microstalk at a smooth front is the local Morse group in its conormal direction. We give a representative by an ordinary sheaf and use $K$ as a coefficient field throughout.
+
+Here are local data for the construction. Divide $B\setminus\{0\}$ into finitely many sectors by radial half-lines. In each sector $S$ let $h_{S,i}$, $1\le i\le r$, be the real parts of primitives of its labelled spectral forms. They extend across the bounding half-lines away from the origin. The labels on neighboring sectors are matched there by analytic continuation; they may permute in a circuit around the origin. Assume that all $h_{S,i}$ tend to zero at the origin. Subtract a common real analytic primitive so that their gradients tend uniformly to zero at the origin as well. Assume the height functions are subanalytic up to the boundary of each sector and the differential covectors of distinct sheets are distinct on the punctured disk. These hypotheses hold for the holomorphic and Puiseux primitives at the collisions considered below. Sheets with another limiting covector can be studied in a separate cotangent neighborhood.
+
+Choose on each sector a labelled decomposition $W=\bigoplus_i M_{S,i}$ into $K$-lines. On each bounding half-line assume that the heights are distinct for $x\ne0$, and that the two adjacent decompositions give the same full flag when their lines are added in decreasing order of the heights. This is an equality of subspaces of one $W$. For example, when the height orders on the two edges of a sector are reverses and the given flags at those edges are opposite, the decomposition in that sector is determined by the flags alone. The two flags determine the $j$th line as $P_j\cap Q_{r+1-j}$ in the first edge order.
+
+\begin{theorem}\label{thm:local}
+For $x$ in a sector $S$ put
+\begin{equation}\label{eq:stalk}
+   W(x,t)=\sum_{h_{S,i}(x)>t}M_{S,i}.
+\end{equation}
+On a bounding ray use either adjacent sector. At $x=0$ put $W(0,t)=W$ for $t<0$ and $W(0,t)=0$ for $t\ge0$. These are the stalks of a constructible subsheaf $\mathcal F$ of the constant sheaf $\underline W$ on $B\times\mathbb R$. Its nonzero microsupport is exactly the closure of
+\[
+ \big\{(x,h_{S,i}(x);\,-\tau\,dh_{S,i}(x),\tau):
+                   x\ne0,\ 1\le i\le r,\ \tau>0\big\}
+\]
+in the punctured cotangent bundle. Each smooth sheet has microlocal rank one. On crossing a dividing ray, its microlines on either side are identified through the corresponding successive quotient of the common flag. In particular the only nonzero covectors over $(0,0)$ are positive multiples of $dt$ in the centered coordinates.
+\end{theorem}
+\begin{proof}
+Take the locally constant $W$-valued sections whose values belong to the spaces \eqref{eq:stalk}. For each nonzero $w\in W$ define on a sector
+\[
+       H_w(x)=\min\{h_{S,i}(x):\text{the $M_{S,i}$-component of $w$ is nonzero}\}.
+\]
+Thus $w\in W(x,t)$ precisely for $t<H_w(x)$. On a dividing ray the level subspaces from the two sectors are the steps of their shared flag. Hence the limits of $H_w$ from either side agree there. At the center all the heights tend to zero, so $H_w$ extends continuously by zero. Membership of each $w$ is open. A constant section near any point consequently realizes every vector of its specified subspace as a germ. This proves the stalk assertion. Real subanalytic stratification by the sectors, the graphs, and their order and incidence gives constructibility. Only finitely many vector subspaces occur as stalks.
+
+Write $K_{U,!}$ for the constant $K$-sheaf on an open $U$ extended by zero. Inside a sector the formula reads
+\[
+     \mathcal F=\bigoplus_i M_{S,i}\otimes_K K_{\{t<h_{S,i}(x)\},!}.
+\]
+The inclusion of each open hypograph sheaf into the constant sheaf is the map induced by the identity on that open set. At an ordinary point on a dividing ray, the height order stays fixed in a neighborhood. Either splitting of the shared flag computes precisely the same subspaces at all points of that neighborhood in this formula. This shows that the nonzero microsupport over the punctured disk consists exactly of the stated conormals, including at crossings of front heights: the local direct sum separates their differentials. In a vertical slice the jump between successive filtration steps is the line $M_{S,i}$, canonically the appropriate graded quotient of the flag. With microstalk convention $R\Gamma_{\{t-h\ge0\}}$ it occurs with shift $[-1]$. A common shift $[1]$ of the sheaf places the microlines in degree zero. The quotient description gives the asserted transport across a dividing ray.
+
+It remains to exclude additional covectors over the vertex. On a concentric disk of radius $\rho$, let $L_\rho$ bound all $|dh_{S,i}|$. We may choose $L_\rho\to0$. Each $H_w$ is $L_\rho$-Lipschitz, uniformly in $w$: along a straight segment its finitely many portions in a fixed sector satisfy the bound for the minimum, and the boundary values agree. Segments through the center satisfy the same bound by continuity.
+
+Let $\mathcal S$ be the finite poset of subspaces which occur as stalks. For $D\in\mathcal S$ let $U_D=\{(x,t):D\subset W(x,t)\}$. For $D\ne0$ this is the open hypograph of $\min_j H_{w_j}$ for any basis $(w_j)$ of $D$, so its defining function is $L_\rho$-Lipschitz; $U_0$ is the entire space. The finite augmented complex with term in homological degree $n$
+\[
+       \bigoplus_{D_0\subsetneq\cdots\subsetneq D_n}
+        D_0\otimes_K K_{U_{D_n},!}\ \longrightarrow\ \cdots          \longrightarrow\mathcal F
+\]
+is the usual poset resolution. The face maps delete one entry, using the coefficient inclusion for the first entry and the inclusion of opens for the last. At $(x,t)$ it computes the colimit of $D\mapsto D$ over $D\subset W(x,t)$ in $\mathcal S$. This poset has terminal object $W(x,t)$; appending this object contracts the augmented stalk complex.
+
+The open hypograph of an $L$-Lipschitz function is locally invariant under translations by $(v,s)$ with $s<-L|v|$. The sheaf cone estimate gives $\tau\ge0$, $|\xi|\le L\tau$ for its microsupport, where $(\xi,\tau)$ is dual to $(x,t)$ \cite[Lemmas 2.3--2.4]{schapira}. Applying it to the finite resolution gives the same bound for $\mathcal F$ with $L=L_\rho$. Letting $\rho$ decrease to zero leaves only the positive vertical ray among nonzero covectors. That ray is present by closedness of microsupport and the computation at ordinary points. At $(0,t)$ with $t\ne0$ the sheaf is locally constant. Adding back a common primitive $h_0$ translates $t$ by $h_0(x)$ and replaces the central covector by $dt-dh_0(0)$.
+\end{proof}
+
+\section{Application to the harmonic endpoint flags}
+First take the labelled curve $Z$ of \cite{flags}, with forms $\lambda_i=\alpha+c_i\eta$, distinct $c_i$, and a saddle-free direction $\theta$ with distinct $\Rea(c_ie^{i\theta})$. At a zero $z$ of order $m\ge1$ of $\eta$ choose a local coordinate $u$ in which $\int_z^x\eta=u^{m+1}$. A harmless constant is absorbed in the coordinate. Removing the real primitive of $\alpha$ gives
+\[
+                      h_i=\Rea(c_i u^{m+1}).
+\]
+The preimages of the line $e^{i\theta}\mathbb R$ are the $2(m+1)$ prongs. Along each outgoing prong, the height order is the order of the outward additive slopes. Along the other edge of a sector that order reverses. The boundary construction of \cite{flags} supplies a full $K$-flag for each prong and proves that adjacent flags are opposite. Take their intersection lines as the $M_{S,i}$. Both decompositions adjacent to any one prong then induce its given flag in its height order. Theorem~\ref{thm:local} produces an actual sheaf through this singularity. This construction also applies to germs with primitives $A(u)+c_i u^n+O(u^{n+1})$, $n\ge2$, on being given such flags: along the same finite rays the leading terms enforce the two opposite orders after shrinking. Deriving the flags is a separate input for these more general germs.
+
+In rank two one can work directly over the original curve $X$. After removing the scalar part, write the spectral equation as $\xi^2=q$. At a zero of order $m\ge1$ choose a disk coordinate $u$ so that the two sector primitives are $\pm c u^{(m+2)/2}$ for a nonzero $c$. This normal form follows by integrating a branch of $\sqrt q$ on the double cover and absorbing its nonvanishing holomorphic factor in the coordinate. The unordered pair exists around the disk, and a full turn interchanges the labels if $m$ is odd. A saddle-free direction with distinct slopes supplies $m+2$ cyclically ordered endpoint lines in $W=E_z$, any two consecutive lines distinct, by \cite[Theorem on phase reconstruction]{ranktwo}. In each sector take its two boundary lines as summands, labelling them by which primitive grows fastest along the corresponding outgoing prong. Their real height order reverses between the two edges. At a common edge the fast line agrees on both banks. Theorem~\ref{thm:local} applies since the derivatives of the centered heights are $O(|u|^{m/2})$. It gives a downstairs microlocal representative at every such zero, including a node ($m=2$) and singularities of higher order. The theorem here concerns sheaves in the stated real contact charts. The two-arrow description at an ordinary node in \cite{bk,ranktwo} gives another description in that case.
+
+\subsection*{Matching the exterior microlines}
+We specify the meaning of assembly when the spectral forms have real periods. On each smooth sheet use a graph chart with a real primitive $h$ of $\Rea\lambda$, and take $L\otimes K_{\{t<h\},!}$ near the positive conormal, pulling back the exterior flat line $L$ to the chart. Use Theorem~\ref{thm:local} on a disjoint disk about each collision, with all its primitives based at the collision. On a connected overlap belonging to a smooth sheet, two choices $h,h'$ differ by a constant, and the translation $t\mapsto t+h'-h$ identifies the contact charts. Overlaps belonging to distinct spectral covectors are disjoint in the localized cotangent neighborhoods, even if the two fronts have the same height. These local microlocal categories with the translation identifications specify the target of the construction. The translations satisfy the cocycle law, and a nonzero period can give a height translation along a loop.
+
+To identify the disk model with the exterior one, let $A$ denote the sum of the exterior sheet lines on a sector. The phase construction in \cite{flags,ranktwo} supplies sector identifications $f_S:A_S\to W$ from its tangential flat fibres to the intersection lines. At a prong with shared flag $P$, ordinary continuation $T:A_-\to A_+$ and the two identifications satisfy $f_+T=Jf_-$. Here $J$ carries the preceding decomposition to the following one and acts as the identity on $P_j/P_{j-1}$. On the $j$th line the induced map from $M_{-,j}$ to $M_{+,j}$ is consequently
+\[
+             M_{-,j}\ \xrightarrow{\ \sim\ }\ P_j/P_{j-1}                       \ \xleftarrow{\ \sim\ }\ M_{+,j}.
+\]
+This is exactly the microstalk continuation in the disk sheaf. Thus the $f_S$ identify the two microlines on the entire punctured branch, including its meridian. On a smooth graph, localization identifies an open hypograph model with its coefficient local system, in the common Morse shift above. This can be seen by straightening the graph to $t=0$: the jump from the upper to the lower stalk is the coefficient, and a sheaf locally constant through the graph becomes zero in the localization. Hence the specified isomorphisms of lines give the microlocal identifications on the overlaps. The exterior transition maps satisfy the cocycle law by flatness; a disk and two exterior charts satisfy it by the sector calculation. Collision disks were chosen disjoint, so this gives a global object in the indicated local contact charts.
+
+For the arbitrary-rank construction this object lives on the union of the labelled spectral graphs over $Z$. For the rank-two construction it lives on the spectral curve over $X$ in these charts. In both statements the input includes the linear local system, its chosen harmonic norm, and the phase. Constructing a single ordinary sheaf on a prescribed global height space would require specifying height descent on that space. The local representatives also make sense after forgetting the central additive norm; recovering its filtration requires retaining the norm decorations of \cite{flags,ranktwo}.
+
+For a general generically reduced spectrum, an individual path to infinity supplies neither a choice of all the sector decompositions in \eqref{eq:stalk} nor the identifications on the exterior. The finite local criterion in Theorem~\ref{thm:local} identifies the remaining tasks: obtain compatible linear flags and sector splittings at each collision from the harmonic system, and show that their quotient maps agree with sheet transport, including under sheet monodromy. The pointwise existence of a flag is insufficient for these conditions.
+
+\section{The dense open locus in arbitrary rank}
+Let $Y$ now be any generically reduced degree-$r$ spectral curve, let $U\subset X$ be the complement of the discriminant, and put $Y^\circ=Y\times_X U$. Thus $X\setminus U$ is finite and $Y^\circ\to U$ is finite \'etale. There are two different assertions one can make on this open set.
+
+\begin{theorem}\label{thm:dense}
+The harmonic norm of $E$ determines a character
+\[
+        \bar\chi:\pi_1(Y^\circ)\longrightarrow
+              K^\times/(1+\mathfrak m_K)
+\]
+on each connected component, where $\mathfrak m_K$ is the maximal ideal of the valuation ring. Every lift of $\bar\chi$ to $K^\times$ gives a microlocal rank-one $K$-sheaf on the entire $Y^\circ$ in the real primitive charts. Such lifts exist, and their isomorphism classes form a torsor under $\operatorname{Hom}(H_1(Y^\circ,\mathbb Z),1+\mathfrak m_K)$.
+\end{theorem}
+\begin{proof}
+On an ordinary disk the norm has a parallel splitting basis with heights $a_i$ and $da_i=\Rea\lambda_i$; see \cite[Proposition 3.23]{knps} for the apartment input. Write another such basis as $f_j=\sum_i e_iC_{ij}$ on an overlap after matching labels, and put $b_j=\nu(f_j)$. For $i\ne j$ and $C_{ij}\ne0$ the function $v(C_{ij})+a_i-b_j$ is nonnegative and has nonzero differential $\Rea(\lambda_i-\lambda_j)$ throughout the overlap. It is therefore strictly positive. Only the diagonal term realizes the minimum in $b_j$. In a product of two base changes, every off-diagonal contribution to a diagonal entry has strictly higher valuation than the diagonal contribution. The classes of the diagonal entries modulo $1+\mathfrak m_K$ consequently satisfy the cocycle identity and define the stated character on the spectral cover itself. The identity $b_j=a_j+v(C_{jj})$ gives $v(\bar\chi(\gamma))=\int_\gamma\Rea\lambda$ in the forward transport convention, as in \cite{ranktwo}.
+
+Each component of $Y^\circ$ is a compact oriented surface with finitely many points removed, possibly none. Its integral first homology is free abelian. Lift the character values on a basis and extend multiplicatively. Two lifts differ by exactly a principal-unit character. The resulting flat line $L$ gives the local sheaf $L\otimes K_{\{t<h\},!}$ near the smooth front of each sheet with $dh=\Rea\lambda$; its microstalk is $L$ up to the common shift. Flat continuation and the height translations described above glue these local models. This construction requires neither an orientation of a flow nor a choice of ordering cover. The corrected transitions that reconstruct the original $E|_U$ from a lifted line are described in \cite{ranktwo}.
+\end{proof}
+
+\subsection*{An endpoint on a wall at ordinary points}
+The theorem does not assert that the tautological flow canonically selects such a lift. The rank-three example of \cite{growth} shows a failure even of pointwise separation by its visual endpoint. On a genus-two double cover of an elliptic curve take holomorphic forms $\omega$ and $\beta$ with integral real periods, invariant and anti-invariant respectively under the deck involution. The three generically distinct sheet forms
+\[
+                     \omega,\quad\omega+\beta,\quad-2\omega-\beta
+\]
+are realized by the diagonal characters $\gamma\mapsto p^{\int_\gamma\Rea\lambda_j}$, for instance over $K=\mathbb C_p$ with $v(p)=1$. On the first sheet follow $\omega(\dot\gamma)=e^{i\theta}$. For almost every $\theta$ the directional flow is ergodic, and the integrable function $\beta/\omega$ has mean zero by the involution. For almost every starting point, dividing the three apartment displacements by elapsed time therefore gives the limit
+\[
+                         (\cos\theta,\ \cos\theta,\ -2\cos\theta).
+\]
+For $\cos\theta\ne0$ this is a nonzero vector on a Weyl wall. In both time directions the two equal-weight sheets remain indistinguishable from the visual endpoints. In particular, when $\cos\theta>0$ the forward high-growth step is a plane. Every nonempty ordinary open set on this sheet has positive area, so shrinking to a dense open cannot turn this prescription into a full flag at every point. The three diagonal lines themselves exist in this example.
+
+There is also a local reason for requiring global linear transport in a boundary construction. In a relatively compact ordinary disk all differences $a_i-a_j$ are bounded. For each $i\ne j$ and sufficiently small $\epsilon\ne0$, $I+\epsilon E_{ij}$ in the parallel splitting basis preserves every norm on the disk. Indeed the off-diagonal addition strictly increases the height of the component it acts on. A subspace invariant under all these matrices is invariant under all off-diagonal matrix units and is either zero or the whole fibre. Thus even the local harmonic norm germ, with labelled sheets, cannot functorially single out a proper embedded subspace of $E_x$ in rank $r>1$ over a nontrivially valued field. This leaves open constructions that compare several paths using the original global transport.
+
+\subsection*{An obstruction even when the path may be chosen}
+One can also ask whether every ordinary point admits some path going to infinity in the building along which all the real sheet velocities stay distinct. Such a path is called noncritical. The following obstruction allows the direction to vary arbitrarily along the path.
+
+\begin{theorem}\label{thm:no-escape}
+For some finite ranks there are diagonal $\mathrm{GL}_r(\mathbb C_p)$-local systems on a genus-two curve with generically reduced spectrum for which the harmonic image of every smooth noncritical path in the ordinary locus is bounded in a parallel trivialization. In particular no such path, starting anywhere, satisfies the divergent-gap criterion of \cite{flags}.
+\end{theorem}
+\begin{proof}
+Choose a basis $\omega_1,\omega_2$ of the holomorphic one-forms on a genus-two curve $X$. They have no common zero, and $G=[\omega_1:\omega_2]:X\to\mathbb P^1$ is a nonconstant finite map. Concretely one can take $y^2=x^5-1$, its smooth compactification, and the forms $dx/y,x\,dx/y$, for which $G$ is the hyperelliptic map. Put $V=\mathbb C^2$ with a Euclidean norm, and let $H:S(V)\to\mathbb P^1$ send a unit vector to its complex line. For every nonzero real tangent vector $v\in T_zX$, the normalized vector $(\omega_1(v),\omega_2(v))$ projects under $H$ to $G(z)$.
+
+Choose finitely many disks $D_j$ covering $\mathbb P^1$, small enough that every component of $G^{-1}(D_j)$ lies relatively compactly in a simply connected disk on $X$. Such disks exist by finiteness, the local normal form of a map of curves, and shrinking inside a slightly larger target disk. By compactness and uniform continuity, some $\epsilon>0$ has the property that the $H$-image of any subset of $S(V)$ of diameter less than $\epsilon$ lies in a single $D_j$.
+
+Each real functional $b$ on $V$ can be written uniquely as $b(w)=\Rea(a_1w_1+a_2w_2)$. Write $\lambda_b=a_1\omega_1+a_2\omega_2$. By the real-part isomorphism of Hodge theory, the $b$ for which $[\Rea\lambda_b]$ has integral periods form a full lattice in $V^*$. Choose finitely many distinct nonzero such functionals $b_1,\ldots,b_N$ so that any two unit vectors at distance at least $\epsilon/2$ are strictly separated in sign by one of them. Indeed for any such ordered pair some real functional takes opposite strict signs; directions of lattice functionals are dense, so the same holds for a lattice functional on a neighborhood of the pair. Compactness of the set of pairs gives a finite choice. Thus any subset with fixed nonzero signs for all $b_j$ has diameter at most $\epsilon/2$.
+
+Take as spectral forms $0,\lambda_{b_1},\ldots,\lambda_{b_N}$. They are pairwise nonidentical, and the characters $p^{\int\Rea\lambda_{b_j}}$, together with a trivial character, realize them in a diagonal apartment with heights given by the real primitives. Its harmonicity follows by projection to the apartment. One can add a common integral-period form to all sheets to arrange that none is identically zero. Noncriticality implies that the velocity difference with the first sheet has fixed nonzero sign for every $j$. Hence the normalized vector of evaluations of $\omega_1,\omega_2$ on the path tangent stays in one of the small sign sets just constructed. The path lies in one component of $G^{-1}(D_j)$ for some $j$. In the containing simply connected disk all sheet forms have primitives; they are bounded on the compact closure of that component. Thus all apartment displacements are bounded along the path. The argument holds on any smaller ordinary open set as well.
+\end{proof}
+
+This example concerns a single path with strict ordering throughout. Its representation already splits. The obstruction is to producing spectral lines by this path criterion; other paths can go to infinity after crossing directions where velocities tie.
+
+\begin{thebibliography}{9}
+\bibitem{bk} R. Bezrukavnikov and M. Kapranov, \emph{Microlocal sheaves and quiver varieties}, \href{https://arxiv.org/abs/1506.07050}{arXiv:1506.07050}.
+\bibitem{schapira} P. Schapira, \emph{Topologies and sheaves on causal manifolds}, \href{https://arxiv.org/abs/2505.10364}{arXiv:2505.10364}.
+\bibitem{knps} L. Katzarkov, A. Noll, P. Pandit and C. Simpson, \emph{Harmonic maps to buildings and singular perturbation theory}, \href{https://arxiv.org/abs/1311.7101}{arXiv:1311.7101}.
+\bibitem{growth} Project notes, \emph{Positive growth on the leaves of a harmonic spectral curve}, \path{notes/positive_growth_on_tautological_leaves.tex}.
+\bibitem{flags} Project notes, \emph{Abelianization by flags for spectral curves with proportional differences}, \path{notes/flag_abelianization_on_translation_spectral_covers.tex}.
+\bibitem{ranktwo} Project notes, \emph{Characters and filtered gluing on singular spectral covers}, \path{notes/characters_and_filtered_gluing_on_singular_spectral_covers.tex}.
+\end{thebibliography}
+\end{document}

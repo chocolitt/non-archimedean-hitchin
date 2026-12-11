@@ -1,0 +1,259 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Ad}{Ad}
+\title{Wild cyclic inertia and horizontal orbicurve representations}
+\date{}
+\begin{document}
+\maketitle
+
+Let $F$ be a finite extension of $\mathbf F_p((u))$. We first bound
+the spectral differential of a harmonic building map on a cyclic complex
+orbifold disk in terms of the Jordan blocks of its $F$-linear inertia.
+We then determine which cyclic matrices occur in the reduction of a
+prescribed characteristic-zero conjugacy class. At an odd prime every
+geometrically semisimple determinant-one representation of a compact
+orbicurve group belongs to the horizontal special fibre.
+
+\section{The local differential in positive characteristic}
+Let $w=z^m$ on a complex disk, and let $C_m$ act on $z$ by a primitive
+rotation and on an $F$-space $V$ by $U$, with $U^m=1$. Write
+$m=q m_0$, where $q=p^{v_p(m)}$. After finite coefficient extension
+all eigenvalues $\theta$ of $U$ are in $F$, and every Jordan block
+has length at most $q$. Write
+\[
+ n_{\theta,k}=\#\{\text{Jordan blocks of eigenvalue $\theta$ and length
+ at least $k$}\},\qquad n_1\ge\cdots\ge n_s>0
+\]
+for the entries and their sorted nonzero list. In the frame $dw/w$,
+write $\alpha_1\le\cdots\le\alpha_r$ for the Puiseux orders of the
+sheets of an equivariant harmonic norm map and $\beta_j$ for its
+degree-$j$ characteristic coefficient. An identically zero sheet has
+order $+\infty$. We use the log-norm normalization of \cite{Orders}.
+
+\begin{theorem}\label{newton}
+For $1\le d\le s$ and $1\le j\le r$ one has
+\[
+ \sum_{i=1}^r\min(d\alpha_i,1)\ \ge\ \sum_{h=1}^d n_h,
+ \qquad
+ \operatorname{ord}_w\beta_j\ \ge\
+ \min\{b\in\mathbf Z_{\ge0}:\textstyle\sum_h\min(b,n_h)\ge j\}.
+\]
+\end{theorem}
+\begin{proof}
+The circle-filtration proof of \cite[Section 1]{Orders} works over
+the discretely valued field $F$ through the assertion that $V$ is a
+quotient of $F[C_m]^l$ with $l=\sum_i\min(\alpha_i,1)$. In detail,
+shifting every primitive by a generic $\operatorname{Re}(cw)$ caps its
+order at one. In each central lattice grade the sheaf of positive
+height residues on a small circle has no global section and its
+stalks span the grade, by the minimum principle for a vector and
+its dual. Its cellular $H^1$ surjects onto the grade and is free over
+the residue group algebra: its two cellular cochain terms are free,
+the injective first differential splits by the Frobenius property,
+and cancellation gives freeness. The ranks sum to $l$ by counting
+upward zeros on the circle. Successive lifting through the grades
+and Nakayama then give the displayed quotient, independently of
+the characteristic of $F$. Taking coinvariants for $U-\theta$
+shows $\dim\ker(U-\theta)=\dim V/(U-\theta)V\le l$.
+
+Choose the $d$ largest entries $n_{\theta,k}$, taking a prefix
+$1\le k\le a_\theta$ at each $\theta$ when breaking ties.
+Let $A=F[T]/\prod_\theta(T-\theta)^{a_\theta}$, with $T$ acting by
+multiplication. Then $\dim A=d$, $T^m=1$, and the dual representation
+$A^\vee$ is cyclic as well: its minimal polynomial has degree $d$.
+The auxiliary harmonic norm germ of \cite[Section 2]{Orders} applies
+to this cyclic module. Indeed for a cyclic vector $v$ every $d$
+consecutive $T^jv$ form a basis of the same lattice by the integral
+characteristic recurrence with unit constant coefficient (use the
+dual action on $A^\vee$). Assign to that frame the heights
+$\operatorname{Re}(c e^{-2\pi i j/d} w^{1/d})$. The window changes
+by one at a ray where its outgoing and incoming rows have the same
+minimal height. The recurrence and its inverse identify the two
+norms on a neighbourhood of the ray. These apartment maps are
+harmonic, equivariant, and extend harmonically at the disk centre
+as in the cited construction. Here $d\le m$ since each of the
+at most $m_0$ eigenvalues contributes at most $q$ columns.
+
+Tensor with the given map. A generic $c$ makes its $rd$ primitive
+orders $\min(\alpha_i,1/d)$, each repeated $d$ times. The
+$1$-eigenspace of $V\otimes A^\vee$ has dimension
+\[
+ \dim\operatorname{Hom}_{F[C_m]}(A,V)
+ =\sum_\theta\sum_{\text{$\theta$-blocks }J}\min(a_\theta,|J|)
+ =\sum_{h=1}^d n_h .
+\]
+The one-eigenspace bound proves the first inequality. To obtain the
+second, put $N_d=\sum_{h\le d}n_h$. The first inequality gives
+$\sum_{i\le j}\alpha_i\ge(j-r+N_d)/d$. Take elementary symmetric
+functions and use
+$\sum_h\min(b,n_h)=\min_{0\le d\le s}(db+r-N_d)$.
+\end{proof}
+
+\section{Which inertia matrices specialize}
+Fix distinct characteristic-zero $m$th roots $\zeta_i$ of multiplicities
+$c_i$, and a place over $p$. For an eigenvalue $\theta$ of their
+reduction let $I_\theta=\{i:\bar\zeta_i=\theta\}$.
+
+\begin{proposition}\label{local}
+A matrix $U$ over an algebraically closed field $k$ of characteristic
+$p$ lies in the special fibre of the closure of this class if and only
+if its characteristic polynomial is $\prod_i (T-\bar\zeta_i)^{c_i}$
+and, for every $\theta$ and $I\subseteq I_\theta$,
+\[
+ \sum_{i\in I}c_i\ \le\
+ \sum_{\text{$\theta$-blocks }J}\min(|I|,|J|).
+\]
+For these matrices Theorem~\ref{newton} implies the parabolic Newton
+bounds for the original list $(c_i)$.
+\end{proposition}
+\begin{proof}
+In the generic class the kernel of $\prod_{i\in I}(U-\zeta_i)$
+has dimension $\sum_{i\in I}c_i$. Its rank can only drop under
+specialization, proving necessity. For sufficiency choose, for each
+$\theta$, a zero-one array with rows indexed by the blocks and row
+sums $|J|$, and columns indexed by $I_\theta$ with sums $c_i$.
+Such an array exists by integral max-flow: to supply a subset of
+columns $I$, each row can send at most $\min(|I|,|J|)$ units, and
+minimizing a cut over the row vertices gives precisely these
+inequalities. The total row and column sums agree. In each row use
+the companion matrix of the product of the distinct factors
+$T-\zeta_i$ assigned to it. These matrices lift the required Jordan
+blocks up to conjugacy over $k$. They are integral over a complete
+mixed-characteristic DVR with residue field $k$ containing the
+labels, obtained by adjoining the requisite roots to $W(k)$.
+Conjugation over $k$ also lifts to this ring. Finally for any
+$d$ labels, applying the inequalities within each eigenvalue bounds
+the sum of their $c_i$ by the sum of $d$ entries $n_{\theta,k}$,
+hence by its maximum $\sum_{h\le d}n_h$, with zeros appended as
+needed. If $d>s$, the $d=s$ Newton inequality already implies
+$\sum_i\min(d\alpha_i,1)=r$. This proves the last assertion.
+\end{proof}
+
+For the determinant alone there is a simple exact consequence.
+If $U^m=1$ and $\det U=1$, it has a determinant-one characteristic-zero
+lift with $m$th power one except in the following case: $p=2$,
+$q>1$, every Jordan block has size $q$, and their number is odd.
+Indeed in a row of length $L$ take the Teichm\"uller lift $[\theta]$
+times $L$ distinct elements of $\mu_q$. This exhausts the assignments
+in Proposition~\ref{local} when one varies the characteristic-zero
+class. A full row contributes the product $(-1)^{q-1}$ from $\mu_q$.
+A nonempty proper row can supply any product in $\mu_q$: sums of $L$
+distinct integers in $[0,q-1]$ fill an interval of length
+$L(q-L)\ge q-1$. Subtracting $0,1,\ldots,L-1$ from the sorted integers
+reduces this to the possible sums of $L$ weakly increasing numbers in
+$[0,q-L]$. The Teichm\"uller factors together give $[\det U]=1$.
+
+\section{Compact orbicurves}
+For a finitely presented group $\Gamma$ let $\mathcal R$ be the
+horizontal framed $\SL_r$-scheme, the closure over $\mathbf Z$ of
+the reduced characteristic-zero representation variety. Use the
+presentation of a compact orientable orbicurve group
+\[
+ \Gamma=\langle A_h,B_h,U_i\mid \textstyle\prod_h[A_h,B_h]\prod_i U_i=1,
+ \ U_i^{m_i}=1\rangle .
+\]
+\begin{theorem}\label{global}
+Suppose $p$ is odd, or $p=2$ and every $m_i$ is odd. Every
+geometrically semisimple representation $\Gamma\to\SL_r(F)$ belongs
+to $\mathcal R_{\mathbf F_p}(F)$. This holds over any characteristic-$p$
+field $F$.
+\end{theorem}
+\begin{proof}
+Pass to $k=\overline F$ and decompose the representation into simple
+constituents in $\GL_n(k)$. For each cone write $q=p^{v_p(m_i)}$.
+Here $q$ is odd. For each Jordan block choose the companion lift just
+described with the $\mu_q$-factors of product one: choose inverse
+pairs and include $1$ for an odd block length. Thus on each constituent
+the determinant of each prescribed lift is the Teichm\"uller lift
+of its residual determinant. Their product is one by the residual
+surface relation and multiplicativity.
+
+We lift one constituent over the complete DVR above, using the
+chosen lifts at the cones up to conjugacy. Consider the product map
+with freely variable handle matrices and freely conjugated cone
+lifts. Its values lie in $\SL_n$ by the determinant identity.
+At the residual point its derivative has image $\mathfrak{sl}_n(k)$.
+For details use the trace pairing on $\mathfrak{gl}_n(k)$ and the
+right logarithmic derivative of the product. An element in the
+annihilator of this derivative is conjugated by the inverse of the
+preceding partial product when testing the next factor. At a cone
+factor $U$ the derivative $(1-\Ad_U)X$ says that the transported
+element commutes with $U$. At a handle $C=[A,B]$, put $D=ABA^{-1}$.
+Its derivative is
+\[
+ (1-\Ad_D)X+(\Ad_A-\Ad_C)Y .
+\]
+Hence the transported element $H$ commutes with $D$ and satisfies
+$A^{-1}HA=C^{-1}HC=BHB^{-1}$. It commutes with $AB$ and $D$,
+thus with $A$ and $B$. In both cases it commutes with the factor,
+so transportation leaves it the same for the next test. The
+annihilator is therefore the simultaneous centralizer, precisely
+the scalars by simplicity. The trace pairing on $\mathfrak{gl}_n$
+is nondegenerate and the annihilator of the scalars is
+$\mathfrak{sl}_n$, also when $p\mid n$.
+
+The product relation lifts by successive approximation. At each
+stage the residual error at the next uniformizer power is traceless
+by the exact determinant identity; the derivative just computed
+corrects it. Completeness gives a tuple with exact product one.
+Take the direct sum of the lifted constituents. Every cone matrix
+in this sum has determinant $[\det U_i]=1$. Each handle matrix
+has determinant congruent to one; multiply it by an $r$th root of
+its inverse determinant reducing to one, after finite extension.
+Such a root exists: in the valuation ring of an algebraic closure
+the polynomial splits, and its reduction has $1$ as a root. The
+scalar corrections preserve the commutators. Restoring the original
+basis by a lift of its change matrix gives an $\SL_r$-lift of the
+specified geometric tuple. Every equation of $\mathcal R$ thus
+vanishes on its reduction, so it vanishes already over $F$.
+\end{proof}
+
+The derivative argument also gives a marked version in any
+characteristic. For a tuple with scalar simultaneous centralizer,
+prescribe characteristic-zero inertia classes with the inequalities
+of Proposition~\ref{local} and compatible determinants. Individual
+companion lifts followed by the same conjugations and handle
+corrections give the prescribed classes and any scalar product
+lifting the residual product whose determinant matches. Here a
+determinant-one marking of course requires determinant one at each cone.
+
+\begin{corollary}
+Let $X$ be smooth complex projective with fundamental group abstractly
+isomorphic to the displayed orbicurve group. At the primes in
+Theorem~\ref{global}, the closed cone of all equal-characteristic
+spectra equals the horizontal residual cone $B_p^{\rm hor}$ of
+\cite{Small}. It therefore gives the germ of the mixed-characteristic
+image at zero. In particular, whenever the mixed-characteristic
+image on $X$ equals the complex image at such a prime, so does the
+equal-characteristic image.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{global} applies over every finite extension of
+$\mathbf F_p((u))$, so the two defining sets of classical spectra
+agree before taking closure. With the continuous proper building
+map on the analytification, the closure of the classical spectra
+is its full image by density. Equivalently one may use the closed
+classical cone throughout. The same cone is obtained over any
+local field of characteristic $p$ by finite base extension and
+rational rescaling of valuations. The small-scale theorem identifies
+its germ with the mixed-characteristic germ. Both this cone and
+the complex image are invariant under every positive weighted
+dilation, so equality of their germs implies their equality.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Orders} \href{all_parabolic_orders_from_cyclic_building_inertia.tex}
+{\emph{The parabolic Newton inequalities for cyclic building inertia}},
+companion note.
+\bibitem{Small} \href{small_scale_mixed_characteristic_hitchin_image.tex}
+{\emph{The mixed-characteristic Hitchin image near zero}}, companion note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbf Z}\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}\newcommand{\OO}{\mathcal O}
+\newcommand{\an}{\mathrm{an}}\newcommand{\Cp}{\mathbf C_p}
+\DeclareMathOperator{\SL}{SL}\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\tr}{tr}
+\title{A global marked Frobenius correspondence for the harmonic Hitchin map}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+Fix a marked closed complex curve $C$ of genus $g\ge2$. Write
+$M=M_B(C,\SL_2)$, $V=\operatorname{Hom}(\pi_1C,\SL_2)$ for the
+framed surface representation scheme over $\Z$, and $h_K$ for the
+quadratic differential of a character over a valued field $K$.
+We use the same tree-length convention for all fields. This note
+uses two results from the project: finite determination in mixed
+characteristic \cite{det} and the finite polygon test for the
+differential of a specified rank-two representation \cite{polygon}.
+
+\begin{theorem}\label{main}
+There is a finite set of primes $S_C$ with the following property.
+For $p\notin S_C$ there is a finite disjoint union of smooth affine
+integral models $T_\alpha$ over $\Z_p$, with endomorphisms $\Phi_\alpha$
+on their $p$-adic completions lifting Frobenius. Remove the zeros of
+specified boundary functions from their analytic generic fibers and
+write $E$ for the resulting disjoint union. There are maps
+\[
+                 M^{\an}_{\Q_p}\ \xleftarrow{\ \pi\ }\ E\
+                  \xrightarrow{\ \pi\Phi\ }\ M^{\an}_{\Q_p}.
+\]
+Both maps are surjective after geometric scalar extension, hence
+on the underlying Berkovich spaces. Every branch,
+at every scale, satisfies
+\[
+                   h(\pi\Phi b)=p^2 h(\pi b).
+                   \tag{1}\label{scale}
+\]
+Every tilted geometric character admits a mark on these same models.
+A marked $\rho:\pi_1C\to\SL_2(F)$, for $F$ an algebraically closed
+perfectoid field of characteristic $p$, gives a preferred section of
+the marked inverse tower over the Fargues--Fontaine curve. At each
+marked untilt $y$ all levels are ordinary $K_y$-representations.
+In the normalization $v_y(p)=1$ their differentials are
+\[
+           h_{K_y}(\rho_{y,n})=p^{-2n}s_y^2 h_F(\rho)
+           \qquad(n\ge0),\qquad
+           v_y([a])=s_yv_F(a)\quad (a\in F^\times).
+           \tag{2}\label{twistor}
+\]
+The construction includes singular differentials and the zero fiber.
+\end{theorem}
+
+\section{Which functions must Frobenius control?}
+Use the characteristic-zero finite tropical determination theorem of
+\cite[section on a finite tropicalization]{det}. In the present case
+there are regular functions $g_1,\ldots,g_N$ defined over $\Q$ on
+the reduced character variety such that
+\[
+ v_{x'}(g_j)=a\,v_x(g_j)\quad\text{for every }j
+ \quad\Longrightarrow\quad h(x')=a^2h(x),\qquad a>0.
+ \tag{3}\label{detect}
+\]
+Infinity is allowed, and the functions for the fixed $C$ work
+independently of the coefficient valuation in characteristic zero.
+Pull these functions back to $V_\Q$. The use of \eqref{detect} below
+is exclusively between mixed-characteristic characters. The comparison
+with the actual tilted differential will use the polygon test.
+
+\begin{lemma}\label{mono}
+After excluding finitely many primes, the geometric points of
+$V$ over the remaining fields are covered by finitely many smooth
+locally closed strata $S$. Each has a smooth projective
+compactification $\overline S$ with relative strict normal crossings
+boundary $D=\bigcup_{i=1}^mD_i$. On $S$ each $g_j$ is either zero
+identically or invertible, with divisor on $\overline S$ supported
+on $D$.
+\end{lemma}
+\begin{proof}
+Over $\Q$, stratify the reduced scheme by the zero patterns and by
+smooth locally closed subvarieties, using noetherian induction.
+Take projective closures and resolve in characteristic zero keeping
+the given smooth open fixed, with strict normal crossings complement
+\cite{compact}. Work componentwise as necessary. Spread this finite
+list of strata, pairs, maps, Cartier divisors and units over
+$\Z[1/N]$. Relative smoothness and normal crossings persist after
+shrinking the base, as do all the open and closed identifications.
+One can check the covering on geometric points by constructibility:
+a constructible failure set in $\Spec\Z[1/N]$ missing the generic
+point is finite. Clear the finitely many vertical zeros or poles in
+the rational functions and the spreading data. The resulting set of
+excluded primes is $S_C$. No effective value for it is required here.
+\end{proof}
+
+\section{One Frobenius on each enhanced stratum}
+Fix a good prime. Embed $\overline S$ into projective space and let
+$J\to\overline S$ parametrize the choice of a hyperplane missing the
+given point. This is a smooth affine-space bundle with affine total
+space: its complement in $\overline S\times(\mathbf P^n)^\vee$ is
+the incidence divisor, a hyperplane section for the Segre embedding
+\cite{jouanolou}. Above $J$ choose a frame for each of the line bundles
+$\OO(D_i)$. Their product of frame torsors $T\to J$ is affine and
+smooth, and $T$ is affine. Write $t_i$ for the scalar representing
+the canonical divisor section in its chosen frame.
+
+The map $t:T\to\mathbf A^m_{\Z_p}$ is smooth. At a geometric point,
+the $dt_i$ for the vanishing coordinates are independent on the
+base by relative normal crossings. Each nonvanishing $t_i$ has an
+independent nonzero derivative along the scaling of its own frame.
+This gives the smoothness criterion for a morphism between smooth
+schemes. On $T$ the rational pullback of each nonzero detector has
+the form
+\[
+                  g_j=u_j\prod_{i=1}^m t_i^{e_{ij}},
+        \qquad e_{ij}\in\Z,\quad u_j\in\OO(T)^\times .
+        \tag{4}\label{unit}
+\]
+Indeed subtract its divisor using the chosen frames. A rational
+function and its inverse with no remaining codimension-one poles
+are regular on a normal scheme. Here the removal of vertical
+divisors in Lemma~\ref{mono} is important.
+
+Let $A=\OO(T)$ and $\widehat A$ be its $p$-adic completion. Start
+with absolute Frobenius $A\to A/p$. Lift it successively to $A/p^n$
+using the smoothness of $A$ over $\Z_p[t_1,\ldots,t_m]$, giving the
+target the base algebra structure $t_i\mapsto t_i^p$. Thus one may
+choose a \emph{global} ring endomorphism
+\[
+          \Phi^*:\widehat A\to\widehat A,\qquad \Phi^*(t_i)=t_i^p .
+\]
+This choice is made once for $T$, before choosing any character or
+untilt. Set $E_T$ equal to the analytic generic fiber of
+$\operatorname{Spf}\widehat A$ with all $t_i\ne0$. It maps through $S$
+to the framed representation space and then to $M$. The endomorphism
+preserves $E_T$. At every geometric point of the integral analytic
+chart, a global integral unit has valuation zero. Consequently
+\eqref{unit} gives
+$v_{\Phi b}(g_j)=p\,v_b(g_j)$, including the identically zero
+detectors. This proves \eqref{scale}.
+
+To see surjectivity of the first leg over an algebraically closed
+valued field $K$ of mixed characteristic, choose a representation
+and its stratum. The $K$-point of $S$ extends to an $\OO_K$-point
+of $\overline S$ by properness. Choose a hyperplane missing its
+reduction (a homogeneous coordinate can be chosen to be a unit),
+then choose frames over the local ring $\OO_K$. This gives the
+required mark. The identical argument over $\OO_F$ supplies a mark
+for a tilted representation. A nonclassical Berkovich point uses a
+completed algebraic closure of its completed residue field.
+
+For the second leg, $\Phi$ on the completed smooth affine model is
+finite locally free of positive rank wherever the base has a point.
+Modulo $p$ this is the finite locally free Frobenius on a smooth
+$\F_p$-scheme. Finitely many module generators lift $p$-adically by
+successive approximation; flatness follows from the local criterion
+of flatness since the source and target rings are $p$-torsion-free,
+noetherian and complete, and $p$ lies in their Jacobson radicals.
+On a zero-dimensional component the same statement holds with rank
+one. Thus an integral $\OO_K$-point has an integral predecessor:
+pull back the finite locally free algebra, take a geometric point of
+its nonempty generic fiber, and use integral closedness of $\OO_K$.
+Since $\Phi^*t_i=t_i^p$, a predecessor remains in $E_T$. The argument
+may be iterated in the same enhanced stratum.
+
+\section{All untilts and all Frobenius levels}
+A mark of a given framed tilted representation is now just a lift
+$b^\flat:A/p\to\OO_F$ as above. Cofreeness of the $p$-typical
+Witt vectors for $\delta$-rings \cite[\S2]{BS} gives a unique
+Frobenius-compatible map $\widetilde b:\widehat A\to W(\OO_F)$
+reducing to $b^\flat$. It satisfies
+\[
+          \widetilde b(t_i)=[b^\flat(t_i)].
+\]
+For instance, this follows by restriction to the polynomial
+$\delta$-ring with coordinate Frobenius $t_i\mapsto t_i^p$.
+The right sides are nonzero at every mixed-characteristic marking.
+With $\theta_y:W(\OO_F)\to\OO_{K_y}$ the Fontaine map, put
+\[
+       b_{y,n}=\theta_y\varphi_W^{-n}\widetilde b,\qquad
+       \rho_{y,n}=\pi_{\rm fr}(b_{y,n}).
+\]
+Then $\Phi(b_{y,n+1})=b_{y,n}$. The Witt functions converge on the
+entire marked period space. Dividing by the finitely many nonzero
+Teichm\"uller boundary parameters gives genuine analytic functions
+on that space. In particular the matrices obey the surface relation
+at every level. At a change of marking by Frobenius the sequence
+shifts one place; this is descent to the inverse tower with shift
+over the Fargues--Fontaine curve \cite[II.1]{FS}. Individual ordinary
+evaluations use a marking of the untilt.
+
+To identify their harmonic spectrum with that of the tilted input,
+the framed projection has matrix entries in
+$A[1/\prod_i t_i]$. After applying $\widetilde b$ they belong to
+$W(\OO_F)[1/[\prod_i b^\flat(t_i)]]\subset W_{\rm con}(F)$, the
+overconvergent Witt ring. They reduce to the original framed
+representation. For completeness, take the polygon certificate
+of that representation, over a valued extension for the frames
+if necessary. For a Witt element of nonzero reduction $a$, evaluation
+at sufficiently small scale $s$ has valuation exactly $s v_F(a)$.
+For one reducing to zero its valuation divided by $s$ tends to
+$+\infty$. These assertions follow by expanding in $p^i[a_i]$ with
+$v_F(a_i)$ bounded below linearly in $i$ \cite[\S2.1]{Ked}.
+Lift the finitely many polygon frames entrywise, use their actual
+inverses, and apply these estimates to the transition entries and
+their inverses. The finite vertex inequalities are preserved with
+all heights multiplied by $s$. The polygons still glue to a harmonic
+map with sheets $\pm s\sqrt{h_F(\rho)}$. For zero use the analogous
+finite comparison for an invariant norm \cite{polygon,germs}.
+Thus \eqref{twistor} holds at $\varphi^{-n}y$ for sufficiently large
+$n$. Repeated application of the \emph{exact} equality \eqref{scale}
+recovers it at $n=0$ and at every intermediate level.
+
+The boundary representation, including its word traces, is the
+reduction of one Witt representation after localization. Hence
+this family retains the input character beyond its differential.
+For a Berkovich input over $F$ realized over $L/F$, the section is
+geometric over the curve for $L$; evaluating in the corresponding
+untilt extensions gives Berkovich points over the original untilts.
+The theorem neither chooses a lift of an unmarked character to $T$
+nor identifies outputs of different marks.
+
+\section{A weaker construction at every prime}
+There is a pointwise construction with ordinary Berkovich values at
+\emph{every} marked untilt that also distinguishes the original
+$F$-valued characters. It gives compact sets of choices. Fix a
+finite collection of words $W$ generating the algebra of word traces
+over $\Z$. For instance the squarefree ordered words in fixed
+generators suffice: eliminate inverses by Cayley--Hamilton and sort
+positive words using
+$AB+BA=(\tr A)B+(\tr B)A+(\tr AB-\tr A\tr B)I$.
+Terms other than the swapped product have shorter word length, and
+adjacent repeated letters reduce by Cayley--Hamilton.
+
+For $a_\gamma=\tr\rho(\gamma)$ and $q=h_F(\rho)$, at $y$ take
+the set of minimizers
+\[
+ \operatorname*{arg\,min}_{h_{K_y}(z)=s_y^2 q}
+       \ \max_{\gamma\in W}
+           \left|T_\gamma(z)-\theta_y([a_\gamma])\right|_y .
+ \tag{5}\label{min}
+\]
+Use absolute values with $|p|_y=e^{-1}$. The fiber is nonempty and
+compact by surjectivity and properness of the rank-two harmonic
+map \cite{hull}. These properties pass from $\Cp$ to an algebraically
+closed untilt: restriction of scalars on analytic points preserves
+the differential, is surjective by valued field amalgamation, and
+the inverse image of an affinoid domain is compact by affinoid base
+extension. Thus the minimum is attained. Every output in
+\eqref{min} has exactly the required differential, even at level zero.
+
+At small $s_y$ the overconvergent lift of the surface relation in
+\cite{germs} supplies a candidate in this same fiber with
+$v_y(T_\gamma-\theta_y([a_\gamma]))\ge1-O_\rho(s_y)$ for all
+$\gamma\in W$. Indeed the differences are in $p W_{\rm con}(F)$
+and $W$ is finite. Every minimizer satisfies the same simultaneous
+bound. The sets for any two distinct semisimple $F$-characters are
+therefore disjoint at sufficiently small $s_y$. If their differentials
+agree, use a distinguishing trace in $W$: the difference of its two
+Teichm\"uller representatives has nonzero reduction, so its valuation
+is exactly $s_y v_F(a_\gamma-a'_\gamma)$ on this end, contradicting
+the common error bound. Word traces distinguish determinant-one
+semisimple rank-two characters in every characteristic as explained
+in \cite{polygon}. At nonclassical tilted inputs the procedure can
+be performed over a geometric representative field. Formula
+\eqref{min} does not give analytic variation or exact Frobenius
+bonding of the minimizers. Those stronger conclusions are provided
+by Theorem~\ref{main} at good primes.
+
+\section{A restriction on forgetting the marks}
+For the fixed complex structure there is a direct obstruction to
+an everywhere analytic ordinary self-map with the desired scaling.
+
+\begin{proposition}\label{no}
+Let $Y=M_{\Cp}^{\an}$. For $a>1$ there is no $\Cp$-analytic
+map $f:Y\to Y$ with $h(f(x))=a^2h(x)$ for every $x\in Y$.
+No equivariance hypothesis is needed.
+\end{proposition}
+\begin{proof}
+Use the project's multicurve Gauss character $c_\lambda$ for a
+measured lamination $\lambda$, transported to a quadratic differential
+by Hubbard--Masur. Its seminorm in the multicurve trace basis is
+\[
+  \left|\sum b_\mu T_\mu\right|_{c_\lambda}
+    =\max_\mu |b_\mu|\exp(i(\lambda,\mu)/\kappa).
+\]
+All characters in that harmonic fiber are bounded above by this norm;
+on a filling simple-zero ray without vertical saddle connections
+every character in the fiber realizes the unfolded lengths
+\cite{gauss,hull}. These facts use the measured-lamination
+valuations of March\'e--Simon \cite{MS}. Here $\kappa>0$ is fixed.
+
+For a simple curve $\gamma$ put $H=f^*T_\gamma$. Its analytic
+function on all of $Y$ has consistent multicurve coefficients
+$b_\mu$ at the Gauss points. To verify this for entire functions,
+exhaust the affine analytification by inverse images of closed
+polydiscs in a fixed closed affine embedding. Polynomials are dense
+on these affinoids by the Tate-algebra presentation. Approximation
+on one containing both $c_0$ and $c_\lambda$ converges in both Gauss
+norms. The formula for finite sums identifies their completions
+with weighted spaces of coefficient vectors tending to zero; in
+particular the coefficient limits agree and are already determined
+at $c_0$. This gives the same maximum formula for $H$.
+
+The assumed scaling and domination, evaluated at $c_{t\lambda}$
+for every $t>0$, imply for every nonzero coefficient
+\[
+                i(\lambda,\mu)\le a\,i(\lambda,\gamma).
+\]
+Indeed take logarithms of the bound and let $t$ tend to infinity.
+Taking $\lambda=\gamma$ shows that $\mu$ is disjoint from $\gamma$.
+Any component of $\mu$ not parallel to $\gamma$ intersects some
+simple curve in the complement of $\gamma$; taking that curve for
+$\lambda$ gives a contradiction. Hence $\mu=m\gamma$ and $m\le a$,
+by using a lamination intersecting $\gamma$. Thus $H=P_\gamma(T_\gamma)$
+for a polynomial $P_\gamma$. The equality holds throughout $Y$:
+the difference has zero norm at every Gauss point and the fiberwise
+domination extends to analytic functions by common-affinoid
+approximation at the point and its Gauss point.
+
+Take simple curves $A,B$ meeting once. The smoothings $AB,AB^{-1}$
+are simple. Write $x=T_A,y=T_B,z=T_{AB},w=T_{AB^{-1}}=xy-z$.
+The functions $x,y,z$ are algebraically independent: arbitrary
+$\SL_2$ matrices on the first handle extend to the surface by using
+the reversed pair on the second, and the three free-pair traces are
+independent (diagonalize the first matrix with distinct eigenvalues
+and vary the diagonal entries of the second). Pulling back the trace
+identity gives
+\[
+       P_A(x)P_B(y)=P_{AB}(z)+P_{AB^{-1}}(xy-z).
+\]
+Differentiate with respect to $z$. Since $z$ and $xy-z$ are
+algebraically independent, the two polynomial derivatives are
+constant. In particular $P_{AB}$ is affine. Take $\lambda$ on a
+filling simple-zero, saddle-free vertical ray. At $c_{t\lambda}$
+the norm of this affine polynomial grows at most like
+$O(\exp(t\,i(\lambda,AB)/\kappa))$. Its value at the target must
+grow as $\exp(at\,i(\lambda,AB)/\kappa)$ by the unfolded lengths.
+The intersection number is positive, giving the contradiction.
+\end{proof}
+
+\begin{proposition}
+More generally suppose $Y\xleftarrow{s}Z\xrightarrow{t}Y$ is an
+analytic correspondence, $s$ finite locally free and surjective.
+For $a>1$ the identity $h(tz)=a^2h(sz)$ cannot hold on every branch.
+\end{proposition}
+\begin{proof}
+For a simple $\gamma$, take the characteristic polynomial of
+multiplication by $t^*T_\gamma$ on the finite locally free
+$\OO_Y$-algebra $s_*\OO_Z$. Its coefficients are entire. At
+$c_{r\lambda}$ the $j$th elementary coefficient has absolute value
+at most $\exp(jar\,i(\lambda,\gamma)/\kappa)$: over an algebraic
+closure of the point field its roots are the trace evaluations at
+points above $c_{r\lambda}$ with their multiplicities. The preceding
+multicurve coefficient argument shows that this coefficient is a
+polynomial in $T_\gamma$ of degree at most $ja$. Denote the resulting
+monic equation for the target trace by $H_\gamma(T_\gamma,U)=0$.
+
+Use the four once-crossing trace functions $x,y,z,w$ as in the
+preceding proof. At a Gauss point $c_{r\lambda}$, the values
+$x,y,z$ in its completed residue field are algebraically independent
+over $K=\Cp$, since the Gauss norm is positive on every nonzero
+regular function. Choose any geometric branch above it. Its four
+target traces $u,v,l,m$ are algebraic over $K(x),K(y),K(z),K(w)$,
+respectively, and satisfy $uv=l+m$. In an algebraic closure of
+$K(x,y,z)$ extend the $K(x,y)$-derivation $\partial/\partial z$.
+Since $w=xy-z$, differentiating the identity gives
+$dl/dz=dm/dw$. The common derivative is algebraic over both $K(z)$
+and $K(w)$ and therefore belongs to $K$: otherwise the algebraically
+independent $z,w$ would both be algebraic over the one-variable
+field it generates. In characteristic zero the constants of a
+one-variable algebraic function field for a nonzero derivation are
+algebraic over the ground field. Hence $l=bz+c$ with $b,c\in K$.
+Only finitely many such forms are possible as the point and branch
+vary: each must be a root in $K(Z)$ of the fixed monic polynomial
+$H_{AB}(Z,U)$, where $Z$ is an indeterminate. The resulting uniform
+affine growth bound contradicts the unfolded target length on the
+same filling ray as before.
+\end{proof}
+
+The positive result gives a marked correspondence with analytic
+branches and a preferred tower for each marked input. Its first
+projection has auxiliary choices; Proposition~\ref{no} therefore
+does not apply to it. The construction leaves open which auxiliary
+choices can be removed, its compatibility with a prescribed phase
+comparison, and which of the exceptional primes can be included.
+
+\begin{thebibliography}{99}
+\bibitem{det} Project note, \emph{Definability of the fixed-prime
+Hitchin image}, section on a finite tropicalization.
+\bibitem{polygon} Project note, \emph{Asymptotic sharpening of
+surface characters}, section on the exact quadratic differential.
+\bibitem{germs} Project note, \emph{Fargues--Fontaine sections for
+perfected character spaces and overconvergent lifts of surface characters}.
+\bibitem{compact} G. Quick, \href{https://gereonq.folk.ntnu.no/SmoothCompactifications_NYJM.pdf}
+{Homotopy theory of smooth compactifications of algebraic varieties},
+introduction.
+\bibitem{jouanolou} M. Hoyois,
+\href{https://hoyois.app.uni-regensburg.de/papers/equivariant.pdf}
+{The six operations in equivariant motivic homotopy theory}, Proposition 2.20.
+\bibitem{BS} B. Bhatt and P. Scholze,
+\href{https://www.math.uni-bonn.de/people/scholze/prisms.pdf}
+{Prisms and prismatic cohomology}, \S2.
+\bibitem{FS} L. Fargues and P. Scholze,
+\href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf}
+{Geometrization of the local Langlands correspondence}, II.1.
+\bibitem{Ked} K. Kedlaya, \href{https://arxiv.org/abs/math/0504204}
+{Slope filtrations revisited}, \S2.1.
+\bibitem{gauss} Project note, \emph{Graded skein reductions on harmonic
+Hitchin rays}.
+\bibitem{hull} Project note, \emph{Connectedness of all fibers of
+the rank-two harmonic Hitchin map}.
+\bibitem{MS} J. March\'e and C.-L. Simon,
+\href{https://arxiv.org/abs/1909.12539}{Automorphisms of character varieties}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,803 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Td}{\operatorname{Td}}
+
+\title{Normal-crossing branch divisors of smooth spectral surfaces}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The geometric result below concerns a full smooth reduced spectral
+surface whose reduced branch divisor has simple normal crossings.
+When the base has nonzero Euler number, the spectrum is either
+collinear after trace translation, or the base is isogenous to a
+product of curves.  The proof is geometric and does not assume a
+representation.  The mixed-characteristic $(0,2)$ corollary imports
+the representation-theoretic parity results of the companion
+collinear and product-quotient notes.
+This does not treat cuspidal or other non-normal-crossing branch
+singularities of a smooth spectral surface.
+
+\section{Statement and preliminary identities}
+
+Let $X$ be a connected smooth projective complex surface, and let
+\[
+ i:S\hookrightarrow T^*X,\qquad \pi:S\longrightarrow X
+\]
+be a smooth reduced closed surface, finite and surjective of degree
+$r>1$.  Every component has dimension two and dominates $X$.
+The map $\pi$ is flat by miracle flatness.  The source is projective,
+and its tautological holomorphic one-form is closed.  Thus $i$ is
+Lagrangian.
+
+Write $D\subset X$ for the reduced branch divisor.  Simple normal
+crossings means that each irreducible component is smooth, at most
+two components meet at a point, and all their intersections are
+transverse.  It does not allow a node on an irreducible component.
+The nonempty case is the geometric content of the theorem.
+
+\begin{theorem}\label{thm:geometry}
+Assume $c_2(X)\ne0$, that $\pi$ is ramified, and that $D$ has simple
+normal crossings.  Then $S$ is connected.  Precisely one of the
+following possibilities holds for the generic rank of the
+trace-free spectral covectors.
+\begin{enumerate}
+\item Their rank is one.  They are contained in an actual line
+subbundle $L\subset\Omega_X^1$, and the trace-translated $S$ is a
+monic degree-$r$ cover in $\Tot(L)$.  In particular its reduced
+branch divisor is smooth.
+\item Their rank is two.  There is a finite etale cover
+$X_1\to X$ on which the trace-translated spectral cover is a fiber
+product of two smooth ramified collinear spectral covers, of
+degrees $d_1,d_2>1$ with $r=d_1d_2$.  Moreover
+\[
+ X\simeq(C_1\times C_2)/Q
+\]
+for smooth projective curves $C_1,C_2$ of genus at least two and a
+finite group $Q$ acting freely by factor automorphisms and,
+possibly, exchanges of the two factors.
+\end{enumerate}
+\end{theorem}
+
+In particular, the rank-two alternative cannot occur in prime
+degree.  No parity descent through an even-degree etale cover is
+asserted by the geometric theorem.
+
+\begin{lemma}\label{lem:chern}
+Let $T\hookrightarrow T^*Z$ be a smooth finite spectral surface
+of degree $d$ over a smooth projective surface $Z$.  Then
+\[
+ c_2(T)=d^2c_2(Z),\qquad
+ K_T^2=dK_Z^2+2d(d-1)c_2(Z).
+\]
+If $c_2(Z)\ne0$, then $T$ is connected.  The same connectedness
+holds after every connected finite etale base change of $Z$.
+\end{lemma}
+
+\begin{proof}
+The cotangent bundle retracts onto its zero section, and the compact
+cycle class of $T$ is $d[Z]$.  Its normal bundle is $T^*T$ by the
+Lagrangian condition.  Self-intersection therefore gives
+\[
+ c_2(T)=\deg c_2(T^*T)=[T]^2=d^2[Z]^2=d^2c_2(Z).
+\]
+The tangent and normal sequences give
+$[TT]+[T^*T]=\pi^*([TZ]+[T^*Z])$ in $K^0(T)$.
+The degree-four Chern-character equality is
+\[
+ K_T^2-2c_2(T)=d\bigl(K_Z^2-2c_2(Z)\bigr),
+\]
+which gives the second formula.
+
+If $T$ were disconnected, divide its components into two nonempty
+unions of degrees $a,b>0$.  These disjoint compact cycles have
+intersection $ab[Z]^2=ab\,c_2(Z)$, a contradiction.
+Etale base change preserves the embedded smooth spectrum and
+multiplies the Euler number by the degree of the base change.
+\end{proof}
+
+Translate by the mean spectral one-form from now on, so that the
+trace is zero.  By Lemma~\ref{lem:chern}, $S$ is connected and
+therefore integral.  Let $p:Y\to X$ be the normalization in the
+Galois closure of $\C(S)/\C(X)$, with group $G$.
+The group $G$ acts faithfully on the $r$ sheets.  The local argument
+below proves that $Y$ is smooth.
+
+\section{Local models, including the crossings}
+
+\begin{lemma}\label{lem:kummer}
+Let a finite map of smooth complex surface germs be unramified
+away from the union of the two coordinate axes on the target.
+For each source germ it has, in the given target coordinates, the
+form
+\[
+ (u,v)\longmapsto(u^m,v^n),\qquad m,n\ge1,
+\]
+after changing source coordinates.  The analogous assertion with
+one axis omitted has one exponent equal to one.
+Consequently the Galois closure $Y$ above is smooth; over a crossing
+its point stabilizer is the product of the two cyclic divisorial
+inertia groups.
+\end{lemma}
+
+\begin{proof}
+Take a small target polydisk and isolate one point of its finite
+central fiber.  The corresponding connected cover of
+$(\Delta^*)^2$ is Galois because its fundamental group is $\Z^2$.
+The finite abelian deck group $A$ extends to the normalization and
+fixes the source point.  Averaging local coordinates linearizes its
+action on the smooth source germ, and the abelian action diagonalizes:
+\[
+ a(u,v)=\bigl(\chi_1(a)u,\chi_2(a)v\bigr).
+\]
+If the character orders are $m,n$, faithfulness gives
+$A\subset\mu_m\times\mu_n$.
+
+Here is an elementary reason that equality is forced by smoothness
+of the target.  If the inclusion were proper, the surjection
+\[
+ \Z/m\oplus\Z/n\longrightarrow A^\vee
+\]
+would have a nonzero kernel.  Its restriction to either summand is
+injective, so the kernel supplies a mixed invariant monomial
+$u^iv^j$ with $0<i<m$ and $0<j<n$.  Choose such a monomial of
+minimal total degree.  It is not a product of two nonconstant
+invariant monomials: pure invariant factors have exponent at least
+$m$ or $n$, and mixed factors would contradict minimality.
+Thus this monomial and the two pure monomials $u^m,v^n$ give three
+independent classes in the maximal ideal modulo its square of
+$\C[[u,v]]^A$.  This contradicts regularity of that local ring.
+Hence $A=\mu_m\times\mu_n$, and the quotient coordinates are
+$u^m,v^n$.
+
+If both axes are branched, the originally chosen target equations
+differ from these quotient coordinates by units.  Taking roots of
+the units and absorbing them in $u,v$ gives the assertion in the
+original target coordinates.  If just one axis is branched, use the
+pullback of the other target coordinate as the second source
+coordinate.  If neither is branched, the germ is etale.
+
+In these fixed target coordinates each local sheet orbit of the
+original cover corresponds to a subgroup
+$m_j\Z\oplus n_j\Z$ of $\Z^2$.  The local Galois closure corresponds
+to their intersection,
+\[
+ \bigl(\operatorname{lcm}_j m_j\bigr)\Z
+ \ \oplus\
+ \bigl(\operatorname{lcm}_j n_j\bigr)\Z.
+\]
+Its normalization is again a smooth diagonal Kummer germ.
+The one-axis statement follows in the same way from $\pi_1=\Z$.
+\end{proof}
+
+\begin{lemma}\label{lem:normal}
+Every branch component $C\subset X$ has $C^2=0$.
+Every component $F$ of the reduced ramification divisor on $Y$
+is a smooth curve with $F^2=0$, and these curves have simple normal
+crossings.  They need not be disjoint.
+\end{lemma}
+
+\begin{proof}
+Choose a ramification component $A\subset S$ over $C$ with index
+$m>1$, and let $t:A\to C$ be the induced finite map.
+In the local model of Lemma~\ref{lem:kummer}, take
+$A=\{u=0\}$ and $C=\{x=0\}$.
+The sheaf kernel
+\[
+ K=\ker\bigl(d\pi:TS|_A\longrightarrow\pi^*TX|_A\bigr)
+\]
+is the line subbundle generated by $\partial_u$.
+This remains true at a crossing: multiplication by
+$nv^{n-1}$ is injective on $\OO_A$, although the kernel on
+individual tangent-space fibers jumps there.  The sheaf kernel
+$K$ is transverse to $TA$ and therefore identifies with $N_{A/S}$.
+
+The derivative of the closed embedding maps $K$ injectively into
+the vertical cotangent bundle $\pi^*\Omega_X^1|_A$.
+Away from the finitely many crossings, the Lagrangian pairing with
+$TA$ puts its image in $t^*N_{C/X}^{\vee}$.
+This containment extends over the crossings by holomorphicity.
+The map is nonzero at every point, by injectivity of the derivative
+of the embedding.  Thus it is an isomorphism of lines:
+\[
+ N_{A/S}\simeq t^*N_{C/X}^{\vee}.
+\]
+Different components of the inverse image of the same smooth
+branch component are disjoint, even over crossings with another
+branch component.  Restricting the divisor pullback of $C$ to $A$
+therefore gives
+\[
+ N_{A/S}^{\otimes m}\simeq t^*N_{C/X}.
+\]
+Consequently $N_{A/S}^{\otimes(m+1)}$ is trivial.
+Taking degrees gives $A^2=C^2=0$.
+
+For a ramification curve $F\subset Y$ of index $M$ over $C$,
+the local Kummer model gives, without any cotangent embedding of
+$Y$,
+\[
+ N_{F/Y}^{\otimes M}\simeq(p|_F)^*N_{C/X}.
+\]
+Thus $F^2=0$.  Smoothness and normal crossings of these curves
+follow from Lemma~\ref{lem:kummer}.
+\end{proof}
+
+\section{Fibrations associated to ramification curves}
+
+There are conjugate maps $s_i:Y\to S$ over $X$.
+The trace-free spectral covectors give sections
+$\nu_i\in H^0(Y,p^*\Omega_X^1)$, and their images under the
+differential of $p$ give holomorphic one-forms
+\[
+ \omega_i=s_i^*i^*\lambda_{\mathrm{Liouv}}\in H^0(Y,\Omega_Y^1).
+\]
+The $\omega_i$ are pairwise distinct and sum to zero.
+All linear relations among the $\nu_i$ and among the $\omega_i$
+are the same, since $dp$ is invertible generically.
+
+\begin{lemma}\label{lem:albanese}
+Let $F$ be a smooth irreducible curve of square zero on a smooth
+projective surface $Z$.  A nonzero holomorphic one-form on $Z$
+whose restriction to $F$ vanishes is pulled back from a morphism
+$g:Z\to C$ to a smooth projective curve with connected fibers.
+Moreover $F$ is the support of an entire multiple fiber of $g$.
+Such a fibration is uniquely determined, up to an isomorphism of
+its base, by the support $F$.
+\end{lemma}
+
+\begin{proof}
+Base an Albanese map at a point of $F$ and quotient $\Alb(Z)$ by
+the image of $\Alb(F)$.  The form descends to this abelian
+quotient, and the resulting map contracts $F$ but has nonconstant
+image.  If its image had dimension two, the pullback of an ample
+divisor would have positive square and zero intersection with
+$F$.  Hodge index would force $F^2<0$, a contradiction.
+Its Stein factorization is therefore a map $g:Z\to C$ with
+connected fibers to a smooth curve.  Pullback of the invariant
+form on the abelian quotient supplies the required form on $C$.
+
+Write the fiber containing $F$ as $bF+\sum b_jF_j$.
+Its intersection with $F$ is zero, and $F^2=0$, so all
+$F_j\cdot F$ vanish.  Connectedness of the fiber excludes the
+other components.
+
+Finally, if two connected-fiber curve maps have $F$ as an entire
+fiber support, their fiber classes are proportional.  Their map
+to the product of the bases cannot have two-dimensional image,
+since that would give positive intersection of the fiber classes.
+The two maps therefore factor through the same connected-fiber
+Stein factorization, and the induced finite maps of bases have
+degree one.  The bases are isomorphic.
+\end{proof}
+
+For a ramification curve $F\subset Y$, take a nonidentity
+$\sigma\in I_F$ and a sheet $i$ moved by $\sigma$.
+The form $\omega_i-\omega_{\sigma i}$ is nonzero and restricts
+to zero on $F$.  Lemmas~\ref{lem:normal} and~\ref{lem:albanese}
+therefore associate a fibration to $F$.
+The uniqueness assertion makes it independent of the choices.
+Group ramification curves into \emph{families} according to this
+fibration, and write
+\[
+ g_a:Y\longrightarrow C_a,\qquad
+ U_a=g_a^*H^0(C_a,\Omega_{C_a}^1)
+\]
+for the fibrations and their spaces of pulled-back forms.
+
+Curves in one family are disjoint, since each is the support of
+an entire fiber.  Conversely, two disjoint ramification curves
+belong to the same family: the second is vertical for the first
+fibration, and its square zero makes it an entire fiber as well.
+It follows that every curve in one family meets every curve in
+any different family.  The group $G$ permutes the families, by
+the uniqueness in Lemma~\ref{lem:albanese}.
+
+\begin{lemma}\label{lem:inertiaaction}
+An inertia element belonging to family $a$ preserves all the
+fibrations $g_b$.  It acts trivially on the base $C_b$, and hence
+on $U_b$, whenever $b\ne a$.
+If $W$ denotes the complex span of the $\omega_i$, then
+\[
+ (1-\sigma)W\subset U_a
+ \quad\text{for }\sigma\in I_F,\ F\text{ in family }a.
+\]
+\end{lemma}
+
+\begin{proof}
+The element $\sigma$ fixes $F$ pointwise, so it preserves $g_a$
+by uniqueness.  For another family $b$, choose any ramification
+curve $F_b$ in that family.  It meets $F$.
+At an intersection point the stabilizer is the diagonal product
+of the two cyclic inertia groups from Lemma~\ref{lem:kummer}.
+Thus $\sigma$ preserves the local branch $F_b$, and therefore
+preserves $F_b$ globally and preserves its fibration $g_b$.
+
+The restriction $g_b|_F$ is surjective: otherwise $F$ would be
+vertical for $g_b$, hence an entire fiber of it, identifying
+families $a$ and $b$.  Since $\sigma$ fixes $F$ pointwise, its
+induced automorphism of $C_b$ fixes every point.  It is the
+identity.
+
+Each nonzero difference $\omega_i-\omega_{\sigma i}$ restricts
+to zero on $F$.  Lemma~\ref{lem:albanese} and its uniqueness
+put that difference in $U_a$.  The same inclusion holds for
+their span, proving the last assertion.
+\end{proof}
+
+\section{A direct product of inertia groups}
+
+Let $N\triangleleft G$ be the subgroup generated by all divisorial
+inertia groups, and let $N_a$ be generated by those in family $a$.
+The action of $G$ on $W$ is faithful: an element fixing $W$
+fixes every $\omega_i$, hence every sheet because the forms are
+distinct, and the sheet action is faithful.
+
+\begin{lemma}\label{lem:productgroup}
+There is an internal direct product
+\[
+ N=\prod_aN_a.
+\]
+If $e_a=|N_a|^{-1}\sum_{g\in N_a}g$ is the averaging operator on
+$W$ and $W_a=(1-e_a)W$, then
+\[
+ W=W^N\oplus\bigoplus_a W_a,\qquad W_a\subset U_a.
+\]
+The group $N_b$ acts trivially on $W_a$ for $b\ne a$.
+\end{lemma}
+
+\begin{proof}
+For inertia elements $\sigma,\tau$ in different families $a,b$,
+Lemma~\ref{lem:inertiaaction} gives
+\[
+ \sigma\tau w
+   =w+(\sigma-1)w+(\tau-1)w
+   =\tau\sigma w \qquad(w\in W).
+\]
+Faithfulness makes them commute as group elements.
+Thus the groups $N_a$ commute pairwise.
+Every $N_a$ preserves $U_a$, and telescoping products gives
+$(1-g)W\subset U_a$ for $g\in N_a$.
+
+If $g\in N_a\cap\prod_{b\ne a}N_b$, its membership in the second
+group makes it act trivially on $U_a$.  Hence $(1-g)^2W=0$.
+A finite-order complex linear operator is semisimple, so $g=1$.
+The commuting product of the $N_a$ is therefore direct.
+
+The averaging operators commute.  The image of $1-e_a$ lies
+in $U_a$, which all other factors fix.  Consequently
+$(1-e_a)(1-e_b)=0$ for $a\ne b$, and
+\[
+ \prod_a e_a=1-\sum_a(1-e_a).
+\]
+The product on the left is the projector onto $W^N$.
+These mutually orthogonal projectors give the asserted direct sum.
+\end{proof}
+
+Set $X_1=Y/N$.  At every point of $Y$, the stabilizer is generated
+by its one or two divisorial inertia groups.  Thus $X_1\to X$
+is finite etale, including over the crossings.
+Lemma~\ref{lem:chern} shows that
+\[
+ \widehat S=S\times_X X_1
+\]
+is connected.  Equivalently, $N$ is transitive on all $r$ sheets.
+Since $W$ is a quotient of the transitive permutation
+representation and $\sum_i\omega_i=0$, averaging shows
+$W^N=0$.  We thus have $W=\bigoplus_aW_a$.
+
+Fix one root $\omega_{i_0}$ and decompose it as
+$\omega_{i_0}=\sum_a w_{a,i_0}$.  The $N$-orbit is the Cartesian
+product of the $N_a$-orbits of the individual components:
+\begin{equation}\label{eq:rootproduct}
+ \{\omega_i\}
+   =\left\{\sum_a w_{a,j_a}:(j_a)_a\in\prod_a I_a\right\},
+ \qquad d_a:=|I_a|,\qquad r=\prod_a d_a.
+\end{equation}
+Each $d_a>1$.  Indeed, if $N_a$ fixed the chosen root, commutation
+with the other factors and transitivity would make it fix every
+root, contrary to faithfulness and the presence of nontrivial
+inertia in that family.
+The mean of each factor orbit is zero.
+
+Write
+\[
+ H_a=\Stab_{N_a}(w_{a,i_0}),\qquad
+ S_a=Y/\left(H_a\times\prod_{b\ne a}N_b\right).
+\]
+The stabilizer of $\omega_{i_0}$ in $N$ is $\prod_aH_a$,
+so $\widehat S=Y/\prod_aH_a$.
+The projected root sections $w_{a,j}$ are constant linear
+combinations of the original sections of $p^*\Omega_X^1$.
+Their invariance makes them descend as cotangent-valued sections
+on the indicated factor covers.
+
+\section{The factor spectra and their partial products}
+
+\begin{lemma}\label{lem:partial}
+Each $S_a\to X_1$ is a smooth connected ramified spectral cover,
+embedded in $T^*X_1$ by its factor covector, and its reduced
+branch support is smooth.  For every nonempty set of families
+$A$, the fiber product
+\[
+ S_A=\prod_{a\in A,X_1}S_a
+\]
+is smooth and connected.  The sum of its factor covectors is a
+closed embedding $S_A\hookrightarrow T^*X_1$.
+In particular $\widehat S$ is the full fiber product of the $S_a$.
+\end{lemma}
+
+\begin{proof}
+The subgroup $N$ preserves each family.  Therefore the curves
+above any one branch component on $X_1$ all lie in the same
+family.  At a crossing the two local inertia factors belong to
+different families, since the corresponding ramification curves
+meet.
+
+Consider the quotient defining $S_a$ at a point of $Y$.
+If the point lies on one or two ramification curves, its stabilizer
+is the product of their cyclic inertia groups.
+Its intersection with $H_a\times\prod_{b\ne a}N_b$ is again a
+product: all local inertia from other families is included
+entirely.  The resulting quotient germ is smooth, and its map
+to $X_1$ can branch only along the one axis belonging to family
+$a$.  Curves in that family do not meet, so its branch support
+is smooth.
+Every nontrivial inertia element in $N_a$ acts nontrivially on
+its factor orbit, since otherwise it would fix the full root
+set in \eqref{eq:rootproduct}.  Thus each factor is ramified.
+
+At any base point at most two factors branch, and if two do,
+they branch along different coordinate axes.  Their local fiber
+products are consequently the smooth diagonal Kummer germs.
+All other local factors are etale.
+The direct product of the groups $N_a$ shows that the generic
+fiber algebra of any partial product is the field corresponding
+to
+$\prod_{a\in A}H_a\times\prod_{a\notin A}N_a$.
+The partial product is therefore connected and normal, and the
+finite birational comparison with this quotient of $Y$ is an
+isomorphism.  This also identifies the full fiber product with
+$\widehat S$.
+
+It remains to prove the closed embeddings, not just set-theoretic
+distinctness of the partial roots.  Fix $x\in X_1$, and let
+$A_a$ be the finite nonzero complex algebra of the fiber of
+$S_a$ at $x$.  The original closed embedding gives a surjection
+\[
+ \Sym(T_xX_1)\longrightarrow\bigotimes_a A_a
+\]
+whose linear generators are the sums of the factor covector
+functions.  Evaluate every omitted factor at an arbitrary closed
+point of its fiber.  This gives a surjection onto any partial
+tensor product.  Its linear generators are the partial covector
+sums plus scalar constants.  Subtracting those constants does
+not change the generated algebra, so the partial covector sums
+generate the entire partial fiber algebra.
+
+The corresponding map of sheaves of algebras is surjective by
+Nakayama's lemma: its cokernel is a quotient of a coherent
+finite algebra and has zero fiber at every point.
+This proves the asserted scheme-theoretic closed embeddings.
+The partial products are smooth and projective, so their
+tautological one-forms are closed.  They are Lagrangian as well.
+\end{proof}
+
+\begin{lemma}\label{lem:line}
+The factor cover $S_a$ is monic in an actual line subbundle
+$L_a\subset\Omega_{X_1}^1$.  There is a smooth proper orbifold
+submersion with connected fibers
+\[
+ f_a:X_1\longrightarrow Y_a,\qquad L_a=f_a^*K_{Y_a},
+\]
+where $Y_a$ is an effective compact orbicurve of positive
+orbifold canonical degree.
+The numerical class $l_a=c_1(L_a)$ is a positive multiple of a
+fiber class; thus $l_a^2=0$ and $l_a$ is nef.
+For distinct families $a,b$, one has $l_al_b>0$.
+\end{lemma}
+
+\begin{proof}
+Since $W_a\subset U_a$, the trace-free factor covectors have
+generic span one.  Write the trace splitting as
+$\pi_{a*}\OO_{S_a}=\OO_{X_1}\oplus E_a^\vee$.
+The tautological section induces
+$\beta_a:E_a\to\Omega_{X_1}^1$.
+All its $2\times2$ minors vanish generically and hence everywhere.
+It cannot have rank zero at a point: then the cotangent coordinate
+generators of the fiber algebra would all be scalars, contradicting
+its generation and length $d_a>1$.
+Its image is therefore a line subbundle $L_a$.
+Locally the fiber algebra is generated by one coordinate $z$,
+and $1,z,\ldots,z^{d_a-1}$ is a basis on every fiber and hence
+locally a bundle basis.  Its Cayley--Hamilton equation gives the
+monic degree-$d_a$ equation in $\Tot(L_a)$.
+
+The group $N$ preserves $g_a:Y\to C_a$, so it descends to
+$f_{a,0}:X_1\to C_a/N$.  Its fibers are connected: the preimage
+of a quotient-base point in $Y$ is a union of connected fibers
+over one $N$-orbit, whose images in the quotient coincide.
+The tangent foliation of $f_{a,0}$ is generically the kernel
+of $L_a$, hence everywhere its extension as that nonsingular
+foliation.
+
+Choose local Frobenius coordinates $(s,t)$ with $L_a=\OO\,ds$.
+The map $f_{a,0}$ depends only on $s$ and locally has the form
+$s\mapsto s^m$.  Its fibers are therefore smooth multiples of
+connected smooth curves.  Put orbifold order $m$ at a fiber
+of multiplicity $m$ on the coarse base.  This gives a smooth
+proper submersion to an effective orbicurve $Y_a$ and
+$L_a=f_a^*K_{Y_a}$.  The orbifold orders are the actual fiber
+multiplicities; the possibly noneffective quotient stack
+$[C_a/N]$ is not being substituted for $Y_a$.
+The geometric fibers of this orbifold submersion are connected:
+after an orbifold chart, smooth properness makes the number of
+connected components locally constant, and its general fiber
+is the connected general fiber of $f_{a,0}$.
+
+The discriminant of the monic factor cover is a nonzero section
+of $L_a^{d_a(d_a-1)}$ with nonempty zero divisor.  Since $f_a$
+has connected fibers, it is pulled back from a section of
+$K_{Y_a}^{d_a(d_a-1)}$.  The latter has a nonempty zero divisor,
+so $\deg K_{Y_a}>0$.
+The numerical assertions about $l_a$ follow.
+Finally, the fibrations for distinct families are distinct:
+otherwise their pullbacks to $Y$ would have the same connected
+fiber foliation, identifying the original families.
+Their fiber classes have positive intersection, giving
+$l_al_b>0$.
+\end{proof}
+
+\section{The Chern-number bound on the number of families}
+
+Put $K=K_{X_1}$, $c=c_2(X_1)\ne0$, and $t_a=d_a-1>0$.
+For a single factor, monic adjunction and Lemma~\ref{lem:line}
+give
+\[
+ R_a=t_a\pi_a^*l_a,\qquad l_a^2=0.
+\]
+Comparing the resulting $K_{S_a}^2$ with Lemma~\ref{lem:chern}
+gives
+\begin{equation}\label{eq:kl}
+ Kl_a=c.
+\end{equation}
+
+Now use every partial product from Lemma~\ref{lem:partial}.
+For a set $A$ of families of cardinality at least two, it is the
+complete intersection of the monic factor equations in
+$\Tot(\bigoplus_{a\in A}L_a)$.
+If $d_A=\prod_{a\in A}d_a$, adjunction gives
+\[
+ R_A=\pi_A^*\sum_{a\in A}t_al_a.
+\]
+The canonical-square identity of Lemma~\ref{lem:chern} therefore
+becomes
+\begin{equation}\label{eq:partialchern}
+ \sum_{a\in A}t_a c+
+ \sum_{\substack{a<b\\a,b\in A}}t_at_b\,l_al_b
+   =(d_A-1)c.
+\end{equation}
+For a two-element set this says
+\begin{equation}\label{eq:pair}
+ l_al_b=c>0.
+\end{equation}
+For a three-element set, substitute the three pair identities
+into \eqref{eq:partialchern}.  The result is
+\[
+ t_at_bt_c\,c=0,
+\]
+which is impossible.
+There are consequently at most two families.
+
+If there is one family, all the trace-free roots lie in its
+one-dimensional generic cotangent direction on $Y$ and hence
+on $X$.  The constant-rank argument of Lemma~\ref{lem:line},
+applied directly on $X$, gives an actual line subbundle.
+In local Frobenius coordinates $L=\OO\,ds$, the roots are
+$a_i(s,t)\,ds$; their closedness gives $\partial_ta_i=0$ on
+the etale locus.  The polynomial coefficients, and hence the
+discriminant, depend only on $s$ everywhere.
+The reduced branch divisor is therefore smooth.
+This proves the first alternative of Theorem~\ref{thm:geometry}.
+
+\section{Two families and the product structure}
+
+Suppose there are two families.
+The homomorphism $L_1\oplus L_2\to\Omega_{X_1}^1$ is generically
+an isomorphism, since the two fibrations are different.
+Its determinant has an effective zero divisor
+\[
+ E=K-l_1-l_2.
+\]
+Equations \eqref{eq:kl} and \eqref{eq:pair} give
+$El_1=El_2=0$.
+Both $l_a$ are nef, so every component of $E$ would be vertical
+for both fibrations.
+But every fiber of $f_{1,0}$ is a multiple of one smooth
+irreducible curve and is numerically proportional to a general
+fiber, whose intersection with $l_2$ is positive.
+No curve is vertical for both fibrations.  Thus $E$ is empty.
+
+It follows that the map of smooth stacks
+\[
+ (f_1,f_2):X_1\longrightarrow Y_1\times Y_2
+\]
+has invertible differential.  It is proper and etale, hence
+finite etale, and it is surjective.
+The orbicurves $Y_a$ have positive canonical degree and are
+hyperbolic.  Uniformization and a torsion-free finite-index
+subgroup of their Fuchsian groups give finite etale atlases
+by smooth projective curves of genus at least two.
+After passing to these atlases, a connected component of the
+pullback of $X_1$ is a finite etale cover of a product of two
+such curves.
+
+For completeness, a finite-index subgroup $H$ of
+$\Gamma_1\times\Gamma_2$ contains the product
+\[
+ (H\cap\Gamma_1)\times(H\cap\Gamma_2)
+\]
+of finite-index subgroups of the factors.  Therefore a further
+finite etale cover is itself a product of curves.
+We have obtained a finite etale product cover of $X$.
+
+One can choose a product cover Galois over $X$, not merely over
+$X_1$.  Its universal cover is the bidisk, and every
+biholomorphism of the bidisk preserves the two coordinate
+foliations or exchanges them.  The deck group $\Gamma_X$
+contains a product lattice $\Gamma'_1\times\Gamma'_2$ of finite
+index.  Take its normal core in $\Gamma_X$.
+Each conjugate is again a product subgroup, possibly with its
+factors exchanged, so their finite intersection is again a
+product subgroup.  It is torsion-free, cocompact, normal, and
+of finite index.  Its quotient of the bidisk is a product
+$C_1\times C_2$, and the quotient group acts freely because
+the cover of $X$ is etale.  Its action preserves or exchanges
+the two factors.
+This proves the second alternative and finishes the geometric
+theorem.
+
+\begin{corollary}[Odd degree, without a representation]\label{cor:odd}
+Under the geometric hypotheses of Theorem~\ref{thm:geometry},
+if $r$ is odd, then $\OO_S(R)$ has a holomorphic square root.
+Consequently this spectral cycle has a stable Higgs realization
+with vanishing rational Chern classes, without any representation
+hypothesis.
+\end{corollary}
+
+\begin{proof}
+Every $d_a$ is odd.  On the Galois etale cover $X_1\to X$ put
+\[
+ A=\bigotimes_a L_a^{(d_a-1)/2}.
+\]
+The group $Q=G/N$ permutes the families, their actual cotangent
+line subbundles $L_a$, and the degrees $d_a$.  Thus the ordinary
+symmetric tensor identifications give $A$ a canonical
+$Q$-linearization.  Since $X_1\to X$ is a $Q$-torsor, $A$
+descends to a line bundle $B$ on $X$.
+
+To check the square-root isomorphism equivariantly, write the
+monic factor equations locally as $P_a(z_a)=0$.
+Their derivatives define global sections of
+$\pi_a^*L_a^{d_a-1}$ on $S_a$.  On the full product
+$\widehat S$ their product
+\[
+ \prod_a P'_a(z_a)
+\]
+is a section of $\widehat\pi^*A^{\otimes2}$ whose zero divisor
+is exactly the ramification divisor $\widehat R$: it is the
+determinant of the relative Jacobian of the monic complete
+intersection.  This section is $Q$-invariant under the
+ordinary tensor-permutation linearization.  It therefore
+descends to a section of $\pi^*B^{\otimes2}$ with zero divisor
+$R$.  Hence
+\[
+ (\pi^*B)^{\otimes2}\simeq\OO_S(R).
+\]
+No identification of the tensor-permutation linearization
+with the determinant linearization of $\Omega_{X_1}^1$ is
+used; exchanging two summands in that determinant can
+introduce an unrelated sign.
+The Grothendieck--Riemann--Roch and generic-field argument
+at the end of the next proof gives the Higgs realization.
+\end{proof}
+
+\section{The representation-theoretic corollary}
+
+\begin{corollary}\label{cor:padic}
+Let $X$ be a connected smooth projective complex surface, let
+$K$ be a finite extension of $\Q_2$, and let
+$\rho:\pi_1(X)\to\mathrm{GL}_r(K)$ be semisimple.
+Suppose its full harmonic spectral cycle is reduced, its embedded
+spectral surface $S\subset T^*X$ is smooth, and its reduced branch
+divisor has simple normal crossings, allowing the empty divisor.
+Then, on each connected component of $S$,
+\[
+ c_1(\omega_{S/X})\in
+ 2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+Its spectral point is realized by a polystable Higgs bundle with
+vanishing rational Chern classes.  If $S$ is connected, it can
+be chosen stable for every polarization.
+\end{corollary}
+
+\begin{proof}
+Write $R=c_1(\omega_{S/X})$.  The etale case has $R=0$.
+If $c_2(X)\ne0$ and the cover is ramified, apply
+Theorem~\ref{thm:geometry}.  In its first alternative the
+collinear representation theorem of \cite{Col} gives parity
+on $S$ itself.  In its second alternative the full
+product-quotient theorem of \cite{Prod}, including group
+actions exchanging factors, gives parity on $S$ itself.
+Neither application is an unproved descent of parity from
+$S\times_X X_1$.
+
+If $c_2(X)=0$, the zero-Euler-number argument in \cite[Section 2]{Asm}
+applies without any smoothness assumption on the branch divisor.
+It excludes nonminimal bases in degree greater than one;
+the Kodaira-dimension-one case is a free diagonal quotient
+of a product of curves and is covered by \cite{Prod};
+the remaining possibilities have etale reduced spectra.
+This proves the stated parity in all cases.
+
+Finally choose, on each component of $S$, a holomorphic line
+bundle $M$ with $c_1(M)=R/2$ in rational cohomology, using the
+integral $(1,1)$ theorem.  The Lagrangian normal-bundle identity
+gives $\Td(S)/\pi^*\Td(X)=\exp(-R/2)$.
+Finite flatness and Grothendieck--Riemann--Roch give
+\[
+ \ch(\pi_*M)
+  =\pi_*\exp\bigl(c_1(M)-R/2\bigr)=r.
+\]
+The tautological cotangent multiplication is the desired Higgs
+field.  On a connected component its generic module has rank
+one over the spectral function field, so it has no proper
+nonzero Higgs-invariant subspace.  Each such Higgs bundle is
+stable for every polarization; their direct sum is polystable
+of slope zero.
+\end{proof}
+
+\begin{remark}
+The proof uses smoothness of the full embedded spectral surface
+twice in ways not supplied by smoothness of its normalization:
+it forces the local abelian covers at the crossings to be diagonal
+Kummer covers, and its coordinate algebra forces every partial
+factor product to remain an embedded spectral surface.
+For a cusp of the branch divisor, the cameral local group need
+not be abelian and its ramification curves need not have square
+zero.  The fibration and commuting-inertia argument above does
+not address that case.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Col} Companion note,
+\emph{Collinear smooth spectral covers in residue characteristic two},
+\path{collinear_spectral_parity.tex}.
+\bibitem{Prod} Companion note,
+\emph{Smooth spectral surfaces on quotients of products of curves},
+\path{smooth_spectral_product_quotients.tex}.
+\bibitem{Asm} Companion note,
+\emph{The mixed-characteristic $(0,2)$ spectral question in arbitrary
+rank with smooth branch support},
+\path{higher_rank_smooth_branch_theorem.tex}.
+\end{thebibliography}
+\end{document}

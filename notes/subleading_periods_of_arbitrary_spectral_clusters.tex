@@ -1,0 +1,496 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbf C}
+\title{Subleading periods for spectral clusters of arbitrary multiplicity}
+\date{}
+\begin{document}\maketitle\raggedbottom
+
+Let $C$ be a compact detecting Riemann surface for a smooth projective
+complex $X$, and let $\rho$ be a generically absolutely irreducible
+meromorphic family of determinant-one representations of $\pi_1X$
+on a smooth algebraic parameter curve over a number field $F$.
+Fix a puncture and a uniformizer $t$, replacing $F$ by a finite
+extension to make both rational. All limits below are on this branch.
+We use logarithmic norms with the convention that the real spectral
+forms on the complex side are $-2\operatorname{Re}\lambda$, where
+$D=D_h+\theta+\theta^*$ is the flat connection.
+Write $b_0$ for the spectral datum of the $t$-adic representation,
+with $-\log|t|_0=1$ and trivial valuation on the constants.
+
+Fix a closed labelled spectral path $\eta$ on $C$ on which the distinct
+local sheets of $b_0$ stay separated. Track the whole group of copies
+of one sheet, of any multiplicity $m$. For specializations approaching
+the puncture, take the real period $P_\eta$ of the trace of the
+corresponding cluster, identifying it by the normalized spectra.
+The sheets inside the cluster may split or ramify. All formulas also
+hold for integral sums of these paths, and after multiplication by
+an integer for finite permutations of tracked groups.
+
+\begin{theorem}\label{main}
+There are $n_\eta\in\mathbf Z$ and $c_\eta\in F^*$ such that for
+each archimedean embedding $\sigma:F\to\C$,
+\[
+     P_\eta(h_{\C}(\rho_t))=
+     n_\eta\log|t|+\log|\sigma(c_\eta)|+o(1).
+\]
+At every nonarchimedean place $v$, for all sufficiently small
+$0<|t|_v$ on the branch in the completed algebraic closure,
+\[
+     P_\eta(h_v(\rho_t))=n_\eta\log|t|_v+\log|c_\eta|_v .
+\]
+The latter equality also holds at Berkovich parameters there. The
+ordered pair consists of the order and first nonzero coefficient of
+a product of determinant changes of frame over $F((t))$.
+\end{theorem}
+
+The simple-sheet case, the arc comparison, and its number-field
+consequences are discussed in \cite{Simple}. We give the estimates
+that allow arbitrary internal multiplicities. We recall the arc
+comparison at the end to specify the hypotheses on fields and frames.
+
+\begin{lemma}\label{block}
+Let $T_n\to\infty$ and take harmonic bundles on a fixed coordinate
+disk with $\theta_n=f_n\,dz$. Suppose the normalized eigenvalues of
+$f_n/T_n$ converge uniformly as multisets on compact subsets to
+distinct holomorphic functions $l_a$ with multiplicities $m_a$
+on the disk. On an interior subdisk write $P_{a,n}$ for the
+holomorphic spectral projector for the corresponding cluster.
+Uniformly on compact subdisks,
+\[
+ \|P_{a,n}-P_{a,n}^*\|+\|D_{h_n}P_{a,n}\|=O(e^{-cT_n}),
+ \qquad
+ \|(T_n^{-1}f_n-l_a)P_{a,n}\|=o(1).
+\]
+The constants may depend on the compact subdisk.
+\end{lemma}
+\begin{proof}
+After shrinking disks the cluster centres are separated by a fixed
+gap and each normalized cluster lies in a sufficiently small disk about
+its centre. Uniform bounds for $f_n/T_n$ follow from Simpson's local
+estimate, in the form \cite[Proposition 2.1]{Moch}. The exponential
+comparison of each spectral projector with the orthogonal projection
+onto its range is \cite[Assumption 2.2 and Proposition 2.3]{Moch};
+that proposition allows arbitrary cluster ranks. Taking adjoints
+gives the indicated estimate of $P_{a,n}-P_{a,n}^*$.
+
+Here are details of the derivative and the last estimate that allow
+collisions inside each group. At arbitrary centres $x_n$ of an
+interior compact set use the coordinates $\zeta=T_n(z-x_n)$.
+After translation in the fixed symmetric space of Hermitian norms,
+the harmonic maps on expanding disks have uniformly bounded
+derivatives of every order on compact subdisks in $\zeta$. Indeed
+the preceding Higgs norm bound is a bound for the first derivative
+of the harmonic map in these coordinates. Recenter its value at zero;
+on every fixed disk the image is in a fixed compact ball of the
+finite-dimensional symmetric space. The harmonic map equation in
+smooth local coordinates and interior elliptic estimates then give
+the higher derivative bounds. The rescaled harmonic metrics, their
+Chern connections in local flat frames, and the Higgs coefficients
+consequently have uniform bounds of every fixed order there. The
+spectral projectors have uniform $C^2$ bounds as well by the
+resolvent contour formula for the separated normalized clusters
+(the resolvent is bounded by the adjugate formula). This also
+applies to their adjoints in the rescaled metrics. A bounded Hessian
+and $C^0$ norm $O(e^{-cT_n})$ give a first-derivative bound
+$O(e^{-cT_n/2})$ on smaller disks by the elementary difference
+quotient inequality. Apply this to $P-P^*$ and use
+$D_h^{1,0}P^*=0$ and $D_h^{0,1}P=0$. Returning from $\zeta$ to $z$
+costs a factor $T_n$, absorbed into the exponent.
+
+Passing to a subsequence of the recentered rescalings gives an entire
+harmonic map from $\C$ to the same symmetric space with bounded first
+derivative. Its holomorphic Higgs coefficient $f$ has bounded squared
+norm. The harmonic-bundle Bochner inequality gives
+$\Delta\|f\|^2\ge c_0\|[f,f^*]\|^2$ for an absolute choice of
+normalization $c_0>0$, by the flatness equation and holomorphicity
+of $f$. A bounded-above subharmonic function on $\C$ is constant,
+so $f$ is normal. At $\zeta=0$ its restriction to the eigenspace
+with eigenvalue $\lim l_a(x_n)$ is scalar. The resolvent projectors
+converge to the corresponding orthogonal projections. An alleged
+sequence violating the $o(1)$ estimate would yield a contrary
+limit at zero. This proves the lemma.
+\end{proof}
+
+\paragraph{Lifting a building block to Hermitian norms.}
+Consider the archimedean degeneration along any sequence tending to
+the puncture, with $T_n=-\log|t_n|$. In the harmonic ultralimit
+\cite{Limits}, take an ordinary apartment disk and a flat frame
+adapted to its limiting blocks. The limiting norms on a block
+vary by a scalar primitive $H_a$, with $dH_a=-2\operatorname{Re}(l_a\,dz)$.
+The block has a fixed internally orthogonal basis in the ambient
+split-norm building. Lift all basis vectors to sequences of flat
+vectors $e=e_n$ for the complex representations. Uniformly on a
+compact subdisk in the ultrafilter, for $e$ in the $a$th basis,
+\[
+ T_n^{-1}\log\big(\|e(x)\|/\|e(y)\|\big)
+            =H_a(x)-H_a(y)+o(1).
+\]
+Uniformity follows from the local Lipschitz bounds; convergence on
+a finite net suffices. The normalized log Gram volumes of these
+bases converge to those of orthogonal nonarchimedean bases. This
+last statement follows from the exterior-power description of the
+ultralimit norms.
+
+For $j\ne a$, choose a fixed short segment $x(s)$ starting at $x$
+with $(H_j-H_a)'\ge\epsilon>0$, possible because the two real
+differentials differ. The same segment direction and length work
+in a neighborhood of $x$. For $y=P_{j,n}e$ along the segment,
+flatness of $e$ gives
+\[
+ D_{h_n,s} y=-(\theta_n(\dot x)+\theta_n(\dot x)^*)y
+                                   + O(e^{-cT_n})\|e\|.
+\]
+Indeed $P_{j,n}$ commutes with the Higgs coefficient, its
+commutator with the adjoint is exponentially small by the first
+estimate of Lemma~\ref{block}, and its covariant derivative has
+the same bound. By the last estimate in that lemma,
+\[
+ (\|y\|)'\ge (T_n H_j'-o(T_n))\|y\|-Ce^{-cT_n}\|e\|
+\]
+almost everywhere. Integrating backwards from the end $s=L$,
+using $\|y(L)\|\le C\|e(L)\|$, gives
+\[
+  \|P_{j,n}e(x)\|/\|e(x)\|
+       \le \exp(-\epsilon L T_n+o(T_n))+
+                              O(\exp(-cT_n+o(T_n))).
+\]
+For the integral error use
+$\|e(x(s))\|/\|e(x)\|\le
+\exp(T_n(H_a(x(s))-H_a(x))+o(T_n))$ uniformly for $0\le s\le L$.
+A finite cover gives uniform exponential estimates on the smaller
+compact part of the disk.
+
+Put $w=e_{a,1}\wedge\cdots\wedge e_{a,m_a}$. Orthogonality of the
+basis in the limiting block gives
+$\prod_i\|e_{a,i}\|/\|w\|=\exp(o(T_n))$. Multilinearity now shows
+that $w$ differs from $\bigwedge_iP_{a,n}e_{a,i}$ by an exponentially
+small fraction of $\|w\|$. The latter vector belongs to the
+determinant line of the actual cluster. The induced Higgs coefficient
+on this line is exactly the trace on that cluster, regardless of
+nilpotents or branching within it. Applying the flat-vector identity
+for $d\log\|w\|$ in the exterior power and its $O(T_n)$ Higgs norm
+bound gives, with unscaled differentials,
+\[
+ d\log\|w\|=-2\operatorname{Re}\tr\bigl(\theta_n|_{\operatorname{im}P_{a,n}}\bigr)
+                                               +O(e^{-c'T_n}).
+\]
+No spectral gap for this determinant eigenvalue in the entire
+exterior power is necessary.
+
+\paragraph{Comparison on a closed path.}
+Over $F((t))$ take ordinary block charts along $\eta$ for an
+equivariant minimizing map, by projecting the asymptotic building
+map to the closed smaller-field building. Bases over the smaller
+field and their stability on smaller disks are supplied by
+\cite[ordinary frames and the repeated-cluster theorem]{Units}.
+Truncate their entries sufficiently far in $t$ to use meromorphic
+frames over $F(t)$; the strict off-block gaps persist. Let $g$ be
+the product of determinants of the matching diagonal changes of basis,
+including the word returning the final frame to the initial chart.
+Thus $g(t)=c_\eta t^{n_\eta}(1+O(t))$ as a meromorphic germ at the
+puncture, also if some matrix entries of $\rho$ are algebraic
+functions there. The product is invariant modulo $1+\mathfrak m_t$
+under changes of block charts, bases and minimizing map, including
+base change to the ambient asymptotic field \cite{Units}.
+
+For the lifted archimedean frames at an overlap the wedge of the old
+block equals its diagonal determinant times the wedge of the new
+block up to an exponentially small relative norm. Indeed every
+off-block component is a strict contraction in the limiting norm,
+in both directions of change of basis. Expanding the wedge in the
+adapted basis gives a strict gap for all terms involving such
+components. This transfers to exponential decay in the complex
+norm. The determinant comparison within the two matched blocks
+has no such loss. The norm ratio statement follows from the
+reverse triangle inequality. The integrated unscaled estimates
+above therefore telescope to the logarithmic absolute value of
+the product of the lifted diagonal determinants, with error $o(1)$.
+The congruence of that product with $g$ in the limit valued field
+means that their quotient differs from one by a quantity
+exponentially small on an ultrafilter-large set. Consequently the
+same formula holds for $\log|g(t_n)|$. Starting with any allegedly
+failing sequence and taking an ultralimit proves ordinary convergence.
+
+At a finite place take a sequence with $T_n=-\log|t_n|_v\to\infty$.
+The bounded scaled generator displacements and centred basepoints
+give the same $t$-adic subfield and limiting representation, including
+when the residue degrees or ramification indices of the specializations
+vary. Absolute irreducibility over the function field bounds the
+basepoint using a basis of word matrices, whose inverse determinant
+has finite pole order. The nonarchimedean ordinary-block transfer
+of \cite[repeated-cluster theorem]{Units} gives exact telescope
+of the determinant heights for the nearby split norms on the compact
+path. One can lift the limiting block charts first and use the
+two-endpoint ordinary-frame comparison on each smaller disk: errors
+in scaled endpoint norms and the nearby cluster forms tend to zero,
+whereas each cross-block gap is strict. The determinant product
+has quotient with $g(t_n)$ congruent to one in the limit field and
+hence absolute value exactly one at $v$ on an ultrafilter-large
+set. Also $|g(t_n)|_v=|c_\eta t_n^{n_\eta}|_v$ there by convergence
+of the local meromorphic expansion. A sequence of violations is
+impossible. Classical density and continuity give the Berkovich
+assertion. The archimedean and nonarchimedean normalized spectra
+and cluster markings used here converge to the same $b_0$ by the
+harmonic comparison in \cite{Limits}.
+
+\begin{corollary}
+Suppose the indicated integral combination of persistent periods
+vanishes in a neighborhood of $b_0$ on the complex Hitchin image.
+Then $n_\eta=0$ and $|\sigma(c_\eta)|=1$ for every archimedean
+embedding. If $c_\eta$ is real in one embedding then $c_\eta=\pm1$,
+and its period vanishes exactly near the puncture at every finite
+place. More generally any nonzero finite-place correction requires
+a place split over the maximal real subfield of the CM field
+$\mathbf Q(c_\eta)$.
+\end{corollary}
+\begin{proof}
+The complex image is conical. Apply the relation to the normalized
+spectra and multiply by $T_n$, using linearity of the marked periods
+under real dilation. Theorem~\ref{main} then gives the two assertions
+about $n_\eta$ and the conjugates. If $c_\eta\ne\pm1$, all conjugates
+of $c_\eta+c_\eta^{-1}$ are real and strictly between $-2$ and $2$.
+Thus $\mathbf Q(c_\eta)$ is totally imaginary quadratic over this
+totally real subfield. Conjugation takes $c_\eta$ to its inverse and
+therefore its valuations at conjugate places have opposite signs.
+At a place fixed by conjugation they are zero.
+\end{proof}
+
+\section*{Conjugate offsets at one fixed prime}
+Write $D_s$ for the dilation by $s>0$ on sheets. Fix a closed
+parameter locus of the Betti variety defined over $\mathbf Q$.
+Use a graph of determining character functions and affine coordinates
+defined over $\mathbf Q$, on a zero stratum on which the graph is a
+closed subvariety $W$ of a split torus. We can use any closed
+$\mathbf Q$-subvariety of this stratum. All geometric components
+of $W$ are included. Write $\Sigma_p,\Sigma_0$ for its
+tropicalizations at $p$ and at the trivial valuation. Use
+$v_p=-\log|\cdot|_p$, and write $h_p^T,h_0^T$ for the induced
+spectral maps. Fix $w\in\Sigma_0\cap\mathbf Q^m$ and
+$b=h_0^T(w)$. Let $P=(P_1,\ldots,P_k)$ be integral combinations
+of persistent cluster periods vanishing on the complex Hitchin
+image near $b$. Transport the marks under dilation. Define
+\[
+ S_w=\{z\in\mathbf R^m:Rw+z\in\Sigma_p\text{ for all }R\gg1\}.
+\]
+This is the section at height one of the translated tangent cone
+at $(w,0)$ of the homogeneous tropicalization.
+
+\begin{theorem}\label{symmetry}
+For $z\in S_w$, $P(h_p^T(Rw+z))$ is independent of sufficiently
+large $R$ and is constant on each connected component of $S_w$ as
+a function of $z$. Its finite set of values $A_w$ satisfies
+\[
+                          A_w=-A_w .
+\]
+If $S_w$ is connected, then $P(D_t h_p^T(y/t))=0$ throughout
+a neighborhood of $(w,0)$ in the homogeneous tropicalization
+with $t>0$. This holds, in particular, if the initial degeneration
+$\operatorname{in}_w^{\rm triv}W$ is geometrically connected.
+If the zero set of these periods in the admissible spectral locus
+agrees locally with the complex Hitchin image, then every arithmetic
+value in this neighborhood occurs over $\mathbf C$ at its original
+scale.
+\end{theorem}
+\begin{proof}
+The constant-offset theorem of \cite{Offsets} gives
+$P(h_p^T(Rw+z))=F(z)$ for $R$ sufficiently large on each bounded
+window in $S_w$. Here $F$ is constant on its finitely many
+connected components. Indeed the central spectral map takes
+values in the complex image by \cite{Limits}, so all its
+directional derivatives after applying $P$ vanish there and
+$P(b)=0$. The same theorem gives
+$P(D_t h_p^T(y/t))=tF((y-w)/t)$ near $(w,0)$ with $t>0$.
+
+We give the geometric description of $S_w$ needed to test every
+component with algebraic arcs. Choose $N>0$ with $Nw$ integral.
+Over $\mathbf Q$ take the closure $\mathcal W$ of
+$(s^{-Nw}W,s)$ inside $\mathbf G_m^m\times\mathbf A^1$.
+With reduced structures its special fibre $Z$ is the support of
+$\operatorname{in}_w^{\rm triv}W$. One has
+\[
+                         S_w=\operatorname{Trop}_p Z.
+\]
+In one direction, for $z\in S_w$ take $s=p^n$ and
+$R=Nv_p(s)$. Lift $Rw+z$ to the analytic torus and translate
+by $s^{-Nw}$. The translated coordinates have valuation vector
+$z$ and remain in a compact polyannulus. A cluster point in
+$\mathcal W^{\rm an}$ has $s=0$ and valuation vector $z$.
+For the converse, the $\overline{\mathbf Q}$-points of $Z$,
+in a chosen $p$-adic embedding, have dense valuation vectors in
+$\operatorname{Trop}_p Z$. This follows from density of classical
+analytic points and approximation on smooth algebraic charts, by
+passing to the smooth locus of each reduced component.
+
+Every such algebraic point $a$ admits a horizontal algebraic
+curve germ through $(a,0)$ in $\mathcal W$: take an irreducible
+component through this point, which dominates the parameter line
+by construction, and cut by general hyperplanes through the point.
+Choose a normalized branch of the curve that is horizontal, and
+spread it over a number field. After a finite cover of the curve,
+its generic character is represented by a semisimple direct sum
+of absolutely irreducible matrix representations, and all of these
+families are meromorphic at the chosen end. Indeed a semisimple
+representative and an irreducible decomposition exist over the
+algebraic closure of the function field and involve only finitely
+many coefficients. After further finite extension and normalization
+we may use a uniformizer $\tau$ with $s=\tau^e$: adjoin an $e$th
+root of $s$, where $e$ was its order on the branch, and split the
+residue extension. Thus for all sufficiently small
+$\tau\ne0$ the original coordinate valuations are
+\[
+                      eN v_p(\tau)\,w+v_p(a).
+\]
+The scalar $v_p(\tau)$ takes every sufficiently large positive
+real value on Berkovich annuli, or one may use density and
+polyhedral closedness. Hence $v_p(a)\in S_w$.
+This proves the displayed identity since $S_w$ is closed. It
+also shows that every component of $S_w$ is reached by one
+of the algebraic arcs, because the finitely many components
+are relatively open.
+
+Take such an arc and enlarge its field of definition to a normal
+number field $F/\mathbf Q$, containing its branch data and $a$.
+The cluster traces on the direct sum add: on each ordinary path
+sum the traces in the matching groups of every summand, omitting
+summands of multiplicity zero there. Hence the two expansions of
+Theorem~\ref{main} apply to their sum by multiplying its leading
+coefficients. For each $i$ they give a number $c_i\in F^*$, with
+zero logarithmic slope and $|\sigma c_i|=1$ at all complex
+embeddings. The central value of the arc with parameter $\tau$
+is $D_{eN}b$; the vanishing hypothesis transports from $b$ by
+conicity. Fix a complex embedding and let $\kappa\in
+\operatorname{Gal}(F/\mathbf Q)$ be its complex conjugation.
+Then $\kappa c_i=c_i^{-1}$ for every $i$ simultaneously.
+Conjugating all coefficients of the chosen arc, frames and
+uniformizer preserves the carrier $W$ and the vector $w$;
+the trivially valued building and its labelled periods are
+carried isometrically to the same central spectrum. At the
+chosen $p$-adic embedding the original arc therefore realizes
+$F(v_p(a))=(\log|c_i|_p)_i$, and its conjugate realizes
+$F(v_p(\kappa a))=-(\log|c_i|_p)_i$. This proves the symmetry.
+
+Geometric connectedness of $Z$ gives connectedness of its
+analytification and of its tropicalization. A centrally symmetric
+singleton consists of zero. The formula with $t>0$ proves
+vanishing on the stated neighborhood, and positive conicity of
+the complex Hitchin image gives the final assertion.
+\end{proof}
+
+\begin{corollary}\label{intrinsicsym}
+Take the whole character variety, or any closed carrier defined
+over $\mathbf Q$. Fix a central spectral value $b$ and a finite
+tuple $P$ of integral combinations of persistent cluster periods
+defined near $b$ and vanishing there on the full complex image.
+Use the labeling at $D_{1/R}a$ to compute the unscaled period
+$R P(D_{1/R}a)$. Consider the set $C_{b,p}$ of all possible
+limits of these vectors along sequences $R\to\infty$,
+$a\in h_p(W^{\rm an})$ and $D_{1/R}a\to b$. Then
+\[
+          C_{b,p}\text{ is finite},\qquad C_{b,p}=-C_{b,p}.
+\]
+Each of its elements is realized exactly at every sufficiently
+large real scale $R$, with a choice of normalized spectra
+converging to $b$. In particular, if the periods of all the
+nearby normalized arithmetic spectra belong to a fixed pointed
+closed cone, then they vanish throughout a neighborhood of $b$
+for all sufficiently large scales.
+\end{corollary}
+\begin{proof}
+First the symmetry conclusion of Theorem~\ref{symmetry} holds
+at every $w$ in the finite-coordinate central tropicalization,
+even when $w$ is irrational. In a small ball at $(w,0)$ use
+the finite piecewise linear subdivision from \cite[proof of
+the constant-offset theorem]{Offsets}. Refine by the equality
+hyperplanes of possible period formulas. The central faces
+are rational in their $w$-coordinates (the factor $\log p$
+in the nonzero-height slopes has no bearing here). Choose a
+rational $w'$ close to $w$ in the relative interior of the
+same central face and ball. The translated tangent cones and
+their subdivisions agree. On each incident cone the linear
+period formula vanishes on that central face. Its translates
+at $(w,0)$ and $(w',0)$ therefore give exactly the same function
+on the common tangent cone. The central spectra of both points
+belong to the chosen marking neighborhood by continuity.
+The rational theorem gives the assertion at $w$.
+
+For intrinsic spectra the uniform finite-offset theorem
+\cite[intrinsic corollary]{Offsets} first supplies a single finite
+set containing the unscaled tuples on a compact neighborhood of
+$b$ for all large $R$. Along a sequence obtaining a chosen limit,
+the tuple is consequently eventually equal to it. Pass to a
+subsequence of the normalized vectors of determining and affine
+coordinate valuations converging in the extended tropicalization;
+their lower bounds follow from spectral properness. The limiting
+point has spectrum $b$ by the hybrid comparison. If a coordinate
+tends to $+\infty$, use the extended-coordinate reduction in
+the proof of the same intrinsic corollary: in a smaller box
+one may set all such coordinates to $+\infty$ without changing
+the normalized period tuple. Briefly, in any of the finitely
+many affine cells reaching the limiting point there is a
+recession direction positive on all the unbounded entries
+and zero on the bounded coordinates and the height. The
+bounded normalized period formula along this direction is
+constant, and its limit lies in the indicated zero stratum.
+The remaining finite-coordinate central point is $w$ with
+$h_0^T(w)=b$. This zero stratum is defined over $\mathbf Q$
+because the coordinates were chosen rationally.
+
+The local formula of Theorem~\ref{symmetry} expresses the
+unscaled tuple as $F(z)$ for some $z\in S_w$. Its negative
+also occurs at some $z'\in S_w$ by the finite-coordinate
+argument. For either chosen vector, the valuations $Rw+z$
+or $Rw+z'$ belong to the arithmetic tropicalization for all
+sufficiently large $R$, give the required exact unscaled
+tuple, and have normalized spectra tending to $b$. This proves
+all but the pointed-cone assertion. In a pointed cone a vector
+whose negative also belongs to it is zero. A sequence of
+violations in shrinking neighborhoods at diverging scales
+would give a nonzero member of $C_{b,p}$ by uniform finiteness.
+\end{proof}
+
+The same algebraic conjugation gives an averaging identity on a
+single orbit of ends even without a tropical chart. For a family
+over $\mathbf Q$ and a closed puncture, take one branch and a
+normal number field $F$ containing all its matrix and local
+parameter data. For a fixed globally continued scalar period
+that has the same central marking at all the conjugate ends, its
+terminal constants have sum
+\[
+       \sum_{\sigma:F\hookrightarrow\overline{\mathbf Q}_p}
+           \log|\sigma c|_p
+          =\log|N_{F/\mathbf Q}c|_p=0.
+\]
+Indeed the rational norm has ordinary absolute value one.
+If the parameter curve is geometrically connected and this
+period is single-valued and pluriharmonic throughout its
+analytification, with sublogarithmic growth at every puncture,
+it vanishes identically on the curve. The absolute value of the
+period extends subharmonically across the punctures by annular
+comparison \cite[corollary on compact excursions]{Units}. It
+is constant by the maximum principle on the proper completion;
+connectedness gives a single signed constant. The displayed sum
+forces this constant to vanish. General period markings may
+have monodromy or cease to exist at sheet collisions.
+
+\begin{thebibliography}{9}
+\bibitem{Offsets}\href{constant_normal_offsets_on_tropical_initial_degenerations.tex}
+{Constant normal offsets on tropical initial degenerations}, project note.
+\bibitem{Limits}\href{asymptotic_complex_and_building_hitchin_images.tex}
+{Limits of the complex and building Hitchin images}, project note.
+\bibitem{Moch} T. Mochizuki,
+\href{https://arxiv.org/abs/1508.05997}{Asymptotic behaviour of
+certain families of harmonic bundles on Riemann surfaces},
+J. Topol. 9 (2016), 1021--1073.
+\bibitem{Simple}\href{archimedean_subleading_hitchin_periods_and_cm_offsets.tex}
+{Archimedean subleading Hitchin periods and CM offsets}, project note.
+\bibitem{Units}\href{analytic_units_for_periods_of_reduced_building_spectra.tex}
+{Analytic units and balancing for persistent periods of building spectra},
+project note.
+\end{thebibliography}
+\end{document}

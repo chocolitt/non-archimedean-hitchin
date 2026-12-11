@@ -1,0 +1,315 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Bld}{\mathscr B}
+
+\title{The wild metaplectic class is not the ramification-parity class}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We give two irreducible $\SL_3(\Q_2)$ representations on the same
+smooth projective bielliptic surface.  They have the same harmonic
+norm map and the same connected, smooth, full, reduced, finite
+spectral surface, which is \emph{\'etale}.  Their pulled-back wild
+metaplectic classes nevertheless differ on a free integral
+two-cycle.  This rules out identifying the raw wild class with
+ramification parity, even after passing to constant
+$\C^\times$-coefficients.  The representations are not strongly
+irreducible, and the example does not rule out a comparison
+restricted to strongly irreducible branched spectra or involving
+an additional relative correction.
+
+\section{The normalized central extension}
+
+Put $F=\Q_2$.  For the diagonal torus of $\SL_3$, the cocharacter
+lattice and a Weyl-invariant integral quadratic form are
+\[
+ \Lambda=\{(n_0,n_1,n_2)\in\Z^3:\textstyle\sum n_i=0\},
+ \qquad Q(n)=\frac12\sum_i n_i^2.
+\]
+The form is integral on $\Lambda$, and equals $1$ on every coroot.
+Let the central extension of $\SL_3$ by $K_2$ be the one classified
+by $Q$, and push out on $F$-points by the quadratic Hilbert symbol
+\[
+ K_2(F)\longrightarrow\mu_2,\qquad
+ \{a,b\}\longmapsto(a,b)_2.
+\]
+This is the standard normalized Matsumoto double cover; the
+classification and normalization are described in
+\cite[Introduction and Section 4]{BD}.  Denote its class by
+\[
+ \kappa\in H^2(\SL_3(F)^\delta,\mu_2),
+\]
+where the superscript $\delta$ means that we use ordinary group
+cohomology of the underlying discrete group when pulling back a
+Betti representation.  Its pushout along
+$\mu_2\hookrightarrow\C^\times$ is denoted by $\kappa_{\C^\times}$.
+Coefficients $\C^\times$ in this note are \emph{constant}, or
+locally constant, coefficients, not the sheaf $\mathcal O^\times$
+of holomorphic units.
+
+For $n\in\Lambda$ write
+$n(a)=\diag(a^{n_0},a^{n_1},a^{n_2})$.
+The polar form of $Q$ is $B_Q(n,m)=n\cdot m$.  The torus
+commutator formula is
+\begin{equation}\label{eq:commutator}
+ [\widetilde{n(a)},\widetilde{m(b)}]
+       =(a,b)_2^{\,n\cdot m}.
+\end{equation}
+The commutator is independent of the chosen lifts.  This is the
+Hilbert-symbol pushout of the $K_2$ commutator formula;
+see \cite[Section 4.2]{Weissman}.  It applies in residue
+characteristic two; no tameness assumption is being made.
+
+We shall use
+\begin{equation}\label{eq:hilbert}
+ (-1,-1)_2=-1,\qquad (2,2)_2=1,\qquad (-2,-2)_2=-1.
+\end{equation}
+For example, $(-1,-1)_2=-1$ follows from the impossibility of
+$x^2+y^2=-1$ over $\Q_2$: for integral $x,y$ reduce modulo $4$;
+if either has a denominator, clear the least common power of $2$
+and compare valuations of a sum of two squares, at least one of
+which is odd.  Also $2=1^2+1^2$ is a norm from $\Q_2(i)$, so
+$(-1,2)_2=1$.  Bilinearity, symmetry, and
+$(a,a)_2=(a,-1)_2$ give the other two identities.
+
+\section{A bielliptic surface and two representations}
+
+Let
+\[
+ \zeta=e^{2\pi i/3},\qquad
+ E_1=\C/(\Z+i\Z),\qquad
+ E_\zeta=\C/(\Z+\zeta\Z),\qquad Y=E_1\times E_\zeta.
+\]
+The automorphism
+\[
+ \tau(z_1,z_2)=(z_1+1/3,\zeta z_2)
+\]
+has order three and acts freely on $Y$.  Set
+$X=Y/\langle\tau\rangle$.  This is a smooth projective surface,
+and $Y\to X$ is a connected degree-three \emph{\'etale} cover.
+
+On the universal cover $\C^2$, a lift of $\tau$ satisfies
+$\tau^3=T_{1,0}$, the unit translation in the first elliptic
+factor.  If $T_u$ denotes translation by
+$u\in\Z+\zeta\Z$ in the second factor, then
+\begin{equation}\label{eq:group-relations}
+ \tau T_u\tau^{-1}=T_{\zeta u}.
+\end{equation}
+Together with the commuting translations in the two factors,
+these give the deck group $\pi_1(X)$ of $\C^2\to X$.
+
+For $i\in\Z/3\Z$, define
+\[
+ \ell_i(z)=2\Rea(\zeta^iz).
+\]
+Their sum is zero, and they are integer-valued on the second
+elliptic lattice.  More explicitly,
+\begin{equation}\label{eq:ell}
+ (\ell_0,\ell_1,\ell_2)(m+n\zeta)
+       =(2m-n,-m-n,-m+2n).
+\end{equation}
+For $b\in\{2,-2\}$ set
+\[
+ D_b(u)=\diag\bigl(b^{-\ell_0(u)},b^{-\ell_1(u)},b^{-\ell_2(u)}\bigr).
+\]
+Use the permutation matrix
+\begin{equation}\label{eq:P}
+ P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},
+ \qquad Pe_i=e_{i-1}\quad (i\bmod3).
+\end{equation}
+Then $P^3=I$, $\det P=1$, and
+\[
+ PD_b(u)P^{-1}=D_b(\zeta u),
+\]
+because $\ell_i(\zeta u)=\ell_{i+1}(u)$.  Consequently the formulas
+\begin{equation}\label{eq:rho}
+ \rho_b(T_u)=D_b(u),\qquad \rho_b(\tau)=P,
+ \qquad \rho_b(T)=I\ \text{for first-factor translations }T
+\end{equation}
+define representations $\rho_b:\pi_1(X)\to\SL_3(F)$.
+In particular the relation $\tau^3=T_{1,0}$ is respected.
+
+Both representations are unbounded and absolutely irreducible.
+Indeed, $D_b(1)$ and $D_b(\zeta)$ have valuation vectors
+$(-2,1,1)$ and $(1,1,-2)$.  These span the cocharacter space of
+the diagonal torus $T$, and $b$ is not a root of unity.  More
+explicitly, a character of $T$ trivial on both elements has
+exponent vector satisfying
+\[
+ -2m_0+m_1+m_2=0,\qquad m_0+m_1-2m_2=0,
+\]
+so $m_0=m_1=m_2$ and the character is trivial.  Thus their
+Zariski closure is $T$.  The permutation $P$ acts transitively on
+the three weight lines, proving absolute irreducibility.  The
+full Zariski closure is $T\rtimes\langle P\rangle$, which is
+reductive.  On $\pi_1(Y)$ the representations become diagonal;
+they are therefore not strongly irreducible.
+
+\section{An identical harmonic norm map and connected spectrum}
+
+Normalize $v_2(2)=1$ and let $g$ act on additive norms by
+\begin{equation}\label{eq:norm-action}
+ (g\nu)(v)=\nu(g^{-1}v).
+\end{equation}
+On $\C^2$ define the determinant-normalized split norm
+\begin{equation}\label{eq:norm}
+ \nu_{z_2}\Bigl(\sum_i c_ie_i\Bigr)
+       =\min_i\{v_2(c_i)+\ell_i(z_2)\}.
+\end{equation}
+Since $v_2(b)=1$ for both choices of $b$, the representation
+$D_b(u)$ sends $\nu_{z_2}$ to $\nu_{z_2+u}$.
+Moreover $P\nu_{z_2}=\nu_{\zeta z_2}$, by
+\eqref{eq:P}.  First-factor translations act trivially on both
+sides.  Thus \eqref{eq:norm} is equivariant for \emph{both}
+$\rho_2$ and $\rho_{-2}$, with exactly the same norm map.
+It is affine into one apartment, hence pluriharmonic.
+
+Using $\lambda_i=2\partial\ell_i$, its spectral one-forms on $Y$
+are
+\begin{equation}\label{eq:forms}
+ \lambda_i=2\zeta^i\,dz_2,\qquad i=0,1,2.
+\end{equation}
+The three graphs in $T^*Y$ are disjoint: every difference is a
+nonzero constant multiple of the nowhere-zero covector $dz_2$.
+The cotangent lift of $\tau$ sends the graph of $\lambda_i$ to
+the graph of $\lambda_{i-1}$, since it multiplies the coefficient
+of $dz_2$ by $\zeta^{-1}$.  Their disjoint union therefore descends
+to a closed embedded spectral surface
+\[
+ \pi:S\hookrightarrow T^*X\longrightarrow X.
+\]
+Every orbit meets the graph of $\lambda_0$ exactly once.  Thus
+$S\simeq Y$, under which $\pi$ is the original degree-three
+\'etale quotient map.  In particular $S$ is connected, smooth,
+full, reduced, and finite over $X$, and
+\begin{equation}\label{eq:Rzero}
+ R_\pi=0.
+\end{equation}
+The spectral surface is the same for the two representations.
+
+\section{The wild class changes while ramification remains zero}
+
+\begin{theorem}\label{thm:mismatch}
+For the preceding surface and representations,
+\[
+ \pi^*\rho_2^*\kappa=0,
+ \qquad
+ \pi^*\rho_{-2}^*\kappa_{\C^\times}\ne0.
+\]
+The second class evaluates to $-1$ on the integral elliptic-curve
+cycle $\{y_1\}\times E_\zeta\subset S\simeq Y$, although
+$R_\pi=0$.
+\end{theorem}
+\begin{proof}
+The two fundamental generators of $E_\zeta$ have images
+\[
+ D_b(1)=\diag(b^{-2},b,b)=n(b),\qquad
+ D_b(\zeta)=\diag(b,b,b^{-2})=m(b),
+\]
+where
+\[
+ n=(-2,1,1),\qquad m=(1,1,-2),\qquad n\cdot m=-3.
+\]
+By \eqref{eq:commutator} and \eqref{eq:hilbert}, arbitrary lifts
+of these two commuting matrices have commutator
+\[
+ (b,b)_2^{-3}
+ =\begin{cases}1,&b=2,\\-1,&b=-2.\end{cases}
+\]
+For a central extension pulled back to $\pi_1(E_\zeta)=\Z^2$,
+this commutator is precisely the evaluation of the extension
+class on its oriented fundamental two-cycle.  In particular
+the value $-1$ survives pushout to constant $\C^\times$-coefficients.
+The class of the displayed elliptic curve is a free integral
+homology class in the abelian surface $Y$.
+
+For $b=2$, choose lifts of $D_2(1)$ and $D_2(\zeta)$; the formula
+shows that they commute.  Together with the identity lifts of
+the first-factor generators they define a splitting over
+$\pi_1(Y)=\Z^4$.  This proves the first assertion, already with
+$\mu_2$-coefficients.
+\end{proof}
+
+\section{Integral units versus the Siegel--Levi extension}
+
+The preceding wild cover is already nonsplit on
+$\SL_3(\Z_2)$, even after pushout to $\C^\times$.  For example,
+the commuting integral matrices
+\[
+ A=\diag(-1,-1,1),\qquad B=\diag(1,-1,-1)
+\]
+are $\alpha_1^\vee(-1)$ and $\alpha_2^\vee(-1)$ for the two
+simple coroots.  Since
+$B_Q(\alpha_1^\vee,\alpha_2^\vee)=-1$, their lifts have
+commutator $(-1,-1)_2^{-1}=-1$.  Multiplying lifts by complex
+scalars cannot change this commutator.
+
+This must be distinguished from pulling back the symplectic
+metaplectic cover along the Siegel--Levi embedding
+\[
+ \GL_r(F)\longrightarrow\mathrm{Sp}_{2r}(F),\qquad
+ g\longmapsto\diag(g,g^{-t}).
+\]
+In the usual normalization, its cocycle is
+$(\det g,\det h)_2$.  The normalized Weil factor trivializes this
+cocycle with $\C^\times$-coefficients.  One can also see the
+splitting directly from the Schr\"odinger model: remove the
+scalar factor depending on $\det g$ from the Levi action, leaving
+an honest change-of-variables representation.  See
+\cite[Section 6.3]{Trias}.  On $\SL_r(F)$ the determinant cocycle
+is already identically $1$.  Hence this pullback is not the
+normalized Matsumoto double cover used above.
+
+\begin{remark}
+Theorem~\ref{thm:mismatch} disproves the uncorrected comparison
+\[
+ [R_\pi]\bmod2\stackrel{?}{=}\pi^*\rho^*\kappa,
+\]
+as well as its constant-$\C^\times$ version or merely its
+evaluation on free integral two-cycles.  The $2$ versus $-2$
+comparison isolates the problem: unit monodromy changes the
+wild class without changing the harmonic norm map or spectral
+geometry.  It does not exclude a new class involving a relative
+correction, nor a statement restricted to strongly irreducible
+branched spectra.  In particular it is not a counterexample to
+the original ramification-parity question.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BD}
+J.-L.~Brylinski and P.~Deligne,
+\emph{Central extensions of reductive groups by $K_2$},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{94} (2001), 5--85.
+\href{https://www.numdam.org/item/PMIHES_2001__94__5_0.pdf}{Primary text}.
+
+\bibitem{Weissman}
+M.~H.~Weissman,
+\emph{Metaplectic tori over local fields},
+Pacific J. Math. \textbf{241} (2009), 169--200.
+\href{https://arxiv.org/pdf/0802.4086}{Author's preprint}.
+
+\bibitem{Trias}
+J.~Trias,
+\emph{On the rationality of the Weil representation and the local
+theta correspondence}, Section 6.3.
+\href{https://jtrias.xyz/rational_weil.pdf}{Author's text}.
+\end{thebibliography}
+\end{document}

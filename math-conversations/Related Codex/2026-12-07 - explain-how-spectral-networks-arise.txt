@@ -1,0 +1,354 @@
+Explain how spectral networks arise
+===================================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-12-07 00:11 EST ──
+
+I want to learn more about spectral networks. How would one come up with them in the first place? Seems a bit mysterious.
+
+
+── ASSISTANT UPDATE   ·   2026-12-07 00:11 EST ──
+
+I’ll work from the simplest example where spectral networks arise and check the original papers for what motivated the construction.
+
+
+── ASSISTANT UPDATE   ·   2026-12-07 00:11 EST ──
+
+The key question is why a crossing sometimes creates a new wall. I’m using the visualization skill to make that visible alongside the algebra that forces it.
+
+
+── ASSISTANT UPDATE   ·   2026-12-07 00:13 EST ──
+
+The Airy integral explains why three walls leave a branch point. The extra wall at a crossing comes from a different requirement. Transport along two homotopic paths has to agree, and you can see exactly which term goes missing.
+
+
+── ASSISTANT   ·   2026-12-07 00:15 EST ──
+
+I think the most natural way to invent spectral networks is to start with **Picard–Lefschetz theory in a family**, and ask what happens when you have more than two critical points.
+
+There is a rather lovely moment where the seemingly peculiar combinatorial rules for spectral networks become almost inevitable.
+
+This is a mathematical reconstruction of the idea. Gaiotto, Moore and Neitzke originally arrived at it through supersymmetric field theory.
+
+## 1. Start with the Airy function
+
+Consider the integral
+\[
+I_\Gamma(z)=\int_\Gamma e^{f_z(t)/\hbar}\,dt,
+\qquad f_z(t)=zt-\frac{t^3}{3}.
+\]
+
+Suppose we want to understand this integral by steepest descent, as \(z\) varies.
+
+The critical points are \(t_\pm=\pm\sqrt z\). So already we have a spectral curve
+\[
+\Sigma=\{t^2=z\}\longrightarrow\mathbb C_z.
+\]
+
+The corresponding critical values are
+\[
+S_\pm(z)=\pm\frac23z^{3/2}.
+\]
+
+Now, generically, the two critical points give us two Lefschetz thimbles, hence a distinguished basis of a relative homology group.
+
+**Where does this basis jump as we vary \(z\)?**
+
+A steepest descent trajectory preserves \(\operatorname{Im}(f_z/\hbar)\). Thus a trajectory connecting the two critical points can occur only when
+\[
+\operatorname{Im}\left(\frac{S_+(z)-S_-(z)}{\hbar}\right)=0.
+\]
+
+For positive real \(\hbar\), this gives precisely three rays emanating from the origin.
+
+Move \(z\) across the positive real ray in the picture below. Watch what happens to the blue integration contour.
+
+[Visualization: airy-thimbles.html]
+
+The difference between the two limiting blue contours is, up to sign, the orange contour. This is the Picard–Lefschetz transformation
+\[
+\Gamma_+\longmapsto\Gamma_+\pm\Gamma_-.
+\]
+
+So we've just discovered the simplest spectral network. It is the bifurcation diagram, in the **parameter space**, of the steepest descent trajectories in the **integration space**.
+
+This distinction between the two spaces is quite helpful. [Witten’s discussion of the Airy integral](https://arxiv.org/pdf/1001.2933#page=24) is particularly good on this point.
+
+## 2. Forget the integral
+
+Here is the first conceptual leap.
+
+Observe that
+\[
+dS_\pm=\pm\sqrt z\,dz.
+\]
+
+These are precisely the two branches of the tautological one-form \(\lambda=t\,dz\) on the spectral curve.
+
+So to determine the walls, we needed remarkably little information about the original integral. We needed the spectral curve, its tautological one-form, and a phase \(\theta=\arg\hbar\).
+
+Now take an arbitrary spectral curve
+\[
+\Sigma\subset T^*C
+\]
+with local sheets \(\lambda_1,\ldots,\lambda_n\).
+
+Think of these as differentials of hypothetical critical values \(S_i\). The natural generalization of the Airy construction is to draw trajectories satisfying
+\[
+\boxed{e^{-i\theta}(\lambda_i-\lambda_j)(\dot z)
+\in\mathbb R_{>0}.}
+\]
+
+These are the \(ij\)-walls. At a simple branch point, the difference of the two sheets behaves like \(\sqrt z\,dz\), so the same Airy calculation produces three outgoing walls.
+
+In rank two, this is essentially the familiar theory of horizontal trajectories of a quadratic differential.
+
+One subtlety is already visible. Equality of the imaginary parts of two critical values is only a *necessary* condition for a connecting trajectory. We also need an actual Picard–Lefschetz jump. This is why we don't simply draw every possible trajectory.
+
+## 3. Why do new walls spontaneously appear at intersections?
+
+This is my favorite part.
+
+Suppose we have three sheets. Crossing an \(ij\)-wall changes our preferred basis by an elementary unipotent matrix
+\[
+U_{ij}(a)=I+aE_{ij}.
+\]
+
+Imagine that a \(12\)-wall crosses a \(23\)-wall. There is no singularity of the underlying local system at the intersection. Consequently, transporting around either side of the intersection must give the same answer.
+
+But
+\[
+U_{12}(a)U_{23}(b)
+\ne
+U_{23}(b)U_{12}(a).
+\]
+
+The discrepancy is exactly an \(abE_{13}\) term.
+
+Try switching on the additional wall below. The dashed paths represent two homotopic paths along which we compute transport.
+
+[Visualization: spectral-network-joint.html]
+
+The identity that saves us is
+\[
+\boxed{
+U_{12}(a)U_{23}(b)
+=
+U_{23}(b)U_{13}(ab)U_{12}(a).
+}
+\]
+
+Thus **flatness forces an additional jump**. And the trajectory equation tells us where to put it, since
+\[
+\lambda_1-\lambda_3
+=(\lambda_1-\lambda_2)+(\lambda_2-\lambda_3).
+\]
+
+Geometrically, a trajectory connecting saddles \(1\) and \(2\) can concatenate with one connecting \(2\) and \(3\), giving a broken trajectory from \(1\) to \(3\).
+
+You can now imagine discovering the whole recursive construction. Start with the Airy walls at the branch points. Whenever two jumps interact nontrivially, introduce the correction required by consistency. The resulting walls may themselves interact, and so on.
+
+If you're familiar with scattering diagrams or the Kontsevich–Soibelman wall-crossing formalism, the resemblance is quite substantial.
+
+## 4. Why should an algebraic geometer care?
+
+There is another very attractive way to arrive at the problem.
+
+The ordinary spectral correspondence allows us to encode a higher-rank Higgs bundle on \(C\) by a line bundle on \(\Sigma\).
+
+One might ask whether there is a **Betti analogue of the spectral correspondence**. Can we encode a higher-rank local system on \(C\) by a rank-one local system on \(\Sigma\)?
+
+The naive pushforward fails rather badly. Its monodromy is monomial, and it acquires unwanted monodromy around branch points.
+
+But suppose we modify the path-lifting rule. Whenever a path crosses an \(ij\)-wall, in addition to lifting it normally, allow a detour on the spectral cover that changes sheets from \(i\) to \(j\). Weight that detour by the abelian parallel transport along it.
+
+The network tells us exactly which extra terms to include. The consistency identities above are what make the resulting transport homotopy invariant, with an appropriate sign convention at ramification points.
+
+This is the **nonabelianization map** of Gaiotto–Moore–Neitzke. I find it a particularly compelling explanation of why one would want these objects.
+
+## 5. The original physical insight
+
+In the original construction, the sheets of the spectral curve parameterize vacua of a two-dimensional theory depending on \(z\). The analogue of a trajectory connecting two critical points is a BPS soliton interpolating between two vacua.
+
+Fix a phase and ask for the locus of \(z\) where such a soliton exists with central charge of that phase. That locus is the spectral network.
+
+The remarkable further observation is that, as the phase varies, certain finite configurations appearing in these networks encode BPS states of the ambient four-dimensional theory.
+
+## What I'd read
+
+I'd start with these, in this order.
+
+- [Andrew Neitzke, *Lectures on spectral networks*](https://neitzke.github.io/website/talks/sn-lectures.pdf). Particularly §§2–4. A short, mathematically accessible introduction.
+- [Gaiotto–Moore–Neitzke, *Spectral networks*](https://arxiv.org/abs/1204.4824). I'd initially read §§1, 5, 9 and 10, especially the construction of the nonabelianization map.
+- [Hollands–Neitzke, *Exact WKB and abelianization for the \(T_3\) equation*](https://arxiv.org/abs/1906.04271). For the relationship with actual differential equations.
+
+The mental model I'd keep throughout is that **a spectral network is a higher-rank Stokes diagram, equipped with the corrections necessary to make parallel transport consistent**. Once you see it that way, much of the combinatorics becomes quite natural.
+
+
+── USER  2   ·   2026-12-07 00:16 EST ──
+
+Great. But why should they have anything to do with abelianization? Why should abelianization be a thing at all?
+
+
+── ASSISTANT UPDATE   ·   2026-12-07 00:16 EST ──
+
+I’ll unpack why one might expect rank-one data to suffice at all, then work through how a rank-two example actually recovers noncommuting monodromy.
+
+
+── ASSISTANT   ·   2026-12-07 00:18 EST ──
+
+I think the key is to think of abelianization as **taking an associated graded with respect to a filtration that varies from place to place**.
+
+Normally, taking an associated graded loses information. The surprising thing is that, if you have sufficiently many different filtrations available, the extension data you lose in one place can be recovered from the graded pieces elsewhere.
+
+There is a beautiful elementary example that makes this quite explicit.
+
+## 1. Inventing abelianization from scratch
+
+Suppose you have a generic rank-two local system \(E\) on a punctured surface, and you've chosen an eigenline of the local monodromy at each puncture.
+
+Pick an ideal triangulation of the surface.
+
+Inside one triangle, trivialize \(E\), and denote its fiber by \(V\). The three punctures give you three distinct lines
+\[
+A,B,C\subset V.
+\]
+
+Now observe two things.
+
+- **A triangle has no projective moduli whatsoever.** Any three distinct points of \(\mathbb P^1\) are equivalent under \(\mathrm{PGL}_2\).
+- **Along every edge, the local system has a preferred splitting.** For example, along the edge \(AB\), we have \(V=A\oplus B\).
+
+This already suggests that we should be able to describe the local system entirely by *scalar* gluing data.
+
+The question is how to organize those scalars.
+
+## 2. The branched cover emerges automatically
+
+Divide the triangle into three regions, one adjacent to each edge. In these regions, use the respective splittings
+\[
+A\oplus B,\qquad A\oplus C,\qquad B\oplus C.
+\]
+
+When we cross from the first region to the second, there is an extremely natural way to identify the individual summands.
+
+- Identify \(A\) with itself.
+- Identify \(B\) with \(C\) via the canonical isomorphisms
+\[
+B\xrightarrow{\sim}V/A\xleftarrow{\sim}C.
+\]
+
+In other words, **take the associated graded for the filtration \(0\subset A\subset V\)**.
+
+Do this across each of the three walls.
+
+Now follow one of the two summands all the way around the center of the triangle. You'll discover that you come back on the *other* summand!
+
+So the summands naturally live on a double cover of the triangle, branched at its center. And the identifications we've just constructed give a rank-one local system upstairs.
+
+There's a small sign subtlety. Going around twice acts by \(-1\), so strictly speaking we get a twisted rank-one local system.
+
+We've invented both the spectral cover and the spectral network using nothing more than three lines in a two-dimensional vector space.
+
+## 3. But haven't we thrown away information?
+
+This is the really nice part.
+
+Take \(v\in B\), and suppose we want to transport it from \(x\) to \(y\) in the picture below.
+
+[Visualization: triangle-abelianization.html]
+
+Write
+\[
+v=v_A+v_C
+\]
+using the splitting at \(y\).
+
+What does our abelian transport do?
+
+**Along the direct path**, we project \(B\) onto \(C\) along \(A\). Thus we obtain exactly \(v_C\).
+
+**Along the detour**, we first cross the \(B\)-wall, which leaves \(v\) unchanged. Then we cross the \(C\)-wall, which projects \(B\) onto \(A\) along \(C\). Thus we obtain exactly \(v_A\).
+
+Consequently,
+\[
+\boxed{
+\text{original transport of }v
+=
+\text{abelian transport along the direct lift}
++
+\text{abelian transport along the detour}.
+}
+\]
+
+That's the spectral network path-lifting formula!
+
+And now the mysterious detours have a very simple explanation. The off-diagonal entry discarded by passing to the associated graded is itself an abelian parallel transport along a different path.
+
+Since we can recover the transition matrices across every wall, we can recover the entire original local system, including all its potentially very noncommutative monodromy.
+
+This is essentially the rank-two Fock–Goncharov case of [Hollands–Neitzke, *Spectral networks and Fenchel–Nielsen coordinates*](https://arxiv.org/pdf/1312.2979), particularly §§5–7.
+
+## 4. Why should the WKB spectral network do this?
+
+Now return to the steepest descent discussion from before.
+
+Suppose we have a differential equation
+\[
+\hbar\frac{d\psi}{dz}=M(z)\psi.
+\]
+
+Away from eigenvalue collisions, one can formally diagonalize this equation order by order in \(\hbar\). The leading exponential factors are
+\[
+\exp\left(\frac1\hbar\int\lambda_i\right),
+\]
+where the \(\lambda_i\) are the eigenvalue differentials of \(M\).
+
+So the formal WKB calculation already wants to produce a rank-one connection on the spectral cover. The obstruction to doing this analytically is the Stokes phenomenon.
+
+But look at the form of a Stokes transformation:
+\[
+\psi_i\longmapsto\psi_i+c\psi_j,
+\qquad
+\psi_j\longmapsto\psi_j.
+\]
+
+It preserves the line spanned by \(\psi_j\), and it preserves the class of \(\psi_i\) modulo that line.
+
+**It acts trivially on the associated graded.**
+
+This is exactly the situation in our triangle! We can glue the WKB lines across the Stokes walls by identifying their associated graded pieces. This gives the abelian connection upstairs. The network records how the different splittings fit together.
+
+In this sense, abelianization is an attempt to make formal semiclassical diagonalization exact. This viewpoint is developed in [Hollands–Neitzke, *Exact WKB and abelianization*](https://arxiv.org/abs/1906.04271), §2.
+
+## 5. A suggestive dimension count
+
+There's also a good reason an algebraic geometer might have guessed that something like this should exist.
+
+Let \(C\) be projective of genus \(g\geq 2\), and let \(\Sigma\) be a smooth generic degree-\(n\) Hitchin spectral curve. Then
+\[
+g(\Sigma)=n^2(g-1)+1.
+\]
+
+Compare
+\[
+\begin{aligned}
+\dim \mathcal M_B(C,\mathrm{GL}_n)
+&=2n^2(g-1)+2,\\
+\dim \mathcal M_B(\Sigma,\mathbb G_m)
+&=2g(\Sigma).
+\end{aligned}
+\]
+
+They're equal!
+
+Even better, both spaces carry natural holomorphic symplectic structures. On appropriate domains, spectral network nonabelianization respects them, as discussed in [GMN, §10](https://arxiv.org/pdf/1204.4824).
+
+So one might hope that the character variety admits local symplectic coordinates given by rank-one holonomies on an auxiliary spectral curve. Of course, this dimension count alone gives no construction or global equivalence.
+
+---
+
+What I find particularly striking is that the triangle argument makes no reference to Higgs bundles, differential equations, asymptotics, or physics.
+
+You could have discovered abelianization simply by asking how to take associated gradeds of a local system in a sufficiently clever way that you can undo the operation. The WKB story then explains where the requisite system of filtrations comes from.

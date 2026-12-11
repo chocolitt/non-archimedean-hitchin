@@ -1,0 +1,488 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Trop}{Trop}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\title{Rational affine absolute periods on a character tropicalization}
+\date{}
+\begin{document}\maketitle
+
+Let $X$ be smooth projective and complex, fix the rank $r$, and let
+$M$ be its reduced affine special-linear character variety over
+$\Q$. Fix a detecting curve and its apartment normalization as in
+\cite{Zoom,Ram}. At any place $p$ use $v(p)=1$, and accordingly
+divide the usual log-norm spectral differential by $\log p$.
+For a nonzero function its multiplicative norm and valuation
+determine each other. Allow valuation $+\infty$ at its zero.
+
+Choose the finitely many functions $g_i\in\Q[M]$ of
+\cite[second theorem]{Def}, which determine the harmonic spectrum
+from their valuations. Enlarge the list by affine embedding
+coordinates for $M$. Fix a zero pattern of the list. The remaining
+coordinates give a closed embedding of that stratum into a torus:
+they are the graph of the functions together with the nonvanishing
+embedding coordinates, with the prescribed zero equations imposed.
+Write $T_p$ for its tropicalization. It is a finite rational
+polyhedral complex. Its points have a single-valued continuous
+definable spectral datum $b(w)$, by \cite{Def}. For continuity,
+the inverse image of a compact subset of $T_p$ is compact: all
+embedding coordinate norms are bounded and the nonzero coordinates
+in the tuple are bounded away from zero. Hence the tropicalization
+map is a proper quotient on this stratum, and the continuous Hitchin
+map descends to it.
+
+\begin{theorem}\label{main}
+There is an integer $A$ depending only on $X,r$ and the chosen finite
+embedding, independent of $p$, with these properties.
+\begin{enumerate}
+\item If $w\in T_p\cap q^{-1}\Z^n$, every real absolute period of the
+tautological form on every normalized spectral component of $b(w)$
+on the detecting curve belongs to $(Aq)^{-1}\Z$.
+\item Let $P$ be a rational polyhedron in $T_p$, $O$ a relatively
+open subset of it, and suppose a marked period $f(w)$ is $C^1$ on
+$O$ in the affine span of $P$. On each connected open component,
+$f$ is affine and $A\,df$ is integral on the tangent lattice
+$\operatorname{span}_{\R}(P-P)\cap\Z^n$. Its affine constant in
+rational affine coordinates is rational.
+\item On a relatively open definable region of a rational face where
+a fixed local marking of normalized spectral homology varies
+continuously and definably, the entire marked absolute real period
+map of $b(w)$ is a continuous piecewise rational affine map. Locally
+its pieces may be taken from a finite rational hyperplane arrangement
+in that face.
+\end{enumerate}
+\end{theorem}
+
+For all real $w$ there is also the pointwise statement
+\begin{equation}\label{span}
+ \int_c\operatorname{Re}\lambda_{b(w)}\ \in\
+ G_w:=\Q+\sum_{i=1}^n\Q w_i
+\end{equation}
+for every integral absolute cycle on any normalized component. In
+particular finite rational affine formulas exist on marked definable
+sets even when their domains have fewer rational points than a
+rational face. The proof of \eqref{span} and its period-rank
+consequences occupies Sections 3 and 4 below.
+
+The smooth spectral locus supplies the marking locally. On any
+equisingular stratum with simultaneous smooth normalization a local
+marking can likewise be used when its inverse image contains a
+relatively open region of the face. A marking over a relatively
+compact neighborhood can be chosen definably: use a semialgebraic
+trivialization and semialgebraic representatives of homology cycles
+as in \cite{Ram}, or restrict an analytic period chart to a smaller
+closed ball. No rational-density assertion on an arbitrary curved
+lower-dimensional inverse image is required.
+
+\section{Classical lifts with controlled ramification}
+\begin{lemma}\label{lift}
+Let $Z\subset\mathbb G_m^n$ be closed algebraic over $\Q_p$.
+There is a bound $D$ from the degrees of its projective components
+such that each $w\in\Trop Z\cap q^{-1}\Z^n$ is represented by a
+classical point of $Z$ over a local field whose absolute ramification
+index divides $qD!$.
+\end{lemma}
+\begin{proof}
+Pass to $E=\Q_p(p^{1/q})$, of absolute ramification $q$. Use a diagonal
+change of its torus coordinates, extending to a projective linear
+change, to subtract $w$ from all valuations. By the fundamental
+theorem of tropical geometry the special fiber of the horizontal
+projective closure over $\mathcal O_E$ meets the residue torus.
+Equivalently, a valued point with the prescribed rational valuations
+can be taken over an algebraic extension by algebraically closed
+valued field model completeness; its reduction supplies that point
+after translation. At this stage no bound on that extension is used.
+
+Choose an irreducible generic component over $E$ whose closure
+$\mathcal Z$ meets the residue torus. It is projective and flat over
+the discrete valuation ring. Its special fiber is equidimensional
+of dimension $d=\dim Z_{\rm component}$, by the dimension formula
+for an integral finite-type flat scheme over this excellent DVR.
+One special component thus has a dense open subset in the residue
+torus. Over an algebraic closure of the finite residue field choose
+$d$ general projective hyperplanes. They cut the special fiber to
+a finite scheme meeting that open subset: general complementary
+linear sections meet a given projective $d$-dimensional component
+and avoid its proper closed complement. Choose hyperplanes
+successively avoiding every associated point of the previously cut
+fiber, so that each restriction is a nonzerodivisor. All the choices
+are defined over a finite residue extension, accommodated by a
+finite unramified extension of $E$. Lift the linear forms to its
+integers. The scheme cut out on $\mathcal Z$ by them remains flat
+at the special fiber at each step, by the local criterion for
+flatness for a relative effective Cartier divisor. The result is
+finite: the zero-dimensional special fiber and projectivity imply
+zero-dimensional generic fiber also, by properness and fiber
+dimension semicontinuity. Flatness gives degree the generic
+intersection degree, equal to the component degree and at most $D$.
+
+Some generic point specializes to a special point in the residue
+torus, by flatness. Its field over the unramified extension of $E$
+has degree at most $D$, so its relative ramification index divides
+$D!$. Its projective coordinates belong to the torus and are units
+in the affine torus coordinates since its reduction is there.
+Undo the diagonal change. The resulting point has valuations $w$
+and the asserted ramification bound. Degrees of the projective
+closures are unchanged by the diagonal change or field extension.
+For any one scheme over $\Q$ the maximum component degree is
+bounded independently of $p$ by its total geometric degree.
+\end{proof}
+
+Apply Lemma~\ref{lift} to the embedded zero stratum. Its point is
+an actual character with the prescribed valuation vector. An
+additional bounded-degree extension suffices to represent this
+character by matrices. Indeed the fixed morphism from the affine
+framed representation variety to $M$ has nonempty geometric fiber
+at every geometric character in characteristic zero. In a fixed
+affine embedding the number and degrees of the equations of these
+fibers are bounded, uniformly in the character, prime and coefficient
+field. They bound the degrees of their projective component closures
+by affine B\'ezout. A nonempty such fiber over an infinite field has
+a closed point of bounded degree: take a top-dimensional component
+over the field, close it projectively, and use a general complementary
+linear section over the field avoiding its boundary. Each resulting
+point has degree at most that component degree. Thus a constant
+$D'$ suffices, enlarging the possible absolute ramification divisor
+to $qD!D'!$. Semisimplification can be taken over the resulting
+field by a composition series there; in characteristic zero a
+semisimple representation remains semisimple under algebraic
+extension, since its finite-dimensional semisimple image algebra is
+separable. This gives a semisimple classical representation with the
+same character and $w$.
+
+The finite tropical factorization in \cite{Def} identifies the
+spectrum of that representation with $b(w)$. Over a local field
+with absolute ramification $e$, the real periods of $m\lambda$ on
+the normalization of a sheet of generic multiplicity $m$ belong to
+$e^{-1}\Z$, allowing an additional fixed divisor $r$ for volume
+normalization \cite[Section 1]{Ram}. This follows by summing the
+apartment heights in the group of equal sheets: the sum is a local
+primitive of $m\operatorname{Re}\lambda$ determined modulo the
+valuation lattice (up to the volume normalization). It descends
+along sheet continuation. Hence $A=r\,r!D!D'!$ suffices after
+maximizing over the finitely many coordinate strata. This proves (1).
+
+\section{A lattice argument on a rational face}
+Let $V=\operatorname{span}_{\R}(P-P)$ and
+$\Lambda=V\cap\Z^n$. Fix $w_0\in\operatorname{aff}(P)\cap\Q^n$,
+with $d w_0\in\Z^n$. For $w$ in a relatively open ball where $f$ is
+$C^1$, for $v$ in a lattice basis of $\Lambda$, and for large $q$
+divisible by $d$, choose $w_q\in w_0+q^{-1}\Lambda$ tending to $w$.
+The full segments $[w_q,w_q+v/q]$ are eventually in that ball. By
+(1) the numbers
+\[
+ A q\big(f(w_q+v/q)-f(w_q)\big)
+\]
+are integers. They converge to $A\,df_w(v)$ by continuity of the
+derivative. Thus $A\,df_w(v)\in\Z$. On a connected $C^1$ open
+set the derivative is constant, so $f$ is affine. Its value at any
+rational point there is rational by (1), giving its rational affine
+constant. More precisely, if the affine expression is written
+$c+L(w-w_0)$, then $Adc\in\Z$: take points of the same grid in
+the open set for every sufficiently large $q$ divisible by $d$.
+The integral slope property and (1) give $Aqc\in\Z$ for all those
+$q$. This also treats zero-dimensional rational faces directly.
+It proves (2).
+
+For (3) all marked period functions are definable and continuous.
+Take a definable $C^1$ cell decomposition compatible with the open
+region. On each open full-dimensional cell (2) gives one rational
+affine formula for each component. There are finitely many such
+cells and their union is dense. By continuity, the period value at
+every point equals one of the finite list of affine vector formulas.
+The hyperplanes obtained by equating individual coordinates in
+distinct formulas form a finite rational arrangement. On each
+connected portion of an arrangement face in the region, two formulas
+either agree identically or are everywhere distinct; continuity
+fixes the choice there. This proves (3). Where the absolute period
+chart is immersive, as for the smooth normalized families in
+\cite[Section 1]{Ram}, it identifies the spectral mapping locally
+with this piecewise affine expression in period coordinates.
+
+\section{Periods over the minimal divisible value group}
+For a prescribed real vector $w$ construct a spherically complete
+algebraically closed valued extension $E$ of $\Q_p$ with value
+group exactly $G_w$. First take a Gauss extension of
+$\overline{\Q}_p$ by finitely many independent variables with
+values a $\Q$-basis of $G_w/\Q$. Its algebraic closure has value
+group $G_w$. Take a maximal immediate valued extension; it is
+spherically complete, has the same group and algebraically closed
+residue field, and is algebraically closed. Indeed any algebraic
+extension has torsion value-group quotient and algebraic residue
+extension, both trivial here; maximality excludes a proper immediate
+algebraic extension. Over such a field every finite-dimensional norm
+admits an orthogonal basis, and the resulting norm building is
+complete: a Cauchy sequence of norms with fixed determinant has a
+limiting norm, which is split by spherical completeness.
+
+The finite valuation vector $w$ is attained at a character over $E$.
+For completeness take the usual point in an algebraically closed
+valued extension with the required valuations. Amalgamate its field
+with $E$ over $\overline{\Q}_p$ as real-valued fields and extend to
+an algebraic closure, as in \cite{Zoom}. Representatives in $E$ of
+the prescribed valuations then give an existential formula for a
+point of the torus graph with exactly those valuations; model
+completeness of algebraically closed valued fields gives a solution
+in $E$. Choose a semisimple representation $\rho$ over $E$ of this
+character, possible since $E$ is algebraically closed.
+
+One can construct an equivariant harmonic map directly over $E$.
+For each irreducible block the projective norm-building action is
+proper in the harmonic map sense: at a point where generator
+displacements are bounded, the operator norms of the finitely many
+word matrices in a Burnside basis are bounded. The determinants of
+the generators are fixed, so the projective displacement bound also
+controls the full operator norms and their inverses. Express each
+matrix unit in the fixed frame as a linear combination of these
+word matrices. Bounded operator norms of all matrix units bound
+the norm point's distance from the standard point up to homothety,
+by comparing the basis vector lengths and coordinate projections
+as in \cite[Section 5]{Zoom}. Thus the sublevel sets of the maximum
+generator displacement are bounded. By Korevaar--Schoen
+\cite[Theorem 2.1.3]{KS} each block has an equivariant Lipschitz
+harmonic map. Supply its scalar determinant coordinate by the real
+harmonic function with the determinant periods. Take the orthogonal
+sum for all blocks, normalizing the sum of determinant coordinates
+to zero. The product of the block buildings with these Euclidean
+coordinates is a closed convex subbuilding, so projection implies
+that the assembled map is harmonic in the full building. Existence
+can equivalently be obtained by projecting an equivariant global
+energy minimizer from a larger complete building containing this
+closed convex subbuilding.
+
+The period of this harmonic map computes that of $b(w)$ on the
+detecting curve. To check the comparison, include $E$ in a further
+spherically complete algebraically closed extension with real value
+group $\R$ by the same Gauss and immediate extension constructions.
+The building inclusion is isometric (use a common $E$-frame for
+each pair of points), convex and closed, so the map remains harmonic.
+It admits the finite system of frame apartments of \cite{Unif}.
+In the proof of the finite character tropicalization of \cite{Def},
+frame valuations over an exact character are expressible by
+homogeneous comparisons in $v(g_i)$ and the additional frame
+valuations, by valued-field elimination. Apply that proof to the
+actual harmonic map just obtained and an actual constant-scale
+limit representative of $b(w)$. The second field can realize the
+same frame tuple valuations at its exact character, since its
+character valuations are also $w$. This transports the $E$-spectrum
+to a harmonic map with that character; semisimplification and
+harmonic uniqueness of spectra in \cite[Section 4]{Zoom} identify
+it with $b(w)$. This reasoning only requires an $E$-harmonic map to
+start and does not assume that all auxiliary frame valuations of
+another chosen realization belong to $G_w$.
+
+On a regular disk the actual map over $E$ has harmonic additive
+weights $a_i$ in an $E$-frame. If a metric apartment was originally
+used, bracket a bounded smaller patch between opposite regular rays
+and take a common $E$-splitting frame for the two endpoint norms.
+We check the changes of weights on overlaps, even when $G_w$ is
+dense. Suppose a second frame there has weights $b_j$ and the fixed
+transition matrix $M$ expresses the first frame in the second one.
+At a point, $v(M_{ji})+b_j-a_i\ge0$ for every nonzero entry, by the
+split minimum formula. The determinant norm in the two frames gives
+$v(\det M)=\sum_i a_i-\sum_j b_j$. Every nonzero permutation
+product of entries has valuation at least this number, and their
+signed sum is $\det M$. Some product therefore attains this number:
+otherwise its signed sum would have strictly greater valuation.
+For its permutation $\sigma$ all the individual inequalities must
+be equalities. Thus at every point one of the finitely many
+permutations satisfies
+\[
+ a_i-b_{\sigma(i)}=v(M_{\sigma(i),i})\in G_w
+ \quad\hbox{for every }i.
+\]
+On each connected open overlap one permutation satisfies these
+equalities identically: their finitely many closed real analytic
+solution sets cover the overlap, so one has interior and the
+analytic identity principle applies. Differentiation matches the
+labeled sheet forms, allowing permutations inside each repeated
+group. Thus the sum of the weights in a group of $m$ equal sheets
+changes by an element of $G_w$ under every overlap, and its
+differential is $m\operatorname{Re}\lambda$. The same calculation
+applies to overlaps related by deck translations, since the
+translated frame is still an $E$-frame. Represent an integral cycle
+on the normalized sheet by loops off its finite collision and
+ramification set. The ordinary-point apartment argument of
+\cite{Unif,Def} gives such frames there; alternatively perturb the
+loops off the harmonic singular set of zero one-dimensional
+Hausdorff measure. Summing the changes around each loop shows
+$m\int_c\operatorname{Re}\lambda\in G_w$. The group $G_w$ is
+divisible, proving \eqref{span}. This argument does not use
+topological separation of residue classes in $\R/G_w$.
+
+On any definable domain where a marked period $f(w)$ is definable,
+\eqref{span} puts its graph in the countable union of graphs of
+$q_0+\sum q_i w_i$, $q_i\in\Q$. Partition this graph into finitely
+many connected analytic cells using analytic cell decomposition in
+$\R_{\rm an,exp}$ \cite{DM}. On each cell, the Baire theorem gives
+one such rational affine equation on an open part; analytic
+continuation gives it on the whole cell. Thus $f$ is the restriction
+of finitely many rational affine functions on these cells. This
+argument also applies on preimages of equisingular normalized
+strata which have no relative interior in a rational tropical face.
+It yields finite affine formulas without a common denominator
+inferred from differentiating on such lower-dimensional domains.
+
+\section{Obstructions from the rank of the period group}
+Let $d=\dim M$, or use the dimension of a specified closed
+subvariety of $M$ over $\Q_p$ when restricting the characters to
+that subvariety. Its tropicalization in the chosen coordinates is
+covered by rational affine polyhedra of dimension at most $d$.
+Consequently $\dim_\Q G_w\le d+1$, with $1\in G_w$. For any
+candidate datum $b$ let $V_b\subset\C$ be the $\Q$-span of the
+complex absolute periods of the tautological forms on its normalized
+spectral components on the detecting curve. The identifications
+under scaling give $V_{D_a b}=a V_b$. Put
+$R_b=\dim_\Q\operatorname{Re} V_b$ and $k_b=\dim_\Q V_b$.
+\begin{enumerate}
+\item If $R_b>d+1$, the positive ray of $b$ is disjoint from the
+fixed-prime image. If $R_b=d+1$, every attainable positive scale
+$s$ satisfies $1/s\in\operatorname{Re}V_b$. Hence only finitely
+many positive scales are attainable: they belong to a countable set
+and form a definable subset of the line by \cite{Def}. In these
+formulas periods and scales use $v(p)=1$.
+\item If $k_b>d+1$, all attainable complex scalars $a$ lie in a
+finite union of real lines $\operatorname{Re}(az)=0$, with nonzero
+$z\in V_b$. If $k_b=d+1$, the same assertion holds using also
+the affine lines $\operatorname{Re}(az)=1$. Indeed outside the
+countable union of the first kind of lines, projection of $aV_b$
+onto its real part is injective over $\Q$ and has rank $k_b$.
+When this rank is $d+1$, membership forces
+$\operatorname{Re}(aV_b)=G_w$ and hence $1\in\operatorname{Re}(aV_b)$.
+The attainable subset of the scalar plane is definable. Baire and
+analytic cell decomposition as above reduce the countable cover by
+these closed lines to a finite one. For an individual variety over
+$\Q_p$ the same proof uses definability of its image in \cite{Def}.
+\item In the complex image $k_b\le \dim M$. Otherwise the whole
+complex scaling orbit, which occurs at every sufficiently large
+prime by \cite{Unif}, would be covered by finitely many real lines.
+\end{enumerate}
+
+\section{Period coordinates measured by monodromy eigenvalues}
+There is a condition under which particular period coordinates come
+from actual algebraic torus functions. Let $\gamma$ be a smooth
+oriented closed loop on the detecting curve, in the ordinary locus
+of a given spectral datum. Suppose a subset $I$ of $k$ sheets,
+counted with multiplicity, continues along the loop to the same
+subset, and
+\[
+ \min_{i\in I}\operatorname{Re}\lambda_i(\dot\gamma)>
+ \max_{j\notin I}\operatorname{Re}\lambda_j(\dot\gamma)
+\]
+at all times including the closing seam. The individual sheets
+inside $I$ may have monodromy or coinciding evaluations. For a
+character with this datum write $\alpha_1,\ldots,\alpha_r$ for
+the eigenvalues of $\rho(\gamma)$, ordered by increasing valuation.
+With the additive norm convention $g\cdot\nu(v)=\nu(g^{-1}v)$
+and derivatives of heights equal to $\operatorname{Re}\lambda_i$,
+\begin{equation}\label{holonomy}
+ \int_\gamma \sum_{i\in I}\operatorname{Re}\lambda_i
+       =-\sum_{i=1}^k v(\alpha_i), \qquad
+       v(\alpha_k)<v(\alpha_{k+1}).
+\end{equation}
+
+Indeed, on the $k$th exterior-power norms along the lifted path,
+subtract the accumulating integral of the displayed top sum. In
+each local frame apartment, one wedge height is then constant and
+all other wedge heights strictly decrease. The resulting additive
+norm of every fixed vector is nonincreasing, by its expression
+as a minimum in this frame. Choose the top wedge basis vector in
+the final chart. Its normalized height is constant on that chart.
+On the overlap with a preceding chart, the minimum expressing its
+height has one constant term and strictly decreasing remaining
+terms. Constancy on an open interval forces the constant term to
+achieve the minimum on its interior. Going backward along the
+preceding chart, all the other terms can only increase, so its
+height is constant there too. Induct along a finite, successively
+overlapping cover. Ordinary source points have apartment charts by
+the ordering argument in \cite{Def}; one can alternatively perturb
+the loop, preserving the strict gap, and pass to a limit. We have
+proved that the maximum increase in the original exterior additive
+norm is exactly the top integral. Repeat the loop $n$ times; the
+same proof gives $n$ times that number. After division by $n$ the
+maximum increase tends to the logarithmic spectral radius of
+$\bigwedge^k\rho(\gamma)$, giving the equality in \eqref{holonomy}.
+This last limit follows also by putting the matrix into Jordan form
+over an algebraic closure. For $k-1$ and $k+1$ the corresponding
+maximum increases are bounded above by the integrals of the
+pointwise top sums (the minimum formula needs no fixed top subset
+for this bound). Twice the $k$th top sum minus those two sums has
+strictly positive integral by the stated separation. Use the same
+spectral radius limits, with the zero sum for $k-1=0$. This yields
+the strict valuation gap in \eqref{holonomy}.
+
+As a consequence, suppose $V$ is a local spectral region with
+$h_K^{-1}(V)$ open, and the $k$-sheet sums for finitely many such
+fixed loops are coordinates giving a homeomorphism $\Psi:V\to W$
+onto an open real box. Assume the strict separations hold on $V$.
+Take the finite algebraic cover of $M$ labeling the eigenvalues of
+every one of these words. On the part $U$ above $h_K^{-1}(V)$ with
+a specified top subset of labels for each word, let $\Phi$ be the
+algebraic map to a torus whose coordinates are the inverses of the
+corresponding products of eigenvalues. Then $\Psi\circ h_K=
+\operatorname{trop}\Phi$ on $U$, with the finite cover understood.
+The restriction
+\[
+ \Phi: U\longrightarrow\operatorname{trop}^{-1}(W)
+\]
+is a finite analytic morphism. The source is analytic open by the
+strict gaps and is also closed over each compactly contained spectral
+subregion within the labeled cover of $h_K^{-1}(V)$. For any compact
+subset of the target the inverse image is therefore closed in the
+compact labeled preimage of the inverse under $\Psi$ of its
+tropical image (finite cover and proper $h_K$). This proves
+topological properness. Boundarylessness follows by restriction of
+the analytification of the algebraic morphism to analytic opens.
+Every analytic fiber is proper over its complete residue field and
+lies in the analytification of an affine algebraic scheme, since
+the labeling cover is finite over the affine character variety.
+It has dimension zero: all ambient affine coordinates restrict to
+elements of a finite-dimensional algebra of global functions on this
+proper fiber, by Kiehl finiteness \cite{Duc}. They therefore take
+only finitely many joint geometric values. Proper and quasi-finite
+gives finite. In particular if an irreducible component of the label
+cover of dimension $\dim W$ meets $U$, then $V\subset B_K$. Indeed
+the finite analytic image is a closed analytic subset of the
+connected smooth open polyannulus $\operatorname{trop}^{-1}(W)$,
+and has full dimension because the open part of this component has
+that dimension. The image is the entire polyannulus. Tropicalization
+and the coordinate homeomorphism give the assertion.
+
+\section{What the affine description permits}
+Rational affine maps can translate a subspace by a multiple of
+$v(p)$, and distinct pieces can fold over their common images. The
+period lattice assertion controls the slopes and the possible
+translations. A conclusion from tropical balancing would require a
+compatible pushforward of balanced cycles, including compatibility
+of the affine formulas across adjacent polyhedra. The lattice
+argument supplies no such compatibility of weights, orientations,
+or normal derivatives. Therefore it leaves open whether the image
+at a fixed exceptional prime agrees with the complex image.
+
+\begin{thebibliography}{9}
+\bibitem{Duc} A. Ducros,
+\href{https://webusers.imj-prg.fr/~antoine.ducros/Families-Berko.pdf}
+{Families of Berkovich spaces}, Kiehl's finiteness theorem.
+\bibitem{Def} \emph{Definability of a fixed-prime Hitchin image},
+companion note, including its finite character tropicalization.
+\bibitem{DM} L. van den Dries and C. Miller,
+\href{https://experts.illinois.edu/en/publications/on-the-real-exponential-field-with-restricted-analytic-functions/}
+{On the real exponential field with restricted analytic functions},
+Israel J. Math. 85 (1994), analytic cell decomposition.
+\bibitem{KS} N. Korevaar and R. Schoen,
+\href{https://intlpress.com/site/pub/files/_fulltext/journals/cag/1997/0005/0002/CAG-1997-0005-0002-a004.pdf}
+{Global existence theorems for harmonic maps to non-locally compact
+spaces}, Comm. Anal. Geom. 5 (1997), Theorem 2.1.3.
+\bibitem{Ram} \emph{Bounded ramification and discrete absolute
+spectral periods}, companion note.
+\bibitem{Unif} \emph{Uniform apartment covers and the Hitchin images
+at large residue primes}, companion note.
+\bibitem{Zoom} \emph{Limits of the complex and building Hitchin
+images}, companion note.
+\end{thebibliography}
+\end{document}

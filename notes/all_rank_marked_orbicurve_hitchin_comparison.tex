@@ -1,0 +1,391 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbf C}\newcommand{\Z}{\mathbf Z}
+\newcommand{\D}{\mathcal D}\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\SL}{SL}\DeclareMathOperator{\PGL}{PGL}
+\title{Hitchin comparison on orbicurves in every projective lifting class}
+\date{}
+\begin{document}\raggedbottom\maketitle
+Let $\D$ be a compact effective complex orbicurve and let $K/\mathbf Q_p$
+be finite. Fix an identification of the central roots of unity in
+the two algebraically closed coefficient fields, and a class
+$w\in H^2(\pi_1^{\rm orb}\D,\mu_r)$ for the central extension of a
+$\PGL_r$-representation by $\SL_r$. The cone conjugacy classes may
+vary inside $w$. Write $B_{\C,w}$ and $B_{K,w}$ for the complex and
+full Berkovich trace-free Hitchin images in this class.
+\begin{theorem}\label{main}
+For every $r$, $p$, $\D$, and $w$ one has $B_{\C,w}=B_{K,w}$.
+\end{theorem}
+
+We use the local arithmetic neutral-sheet estimates of \cite{Neutral},
+the marked zoom comparison in \cite[Section 1]{Four}, and the
+positive-root and nearby-weight argument in \cite{One}. The only
+enumeration needed below has $3\le r\le42$ and at most six cones.
+It consists of integer operations and is reproduced at the end.
+
+\section{One coefficient space for all irreducible tuples of a mark}
+Suppose $\D$ is a hyperbolic orbifold sphere with $n$ cones of
+orders $m_i$. Fix a determinant line representing the mark
+modulo $r$th powers. Starting with the balanced partition of $r$ in
+$m_i$ parts, transfer one occurrence from one part to another if
+$m_i\mid r$ and the local determinant exponent differs from that of
+the regular rectangle. Write $a_i$ for the resulting sorted
+near-balanced partition and $b_i$ for its largest part. These flags
+can be assigned eigencharacters realizing the desired local residues
+and the prescribed coarse determinant. The orders for every
+coefficient $j<r$ are $\lceil j/m_i\rceil$ in the coarse logarithmic
+frame. The adjusted top line has coarse degree $-c$, where
+\[
+ c=\sum_i b_i-(n-2)r,\qquad
+ u_j=(n-2)j-\sum_i\lceil j/m_i\rceil .
+\]
+The half-dimension for these flags is
+\[
+             h=1-r^2+\tfrac12\sum_i(r^2-\sum_a a_{ia}^2).
+\]
+
+Consider an absolutely irreducible tuple of this mark with actual
+sorted multiplicity partitions $A_i$, maxima $b_i^*$ and central
+excess $c^*=\sum_i b_i^*-(n-2)r$. Each $A_i$ dominates $a_i$ by
+\cite[Lemma 2]{One}, so $b_i^*\ge b_i$. Omitting any cone generator,
+the product relation makes any common line in scalar eigenspaces of
+the other generators invariant under the whole tuple. The dimension
+bound on their intersection gives $c^*\le b_i^*$ for every $i$.
+Since $c^*-c\ge b_i^*-b_i$, it also gives $c\le b_i$.
+
+Suppose $c\ge2$. Subtract $c$ from one maximal part of each $a_i$
+to obtain a partition $a'_i$ of $r-c$ after sorting. For any
+partition $v$ write
+\[
+ g(v,j)=\min\{B\ge0:\ \sum_a\min(B,v_a)\ge j\},\qquad
+ t_j=(n-2)j-\sum_i g(a'_i,j)\quad(2\le j\le r-c).
+\]
+Let $J$ be the largest such $j$ with $t_j\ge0$. If there is none
+put $U=0$. Otherwise take the linear coefficient space $U$ given
+by $q_j=0$ for $j>J$, the orders $g(a'_i,J)$ at the cones for
+$q_J$, and the original orders $\lceil j/m_i\rceil$ for $2\le j<J$.
+Thus
+\begin{equation}\label{dim}
+          \dim U=t_J+1+\sum_{2\le j<J}\max(0,u_j+1).
+\end{equation}
+
+\begin{lemma}\label{bound}
+Every absolutely irreducible classical building tuple of this mark
+has its spectrum in $U$. The same bound holds for rationally
+perturbed peripheral eigenvalues with multiplicities exactly $a_i$
+on the same marked coarse sphere, when all tuples of that fine
+perturbed sector are irreducible. It holds on the complex side as
+well for this fine perturbed sector.
+\end{lemma}
+\begin{proof}
+If the original spectrum is nonzero, let $l$ be its last nonzero
+coefficient. Its number $r-l$ of zero sheets is at least $c^*$
+by \cite[Theorem 1]{Neutral}. Lower one largest part of $A_i$ by
+$c^*$ to obtain $A'_i$. For $B_i$ the order of $q_l$ in the
+coarse logarithmic chart, the distinguished-cone inequality of
+\cite[final corollary]{Neutral} gives
+\[
+           \sum_a (A'_{ia}-B_i)_+\le r-c^*-l,
+   \qquad\text{equivalently}\qquad \sum_a\min(A'_{ia},B_i)\ge l.
+\]
+For every integer $B\ge0$, dominance gives
+$\sum_a\min(A_{ia},B)\le\sum_a\min(a_{ia},B)$.
+On lowering the maximal part, the loss in this sum is the length of
+$[b_i^*-c^*,b_i^*]\cap[0,B]$ on the actual side. This interval
+contains $[b_i-c,b_i]\cap[0,B]$. Thus
+$\sum_a\min(A'_{ia},B)\le\sum_a\min(a'_{ia},B)$, proving
+$B_i\ge g(a'_i,l)$. Consequently $t_l\ge0$, so $l\le J$.
+If $l=J$ this is the specified leading-order restriction.
+For lower orders we have the original orbifold holomorphicity
+bound. This proves the assertion for the original tuple.
+
+For rationally perturbed weights, enlarge each cone order to a
+multiple of the original order and of the new eigenvalue orders.
+The actual nonzero multiplicities are still $a_i$, with zeros
+padded if necessary. The estimate just used is in the coarse
+logarithmic frame, also for the enlarged orders. All lower
+coefficients satisfy the orders $g(a_i,j)$ by the local
+parabolic Newton inequalities \cite{Orders}; these are the
+original $\lceil j/m_i\rceil$ for $j<r$. Applying the same
+argument gives the same $U$. Classical density gives the bound
+on the full Berkovich sector. More explicitly, choose the new
+orders divisible by the orders of every eigenvalue of the actual
+linear perturbed generators $M_i$ with product one, and let
+$\Pi'$ be this enlarged orbifold group. Their determinants
+give a finite character $\delta$ of $\Pi'$. Use the finite
+central extension
+\[
+ \widehat{\Pi}'=\{(g,u):g\in\Pi',\ u^r=\delta(g)\}
+ \quad\hbox{and}\quad (g,u)\longmapsto u^{-1}\rho(g)\in\SL_r.
+\]
+For the standard cone generators choose $u_i^r=\delta(x_i)$ and
+fix both the central character $(1,z)\mapsto z^{-1}I$ and the
+individual characteristic polynomials of the lifts $(x_i,u_i)$.
+Their product is the prescribed central element $(1,\prod_i u_i)$.
+Multiplying the lifted matrices back by $u_i$ recovers exactly
+the given GL eigenvalue lists and product one, in either coefficient
+field. The generic determinant condition therefore excludes
+reducibles throughout this entire fine clopen sector. The complex
+image is contained in the closed-set limit of its rescaled
+arithmetic images by \cite[Section 1]{Four}, whose marked zoom
+argument there works for every compact orbicurve.
+Since $U$ is closed and weighted homogeneous, its bound passes to
+the complex sector. All spectra are viewed as logarithmic
+differentials on the same coarse sphere throughout.
+\end{proof}
+
+\section{Filling the space by perturbation}
+Suppose there is an absolutely irreducible tuple in the original
+mark. Its star vector is a positive root, and unit transfers
+lowering dominance preserve the positive-root property by
+\cite[Lemma 2]{One}. Hence the star vector of $a_i$ is a positive
+root as well. If $\gcd_{i,a} a_{ia}=1$, arbitrarily close generic
+rational perturbations of the assigned local weights in the same
+ordered face and on the normalized total determinant relation
+have no proper subtuple determinant relation. Indeed the full
+exponent vector is primitive on the determinant torus.
+The sufficient multiplicative Deligne--Simpson criterion
+\cite[Theorem 1.1]{CBS} gives an irreducible solution, and the
+determinant condition on any invariant subspace excludes every
+reducible solution at those eigenvalues. See \cite[Lemma 3]{One}
+for the normalization by a common scalar weight shift. Parabolic
+nonabelian Hodge theory gives a nonempty stable strongly parabolic
+moduli space of dimension $2h$, with the chosen flags and
+underlying determinant. Its Hitchin fibres have dimension at most
+$h$ by the isotropic-fibre argument \cite[dimension test]{Zero}.
+By Lemma~\ref{bound} its image belongs to $U$. Thus if
+$\dim U=h$ the perturbed complex image is Zariski dense in $U$.
+
+The original weights preserve semistability of all Higgs bundles
+semistable at sufficiently nearby weights: original positive slope
+differences have a uniform positive lower bound by rationality,
+whereas their changes are uniformly bounded by a constant times
+the perturbation size. Keep the logarithmic Higgs field, flags and
+coarse determinant and restore the assigned original weights.
+The resulting graded polystable Higgs bundle has the same
+coefficients and is in the prescribed original mark. This does
+not require the flat representation itself to stay fixed under
+the weight change. Properness now gives $U\subseteq B_{\C,w}$.
+
+If $h<1$, the actual half-dimension of any irreducible tuple is
+nonnegative and at most $h$, by the sum-of-squares formula and
+dominance. Thus it must be zero. Multiply the finite-order linear
+cone lifts by roots of unity to obtain product one. This gives
+an irreducible local system on the punctured sphere with finite
+determinant, finite local monodromies and fixed-conjugacy-class
+tangent space of dimension zero, namely $H^1(\mathbf P^1,j_*
+\operatorname{End}^0 V)=0$. Indeed the product differential has
+trace-dual cokernel the scalars at an irreducible tuple, giving
+dimension twice the actual half-dimension. A coefficient embedding
+into $\C$ and \cite[Theorem 1.1]{EG} now imply integrality at every
+finite place. Explicitly the traces are algebraic integers, and
+a finite family of word matrices spanning the matrix algebra
+bounds every matrix coefficient by the trace pairing. The original
+building tuple is bounded. Its zero spectrum is realized in the
+same complex class by embedding its coefficients and taking the
+Higgs-scaling limit using properness.
+
+\section{Finite check and the two imprimitive cases}
+Only $c\ge2$, $h\ge1$, $c\le\min_i b_i$ remains in the preceding
+argument. For $\kappa=n-2-\sum_i1/m_i>0$, the inequalities
+$b_i\le r/m_i+1$ imply $r\kappa\le n-2$. For triples
+$\kappa\ge1/42$, for four cones $\kappa\ge1/6$, and for $n\ge5$
+one has $\kappa\ge(n-4)/2$. For $r\ge3$ the bound
+$c\le2r-n(\lceil r/2\rceil-1)$ gives $n\le6$. Further,
+$m_i>r$ would give $b_i=1<c$. Thus the bounded loops in the
+appendix cover every row. They give the following counts, up to
+permutation of the marked points of equal order:
+\[
+\begin{array}{c|r|r|r}
+ &\gcd(a)=1,\ \dim U=h&\gcd(a)=2,\ \dim U=h&
+                       \gcd(a)=2,\ \dim U=h+1\\ \hline
+3\le r\le42&57&1&1 .
+\end{array}
+\]
+The rank-six row with five order-two cones, all defective, has
+$h=5$, $U=(q_2,q_4)$ and near-balanced vector $2\beta$ with $\beta$
+of rank three and multiplicities $(2,1)$ at all five cones.
+Perturb generically on the connected component of the determinant
+torus through the original weights. The exponent vector of $\beta$
+is primitive, so the only proper nonzero subtuple determinant
+relation which can survive is $\beta$ itself, and its determinant
+phase is fixed throughout this component. Both $\beta$ and $2\beta$
+are positive roots by a central reflection, or use
+\cite[section on index two]{Binary}. Since
+$p(2\beta)=5>4=2p(\beta)$, the Deligne--Simpson criterion gives a
+stable point even when the half-vector determinant relation survives.
+In the latter case every reducible semisimple tuple of this fine
+perturbed sector consists of two irreducibles of dimension $\beta$.
+Their determinants are finite on the sphere, and each has central
+excess $5\cdot2-3\cdot3=1$, hence has at least one zero sheet by
+\cite{Neutral}. Their sum still belongs to $U$: its top two
+coefficients vanish and the other coefficients obey the original
+parabolic orders. Thus the fine marked zoom puts the entire
+perturbed complex image in $U$ also in the presence of these
+reducibles. The $h$-dimensional image and return to the original
+weights give $U\subset B_{\C,w}$ for every such mark. The
+irreducible arithmetic input was already in $U$; an arbitrary
+original reducible is handled by the separate assembly below.
+
+The other exception has rank six, signature $(2,2,2,3)$ and exactly
+the three order-two cones defective. All four local determinant
+residues are zero: the regular order-two determinant is odd, and
+the regular order-three determinant is zero. Hence the class is a
+multiple of a coarse point $F$. Since $F=2D_2=3D_3$ for reduced
+points of orders two and three, both $3F$ and $2F$ are zero
+modulo sixth powers. Thus $w=0$. Its top coefficient vanishes by
+the near-balanced bound. Every observed polynomial $tQ_5$ is
+realized in the trivial class by the determinant-one odd companion
+for $Q_5$ plus a trivial line \cite{Odd}. Alternatively the
+whole sector is confined to the four-point pillowcase polynomial
+space $t^2(t^4+Aqt^2+Bq^2)$ for the coarse quadratic differential
+with four simple poles, so \cite[Theorem 1]{Four} applies directly.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For positive coarse genus the marked upper inclusion in all ranks
+is \cite[Theorem 1 and higher-genus discussion]{Mark} and
+\cite[Section 2]{Total}. This includes split elliptic exceptions.
+For a hyperbolic sphere first take a classical absolutely
+irreducible tuple. Rank one is trivial and rank two is
+\cite[Theorem 1]{Mark}. For $c\le0$ the full near-balanced space
+is complex-realizable by \cite[Section 2]{Total}, including the
+composed linear systems, and for $c=1$ the same follows from
+\cite[Lemma 3]{One}. For $c\ge2$ use the preceding rigidity,
+finite and dimension arguments. This gives the arithmetic-to-complex
+inclusion for every irreducible sphere tuple.
+
+For a reducible sphere tuple, lift it on its central $\mu_r$
+extension and decompose the semisimple determinant-one lift into
+irreducible linear factors. This extension has finite abelianization,
+so their determinants are finite and give zero scalar differentials.
+Apply the irreducible assertion to their projectivizations, in their
+own ranks and classes. The assembly in \cite[proof of Theorem 1]{One}
+uses normalized projective lifts with their original $\mu_e$
+multiplier for each rank $e$ summand, transporting the scalar
+cochain through a single identification of roots of unity. It
+preserves the determinant and the central action of each summand.
+Thus the total determinant is one and its spectrum and central
+class are exactly the prescribed ones. This argument uses no
+restriction on the number of zero roots.
+
+For completeness, a nonhyperbolic orbicurve has virtually abelian
+fundamental group. A finite group has only zero spectrum in either
+field, with finite representations transported by coefficient
+embedding. In the Euclidean case the marked central extension
+again has a normal finite-index abelian group: powers of the
+generators of a lifted finite-index lattice commute because its
+commutators are finite central, and one can take the normal core.
+Clifford induction reduces any irreducible representation to a
+scalar character on this abelian subgroup, with a finite projective
+action on its stabilizer. Lift the latter action to determinant-one
+matrices; all such normalized lifts comprise a finite group.
+Embed them in $\C$ and transport the scalar cochain via
+$a\mapsto\sigma(a)/|\sigma(a)|\cdot |a|_K^\nu$ with the common
+rank-one normalization $\nu$. This multiplicative map agrees
+with $\sigma$ on all roots of unity. Thus the result has the
+same central action and transported determinant, also after
+induction. On a smooth elliptic cover, sums of log absolute
+characters give exactly the original one-form sheets. This is
+the virtually abelian construction of \cite[Section 5]{Bound}
+applied on the common central extension.
+
+Finally classical points over finite extensions are dense in
+each clopen marked sector, and the complex marked image is closed
+by properness. Hence $B_{K,w}\subseteq B_{\C,w}$ on the full
+Berkovich space. The common closed weighted cone $B_{\C,w}$
+itself now gives the reverse inclusion by compactly supported
+degree \cite[Theorem 1 and final section]{Degree}. In the
+Euclidean case the same realization of the marked group by a
+smooth projective product-quotient model applies: the normalized
+lifts virtually split over its translation lattice, since on a
+suitable multiple of that lattice they commute. A finite sector
+can also be handled directly by transport of its finite matrices.
+\end{proof}
+
+\appendix\section{Integer certificate}
+Here $e_i=1$ denotes a defect. Uniformizing cone eigenvalues play
+no role in the calculation. The following is executable Python~3.9+
+and uses exact rational arithmetic for $\kappa$.
+{\small
+\begin{verbatim}
+from collections import Counter
+from fractions import Fraction
+from itertools import combinations_with_replacement, product
+from math import gcd
+def partition(r,m,e):
+    q,t=divmod(r,m)
+    a=[q+1]*t + [q]*(m-t)
+    a[0]+=e
+    a[-1]-=e
+    return a
+def order(a,j):
+    return next(B for B in range(1,1+max(a))
+                if sum(min(x,B) for x in a)>=j)
+counts=Counter()
+extra=[]
+for n,maximum in [(3,42),(4,12),(5,6),(6,4)]:
+    for r in range(3,maximum+1):
+        for m in combinations_with_replacement(range(2,r+1),n):
+            curvature=n-2-sum(Fraction(1,z) for z in m)
+            if not 0<r*curvature<=n-2:
+                continue
+            choices=[(0,1) if r%z==0 else (0,) for z in m]
+            for e in product(*choices):
+                if any(m[i]==m[i+1] and e[i]>e[i+1]
+                       for i in range(n-1)):
+                    continue
+                a=[partition(r,z,f) for z,f in zip(m,e)]
+                c=sum(p[0] for p in a)-(n-2)*r
+                h=1-r*r+sum(r*r-sum(x*x for x in p) for p in a)//2
+                if not 2<=c<=min(p[0] for p in a) or h<1:
+                    continue
+                v=[[p[0]-c]+p[1:] for p in a]
+                line=lambda j:(n-2)*j-sum(order(p,j) for p in v)
+                J=max((j for j in range(2,r-c+1) if line(j)>=0),
+                      default=1)
+                dim=0 if J==1 else 1+line(J)
+                for j in range(2,J):
+                    u=(n-2)*j-sum((j+z-1)//z for z in m)
+                    dim+=max(0,u+1)
+                g=gcd(*(x for p in a for x in p))
+                counts[r,n,g,dim-h]+=1
+                if g!=1 or dim!=h: extra.append((r,m,e,c,h,dim,g))
+for key in sorted(counts):
+    print(key,counts[key])
+print(extra)
+\end{verbatim}}
+\begin{thebibliography}{99}
+\bibitem{One}\href{one_zero_sheet_marked_orbicurve_comparison.tex}
+{Marked Hitchin comparison with at most one zero sheet}.
+\bibitem{Neutral}\href{one_sided_neutral_shifts_and_spherical_rank_reduction.tex}
+{One-sided neutral shifts and the number of zero sheets on an orbifold sphere}.
+\bibitem{Orders}\href{all_parabolic_orders_from_cyclic_building_inertia.tex}
+{The parabolic Newton inequalities for cyclic building inertia}.
+\bibitem{Four}\href{pillowcase_spectra_and_modular_invariance.tex}
+{Four-pointed spheres, real periods and the two Hitchin images}.
+\bibitem{Zero}\href{marked_orbicurve_zero_sheet_gluing.tex}
+{Marked orbicurve Hitchin images in the presence of a zero sheet}.
+\bibitem{Binary}\href{binary_rank_six_slots_and_rank_fifteen_comparison.tex}
+{Binary rank-six orbicurve factors and comparison through rank fifteen}.
+\bibitem{Odd}\href{odd_rank_orbicurve_hitchin_section.md}
+{The odd-rank orbicurve Hitchin section}.
+\bibitem{Mark}\href{marked_low_rank_orbicurve_spectral_realization.tex}
+{Orbicurve Hitchin spectra with prescribed projective lifting class}.
+\bibitem{Bound}\href{bounded_fibre_orbicurve_hitchin_realization.tex}
+{Hitchin spectra with bounded fibre monodromy}.
+\bibitem{Total}\href{bounded_fibre_total_orbifold_polynomial.tex}
+{Hitchin realization for representations with bounded fibre monodromy}.
+\bibitem{Degree}\href{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}
+{A compactly supported degree argument for fixed-scale Hitchin images}.
+\bibitem{CBS} W. Crawley--Boevey and P. Shaw,
+\href{https://arxiv.org/abs/math/0404186}{Multiplicative preprojective
+algebras, middle convolution and the Deligne--Simpson problem}.
+\bibitem{EG} H. Esnault and M. Groechenig,
+\href{https://arxiv.org/abs/1711.06436}{Cohomologically rigid
+local systems and integrality}.
+\end{thebibliography}
+\end{document}

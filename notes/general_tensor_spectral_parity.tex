@@ -1,0 +1,554 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\PGL}{\mathrm{PGL}}
+
+\title{Arbitrary-rank tensor spectra and mixed-characteristic parity}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We prove the affirmative mixed-characteristic $(0,2)$ statement
+for every representation with a nontrivial projective tensor
+decomposition, allowing the decomposition only after finite
+etale base change and coefficient extension.  The full reduced
+embedded spectral surface must be smooth; no condition is
+imposed on its branch or ramification singularities, and neither
+tensor-factor dimension is bounded.
+The geometric theorem forces a full smooth tensor spectrum on
+a minimal surface of general type to come from collinear
+factors and a finite etale product cover.  The new corank
+argument retains the sign of a projected line's degree instead
+of assuming it is positive.  The all-multiplicity nefness
+theorem of \cite{All} then completes the geometric reduction.
+The case of arbitrary simple monodromy is not settled.
+
+\section{Geometric setup and Chern identities}
+
+Let $X$ be a connected smooth projective complex surface, and
+let $T_1,T_2\subset T^*X$ be the reduced full closures of
+generic root sets, finite over $X$ of degrees $a,b>1$,
+with every component dominating $X$.
+Suppose that all $ab$
+generic covector sums are distinct and their full reduced
+embedded image $S\subset T^*X$ is smooth.
+By the tensor-algebra theorem \cite{Tensor}, the factors
+are smooth and finite flat, their tautological forms are
+closed, and
+\begin{equation}\label{eq:product}
+ S=T_1\times_XT_2
+\end{equation}
+scheme-theoretically, without normalization.
+Their embeddings are Lagrangian.
+Write $p_i:T_i\to X$, $R_i=\operatorname{Ram}(p_i)$,
+$B_i=p_{i*}R_i$, and $c_X=c_2(X)$.
+The full weighted divisors are used throughout.
+The Lagrangian Chern identities are
+\begin{equation}\label{eq:chern}
+ 2K_XB_i+R_i^2=2d_i(d_i-1)c_X,
+ \qquad (d_1,d_2)=(a,b),
+\end{equation}
+and the tensor identity is
+\begin{equation}\label{eq:pair}
+ B_1B_2=ab(a-1)(b-1)c_X.
+\end{equation}
+For example $c_2(T_i)=d_i^2c_X$ follows by compact-cycle
+self-intersection in $T^*X$, and the tangent--normal
+sequence gives
+$K_{T_i}^2=d_iK_X^2+2d_i(d_i-1)c_X$.
+For \eqref{eq:pair}, use
+$R_S=q_1^*R_1+q_2^*R_2$ and apply these identities to
+the fiber product.  These computations are detailed
+in \cite{Tensor}.
+
+\begin{theorem}\label{thm:geometry}
+If $X$ is minimal of general type, both centered
+factor spectra are collinear, every ramified source
+germ of either factor is cyclic, the full reduced
+branch divisor has simple normal crossings, and
+$X$ has a finite etale cover by a product of smooth
+projective curves of genus at least two.
+\end{theorem}
+
+\section{Jacobian jets at arbitrary ramification points}
+
+The next observation does not require a tensor decomposition
+or nefness of $K_X$.  Let $p:T\to X$ be any smooth finite
+embedded spectral surface, and write
+\[
+ R=\sum_j w_jR_j,\qquad w_j\ge1.
+\]
+For the normalization $\nu_j:C_j\to R_j$, put
+$f_j=p\nu_j$ and $\Gamma_j=p_*R_j$.
+Let $K_j$ be the kernel line of $\nu_j^*dp$, and let
+$I_j$ be its saturated image in $f_j^*T_X$.
+An effective divisor $A_j$ is defined by
+\begin{equation}\label{eq:tangent}
+ 0\to K_j\to\nu_j^*T_T\to I_j(-A_j)\to0.
+\end{equation}
+Its support is exactly the preimage of the rank-zero
+locus of $dp$: a rank-one matrix has a unit entry,
+whereas at rank zero every matrix entry vanishes.
+The kernel is a line subbundle because its quotient,
+the image of $\nu_j^*dp$, is torsion-free on the
+smooth curve $C_j$.
+
+The vertical derivative of the spectral embedding
+identifies $K_j$ with $\Ann(I_j)$, including above
+rank-zero points.  It is nowhere zero on the kernel
+line by immersion of $T\hookrightarrow T^*X$;
+the Lagrangian identification extends from the
+generic point since both lines are saturated.
+Taking determinants in \eqref{eq:tangent} gives
+\begin{equation}\label{eq:kernel}
+ K_j^2=\nu_j^*\OO_T(-R)(A_j),\qquad
+ 0\to K_j\to f_j^*\Omega_X^1\to M_j\to0,
+ \qquad M_j=I_j^\vee.
+\end{equation}
+Set
+\[
+ k_j=\deg K_j,\quad a_j=\deg A_j,\quad
+ t_j=R\cdot R_j,\quad \mu_j=\deg M_j.
+\]
+Thus
+\begin{equation}\label{eq:degrees}
+ 2k_j=a_j-t_j,\qquad
+ \mu_j=K_X\Gamma_j-k_j.
+\end{equation}
+
+\begin{lemma}\label{lem:jet}
+For every component, including those through rank-zero
+points,
+\begin{equation}\label{eq:jet-bound}
+ t_j-w_jk_j\ge0,\qquad
+ (w_j+2)t_j\ge w_ja_j\ge0.
+\end{equation}
+Consequently the full ramification divisor $R$ is nef.
+If $t_j=0$, then $A_j=0$, $R_j$ is smooth and disjoint
+from the other ramification components, $R_j^2=0$,
+and its ramified germs are cyclic of index $w_j+1$.
+\end{lemma}
+\begin{proof}
+The Jacobian is a section $s_R$ of $\OO_T(R)$.
+Locally $s_R=g^{w_j}h$ for a reduced equation $g$
+of $R_j$.  Every ambient derivative of order less
+than $w_j$ therefore vanishes along $R_j$.
+Its derivative of order $w_j$ is consequently
+intrinsic there: under a change of coordinates or
+of the line-bundle frame, all extra terms contain
+one of those zero lower derivatives.
+Restricting to the normalized kernel line gives
+a global, generically nonzero section of
+\[
+ K_j^{-w_j}\otimes\nu_j^*\OO_T(R).
+\]
+Generic nonvanishing follows from
+$(x,z)\mapsto(x,z^{w_j+1})$.
+Taking its degree proves the first inequality;
+substitution from \eqref{eq:degrees} proves the
+second.  This argument differentiates the
+Jacobian section, not a higher coordinate
+derivative of $p$ at a rank-zero point.
+
+Every $t_j\ge0$.  An effective divisor meets a
+curve outside its support nonnegatively, so
+these inequalities prove nefness of $R$.
+If $t_j=0$, \eqref{eq:jet-bound} gives $a_j=0$
+and then $k_j=0$.  The displayed section has
+degree zero, and is nowhere zero on $C_j$.
+There are no rank-zero points on $R_j$; in
+rank-one coordinates $p(x,z)=(x,G(x,z))$,
+write $G_z=Ug^{w_j}H$, where $U$ is a unit
+and $H$ collects the other ramification factors.
+The section has coefficient
+$w_j!Ug_z^{w_j}H$ on $g=0$.
+Nonvanishing forces $g_z\ne0$ and $H\ne0$.
+Thus $R_j$ is smooth, isolated from the other
+components and transverse to the kernel.
+Now $t_j=w_jR_j^2=0$, and integrating $G_z$
+and absorbing a unit gives the cyclic model.
+\end{proof}
+
+\section{A curve inequality with its sign retained}
+
+\begin{lemma}\label{lem:curve}
+Let $g:D\to C$ be a reduced finite flat curve of
+degree $b$ over a smooth projective curve, and
+let $M$ be a line bundle on $C$.
+Suppose an over-$C$ map
+$j:D\to Y=\operatorname{Tot}(M)$ is unramified.
+If its reduced image has degree $e$ over $C$,
+where $1\le e\le b$, then
+\begin{equation}\label{eq:curve-bound}
+ 0\le\deg\omega_{D/C}\le b(e-1)\deg M.
+\end{equation}
+In particular
+\[
+ \deg\omega_{D/C}\le b(b-1)\max\{\deg M,0\}.
+\]
+No positivity of $M$ is assumed.
+\end{lemma}
+\begin{proof}
+The map $j$ is finite and is locally a closed
+embedding in the complex analytic topology.
+Its image germ is a reduced Cartier curve in
+the smooth surface $Y$.  The resulting normal
+line is
+\[
+ N_j=\omega_{D/C}\otimes g^*M.
+\]
+Let $Z$ be the whole reduced image.  It is a
+finite flat curve of degree $e$ in $\operatorname{Tot}(M)$,
+so it is monic and
+$\OO_Y(Z)=\operatorname{pr}^*M^e$.
+The defining equation of $Z$ induces
+\[
+ N_j\longrightarrow j^*\OO_Y(Z)=g^*M^e.
+\]
+Locally its coefficient is $H$ if the whole
+image has equation $QH=0$ and the chosen
+source image germ has equation $Q=0$.
+Reducedness makes this coefficient nonzero
+at every generic point.  Thus the map is
+injective with finite-length cokernel.
+Taking degrees gives the upper bound in
+\eqref{eq:curve-bound}.
+
+The curve $D$ is Gorenstein by its local
+plane-curve embedding.  The trace gives a
+section of the dualizing line $\omega_{D/C}$
+which is nonzero on every generic component,
+since the characteristic is zero.  Its
+effective zero divisor gives the lower bound.
+If $\deg M\le0$, both bounds force
+$\deg\omega_{D/C}=0$; if $\deg M>0$, use
+$e\le b$ to obtain the last assertion.
+\end{proof}
+
+\section{All corank-two points are excluded in a tensor product}
+
+\begin{proposition}\label{prop:corank}
+In the full smooth tensor setup \eqref{eq:product},
+assume $K_X$ is nef.  Neither $p_1$ nor $p_2$
+has a rank-zero differential point.
+There is no restriction on the ramification indices.
+\end{proposition}
+\begin{proof}
+Apply the notation \eqref{eq:tangent}--\eqref{eq:degrees}
+to $p=p_1$.
+The two factors have no common branch component:
+over a general point of such a component, both
+rank-one differential images would be its
+tangent line, giving a three-dimensional tangent
+space to the surface fiber product.
+
+For every $C_j$ form
+$D_j=C_j\times_XT_2$, of degree $b$ over $C_j$.
+It is generically etale and finite flat, hence
+reduced.  Finite Gorenstein base change gives
+\[
+ \deg\omega_{D_j/C_j}=\Gamma_jB_2\ge0.
+\]
+Project the second covector along
+$f_j^*\Omega_X^1\to M_j$ to obtain
+$D_j\to\operatorname{Tot}(M_j)$.
+This is unramified.  Indeed a tangent vector
+killed by its differential has zero component
+in $T_{C_j}$ and belongs to $\ker dp_2$ in the
+second factor.  If $p_2$ is etale it is zero.
+Otherwise smoothness of the full fiber product
+forces $dp_1,dp_2$ to have distinct rank-one
+image lines.  The second vertical derivative
+is their second conormal line, whose projection
+to the first image's dual $M_j$ is nonzero.
+This again makes the vector zero.  At a rank-zero
+point of $p_1$, the other map must be etale,
+so the argument includes such points.
+
+Lemma~\ref{lem:curve}, applied without discarding
+the sign of $\mu_j$, yields
+\begin{equation}\label{eq:positive-part}
+ \Gamma_jB_2\le b(b-1)\max\{\mu_j,0\}.
+\end{equation}
+Equations \eqref{eq:degrees} and \eqref{eq:chern}
+give
+\[
+ \sum_jw_j\mu_j
+ =K_XB_1+\frac{R_1^2-\sum_jw_ja_j}{2}
+ =a(a-1)c_X-\frac12\sum_jw_ja_j.
+\]
+Sum \eqref{eq:positive-part} with weights $w_j$
+and use \eqref{eq:pair}.  Subtracting the
+negative-degree terms from the preceding equality
+gives
+\begin{equation}\label{eq:signed-sum}
+ 0\ge
+ \sum_{\mu_j\ge0}w_ja_j
+ +\sum_{\mu_j<0}w_j(a_j+2\mu_j).
+\end{equation}
+The first sum is nonnegative.
+For a term in the second sum,
+\[
+ k_j>K_X\Gamma_j\ge0.
+\]
+The Jacobian bound \eqref{eq:jet-bound} gives
+$t_j\ge w_jk_j>0$, and hence
+\[
+ a_j+2\mu_j=t_j+2K_X\Gamma_j>0.
+\]
+Every such term is strictly positive.
+Thus \eqref{eq:signed-sum} forces the second
+index set to be empty and every $a_j=0$.
+Every rank-zero point lies on a ramification
+component and gives a positive defect there;
+there are therefore no such points.
+Exchange the factors for the same conclusion
+about $p_2$.
+\end{proof}
+
+\section{Nefness and the remaining geometric reduction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:geometry}]
+On a minimal surface of general type $K_X$ is
+nef and $c_X>0$.  The compact-cycle argument
+of \cite{Tensor} makes both factors connected.
+Proposition~\ref{prop:corank} gives corank one
+along their reduced ramification divisors.
+For the first factor, the all-index theorem
+\cite[Theorem 1]{All} consequently gives
+\begin{equation}\label{eq:nef}
+ \bigl(f_j^*(p_{1*}\OO_{T_1})\bigr)^\vee
+ \quad\text{nef on every }C_j.
+\end{equation}
+Its proof uses a saturated annihilator
+filtration whose events for a length-$m$
+block are ordered by $l/m$, $1\le l<m$.
+Every reduced-relation line quotient has
+degree at most
+$-(m-l)\deg\OO_{T_1}(R_1)/(2m)$ on its
+normalization.  This accounts for all
+simultaneous blocks and all their collisions;
+no bound on their lengths is used.
+
+By Lemma~\ref{lem:jet}, $R_1$ is nef and
+every $t_j=R_1\cdot R_j$ is nonnegative.
+If $R_1^2=0$, all $t_j=0$ and that lemma
+already gives cyclic source germs.
+Suppose instead $R_1^2>0$.
+A component with $t_j=0$ would be a nonzero
+effective square-zero class orthogonal to
+the positive-square class $R_1$, contrary
+to Hodge index.  Thus every $t_j>0$ and,
+since $a_j=0$, every $k_j=-t_j/2<0$.
+
+After a finite smooth splitting cover of
+$C_j$, distinct second-factor covectors have
+distinct projections to $M_j$.  Otherwise
+their difference would be a section of the
+negative line $K_j$ and would vanish.
+The powers of the projected covector therefore
+give a generically invertible map
+\[
+ \bigoplus_{l=0}^{b-1}M_j^{-l}
+       \longrightarrow f_j^*(p_{2*}\OO_{T_2}).
+\]
+Its determinant has nonnegative degree
+\[
+ d_j=\frac{-\Gamma_jB_2+b(b-1)\mu_j}{2}.
+\]
+Now $a_j=0$ and \eqref{eq:chern}--\eqref{eq:pair}
+give $\sum_jw_jd_j=0$.
+Each powers map is an isomorphism.  The
+coefficient of its degree-one generator in
+the full second covector splits
+\begin{equation}\label{eq:split}
+ f_j^*\Omega_X^1=K_j\oplus M_j.
+\end{equation}
+
+The centered first tautological one-form
+$\lambda$ is nonzero, since its full degree
+is greater than one.  Its nonzero semipositive
+class $[\sqrt{-1}\lambda\wedge\overline\lambda]$
+has square zero.  It cannot be orthogonal
+to $R_1$, by Hodge index, so $\lambda$
+restricts nontrivially to some $C_j$.
+At a general ramified point on that component,
+the first nilpotent coefficient of the
+covector spans $K_j$, by the spectral immersion.
+Its value projects nontrivially to $M_j$.
+Consequently the trace-free dual summand
+in \eqref{eq:nef} generically surjects onto
+$f_j^*\Omega_X^1$.  Such an image of a nef
+bundle on a smooth curve is nef: a negative
+line quotient after a finite curve cover
+would receive a nonzero map from a nef bundle.
+This contradicts the negative quotient
+$K_j$ exhibited by \eqref{eq:split}.
+
+Thus $R_1^2=0$ and all its ramified source
+germs are cyclic, with arbitrary indices.
+The cyclic-source theorem \cite{Cyclic}
+makes its centered spectrum collinear.
+The collinear tensor-factor theorem
+\cite{ColTensor} gives collinearity of the
+other factor, simple normal crossings for
+the full branch, and the finite etale product
+cover.  Alternatively the preceding argument
+can be applied to the second factor as well
+to obtain its cyclic source germs.
+\end{proof}
+
+\section{The arbitrary-rank mixed-characteristic theorem}
+
+\begin{theorem}\label{thm:arithmetic}
+Let $X$ be a smooth projective complex surface,
+$K/\Q_2$ finite, and
+$\rho:\pi_1(X)\to\mathrm{GL}_{ab}(K)$ semisimple,
+where $a,b>1$.
+Assume its full reduced embedded spectral
+surface $\pi:S\to X$ is smooth.
+Suppose that after a connected finite etale
+cover $X'\to X$ and a finite coefficient
+extension, its projectivization is a tensor
+product of reductive projective representations
+of dimensions $a$ and $b$.
+Then, on each connected component of $S$,
+\begin{equation}\label{eq:parity}
+ c_1(\omega_{S/X})\in
+ 2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\end{equation}
+The spectral point is the Hitchin image of a
+polystable Higgs bundle with vanishing rational
+Chern classes.  There are no bounds on
+$a,b$ or on ramification indices, and the
+individual projective factors need not have
+linear lifts.
+\end{theorem}
+\begin{proof}
+If $\kappa(X)\le1$, apply the all-rank theorem
+\cite{NG}.  Otherwise $X$ is minimal because
+a full smooth spectral surface of degree
+greater than one excludes $(-1)$-curves;
+the same holds for $X'$.
+Tensor norms and spectral uniqueness identify
+the pulled-back spectrum with the full tensor
+sum, up to trace translation and nonzero
+cotangent-fiber scaling.  These operations
+do not change its smoothness or ramification.
+Theorem~\ref{thm:geometry} gives a finite
+etale product cover of $X'$ and hence of $X$.
+
+The bidisk normal-core construction
+\cite[Section 7]{SNC} presents the original
+surface as a free finite quotient of a
+product of curves, allowing exchanges of
+the factors.  Apply the product-quotient
+representation theorem \cite{Product} to
+the actual linear representation $\rho$
+on this original base.  It gives
+\eqref{eq:parity} on the original $S$.
+We do not assert descent of parity from
+an even-degree etale cover.
+
+Choose a holomorphic line bundle $L$ on
+each spectral component with
+$c_1(L)=\tfrac12c_1(\omega_{S/X})$ in rational
+cohomology.  The integral $(1,1)$ theorem
+and \eqref{eq:parity} provide it.
+The finite flat pushforward $\pi_*L$ is a
+vector bundle with its tautological Higgs
+field.  The Lagrangian Todd identity and
+Grothendieck--Riemann--Roch give
+\[
+ \operatorname{ch}(\pi_*L)
+ =\pi_*\exp\bigl(c_1(L)-\tfrac12c_1(\omega_{S/X})\bigr)
+ =\deg\pi.
+\]
+Each connected component has a field as its
+generic spectral algebra; its rank-one
+module has no proper nonzero invariant
+subspace.  The corresponding Higgs bundle
+is stable for every polarization, and the
+direct sum is polystable of slope zero.
+\end{proof}
+
+\begin{corollary}[The monodromy reduction]
+Under the full smooth spectral hypothesis,
+the affirmative theorem applies whenever
+the connected derived algebraic monodromy
+has at least two nontrivial almost-simple
+factors.  The remaining general-type problem
+may therefore be restricted to almost-simple
+connected derived monodromy.
+\end{corollary}
+\begin{proof}
+The case $\kappa(X)\le1$ is already covered
+by \cite{NG}.  In general type,
+$c_2(X)>0$ and the smooth-spectrum monodromy
+theorem \cite{Mono} gives strong absolute
+irreducibility and a minuscule representation
+of the connected group.  After finite etale
+and coefficient extensions, its projectivization
+is the tensor product of the nontrivial
+almost-simple factor representations.
+Theorem~\ref{thm:arithmetic} applies.
+The independent tensor-factor bound
+\cite{Tensor} in fact permits at most two
+such factors when $c_2(X)\ne0$.
+\end{proof}
+
+\begin{remark}
+The conclusion is evenness modulo integral
+torsion.  It need not give vanishing in
+$H^2(S,\mathbf F_2)$ or an actual square
+root of $\omega_{S/X}$.
+The theorem does not resolve a lone
+$\mathrm{SL}_3$ representation with Zariski-dense image
+with general smooth spectral surface, nor
+the analogous simple higher-rank cases.
+No microlocal lift in characteristic zero is
+assumed or constructed in this proof.
+\end{remark}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Tensor} Companion note,
+\emph{Tensor factors of smooth embedded spectral surfaces},
+\path{smooth_tensor_factor_bound.tex}.
+\bibitem{All} Companion note,
+\emph{Nefness of ramification relations with arbitrary multiplicities},
+\path{all_index_ramification_relation_nefness.tex}.
+\bibitem{Cyclic} Companion note,
+\emph{Cyclic source ramification forces collinear spectral covectors},
+\path{cyclic_source_ramification_fibration.tex}.
+\bibitem{ColTensor} Companion note,
+\emph{A collinear tensor factor forces product geometry},
+\path{smooth_tensor_collinear_factor.tex}.
+\bibitem{NG} Companion note,
+\emph{Smooth spectral parity on surfaces not of general type},
+\path{non_general_type_spectral_parity.tex}.
+\bibitem{SNC} Companion note,
+\emph{Normal-crossing branch divisors of smooth spectral surfaces},
+\path{snc_branch_spectral_reduction.tex}.
+\bibitem{Product} Companion note,
+\emph{Smooth spectral surfaces on quotients of products of curves},
+\path{smooth_spectral_product_quotients.tex}.
+\bibitem{Mono} Companion note,
+\emph{Monodromy and limits of functorial reduction for smooth spectra},
+\path{smooth_spectral_monodromy.tex}.
+\end{thebibliography}
+\end{document}

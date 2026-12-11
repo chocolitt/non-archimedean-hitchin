@@ -1,0 +1,458 @@
+\section{The cubic cone and its three disk contributions}\label{disk:section}
+
+We explain the local calculation which distinguishes the trivial line on
+the punctured cubic cone from its two nontrivial cubic characters.  The
+calculation takes place in real symplectic geometry, and its coefficients
+can have positive characteristic.  The comparison which makes it act on
+the arithmetic microstalk is a separate part of the argument.
+
+Throughout this section, let
+\[
+ C=\{(u^3,u^2v,uv^2,v^3):(u,v)\in\mathbb C^2\}\subset\mathbb C^4,
+ \qquad \Omega=da\wedge dd-3db\wedge dc.
+\]
+We regard \(\mathbb C^4\) as a real symplectic manifold with symplectic
+form \(\operatorname{Re}\Omega\).  Thus \(C\setminus\{0\}\) is a
+real Lagrangian submanifold of dimension four.  Write \(\Lambda\) for
+its intersection with the unit sphere for the norm
+\[
+ |a|^2+3|b|^2+3|c|^2+|d|^2.
+\]
+Radial projection is a deformation retraction of the punctured cone onto
+\(\Lambda\).
+
+\subsection{The algebra in which the calculation takes place}
+
+We recall the terminology needed below.  A \emph{contact form} on a
+\((2n-1)\)-manifold is a one-form \(\alpha\) for which
+\(\alpha\wedge(d\alpha)^{n-1}\) is nowhere zero.  Its kernel is the
+contact distribution.  A submanifold of dimension \(n-1\) tangent to
+this distribution is called \emph{Legendrian}.  The \emph{Reeb vector
+field} is the unique vector field \(R_\alpha\) satisfying
+\[
+ \alpha(R_\alpha)=1,\qquad d\alpha(R_\alpha,-)=0.
+\]
+A Reeb chord of a Legendrian is a segment of a positive-time Reeb
+trajectory whose two endpoints lie on the Legendrian.  Its
+\emph{action} is \(\int_c\alpha\), or equivalently its Reeb time.
+
+The radial primitive of \(\operatorname{Re}\Omega\), restricted to
+the sphere, is a contact form and makes \(\Lambda\) Legendrian.  We
+rescale it so that the simple closed Reeb trajectories have period one.
+The symplectization is the exact symplectic manifold
+\[
+ \bigl(\mathbb R\times S^7,d(e^s\alpha)\bigr).
+\]
+It identifies, after a change of radial coordinate and a constant
+rescaling, with \(\mathbb C^4\setminus\{0\}\).  The cylinder
+\(\mathbb R\times\Lambda\) is Lagrangian, and the primitive
+\(e^s\alpha\) restricts to zero on it.
+
+Fix a basepoint of \(\Lambda\) and a field \(k\).  The based loop
+space \(\Omega\Lambda\) consists of loops starting and ending at that
+point.  One may allow variable-length parametrizations, so that
+concatenation is associative.  Singular chains on this space form a
+differential graded algebra \(C_*(\Omega\Lambda;k)\).  We use
+homological grading, so that the differential lowers degree by one.
+In degree-zero homology this algebra is simply
+\[
+ H_0(C_*(\Omega\Lambda;k))=k[\pi_1(\Lambda)].
+\]
+
+The based-loop Chekanov--Eliashberg algebra
+\(\mathrm{CE}_k(\Lambda)\) is obtained by adjoining generators for
+Reeb chords to these chains.  Its construction, including the version
+on the boundary of a symplectic ball, is recalled in
+\cite{ELDuality}.  We specify the part of that construction that
+we will use.  After making the chords nondegenerate, the differential
+of a chord \(c\) counts holomorphic disks in the symplectization with
+boundary on \(\mathbb R\times\Lambda\).  Such a disk has one positive
+boundary puncture asymptotic to \(c\), and may have negative punctures
+asymptotic to other chords.  The word of negative chords is part of its
+contribution.  The arcs between punctures, closed using fixed paths,
+supply its based-loop coefficients.  The dimension of the moduli space
+determines the dimension of the coefficient chain.
+
+We recall four analytic terms used in this count. The linearization
+of the holomorphic disk equation is a Cauchy--Riemann operator with
+the prescribed boundary and asymptotic conditions. It is Fredholm
+when its range is closed and its kernel and cokernel are finite-dimensional; its index is
+their dimension difference. A disk is regular if this operator is
+surjective, and rigid if its moduli point is isolated after quotienting
+by the prescribed reparametrizations. Its sign is determined by an
+orientation of the determinant line
+$\det(\ker)\otimes\det(\operatorname{coker})^{-1}$.
+
+In particular, a rigid disk with one positive puncture and no negative
+punctures contributes a signed point of the based loop space.  Its
+class in degree-zero homology is the homotopy class of its closed
+boundary path.  This is the only kind of disk which will contribute
+to our calculation.  For a contact sphere one must in general also
+allow disks with negative interior punctures completed by holomorphic
+planes in the ball; these are usually called \emph{anchored disks}.
+We will exclude them by an action estimate.
+
+Orientations of the moduli spaces require a spin structure on
+\(\Lambda\).  A grading requires a lift of its Lagrangian phase.  We
+use the phase and spin conventions induced by the complex Lagrangian
+cone.  The uniqueness statements below ensure that no character of
+order three is hidden in these choices.
+
+\begin{proposition}\label{disk:norm-relation}
+Let \(k\) be a field of characteristic different from two.  Under the
+coefficient homomorphism
+\[
+ k[\pi_1(\Lambda)]\longrightarrow H_0(\mathrm{CE}_k(\Lambda)),
+\]
+the element \(1+r+r^2\) maps to zero, where
+\(\pi_1(\Lambda)=\langle r\mid r^3=1\rangle\).  The calculation
+giving this relation has integral coefficients \(\pm1\), independent
+of \(k\).
+\end{proposition}
+
+The assertion does not give a presentation of the entire algebra.  It
+gives one relation, which acts trivially on the cohomology of every
+module over that algebra.
+
+The proof has three steps.  We identify the Legendrian with a finite
+cover of the Chiang Lagrangian, for which the smallest holomorphic
+disks have been classified.  We keep track of their three boundary
+classes on the cover.  Finally, we perturb a family of shortest Reeb
+chords and show that these three disks compute the differential of
+its minimum generator.
+
+\subsection{The Legendrian covering of the Chiang Lagrangian}
+
+Let \(I\) denote the original complex structure on \(\mathbb C^4\).
+The formula
+\[
+ J(a,b,c,d)=(-\overline d,\overline c,-\overline b,\overline a)
+\]
+defines another complex structure.  If \(g\) is the real part of the
+Hermitian form defining our norm, direct substitution gives
+\[
+ g(Jv,w)=\operatorname{Re}\Omega(v,w),\qquad IJ=-JI.
+\]
+Consequently our real symplectic space is ordinary complex Euclidean
+four-space when equipped with \(J\).  Its Reeb trajectories on the
+sphere are the circles generated by multiplication by \(e^{\theta J}\).
+
+The action of \(SU(2)\) on binary cubics preserves \(I,J,g\).  Its
+orbit through \(e_0=(1,0,0,0)\) is exactly \(\Lambda\).  The
+stabilizer is
+\[
+ H=\left\langle
+ r=\begin{pmatrix}\zeta&0\\0&\zeta^{-1}\end{pmatrix}
+ \right\rangle,\qquad \zeta^3=1.
+\]
+It follows that \(\Lambda=SU(2)/H\), and, since \(SU(2)\) is
+simply connected, \(\pi_1(\Lambda)=H\).
+
+The circle through \(e_0\) is
+\(\cos(\theta)e_0+\sin(\theta)Je_0\).  Its intersection with
+\(\Lambda\) consists of \(\pm e_0,\pm Je_0\).  Indeed, both middle
+coordinates of such a point vanish, and a pure cube with this property
+has either \(u=0\) or \(v=0\).  The Hopf projection therefore gives
+a covering of degree four onto a Lagrangian in \(\mathbb P^3_J\).
+Its stabilizer is the binary dihedral group
+\[
+ \Gamma=\langle r,q\mid r^3=1,\ q^4=1,\ qrq^{-1}=r^{-1}\rangle,
+ \qquad q^2=-\mathrm{Id},
+\]
+and the covering is \(SU(2)/H\to SU(2)/\Gamma\).
+
+To identify this projective Lagrangian, consider the real linear isometry
+\(Q=(1-IJ)/\sqrt2\).  It commutes with \(SU(2)\), satisfies
+\(QJQ^{-1}=I\), and takes \(e_0\) to
+\((e_0-i e_3)/\sqrt2\).  The latter binary cubic has three equally
+spaced roots on a great circle of \(\mathbb P^1\).  Its projective
+\(SU(2)\)-orbit is the \emph{Chiang Lagrangian}, denoted
+\(L_\Delta\); see \cite[\S5.1]{ELChiang}.  Thus our covering is
+\[
+ \Lambda\longrightarrow L_\Delta.
+\]
+Notice that the projectivization here uses \(J\), not \(I\).
+Projectivizing with \(I\) would instead give the complex twisted cubic.
+
+\subsection{The three disks and their labels}
+
+For a disk with boundary on a Lagrangian, its Maslov index is the
+winding number of the squared determinant of the loop of tangent
+Lagrangian planes along its boundary, in a symplectic trivialization
+over the disk.  It is an even integer when the
+Lagrangian is oriented.  Normalize the Fubini--Study form so that a
+projective line has area one.  The Chiang Lagrangian is monotone with
+\[
+ \operatorname{area}(D)=\frac{\mu(D)}8,
+\]
+and its minimal positive Maslov index is two.  In particular, its
+smallest nonconstant disks have area \(1/4\).
+
+\begin{lemma}\label{disk:three-lifts}
+For the standard complex structure on \(\mathbb P^3_J\), exactly
+three Maslov-two disks with boundary on \(L_\Delta\) pass through a
+given point.  After choosing a shortest Reeb chord above that point,
+each disk has a unique lift to a once-punctured disk with boundary on
+\(\mathbb R\times\Lambda\), modulo translation in the
+symplectization.  The three fixed-chord disks are regular and have the
+same integral sign.
+\end{lemma}
+
+\begin{proof}
+The base disk count is \cite[Example~6.1.1 and Lemma~6.1.2]{ELChiang}.
+The disks are simple axial disks, obtained by rotating the equilateral
+triple about an axis through each of its three vertices.  They are
+regular, and their signed count is \(\pm3\).
+
+A lift is a nonzero holomorphic section of the pullback of the Hopf
+line bundle, with boundary in the real rays specified by
+\(\Lambda\).  Its boundary punctures account for the monodromy of
+these rays.  Stokes' theorem gives the angle identity
+\[
+ \sum \text{positive chord actions}
+ -\sum \text{negative chord actions}
+ =\operatorname{area}(D).
+\]
+Here a single chord of action \(1/4\) accounts for all the area.
+The lifting theorem \cite[Theorem~2.9]{BCSW} applies to this finite
+cover of an embedded Lagrangian.  It gives existence and uniqueness
+up to the scalar symmetries preserving \(\Lambda\).  Specifying the
+actual chord removes the finite phase ambiguity; the remaining
+positive real scalar is translation in the symplectization.
+
+There is a useful description of the linearization.  Divide a vertical
+variation by the nonzero lift.  The result is a holomorphic scalar
+with real boundary values and a bounded limit at the puncture.  The
+puncture is removable.  The resulting disk operator has kernel the
+real constants and zero cokernel.  Its kernel is the positive scaling
+direction.  Removing that direction identifies the determinant line
+of the lifted problem with that of the base problem.  This proves
+regularity and the orientation comparison; compare
+\cite[Proposition~2.11 and Lemma~2.13]{BCSW}.
+\end{proof}
+
+We next retain the homotopy classes which are lost by the ordinary
+abelian disk potential of \(L_\Delta\).  Fix one lifted disk boundary
+and lift its path in \(\Lambda\) to a path from \(1\) to \(q\) in
+\(SU(2)\).  The isotropy group \(H\) fixes its asymptotic chord and
+cyclically permutes the three disks.  Since \(rqr^{-1}=qr\), their
+paths in \(SU(2)\) end at
+\[
+ q,\quad qr,\quad qr^2.
+\]
+Close each path by the reverse of the first one.  The lift of that
+reverse path starting at \(qr^i\) is obtained by right multiplication
+by \(r^i\); it ends at \(r^i\).  The three closed paths thus represent
+\[
+ 1,\quad r,\quad r^2\quad\text{in }\pi_1(\Lambda).
+\]
+Depending on the convention for positive punctures, the actual boundary
+paths may be the reversals of these paths.  This inverts all three
+classes and leaves their sum unchanged.  Changing the common closing
+path multiplies the sum by a unit in the group ring, which does not
+affect its vanishing.
+
+One can also see equality of the signs from the order-three isotropy.
+The link has a unique spin structure because
+\(H^1(\Lambda;\mathbb Z/2)=0\).  The isotropy preserves this structure
+and the chord orientation line; a group of odd order has no nontrivial
+action by signs on a real line.  The three disk signs therefore agree.
+This argument also rules out a relative minus sign arising when the
+three boundary classes are closed by the chosen paths.
+
+\subsection{From a family of chords to a single generator}
+
+The shortest chords form a smooth family parametrized by
+\(N=\Lambda\).  This is a \emph{clean}, or Morse--Bott, family: the
+kernel of the linearized chord equation is exactly the tangent space
+of \(N\).  Before perturbing, the moduli space of the disks in
+Lemma~\ref{disk:three-lifts}, with variable asymptotic chord and modulo
+translation, is a smooth three-manifold.  Its evaluation map to \(N\)
+is locally a diffeomorphism, with three points in each fiber.  Thus
+fixing the chord makes the linearized disk problem surjective of
+index zero, after removing the domain automorphisms and translation.
+
+We give the analytic reason this count computes an ordinary
+nondegenerate CE differential.  This step is slightly stronger than
+the statement that the three clean disks are regular.  Perturbing a
+degenerate asymptotic condition can introduce modes with very slow
+decay, so an unqualified application of the implicit-function theorem
+would not suffice.
+
+Choose a Morse function \(F:N\to\mathbb R\) with a unique global
+minimum \(x_0\), and arrange \(F(x_0)=0\).  The map
+\[
+ N\times(0,1/4)\longrightarrow S^7,\qquad
+ (x,t)\longmapsto\operatorname{Fl}_{R_\alpha}^{t}(x)
+\]
+is an embedding.  A small rescaling
+\(\alpha_\epsilon=(1+\epsilon h)\alpha\), supported near the
+interior of its image, can therefore prescribe \(F\) as the
+first-order action function of the chord family: take the integral
+of \(h\) along each swept segment to be \(F(x)\), and extend the
+function in normal directions with a cutoff. Choose \(h\)
+and its first derivatives to vanish on the chord over \(x_0\).
+That chord, denoted \(c_\epsilon\), persists with action \(1/4\),
+and is nondegenerate and of least action for small
+\(\epsilon>0\).  Chords away from this family cannot enter this
+action range under a sufficiently small perturbation.
+
+\begin{lemma}\label{disk:minimum-perturbation}
+For a sufficiently small such perturbation, the rigid disks with
+positive puncture \(c_\epsilon\) and no negative punctures are the
+three deformations of the disks in
+Lemma~\ref{disk:three-lifts}.  Their signs and based-loop classes are
+unchanged.
+\end{lemma}
+
+\begin{proof}
+We describe separately the local deformation and the assertion that
+it accounts for every disk.  On the positive strip-like end write
+the coordinates as \((s,t)\in[S,\infty)\times[0,1]\).  The
+linearized equation has an asymptotic operator whose zero eigenspace
+is the tangent space of the clean chord family.  All its other
+eigenvalues are separated from zero.  Choose \(\delta>0\) smaller
+than the first positive nonzero eigenvalue and use sections for which
+\(e^{\delta s}\) times the section has finite Sobolev norm.  This
+exponential weight excludes motion of the asymptotic point.  The
+fixed-chord operator is invertible on these spaces after taking
+slices for the translation and domain automorphism groups, by the
+fixed-point regularity just established.
+
+We must check what happens to the excluded zero modes.  In local
+contact coordinates \(\alpha=dz-p\,dq\), the return map of the
+rescaled contact form moves the zero section to
+\(p=-\epsilon\,dF+O(\epsilon^2)\).  The linearized equation along
+a chord is written in a frame transported by the Reeb flow.
+Consequently its endpoint boundary condition is pulled back by the
+\emph{inverse} return map.  The two boundary planes in that frame
+are therefore
+\[
+ \mathbb R^3,\qquad
+ \operatorname{graph}
+ \bigl(+\epsilon\operatorname{Hess}_{x_0}F+O(\epsilon^2)\bigr).
+\]
+For a positive end, a decaying linear mode has the form
+\(e^{-\lambda s}e^{-\lambda Jt}v\).  The displayed boundary condition
+gives
+\[
+ \tan\lambda=-\epsilon a+O(\epsilon^2),
+\]
+up to a common positive factor, where \(a>0\) is an eigenvalue of
+\(\operatorname{Hess}_{x_0}F\).  All three eigenvalues splitting
+from zero are thus negative.  None is an allowed decaying mode at
+the positive end.  In particular there is no new decay rate between
+zero and \(\delta\).
+
+Identify the perturbed asymptotic chord and its exponential rate
+with the reference model before comparing operators.  This removes
+the otherwise unbounded error in the radial coordinate.  On the
+fixed weighted spaces the perturbed operator is then a small
+operator-norm perturbation of an invertible operator.  Its inverse
+is uniformly bounded, and the nonlinear implicit-function theorem
+produces a unique disk near each clean disk.  The natural asymptotic
+condition agrees with this weighted condition because, as just
+checked, there are no additional slowly decaying modes.  Continuous
+deformation preserves both its determinant orientation and the
+homotopy class of its boundary path.
+
+To prove exhaustion, take a sequence of disks as \(\epsilon\to0\).
+The action of the positive chord bounds their energy.  A negative
+chord would have at least the action of \(c_\epsilon\), and a
+nonconstant disk has positive energy, so there is no negative
+chord.  A closed Reeb orbit has action close to at least one, so no
+interior puncture with an anchoring plane can occur.  In the
+unperturbed projective projection, a nonconstant sphere has area
+at least one and a nonconstant disk has area at least \(1/4\).
+There is therefore room for only one nonconstant disk component.
+Unpunctured bubbles in the symplectization are constant because
+the cylinder is exact.
+
+The only remaining degeneration could be a long end moving in the
+clean chord family.  The local equation on this end splits into
+the zero modes and their complement.  The latter have the uniform
+spectral gap used above.  Projection to the zero modes gives, after
+rescaling \(s\) by \(\epsilon\), the gradient equation for \(F\).
+With our positive-end convention it is the ascending gradient
+equation.  A trajectory ending at the global minimum must be
+constant.  Equivalently, the split center modes at this point grow
+toward the positive end and are excluded by the asymptotic
+condition.  Their components forced by the complementary modes
+have the same fixed exponential decay.  Thus there is no moving
+asymptotic point or additional slow trajectory in the limit.
+
+Compactness for punctured holomorphic disks now gives, after the
+chosen slices, one of the three fixed-chord clean disks as the
+limit.  The local uniqueness on the weighted spaces accounts for
+every sufficiently nearby disk.  This proves the assertion.
+\end{proof}
+
+The analysis in the last proof is confined to a simple disk at the
+least-action chord.  It uses the ordinary compactness and local
+Fredholm theory entering CE; it does not require a comparison of the
+entire completed treed-disk algebra of \cite{BCSW} with the ordinary
+based-loop algebra.  In particular, no exponential series or
+factorial denominator from the abelianized disk potential enters
+this calculation.
+
+\subsection{The relation and its consequence for monodromy}
+
+\begin{proof}[Proof of Proposition~\ref{disk:norm-relation}]
+The constant Lagrangian phase of the rotated complex Lagrangian cone
+gives the grading of the chord families.  A quarter Hopf rotation
+changes the grading of a real four-plane by two; the CE chord shift
+subtracts one.  Consequently the minimum in the shortest family has
+homological degree one.  More generally the family of action
+\(m/4\), at a Morse critical point of index \(j\), has degree
+\(2m-1+j\).  This agrees with
+\cite[Definition~3.8 and Example~3.10]{BCSW}.
+
+The differential of \(c_\epsilon\) therefore has degree zero.
+The least-action property excludes all words containing negative
+chords, and the preceding energy bound excludes anchors.  It is
+exactly the chain obtained from the three rigid disks in
+Lemma~\ref{disk:minimum-perturbation}.  Their coefficients have one
+common sign and their loop classes are \(1,r,r^2\).  Thus, on
+passing from zero-chains on the loop space to their homotopy
+components, the differential gives
+\[
+ \pm(1+r+r^2).
+\]
+Changing representatives in the loop space changes this expression
+by a boundary of loop chains.  The invariant conclusion is that
+\(1+r+r^2\) maps to zero in \(H_0(\mathrm{CE}_k(\Lambda))\).
+Each of the three rigid disks is simple and regular and contributes
+\(\pm1\).  The same integral count therefore computes the
+relation over every coefficient field under consideration.
+\end{proof}
+
+\begin{corollary}\label{disk:module-monodromy}
+Suppose a module over \(\mathrm{CE}_k(\Lambda)\) has
+one-dimensional cohomology, and let \(T\in k^\times\) be the
+action of \(r\) on that cohomology.  Then
+\[
+ T^3=1,\qquad 1+T+T^2=0.
+\]
+If \(\operatorname{char}k>3\), the scalar \(T\) has order three.
+\end{corollary}
+
+\begin{proof}
+The first identity comes from the group relation in the coefficient
+algebra.  A boundary in a differential graded algebra acts
+nullhomotopically on any module, so
+Proposition~\ref{disk:norm-relation} gives the second identity.
+When \(T=1\) that identity would give \(3=0\), which is
+impossible in the stated characteristic.
+\end{proof}
+
+\begin{remark}\label{disk:scope}
+The corollary does not require replacing a module by a strict
+one-dimensional augmentation: it concerns its cohomology.  To apply
+it to a microsheaf one must identify the based-loop action with the
+parallel transport of its normalized microstalk.  To apply it to the
+arithmetic spectral line one must in addition construct that
+microsheaf and check its normalization.  These are separate
+comparisons, not consequences of the disk count alone.  A line on
+\(C\setminus\{0\}\), without such an extension across the
+singularity, need not satisfy the relation.
+\end{remark}

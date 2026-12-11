@@ -1,0 +1,680 @@
+Find Lagrangian for l-adic systems
+==================================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-10-01 12:36 EDT ──
+
+Non-abelian Hodge theory associates, to a complex local system on a smooth projective complex variety X, a Lagrangian subvariety of T^*X. Similarly, Gromov-Schoen's theory of harmonic maps to buildings associates to a p-adic local system on X a Lagrangian subvariety of T^*X. For X a smooth variety over a field of characteristic p, the large center of D_X allows one to associate to a flat vector bundle on X a Lagrangian subvariety of T^*X (its p-support).
+
+This suggests to me that there should be similar constructions with other coefficients. For example, let X be a smooth projective variety over F_p-bar, and V an l-adic local system on X. Can one assign to it a natural Lagrangian subvariety of T^*X?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 12:36 EDT ──
+
+I’ll check the relevant literature and compare the possible constructions, especially what characteristic varieties and ramification theory provide for a lisse ℓ-adic sheaf on a projective variety.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 12:39 EDT ──
+
+The standard ℓ-adic singular support is always the zero section for a lisse sheaf, so it does not capture the spectral information you have in mind. There is also a useful obstruction to a richer construction: Frobenius preserves étale local systems but kills differentials, which forces any assignment with the usual spectral pullback rule to have zero support.
+
+
+── ASSISTANT   ·   2026-10-01 12:42 EDT ──
+
+For \(\ell\ne p\), the standard construction gives the zero section. More substantively, **a nontrivial construction is obstructed by Frobenius if one asks for the pullback compatibility enjoyed by Higgs spectral supports.**
+
+Here is the obstruction. Suppose an assignment \(V\mapsto L_X(V)\subset T^*X\) satisfies
+\[
+L_Y(f^*V)=df\bigl(Y\times_X L_X(V)\bigr)
+\]
+for morphisms \(f:Y\to X\) of smooth projective varieties, where \(df:Y\times_XT^*X\to T^*Y\) is the cotangent map.
+
+Consider relative Frobenius
+\[
+F:X\longrightarrow X^{(p)}.
+\]
+It is a universal homeomorphism, so pullback induces an equivalence on étale local systems. Consequently, every \(V\) on \(X\) is \(F^*W\) for some \(W\) on \(X^{(p)}\). This is [topological invariance of the étale site](https://stacks.math.columbia.edu/tag/04DY).
+
+But \(dF=0\). The proposed compatibility therefore gives
+\[
+L_X(V)=dF\bigl(X\times_{X^{(p)}}L_{X^{(p)}}(W)\bigr)
+\subseteq 0_X.
+\]
+For connected \(X\), a nonempty Lagrangian subvariety contained in \(0_X\) must equal \(0_X\). This argument requires compatibility with inseparable pullbacks; requiring only étale pullback compatibility would leave room for a different theory.
+
+The established microlocal construction agrees with this outcome. Beilinson’s singular support, extended to ℓ-adic coefficients by Barrett, satisfies
+\[
+SS(V)=0_X
+\]
+for every nonzero lisse sheaf. Thus it is Lagrangian, but sees no monodromy. See [Beilinson, Lemma 2.1(iii)](https://arxiv.org/html/1505.06768) and [Barrett’s ℓ-adic extension](https://arxiv.org/abs/2309.02587). Even the characteristic cycle only remembers rank:
+\[
+CC(V)=(-1)^{\dim X}\operatorname{rank}(V)[0_X].
+\]
+See [Saito, Lemma 4.11](https://arxiv.org/html/1510.03018).
+
+There is also a useful distinction in the building analogy. A continuous representation
+\[
+\pi_1^{\mathrm{ét}}(X)\longrightarrow GL_r(E),
+\qquad E/\mathbf Q_\ell\text{ finite},
+\]
+has compact image, hence preserves an \(\mathcal O_E\)-lattice and fixes a vertex of the building. Its building action therefore admits a constant equivariant map. The nonzero spectral data in the Gromov–Schoen setting can arise from unbounded representations of the discrete topological fundamental group.
+
+I do not know a standard nontrivial assignment in your generality with weaker functoriality. There are substantial connections between finite-field ℓ-adic local systems and Higgs moduli, including [Hongjie Yu’s counting theorems](https://arxiv.org/abs/2304.06637), but these do not assign a spectral variety to each individual local system.
+
+One correction to the motivating examples: the \(p\)-support naturally lies in \(T^*X^{(p)}\), and **an arbitrary flat bundle in fixed characteristic \(p\) need not have Lagrangian \(p\)-support**, even in rank one. [Etingof, Example 2.2](https://math.nyu.edu/~tschinke/books/MK60/submitted/etingof.pdf), gives the connection \(d+x^py^{p-1}dy\) on \(\mathbf A^2\) as a counterexample. [Bitoun’s Lagrangianity theorem](https://arxiv.org/abs/1012.4081) concerns generic reductions of characteristic-zero holonomic \(\mathcal D\)-modules at sufficiently large primes.
+
+
+── USER  2   ·   2026-10-01 12:44 EDT ──
+
+OK, this is a good argument. What about the following variant: let X be a smooth proper p-adic rigid space and V an l-adic local system on X. Is there a natural way to assign to it a Lagrangian subvariety of T^*X? In particular if X has bad reduction it is possible for V to be unbounded.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 12:44 EDT ──
+
+I’ll check how much of the building construction survives in the rigid setting, and how it compares with the \(p\)-adic Simpson correspondence when \(\ell\ne p\).
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 12:49 EDT ──
+
+The Tate curve gives a concrete nonzero candidate in rank one: the ℓ-adic valuation of the monodromy determines a harmonic slope on its skeletal circle, and that slope defines a multiple of \(dz/z\). For a general rigid space, the unresolved step is turning such building or skeletal data canonically into rigid analytic differentials.
+
+
+── ASSISTANT   ·   2026-10-01 12:51 EDT ──
+
+Your bad-reduction observation is correct: for analytic ℓ-adic local systems allowing local lattices without a global lattice, the relevant fundamental group need not be profinite. This is the setting of [de Jong’s analytic fundamental group](https://www.numdam.org/article/CM_1995__97_1-2_89_0.pdf). The compactness argument therefore does not apply, and neither does the characteristic-\(p\) Frobenius argument.
+
+**I don’t know a general construction for \(\ell\ne p\), but there is a concrete nonzero construction in rank one on Tate curves, extending to topological rank-one systems on Mumford curves.**
+
+Take
+\[
+X=E_q=\mathbf G_m^{\mathrm{an}}/q^{\mathbf Z}
+\quad\text{over }\mathbf C_p,
+\]
+and let \(V_a\) be the rank-one local system with monodromy \(a\in E_\ell^\times\) around the skeletal circle. Normalize \(v_p(p)=v_\ell(\ell)=1\). An elementary candidate is
+\[
+\alpha(V_a)=\frac{v_\ell(a)}{v_p(q)}\,\frac{dz}{z},
+\qquad
+L(V_a)=\operatorname{Graph}\bigl(\alpha(V_a)\bigr).
+\]
+The coefficient is rational, so it belongs canonically to \(\mathbf C_p\); no comparison of the coefficient fields is needed. The form descends to \(E_q\), and its graph is Lagrangian. In particular, \(a=\ell\) gives nonzero support.
+
+The normalization has a geometric explanation. The source skeletal circle has length \(v_p(q)\), while the monodromy translates the rank-one ℓ-adic building by \(v_\ell(a)\). Their quotient is the slope of the equivariant harmonic map between the universal covering lines. The formula also respects pullback under the usual Tate-curve isogenies.
+
+For a Mumford curve over a finite extension of \(\mathbf Q_p\), the same idea can be formulated intrinsically for a topological character
+\[
+\rho:\pi_1^{\mathrm{top}}(X)\longrightarrow E_\ell^\times.
+\]
+One can:
+
+1. Apply \(v_\ell\) to obtain a rational cohomology class on the metric skeleton.
+2. Take its unique harmonic representative, using skeletal lengths normalized by \(v_p\).
+3. Regard its slopes as a \(\mathbf C_p\)-valued harmonic cocycle and apply the inverse residue map to obtain a regular differential on \(X\).
+
+The last step uses the Schneider–Teitelbaum correspondence between harmonic cocycles and regular differentials on Mumford curves; see [Cornelissen–Kool, Theorem 2.6](https://arxiv.org/pdf/1106.4119). Taking the graph again gives a Lagrangian. This construction follows by combining those ingredients; it is not a general ℓ-adic Simpson correspondence.
+
+For general \(X\), the difficult step in this approach is precisely **promoting building or skeletal differential data to rigid analytic differentials**. Even for curves with components of positive genus in their reduction, residues on the skeleton no longer uniquely determine a regular differential. In higher rank one would additionally need coherent multivalued differentials and a resulting analytic spectral cover. I don’t know a theorem carrying out these steps in your generality.
+
+The existing [\(p\)-adic Simpson correspondence for smooth proper rigid spaces](https://arxiv.org/html/2307.01303) does not supply this missing construction: its input consists of pro-étale vector bundles with completed analytic coefficients. There is no continuous coefficient extension \(\mathbf Q_\ell\to\mathbf C_p\) for \(\ell\ne p\), since \(\ell^n\to0\) ℓ-adically while \(|\ell^n|_p=1\). The valuation-based construction above uses different information from that correspondence.
+
+
+── USER  3   ·   2026-10-01 12:54 EDT ──
+
+Let's just consider the curve case. What additional data would one need?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 12:54 EDT ──
+
+I’ll focus on the curve case and separate what is needed to construct harmonic data from what is needed to lift it to an analytic spectral curve.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 12:57 EDT ──
+
+In rank one, the ambiguity is precise: harmonic annular residues have a \(g-b_1(\Gamma)\)-dimensional space of lifts to regular differentials. Choosing a complement to the zero-residue differentials removes it. In higher rank, one must also realize and glue the spectral sheets analytically; a residue splitting alone does not do that.
+
+
+── ASSISTANT   ·   2026-10-01 12:59 EDT ──
+
+For the skeletal construction we have been discussing, **in rank one the extra datum can be specified exactly: a splitting of the annular residue map.** In higher rank, one also needs an analytic realization of the spectral sheets. On a curve, Lagrangianity itself is automatic once one has a one-dimensional analytic subvariety of \(T^*X\).
+
+After a finite extension, suppose \(X/K\) has split semistable reduction, with metric skeleton \(\Gamma\). Write \(g=g(X)\) and \(t=b_1(\Gamma)\). The valuation of rank-one monodromy gives
+\[
+c\in H^1(\Gamma,\mathbf Q).
+\]
+Using the metric supplied by \(X\), take its harmonic representative \(h\): its edge slopes satisfy Kirchhoff’s law, and its periods are
+\[
+c(\gamma)=\sum_{e\in\gamma}\operatorname{length}(e)\,h(e).
+\]
+
+Annular residues give a surjective map
+\[
+\operatorname{Res}:H^0(X,\Omega_X^1)
+\longrightarrow \operatorname{Harm}(\Gamma,K).
+\]
+Its kernel \(W\) has dimension
+\[
+\dim_K W=g-t=\sum_v g_v,
+\]
+where \(g_v\) are the genera of the components of the normalized special fibre.
+
+One way to see this is through the Raynaud uniformization of the Jacobian:
+\[
+0\longrightarrow T\longrightarrow G\longrightarrow B\longrightarrow0.
+\]
+Restriction of invariant differentials to \(T\) is the residue map, and dualizing the Lie algebra sequence gives
+\[
+0\longrightarrow H^0(B,\Omega_B^1)
+\longrightarrow H^0(X,\Omega_X^1)
+\xrightarrow{\operatorname{Res}}
+\operatorname{Harm}(\Gamma,K)
+\longrightarrow0.
+\]
+This is a consequence of the uniformization and residue descriptions in [Coleman–Iovita, Chapter I](https://arxiv.org/pdf/math/9701229).
+
+Thus choose a \(K\)-linear right inverse
+\[
+s:\operatorname{Harm}(\Gamma,K)\longrightarrow H^0(X,\Omega_X^1).
+\]
+Then set
+\[
+\alpha_V=s(h),\qquad L_V=\operatorname{Graph}(\alpha_V).
+\]
+Equivalently, choose a complement to the zero-residue differentials. For one particular nonzero \(h\), its possible lifts form an affine space under \(W\); choosing a splitting gives a construction additive in characters. The space of splittings is a torsor under
+\[
+\operatorname{Hom}_K\bigl(\operatorname{Harm}(\Gamma,K),W\bigr).
+\]
+For a Mumford curve, \(W=0\), so the lift is unique. A semistable model supplies the metric and residues, but does not generally supply this splitting. No branch of the \(p\)-adic logarithm is needed for this recipe.
+
+**In higher rank, a residue splitting alone is insufficient.** Even granting a suitable harmonic map to the building, one needs analytic spectral data realizing its multivalued slopes. A precise sufficient datum is a compatible point in the Hitchin base,
+\[
+(a_1,\ldots,a_r)\in
+\bigoplus_{i=1}^r H^0\!\left(X,(\Omega_X^1)^{\otimes i}\right).
+\]
+Then
+\[
+\lambda^r+a_1\lambda^{r-1}+\cdots+a_r=0
+\]
+defines the spectral curve, whose reduced support is Lagrangian. The substantive problem is constructing these analytic coefficients from the building data.
+
+Alternatively, one could supply a finite cover \(\pi:Y\to X\) and an eigenform
+\[
+\beta\in H^0(Y,\pi^*\Omega_X^1).
+\]
+There is an important branch condition here: an arbitrary regular differential on \(Y\) will not suffice. For smooth \(Y\), with ramification divisor \(R\),
+\[
+\pi^*\Omega_X^1\simeq\Omega_Y^1(-R).
+\]
+Thus the differential must vanish along \(R\). Locally, if \(x=u^e\), it must be divisible by \(u^{e-1}du\). Choosing a rank-one residue lift on a proposed spectral cover does not automatically enforce this condition; realizing the cover, gluing the eigenforms, and satisfying the branch conditions remain additional requirements.
+
+
+── USER  4   ·   2026-10-01 13:10 EDT ──
+
+Is there some natural data that would supply such a splitting? E.g. could one use the crystalline Frobenius?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:10 EDT ──
+
+I’ll check whether crystalline Frobenius gives a splitting on regular differentials, rather than only on de Rham cohomology.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:15 EDT ──
+
+There is a precise construction when the good-reduction part of the Jacobian is ordinary: Frobenius gives a toric cohomology lift, and the unit-root splitting projects it to a regular differential. Outside the ordinary case, the second step needs a separate argument or a choice of Hodge complement.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:17 EDT ──
+
+There is a stronger result here: Wintenberger’s theorem gives a canonical Hodge splitting over an unramified base even without ordinarity. That also supplies the residue splitting; the unramified-base hypothesis matters.
+
+
+── ASSISTANT   ·   2026-10-01 13:19 EDT ──
+
+**Yes—crystalline Frobenius can supply such a splitting in substantial cases.** I overlooked a relevant theorem of Wintenberger: over an **unramified** \(p\)-adic field, the filtered Frobenius structure canonically splits the Hodge filtration, without an ordinarity assumption. Here is how that gives the residue splitting we were discussing.
+
+Let \(X/K\) have split semistable reduction, with \(K/\mathbf Q_p\) finite, and write its Jacobian’s Raynaud extension as
+\[
+0\longrightarrow T\longrightarrow G\longrightarrow B\longrightarrow0.
+\]
+Put \(D_Z=H^1_{\mathrm{dR}}(Z)\). We have
+\[
+0\longrightarrow D_B\longrightarrow D_G
+ \overset{r}{\longrightarrow}D_T\longrightarrow0,
+\qquad
+F^1D_G=\operatorname{Inv}(G)\simeq H^0(X,\Omega_X^1).
+\]
+Restriction of \(r\) to \(F^1D_G\) is the residue map, under the previous identification of \(D_T\) with harmonic cochains. [Iovita–Werner, §2 and Appendix](https://arxiv.org/pdf/math/0209362).
+
+First, Frobenius canonically splits the **cohomological** sequence. For \(q\)-power Frobenius \(\Phi\), \(D_T\) has eigenvalue \(q\), whereas the eigenvalues on \(D_B\) have weight one. Consequently
+\[
+C_T=\ker(\Phi-q)\subset D_G
+\]
+maps isomorphically onto \(D_T\), giving a canonical section \(j_\Phi:D_T\to D_G\). This construction is explicit in [Coleman–Iovita, Chapter I, §2](https://arxiv.org/pdf/math/9701229).
+
+The remaining issue is that \(j_\Phi(h)\) need not be a regular differential. Choose a Hodge complement
+\[
+D_B=F^1D_B\oplus U.
+\]
+Then \(D_G=F^1D_G\oplus U\), and
+\[
+\boxed{\quad s(h)=\operatorname{pr}_{F^1D_G\,\text{along }U}\bigl(j_\Phi(h)\bigr)\quad}
+\]
+is the desired residue section: subtracting an element of \(U\subset D_B\) leaves its residue unchanged.
+
+There are two natural ways to supply \(U\):
+
+- **Unramified base:** Wintenberger’s canonical grading of the weakly admissible filtered Frobenius module \(D_B\) supplies its degree-zero summand \(U\). This works even when \(B\) is supersingular. See the precise statement in [Pink, §2, p.12](https://people.math.ethz.ch/~pinkri/ftp/AMT-v3.pdf). An unramified descent of \(B\), followed by base change, also suffices.
+- **Ordinary \(B\):** its slope-zero unit-root subspace supplies \(U\), over any finite \(K/\mathbf Q_p\). [Iovita–Werner, Lemma 2.1](https://arxiv.org/pdf/math/0209362).
+
+Thus these ingredients give a canonical differential from the rank-one harmonic slope data, and hence its Lagrangian graph. This residue construction is a consequence of the cited splittings.
+
+For general ramified \(K\) and nonordinary \(B\), I do not know a comparably general canonical choice. Also, Wintenberger’s construction uses the **full semilinear crystalline Frobenius and Hodge filtration**; taking eigenspaces of \(q\)-power Frobenius alone does not accomplish the regular-differential step.
+
+
+── USER  5   ·   2026-10-01 13:20 EDT ──
+
+OK, let's continue to work over an unramified base. Is there an analogous construction in higher dimension?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:20 EDT ──
+
+I’ll check which parts of the curve construction extend, especially whether Frobenius can turn higher-dimensional tropical data into an analytic spectral variety.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:24 EDT ──
+
+The rank-one construction extends via the Albanese for smooth projective varieties. There is an important limitation for the broader rigid setting: a proper smooth rigid Hopf surface over \(\mathbf Q_p\) has unbounded rank-one local systems but no nonzero global \(1\)-forms. So the curve’s construction cannot extend uniformly to all proper rigid spaces.
+
+
+── ASSISTANT   ·   2026-10-01 13:26 EDT ──
+
+**For rank one, the construction extends to smooth projective varieties in every dimension via the Albanese. For arbitrary smooth proper rigid spaces, there is an obstruction already in dimension two.**
+
+Suppose \(X/K\) is smooth projective and its Albanese \(A\) has split semistable reduction over the unramified field \(K\). Write
+\[
+0\to T\to G\to B\to0,\qquad A^{\mathrm{an}}=G^{\mathrm{an}}/\Lambda.
+\]
+
+The valuation character of \(V\) gives
+\[
+c_V\in H^1_{\mathrm{top}}(X^{\mathrm{an}},\mathbf Q).
+\]
+The Albanese map induces an isomorphism on this \(H^1\): combine its isomorphism on étale \(H^1\) with [Berkovich’s identification of topological cohomology with weight-zero cohomology](https://www.wisdom.weizmann.ac.il/~vova/IMRN_2000_13_tate.pdf). Thus \(c_V\) corresponds to a functional \(c_A:\Lambda\to\mathbf Q\).
+
+The canonical valuation pairing
+\[
+\Lambda\times X^*(T)\longrightarrow\mathbf Q
+\]
+is nondegenerate, so \(c_A\) determines a unique toric differential
+\[
+u_V\in X^*(T)\otimes\mathbf Q
+       \subset H^1_{\mathrm{dR}}(T).
+\]
+This pairing and its nondegeneracy hold for semistable abelian varieties generally; see [Coleman–Iovita, Chapter I, §2](https://arxiv.org/pdf/math/9701229).
+
+Apply the Frobenius/Wintenberger section discussed above to obtain an invariant differential \(\omega_V\) on \(A\), and put
+\[
+\alpha_V=a^*\omega_V,\qquad L_V=\operatorname{Graph}(\alpha_V)\subset T^*X.
+\]
+Since invariant differentials are closed, \(d\alpha_V=0\), and the graph is Lagrangian. This is a deduction from the standard ingredients, extending our rank-one curve construction.
+
+The broader rigid setting behaves differently. Over \(\mathbf Q_p\), consider the smooth proper Hopf surface
+\[
+H=\bigl((\mathbf A^2)^{\mathrm{an}}\setminus\{0\}\bigr)/
+\langle(z_1,z_2)\mapsto(pz_1,pz_2)\rangle.
+\]
+Its covering group \(\mathbf Z\) gives an unbounded rank-one local system with monodromy \(n\mapsto\ell^n\). These quotients and their coverings are treated by [Voskuil](https://www.numdam.org/item/JTNB_1991__3_2_405_0.pdf). But
+\[
+H^0(H,\Omega_H^1)=0,
+\]
+as recorded in [Hansen–Li, Example 5.2](https://arxiv.org/pdf/1708.08506).
+
+Moreover, the coordinate line \(z_2=0\) descends to a Tate curve \(E_p\subset H\). Our curve construction assigns the restricted local system the nonzero differential \(dz/z\). Consequently, **no assignment by graphs of regular one-forms on all smooth proper rigid spaces can extend our curve construction and commute with restriction to curves**.
+
+For higher-rank \(V\), even with projective \(X\), this Albanese argument does not suffice. Frobenius supplies the cohomological normalization, but I do not know a general construction turning the nonabelian building data into an analytic spectral variety.
+
+
+── USER  6   ·   2026-10-01 13:34 EDT ──
+
+OK, let's restrict to projective X. What data appears to be missing?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:34 EDT ──
+
+I’ll separate what Frobenius already supplies from what is still needed to construct higher-rank spectral data on projective \(X\).
+
+
+── ASSISTANT   ·   2026-10-01 13:38 EDT ──
+
+**In higher rank, the missing ingredient appears to be an analytic realization of the building data as a multivalued one-form.** Under the semistable hypotheses above, rank one needs no further choice.
+
+The distinction is that \(v_\ell\circ\rho\) in rank one is an additive character, hence a scalar \(H^1\)-class. In higher rank, the unordered valuations of monodromy eigenvalues are generally **not additive**. They do not provide \(r\) cohomology classes to which we can apply Wintenberger’s splitting. The determinant captures only one part; an unbounded \(\mathrm{SL}_r\)-representation can have trivial determinant.
+
+Even assuming a suitable equivariant building-valued map has been constructed, two steps remain:
+
+- Turn its local apartment slopes into analytic cotangent covectors.
+- Glue these covectors, with their Weyl permutations, across apartment changes and singularities.
+
+A precise package of sufficient data would be a finite normal cover
+\[
+\pi:Y\longrightarrow X,\qquad
+\beta\in H^0(Y,\pi^*\Omega_X^1),
+\]
+whose branches realize those slopes. Its image under
+\[
+y\longmapsto\bigl(\pi(y),\beta_y\bigr)
+\]
+would be the desired spectral support. This cover labels differential branches; it need not make \(V\) split into characters.
+
+The condition \(\beta\in\pi^*\Omega_X^1\) matters: an arbitrary regular differential on \(Y\) may fail it at ramification. Likewise, in higher dimension, independently chosen symmetric tensors need not describe a simultaneous collection of cotangent covectors—the compatibility encoded by [Chen–Ngô’s spectral-data base](https://www.math.uchicago.edu/~ngo/Chen-Ngo.pdf).
+
+**Once such a global spectral lift exists, the Lagrangian condition is automatic under projectivity.** Pull the tautological one-form back to a smooth projective resolution of \(Y\). It is a global regular one-form, hence closed in characteristic zero. Therefore the symplectic form vanishes on the resulting \(\dim X\)-dimensional image. No spectral line bundle is needed merely to construct the support.
+
+The complex analogy pinpoints the missing theorem: pluriharmonic apartment coordinates \(f_i\) give holomorphic forms \(\partial f_i\), which glue up to Weyl action and extend through their symmetric coefficients. See [Brotbek–Daskalopoulos–Deng–Mese, §4.1](https://arxiv.org/pdf/2206.11835). We would need a corresponding differential-and-extension mechanism for a \(p\)-adic source.
+
+Thus I would describe the gap as a **nonabelian lifting theorem**, rather than another cohomological splitting or a known auxiliary choice. Frobenius can normalize suitable scalar lifts once they exist; it does not yet supply their analytic branches and gluing.
+
+
+── USER  7   ·   2026-10-01 13:43 EDT ──
+
+I wonder if there is a local version of Winterberger's splitting that would allow one to produce 1-forms (locally) from the harmonic map, and then take one could take symmetric powers in these 1-forms.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:43 EDT ──
+
+I’ll check whether Wintenberger’s construction works locally in a way that turns harmonic functions into analytic \(1\)-forms and respects changes of apartments.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:48 EDT ──
+
+There is a closely related local theorem of Liu, but it produces logarithmic de Rham classes modulo exact forms. An annulus shows why that distinction matters: automorphisms can preserve both the harmonic function and the crystalline data while changing every nonzero differential representative.
+
+
+── ASSISTANT   ·   2026-10-01 13:49 EDT ──
+
+There is a local theorem quite close to your suggestion, but it produces **one-forms modulo exact forms**. That distinction creates an obstruction to a purely local, functorial construction.
+
+[Liu’s Theorem 1.1](https://arxiv.org/pdf/1702.00047) gives a canonical weight decomposition of
+\[
+\mathcal H^1_{\mathrm{dR}}
+=\Omega^{1,\mathrm{cl}}/d\mathcal O.
+\]
+Its weight-two part consists of logarithmic differential classes; Theorem 1.4 relates these classes to tropical differential forms. What it does not provide is a canonical representative in \(\Omega^1\).
+
+Here is an elementary obstruction to selecting such representatives. On the annulus
+\[
+A=\{|p|<|t|<1\},\qquad h=v_p(t),
+\]
+both unit scalings \(t\mapsto ut\) and the translation \(t\mapsto t+p^2\) preserve \(h\). A natural local assignment \(h\mapsto\omega\) would therefore have to be invariant under both.
+
+Invariance under an infinite-order unit scaling, by Laurent expansion, forces
+\[
+\omega=c\,\frac{dt}{t}.
+\]
+Translation invariance then forces
+\[
+c\,\frac{dt}{t+p^2}=c\,\frac{dt}{t},
+\]
+hence \(c=0\). Thus there is no nonzero isomorphism-natural local differential lifting this harmonic slope.
+
+**Adding the semistable model and crystalline Frobenius does not remove this obstruction.** On the model \(ts=p\), these automorphisms extend as
+\[
+(t,s)\mapsto(ut,u^{-1}s),\qquad
+(t,s)\mapsto\left(t+p^2,\frac{s}{1+ps}\right),
+\]
+with \(u\equiv1\pmod p\). They reduce to the identity on the special fibre. Meanwhile,
+\[
+d\log(t+p^2)-d\log t
+=d\log(1+p^2/t)
+\]
+is nonzero but exact, so the cohomological data cannot distinguish the representatives.
+
+Taking symmetric powers does not eliminate that ambiguity: replacing \(\omega\) by \(\omega+df\) generally changes \(\omega^m\). Indeed, the same scaling-and-translation argument rules out nonzero natural local symmetric tensors constructed solely from \(h\).
+
+A chosen **actual Frobenius lift on the formal chart**, rather than crystalline Frobenius on cohomology, could break this symmetry. But compatibility between different choices would require another argument. The analogous phenomenon appears in [Deligne–Illusie, §2.1](https://math.uchicago.edu/~emerton/prismatic/Deligne-Illusie.pdf): local maps from Frobenius lifts differ by exact terms and glue through homotopies.
+
+So your proposed route could still involve local representatives followed by a **global correction of their exact discrepancies**. The global rank-one construction avoided this problem because, on proper \(X\), global regular one-forms inject into de Rham cohomology. A local Wintenberger splitting alone would not supply that correction.
+
+
+── USER  8   ·   2026-10-01 13:53 EDT ──
+
+OK, let's study the SL_2 case. In this case we locally get a closed 1-form modulo exact forms; we can choose lifts to closed 1-forms and take their square. What is the obstruction to gluing these (after some correction) to get a global quadratic differential?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:53 EDT ──
+
+I’ll write down the overlap corrections explicitly and check how the obstruction differs from the usual Čech obstruction for lifting a one-form class.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 13:59 EDT ──
+
+With the Weyl signs fixed, the obstruction is a Čech class in the sheaf of exact \(1\)-forms. There is also an important distinction: our earlier rank-one construction preserved the residues, but could change the weight-one part of the local de Rham class. Exact corrections alone are more restrictive.
+
+
+── ASSISTANT   ·   2026-10-01 14:09 EDT ──
+
+**For corrections by exact forms, there is a linear obstruction, and squaring does not remove it.** There is also an important distinction between preserving the full local de Rham class and preserving only the harmonic map’s slopes.
+
+Work on the regular locus \(U\), and suppose the Weyl signs \(\varepsilon_{ij}\in\{\pm1\}\) define a sign local system \(L\). Put
+\[
+\mathcal Z^1=\Omega^{1,\mathrm{cl}},\qquad
+\mathcal B^1=d\mathcal O,\qquad
+\mathcal H^1=\mathcal Z^1/\mathcal B^1.
+\]
+Your local classes give
+\[
+c\in H^0(U,\mathcal H^1\otimes L).
+\]
+The exact sequence
+\[
+0\longrightarrow\mathcal B^1\otimes L
+\longrightarrow\mathcal Z^1\otimes L
+\longrightarrow\mathcal H^1\otimes L
+\longrightarrow0
+\]
+gives the complete obstruction:
+\[
+\boxed{\delta(c)\in H^1(U,\mathcal B^1\otimes L).}
+\]
+It vanishes precisely when local representatives can be modified by exact forms to glue with the prescribed signs.
+
+Explicitly, choose closed representatives satisfying
+\[
+\alpha_i-\varepsilon_{ij}\alpha_j=df_{ij}.
+\]
+Replacing \(\alpha_i\) by \(\alpha_i+dg_i\) makes them glue exactly when
+\[
+d(f_{ij}+g_i-\varepsilon_{ij}g_j)=0.
+\]
+Their squares differ by
+\[
+\alpha_i^2-\alpha_j^2
+=2\varepsilon_{ij}\alpha_j\,df_{ij}+(df_{ij})^2.
+\]
+But equality of two squares of \(1\)-forms on an integral overlap forces the forms to differ by a sign. Where the prescribed class is nonzero, that sign must be \(\varepsilon_{ij}\). Thus gluing the squares is equivalent to gluing the signed forms.
+
+There are two layers to \(\delta(c)\). Let \(\mathcal C=\ker(d:\mathcal O\to\Omega^1)\). From
+\[
+0\to\mathcal C\otimes L\to\mathcal O\otimes L
+\xrightarrow{d}\mathcal B^1\otimes L\to0,
+\]
+the first layer lies in \(H^2(U,\mathcal C\otimes L)\), represented by the locally constant triple-overlap defects
+\[
+f_{ij}+\varepsilon_{ij}f_{jk}-f_{ik}.
+\]
+This is the de Rham local-to-global differential \(d_2(c)\). **Killing it is insufficient:** the remaining obstruction lies in
+\[
+\frac{H^1(U,\mathcal O\otimes L)}
+{\operatorname{im}H^1(U,\mathcal C\otimes L)}.
+\]
+It is therefore a Hodge-type obstruction as well as a compatibility obstruction. For example, in the untwisted analytic setting of a split semistable proper curve,
+\[
+H^1(X,\mathcal B^1)\simeq
+H^1(X,\mathcal O)/H^1(X,\mathcal C),
+\qquad
+\dim H^1(X,\mathcal B^1)=g-b_1(\Gamma).
+\]
+This follows from [Berkovich, Corollaries 4.3.5 and 9.2.4](https://www.wisdom.weizmann.ac.il/~vova/Integration_2004.pdf). It shows that the obstruction group can be nonzero, without proving that harmonic-map classes have nonzero obstruction.
+
+An important qualification to my earlier discussion: **the rank-one normalization preserved residues, but could change the weight-one part of the local de Rham class.** Exact corrections cannot make that change. The harmonic data naturally determines the logarithmic, weight-two component in
+\[
+\mathcal H^1=\Upsilon\oplus\Psi;
+\]
+see [Liu, Theorem 1.1 and Corollary 1.2](https://arxiv.org/pdf/1702.00047).
+
+If preserving the slopes is the actual requirement, we should therefore allow corrections from
+\[
+\mathcal E=\ker\!\left(\mathcal Z^1\longrightarrow
+\mathcal H^1\xrightarrow{P_2}\Upsilon\right),
+\qquad
+\mathcal E/\mathcal B^1\simeq\Psi.
+\]
+The relevant obstruction is then
+\[
+\boxed{\delta_{\mathrm{slopes}}(c)\in H^1(U,\mathcal E\otimes L),}
+\]
+which can vanish even when the exact-correction obstruction does not.
+
+Finally, if \(U\neq X\), extension across its complement is separate. Even a regular form on a branched double cover can yield a pole downstairs: with \(x=t^2\), the form \(dt\) squares to \(dx^2/(4x)\). So one also needs regularity of the descended quadratic differential.
+
+
+── USER  9   ·   2026-10-01 14:11 EDT ──
+
+Does \[
+H^1(X,\mathcal E\otimes L),
+\]
+vanish?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 14:11 EDT ──
+
+I’ll check the lifting sequence to distinguish vanishing of the whole group from vanishing of the obstruction attached to the harmonic map.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 14:16 EDT ──
+
+There is a projective surface counterexample: the product of a good reduction elliptic curve and a Tate curve. The group does vanish for proper curves with a sign cover defined over the whole curve. The surface counterexample lies outside the image of the gluing obstruction, so it does not rule out lifting the harmonic data.
+
+
+── ASSISTANT   ·   2026-10-01 14:18 EDT ──
+
+**In higher dimension, no—even over an unramified base and with \(L\) trivial.** For proper curves, however, it does vanish when \(L\) is defined by a finite étale sign cover of the whole curve.
+
+Here is a projective surface counterexample. Let
+\[
+X=B\times T,
+\]
+where \(B\) is an elliptic curve with good reduction and \(T\) is a Tate elliptic curve.
+
+Choose \(0\ne\omega\in H^0(B,\Omega_B^1)\). Since \(H^0(B,\Upsilon_B)=0\), its weight-two projection vanishes, so
+\[
+\omega\in H^0(B,\mathcal E_B).
+\]
+Functoriality of the weight decomposition gives \(\operatorname{pr}_B^*\omega\in H^0(X,\mathcal E_X)\). These facts follow from [Berkovich, Corollary 4.3.5](https://www.wisdom.weizmann.ac.il/~vova/Integration_2004.pdf) and [Liu, Theorem 1.1](https://arxiv.org/pdf/1702.00047).
+
+Write \(\mathcal C=\ker(d:\mathcal O\to\Omega^1)\). Choose a nonzero class
+\[
+\eta\in H^1(T,\mathcal C_T)
+\]
+coming from the circle skeleton. Its image \(\bar\eta\in H^1(T,\mathcal O_T)\) is nonzero, by [Berkovich, Corollary 9.2.4(iii)](https://www.wisdom.weizmann.ac.il/~vova/Integration_2004.pdf). Because \(\mathcal E_X\) is a \(\mathcal C_X\)-module, we obtain
+\[
+\xi=\operatorname{pr}_B^*\omega\cup\operatorname{pr}_T^*\eta
+\in H^1(X,\mathcal E_X).
+\]
+Its image in \(H^1(X,\Omega_X^1)\) is
+\[
+\omega\otimes\bar\eta
+\in H^0(B,\Omega_B^1)\otimes H^1(T,\mathcal O_T),
+\]
+which is nonzero by Künneth. Thus \(H^1(X,\mathcal E_X)\ne0\). One can take \(K=\mathbf Q_p\) and \(T=E_p\).
+
+For a proper curve, the sequence
+\[
+0\to\mathcal E\to\Omega^1\to\Upsilon\to0
+\]
+instead gives vanishing: \(H^0(\Omega^1)\to H^0(\Upsilon)\) is the surjective residue map, while \(H^1(\Omega^1)\to H^1(\Upsilon)\) is an isomorphism. The latter follows from the de Rham trace and [Liu, Lemma 6.3](https://arxiv.org/pdf/1702.00047). A global finite étale double cover and its anti-invariant summand give the same result for \(L\).
+
+**The surface counterexample does not exhibit a nonzero gluing obstruction.** Such obstructions lie in
+\[
+\operatorname{im}\delta_{\mathrm{slopes}}
+=\ker\!\left(
+H^1(X,\mathcal E\otimes L)\to
+H^1(X,\mathcal Z^1\otimes L)
+\right).
+\]
+Our class \(\xi\) is detected in \(H^1(\Omega^1)\), so lies outside this kernel. Vanishing of the entire group is therefore stronger than what the proposed construction needs.
+
+
+── USER  10   ·   2026-10-01 14:18 EDT ──
+
+Alright, does \[
+\operatorname{im}\delta_{\mathrm{slopes}}
+=\ker\!\left(
+H^1(X,\mathcal E\otimes L)\to
+H^1(X,\mathcal Z^1\otimes L)
+\right).
+\] vanish?
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 14:18 EDT ──
+
+I’ll check whether every global weight-two section lifts to a closed holomorphic form, first with trivial \(L\), then on a finite étale sign cover.
+
+
+── ASSISTANT UPDATE   ·   2026-10-01 14:22 EDT ──
+
+The geometric argument gives vanishing in every dimension: all global weight-two sections come from the toric part of the Albanese, where invariant forms lift them. I’m checking descent to the base field and the sign twist. This applies to a sign cover over all of \(X\); a cover only over an open locus still needs an extension argument.
+
+
+── ASSISTANT   ·   2026-10-01 14:25 EDT ──
+
+**Yes, provided \(L\) comes from a finite étale sign cover of all of \(X\).** For smooth projective \(X\) over a finite \(p\)-adic field, the Albanese argument gives
+\[
+H^0(X,\mathcal Z^1\otimes L)
+\twoheadrightarrow H^0(X,\Upsilon\otimes L).
+\]
+Consequently \(\delta_{\mathrm{slopes}}=0\), and the kernel you wrote vanishes. Unramifiedness is unnecessary for this existence statement.
+
+Here is the argument for \(L=1\), first over \(\mathbf C_p\). Write \(A=\operatorname{Alb}(X)\), and let \(t\) be the toric rank of its Raynaud uniformization.
+
+The key bound is
+\[
+\dim_{\mathbf C_p}H^0(X,\Upsilon_X)
+\le b_1(X^{\mathrm{an}})=t.
+\]
+Indeed, Liu identifies these sections with the scalar extension of tropical \(H^{1,0}\), and Jell proves that degree-one tropical monodromy injects
+\[
+N_X:H_{\mathrm{trop}}^{1,0}(X)_{\mathbf R}
+\hookrightarrow H^1(X^{\mathrm{an}},\mathbf R).
+\]
+See [Liu, Theorem 1.4](https://arxiv.org/pdf/1702.00047) and [Jell, Proposition 3.4.11](https://epub.uni-regensburg.de/34788/1/ThesisJell.pdf).
+
+Now write
+\[
+0\to T\to G\to B\to0,\qquad
+A^{\mathrm{an}}=G^{\mathrm{an}}/\Lambda.
+\]
+Restriction of invariant differentials is surjective:
+\[
+H^0(A,\Omega_A^1)\simeq\operatorname{Inv}(G)
+\twoheadrightarrow\operatorname{Inv}(T).
+\]
+Choose \(\omega_1,\ldots,\omega_t\) restricting to a basis \(d\log z_1,\ldots,d\log z_t\). This surjectivity is part of the [Raynaud–Hodge diagram in Iovita–Werner, §2](https://arxiv.org/pdf/math/0209362).
+
+Their weight-two classes \(c_i=P_2[\omega_i]\) are independent: pulling back along
+\[
+T^{\mathrm{an}}\to G^{\mathrm{an}}\to A^{\mathrm{an}}
+\]
+gives the independent classes \([d\log z_i]\). Thus they form a basis of \(H^0(A,\Upsilon_A)\).
+
+The Albanese map induces an isomorphism on geometric topological \(H^1\); see [Berkovich, §9.2](https://www.wisdom.weizmann.ac.il/~vova/Integration_2004.pdf). Functoriality and injectivity of tropical monodromy therefore imply that
+\[
+H^0(A,\Upsilon_A)\longrightarrow H^0(X,\Upsilon_X)
+\]
+is injective. Its image already has dimension \(t\), so the bound above makes it surjective. Pulling back the \(\omega_i\) proves that every global weight-two section on \(X\) has a global closed-form lift.
+
+One descends to the original field after a finite extension splitting the Raynaud data, followed by Galois averaging. For the sign twist, apply the result upstairs on the finite étale double cover \(Y\to X\), then take the anti-invariant part
+\[
+\omega\longmapsto \frac{\omega-\iota^*\omega}{2}.
+\]
+
+Thus, under this global-cover hypothesis, every prescribed slope section admits an \(L\)-valued closed lift, whose square is a global quadratic differential. **Choosing that lift naturally remains a normalization problem.** If the Weyl cover exists only on an open regular locus and branches upon compactification, extending across that branching remains a separate issue.

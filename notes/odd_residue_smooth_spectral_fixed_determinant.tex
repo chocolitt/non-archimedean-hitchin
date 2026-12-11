@@ -1,0 +1,278 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\ch}{ch}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\title{The determinant of the odd-residue microlocal spectral line}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Assume the microlocal line and generic ramification formula of
+\cite[Lemma 4.1 and Proposition 5.2]{odd}. Let $X$ be smooth and projective
+over $\C$, and $K/\Q_p$ finite with $p$ odd. If a point of the full
+Berkovich $\SL_r$ character variety has smooth embedded, reduced,
+multiplicity-one spectral variety $S\subset T^*X$ finite of degree $r$
+over $X$, its building Hitchin value belongs to the complex
+$\SL_r$ Hitchin image, including the trivial determinant condition.
+Disconnected smooth covers are allowed.
+\end{theorem}
+
+We first work with a representation over a finite extension of $K$.
+The surface argument also applies to a reduced spectral surface with
+smooth normalization whose map into $T^*X$ is an immersion and an
+embedding outside finitely many image points. No condition on the
+angle or order of tangency at these isolated identifications is needed.
+
+\section{The induced determinant over the unramified locus}
+Let $U\subset X$ be the open set of pairwise distinct spectral
+covectors, $S^\circ\to U$ the unramified cover, and $k$ the finite
+residue field of the representation. The cited construction produces
+a line local system $\epsilon$ over $k$ on $S^\circ$. Intrinsically
+the line is the isolated graded quotient of the apartment lattice
+filtration on a sheet when the real jump phases are distinct.
+Write $v(\varpi)=1$, and choose the flat volume of the special-linear
+representation once and for all.
+
+\begin{lemma}
+The local system $\det(\pi^\circ_*\epsilon)$ is trivial on $U$.
+\end{lemma}
+\begin{proof}
+On overlapping simply connected apartment charts choose flat frames
+$e_i,f_j$ of volume one for the normalized norm. Write
+$f_j=\sum_i g_{ij}e_i$ and put $a_i=\nu(e_i),\ b_j=\nu(f_j)$.
+Then
+\[
+ \sum_i a_i=\sum_j b_j=0,\qquad v(g_{ij})+a_i\ge b_j.
+\]
+Work at a point where the phases $a_i$ modulo $\mathbb Z$ are distinct.
+Such points are dense on each overlap because the differentials
+$d(a_i-a_j)$ are the real parts of distinct spectral covectors'
+differences and are nonzero there. The multiset of phases is intrinsic
+to the norm, so the $b_j$ have the same distinct phases.
+
+Every term in the expansion of $\det g$ has nonnegative valuation.
+Since $\det g=1$, some term has valuation zero. For that term equality
+holds in every entry inequality, so its permutation $\sigma$ is the
+unique matching $a_{\sigma(j)}\equiv b_j\bmod\mathbb Z$. All other
+terms have strictly positive valuation. Set $m_j=b_j-a_{\sigma(j)}$.
+In the common graded quotient at that phase the residue-line transition
+for sheet $j$ is
+\[
+ u_j=\overline{\varpi^{-m_j}g_{\sigma(j),j}}\in k^\times .
+\]
+Indeed compare $\varpi^{-m_j}f_j$ with $e_{\sigma(j)}$ at their
+common height. All other coordinates have strictly higher norm
+valuation. Translation of the filtration by one is multiplication
+by $\varpi$, which accounts for the integral shifts in this formula.
+Since $\sum_jm_j=0$, reduction of the determinant identity gives
+\[
+   \operatorname{sgn}(\sigma)\prod_j u_j=\overline{\det g}=1.
+\]
+This is the transition scalar of the determinant of the direct image,
+including permutation of its lines. The flat frames give local
+trivializations even at coincident jump heights by microlocal continuation.
+Their determinant transitions are locally constant, so the computation
+on the dense set suffices on the entire overlap.
+\end{proof}
+
+Embed $k^\times$ as a group of roots of unity in $\C^\times$. Since
+$p$ is odd, the unique element of order two maps to $-1$. The complex
+finite-monodromy line $\epsilon_\C$ consequently satisfies
+\[
+  \det\pi^\circ_*\epsilon_\C=1,\qquad
+  \epsilon_\C(\mu_a)=(-1)^{e_a-1}.
+\]
+Here $e_a$ is the generic index on a ramification divisor $R_a$;
+on an unramified sheet above a branch divisor use $e_a=1$ and trivial
+monodromy. The second equality is the meridian calculation in
+\cite{odd}. In residue characteristic two, complexifying a character
+of $k^\times$ loses the contribution of the permutation sign to this
+determinant identity.
+
+\section{Extension across the branch locus on a surface}
+Write $f:\widetilde S\to X$ for the spectral projection from the
+smooth normalization, and $g:\widetilde S\to T^*X$ for its
+Lagrangian immersion. For smooth embedded spectra $\widetilde S=S$.
+When allowing isolated identifications, remove their images and
+preimages. The microlocal construction and its meridian calculation
+are local over the remaining smooth embedded sheets. Also remove the
+finitely many nongeneric points of the branch and ramification divisors.
+Extend $\epsilon_\C$ there as a logarithmic flat line $M$ with
+residue
+\[
+                \alpha_a=-\frac{e_a-1}{2}
+\]
+at each generic divisor. This is possible by the meridian formula.
+With the convention that monodromy is $\exp(-2\pi i\alpha)$, twist
+the Deligne lattice with residues in $[0,1)$ by
+$\mathcal O(\sum_a\lfloor e_a/2\rfloor R_a)$. The extension is
+algebraic since the character has finite monodromy. The underlying
+line extends across the omitted finite set on the smooth normalization
+by taking the closure of a divisor representing it. For any even
+integer $N$ annihilating the monodromy, $M^N$ has trivial monodromy
+and residues $-N(e_a-1)/2$, so its horizontal section has divisor
+$NR/2$, where $R=K_{\widetilde S/X}$. This proves
+$c_1(M)=[R]/2$ rationally.
+
+The finite map $f$ is flat by miracle flatness. Write $E=f_*M$
+and give it the Higgs field induced by its spectral covector. At a
+generic branch with coordinate $x=z^e$, take a local frame $\ell$
+of the chosen log lattice. The residue of the induced logarithmic
+connection on the determinant of this block is
+\[
+    \sum_{j=0}^{e-1}\frac{\alpha_a+j}{e}
+             =\alpha_a+\frac{e-1}{2}=0
+\]
+using the basis $z^j\ell$, $0\le j<e$. One can use coordinates
+transverse to the branch, since the order of a meromorphic volume
+section along a divisor is determined on a transverse disk. The
+flat determinant section on $U$ therefore extends as a nonvanishing
+section of $\det E$ across every divisor; both it and its inverse
+extend across the remaining codimension-two locus. Thus $\det E$
+is holomorphically trivial, including its torsion class.
+
+For an immersed Lagrangian, the normal bundle of the immersion is
+$T^*\widetilde S$. The tangent identities and
+Grothendieck--Riemann--Roch used in \cite[Proposition 2.2]{odd}
+therefore give
+\[
+ \ch(f_*M)=f_*\exp\bigl(c_1(M)-R/2\bigr)=r .
+\]
+This formula is applied separately on each connected component.
+Each connected summand is stable since its generic spectral field
+acts on a line over that field and is generated over $\C(X)$ by the
+spectral coordinates. The direct sum is polystable with all slopes
+zero and the prescribed total spectrum. Its Higgs field is trace-free
+because the prescribed building spectrum is trace-free. Together with
+the determinant trivialization this gives the claimed special-linear
+Higgs bundle.
+
+\section{Passage to higher dimension}
+For $\dim X=n>2$, take a general sufficiently ample smooth
+complete-intersection surface $Y\subset X$. It induces an isomorphism
+on fundamental groups. We can take the surface to detect the finite
+space $\bigoplus_{j=2}^rH^0(X,\operatorname{Sym}^j\Omega_X^1)$ by
+restriction: finitely many tangent vectors at distinct points detect
+these sections, and ample hypersurfaces with assigned first jets
+give one such smooth surface. Injectivity is open in the family
+(equivalently, the incidence with a projective class of a section
+vanishing identically on $Y$ is closed).
+
+Pull the equations of $Y$ back to $S$. By Bertini for these
+basepoint-free systems, $S_Y=S\times_XY$ is smooth of the expected
+dimension, hence $T_yY+\operatorname{im}df_s=T_yX$ for all $s\in S_Y$,
+$f(s)=y$. The natural map $S_Y\to T^*Y$ is an immersion: for a vector
+in $\ker df_s$, its vertical differential under $S\hookrightarrow T^*X$
+belongs to $\operatorname{Ann}(\operatorname{im}df_s)$ by the
+Lagrangian identity, and this annihilator injects into $T_y^*Y$ by
+transversality. Any vector in the kernel of the full differential
+would be vertical, whence zero.
+
+Off the diagonal in $S\times_XS$ the difference of the two spectral
+covectors is nonzero by embeddedness. At a fixed such pair over $y$,
+the condition that the two covectors restrict equally to $T_yY$
+has codimension two in the Grassmannian of tangent two-planes.
+More explicitly, $y\in Y$ imposes $n-2$ conditions on the defining
+hypersurfaces, and their first jets give a general two-plane at $y$.
+The off-diagonal pair space has dimension at most $n$ since its map
+to $X$ is finite on its closure. The incidence of pairs colliding
+on a general $Y$ thus has dimension at most zero. The finite
+immersion from $S_Y$ to $T^*Y$ consequently identifies only finitely
+many distinct points, and is the normalization of the reduced
+restricted spectral surface. The surface argument applies, even if
+there are isolated collisions.
+
+The resulting complex representation of $\pi_1(Y)$ is a representation
+of $\pi_1(X)$. Both harmonic constructions are compatible with
+restriction to $Y$ \cite[Proposition 10.37]{BBT}. The detecting
+property gives equality of the two values on $X$. In dimension one
+the same log-residue computation works on the curve, or one can use
+the usual complex Hitchin section on the entire curve base.
+
+\section{From classical to Berkovich points}
+Finite-extension classical characters are dense. We justify that
+their values can approximate a smooth embedded multiplicity-one
+spectrum by spectra with the same smoothness property.
+In the projective completion of $T^*X$, the spectral cycles of full
+degree $r$ have bounded projective degree as their coefficient tuple
+varies. Indeed they are supported on the universal spectral incidence
+scheme of finite type over the affine coefficient space: evaluate
+the characteristic polynomial on a cotangent vector against all
+tangent directions, setting all coefficients of the resulting
+homogeneous polynomial in the tangent variable to zero. On an actual
+unordered tuple this cuts out precisely its points set-theoretically,
+and its projective closure has no points at infinity. Bounded degrees
+of fiber components follow by a finite stratification by Hilbert
+polynomial, or by the degree bound for a fixed projective family of
+equations; each spectral multiplicity is at most $r$.
+
+Suppose that coefficient tuples of spectral cycles tend to that of
+$S$. Compactness of the finitely many relevant Chow varieties gives
+subsequential cycle limits. Each is supported on $S$ by the incidence
+equations. Over a small ball where the central $r$ sheets are distinct,
+nearby spectra split into $r$ disjoint holomorphic graphs converging
+to those sheets. This follows also by choosing one tangent direction
+separating the roots and then recovering their other coordinates.
+Since $S$ is finite over $X$ and each of its components dominates
+$X$, every cycle limit is exactly $[S]$, with multiplicity one.
+
+Smoothness of an embedded compact multiplicity-one cycle is open
+for this convergence: around each point choose a polydisk in which
+the central sheet projects properly with degree one onto its tangent
+coordinates and misses the vertical boundary. Over a smaller
+polydisk nearby cycles also project properly with degree one by local
+conservation of intersection number. The projection is finite after
+shrinking (a proper compact analytic fiber inside a vertical
+polydisk is finite). Such a reduced cycle is a holomorphic graph
+over the smooth, hence normal, base. A finite cover of $S$ and
+compactness exclude any other sheets or singularities. Thus
+approximants are eventually smooth and reduced. The continuous
+building map and classical density now give classical values tending
+to the specified Berkovich value. The complex image is closed by
+properness of the zero-Chern Dolbeault Hitchin map, proving the theorem.
+
+\section{Residue characteristic two}
+The supplied dyadic argument \cite[Theorem A]{two} assumes an ambient
+sheaf localization statement. Its Appendix B isolates the inference
+that still needs a geometric proof. If its conclusion
+$L^2\simeq\omega_{S/X}$ is available, finite flat duality yields
+$(\pi_*L)^\vee\simeq\pi_*L$. Thus $D=\det(\pi_*L)$ is
+two-torsion. In odd rank, replacing $L$ by $L\otimes\pi^*D$ makes
+the determinant $D^{r+1}\simeq\mathcal O_X$ and preserves rational
+Chern classes and the spectrum. In any rank a determinant in
+$\operatorname{Pic}^0(X)$ can likewise be corrected by pullback of
+an $r$th root of its inverse. Even ramification in residue
+characteristic two still requires an input beyond the signed-meridian
+argument, since $-1=1$ in the residue field.
+
+In fact a rational half-ramification line $M$ suffices for the
+determinant correction in odd rank. Put $D=\det(\pi_*M)$ and
+$P=M^2\otimes\omega_{S/X}^{-1}$. Both are rationally Chern-trivial.
+Finite flat duality gives
+$\operatorname{Nm}(\omega_{S/X})=(\det\pi_*\mathcal O_S)^{-2}$,
+hence $\operatorname{Nm}(P)=D^2$. If $2u+rv=1$, replacing $M$ by
+$M\otimes P^{-u}\otimes\pi^*D^{-v}$ corrects the determinant exactly.
+In particular in odd rank this yields an unconditional dyadic
+realization whenever all the generic ramification indices are odd:
+one can start with $M=\mathcal O_S(R/2)$. This last argument is
+purely geometric and works for any residue field.
+
+\begin{thebibliography}{9}
+\bibitem{odd} \emph{Smooth spectral surfaces and the Dolbeault Hitchin
+image in odd residue characteristic}, supplied manuscript, August 23, 2026.
+\bibitem{two} \emph{Smooth spectral surfaces in residue characteristic
+two}, supplied manuscript, August 29, 2026.
+\bibitem{BBT} B. Bakker, Y. Brunebarbe and J. Tsimerman,
+\href{https://benjamin-bakker.github.io/Shafarevich.pdf}{The linear Shafarevich
+conjecture for quasiprojective varieties and algebraicity of Shafarevich
+morphisms}.
+\end{thebibliography}
+\end{document}

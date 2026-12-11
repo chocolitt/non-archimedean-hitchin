@@ -1,0 +1,481 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Reading a cubic spectral line along a trajectory}
+\date{}
+\begin{document}
+\maketitle
+
+Let $X$ be a compact Riemann surface and $E$ a rank-three local system over a
+complete non-archimedean field $K$ with a real additive valuation $v$. Write
+$\nu$ for its continuous harmonic norm. Let $S$ be the normalization of
+an integral cubic spectral curve. For detecting the line over a marked
+point of $S$, consider first the Liouville form $\lambda$ restricted to
+$S$. On a local sheet $i$ it equals $\lambda_i$. Its forward trajectory
+gives the one-sided test below. There is also a two-sided test using the
+other two sheets. For this put
+\[
+             q_i=(\lambda_j-\lambda_k)^2,\qquad \{i,j,k\}=\{1,2,3\}.
+\]
+In trace-free coordinates with equation $\xi^3+p\xi+q=0$, this is
+$-3\lambda_i^2-4p$. Forms are pulled back to the curve carrying the
+labels. Fix a phase $\theta$ with $\cos\theta>0$. The trajectories on the
+marked curve are the unoriented straight leaves of $e^{-2i\theta}q_i$.
+On the ordering cover $Z$ one can orient and parametrize them by
+$\beta(\dot\gamma)=e^{i\theta}$, where $\beta=\lambda_j-\lambda_k$.
+The same phase is used for every pair.
+
+Write $x_t$ for the projection of $\gamma(t)$ to $X$.
+Use the projected path to transport vectors, and for
+$\ell=i,j,k$ set $H_\ell(t)=\Rea\int_{\gamma|[0,t]}\lambda_\ell$, with
+the signed integral also for $t<0$. The test at a complete ordinary leaf is
+\[
+ B_\ell(\gamma)=
+ \left\{w\in E_{x_0}:
+ \inf_{t\in\R}\big\{\nu_{x_t}(T_{0,t}w)-H_\ell(t)\big\}>-\infty
+ \right\}.                                                    \tag{1}
+\]
+Both ends here belong to the same trajectory. The condition is invariant
+under reversal and bounded changes of the norm. At any later point on the
+same leaf (1) gives the parallel translate of the initial space.
+
+\section{The forward trajectory of the Liouville form}
+
+Fix a regular $y\in S$ and follow $\lambda(\dot\gamma)=e^{i\theta}$
+starting at $y$. Write $x_t$ for its projection and suppose it continues
+for all positive time. Its own primitive is exactly $t\cos\theta$.
+Consider the $K$-subspace
+\[
+ \mathcal L^+_y=
+ \{v\in E_{x_0}:\inf_{t\geq0}(\nu_{x_t}(T_{0,t}v)-t\cos\theta)>-\infty\}.
+ \tag{L}
+\]
+The valuation of a scalar adds a constant to the tested expression.
+The ultrametric inequality proves closure under addition. Transport along
+a finite initial segment carries this subspace to the subspace for the
+remaining ray.
+
+\begin{lemma}
+Suppose the monodromy of the cubic is $S_3$. For almost every $\theta$
+with $\cos\theta>0$, along the Liouville trajectory of sheet $i$ its
+real primitive has a strictly greater mean velocity than that of either
+other sheet. For a trace-free cubic the respective means, with the
+marked sheet first, are
+\[
+      \cos\theta,\quad -\tfrac12\cos\theta,\quad-\tfrac12\cos\theta .
+\]
+\end{lemma}
+\begin{proof}
+Work on the connected compact cover $Z$ ordering the three sheets.
+Use the Hermitian product $\langle\eta,\omega\rangle
+=\tfrac i2\int_Z\eta\wedge\bar\omega$, linear in its first argument.
+Permutation symmetry gives a common squared norm $D=\|\lambda_i\|^2>0$
+and a common real off-diagonal product $C=\langle\lambda_j,\lambda_i\rangle$.
+In particular $D-C=\tfrac12\|\lambda_i-\lambda_j\|^2>0$.
+Unique ergodicity for almost every direction on $(Z,\lambda_i)$ \cite{kms}
+gives the mean of $\Rea\int\lambda_j$ per unit time as
+$\Rea(e^{i\theta}\langle\lambda_j,\lambda_i\rangle/D)$.
+The return-band argument of the next section makes these averages
+uniform on all complete regular forward segments as their lengths grow.
+The marked sheet thus beats either competitor by
+$(1-C/D)\cos\theta$. In trace zero, pairing
+$\lambda_1+\lambda_2+\lambda_3=0$ with $\lambda_i$ gives $C=-D/2$.
+\end{proof}
+
+When the monodromy is cyclic of order three, transitivity still gives
+equal squared norms. Hence $D-\Rea\langle\lambda_j,\lambda_i\rangle
+=\tfrac12\|\lambda_i-\lambda_j\|^2>0$. By continuity, for almost every
+phase in a sufficiently small interval about zero the marked sheet again
+has strictly largest mean on its own trajectory.
+
+\begin{theorem}
+Suppose $S\to X$ is étale and connected and let $E_0=p_*L_0$ be as in
+Theorem~\ref{t:lines}. Choose one of the phases above, simultaneously for
+all sheets. Then on a neighborhood of $[E_0]$, (L) is a line on every
+complete regular forward Liouville ray. Its nonzero vectors satisfy
+$\nu_{x_t}(T_{0,t}v)=t\cos\theta+O_v(1)$.
+\end{theorem}
+\begin{proof}
+At $E_0$ the marked summand has exactly the required gain. Every vector
+with a nonzero coordinate on a competing sheet fails (L), since the
+coordinate's height minus $t\cos\theta$ tends to $-\infty$.
+For deformations use the one-sided return equation in the proof of
+Theorem~\ref{t:lines}, with weight $H_i(t)=t\cos\theta$.
+Uniformity of the two gaps from the marked summand permits one block
+length for every ray. On both competing coordinates the forward
+weighted transport expands, so the bounded inhomogeneous equation is
+solved from the future and has zero kernel. On the marked coordinate
+anchored partial sums give a bounded right inverse with one-dimensional
+kernel. The perturbation formula (3) preserves that dimension and gives
+bounded tracking. This proof uses only the two gaps from the marked
+summand and allows the competitors to have equal means.
+\end{proof}
+
+For a ramified cubic the preceding mean calculation continues to apply
+to the labelled forms. To apply (L) to the given representation one needs
+estimates for actual transport in the harmonic norm. A uniform fastest
+gap along Liouville trajectories has been proved in the project for an
+open family of simply ramified cubics over a local field
+\cite{positivegrowth}. The scalar-twist example in \cite{twist} shows
+that for some simply ramified $\mathrm{GL}_3$ systems every phase has
+a positive-area set of rays admitting vectors faster than the Liouville
+rate. In determinant one the same note gives an open interval of failing
+phases. A successful calibration therefore requires additional hypotheses.
+
+Here is a sufficient calibration test using only one ray. Pull its
+norms back to the initial fibre and write $N_t$ for the result.
+Let $m(s,t)=\sup_{v\ne0}(N_t(v)-N_s(v))$. Suppose that
+\[
+     |m(s,t)-(t-s)\cos\theta|\le C\qquad(0\le s\le t).
+\]
+Assume the norms are split and that the first elementary-divisor gap
+of $(N_0,N_n)$ tends to infinity at integer times $n$. Then (L) is
+one-dimensional. Indeed take a projective maximizer $[u_n]$ of $m(0,n)$.
+For every $t\le n$,
+\[
+        N_t(u_n)-N_0(u_n)\ge m(0,n)-m(t,n)\ge t\cos\theta-2C .
+\]
+For $n\ge k$, this places $u_n$ within $3C$ of the maximum gain at time
+$k$. In a common splitting of $N_0,N_k$, its components outside the
+first coordinate then have initial height at least $N_0(u_n)$ plus
+the first gap at $k$ minus $3C$. Thus the projective maximizers are
+Cauchy, and their limiting line satisfies the inequality for every
+fixed $t$. The same estimate with a vector-dependent constant puts
+each vector satisfying (L) on that line. The upper bound for $m(0,t)$
+also gives bounded tracking there. In particular the scalar estimate
+has to control subsegments, as well as the rate measured from time zero.
+
+For an example of the transverse issue, at a simple branch whose common
+covector is nonzero, write the roots as $(a(z)\pm\sqrt z\,d(z))\,dz$.
+Both projected Liouville directions tend to $e^{i\theta}/a(0)$, while the
+primitive of their difference has leading term
+$\tfrac43d(0)z^{3/2}$. The latter gives three comparison rays downstairs.
+This accounts for the use of relative forms in branch comparisons even
+when the ordinary line is tested using (L).
+
+\section{The ordering seen on one leaf}
+
+Suppose the cubic has full $S_3$ sheet monodromy. For almost every
+$\theta$ with $\cos\theta>0$, uniformly on complete ordinary trajectories,
+\[
+   \frac1T(H_j(T),H_i(T),H_k(T))
+       \longrightarrow \left(\tfrac12\cos\theta,0,-\tfrac12\cos\theta\right).
+                                                               \tag{2}
+\]
+Indeed almost every direction on the compact translation surface $(Z,\beta)$
+is uniquely ergodic \cite{kms}. For any holomorphic form $\eta$ the mean
+of its real integral per unit time is
+\[
+ \Rea\left(e^{i\theta}
+       \frac{\int_Z(\eta/\beta)\,|\beta|^2}{\int_Z|\beta|^2}\right).
+\]
+The ratio is integrable in the area $|\beta|^2$ even at zeros of $\beta$.
+The transposition $(jk)$ preserves area, fixes $\lambda_i$ and
+$\lambda_j+\lambda_k$, and negates $\beta$. Both of these means are zero;
+the mean for $\lambda_j-\lambda_k$ is $\cos\theta$ by definition.
+
+For the uniform assertion, use a finite interval-exchange suspension in a
+uniquely ergodic direction without saddle connections, marking also the
+finitely many points to be avoided. The roof is positive and constant on
+each return band. The integral of a closed form on one return differs
+from its period on the return closed along the transversal by a bounded
+endpoint coboundary, as follows by taking a primitive on the transversal.
+The closed-return periods are constant on each band. A uniquely ergodic
+interval exchange has uniform time averages for these step functions:
+on the compact itinerary model cylinder indicators are continuous and
+its invariant measure is unique. Indeed the regular coding is bijective
+off the countably many cut orbits, which carry no invariant probability
+in the minimal aperiodic exchange. Initial and final partial returns
+also have uniformly bounded integrals: in the finitely many suspension
+rectangles these are primitive differences, bounded up to the corners
+on each lifted rectangle. Dividing the return averages by mean roof gives
+(2), also for one-sided regular continuations from a singularity. In the
+backward time direction the orders reverse.
+
+If the connected ordering cover has cyclic monodromy of order three, all
+three squared Hodge distances between the $\lambda_\ell$ are still equal,
+since the deck group permutes the unordered pairs transitively. For the
+real Hodge inner product this gives
+\[
+  (\lambda_j-\lambda_i,\beta)_{\R}
+     =(\lambda_i-\lambda_k,\beta)_{\R}=\tfrac12\|\beta\|^2.
+\]
+Thus the same strict ordering of the three means holds for almost every
+$\theta$ sufficiently near zero; the mean of $\lambda_i$ can now be nonzero.
+
+There is a related statement about the transport of an arbitrary input $E$
+when the monodromy of the sheets is $S_3$. In an ergodic direction the
+three asymptotic Cartan exponents of the transport on almost every leaf
+are $(a,0,-a)$ for some $a\geq0$. Indeed, let $c_1(t,z)\geq c_2(t,z)
+\geq c_3(t,z)$ be the logarithms of the singular values of transport,
+using the norms at both endpoints. Equivalently, the sum of the first
+$d$ is the logarithm of the operator norm on $\bigwedge^d E$ in split
+norms. The latter definition also permits an arbitrary bounded choice
+of split reference norm on $X$. The return suspension gives a uniform
+bound for the logarithmic norms of transport and its inverse over
+segments of length at most one. Subadditivity on exterior powers
+therefore gives constant almost-everywhere limits for $c_m(t,z)/t$
+\cite{kingman}. Write $\phi_t$ for the flow and $\tau=(jk)$. The segment
+starting at $\tau\phi_t z$ projects to the reverse of the segment starting
+at $z$. Hence its ordered logarithms are $-c_{4-m}(t,z)$. Since
+$\tau\phi_t$ preserves area, the equality of distributions gives the
+claimed symmetry of the limits. Strict positivity of $a$ and bounded
+tracking of the primitive $H_i$ are additional questions.
+
+\section{A direct trajectory calculation for nonmonomial systems}
+
+\begin{theorem}\label{t:lines}
+Suppose the normalization $S\to X$ is connected and étale. Let $L_0$ be
+a $K$-line on $S$ whose holonomy valuations are the real periods of the
+tautological form, and put $E_0=p_*L_0$. Assume the sheets are generically
+distinct. Fix a phase as above for which the three mean slopes are strictly
+ordered and the trajectories are uniquely ergodic. In a neighborhood of
+$[E_0]$, for every complete regular $\beta$-trajectory, the three spaces
+in (1) are lines and give a direct-sum decomposition of its initial fibre.
+On a half-trajectory the same bounded-below test gives, at the three
+weights in decreasing order, a line, a plane, and the whole fibre. This
+also holds on the prongs that leave a zero and continue indefinitely.
+The spaces vary analytically with the representation. No splitting
+of the input local system is specified in (1).
+\end{theorem}
+
+\begin{proof}
+In a flat frame on a transversal, the return matrices of $E_0$ on the
+ordering cover are diagonal. Call their products over $N$ successive
+returns $D_n$, with $n$ the block index in a chosen itinerary and $t_n$
+the corresponding return time. There are only finitely many such words
+for fixed $N$. The valuation of $(D_n)_{ss}$ differs from
+$H_s(t_{n+1})-H_s(t_n)$ by a bounded endpoint coboundary, the difference
+of the heights of the transversal frame. By (2) and its cyclic variant
+choose $N$ so that on \emph{every} block each adjacent weight increment
+exceeds the next by more than twice the bounds for these coboundaries
+plus one. For a nearby representation the matrices $A_n$ in the same
+return frames are uniformly close to $D_n$, with their inverses also
+close. The local persistence of the harmonic norm on finitely many charts
+ensures these representations have the same spectrum \cite{cubic}.
+
+Here is a way to do the line calculation on just this itinerary. Use
+$|a|=\exp(-v(a))$, the coordinate maximum norm, and the Banach space of
+bi-infinite sequences with
+\[
+                     \sup_n e^{H_\ell(t_n)}\|w_n\|<\infty.
+\]
+Define $(D_Aw)_n=A_n^{-1}w_{n+1}-w_n$, and write $D_0$ for the operator
+at the diagonal reference. The increments of each $H_\ell$ on a block
+are bounded. The operators are therefore bounded, and $D_A-D_0$ can
+be made arbitrarily small uniformly in the itinerary. Its kernel,
+evaluated at $n=0$, is exactly (1). Indeed the coordinate norms on the
+compact transversal are uniformly equivalent to the harmonic norms.
+Between block endpoints there are finitely many bands and uniformly
+bounded changes of heights and norms in flat frames.
+
+The diagonal operator $D_0$ has a bounded right inverse $R_\ell$ with
+uniform bound. On coordinate $s\ne\ell$ it is a shift minus the identity;
+the shift or its inverse is a strict contraction in the weighted norm by
+the block gap. The geometric series gives the inverse. On coordinate $\ell$
+divide out by reference transport from time zero. Its norm is then uniformly
+equivalent to the ordinary bounded-sequence norm, and the operator is
+$u_{n+1}-u_n$. Finite partial sums anchored at zero give a bounded right
+inverse: a sum in $K$ is bounded by its largest summand regardless of length.
+The kernel is exactly the constant sequences on this coordinate.
+
+Shrink the neighborhood until $\|R_\ell(D_A-D_0)\|<1$. Then
+\[
+                 \ker D_A=
+       \big(1+R_\ell(D_A-D_0)\big)^{-1}\ker D_0.                \tag{3}
+\]
+This follows by multiplication on the left by $D_0$. The inverse in (3)
+is a norm-convergent series. Its three evaluated generators stay close to
+the distinct coordinate lines in the initial fibre and hence are complementary.
+The series converges uniformly on a smaller closed parameter polydisc
+and gives analytic subspaces there. In the weighted norm the reference
+generator is bounded above and bounded away from zero at every block
+endpoint, by the line-norm coboundary. Taking the perturbation smaller
+than the latter lower bound shows that on each nonzero vector of the
+resulting line the height differs from $H_\ell$ by a bounded amount.
+
+On a half-itinerary the same construction uses the forward recurrence
+with zero initial value on each coordinate whose forward normalized transport
+contracts; its homogeneous initial value is free. On each coordinate
+whose forward transport expands, the geometric series from the future gives
+the bounded inverse with no free value. The neutral coordinate again uses
+anchored partial sums. The number of free coordinates is therefore exactly
+the number of weights at least the chosen weight. Formula (3) continues
+to apply, giving the claimed flag. A finite initial segment from a zero
+to the transversal is handled by its actual parallel transport. All
+constructions are intrinsic once (1) is used to specify the spaces.
+\end{proof}
+
+\section{Reading the arrows at a transverse node}
+
+There is a local analytic coordinate result using the prongs themselves.
+Assume $K$ algebraically closed of characteristic zero, and that the
+spectral image $Y$ of $S$ is an integral nodal cubic. Mark a starting
+prong at each node, handle loops on $S$, and paths to its nodal preimages.
+We explain all these choices to specify the strength of the result.
+
+At a node use $\beta=\lambda_s-\lambda_t$ for its \emph{colliding}
+sheets; this is one of the same ordered-pair differentials used above.
+It has a simple zero. There are four outgoing prongs in cyclic order.
+Let $F_0,F_1,F_2,F_3$ be their line-in-plane flags, calculated by the
+one-ended test of Theorem~\ref{t:lines} in the common fibre $W=E_x$.
+The first two flags are opposite near the induced reference. Put
+\[
+           P=F_0^1,\qquad Q=F_1^1,\qquad M=F_0^2\cap F_1^2.
+\]
+Here superscripts give dimensions. Thus $W=P\oplus M\oplus Q$.
+In $W/M=P\oplus Q$, write the images of $F_2^1,F_3^1$ as
+\[
+                \operatorname{graph}(a:P\to Q),\qquad
+                \operatorname{graph}(-b:Q\to P).
+\]
+The graphs exist by openness from $E_0$; there $a=b=0$. These are maps
+computed directly in the given flat fibre. Use them as the two arrows of
+the nodal chart \cite{bk}, with exterior meridians $1+ba,(1+ab)^{-1}$.
+
+For the handle coordinates choose a base ordinary point and its marked
+lift to $S$. One complete leaf gives the three lines there by (1).
+On each of the chosen handle loops in $S$ transport the marked base line
+in $E$ and project back to it along its two companions. This scalar is
+nonzero near $E_0$. Use these scalars as the handle holonomies of a line
+on the punctured normalization. Only values on the specified generators
+are prescribed. On the marked paths to the two branches of a node,
+transport the base line and project to $P,Q$ in $P\oplus M\oplus Q$.
+These projections are isomorphisms near $E_0$ and identify the arrow
+spaces with the tangential fibres of the exterior line. The reciprocal
+meridians satisfy the surface relation. This produces an actual nodal
+microlocal object in the marked chart. The transversal comparisons use
+the given linear transport; the projection of a general loop is not
+asserted to be its holonomy.
+
+In characteristic zero the handle measurements themselves may be made
+by returns of one dense ordinary trajectory. Choose an interval
+transversal in $Z$ and close each return by paths in the interval to a
+common basepoint. Choose regular representatives avoiding the nodal
+preimages and their translates. These loops span $H_1(Z,\mathbb Q)$:
+in the suspension the return bands give one loop each after contracting
+the interval, and filling the omitted singular fibres only adds relations.
+Each band is visited by the chosen trajectory. Project to $S$; transfer
+shows that the projected loops span $H_1(S,\mathbb Q)$. Choose $2g(S)$
+independent ones and use their projected transport scalars as above.
+With meridians already prescribed, the holonomies of these loops are
+monomials in the handle parameters times known meridian factors.
+Their integer exponent matrix has nonzero determinant. Hence they
+determine the handle parameters uniquely in a neighborhood of $L_0$
+by the inverse function theorem. At the induced reference the derivative
+in the handle directions remains invertible with this choice.
+
+\begin{theorem}\label{t:chart}
+These trajectory and projection coordinates give an analytic isomorphism
+of germs at $[E_0]$ and at the zero-arrow object $L_0$, for the markings
+just fixed.
+\end{theorem}
+
+\begin{proof}
+Analyticity follows from (3), finite-dimensional projection and transport
+along fixed paths. The construction is equivariant under change of the
+ambient flat frame. On induced systems sufficiently close to $E_0$ it
+gives their original handle holonomies and zero arrows, by (1).
+For the other tangent directions let $Z_2=(S\times_XS)\setminus\Delta$,
+$H=\Hom(p_1^*L_0,p_2^*L_0)$. The matrix entries identify the tangent
+space at $[E_0]$ with
+$H^1(S,K)\oplus H^1(Z_2,H)$. It suffices to identify the arrow derivative
+on the second summand.
+
+Take the two outgoing fastest-$s$ lines on the positive prongs at an
+ordered node $(s,t)$. Their images agree at the reference. Consequently
+the first variation of their graph difference in the $t$ direction is
+the difference of their first variations in the fixed reference frames.
+Variations of the common projection, intermediate space and path
+markings cancel. Write a first-order transport on a segment $e:y\to y'$
+as $(1+\varepsilon C_e)T_e^0$. If $b_y$ is the $t,s$ entry of the first
+variation of the fastest line, invariance along its ray gives
+\[
+          b_{y'}=T_e^{H}b_y+(C_e)_{ts},
+          \qquad H=\Hom(L_s,L_t).
+\]
+These $b_{y'}$ are uniformly bounded in the line norms by the uniform
+analytic estimates in (3), applied at subsequent returns. Along this
+prong inverse transport on $H$ has gain $T\cos\theta$ by flat length $T$.
+Iterate the equation backwards. Its terminal term tends to zero, and
+$b_y$ is minus the convergent sum of the error entries transported back
+along the prong. Subtracting the two prongs gives precisely evaluation of
+the cocycle on their oriented difference, with its dual $H^\vee$ coefficient
+transported outwards. This can equally be seen on the return transversal
+by writing the equation on each successive return edge. A flat
+trivialization along the transversal gives the connecting arcs zero
+cocycle; changing this trivialization changes the sum by endpoint
+coboundaries, which cancel at the node and vanish on the tails.
+The other pair of prongs computes the opposite arrow in the same way.
+
+These evaluations form a basis of the dual of $H^1(Z_2,H)$.
+For completeness, truncate each oriented pair of outgoing arms.
+Its transported dual coefficients at the endpoints tend to zero as
+$\exp(-T\cos\theta)$. Join the ends to a basepoint by bounded paths and
+cancel the remaining boundary with a fixed loop of holonomy different
+from one. Such a loop exists on each component since its valuation
+character is the real part of a nonzero holomorphic difference. This
+closes the chain with coefficients tending uniformly to zero.
+The resulting homology classes converge, by evaluation on a finite
+set of transverse dual cycles and the ultrametric inequality. For the
+dual test take the two negative arms with coefficients in $H$. The
+positive and negative trajectories on the \emph{same ordered-pair
+surface} can meet only at their common initial zero, by absence of
+saddle connections, and there they are transverse. Intersections
+involving the closing chains tend to zero. The limiting pairing is
+diagonal with entries $\pm1$ in dual bases. Finally $H_0$ and $H_2$
+vanish on each component by nontriviality of the character, so the number
+of simple zeros of the difference is $\dim H^1(Z_2,H)$. This proves the
+basis assertion (see also the intersection calculation in \cite{cubic}).
+
+The derivative is consequently block triangular with invertible diagonal
+blocks. The two germs are smooth. Indeed the three line characters on
+the ordering cover have distinct valuation characters, and transitivity
+then gives absolute irreducibility of $p_*L_0$. Surface duality gives
+smoothness of the character germ. On the microlocal side the handles
+and two arrows per node are free local coordinates \cite{bk,cubic}.
+The non-archimedean inverse function theorem proves the result.
+\end{proof}
+
+\paragraph{Scope.}
+The test (1) is defined for a general cubic, including a simply ramified
+one. Formula (2) concerns integrals of the spectral forms. For an arbitrary
+input the actual norm along a trajectory may pass between different
+apartments, and (2) does not control the three spaces (1). The small
+perturbation in Theorem~\ref{t:lines} is one way of proving that control.
+Theorem~\ref{t:chart} gives a trajectory-defined chart near an induced
+point. The nodal comparisons use four prongs and the indicated transverse
+markings. Independence of these markings and agreement with a previously
+prescribed network remain open. If the sheets coincide identically, the
+relative differential can vanish identically. For example at the trivial
+rank-three system with constant norm the test at weight zero returns the
+whole fibre along every path. A repeated sheet requires data for the
+corresponding higher-rank space.
+
+\begin{thebibliography}{9}
+\bibitem{twist} Project notes, \emph{A Liouville ray need not pick out a
+spectral line}.
+\bibitem{positivegrowth} Project notes, \emph{Positive growth on the leaves
+of a harmonic spectral curve}, sections on the uniform return gap,
+the spectral valuation, and simply ramified cubic families.
+\bibitem{kingman} J. F. C. Kingman, \emph{Subadditive ergodic theory},
+\href{https://doi.org/10.1214/aop/1176996798}{Ann. Probability 1
+(1973), 883--909}.
+\bibitem{kms} S. Kerckhoff, H. Masur and J. Smillie, \emph{Ergodicity
+of billiard flows and quadratic differentials},
+\href{https://annals.math.princeton.edu/1986/124-2/p04}{Ann. of Math.
+124 (1986), 293--311}.
+\bibitem{bk} R. Bezrukavnikov and M. Kapranov, \emph{Microlocal sheaves
+and quiver varieties}, \href{https://doi.org/10.5802/afst.1502}{Ann.
+Fac. Sci. Toulouse 25 (2016), 473--516}.
+\bibitem{cubic} Project notes, \emph{Relative-phase abelianization for cubic
+spectral curves}, sections on the nodal chart and its differential.
+\end{thebibliography}
+\end{document}

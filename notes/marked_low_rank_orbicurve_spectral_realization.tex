@@ -1,0 +1,360 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SL}{SL}
+\title{Orbicurve Hitchin spectra with prescribed projective lifting class}
+\date{}
+\begin{document}
+\maketitle
+
+Let $\D$ be a smooth proper effective complex orbicurve with coarse genus
+$g$, cone orders $m_i$, and fundamental group $\Pi$. Let $K/\mathbf Q_p$
+be finite. For a reductive representation $\rho:\Pi\to\PGL_r(K)$,
+its marked class is the class of the pullback of
+$\SL_r\to\PGL_r$ in $H^2(\Pi,\mu_r)$. We identify the coefficient
+roots of unity with complex ones by embedding a finitely generated
+field of definition of generator lifts into $\C$. Use the usual
+trace-free apartment normalization of the building Hitchin spectrum.
+
+\begin{theorem}\label{main}
+For $r=2,3$ the building spectrum of $\rho$ has a complex projective
+realization with exactly its marked class. The same holds in every
+rank for $g=1$. No restriction on $p$ or on spectral multiplicities
+is needed. The prescribed invariant is the central lifting class.
+Some constructions use new cone conjugacy classes.
+\end{theorem}
+
+The input from the companion notes is the near-balanced local
+coefficient bound for an actual characteristic-zero building
+representation and the weighted-companion existence theorem
+\cite{Near,Comp}. We recall exactly where these enter below. The
+new arguments concern split elliptic polynomials, the vanishing
+ternary determinant on the sphere, and gluing integral components at
+ordinary points. All representations in the theorem can equally be
+taken over a finite extension of $K$.
+
+The same inclusion holds on the full Berkovich space of a marked
+sector whenever the continuous building Hitchin map is in use.
+After finite extension place $\mu_r$ in the coefficient field.
+For a finite presentation of $\Pi$, lift the generators to $\SL_r$.
+Each resulting relator value lies in $\mu_r$. Fixing its tuple cuts
+out an open and closed locus on the finite covering representation
+scheme of generator lifts. Changing lifts permutes these tuples,
+and the orbits label the realized central classes: equal tuples
+give isomorphic lifting extensions by sending the lifted generators
+to each other and fixing the central kernel. The union of the tuples
+for a given class descends to an open and closed character locus.
+Indeed it is invariant under changing lifts and conjugating, and its
+characteristic idempotent descends under both quotients.
+Classical points over finite extensions are dense there. Continuity
+and closedness of the corresponding complex marked image give the claim.
+
+For an aspherical orbicurve we identify group and orbifold cohomology.
+If $E$ is an orbifold vector bundle, write the projective lifting
+class as $w(\mathbf PE)=c_1(\det E)\bmod r$ with a fixed convention
+for the central generator. Orbifold nonabelian Hodge theory takes
+a slope-polystable trace-free Higgs bundle of arbitrary degree to a
+flat projective bundle of this class \cite{BGM}. Semistable bundles
+can first be replaced by their polystable associated graded, preserving
+determinant and characteristic polynomial. Write $F$ for the coarse
+point class and $D_i$ for the reduced orbifold point classes. Then
+\begin{equation}\label{classes}
+ H^2(\D,\Z/r)=
+ \langle F,D_1,\ldots,D_n\mid m_iD_i=F\rangle\otimes\Z/r .
+\end{equation}
+Indeed the integral presentation follows by cancelling the fibre
+characters and descending to the coarse curve. Reduction gives
+the displayed formula since $H^3(\D,\Z)=0$, as follows by the
+coarse-space spectral sequence with the cyclic stabilizers.
+Every class in \eqref{classes} is represented by an orbifold line.
+
+The complex Hitchin image of a fixed class is closed and invariant
+under Higgs scaling. This holds also with finitely specified
+orbifold inertia types. One can use properness of the parabolic
+Hitchin map with fixed flag type, rational weights and determinant:
+choose topological $\mathrm U(r)$-lifts, fix the determinant by a
+degree-zero line twist on the coarse curve, and take the finite union
+over possible inertia types in the class. Equivalently, for an
+aspherical $\D=[C/G]$ with $C$ a smooth projective curve, take a
+simply connected smooth projective variety $V$ with free $G$-action
+and $Z=(C\times V)/G$. Then $\pi_1(Z)=\Pi$, and every complex
+projective representation has its orbifold spectrum pulled back to
+$Z$ by functoriality. Pullback detects the coefficients. The marked
+class and cone types are open and closed Betti conditions: finite
+central lifts of generator matrices vary locally, and their finite
+central relator values are locally constant. The complex reductive
+Hitchin map on $Z$ is proper \cite{dC}. In particular the zero
+spectrum is always attained in the original marked class, by scaling
+the Higgs field of the embedded reference representation and taking
+a limit. Finite orbifold groups give the assertion directly from
+the finite reference representation over $\C$.
+
+\section{Gluing at ordinary points}
+
+\begin{proposition}\label{tree}
+Let a monic trace-free orbifold spectral polynomial be reduced, with
+integral components indexed by a finite set $I$. Suppose one component
+is the graph of a global one-form. Suppose a tree on $I$ has the
+following property. For each edge $e=\{i,j\}$, the two components
+have a common spectral value over an ordinary point $x_e$ of $\D$,
+and the $x_e$ are pairwise distinct. For every orbifold line $D$ the
+polynomial is realized by a semistable Higgs bundle with determinant
+isomorphic to $D$.
+\end{proposition}
+\begin{proof}
+On each integral spectral component start with its structure sheaf,
+whose pushforward $H_i$ is a vector bundle of rank $d_i$ with its
+companion Higgs field. Indeed its generic monic factor extends to
+a monic polynomial in the orbifold canonical line by integrality
+over the local normal rings. Thus its spectral algebra is finite
+locally free. At $x_e$ evaluation at the common spectral point gives
+a Higgs quotient of each endpoint bundle onto the same Higgs
+skyscraper line. Use the difference of the two evaluations and set
+\[
+ E=\ker\left(\bigoplus_i H_i\longrightarrow
+                   \bigoplus_e \C_{x_e}\right).
+\]
+The difference map is surjective because the $x_e$ are distinct.
+Its kernel is locally free and
+$\det E=(\bigotimes_i\det H_i)(-\sum_e x_e)$.
+On the graph component one may initially choose any line, so choose
+it to make this determinant $D$, and choose the corresponding
+one-dimensional fibre identifications at incident edges.
+
+Write $h_i=\deg H_i$, $N=|I|$ and
+$\mu=(\sum_i h_i-N+1)/\sum_i d_i$. At a common ordinary basepoint
+$y$ away from these points and all discriminants, take one smooth
+spectral point $y_i$ on each component. Twist the $i$th spectral
+line by $\OO(k_i y_i)$. Its pushforward determinant changes by
+$\OO(k_i y)$, by successively taking the one-dimensional quotient
+at $y$. Hence integer changes of the $h_i$ with sum zero preserve
+the exact determinant and all edge evaluations.
+
+Allocate one unit per edge between its two endpoints. The allocations
+can be chosen so that each vertex receives a total congruent to
+$h_i-\mu d_i\bmod\Z$. Indeed, peel off leaves: give a leaf the
+residue it still needs in $[0,1)$ and give its neighbor the
+complement. At the last vertex the congruence holds because the
+residues have representatives summing to $N-1$. Change the $h_i$
+by integers of sum zero to make $h_i-\mu d_i$ exactly the
+allocated amount at each vertex.
+
+The generic characteristic algebra is a product of distinct fields
+and acts with rank one on each field summand. Every invariant generic
+subspace thus corresponds to a subset $S\subset I$. Its intersection
+with $E$ is saturated and has degree
+\[
+ \sum_{i\in S}h_i-\#\{e\text{ internal to }S\}
+                   -\#\{e\text{ meeting both }S\text{ and }I\setminus S\}.
+\]
+At an internal edge there is one difference condition, and at a
+crossing edge one vanishing condition. Distinct supports give
+independence. The allocation received by $S$ is at most the number
+of those two kinds of edges. The displayed degree is consequently
+at most $\mu\sum_{i\in S}d_i$, proving semistability.
+\end{proof}
+
+In particular, a polynomial $\lambda Q$ with $Q$ integral is
+covered if $Q(0)$ has an ordinary zero. There is no numerical
+condition on the cone orders or on the determinant in this criterion.
+
+\section{Coarse genus one}
+
+For the near-balanced base in rank $r$, the coarse degree of the
+determinant coefficient line is
+\[
+ \Delta=\sum_i \left(r-\lceil r/m_i\rceil
+                         -\mathbf1_{i\in T}\right).
+\]
+Here $T$ consists of cones with $m_i\mid r$ where the reference
+determinant exponent differs from the balanced exponent
+$(r/m_i)m_i(m_i-1)/2\bmod m_i$. The building bound in
+\cite{Near} puts the coefficient in this line and imposes no extra
+vanishing on lower coefficients. If $\Delta\ge2$, a general
+determinant section has a simple zero at an ordinary point of the
+elliptic coarse curve. Its binomial is Eisenstein there. The weighted
+companion theorem \cite{Comp} then realizes the whole adjusted base
+in the marked class, using the closedness above.
+
+For $\Delta\le1$ with a cone, the possibilities are as follows.
+For $r=2$ each cone contributes one, except a mismatched order-two
+cone contributes zero. For $r=3$ a cone contributes at least one,
+and contributes one exactly for order two or mismatched order three.
+For $r=4$ the only contribution below two is one for mismatched
+order two. For $r\ge5$ all contributions are at least two:
+without a mismatch they are at least $\lfloor r/2\rfloor$;
+at a mismatch of even $r\ge6$ they are at least $r/2-1$, and for odd
+$r\ge5$ the relevant divisor $m_i$ is at least three. Thus in
+ranks three and four there can be only one cone in these cases.
+The coefficient spaces that occur are constants times powers of the
+coarse one-form: each allowed polar divisor has degree zero or one,
+and a meromorphic function on an elliptic curve with at most one
+simple pole is constant. For $r=4,m_1=2$, the lower-degree polar
+divisors have degrees one in degrees two and three. For $r=3$ the
+quadratic polar divisor has degree one in both cases.
+
+Fix a coarse one-form $\eta\ne0$. For distinct constants $a_j$ of
+sum zero, the Higgs lines $(\OO,a_j\eta)$ have the same zero field
+on $Q=\OO/\OO(-\sum_i n_iD_i)$ whenever $0\le n_i\le m_i-1$.
+Indeed $\eta$ has uniformizing vanishing order $m_i-1$.
+Require their images in $Q$ all to agree. The resulting subbundle
+of $\OO^{\oplus r}$ has determinant $\OO(-(r-1)\sum_i n_iD_i)$
+and hence projective class $\sum_i n_i D_i\bmod r$.
+If $s=\sum_i n_i/m_i>0$, its slope is $-(r-1)s/r$, whereas the
+saturated subbundle of any nonempty proper subset of the sheets
+has slope $-s$: all its evaluations must vanish. This proves
+stability. For $s=0$ use the direct sum. Dualizing the construction
+for the negatives $-a_j$ realizes the same requested polynomial
+in the opposite class. Repeated constants follow by taking limits
+within the marked class.
+
+In rank two with a cone, \eqref{classes} shows that $n_i=0,1$
+realize every class. If an even order occurs, $F=0$ and the even
+points generate; if all orders are odd, every $D_i=F$. With one
+cone, \eqref{classes} is cyclic of order $r$ generated by $D_1$.
+For $r=3$ and $m_1=2$, use $0,\pm D_1$; for $m_1=3$ use
+$n_1=0,1,2$. For $r=4,m_1=2$, the mismatch says the reference
+coefficient of $D_1$ is odd, so $\pm D_1$ suffice.
+
+Finally suppose there is no cone. Take determinant-one lifts $A,B$
+of the two commuting projective generators. They satisfy
+$AB=\zeta BA$ for a marked $\zeta\in\mu_r$; put $e=\operatorname{ord}\zeta$.
+The group generated by $A,B$ is reductive up to Zariski closure,
+since its projection has reductive closure and the covering kernel
+is finite. On each irreducible constituent $A^e$ and $B^e$ are
+scalars. Divide $A,B$ there by respective $e$th roots $a,b$ of
+those scalars. The resulting pair generates a finite Heisenberg
+group, since each normalized generator has order dividing $e$
+and their commutator is central of order $e$. In a harmonic direct
+sum the finite factor has zero sheets; the original scalar pair
+contributes the harmonic one-form with log-moduli of $a,b$ on that
+constituent. Transport the finite matrices by a field embedding and
+replace $a,b$ by complex scalars whose log-moduli give those same
+harmonic periods, with the common apartment normalization. The total
+pair has commutator $\zeta I$ after transport and has the prescribed
+trace-free spectrum. Multiplying either total matrix by a scalar
+to normalize its determinant preserves this commutator.
+
+\section{Ranks two and three on the coarse sphere}
+
+At a cone point write orbifold coefficients in the logarithmic frame.
+The following are the precise results of \cite{Near,Comp} used here.
+The $k$th coefficient has vanishing order at least $\lceil k/m_i\rceil$.
+At $i\in T$ the order of the determinant coefficient is at least
+$\lceil r/m_i\rceil+1$. If this adjusted coefficient space contains
+an integral spectral polynomial, all its values are realized by
+semistable Higgs bundles in the marked projective class. For complex
+systems in the reference inertia types the same extra determinant
+vanishing follows directly on a uniformizing disk: an invertible Higgs
+coefficient cyclically permutes all inertia weight spaces, forcing
+equal multiplicities when $m_i\mid r$. This would give the balanced
+determinant exponent. In ranks two and three a nonzero allowed
+determinant section gives an integral binomial on the sphere:
+reducibility of a degree-two or degree-three binomial over the
+function field would give a rational orbifold one-form root.
+It extends holomorphically by integrality on the disks, whereas the
+coarse sphere has no holomorphic one-form. This settles rank two,
+and also rank three whenever the allowed cubic space is nonzero.
+In coarse genus at least two the determinant space in every rank
+has degree at least $r(2g-2)\ge2g$; a simple unmarked zero and the
+same weighted-companion argument apply \cite{Near,Comp}.
+
+For the remaining ternary case the coarse degree of the adjusted
+cubic line is
+\[
+ \Delta=-6+\sum_{i=1}^n
+       \left(3-\lceil3/m_i\rceil-\mathbf1_{i\in T}\right)<0 .
+\]
+Every summand is at least one, since a mismatch is possible only
+at order three. Hence $n\le5$. The polynomial is $\lambda(\lambda^2+q)$
+and the coarse expression for $q$ has at worst simple poles at the
+$n$ cone points. If $n\le3$ it is zero. If $n=5$ a general $q$ has
+one simple ordinary zero as its coefficient line has coarse degree
+one. The quadratic binomial is integral by the preceding argument,
+and Proposition~\ref{tree} realizes $\lambda(\lambda^2+q)$ with
+any desired determinant. Closedness deals with all special $q$.
+
+Suppose $n=4$, so the quadratic coefficient space is a line.
+If the actual $q$ is nonzero, we show that the complex marked sector
+contains a positive-dimensional affine component, retaining also the
+original individual projective conjugacy classes at the four points.
+On the four-punctured sphere choose determinant-one lifts of the four
+projective generators; they have finite order up to finite central
+scalars, hence finite order. Their product is in $\mu_3$, and
+adjusting one lift in $\mu_3$ makes the product one. This gives a
+linear punctured-sphere representation with finite peripheral
+classes. It is completely reducible because its projectivization
+is reductive and the isogeny has finite kernel. A nonzero building
+spectrum implies that some irreducible constituent is unbounded:
+if each is bounded they have a common fixed direct-sum norm.
+Each constituent has finite determinant, since the four finite
+peripherals generate.
+
+Fix the actual four linear peripheral classes on that constituent.
+At an irreducible tuple the product-of-classes map is a submersion
+onto the fixed-determinant hypersurface at the identity: under the
+trace pairing, the orthogonal complement of its differential is
+the simultaneous centralizer, which consists of scalars. This follows
+by differentiating the product and successively conjugating past
+the preceding factors. Dividing by simultaneous projective
+conjugation gives a smooth relative character variety at its
+irreducible point, with tangent equal to parabolic first cohomology
+$H^1(\mathbf P^1,j_*\operatorname{End}^0)$ (cocycles trivial up to
+coboundary on each peripheral). A zero-dimensional component
+through this point would therefore be cohomologically rigid.
+The peripheral classes are algebraic and of finite order; an
+isolated character is algebraic. By Esnault--Groechenig
+\cite[Theorem~1.1]{EG} it is integral at every finite place,
+contrary to unboundedness. Consequently the corresponding complex
+relative character variety has a positive-dimensional irreducible
+family. This uses smoothness on the punctured curve and makes no
+higher-dimensional isolated-rigidity assumption.
+
+Vary that constituent and keep the other ones fixed under the
+coefficient embedding. Direct sum and projectivization have finite
+fibres on the resulting character family: a semisimple sum has
+uniquely determined constituents, and projectively identical
+determinant-one representations differ by a $\mu_3$-character of
+a finitely generated group. Every projectivization is an orbifold
+representation with the same peripheral conjugacy classes. Its
+central class also stays fixed: each chosen peripheral matrix has
+its $m_i$th power the originally fixed scalar and their product
+is one. The corresponding marked affine character sector thus
+has positive dimension. Its complex Hitchin image is contained in
+the quadratic line by the local determinant computation above.
+If this image were zero, Hitchin properness would make the closed
+affine sector compact, hence finite. It therefore contains a
+nonzero quadratic, and complex Higgs scaling fills the entire line.
+This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{BGM} O. Biquard, O. Garc\'ia-Prada and I. Mundet i Riera,
+\href{https://arxiv.org/abs/1510.04207}{Parabolic Higgs bundles and
+representations of the fundamental group of a punctured surface into
+a real group}, Theorem 7.8.
+\bibitem{dC} M. A. de Cataldo,
+\href{https://doi.org/10.1093/imrn/rnaa069}{Projective compactification
+of Dolbeault moduli spaces}, Theorem 3.1.1.
+\bibitem{EG} H. Esnault and M. Groechenig,
+\href{https://arxiv.org/abs/1711.06436}{Cohomologically rigid local
+systems and integrality}, Theorem 1.1.
+\bibitem{Near} \href{near_balanced_orbicurve_spectral_realization.md}
+{Near-balanced orbicurve spectral realization} and
+\href{nonzero_spectral_cluster_inertia_bound.md}{Nonzero spectral
+clusters and inertia}, accompanying notes.
+\bibitem{Comp} \href{weighted_companion_parabolic_realization.md}
+{Weighted companion parabolic realization}, Sections 2--4, and
+\href{balancing_orbifold_inertia_preserving_central_lift.md}
+{Balancing orbifold inertia while preserving the central lift},
+accompanying notes.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,478 @@
+Determine square root of omega Y/X
+==================================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-08-22 09:03 EDT ──
+
+Let $X$ be a smooth projective complex variety and $\rho: \pi\_1(X)\to SL\_r(\mathbb{Q}\_p)$ a $p$-adic representation. Associated to this is a $\rho$-equivariant harmonic map from the universal cover of $X$ to the affine building of $SL\_r(\mathbb{Q}\_p)$, from which one may obtain a spectral variety $Y\subset T^\*X$. Suppose $Y$ is smooth. Is it necessarily true that $\omega\_{Y/X}$ has a square root?
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 09:03 EDT ──
+
+I’ll look at this from three angles in parallel: the geometry of smooth spectral varieties, possible counterexamples from ramification and discriminants, and the precise hypotheses available for spectral varieties arising from harmonic maps to buildings.
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 09:13 EDT ──
+
+The key subtlety is that smoothness alone does not settle the question in higher dimensions: there are genuine smooth spectral covers with an odd ramification class. I’m checking whether the additional requirement that the spectral data come from an \(SL_r(\mathbf Q_p)\)-representation rules out those examples, and whether “spectral variety” means reduced support or the full characteristic scheme.
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 09:19 EDT ──
+
+I found a concrete higher-dimensional counterexample and, importantly, a way to realize it using an actual \(SL_4(\mathbf Q_3)\)-representation. The only qualification is substantial: its reduced spectral variety is smooth, while the multiplicity-retaining characteristic spectral scheme is nonreduced, so the answer depends on which convention your question intends.
+
+
+── ASSISTANT   ·   2026-08-22 09:23 EDT ──
+
+No, provided “spectral variety” means the reduced spectral support. There is a counterexample with \(p=3\), \(r=4\), and \(\dim X=2\).
+
+Let
+
+\[
+\mathcal C=\mathbf P^{1}(2,2,2,2,2)
+\]
+
+be the orbifold projective line with five points of order two. Its canonical bundle has degree
+
+\[
+\deg K_{\mathcal C}=-2+\frac52=\frac12.
+\]
+
+Choose an orbifold quadratic differential
+
+\[
+q\in H^{0}(\mathcal C,K_{\mathcal C}^{\otimes2})
+\]
+
+whose unique zero is simple and away from the orbifold points. Equivalently, on the coarse \(\mathbf P^{1}\), \(q\) has five simple poles and one simple zero. Its spectral double cover
+
+\[
+d:D=\{\lambda^{2}=q\}\longrightarrow \mathcal C
+\]
+
+is an ordinary smooth genus-two curve. Crucially,
+
+\[
+M:=d^{*}K_{\mathcal C}
+\]
+
+has degree \(1\), and adjunction gives
+
+\[
+\omega_{D/\mathcal C}\simeq M.
+\]
+
+Now let \(G=(\mathbf Z/2)^{2}\), and choose an orbifold \(G\)-cover
+
+\[
+C\longrightarrow\mathcal C
+\]
+
+with local monodromies
+
+\[
+a,a,a,b,ab.
+\]
+
+Then \(C\) is a smooth genus-two curve. Set
+
+\[
+S=C\times_{\mathcal C}D.
+\]
+
+The \(G\)-action on \(S\) is free, and \(S/G=D\). Define smooth projective surfaces
+
+\[
+X=(C\times S)/G,
+\qquad
+Y=(S\times S)/G.
+\]
+
+There is a Cartesian diagram
+
+\[
+\begin{array}{ccc}
+Y & \xrightarrow{h} & D\\
+\downarrow \pi && \downarrow d\\
+X & \longrightarrow & \mathcal C.
+\end{array}
+\]
+
+In particular, \(Y\subset T^{*}X\) is the smooth spectral double cover associated with the pullback of \(q\). By base change,
+
+\[
+\omega_{Y/X}\simeq h^{*}\omega_{D/\mathcal C}
+                 \simeq h^{*}M.
+\]
+
+But \(h\) has a diagonal section
+
+\[
+\delta:D\longrightarrow Y,
+\qquad
+[u]\longmapsto [u,u].
+\]
+
+Consequently,
+
+\[
+\delta^{*}\omega_{Y/X}\simeq M,
+\]
+
+which has odd degree. Therefore \(\omega_{Y/X}\) cannot have a square root.
+
+To realize this using an actual \(SL_{4}(\mathbf Q_{3})\)-representation, write
+
+\[
+\Gamma=\pi_{1}^{\mathrm{orb}}(\mathcal C)
+=
+\left\langle \gamma_{1},\ldots,\gamma_{5}
+\ \middle|\
+\gamma_i^{2}=1,\;
+\gamma_{1}\cdots\gamma_{5}=1
+\right\rangle .
+\]
+
+Choose \(t\in\mathbf Q_{3}\) with \(t^{2}=-2\), and put
+
+\[
+Q=
+\begin{pmatrix}
+0&-1\\
+1&0
+\end{pmatrix},
+\qquad
+R=
+\begin{pmatrix}
+1&t\\
+t&-1
+\end{pmatrix},
+\qquad
+S_{0}=QR,
+\]
+
+\[
+g=
+\begin{pmatrix}
+3^{-N}&0\\
+0&3^{N}
+\end{pmatrix},
+\qquad
+P=gQg^{-1}.
+\]
+
+All four matrices square to \(-I\). Define
+
+\[
+(A_1,\ldots,A_5)=(P,P,Q,R,S_{0}),
+\]
+
+\[
+(B_1,\ldots,B_5)=(Q,Q,Q,R,S_{0}).
+\]
+
+Both products \(\prod A_i\) and \(\prod B_i\) equal \(I\). Hence
+
+\[
+\rho_{\mathcal C}(\gamma_i)=A_i\otimes B_i
+\]
+
+defines a genuine representation
+
+\[
+\rho_{\mathcal C}:\Gamma\longrightarrow SL_{4}(\mathbf Q_{3}).
+\]
+
+The projective \(B_i\) generate the bounded group \(G\), whereas the projective \(A_i\) act nontrivially on the Bruhat–Tits tree. Choose \(q\) above to be the Jenkins–Strebel differential obtained from the corresponding interval/tripod harmonic-map construction. Its spectral forms for \(\rho_{\mathcal C}\) are
+
+\[
+\alpha,\alpha,-\alpha,-\alpha,
+\qquad
+\alpha^{2}=q.
+\]
+
+Pulling \(\rho_{\mathcal C}\) back along \(X\to\mathcal C\) gives the required \(SL_{4}(\mathbf Q_{3})\)-representation, whose reduced spectral variety is precisely the smooth \(Y\) above. The relationship between Jenkins–Strebel differentials and harmonic maps to graphs is described in [Wolf, *On the Existence of Jenkins–Strebel Differentials Using Harmonic Maps from Surfaces to Graphs*](https://arxiv.org/abs/dg-ga/9406003).
+
+An important qualification: the multiplicity-bearing spectral cycle in this example is \(2Y\), and the full degree-four characteristic spectral scheme is nonreduced. The harmonic-map literature explicitly distinguishes the spectral cycle from its underlying support; see [Deng–Mese, *Existence and Unicity of Pluriharmonic Maps to Euclidean Buildings and Applications*, Definition 3.1 and §5](https://ydeng.perso.math.cnrs.fr/harmonic2.pdf). Thus the counterexample answers the question negatively for a smooth reduced spectral variety. If instead you require the entire multiplicity-preserving degree-\(r\) spectral scheme to be smooth, this example does not address that stronger interpretation.
+
+
+── USER  2   ·   2026-08-22 10:03 EDT ──
+
+I'd like to address the question in the case that the scheme-theoretic spectral variety is smooth. This rules out your putative counterexample; in particular the answer is always positive for curves.
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 10:03 EDT ──
+
+You’re right: the previous example relies on a nonreduced characteristic scheme, so it does not address the scheme-theoretically smooth case. I’ll investigate the multiplicity-free situation directly, including whether the \(SL_r\) condition supplies the missing square-root obstruction and whether a genuine higher-dimensional counterexample exists.
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 10:09 EDT ──
+
+The scheme-theoretic condition really does change the problem: the earlier obstruction disappears once the spectral sheets have multiplicity one. I’ve found a promising affirmative argument in rank two, using factorization through an orbifold curve and the obstruction to lifting a projective representation; I’m checking carefully whether it extends to arbitrary rank.
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 10:21 EDT ──
+
+There is a potentially decisive distinction here: for the literal characteristic-polynomial zero scheme inside \(T^*X\), smoothness in dimension greater than one appears to force the spectral cover to be étale. I’m verifying both the local algebra and whether this is indeed the standard scheme-theoretic spectral variety in the building-valued harmonic-map literature.
+
+
+── ASSISTANT   ·   2026-08-22 10:23 EDT ──
+
+Yes—if \(Y\) is the actual scheme-theoretic characteristic spectral variety, the answer is always positive. In fact, when \(\dim X>1\), smoothness forces \(Y\to X\) to be étale.
+
+Write \(d=\dim X\), and let
+
+\[
+P(\lambda)=\lambda^{r}+a_{1}\lambda^{r-1}+\cdots+a_{r}
+\]
+
+be the characteristic polynomial, viewed as a section of
+
+\[
+p^{*}\operatorname{Sym}^{r}\Omega_X^{1}
+\]
+
+on \(T^{*}X\). The scheme-theoretic spectral variety is
+
+\[
+Y=Z(P(\lambda))\subset T^{*}X.
+\]
+
+For \(x\in X\), write the associated spectral cycle as
+
+\[
+a(x)=\sum_{j=1}^{s}m_j[\alpha_j],
+\qquad
+\sum_j m_j=r,
+\]
+
+where the \(\alpha_j\in T_x^{*}X\) are distinct. The scheme-theoretic fiber is
+
+\[
+Y_x
+=
+\coprod_{j=1}^{s}
+\operatorname{Spec}
+\left(
+\mathcal O_{T_x^{*}X,\alpha_j}/\mathfrak m_{\alpha_j}^{m_j}
+\right).
+\]
+
+This is precisely the fiber calculation in Proposition 6.1 of [Chen–Ngô, *On the Hitchin morphism for higher-dimensional varieties*](https://math.uchicago.edu/~ngo/Chen-Ngo.pdf). Consequently,
+
+\[
+\operatorname{length}(Y_x)
+=
+\sum_{j=1}^{s}
+\binom{d+m_j-1}{d}.
+\]
+
+Now suppose \(Y\) is smooth. Since \(Y\to X\) is finite and both schemes are smooth of the same dimension, miracle flatness makes \(Y\to X\) finite flat. Moreover, smoothness implies that the generic spectral cycle is multiplicity-free, so its degree is \(r\). Therefore
+
+\[
+\operatorname{length}(Y_x)=r
+\]
+
+for every \(x\).
+
+But if \(d\ge 2\), then for every \(m\ge 2\),
+
+\[
+\binom{d+m-1}{d}>m.
+\]
+
+Hence the equality
+
+\[
+\sum_j\binom{d+m_j-1}{d}
+=
+\sum_j m_j
+\]
+
+forces \(m_j=1\) for every \(j\) at every point. Thus \(Y\to X\) is finite étale, and
+
+\[
+\boxed{\omega_{Y/X}\cong\mathcal O_Y.}
+\]
+
+For \(d=1\), adjunction instead gives
+
+\[
+\omega_{Y/X}\cong \pi^{*}K_X^{\,r-1}.
+\]
+
+Choosing a theta characteristic \(\kappa\) on \(X\), a square root is
+
+\[
+\boxed{\pi^{*}\kappa^{\,r-1}.}
+\]
+
+The distinction from the reduced support or a Cohen–Macaulayfication is essential: locally, a branched double spectral cover on a surface has characteristic spectral scheme
+
+\[
+(\xi^{2}-t,\ \xi\eta,\ \eta^{2}),
+\]
+
+which is singular and nonreduced along the branch locus, even though its reduced support
+
+\[
+(\xi^{2}-t,\ \eta)
+\]
+
+can be smooth.
+
+
+── USER  3   ·   2026-08-22 10:24 EDT ──
+
+Are you sure about this?
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 10:24 EDT ──
+
+I’m going to recheck the precise definition of the spectral scheme and the flatness argument, especially whether smoothness really forces the generic spectral cycle to be multiplicity-free and whether alternative standard spectral constructions change the conclusion.
+
+
+── ASSISTANT   ·   2026-08-22 10:26 EDT ──
+
+Not without specifying what “spectral variety” means. My previous answer silently identified two genuinely different constructions.
+
+Locally, take a surface with coordinates \((t,s)\), cotangent coordinates \((\xi,\eta)\), and spectral eigenvalues
+
+\[
+\pm\sqrt t\,dt.
+\]
+
+The characteristic, or Cayley, spectral scheme is
+
+\[
+Y_{\mathrm{Cay}}
+=
+V(\xi^{2}-t,\xi\eta,\eta^{2}),
+\]
+
+which is nonreduced along \(t=0\). But the schematic spectral support is
+
+\[
+Y_{\mathrm{sp}}
+=
+V(\xi^{2}-t,\eta),
+\]
+
+which is smooth and ramified over \(t=0\).
+
+Both constructions are scheme-theoretic; they are simply different schemes. Indeed, pulling a smooth branched spectral curve \(S\to C\) back to \(X=C\times Z\) gives a smooth, ramified schematic spectral support \(S\times Z\to C\times Z\).
+
+My fiber-length argument applies only to \(Y_{\mathrm{Cay}}\), whose fibers are computed in [Chen–Ngô, Proposition 6.1](https://arxiv.org/html/1905.04741v2#S6). It does not apply to the schematic spectral support or to a finite Cohen–Macaulayfication.
+
+Thus my assertion that smoothness forces étaleness was unjustified for your question unless the Cayley convention is explicitly intended. For the smooth schematic spectral support in higher dimensions, I have not established that \(\omega_{Y/X}\) necessarily has a square root.
+
+
+── USER  4   ·   2026-08-22 10:28 EDT ──
+
+Here I had in mind the spectral variety associated to the harmonic map to an affine building, i.e. obtained from the symmetric polynomials in the 1-forms obtained from the derivative of this map.
+
+
+── ASSISTANT UPDATE   ·   2026-08-22 10:28 EDT ──
+
+With that clarification, the relevant object is the characteristic scheme determined directly by the symmetric tensors of the harmonic-map differential. I’m checking that this identification really selects the Cayley spectral scheme, and then the fiber-length calculation should give a definitive answer.
+
+
+── ASSISTANT   ·   2026-08-22 10:29 EDT ──
+
+For the spectral scheme constructed directly from the symmetric polynomials of the harmonic-map differential, the answer is **yes**.
+
+Let \(d=\dim X\), and write the spectral data as
+
+\[
+a_i\in H^0(X,\operatorname{Sym}^i\Omega_X^1),
+\qquad 1\leq i\leq r.
+\]
+
+If \(\lambda\) denotes the tautological section on \(T^*X\), the associated scheme is
+
+\[
+Y
+=
+Z\!\left(
+\lambda^r+a_1\lambda^{r-1}+\cdots+a_r
+\right)
+\subset T^*X.
+\]
+
+This is exactly the characteristic spectral scheme used in the building-valued harmonic-map construction; see [Deng–Mese, §3.1](https://ydeng.perso.math.cnrs.fr/harmonic2.pdf).
+
+At \(x\in X\), write the corresponding unordered collection of covectors as
+
+\[
+\sum_{j=1}^{s}m_j[\alpha_j],
+\qquad
+\sum_jm_j=r.
+\]
+
+A calculation of Chen–Ngô gives
+
+\[
+Y_x
+=
+\coprod_{j=1}^{s}
+\operatorname{Spec}
+\left(
+\mathcal O_{T_x^*X,\alpha_j}/\mathfrak m_{\alpha_j}^{m_j}
+\right).
+\]
+
+In particular,
+
+\[
+\operatorname{length}(Y_x)
+=
+\sum_j\binom{d+m_j-1}{d}.
+\]
+
+See [Chen–Ngô, Proposition 6.1](https://arxiv.org/html/1905.04741v2#S6).
+
+If \(Y\) is smooth, every irreducible component dominates \(X\), and consequently the finite morphism
+
+\[
+\pi:Y\longrightarrow X
+\]
+
+is flat by miracle flatness. Its generic fiber is reduced because the ground field has characteristic zero, so the generic spectral cycle is multiplicity-free and \(\deg\pi=r\). Therefore every fiber has length \(r\).
+
+For \(d\geq2\), however,
+
+\[
+\binom{d+m-1}{d}>m
+\qquad\text{whenever }m\geq2.
+\]
+
+Thus any collision of spectral covectors would force
+
+\[
+\operatorname{length}(Y_x)>r,
+\]
+
+contradicting flatness. Hence the spectral covectors are distinct everywhere, \(\pi\) is finite étale, and
+
+\[
+\omega_{Y/X}\cong\mathcal O_Y.
+\]
+
+If \(d=1\), adjunction gives
+
+\[
+\omega_{Y/X}\cong\pi^*K_X^{r-1}.
+\]
+
+Choosing any theta characteristic \(\kappa\) on \(X\), its square root is
+
+\[
+\pi^*\kappa^{r-1}.
+\]
+
+Therefore, for the scheme obtained from the symmetric polynomials of the harmonic-map differential,
+
+\[
+\boxed{\omega_{Y/X}\text{ always admits a square root}.}
+\]

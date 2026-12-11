@@ -1,0 +1,242 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbf C}
+\title{Descent of two-primary relative half-forms under \'etale base change}
+\date{}
+\begin{document}
+\raggedbottom\maketitle
+Let $q:B\to X$ be a finite flat map of connected reduced projective
+complex schemes of odd degree $r$. Write
+\[
+ P(B/X)=\ker\bigl[\Nm_q:\Pic(B)[2^\infty]
+                                  \longrightarrow\Pic(X)[2^\infty]\bigr].
+\]
+The norm of a line bundle $A$ is the determinant of $q_*A$ divided
+by the determinant of $q_*\OO_B$. Pullback from $X$ gives the
+canonical splitting
+\[
+           \Pic(B)[2^\infty]=q^*\Pic(X)[2^\infty]\oplus P(B/X),
+\]
+because multiplication by $r$ is invertible on two-primary groups.
+
+\begin{theorem}\label{desc}
+Let $Y\to X$ be a connected finite \'etale Galois cover with group
+$G$. If $B_Y=B\times_XY$ is connected, then
+\[
+                    P(B/X)\xrightarrow{\ \sim\ }P(B_Y/Y)^G .
+\]
+Consequently a norm-one two-primary line $J$ admits a norm-one square
+root if and only if its pullback to $B_Y$ admits one whose class
+modulo base line bundles is $G$-invariant. It suffices to find an
+odd-cardinality $G$-orbit of relative square roots.
+\end{theorem}
+\begin{proof}
+Since the schemes in question are proper, reduced and connected,
+all their invertible global regular functions are constants.
+For a $G$-invariant line $A'$ on $B_Y$, choose isomorphisms
+between its translates and itself. Their failure to satisfy the
+descent identity is a constant two-cocycle, whose class $o(A')$
+in $H^2(G,\CC^*)$ vanishes precisely when the line descends.
+Tensor product adds the classes. Taking determinants under the
+degree-$r$ finite pushforward raises every scalar to its $r$th
+power, and $\det(q_{Y*}\OO_{B_Y})$ has its canonical descent.
+Hence $o(\Nm A')=r\,o(A')$. For $A'\in P(B_Y/Y)^G$ the obstruction
+is both two-primary and killed by $r$, hence is zero.
+
+For any descended line $A$ with pullback $A'$, a power of $A$
+becomes trivial on $B_Y$. The kernel of this pullback consists
+of pullbacks from $X$ of line bundles associated to characters of
+$G$: on the trivial line over the connected $B_Y$, a descent structure
+is a constant character. In particular $A$ is torsion. Take the
+two-primary summand of $A$, and divide by $q^*$ of the unique
+two-primary $r$th root of its norm. Both operations leave its
+pullback $A'$ unchanged. This gives a preimage in $P(B/X)$.
+If $A$ already lies in $P(B/X)$ and becomes trivial, then
+$A=q^*\chi$ for a base character line. Replacing $\chi$ by its
+two-primary factor gives the same $A$, and $\Nm A=\chi^r=1$
+forces $A=1$.
+
+Any two-primary line class modulo pullback has its unique
+representative in the norm kernel by the canonical splitting.
+The splitting is equivariant, so invariance of the relative root
+class suffices. The same statement holds if base twists of arbitrary
+order are allowed: for two-primary lines with quotient $q_Y^*D$,
+taking norms gives a two-primary $D^r$, so $D$ is torsion and its
+two-primary part has the same pullback. An odd orbit of norm-one
+square roots gives an invariant square root by multiplying all
+its members and dividing by $J_Y^{(m-1)/2}$, where $m$ is the
+orbit size. The isomorphism reflects the square relation.
+\end{proof}
+
+For the spectral application suppose $X$ is smooth and $B$ integral
+of prime degree. Unless $q$ is \'etale, $B_Y$ is connected for every
+connected \'etale $Y\to X$. Indeed the image of $\pi_1(B)$ in
+$\pi_1(X)$ has finite index, by restricting to a dense open where
+$q$ is \'etale and using smoothness of $X$. Lift $q$ to the cover
+attached to that image. This cover is finite \'etale, and the lift
+is finite by properness and quasi-finiteness. Its degree shows
+that the index divides the prime degree. At index $r$ the lift
+is finite birational onto the normal covering variety, and hence
+is an isomorphism. In particular a torsion character line actually
+trivialized by base change was already a pullback of a character
+of the base. Theorem~\ref{desc} is stronger, as it handles a
+projectively invariant square root.
+
+Suppose, for example, that a spectral line $F$ has been chosen with
+$J=F^2\otimes\omega_{B/X}^{-1}$ torsion of norm one, as in
+\cite{Clean}. The odd-order factor of $J$ has a canonical square
+root in the norm kernel. The theorem tests precisely whether one
+can twist $F$ by a torsion line in that kernel to obtain a square
+root of $\omega_{B/X}$, while preserving the original determinant.
+A new square root over $Y$ of its two-primary factor can therefore
+enter a rank-preserving projective descent by this method only when
+a suitable square root already exists over $X$.
+
+\begin{example}
+Over $\CC$ take a nonsingular Weierstrass elliptic curve
+$C:y^2=x^3+ax+b$ and the degree-three map $f=y:C\to\mathbf P^1$.
+It intertwines inversion with $y\mapsto-y$. On a second elliptic
+curve $T$ let $\tau$ be translation by a nonzero point of order two.
+Quotient $C\times T\to\mathbf P^1\times T$ by the diagonal
+involutions to obtain a degree-three map $B\to X$ between smooth
+projective surfaces, and take $Y=\mathbf P^1\times T$. Choose
+$0\ne P\in\Pic^0(C)[2]$ and pull it back to $C\times T$. Inversion
+preserves it, and one rescales an isomorphism with its translate to
+obtain a linearization for the involution. Thus it descends to a
+line on $B$, necessarily of two-primary order by transfer. Normalize
+its norm using the canonical splitting to get $J\in P(B/X)$.
+
+On a fibre $C$ over $T/\langle\tau\rangle$, one still has $J|_C=P$:
+a torsion line on $X$ restricts trivially to the corresponding
+$\mathbf P^1$. Any torsion line bundle on $C\times T$ splits as
+the product of pullbacks of torsion lines on the two factors, by
+the Kummer identification with finite characters of the fundamental
+group. If it descends to $B$, inversion preserves its restriction
+to $C$, which is consequently two-torsion. Thus $J$ has no torsion
+square root on $B$. Its pullback to $B_Y=C\times T$ does have a
+norm-one square root, by halving the two factors in their Picard
+varieties and then projecting to the norm kernel. The elliptic
+coordinate of such a root is $Q$ with $2Q=P$, of order four.
+Inversion takes $Q$ to $-Q$, different even modulo twists from
+$Y$. This example exhibits a relative two-primary class that becomes
+divisible after base change. The chosen class is independent of the
+relative canonical bundle of this example.
+\end{example}
+
+\section*{Equivariant half-forms for odd maps of curves}
+\begin{theorem}
+For an odd-degree finite morphism $f:C\to D$ of smooth projective
+complex curves equivariant for a finite group $G$, the relative
+canonical line $\omega_{C/D}$ has a $G$-linearized square root
+with its natural equivariant squaring isomorphism.
+\end{theorem}
+\begin{proof}
+Quotient out the subgroup acting trivially on $C$, which acts
+trivially on $D$ by surjectivity. First take a two-Sylow subgroup
+$P\subset G$. The kernel of the action of $P$ on $D$ acts by deck
+transformations of $f$ and has order dividing its odd degree.
+It is therefore trivial. At a point with even ramification index
+for $f$, the $P$-stabilizer is trivial. Otherwise it contains an
+involution, whose derivative on $C$ is $-1$; equivariance in a
+local uniformizer makes its derivative on $D$ equal to $+1$
+because the ramification index is even. This would be the identity
+on $D$, a contradiction.
+
+Write $p:C\to C/P$. In the ramification divisor $R_f$ all points
+with odd coefficient thus form free $P$-orbits. Consequently
+$R_f=2A+p^*E$ for divisors $A$ invariant on $C$ and $E$ on $C/P$.
+If $p$ has a branch value $z$, the divisor $p^*z$ is twice an
+invariant divisor, and a degree-zero line on $C/P$ has a square
+root. Apply this to $\OO(E-\deg(E)z)$ to obtain a $P$-linearized
+square root of $\OO(R_f)$ with its canonical divisor linearization.
+If $p$ is \'etale the action on $D$ is free as well: an involution
+fixing a target point must fix some source point in its odd-length
+fibre, since all nontrivial two-point orbits contribute even length.
+The relative canonical line then pulls back from that of the quotient
+curve map; the latter has even degree and admits a square root.
+The Jacobian of $f$ identifies $\OO(R_f)$ equivariantly with
+$\omega_{C/D}$. Finally take the tensor product of translates of
+the $P$-linearized root over $G/P$, with its induced $G$-linearization.
+Its square is $\omega_{C/D}^{[G:P]}$. Divide by
+$\omega_{C/D}^{([G:P]-1)/2}$ to finish.
+\end{proof}
+
+For a free diagonal action on both $C\times T$ and $D\times T$,
+the relative canonical line of the quotient map therefore has
+a square root, obtained by equivariant descent. This conclusion
+uses the particular relative canonical class; the example shows
+why a statement for all two-primary relative lines would fail.
+
+\section*{Descent of an unmarked spectrum}
+First let $X$ be smooth projective of dimension $n\ge1$, and $q:B\to X$ a smooth connected
+full-degree multiplicity-one embedded Lagrangian spectral variety,
+and $p:Y\to X$ a finite \'etale cover of odd degree $d$. If the
+pullback spectrum has any determinant-one complex realization on
+$Y$, it has one on $X$, in every rank. To see this, let $L'$ be
+the spectral line of the realization on $B_Y$. It is a line since it
+is maximal Cohen--Macaulay of rank one on a smooth variety
+(parameters from $Y$ give regular sequences). Put
+$R=c_1(\omega_{B/X})$. The Lagrangian tangent identity
+$[TB]+[T^*B]=q^*([TX]+[T^*X])$ identifies all even
+Chern-character components of $TB$ and $q^*TX$. As
+$\log\mathrm{Td}-c_1/2$ only involves these components, the Todd
+ratio is $\exp(-R/2)$ in all degrees, also after base change.
+On each component the disjoint spectral decomposition gives
+harmonic direct summands with vanishing rational Chern classes
+separately. For $a=c_1(L')-c_1(\omega_{B_Y/Y})/2$, Riemann--Roch
+gives $q_{Y*}a=q_{Y*}a^2=0$. If $n\ge2$, Hodge index with the
+pullback of an ample class to each component now gives $a=0$
+in rational N\'eron--Severi; for $n=1$ its vanishing degree suffices.
+Define
+\[
+   L=\Nm_{B_Y/B}(L')\otimes\omega_{B/X}^{-(d-1)/2}.
+\]
+Then $2c_1(L)=c_1(\omega_{B/X})$ rationally, and the same Lagrangian
+Riemann--Roch formula shows that $q_*L$ has vanishing rational
+Chern classes. It is Higgs stable by the integral full-degree
+support. Moreover $D=\det(q_*\OO_B)$ satisfies
+$\Nm_{B_Y/Y} L'=p^*D^{-1}$ and $\Nm_{B/X}\omega_{B/X}=D^{-2}$
+by relative duality. Transitivity and base change for norms give
+$\Nm_{B/X}L=D^{-d}D^{d-1}=D^{-1}$, so the determinant is exactly
+trivial. The same construction works for a clean double order as in
+\cite{Clean} when the realizing spectral line upstairs has that
+pulled-back order and satisfies the half-canonical numerical identity.
+In this case apply the conductor formula there in both directions.
+
+There is a distinct descent for the spectrum itself. Suppose
+$p:Y\to X$ is finite \'etale and $p^*b$ has a virtually abelian
+realization with $r$ distinct generic sheets and $r$ odd. On a
+further finite \'etale cover of $Y$ its sheets are global
+holomorphic one-forms. The composite with $Y\to X$ is finite
+\'etale, as is its Galois closure over $X$. The normalization
+of each sheet component is then an intermediate \'etale
+cover $Z_i\to X$: its function field lies in the sheet-splitting
+covering field. Let $\lambda_i$ be the tautological form on $Z_i$.
+The sum of the inductions of the rank-one systems with these
+Higgs forms has spectrum $b$. At every mixed-characteristic prime
+the same rank-one real periods are realized by valued characters
+using monomials with the prescribed Gauss radii. Use a single
+multiplicative section of the group of real periods for all the
+summands. The determinant has zero real periods by the trace-zero
+condition. With the rank-one factors chosen by this section alone,
+its remaining factor is exactly the sign of the permutation of all
+sheets. Twisting by that sign annuls it since $r$ is odd.
+This descent supplies representatives with spectrum $b$. On a
+specified component the stronger information that an auxiliary
+virtually abelian Higgs system uses the same spectral endomorphism
+order implies that this order is \'etale and descends, as proved
+in \cite{Clean}.
+
+\begin{thebibliography}{1}
+\bibitem{Clean}\href{relative_duality_on_clean_double_spectral_surfaces.tex}
+{Relative duality along double curves of spectral surfaces}, project note.
+\end{thebibliography}
+\end{document}

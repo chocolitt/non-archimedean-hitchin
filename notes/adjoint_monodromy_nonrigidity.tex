@@ -1,0 +1,467 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{Nonrigidity inside the actual adjoint monodromy group}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The remaining almost-simple cases of the smooth spectral problem
+have nonzero infinitesimal deformations inside their actual
+adjoint monodromy group.  This is stronger than nonvanishing for
+the ambient general linear group.  On a projective surface the
+space of these deformations has even dimension, at least two.
+The result is a restriction on the remaining representations;
+it supplies neither an unobstructed family nor ramification parity.
+We also prove local persistence of the actual almost-simple
+monodromy group and a conditional same-spectrum deformation
+statement.  The latter requires reducedness of the character
+\emph{scheme} at the given point; that hypothesis is not established.
+
+\section{Integrality for the adjoint group}
+
+Let $X$ be a connected smooth projective complex variety,
+$K/\Q_p$ a finite extension, and $G/K$ an adjoint geometrically
+almost-simple group.  Let
+\[
+ \sigma:\pi_1(X)\longrightarrow G(K)
+\]
+have Zariski-dense image.  Write $\mathfrak g_\sigma$ for the
+local system obtained from the adjoint action on $\mathfrak g=\Lie G$.
+Boundedness refers to the usual local-field topology.
+
+\begin{theorem}\label{thm:nonrigidity}
+If $\sigma(\pi_1(X))$ is unbounded, then
+\[
+ H^1(X,\mathfrak g_\sigma)\ne0.
+\]
+This holds at every residue prime, including $2$.
+\end{theorem}
+
+\begin{proof}
+Suppose the cohomology group vanishes.  Extend $K$ finitely
+to split $G$.  Cohomology commutes with this coefficient
+extension, and an unbounded set stays unbounded.  Choose a
+split Chevalley model for the resulting adjoint group.
+Because $\pi_1(X)$ is finitely generated, the matrices of
+the representation in this model are defined over a
+finitely generated field $F\subset K$ over $\Q$.
+
+Embed $F$ into $\C$.  A finite cellular complex computing
+cohomology shows that the vanishing of $H^1$ is unchanged.
+Zariski density is unchanged by this extension of scalars,
+so the complex representation is $G$-irreducible.  Its
+abelianization is trivial because $G$ is semisimple, and
+there is no boundary monodromy because $X$ is projective.
+Theorem~1.2 of Klevdal--Patrikis \cite{KP} therefore applies:
+the complex representation is conjugate to an integral one.
+
+In particular, for every $\gamma\in\pi_1(X)$,
+$\tr(\Ad\sigma(\gamma))$ is an algebraic integer.  Transporting
+its monic integral polynomial back through $F\hookrightarrow\C$
+shows that this trace belongs to $\OO_K$ in the original
+local-field realization.
+
+Put $d=\dim G$.  The adjoint representation is absolutely
+irreducible because $G$ is geometrically almost simple.
+Burnside's theorem gives elements $\gamma_1,\ldots,\gamma_{d^2}$
+such that the matrices $A_i=\Ad\sigma(\gamma_i)$ form a
+$K$-basis of $\End_K(\mathfrak g)$.  The map
+\[
+ T:\End_K(\mathfrak g)\longrightarrow K^{d^2},\qquad
+ T(A)=(\tr(AA_i))_i
+\]
+is an isomorphism by nondegeneracy of the trace pairing.
+For every $\gamma$, each coordinate of
+$T(\Ad\sigma(\gamma))$ is the integral trace of
+$\Ad\sigma(\gamma\gamma_i)$.
+Thus the entire adjoint image lies in the bounded lattice
+$T^{-1}(\OO_K^{d^2})$.
+Since $G$ is adjoint, $\Ad:G\hookrightarrow\mathrm{GL}(\mathfrak g)$
+is a closed immersion, and its inverse on its image is regular.
+Boundedness of the matrix entries and their inverses consequently
+implies boundedness in $G(K)$.  This contradicts the hypothesis.
+\end{proof}
+
+\begin{remark}
+Using Esnault--Groechenig for $\Ad\sigma$ as a general linear
+representation would require vanishing of
+$H^1(X,\End^0(\mathfrak g_\sigma))$, which is not our hypothesis.
+The principal-group theorem of \cite{KP} is the input that
+keeps the deformation space inside $G$.
+\end{remark}
+
+\section{The projective-surface deformation space}
+
+\begin{proposition}\label{prop:even}
+Suppose $X$ is a surface, and let $H$ be the class of an ample
+line bundle on $X$.  The Killing form $B$ gives a nondegenerate
+alternating pairing
+\[
+ H^1(X,\mathfrak g_\sigma)\times H^1(X,\mathfrak g_\sigma)
+ \longrightarrow K,
+ \qquad
+ (a,b)\longmapsto\int_X B(a\smile b)\smile H.
+\]
+In particular $h^1(X,\mathfrak g_\sigma)$ is even.  If the image
+is unbounded, then
+\[
+ h^1(X,\mathfrak g_\sigma)\ge2,\qquad
+ h^2(X,\mathfrak g_\sigma)
+   =2h^1(X,\mathfrak g_\sigma)+(\dim G)c_2(X).
+\]
+For $c_2(X)>0$, the second space has dimension at least
+$4+(\dim G)c_2(X)$.
+\end{proposition}
+
+\begin{proof}
+The local system is semisimple and the Killing form identifies
+it with its dual.  Hard Lefschetz for semisimple local systems
+\cite[Lemma 2.6]{Simpson} gives an isomorphism
+\[
+ H\smile-:H^1(X,\mathfrak g_\sigma)
+     \xrightarrow{\sim} H^3(X,\mathfrak g_\sigma).
+\]
+Although this result is stated with complex coefficients, it
+applies here by taking the finitely generated coefficient
+field used above, embedding it into $\C$, and descending the
+nonzero determinant of this cup-product map.  Poincare duality
+and the Killing form make the displayed pairing nondegenerate.
+It is alternating because cup product changes sign on two
+degree-one classes whereas the Killing form is symmetric.
+Characteristic zero then gives even dimension.
+
+Zariski density implies $H^0(X,\mathfrak g_\sigma)=0$.
+Duality gives $h^4=h^0=0$ and $h^3=h^1$.
+The Euler characteristic of a local system equals its rank
+times the topological Euler characteristic of $X$, namely
+$(\dim G)c_2(X)$.  This proves the formula.  The lower
+bounds follow from Theorem~\ref{thm:nonrigidity}.
+\end{proof}
+
+\section{Application and the remaining obstruction}
+
+\begin{corollary}
+Let $\rho:\pi_1(X)\to\mathrm{GL}_r(K)$ be semisimple, where
+$X$ is a smooth projective complex surface with $c_2(X)\ne0$.
+Assume its full degree-$r$ spectral cycle is reduced, smooth,
+and embedded in $T^*X$, with $r>1$.
+Pass to a connected finite etale cover on which the algebraic
+monodromy group is connected.  If its derived group is
+geometrically almost simple, its adjoint representation has
+$h^1\ge2$ on this cover, with the dimension formula in
+Proposition~\ref{prop:even}.
+\end{corollary}
+
+\begin{proof}
+The full-smooth-spectrum monodromy theorem \cite{Monodromy}
+gives absolute irreducibility after this cover.  Hence the
+connected center acts by scalars, and the projective monodromy
+group is the adjoint quotient of the connected algebraic
+monodromy group.  It is geometrically almost simple by
+assumption.
+
+This projective image is unbounded: a projectively bounded
+representation has only its scalar spectral form with
+multiplicity $r$, incompatible with a full reduced spectrum
+of degree $r>1$.  Apply the preceding theorem and proposition.
+The finite etale cover scales $c_2(X)$ by its degree and
+does not affect the stated smoothness hypotheses.
+\end{proof}
+
+The theorem concerns first-order deformations, not actual
+curves in the representation moduli space.  For a class
+$a\in H^1(X,\mathfrak g_\sigma)$, the obstruction to extending
+the corresponding first-order deformation to second order is
+\[
+ \tfrac12[a\smile a]\in H^2(X,\mathfrak g_\sigma),
+\]
+where the cup product is followed by the Lie bracket.
+In a differential graded Lie algebra model this follows by
+expanding the curvature of $D+t a+t^2 b$: its quadratic term
+is $Db+\frac12[a,a]$.
+Nonvanishing of $H^1$, including the alternating pairing above,
+does not produce a nonzero class with zero quadratic obstruction.
+
+Rigid but non-cohomologically rigid local systems exist on
+smooth projective varieties \cite{dJEG}.  Their known finite-
+monodromy and exterior-product constructions do not satisfy
+the remaining strong-irreducibility and full-smooth-spectrum
+hypotheses here.  They therefore refute a general inference
+from $H^1\ne0$ to an actual family, but not a conjectural
+inference under these extra spectral hypotheses.
+Even a family would still require a separate argument relating
+it to $c_1(\omega_{S/X})$ modulo twice the torsion-free integral
+cohomology.  No such implication is established in this note.
+
+\section{Local persistence of almost-simple monodromy}
+
+For the next two lemmas, $G$ may be any connected geometrically
+almost-simple $K$-group: its finite center is allowed.
+The adjoint map $G\to G^{\mathrm{ad}}$ is finite, so it detects
+boundedness on local-field points.  Write $\mathfrak g=\Lie G$.
+
+\begin{lemma}\label{lem:open-monodromy}
+Let $\Gamma$ be finitely generated and let
+$\sigma:\Gamma\to G(K)$ be unbounded and Zariski dense.
+There is a $K$-adic neighborhood of $\sigma$ in
+$\operatorname{Hom}(\Gamma,G)(K)$ every point of which
+is again unbounded and Zariski dense in $G$.
+\end{lemma}
+
+\begin{proof}
+Put $d=\dim G$.  Choose $\gamma_1,\ldots,\gamma_{d^2}$ such
+that $\Ad\sigma(\gamma_i)$ span $\End_K(\mathfrak g)$.
+Their spanning determinant is nonzero, so the same matrices
+for every sufficiently close $\sigma'$ still span this
+endomorphism algebra.  In particular, $\Ad\sigma'$ is
+absolutely irreducible.
+
+There is also some $\gamma_0\in\Gamma$ for which
+\[
+ \tr(\Ad\sigma(\gamma_0))\notin\OO_K.
+\]
+Otherwise the trace-pairing argument in the proof of
+Theorem~\ref{thm:nonrigidity} bounds the adjoint image,
+and finiteness of $G\to G^{\mathrm{ad}}$ bounds the original
+image.  The displayed nonintegrality persists in a sufficiently
+small neighborhood.  It implies unboundedness of $\sigma'$:
+in a bounded matrix subgroup the powers and inverse powers
+of every element are bounded, so all eigenvalues have absolute
+value one and every trace is integral.
+
+Let $H$ be the algebraic Zariski closure of $\sigma'(\Gamma)$
+in $G$.  Its Lie algebra is invariant under $\Ad\sigma'$.
+Absolute irreducibility gives $\Lie H=0$ or $\Lie H=\mathfrak g$.
+In characteristic zero the first case makes $H$ finite,
+contrary to unboundedness.  The second gives $H=G$, because
+$G$ is connected.  This proves the lemma.
+\end{proof}
+
+The proof uses two finite sets of open conditions: one spanning
+determinant and one nonintegral trace.  It works equally after
+any fixed finite coefficient extension.  No assertion of
+Zariski openness of the dense-monodromy locus is being made.
+
+\section{What a reduced character germ would give}
+
+Now let $\Gamma=\pi_1(X)$ as above, and write
+\[
+ \mathcal M_G=\operatorname{Hom}(\Gamma,G)//G
+\]
+for the affine GIT quotient of the full representation
+\emph{scheme}, with its nilpotents retained.
+At a Zariski-dense representation the orbit is closed and its
+stabilizer is $Z(G)$, which acts trivially by conjugation.
+The effective action is that of $G^{\mathrm{ad}}$.
+An etale slice identifies a neighborhood of $[\sigma]$ with
+the corresponding local moduli scheme, and
+\[
+ T_{[\sigma]}\mathcal M_G=H^1(X,\mathfrak g_\sigma).
+\]
+For these facts one can use Luna's etale slice theorem
+\cite[III, \S1, pp.\ 97--98]{Luna} and the tangent calculation
+in \cite[Propositions 4.6--4.7]{KP}.  The slice is taken
+scheme-theoretically; it does not discard infinitesimal
+deformations.
+
+\begin{lemma}\label{lem:conditional-smoothing}
+Let $\sigma:\Gamma\to G(K)$ be unbounded and Zariski dense.
+Assume that $\OO_{\mathcal M_G,[\sigma]}$ is reduced and that
+$H^1(X,\mathfrak g_\sigma)\ne0$.
+Then there is one finite extension $L/K$ and a sequence
+$\sigma_j:\Gamma\to G(L)$ converging to $\sigma$ such that:
+\begin{enumerate}
+\item the classes $[\sigma_j]$ are pairwise distinct geometric
+conjugacy classes and are smooth points of the full scheme
+$(\mathcal M_G)_L$;
+\item every $\sigma_j$ is unbounded and Zariski dense in $G_L$;
+\item for every fixed algebraic representation
+$\iota:G\to\mathrm{GL}_r$, all sufficiently large $j$ satisfy
+\[
+ b_L(\iota\circ\sigma_j)=b_K(\iota\circ\sigma).
+\]
+\end{enumerate}
+Here the valuation on $L$ extends the chosen valuation on $K$;
+it is not renormalized to give a uniformizer of $L$ valuation one.
+The same conclusion holds after tensoring $\iota\circ\sigma_j$
+and $\iota\circ\sigma$ by a fixed rank-one character.
+\end{lemma}
+
+\begin{proof}
+The tangent space is nonzero.  A reduced zero-dimensional
+Noetherian local ring is a field, so the assumed reduced
+local ring must have positive dimension.  Reducedness at
+the point allows us to shrink to a reduced neighborhood.
+Characteristic zero makes this neighborhood geometrically
+reduced; the smooth locus of each irreducible component is dense.
+
+After a finite coefficient extension, take an etale slice
+$U\to\mathcal M_G$ through $\sigma$ with a family of
+representatives over $U$.  Such a slice can be obtained
+in the smooth ambient space $G^s$, where $s$ is a number
+of generators of $\Gamma$, and then intersected
+scheme-theoretically with the representation relations.
+The trivial effective stabilizer makes its map to the
+quotient etale.  Luna's construction and the point in the
+slice descend from an algebraic closure to a finite extension.
+
+Choose an integral curve in the slice through $\sigma$
+whose generic point maps to the smooth locus of the full
+character scheme.  This is possible by taking a curve
+through the point in a positive-dimensional component,
+not contained in the complement of its smooth locus.
+Normalize the curve.  A point above $\sigma$ becomes
+rational after a further finite coefficient extension;
+call the resulting field $L$ and point $c$.
+The normalized curve is smooth at $c$, since $L$ has
+characteristic zero.  A local parameter identifies a
+sufficiently small $L$-adic neighborhood of $c$ with a disc.
+The complement of the required smooth locus has finite
+preimage on this curve, so a sufficiently small punctured
+disc maps into the smooth locus of $(\mathcal M_G)_L$.
+The map to the character scheme is nonconstant and has
+finite fibers locally.  Its points give a sequence of
+pairwise distinct classes and representatives
+$\sigma_j\to\sigma$.
+
+Shrink the disc using Lemma~\ref{lem:open-monodromy}, now
+over $L$.  This proves the monodromy assertion.
+Each $\iota\circ\sigma_j$ is semisimple: its algebraic
+monodromy is the image of a reductive group in characteristic
+zero.  Spectral local constancy
+\cite[Proposition 1]{Discreteness} therefore gives
+$b_L(\iota\circ\sigma_j)=b_L(\iota\circ\sigma)$.
+With the stated valuation convention, extension of scalars
+embeds the $\mathrm{GL}_r(K)$ building isometrically and
+convexly into the $\mathrm{GL}_r(L)$ building.  The original
+harmonic map remains harmonic there and has the same
+apartment differentials.  Consequently
+$b_L(\iota\circ\sigma)=b_K(\iota\circ\sigma)$.
+For a fixed rank-one twist the same local-constancy argument
+applies to the twisted representations.
+\end{proof}
+
+\begin{remark}
+Reducedness here is a hypothesis on $\mathcal M_G$.
+Passing to $(\mathcal M_G)_{\mathrm{red}}$ does not verify it.
+If one only knows that the latter has a positive-dimensional
+component through $[\sigma]$, the curve and normalization
+argument still supplies nearby distinct representations after
+a finite coefficient extension.  It does not give smooth
+points of the original scheme: for example
+$\operatorname{Spec}K[t,\varepsilon]/(\varepsilon^2)$ has
+positive-dimensional reduction but no smooth point.
+
+The coefficient extension cannot simply be omitted from this
+argument.  For example the reduced curve $x^2-2y^2=0$ over
+$\Q_2$ has positive geometric dimension but only the origin
+as a $\Q_2$-point.  Its branches and nonconstant analytic
+arcs appear after adjoining $\sqrt2$.
+\end{remark}
+
+\section{Two separate missing implications}
+
+\subsection*{An actual curve or reducedness}
+The preceding lemmas do not show that full smooth spectral
+geometry forces $\OO_{\mathcal M_G,[\sigma]}$ to be reduced,
+or even that its reduction has positive dimension.
+Quadraticity alone would not do so: a cone defined by
+$x^2=xy=y^2=0$ has a nonzero tangent space but only one
+geometric point.  This example illustrates the logical
+distinction, not a claimed character germ satisfying our
+spectral hypotheses.  The known examples of \cite{dJEG}
+likewise do not settle those strengthened hypotheses.
+
+There are precise related limitations in the cited literature.
+Litt \cite[Remark 5.3.6 and Question 5.3.7]{Litt} asks whether
+an irreducible rigid local system can fail cohomological rigidity
+for the Lie algebra of its actual monodromy group.
+This concerns rigidity of linear local systems; when $G$ is a
+proper subgroup, rigidity in the $G$-character scheme is a
+distinct condition.  Klevdal--Patrikis explicitly identify
+preservation of $G$-rigidity by companions as the gap in that
+part of their proof \cite[opening paragraph of \S6 in the
+author manuscript]{KP}.  Neither statement supplies the
+reducedness hypothesis of Lemma~\ref{lem:conditional-smoothing}.
+
+\subsection*{Comparison with a complex Higgs spectrum}
+Even the conclusion of Lemma~\ref{lem:conditional-smoothing}
+does not identify the fixed nonarchimedean spectral point
+with the complex Higgs spectrum of a member of the family.
+An embedding of a coefficient field into $\C$ preserves
+algebraic representation relations, not the relevant
+absolute value or harmonic metric.
+
+For example, take a smooth projective surface with a nonzero
+$\chi:\pi_1(X)\to\Z$ and the two rank-one characters
+\[
+ \rho_2(\gamma)=2^{\chi(\gamma)},\qquad
+ \rho_6(\gamma)=6^{\chi(\gamma)}.
+\]
+Their $2$-adic spectral forms agree because $v_2(2)=v_2(6)=1$.
+Their complex Higgs forms are instead proportional to the
+$(1,0)$ harmonic part of $\chi$, with respective real factors
+$\log2$ and $\log6$ (and the same fixed convention-dependent
+normalization).  Thus they differ.  These points lie on a
+smooth rank-one character torus.  This is not a counterexample
+to Hitchin-image membership; it shows why smoothness of a
+Betti component and a field embedding do not themselves give
+the required comparison.
+
+\begin{thebibliography}{9}
+\bibitem{KP}
+C.~Klevdal and S.~Patrikis,
+\emph{$G$-cohomologically rigid local systems are integral},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{375} (2022), 4153--4175.
+\href{https://arxiv.org/abs/2009.07350}{arXiv:2009.07350},
+Theorem 1.2.
+\href{https://par.nsf.gov/servlets/purl/10323167}{Author manuscript},
+Propositions 4.6--4.7 and opening paragraph of \S6
+(the latter paragraph is absent from the earlier arXiv version).
+\bibitem{Simpson}
+C.~T.~Simpson, \emph{Higgs bundles and local systems},
+Publ.\ Math.\ IHES \textbf{75} (1992), 5--95.
+\href{https://pmihes.centre-mersenne.org/articles/10.1007/BF02699491/}
+{Primary publication}, Lemma 2.6.
+\bibitem{dJEG}
+J.~de Jong, H.~Esnault, and M.~Groechenig,
+\emph{Rigid non-cohomologically rigid local systems}.
+\href{https://arxiv.org/abs/2206.03590}{arXiv:2206.03590}.
+\bibitem{Monodromy}
+\emph{Monodromy and limits of functorial reduction for smooth spectra}.
+Companion note \path{smooth_spectral_monodromy.tex}.
+\bibitem{Luna}
+D.~Luna, \emph{Slices etales}, Mem.\ Soc.\ Math.\ France
+\textbf{33} (1973), 81--105.
+\href{https://www.numdam.org/item/MSMF_1973__33__81_0.pdf}
+{Primary publication}, III, \S1, pp.\ 97--98.
+\bibitem{Discreteness}
+\emph{Discreteness and arithmetic reduction of nonarchimedean
+spectral data}.
+Companion note \path{nonarchimedean_spectral_discreteness.tex},
+Proposition 1.
+\bibitem{Litt}
+D.~Litt, \emph{Motives, mapping class groups, and monodromy}.
+\href{https://arxiv.org/abs/2409.02234}{arXiv:2409.02234},
+Remark 5.3.6 and Question 5.3.7.
+\end{thebibliography}
+\end{document}

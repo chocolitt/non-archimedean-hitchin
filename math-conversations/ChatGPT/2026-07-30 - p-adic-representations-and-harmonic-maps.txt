@@ -1,0 +1,609 @@
+$p$-adic Representations and Harmonic Maps
+==========================================
+ChatGPT web chats
+Referenced files: Chen-Ngo(1).pdf
+
+
+── USER  1   ·   2026-07-30 09:37 EDT ──
+
+Let $X$ be a smooth projective complex variety. A $p$-adic representation of $\pi_1(X)$ yields a harmonic map from $X$ to a building, from which one may construct a bunch of symmetric differentials on $X$. Can you explain the construction and give some good references?
+
+
+── TRANSCRIPT NOTE ──
+
+The web chat groups the first three prompts together. The answer follows the third prompt.
+
+
+── USER  2   ·   2026-07-30 09:43 EDT ──
+
+Does this tuple of symmetric differentials lie in the subscheme B_X of the Hitchin base defined by Chen and Ngo in the attached paper?
+
+
+── ASSISTANT UPDATE ──
+
+I’ll compare the building-derived invariants with Chen–Ngô’s defining pointwise spectral compatibility equations for \(B_X\), using the published version since the attachment is unavailable.
+
+
+── TRANSCRIPT NOTE ──
+
+The first question was repeated before the answer appeared.
+
+
+── USER  3   ·   2026-07-30 09:44 EDT ──
+
+Let $X$ be a smooth projective complex variety. A $p$-adic representation of $\pi_1(X)$ yields a harmonic map from $X$ to a building, from which one may construct a bunch of symmetric differentials on $X$. Can you explain the construction and give some good references?
+
+
+── ASSISTANT ──
+
+Yes. The essential intermediate object is a **Weyl-orbit of Cartan-valued holomorphic \(1\)-forms**. Applying Weyl-invariant polynomials to that orbit produces ordinary symmetric differentials on \(X\).
+
+## 1. The harmonic map and its regular locus
+
+Let \(K\) be a non-archimedean local field, let \(G\) be a reductive \(K\)-group, and let
+\[
+\rho:\Gamma=\pi_1(X)\longrightarrow G(K)
+\]
+be a reductive representation. Write \(\mathscr B=\mathscr B^e(G,K)\) for the enlarged Bruhat–Tits building.
+
+Strictly speaking, the harmonic map is a \(\rho\)-equivariant map
+\[
+u:\widetilde X\longrightarrow \mathscr B,
+\qquad
+u(\gamma x)=\rho(\gamma)u(x),
+\]
+rather than a map \(X\to\mathscr B\). Under the usual reductivity hypothesis, one can choose \(u\) to minimize energy. Since \(X\) is Kähler, \(u\) is pluriharmonic in the appropriate metric-space sense.
+
+The crucial regularity statement is that there is an open dense regular set
+\[
+\widetilde X^{\mathrm{reg}}\subseteq \widetilde X
+\]
+such that, near every point of \(\widetilde X^{\mathrm{reg}}\), the image of \(u\) lies in a single apartment of the building. The singular locus is sufficiently small for the holomorphic tensors constructed below to extend over it. These are among the main results of Gromov–Schoen. :chatgpt-content-reference{index="0"}
+
+There is an important qualification: if the image of \(\rho\) is bounded, then it fixes a point of the building and \(u\) may be taken constant. Thus the construction only forces a nonzero differential when the relevant building action is unbounded.
+
+## 2. Differentiating inside an apartment
+
+Let \(A\) be the real vector space underlying a model apartment, and let \(W\) be its finite, or vector, Weyl group. The affine Weyl group has the form
+\[
+W_{\mathrm{aff}}=\Lambda\rtimes W,
+\]
+where \(\Lambda\) is a translation lattice.
+
+Take a simply connected open subset \(U\subset X^{\mathrm{reg}}\), choose a lift to \(\widetilde X\), and identify an apartment containing the local image of \(u\) with \(A\). Locally we then have
+\[
+u_U:U\longrightarrow A.
+\]
+
+For every linear functional \(\lambda\in A^*\), the real-valued function
+\[
+\lambda\circ u_U
+\]
+is pluriharmonic. Consequently
+\[
+\partial(\lambda\circ u_U)
+\]
+is a holomorphic \(1\)-form. Equivalently, one obtains an \(A_{\mathbf C}\)-valued holomorphic form
+\[
+\theta_U:=\partial u_U
+   \in H^0(U,\Omega_U^1)\otimes_{\mathbf C} A_{\mathbf C}.
+\]
+
+Now suppose \(V\) is another such chart. The two apartment coordinates differ by an affine Weyl transformation:
+\[
+u_V=w(u_U)+a,
+\qquad w\in W,\quad a\in A.
+\]
+After applying \(\partial\), the translation disappears:
+\[
+\theta_V=w(\theta_U).
+\]
+
+Thus \(\theta\) is not generally a globally defined \(A_{\mathbf C}\)-valued \(1\)-form. It is a multivalued form whose branches are permuted by \(W\), or equivalently a \(W\)-orbit of Cartan-valued holomorphic \(1\)-forms.
+
+## 3. Applying Weyl-invariant polynomials
+
+Let
+\[
+P\in \operatorname{Sym}^d(A_{\mathbf C}^*)^W
+\]
+be a homogeneous \(W\)-invariant polynomial of degree \(d\). Substitute the components of \(\theta_U\) into \(P\), multiplying \(1\)-forms by symmetric tensor product:
+\[
+P(\theta_U)\in H^0\bigl(U,\operatorname{Sym}^d\Omega_U^1\bigr).
+\]
+
+For example, if
+\[
+\theta_U=\sum_i\theta_i\otimes e_i
+\quad\text{and}\quad
+P=\sum c_{i_1\ldots i_d}x_{i_1}\cdots x_{i_d},
+\]
+then
+\[
+P(\theta_U)
+ =
+ \sum c_{i_1\ldots i_d}
+ \theta_{i_1}\odot\cdots\odot\theta_{i_d}.
+\]
+
+Since \(P\) is \(W\)-invariant,
+\[
+P(\theta_V)=P(w\theta_U)=P(\theta_U).
+\]
+The local tensors therefore glue on \(X^{\mathrm{reg}}\).
+
+Because \(W\) is a finite reflection group, its invariant algebra is polynomial:
+\[
+\operatorname{Sym}(A_{\mathbf C}^*)^W
+   \simeq \mathbf C[P_1,\ldots,P_r],
+\]
+where \(r=\dim A\) and the \(P_i\) may be chosen homogeneous, of degrees \(d_i\). One obtains a Hitchin-type tuple
+\[
+\bigl(P_1(\theta),\ldots,P_r(\theta)\bigr)
+\in
+\bigoplus_{i=1}^r
+H^0\bigl(X^{\mathrm{reg}},
+          \operatorname{Sym}^{d_i}\Omega_X^1\bigr).
+\]
+
+Conceptually, this is exactly analogous to taking the characteristic coefficients of a Higgs field: the local Cartan-valued \(1\)-forms play the role of its eigenvalue \(1\)-forms, and the Weyl invariants play the role of characteristic-polynomial coefficients.
+
+## 4. The construction using roots
+
+There is a particularly concrete version. Suppose first that \(G\) is semisimple, and let
+\[
+\Phi\subset A^*
+\]
+be its relative root system. For every \(\alpha\in\Phi\), set locally
+\[
+\omega_\alpha=\alpha(\theta_U)
+              =\partial(\alpha\circ u_U).
+\]
+Each \(\omega_\alpha\) is a holomorphic \(1\)-form. Changing apartment coordinates permutes the roots, so the unordered collection
+\[
+\{\omega_\alpha\}_{\alpha\in\Phi}
+\]
+is globally well defined.
+
+Form its characteristic polynomial in the symmetric algebra:
+\[
+\prod_{\alpha\in\Phi}(T-\omega_\alpha)
+ =
+ T^m+\sigma_1T^{m-1}+\cdots+\sigma_m,
+ \qquad m=|\Phi|.
+\]
+Then
+\[
+\sigma_k\in
+H^0\bigl(X^{\mathrm{reg}},
+         \operatorname{Sym}^k\Omega_X^1\bigr).
+\]
+
+This is often what is meant by “the bunch of symmetric differentials coming from the building.” Many of the \(\sigma_k\) may vanish or be algebraically dependent—for example, roots occur in pairs \(\alpha,-\alpha\)—but if \(u\) is nonconstant, at least one coefficient is nonzero. Indeed, the roots span \(A^*\) for a semisimple group; if all coefficients vanished, then for every tangent vector \(v\), all the numbers
+\[
+\alpha(\theta(v)),\qquad \alpha\in\Phi,
+\]
+would vanish, forcing \(\theta=0\) and hence \(u\) to be locally constant.
+
+This root-multiset construction, including the gluing and nonvanishing argument, is set out especially clearly by Brotbek–Daskalopoulos–Deng–Mese. :chatgpt-content-reference{index="1"}
+
+For a reductive group, the roots do not see the central Euclidean factor. One either uses the enlarged building and all \(W\)-invariant polynomials, including the degree-one linear forms on the center, or treats the central character separately by ordinary Hodge theory.
+
+## 5. Extension over the singular set
+
+So far the tensors are defined on \(X^{\mathrm{reg}}\). The extension argument uses two analytic facts:
+
+1. the harmonic map has strong local regularity and energy bounds, so the coefficients \(\sigma_k\) are locally controlled;  
+2. the non-apartment, or singular, locus has sufficiently small Hausdorff dimension.
+
+A removable-singularity theorem for bounded holomorphic tensor coefficients then extends each \(\sigma_k\) uniquely across the singular set. Thus, on the smooth projective variety \(X\),
+\[
+\sigma_k\in H^0\bigl(X,\operatorname{Sym}^k\Omega_X^1\bigr).
+\]
+
+The modern treatment gives the extension argument explicitly. In the quasi-projective case, the same strategy requires asymptotic energy estimates and produces logarithmic tensors
+\[
+H^0\bigl(\overline X,
+\operatorname{Sym}^k\Omega_{\overline X}^1(\log D)\bigr);
+\]
+for projective \(X\), there is no boundary divisor. :chatgpt-content-reference{index="2"}
+
+## 6. The case \(G=\mathrm{GL}_n\)
+
+For the enlarged building of \(\mathrm{GL}_n(K)\), take
+\[
+A\simeq\mathbf R^n,
+\qquad
+W=S_n.
+\]
+On a regular apartment chart,
+\[
+\theta=(\theta_1,\ldots,\theta_n),
+\]
+where the \(\theta_i\) are holomorphic \(1\)-forms. They are not globally ordered: changing apartment coordinates permutes them.
+
+The elementary symmetric polynomials therefore descend:
+\[
+\prod_{i=1}^n(T-\theta_i)
+ =
+ T^n-e_1(\theta)T^{n-1}
+ +e_2(\theta)T^{n-2}
+ -\cdots+(-1)^ne_n(\theta),
+\]
+with
+\[
+e_k(\theta_1,\ldots,\theta_n)
+   \in H^0\bigl(X,\operatorname{Sym}^k\Omega_X^1\bigr).
+\]
+
+For \(\mathrm{SL}_n\), or for the reduced building of \(\mathrm{PGL}_n\), the apartment is the sum-zero subspace
+\[
+\{(x_1,\ldots,x_n):\textstyle\sum x_i=0\},
+\]
+so \(e_1(\theta)=0\), and the basic invariant degrees are
+\[
+2,3,\ldots,n.
+\]
+
+For the enlarged \(\mathrm{GL}_n\)-building, the degree-one invariant records the central or determinant direction. Thus a semisimple unbounded representation
+\[
+\rho:\pi_1(X)\to\mathrm{GL}_n(K)
+\]
+gives
+\[
+H^0\bigl(X,\operatorname{Sym}^k\Omega_X^1\bigr)\ne0
+\]
+for at least one \(1\le k\le n\). This is stated cleanly in Brunebarbe–Klingler–Totaro. :chatgpt-content-reference{index="3"}
+
+## 7. Rank one: maps to a tree
+
+For \(G=\mathrm{PGL}_2\), the building is a tree. Its apartment is a line, and the finite Weyl group is
+\[
+W=\{\pm1\}.
+\]
+Locally,
+\[
+\theta=\partial u
+\]
+is a holomorphic \(1\)-form, but on changing the apartment coordinate it may be replaced by \(-\theta\). Consequently
+\[
+q=\theta^2
+\]
+is globally well defined:
+\[
+q\in H^0\bigl(X,\operatorname{Sym}^2\Omega_X^1\bigr).
+\]
+This is the prototype for the entire construction: a multivalued \(1\)-form becomes single-valued after applying a Weyl-invariant polynomial. Gromov–Schoen discuss precisely this quadratic-differential phenomenon in the tree case. :chatgpt-content-reference{index="4"}
+
+## References
+
+1. **M. Gromov and R. Schoen**, *Harmonic maps into singular spaces and \(p\)-adic superrigidity for lattices in groups of rank one*, Publ. Math. IHÉS **76** (1992), 165–246.  
+   This is the analytic foundation: existence, regularity, apartment structure on the regular locus, pluriharmonicity, and the tree/quadratic-differential model. Sections 6–7 and 9 are especially relevant. :chatgpt-content-reference{index="5"}
+
+2. **D. Brotbek, G. Daskalopoulos, Y. Deng, and C. Mese**, *Pluriharmonic maps into Euclidean buildings and symmetric differentials*, arXiv:2206.11835, especially §4.2 and Proposition 4.4.  
+   This is probably the most direct reference for the precise construction asked about: roots, the multivalued holomorphic \(1\)-form, elementary symmetric functions, extension, and nonvanishing. It also treats the logarithmic, quasi-projective setting. :chatgpt-content-reference{index="6"}
+
+3. **Y. Brunebarbe, B. Klingler, and B. Totaro**, *Symmetric differentials and the fundamental group*, Duke Math. J. **162** (2013), 2797–2813.  
+   Theorem 4.2 gives the useful compact formulation: an unbounded semisimple \(n\)-dimensional representation over a non-archimedean local field produces a nonzero symmetric differential of degree at most \(n\). :chatgpt-content-reference{index="7"}
+
+4. **B. Klingler**, *Symmetric differentials, Kähler groups and ball quotients*, Invent. Math. **192** (2013), 257–286.  
+   See in particular Theorem 1.6(ii) for the \(p\)-adic representation-to-symmetric-differential implication and its applications to Kähler groups. :chatgpt-content-reference{index="8"}
+
+5. **K. Zuo**, *Kodaira dimension and Chern hyperbolicity of the Shafarevich maps for representations of \(\pi_1\) of compact Kähler manifolds*, J. Reine Angew. Math. **472** (1996), 139–156.  
+   This is an important early source for using harmonic maps to buildings in the construction of symmetric differentials and Shafarevich maps. :chatgpt-content-reference{index="9"}
+
+The compact slogan is
+\[
+\boxed{
+\text{harmonic map}
+\ \Longrightarrow\
+\partial u\text{ locally Cartan-valued}
+\ \Longrightarrow\
+\partial u\text{ defined modulo }W
+\ \Longrightarrow\
+W\text{-invariants are global symmetric differentials}.
+}
+\]
+
+
+── USER  4   ·   2026-07-30 10:04 EDT ──
+
+Does this tuple of symmetric differentials lie in the subscheme B_X of the Hitchin base defined by Chen and Ngo in the attached paper?
+
+[User attached 1 file; file contents were not included]
+
+
+── ASSISTANT ──
+
+## Conclusion
+
+**Yes, provided one uses the basic Weyl-invariant polynomials defining the \(G\)-Hitchin base.** More precisely, the harmonic-map construction canonically determines a point
+\[
+b_u\in B_X(G)(\mathbf C).
+\]
+
+There is one terminology caveat: the longer tuple obtained by taking elementary symmetric functions of **all root \(1\)-forms** is generally not literally a point of Chen–Ngô’s \(G\)-Hitchin base, because it has a different number of components and different degrees. That root tuple is, however, a canonical polynomial image of the point \(b_u\in B_X(G)\).
+
+The argument is a direct comparison of the two constructions; it does not require interpreting the \(p\)-adic representation as a complex Higgs bundle.
+
+## 1. Chen–Ngô’s local model
+
+Put \(d=\dim X\). Let \(\mathfrak t\) be a Cartan algebra and \(W\) its Weyl group. Choose homogeneous generators
+\[
+c_1,\ldots,c_r\in \mathbf C[\mathfrak t]^W,
+\qquad \deg(c_i)=e_i.
+\]
+The ordinary higher-dimensional Hitchin base is
+\[
+A_X(G)=\bigoplus_{i=1}^r
+H^0\!\left(X,\operatorname{Sym}^{e_i}\Omega_X^1\right).
+\]
+
+Chen–Ngô first consider the finite-dimensional model
+\[
+A\simeq\prod_{i=1}^r\operatorname{Sym}^{e_i}(\mathbf A^d)
+\]
+and the Weyl-polarization map
+\[
+\operatorname{pol}_W:\mathfrak t^d\longrightarrow A.
+\]
+Explicitly,
+\[
+\operatorname{pol}_W(y_1,\ldots,y_d)_i(\lambda_1,\ldots,\lambda_d)
+=
+c_i\!\left(\sum_{\nu=1}^d\lambda_\nu y_\nu\right).
+\]
+They define \(B\subset A\) to be the unique reduced closed subscheme through which this map factors; equivalently, \(\mathfrak t^d/\!/W\to B\) is a universal homeomorphism and the normalization map. They then define \(B_X\subset A_X\) by twisting \(B\) by the frame bundle of \(T_X^*\), or intrinsically as the space of maps
+\[
+X\longrightarrow B/\mathrm{GL}_d
+\]
+lying over the classifying map of \(T_X^*\). fileciteturn0file0 Chen–Ngô’s definitions and the relevant factorization appear in Theorems 4.1 and 5.1. :chatgpt-content-reference{index="1"}
+
+Thus \(B_X\) imposes the condition that, locally at every point, the symmetric tensors arise by polarizing invariant polynomials on **one common Cartan-valued linear map**
+\[
+T_xX\longrightarrow\mathfrak t.
+\]
+
+## 2. The harmonic map gives exactly such Cartan data
+
+Assume first that the \(p\)-adic group is split, so that the complexification of the vector space underlying a model apartment can be identified with \(\mathfrak t\). Let
+\[
+u:\widetilde X\longrightarrow \mathscr B(G,K)
+\]
+be the equivariant pluriharmonic map.
+
+On its regular locus, choose an apartment and holomorphic coordinates
+\[
+z_1,\ldots,z_d.
+\]
+The \((1,0)\)-differential of \(u\) is a Cartan-valued holomorphic \(1\)-form
+\[
+\eta=\partial u
+   =\sum_{\nu=1}^d y_\nu\,dz_\nu,
+\qquad y_\nu:U\longrightarrow\mathfrak t.
+\]
+On changing the apartment, the tuple \((y_1,\ldots,y_d)\) is acted on by \(W\); translations in the affine Weyl group disappear after differentiation. On changing the coordinate frame, it is acted on by \(\mathrm{GL}_d\). This is precisely the \(W\times\mathrm{GL}_d\) ambiguity built into Chen–Ngô’s construction. The root-form version of this apartment-change argument is spelled out in the pluriharmonic-map construction. :chatgpt-content-reference{index="2"}
+
+Now define
+\[
+a_i=c_i(\eta)
+\in
+H^0\!\left(U,\operatorname{Sym}^{e_i}\Omega_U^1\right).
+\]
+Equivalently, at \(x\in U\),
+\[
+a_i(x)(v)=c_i\bigl(\eta_x(v)\bigr),
+\qquad v\in T_xX.
+\]
+In the chosen coordinates this is exactly
+\[
+(a_1(x),\ldots,a_r(x))
+=
+\operatorname{pol}_W\bigl(y_1(x),\ldots,y_d(x)\bigr).
+\]
+Consequently,
+\[
+a|_U:U\longrightarrow A/\mathrm{GL}_d
+\]
+factors through
+\[
+B/\mathrm{GL}_d.
+\]
+
+This is the essential point: **Chen–Ngô’s equations are automatically satisfied because the tensors come from a single Cartan-valued \(1\)-form, defined up to the Weyl group.**
+
+## 3. Extension across the singular locus preserves the equations
+
+The harmonic-map construction extends the tensors \(a_i\) holomorphically across the singular locus of \(u\). Let
+\[
+a=(a_1,\ldots,a_r)\in A_X(G).
+\]
+
+Take any local polynomial equation \(F\) defining \(B\subset A\). On the regular locus,
+\[
+F(a_1,\ldots,a_r)=0,
+\]
+because \(a\) is locally in the image of \(\operatorname{pol}_W\). But \(F(a)\) is a holomorphic tensorial expression on all of \(X\). Since it vanishes on a dense analytic open subset, it vanishes identically. Therefore the extended tuple still factors through \(B/\mathrm{GL}_d\).
+
+Since \(X\) is projective, the holomorphic symmetric differentials are algebraic by GAGA. Hence
+\[
+\boxed{\quad
+(c_1(\partial u),\ldots,c_r(\partial u))
+\in B_X(G)(\mathbf C).
+\quad}
+\]
+
+Notice that this argument does not invoke Chen–Ngô’s theorem that a complex integrable Higgs field lands in \(B_X\). The \(p\)-adic representation does not in general directly supply such a complex Higgs bundle. Instead, the conclusion follows because the harmonic map directly supplies the normalized Cartan/Weyl data from which \(B\) was defined.
+
+## 4. What about the root-coefficient tuple?
+
+In the construction using the roots
+\[
+\Phi=\{\alpha_1,\ldots,\alpha_m\},
+\]
+one obtains the multivalued \(1\)-forms
+\[
+\omega_j=\alpha_j(\eta)
+\]
+and then defines
+\[
+\prod_{j=1}^m(T-\omega_j)
+=
+T^m+\sigma_1T^{m-1}+\cdots+\sigma_m.
+\]
+This is exactly the tuple constructed in the modern building reference. :chatgpt-content-reference{index="3"}
+
+Let
+\[
+q_k(t)=e_k\bigl(\alpha_1(t),\ldots,\alpha_m(t)\bigr).
+\]
+Because \(W\) permutes the roots,
+\[
+q_k\in\mathbf C[\mathfrak t]^W.
+\]
+Therefore there is a weighted-homogeneous polynomial \(F_k\) such that
+\[
+q_k=F_k(c_1,\ldots,c_r).
+\]
+It follows that
+\[
+\sigma_k=q_k(\eta)
+       =F_k\bigl(a_1,\ldots,a_r\bigr),
+\]
+where multiplication on the right means symmetric tensor product.
+
+Thus the root tuple fits into
+\[
+b_u\in B_X(G)
+\quad\longmapsto\quad
+(\sigma_1,\ldots,\sigma_m)
+\in
+\bigoplus_{k=1}^m
+H^0\!\left(X,\operatorname{Sym}^k\Omega_X^1\right).
+\]
+
+So:
+
+- If “the tuple” means the basic invariant tuple
+  \[
+  \bigl(c_i(\partial u)\bigr)_{i=1}^r,
+  \]
+  then it **literally lies in \(B_X(G)\)**.
+
+- If it means the root-characteristic tuple
+  \[
+  (\sigma_1,\ldots,\sigma_m),
+  \]
+  then it is generally **not literally an element of the same ambient Hitchin base**, but it is the canonical polynomial image of a point of \(B_X(G)\). Equivalently, after including the zero weights, it is the Hitchin tuple induced by the adjoint representation
+  \[
+  G\longrightarrow \mathrm{GL}(\mathfrak g).
+  \]
+
+For reductive \(G\), the root tuple records only the derived-group directions. The central directions are recovered by including the degree-one invariant linear forms on the center, or by working from the outset with all basic invariants and the enlarged building.
+
+## 5. The \(\mathrm{GL}_n\) interpretation
+
+For \(G=\mathrm{GL}_n\), locally the apartment differential is an unordered collection
+\[
+\{\omega_1,\ldots,\omega_n\}
+\]
+of holomorphic \(1\)-forms. It defines at every regular point an effective zero-cycle
+\[
+[\omega_1(x),\ldots,\omega_n(x)]
+\in
+\operatorname{Chow}_n(T_x^*X).
+\]
+The symmetric differentials are the elementary symmetric tensors
+\[
+e_k(\omega_1,\ldots,\omega_n).
+\]
+
+Chen–Ngô identify
+\[
+B=\operatorname{Chow}_n(\mathbf A^d)
+\]
+for \(\mathrm{GL}_n\), and \(B_X\) is correspondingly the space of sections of the relative Chow scheme
+\[
+\operatorname{Chow}_n(T_X^*/X)\longrightarrow X.
+\]
+Thus the building construction gives exactly the required relative zero-cycle:
+\[
+x\longmapsto[\omega_1(x),\ldots,\omega_n(x)].
+\] :chatgpt-content-reference{index="4"}
+
+In this case the answer is especially transparent:
+\[
+\boxed{
+\text{the unordered eigen-\(1\)-forms supplied by the building define a point of }B_X.
+}
+\]
+
+## 6. Rank-one check
+
+For \(G=\mathrm{SL}_2\) and \(d=2\), write locally
+\[
+\omega=x\,dz_1+y\,dz_2.
+\]
+The Weyl group acts by \(\omega\mapsto-\omega\), so the resulting quadratic differential is
+\[
+q=\omega^2
+=x^2dz_1^2+2xy\,dz_1dz_2+y^2dz_2^2.
+\]
+If its coefficients are denoted by \((a,b,c)\), then
+\[
+b^2-4ac=0.
+\]
+Chen–Ngô identify \(B\subset\mathbf A^3\) in precisely this example with the quadratic cone
+\[
+b^2-4ac=0.
+\]
+Thus a tree-derived quadratic differential lies in \(B_X\) because it is locally a square, even though no global square root need exist; the sign monodromy is exactly the Weyl-group ambiguity. :chatgpt-content-reference{index="5"}
+
+## 7. Scheme-theoretic qualification
+
+A single \(p\)-adic representation produces an individual complex point of the Hitchin base. Hence the precise conclusion is
+\[
+a_u:\operatorname{Spec}\mathbf C\longrightarrow A_X
+\]
+factors through the reduced closed subscheme \(B_X\).
+
+Chen–Ngô’s nonreduced thickening \(B'_X\) is relevant to the factorization of the **universal Higgs morphism over possibly nonreduced parameter schemes**. They prove that the universal morphism factors through \(B'_X\), while every geometric point lies in the reduced \(B_X\). :chatgpt-content-reference{index="6"} The harmonic-map construction supplies no infinitesimal family unless additional deformation data are introduced, so \(B_X(\mathbf C)\) is the appropriate statement here.
+
+For a non-split \(p\)-adic group, the same argument produces the analogous spectral datum for the complexified model apartment and the **relative** vectorial Weyl group. Identifying this literally with Chen–Ngô’s \(B_X(G)\) requires choosing a split complex group with the corresponding reflection/root datum. For \(\mathrm{GL}_n\), or more generally for split \(G/K\), no such qualification is needed.
+
+
+── USER  5   ·   2026-07-30 10:22 EDT ──
+
+Write up a detailed TeX proof of this fact.
+
+
+── ASSISTANT ──
+
+I wrote the argument as a self-contained seven-page note. It uses Chen–Ngô’s definition of \(B\) as the reduced closed image of the Weyl-polarization morphism and their description of \(B_X\) by twisting with the frame bundle of \(T_X\). fileciteturn2file0 These are Theorem 4.1 and §5 of their paper. :chatgpt-content-reference{index="1"} The analytic input concerning the regular apartment locus, the Weyl ambiguity, and extension across the singular set follows the construction in Brotbek–Daskalopoulos–Deng–Mese and the underlying Gromov–Schoen regularity theory. :chatgpt-content-reference{index="2"}
+
+The write-up proves the two precise statements:
+
+\[
+\bigl(c_1(\partial\widetilde u),\ldots,c_r(\partial\widetilde u)\bigr)
+\in B_X(G_{\mathbf C})(\mathbf C),
+\]
+
+where \(c_1,\ldots,c_r\) are basic \(W\)-invariants; and, for the tuple formed from all root \(1\)-forms,
+
+\[
+\prod_{\alpha\in\Phi}\bigl(T-\alpha(\partial\widetilde u)\bigr)
+ =
+ T^{|\Phi|}+\sigma_1T^{|\Phi|-1}+\cdots+\sigma_{|\Phi|},
+\]
+
+one has
+
+\[
+(\sigma_1,\ldots,\sigma_{|\Phi|})
+\in B_X\!\left(\mathrm{GL}_{|\Phi|}\right)(\mathbf C).
+\]
+
+It also proves that the latter tuple is a polynomial image of the former. This separates the literal \(G\)-Hitchin tuple from the root-characteristic tuple, whose ambient Hitchin base generally has different components and degrees.
+
+- :chatgpt-content-reference{index="4"}[TeX source](sandbox:/mnt/data/building_differentials_Chen_Ngo_BX.tex)
+- :chatgpt-content-reference{index="5"}[Compiled PDF](sandbox:/mnt/data/building_differentials_Chen_Ngo_BX.pdf)

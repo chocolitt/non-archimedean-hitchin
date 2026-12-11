@@ -1,0 +1,631 @@
+Find Rees analog for real filtrations
+=====================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-11-19 08:57 EST ──
+
+Let V be a normed p-adic vector space; one may view this as a \mathbb{R}_{>0}-indexed filtration on V. For a module with a \mathbb{Z}-indexed filtration, the Rees construction allows one to view it as a coherent sheaf on A^1/G_m. Is there an analogous story for \mathbb{R}_{>0}-indexed filtrations?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 08:58 EST ──
+
+I’ll check the generalized Rees construction and how the \(p\)-adic scalar action changes the base of the quotient stack.
+
+
+── ASSISTANT   ·   2026-11-19 08:59 EST ──
+
+Yes. For a real-indexed filtration, the analogue of \(\mathbb A^1/\mathbb G_m\) is the fpqc quotient stack
+\[
+\Theta_{\mathbb R,k}
+=\left[\operatorname{Spec}k[\mathbb R_{\ge 0}]\,/\,D_k(\mathbb R)\right],
+\]
+where \(D_k(\mathbb R)=\operatorname{Spec}k[\mathbb R]\) is the diagonalizable group with character group \((\mathbb R,+)\). For a \(p\)-adic norm, there is a more precise version that incorporates the valuation of the scalars.
+
+**The real-indexed Rees construction.** Write the filtration increasingly as \(F_aM\), using logarithms to pass from positive radii to \(a\in\mathbb R\). Form
+\[
+\mathcal R_F(M)=\bigoplus_{a\in\mathbb R} F_aM\,t^a.
+\]
+Multiplication by \(t^b\), for \(b\ge 0\), is exactly the inclusion \(F_aM\hookrightarrow F_{a+b}M\). Thus \(\mathcal R_F(M)\) is an \(\mathbb R\)-graded \(k[\mathbb R_{\ge0}]\)-module, equivalently a quasi-coherent sheaf on \(\Theta_{\mathbb R,k}\). For an exhaustive filtration, setting all \(t^b=1\) recovers \(M\), while setting all \(t^b=0\) for \(b>0\) gives
+\[
+\operatorname{gr}_F M
+=\bigoplus_{a\in\mathbb R} F_aM\Big/\bigcup_{c<a}F_cM.
+\]
+Taking \(\mathbb Z\) in place of \(\mathbb R\) recovers the usual Rees construction. The real monoid algebra is non-Noetherian, and an arbitrary filtration gives a quasi-coherent sheaf with no automatic finiteness property.
+
+**For a normed \(\mathbb Q_p\)-vector space**, put \(F_aV=\{v:\|v\|\le p^a\}\). These are \(\mathbb Z_p\)-modules satisfying \(F_{a+1}V=p^{-1}F_aV\). To encode this periodicity, form the Rees algebra of the *filtered field itself*,
+\[
+A=\mathcal R(\mathbb Q_p)
+=\bigoplus_{a\in\mathbb R}\{x\in\mathbb Q_p:|x|_p\le p^a\}\,t^a.
+\]
+Then \(\mathcal R(V)\) is naturally a graded \(A\)-module. In particular, **every finite-dimensional normed \(\mathbb Q_p\)-vector space gives a vector bundle** on \([\operatorname{Spec}A/D_{\mathbb Z_p}(\mathbb R)]\). Indeed, choose an orthogonal basis \(e_i\) and write \(a_i=\log_p\|e_i\|\). Then \(e_i t^{a_i}\) form a homogeneous free \(A\)-basis of \(\mathcal R(V)\). [Ziegler, *Normed Fiber Functors*, §2](https://arxiv.org/pdf/2203.17073)
+
+There is also a useful root-stack description of this last quotient. The element \(u=p^{-1}t^1\in A\) is a homogeneous **unit** of degree \(1\). Trivializing it by setting \(u=1\) leaves the grading group \(\mathbb R/\mathbb Z\) and imposes \(t^1=p\). Thus the same stack is
+\[
+\boxed{\displaystyle
+\left[
+\operatorname{Spec}\!\left(\mathbb Z_p[\mathbb R_{\ge0}]/(t^1-p)\right)
+\big/ D_{\mathbb Z_p}(\mathbb R/\mathbb Z)
+\right].}
+\]
+For weights in \(\tfrac1n\mathbb Z\), this formula reads \([\operatorname{Spec}\mathbb Z_p[s]/(s^n-p)\,/\,\mu_n]\), the usual \(n\)-th root stack of the divisor \(p=0\). The boxed formula is its real-weight analogue. [Talpo–Vistoli, *Infinite root stacks and quasi-coherent sheaves on logarithmic schemes*, §3](https://arxiv.org/pdf/1410.1164)
+
+
+── USER  2   ·   2026-11-19 09:58 EST ──
+
+Cool. Now let X be a smooth projective complex variety and M_B(X,r)_{\mathbb{C}_p}^{an} the Berkovich analytificiation of the character variety of X. Is there a natural family over 
+\operatorname{Spec}\!\left(\mathbb Z_p[\mathbb R_{\ge0}]/(t^1-p)\right)
+\big/ D_{\mathbb Z_p}(\mathbb R/\mathbb Z)
+whose fiber over 1 is M_B(X,r)_{\mathbb{C}_p}^{an}?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 09:58 EST ──
+
+I’ll check what “over \(1\)” means for this stack and how that compares with the parameter in a Berkovich hybrid family.
+
+
+── ASSISTANT   ·   2026-11-19 09:59 EST ──
+
+Yes, if “over \(1\)” means the open orbit in the Rees sense. For your stack \(\mathscr S\), that open is canonically
+\[
+\mathscr S[1/p]\simeq \operatorname{Spec}\mathbb Q_p.
+\]
+Indeed, once \(p=t^1\) is invertible, every \(t^a\) is invertible: choose an integer \(n\ge a\) and use \(t^a t^{n-a}=p^n\). The resulting chart is a \(D_{\mathbb Q_p}(\mathbb R/\mathbb Z)\)-torsor, so its quotient is \(\operatorname{Spec}\mathbb Q_p\). This is the counterpart of \([\mathbb G_m/\mathbb G_m]\subset[\mathbb A^1/\mathbb G_m]\). In your chart, literal evaluation \(t^a\mapsto1\) would force \(p=1\).
+
+**A natural family over precisely this stack** comes from the integral Betti moduli scheme. Write \(\Gamma=\pi_1(X(\mathbb C))\) and take
+\[
+M_{\mathbb Z_p}
+=\operatorname{Hom}(\Gamma,\mathrm{GL}_{r,\mathbb Z_p})
+ \mathbin{/\mkern-6mu/}\mathrm{GL}_{r,\mathbb Z_p}.
+\]
+Then form \(\mathscr M=M_{\mathbb Z_p}\times_{\mathbb Z_p}\mathscr S\). For the canonical point \(\bar\eta:\operatorname{Spec}\mathbb C_p\to\mathscr S[1/p]\), one has
+\[
+\bigl(\mathscr M_{\bar\eta}\bigr)^{\mathrm{an}}
+\;\cong\; M_B(X,r)_{\mathbb C_p}^{\mathrm{an}}.
+\]
+The order here matters: take the algebraic fiber, then its Berkovich analytification. This construction uses only the integral character scheme and requires no choice of norm on a representation. [Esnault, *Lectures on local systems in algebraic-arithmetic geometry*](https://page.mi.fu-berlin.de/esnault/preprints/helene/147_eilenberg.pdf)
+
+What this family does at the **closed point** clarifies its scope. Pulling back along the point \(t^a=0\) for all \(a>0\) gives \(M_{\mathbb Z_p}\otimes\mathbb F_p\), with trivial action of the residual stabilizer \(D_{\mathbb F_p}(\mathbb R/\mathbb Z)\). Thus the generic-fiber requirement alone gives a natural answer, but it does not specify a degeneration that records the norms of individual local systems. In particular, requiring each representation to preserve a norm would lose points of the desired fiber: already a rank-one character taking some loop to \(p\) cannot preserve any norm.
+
+If by “over \(1\)” you mean **a literal real parameter that scales the valuation**, there is also a canonical analytic answer. Equip \(\mathbb C_p\) with the hybrid norm \(\max(|\cdot|_{\mathrm{triv}},|\cdot|_p)\). Its Berkovich spectrum is \([0,1]\), and the hybrid analytification of the character variety has fiber at \(s\) given by analytification with respect to \(|\cdot|_p^s\). Its fiber at \(1\) is exactly the space you ask for, and its fiber at \(0\) uses the trivial absolute value on \(\mathbb C_p\). This parameter scales the absolute value, whereas the real indices in \(\mathscr S\) label filtration weights. [Lemanissier–Stevenson, *Topology of Hybrid Analytifications*](https://arxiv.org/abs/1903.01926)
+
+
+── USER  3   ·   2026-11-19 10:30 EST ──
+
+I had in mind a nontrivial Rees degeneration. Can one construct a family over this same stack whose special fiber records the actions of the representations on Bruhat–Tits buildings?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 10:30 EST ──
+
+I’ll work out what the closed fiber would have to remember, starting with rank one, and check how that compares with known constructions for building actions.
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 10:35 EST ──
+
+The key distinction is between an invariant norm, which gives a fixed point in the building, and the translation lengths of individual group elements. I found a Rees construction that recovers the latter from special-fiber reductions of characteristic-polynomial coefficients.
+
+
+── ASSISTANT   ·   2026-11-19 10:36 EST ──
+
+Yes, if by “records the actions” you mean that one can recover their **marked translation vectors** from specialization. There is a natural inverse system of Rees modifications over your stack \(\mathscr S\) that does this. Each stage has generic fiber \(M_B(X,r)_{\mathbb Q_p}\), so its geometric generic fiber analytifies to the requested Berkovich space. The inverse system matters because it measures valuations to arbitrary precision.
+
+Write \(\Gamma=\pi_1(X(\mathbb C))\), and normalize \(v(p)=1\). For each \(\gamma\in\Gamma\), consider the regular functions \(c_{\gamma,i}\) on the character variety defined by
+\[
+\det(T-\rho(\gamma))
+=T^r+c_{\gamma,1}T^{r-1}+\cdots+c_{\gamma,r}.
+\]
+The Newton polygon of these coefficients gives the ordered valuations of the eigenvalues of \(\rho(\gamma)\). Up to the sign convention for the action on an apartment, this tuple is exactly its translation vector in the **extended** \(\mathrm{GL}_r\)-building. Thus the geometric problem reduces to a precise algebraic one: make \(v(c_{\gamma,i})\) readable from the special fiber for every \(\gamma,i\). The resulting invariant is the marked vector spectrum used in Parreau’s compactification, here with its scale fixed by \(v(p)=1\). [Parreau, *Compactification d’espaces de représentations de groupes de type fini*](https://arxiv.org/abs/1003.1111)
+
+**The Rees modification for one valuation test.** Let \(f\) be one of these coefficient functions and \(q=m/n\in\mathbb Q\), with \(n>0\). Take the closure of the graph of the generic-fiber map
+\[
+x\longmapsto [f(x)^n:p^m]\in\mathbb P^1
+\]
+over an integral model of the character variety, then pull it back to \(\mathscr S\). After clearing denominators this is the blowup of a two-generated ideal, hence a genuine Rees construction. At a valued point \(x\) with a center on the model, the reduction of the displayed projective coordinate tells you exactly
+\[
+\begin{array}{c|c}
+\text{reduction} & \text{conclusion}\\ \hline
+[0:1] & v_x(f)>q\\
+\mathbb G_m & v_x(f)=q\\
+[1:0] & v_x(f)<q .
+\end{array}
+\]
+There is also a version using the weights of \(\mathscr S\) directly. On its monoid chart take the graph of \([f:t^q]\), clearing negative powers when necessary, and give the second projective coordinate weight \(q\bmod\mathbb Z\). The graph closure then descends equivariantly. For rational \(q\), the coordinatewise \(n\)-th power gives the test above.
+
+Take simultaneous graph closures for finite sets of pairs \((c_{\gamma,i},q)\), ordered by inclusion. The specializations in this system recover every \(v_x(c_{\gamma,i})\) by its rational cuts, including \(+\infty\) for a zero coefficient. **Consequently they recover the Newton polygon, and hence the building translation vector, for every group element.** To cover unbounded representations one must also allow integral models large enough to contain the point. Concretely, if \(a_1,\ldots,a_N\) generate the generic coordinate algebra, the models with coordinate rings \(\mathbb Z_p[p^k a_1,\ldots,p^k a_N]\), \(k\ge0\), suffice: every analytic point has a center on one of them. This is the same reason polyhedral models and their refinements appear in adic tropicalization. [Foster–Payne, *Adic tropicalizations and cofinality of Gubler models*](https://arxiv.org/abs/2303.16441)
+
+There is a substantive distinction if you want the **whole action up to equivariant isometry**. For instance, a cyclic representation generated by \(\operatorname{diag}(u,1)\), with \(u\ne1\) a \(p\)-adic unit, has exactly the same marked translation vectors as the trivial representation, although it acts nontrivially on the building. A stronger version of the construction takes the same Rees tests for **every regular function** on the \(\mathbb Q_p\)-character variety. The compatible reductions then recover the multiplicative seminorm itself. From that Berkovich point one recovers its completed residue field and, over its completed algebraic closure, the semisimple representation up to conjugacy and thus its building action. This is recovery through the valued character, and the output is a **pro-family over \(\mathscr S\)**. A single finite-type special fiber directly parametrizing building actions would be a stronger assertion. [Payne, *Analytification is the limit of all tropicalizations*](https://arxiv.org/abs/0805.1916)
+
+
+── USER  4   ·   2026-11-19 10:39 EST ──
+
+OK, let me explain what I'm looking for more broadly. The non-abelian analogue of the Hodge filtration on the cohomology of an algebraic variety is the moduli of \lambda-connections. I'm looking for the analogue of this for the moduli of p-adic local systems on a complex variety. In particular the moduli of \lambda-connections has a C^*-action, which lets one contract everything to a C-VHS; I'm hoping for a similar story for moduli of C_p-local systems, letting us contract everything to local systems with an integral structure.
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 10:39 EST ──
+
+I’ll check which parts of the \(\lambda\)-connection analogy survive over \(\mathbb C_p\), especially whether rank-one characters already obstruct a contraction to the integral locus.
+
+
+── ASSISTANT   ·   2026-11-19 10:42 EST ──
+
+The operation you want would have to **change the monodromy of a local system**. The Rees modifications I described recover the translation lengths of the given monodromy. They supply no operation on representations that shrinks those lengths. In Simpson’s construction, the extra ingredient is the Dolbeault description, where one can actually replace \(\theta\) by \(t\theta\). [Simpson, *The Hodge filtration on nonabelian cohomology*](https://arxiv.org/abs/alg-geom/9604005)
+
+There is a **rank-one obstruction** that I think clarifies what a \(p\)-adic analogue could look like. Suppose the proposed contraction assigns to every \(\mathbb C_p\)-local system \(\chi\) an integral endpoint \(R(\chi)\). Ask for just two naturalities:
+
+- \(R\) commutes with \(G_{\mathbb Q_p}\) acting on coefficients.
+- \(R(\epsilon\otimes\chi)=\epsilon\otimes R(\chi)\) for quadratic characters \(\epsilon\).
+
+These already contradict each other for an elliptic curve \(X\). Choose generators \(a,b\) of \(\pi_1(X)\) and take
+\[
+\chi(a)=\sqrt p,\qquad \chi(b)=1.
+\]
+Put \(u=R(\chi)(a)\in\mathcal O_{\mathbb C_p}^{\times}\). For every \(\sigma\in G_{\mathbb Q_p}\), the character \(\sigma\chi\) is the quadratic twist of \(\chi\) given on \(a\) by \(\sigma(\sqrt p)/\sqrt p\). The two naturalities therefore force
+\[
+\sigma(u)=\frac{\sigma(\sqrt p)}{\sqrt p}\,u.
+\]
+Consequently \(\sqrt p/u\) belongs to \(\mathbb C_p^{G_{\mathbb Q_p}}=\mathbb Q_p\), yet its valuation is \(1/2\). This rules out even a set-theoretic endpoint with those properties. It applies in particular to a tensor-compatible contraction that fixes finite-order characters. [Ax, *Zeros of Polynomials over Local Fields—The Galois Action*](https://math.bu.edu/people/jsweinst/AWS/Files/AxZerosOfPolynomialsOverLocalFields.pdf)
+
+**The same example suggests a positive role for your stack.** In rank one, choose a multiplicative section \(s:\mathbb Q\to\mathbb C_p^\times\) of \(v_p\), with \(s(1)=p\). Then there is an explicit integral endpoint
+\[
+R_s(\chi)(\gamma)=
+\frac{\chi(\gamma)}{s\bigl(v_p(\chi(\gamma))\bigr)}.
+\]
+This fixes integral characters and respects tensor products. Changing \(s\) changes the endpoint by a unit-valued character. For the example above, changing the choice of \(\sqrt p\) changes the endpoint by precisely the quadratic twist in the proof. This is exactly the \(\mu_2\) ambiguity visible in the square-root chart of your stack. More generally the rational weights see \(D(\mathbb Q/\mathbb Z)\). So a plausible target is **an integral local system with descent data over the residual gerbe**. Rank one gives an endpoint after trivializing the roots and explains its dependence on that trivialization. Constructing a flow, even with this target, is a further step.
+
+In higher rank, the closest geometric input I know is the pluriharmonic map from \(\widetilde X\) to the building. For a reductive representation over a \(p\)-adic local field, a constant equivariant map means that the monodromy fixes a building point. In the \(\mathrm{SL}_2\) surface-group case, Chen and He construct a non-Archimedean Hitchin map to holomorphic quadratic differentials, with zero fiber the bounded locus. This gives a precise version of the missing step in the analogy: **can scaling the Hopf differential toward zero be lifted to a deformation of the monodromy?** Scaling the metric on the target tree scales the differential, but leaves the representation unchanged and produces no integral endpoint over the original valued field. The Hitchin map itself supplies no such lift. [Chen–He, *On the non-Archimedean Hitchin map for \(\mathrm{SL}_2(F)\)*](https://arxiv.org/html/2511.03469v1)
+
+There is also a weaker formulation with a strong arithmetic consequence. One could ask only that every point be joined in the Berkovich character variety to an integral point, allowing nonclassical intermediate points and making no canonical choice of endpoint. If this held on each fixed finite-determinant moduli space, an isolated irreducible point would itself have to be integral. For every \(p\), that would imply the corresponding rigid case of Simpson’s integrality conjecture, beyond the known cohomologically rigid theorem. So even after giving up the action and its functoriality, the proposed deformation reaches a substantive open problem. [Esnault–Groechenig, *Cohomologically rigid local systems and integrality*](https://arxiv.org/abs/1711.06436)
+
+
+── USER  5   ·   2026-11-19 10:46 EST ──
+
+Right, we studied lifting the scaling action in this repo. I believe we considered the following. For rank 1 C_p-local systems we can split the valuation, so view a rank 1 local system as a map into O_{C_p}^\times \times \mathbb{Q}. Then you can just scale the second factor. In this repo we developed a formalism of abelianization/non-abelianization, and this recipe works on the locus of smooth spectral curves. Does it extend off that locus?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 10:46 EST ──
+
+I’ll read the repository’s construction and its treatment of singular spectral curves, then check which parts of the scaling recipe survive there.
+
+
+── ASSISTANT   ·   2026-11-19 10:48 EST ──
+
+**No, if “extend” means a continuous map on the full Berkovich character variety agreeing with the unit-preserving recipe.** The repo treats exactly this question, with the valuation splitting already chosen. The obstruction occurs in rank two on a closed curve, and the limiting spectral curve is **still smooth**. So defining abelianization at singular curves would not by itself fix the problem. [Fixed-phase spectral powers, unit-preserving scaling theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:474)
+
+Fix a multiplicative section \(\varpi:\mathbb Q\to\mathbb C_p^\times\). On a signed spectral line \(z\) with rational period character \(\xi\), your operation is exactly
+\[
+(S_{a,\xi}z)^c=\varpi\bigl((a-1)\xi(c)\bigr)\,z^c.
+\]
+It preserves the unit part of every holonomy and the signs at ramification points. For every closed Riemann surface of genus at least two, a generic fixed network phase \(\theta\), **every** choice of \(\varpi\), and **every** rational \(a>0\) other than \(1\), the note rules out a continuous map \(P\) satisfying
+\[
+P\bigl(\mathcal N_\theta(q,z)\bigr)
+=\mathcal N_\theta(a^2q,S_{a,\xi}z)
+\]
+on all smooth rational-period classical inputs. It even suffices to prescribe the formula on input lines defined over finite extensions of \(\mathbb Q_p\). Thus the issue already arises at a single contraction factor, say \(a=1/2\), before asking for an action law or a limit at zero. [Definition and theorem](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:459)
+
+**What breaks is continuity as the spectral periods vary.** The proof takes rational periods \(t_j\) tending to an irrational \(t>0\). In two spectral coordinates it arranges
+\[
+x_j=u\varpi(t_j),\qquad y_j=p^s(1+x_j),\qquad u\in\mathbb Z_p^\times.
+\]
+For every \(u\), these inputs approach the **same** Berkovich point: \(x_j\) approaches the Gauss point of weight \(t\), and \(y_j\) is a fixed function of \(x_j\). But after scaling by \(a=A/B\) in lowest terms, the output limits satisfy
+\[
+(y'/c'-1)^A(x')^{-B}=u^{A-B},
+\]
+where \(c'\) is independent of \(u\). The outputs therefore have infinitely many distinct spectral limits. At sufficiently large width the limiting nonabelianization has finite fibers, so those limits cannot all give the same downstairs character. This is why a formula that works on each individual spectral shell fails to glue. [Limit calculation](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:492) · [Finite-fiber lemma](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/fixed_phase_spectral_powers_at_a_closed_surface_wall.tex:346)
+
+There are two positive statements relevant to your broader goal. On the **split locus** \(\rho=\chi\oplus\chi^{-1}\), one can apply the rank-one formula directly to \(\chi\); it commutes with inversion, so the output is well defined on the unordered pair. This covers classical examples with singular spectral curve \(q=\omega^2\). And if one only prescribes the downstairs equation \(hP_a=a^2h\), the repo constructs a choice-dependent rational scaling action by analytic automorphisms on a dense open containing **every classical character**, including those with singular spectrum. That construction has freedom to change the spectral units. The negative result identifies exactly why that freedom matters for a global continuous lift. [Split characters at square spectra](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/the_nonarchimedean_hitchin_map.tex:217) · [Rational dilations near classical characters](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rational_hitchin_scaling_on_a_dense_analytic_open.tex:27)
+
+
+── USER  6   ·   2026-11-19 10:51 EST ──
+
+Can you remind me of the choice-dependent construction?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 10:51 EST ──
+
+I’ll check the dense-open theorem and its proof for how the choices are made and how they give the action law.
+
+
+── ASSISTANT   ·   2026-11-19 10:52 EST ──
+
+The construction cuts the character variety into disjoint analytic charts on which the Hitchin map \(h\) is constant. It then **matches charts of the same type over \(q\) and \(a^2q\)**. The choices are the charts, their numbering, and their coordinates.
+
+For \(Y=M_B(X,\mathrm{SL}_2)_{\mathbb C_p}^{\mathrm{an}}\), with \(X\) a closed curve of genus \(g\ge2\), it works as follows.
+
+1. **Find the open parts of the fibers.** Every classical character lies in the Berkovich interior of its Hitchin fiber. The nonzero \(q\) with such an interior are exactly those for which \(\sqrt q\) has rational real absolute periods on the normalized spectral cover. This set is stable under \(q\mapsto a^2q\) for \(a\in\mathbb Q_{>0}\). [Fiber-interior lemma](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rational_hitchin_scaling_on_a_dense_analytic_open.tex:37)
+
+2. **Cut each nonzero fiber interior into standard pieces covering its classical points.** At an irreducible character the piece is a \((6g-6)\)-dimensional open polydisc. At a noncentral reducible character it is a polydisc times a neighborhood of the vertex in the cone of traceless \((2g-2)\times(2g-2)\) matrices of rank at most one. The ultrametric ball construction makes the pieces disjoint. By subdivision, each type that occurs can be made to occur countably infinitely often. The reducible type occurs precisely when \(q\) is a square, a condition preserved by scaling. The pieces need only cover the classical points, which leaves room to omit Berkovich boundary points. [Local models and subdivision](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rational_hitchin_scaling_on_a_dense_analytic_open.tex:92)
+
+3. **Keep the chart coordinate and change the label.** For every \(q\), type \(\tau\), and index \(j\), choose an identification \(\phi_{q,\tau,j}:U_{q,\tau,j}\simeq V_\tau\) with the standard model. Set
+   \[
+   F_a|_{U_{q,\tau,j}}
+   =\phi_{a^2q,\tau,j}^{-1}\circ\phi_{q,\tau,j}.
+   \]
+   On \(\operatorname{Int}h^{-1}(0)\), set \(F_a=\mathrm{id}\). The intermediate charts cancel in a composition, giving \(F_bF_a=F_{ba}\). Disjointness makes each \(F_a\) analytic on the union \(U\), and \(U\) is dense because it contains every classical character. [Definition of the action](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/rational_hitchin_scaling_on_a_dense_analytic_open.tex:165)
+
+So what stays fixed under \(F_a\) is the position in an **arbitrarily identified local analytic model**. The construction gives an action of the *discrete* group \(\mathbb Q_{>0}\). For the contraction question, one limitation is visible directly: the zero-fiber part is open in \(U\), so an orbit over \(q\ne0\) cannot converge **in \(U\)** to a point of that part as \(a\to0\), even though \(a^2q\to0\) downstairs.
+
+
+── USER  7   ·   2026-11-19 10:53 EST ──
+
+What if we work with a complete algebraically closed valued field of positive characteristic? Is there a reasonable scaling action in that case?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 10:53 EST ──
+
+I’ll check the repository’s equal-characteristic results and distinguish scaling by Frobenius, scaling by coefficient-field automorphisms, and scaling that preserves spectral units.
+
+
+── ASSISTANT   ·   2026-11-19 10:54 EST ──
+
+Yes. In equal characteristic \(p\), **inverse Frobenius gives a canonical global lift of dilation by \(1/p\)**. It works in every rank and across singular spectral curves. For \(K=\widehat{\overline{\mathbb F_p((t))}}\), the repo’s Hahn-series construction gives lifts of **all positive rational dilations** after a choice of presentation.
+
+Let \(M\) be the character variety over \(\mathbb F_p\). The principle is that any field automorphism \(\sigma:K\to K\) satisfying \(v(\sigma c)=a\,v(c)\) acts on classical representations by
+\[
+\rho\longmapsto \sigma\circ\rho
+\]
+(entrywise), and on the whole Berkovich space by
+\[
+v_{F_\sigma(x)}(f)=a\,v_x(\sigma^{-1}f),
+\]
+where \(\sigma^{-1}\) acts on the coefficients of \(f\). The formula preserves the given valuation on constants and defines a homeomorphism. On the building, the induced map multiplies apartment distances by \(a\). Thus the harmonic coordinates scale by \(a\), and the degree-\(j\) Hitchin coefficient scales by \(a^j\). This constructs the lift directly on the monodromy, independently of any spectral chart. [Repo’s seminorm formula](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/tilting_the_quotient_by_initial_torus_centers.tex:102)
+
+- **For every algebraically closed \(K\) of characteristic \(p\)**, take \(\sigma(c)=c^p\). Its iterates give a canonical \(p^{\mathbb Z}\)-action. The forward map is the base change of Frobenius on the \(\mathbb F_p\)-character variety. Its inverse is a homeomorphism and takes the unique \(p\)-th root of every matrix entry.
+- **For \(K=\widehat{\overline{\mathbb F_p((t))}}\)**, choose the Hahn presentation in the repo. Substitution \(\sum c_qt^q\mapsto\sum c_qt^{aq}\) preserves the chosen algebraic closure and extends to its completion for every \(a\in\mathbb Q_{>0}\). These substitutions compose exactly. They fix the residue coefficients and scale the depths of principal units: \(1+t^q\mapsto1+t^{aq}\). That last feature is what lets the operation respect addition and hence all representation relations. [Hahn construction and descent to the completion](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/tilting_the_quotient_by_initial_torus_centers.tex:79)
+
+For your contraction question, there is a useful rank-one test. Take a character with one holonomy \(t\). Under the Hahn action its holonomy becomes \(t^a\). As \(a\downarrow0\), these points of \(\mathbb G_m^{\mathrm{an}}\) converge to the **unit-radius Gauss point**: for every Laurent polynomial \(\sum c_i Z^i\), the valuation at \(t^a\) tends to \(\min_i v(c_i)\). So the limit belongs to the bounded Berkovich locus, but it selects no particular unit of \(K\). Also, the action is by individual homeomorphisms with the scaling group viewed as discrete. The orbit \(a\mapsto t^a\) is discontinuous at \(a=1\) in the usual parameter topology, as evaluation of \(Z-t\) shows.
+
+Thus equal characteristic does give a global lift of positive scaling. What remains distinct from the Simpson picture is the endpoint: shrinking building lengths to zero can produce a nonclassical bounded character even when the starting local system is classical.
+
+
+── USER  8   ·   2026-11-19 10:59 EST ──
+
+Does this (and the properness of the Hitchin map) imply that any rigid representation into such a field is integral?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:00 EST ──
+
+I’ll check the distinction between rigidity in the full character variety and rigidity with fixed determinant, since Frobenius can change the determinant.
+
+
+── ASSISTANT   ·   2026-11-19 11:00 EST ──
+
+Yes. In fact, **a rigid semisimple representation in characteristic \(p\) has finite image**. Frobenius gives the Hitchin-map argument directly, and properness is unnecessary.
+
+Let \(x=[\rho]\) be an isolated geometric point of the character variety, and let \(F\) act by entrywise \(p\)-th power. The character variety is of finite type over \(\mathbb F_p\), so it has only finitely many isolated geometric points. Frobenius permutes them. Thus \(F^m x=x\) for some \(m>0\), and scaling gives
+\[
+h_j(x)=h_j(F^m x)=p^{mj}h_j(x)
+\]
+for each degree-\(j\) Hitchin coefficient. Hence \(h(x)=0\).
+
+The same periodicity proves more. It makes \(x\) an \(\overline{\mathbb F}_p\)-valued character, so \(\rho\) is conjugate to a semisimple representation over \(\overline{\mathbb F}_p\). Since \(\pi_1(X)\) is finitely generated, the matrices of a finite generating set are all defined over one finite field \(\mathbb F_q\). Thus \(\rho\) is conjugate into \(\mathrm{GL}_r(\mathbb F_q)\subseteq\mathrm{GL}_r(\mathcal O_K)\). This argument works for any finitely presented group. [Brunebarbe–Klingler–Totaro, §5](https://www.math.ucla.edu/~totaro/papers/public_html/symmetric.pdf)
+
+The qualification is **where rigidity is imposed**. The argument applies to rigidity in the full character variety, in \(\mathrm{SL}_r\), or with fixed finite-order determinant, since a power of Frobenius preserves that determinant. With an arbitrary fixed determinant the assertion fails already in rank one: the fixed-determinant fiber is a point even when the prescribed character takes a nonunit value.
+
+
+── USER  9   ·   2026-11-19 11:10 EST ──
+
+I wonder if we can "degenerate" C_p to a field of equicharacteristic p and the construct a "scaling action" on the corresponding family of character varieties, analogous to the scaling action on the moduli of lambda-connections.
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:10 EST ──
+
+I’ll check how the repository uses tilting and whether the Fargues–Fontaine space of untilts can put the two character varieties in one family with a scaling action.
+
+
+── ASSISTANT   ·   2026-11-19 11:12 EST ──
+
+Yes. **The extended Fargues–Fontaine space gives a family with the two coefficient fields you want, and Witt-vector Frobenius acts on the whole family.** There is a catch for the analogy with \(\lambda\)-connections: in the natural normalization, the characteristic-\(p\) fiber lies at the end where building lengths **grow**. One can see both the construction and the obstruction explicitly.
+
+Put \(F=\mathbb C_p^\flat\), choose \(t=p^\flat\in F\) from a compatible system of \(p\)-power roots of \(p\), and let \(A_{\inf}=W(\mathcal O_F)\). Work on the part of \(\operatorname{Spa}A_{\inf}\) where \([t]\ne0\), **before** taking the Frobenius quotient. It contains two distinguished rank-one points:
+\[
+\begin{array}{c|c|c}
+ &\text{kernel in }A_{\inf}&\text{completed residue field}\\ \hline
+y_1&([t]-p)&\mathbb C_p\\
+y_\infty&(p)&F .
+\end{array}
+\]
+Over this base, take the relative analytification of the integral framed representation scheme of \(\pi_1(X)\), with its conjugation action. Its two indicated fibers are the framed representation spaces over \(\mathbb C_p\) and \(F\); taking the character quotient in each fiber gives the desired moduli. Working first with framed representations makes the construction independent of any issue about GIT commuting with reduction modulo \(p\). [Scholze–Weinstein, *Berkeley Lectures on \(p\)-adic Geometry*, Lectures 10–13](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf)
+
+**There is an actual orbit approaching \(y_\infty\).** Transport the ideal of \(y_1\) by the \(n\)-th Witt Frobenius. Its image and the resulting valuation are
+\[
+I_n=([t^{p^n}]-p),\qquad v_{y_n}([t])=1,\qquad v_{y_n}(p)=p^n.
+\]
+Then \(y_n\to y_\infty\) as \(n\to\infty\). Indeed, for \(w=[x_0]+p w_1\in A_{\inf}\) with \(x_0\ne0\), the first term has the fixed valuation \(v_F(x_0)\), while the second has valuation at least \(p^n\). This gives exactly the limiting seminorm modulo \(p\). Frobenius fixes the group relations, so it transports representations along this orbit. On the \(F\)-fiber its semilinear action is the characteristic-\(p\) scaling from our previous discussion. The repo’s choice of Hahn presentation enlarges the discrete group of scales from \(p^{\mathbb Z}\) to \(\mathbb Q_{>0}^{\times}\) by applying the Witt functor to the exponent automorphisms of \(F\). [Repo’s construction of compatible exponent automorphisms](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/tilting_the_quotient_by_initial_torus_centers.tex:79)
+
+**What happens to a representation is the decisive point.** With \(v([t])=1\), transport from \(y_1\) to \(y_n\) multiplies building lengths by \(p^n\), hence multiplies the degree-\(j\) harmonic Hitchin coefficient by \(p^{nj}\). If instead one renormalizes each mixed-characteristic fiber by \(v(p)=1\), the transported representation has its original lengths throughout. Neither normalization contracts its monodromy on approach to \(y_\infty\).
+
+For a concrete test, take an elliptic curve and a determinant-one representation sending one generator to \(\operatorname{diag}(p,p^{-1})\) and the other to \(1\). Along the transported orbit the trace of the first generator satisfies
+\[
+v_{y_n}(p+p^{-1})=-p^n.
+\]
+Thus the **base points converge but the characters have no limit in the affine character family**. Fiberwise properness of the Hitchin map is consistent with this: the Hitchin values themselves escape to infinity.
+
+So this construction supplies the **family, the scaling symmetry, and the equal-characteristic limiting coefficient field**. The extra ingredient needed for your proposed Hodge analogue is a deformation of the representation *beyond coefficient transport*. Already in the diagonal example, it would have to change the trace along the orbit so that an integral endpoint becomes possible.
+
+
+── USER  10   ·   2026-11-19 11:16 EST ──
+
+How are these automorphisms acting on the Hitchin base?
+
+
+── ASSISTANT   ·   2026-11-19 11:16 EST ──
+
+With the normalization \(v_y([t])=1\), the automorphism of scale \(a\) acts on the **complex Hitchin base by the usual weighted dilation**
+\[
+D_a(b_1,\ldots,b_r)=(a\,b_1,a^2b_2,\ldots,a^r b_r).
+\]
+In particular, Witt Frobenius acts by \(q\mapsto p^2q\) in rank two with fixed determinant. Here I’m using the forward convention in which Frobenius transports the ideal \(([t]-p)\) to \(([t^p]-p)\).
+
+The reason is that the coefficient-field isomorphism from the fiber at \(y\) to the fiber at \(\sigma_a y\) multiplies valuations by \(a\) in this normalization. It therefore gives a homothety of buildings of ratio \(a\). If the harmonic map has apartment coordinates \(u_i\), the transported map has coordinates \(a u_i\), up to translation. Its spectral one-forms \(2\partial u_i\) are multiplied by \(a\), so their \(j\)-th elementary symmetric function is multiplied by \(a^j\). Thus the fiberwise equivariance formula is
+\[
+h_{\sigma_a y}(\sigma_a\rho)=D_a\bigl(h_y(\rho)\bigr).
+\]
+The complex variety \(X\) stays fixed throughout. Frobenius enters through the metric on the coefficient-field building.
+
+**If you normalize every mixed-characteristic fiber by \(v_y(p)=1\), the induced action on the Hitchin base is the identity.** Indeed, in the \([t]\)-normalization both the spectral one-forms and \(v_y(p)\) scale by \(a\). Consequently the normalized tensors
+\[
+\frac{h_j(\rho)}{v_y(p)^j}
+\]
+are invariant under transport. This second normalization is available precisely on the mixed-characteristic locus. At the characteristic-\(p\) fiber, \(p=0\), while the \([t]\)-normalization still makes sense and gives the nontrivial weighted dilation above.
+
+
+── USER  11   ·   2026-11-19 11:17 EST ──
+
+Are there automorphisms contracting the Hitchin base to zero?
+
+
+── ASSISTANT   ·   2026-11-19 11:18 EST ──
+
+Yes. **Inverse Witt Frobenius is a contracting automorphism** in the normalization \(v([t])=1\). Its \(n\)-th iterate acts on the Hitchin base by
+\[
+(b_j)_{j=1}^r\longmapsto (p^{-nj}b_j)_{j=1}^r\longrightarrow 0.
+\]
+In the \(\mathrm{SL}_2\) case this is \(q\mapsto p^{-2n}q\). On the characteristic-\(p\) fiber \(F=\mathbb C_p^\flat\), this is an action on a **single character variety**: it takes the unique \(p^n\)-th root of each matrix entry of the representation.
+
+On the mixed-characteristic locus, inverse Frobenius **moves the coefficient point**. Starting at the marked \(\mathbb C_p\) point, its \(n\)-th inverse iterate lies over
+\[
+([t^{p^{-n}}]-p),\qquad v([t])=1,\qquad v(p)=p^{-n}.
+\]
+So the direction in which the Hitchin tensors shrink is the direction in which \(|p|\to1\). The characteristic-\(p\) boundary lies in the **opposite** direction, where \(|p|\to0\). If we identify the moving fibers with \(\mathbb C_p\) and restore \(v(p)=1\) in each, their Hitchin tensors stay constant.
+
+Thus inverse Frobenius gives the requested contraction **on the Hitchin base of the normalized family**, and on its fixed equal-characteristic fiber. It leaves open the stronger goal of contracting a representation inside the original \(\mathbb C_p\)-character variety to one with an integral structure.
+
+
+── USER  12   ·   2026-11-19 11:20 EST ──
+
+I wonder if, analogous to the situation with non-abelian Hodge theory where there is a canonical section from the \lambda-line through every point of the moduli of \lambda-connections, if there is a canonical section through every point from the Fargues-Fontaine curve.
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:20 EST ──
+
+I’ll check the distinction between a section over the Fargues–Fontaine curve and one over its Frobenius cover, starting with rank-one characters where the global functions give a concrete test.
+
+
+── ASSISTANT   ·   2026-11-19 11:21 EST ──
+
+For the coefficient family we constructed, one can compute **exactly** which characters lie on a section of the Fargues–Fontaine curve. They are the \(\mathbb Q_p\)-rational points of the coarse character variety.
+
+Indeed, let \(C=X_{\mathbb C_p^\flat,\mathbb Q_p}^{\mathrm{FF}}\), let \(\infty\in C\) be the point with residue field \(\mathbb C_p\), and write \(M=M_B(X,r)_{\mathbb Q_p}\). On the punctured Frobenius cover the family is pulled back from \(M\), and Frobenius acts on the coefficient base with the Betti coordinates unchanged. Its descent to \(C\) is therefore \(M\times_{\mathbb Q_p}C\). Since \(M\) is affine and \(H^0(C,\mathcal O_C)=\mathbb Q_p\), evaluation at \(\infty\) is precisely
+\[
+\operatorname{Sect}_C(M\times C)
+=\operatorname{Hom}_{\mathbb Q_p}(C,M)
+=M(\mathbb Q_p)
+\;\lhook\joinrel\longrightarrow\; M(\mathbb C_p).
+\]
+So a \(\mathbb Q_p\)-rational **character** has a unique section. Already for an elliptic curve, the rank-one character with holonomies \((\sqrt p,1)\) has none. [Fargues–Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge \(p\)-adique*](https://webusers.imj-prg.fr/~laurent.fargues/Courbe_fichier_principal.pdf)
+
+**Upstairs, one can see exactly what is lost in descent.** For a rank-one holonomy \(z\in\mathbb C_p^\times\), choose compatible \(p\)-power roots, giving \(z^\flat\in(\mathbb C_p^\flat)^\times\) with \((z^\flat)^\sharp=z\). The Teichmüller function \([z^\flat]\) on the Frobenius cover is invertible and evaluates to \(z\) at the marked untilt. This gives sections through arbitrary rank-one characters of an elliptic curve after choosing roots for the two generators. But the choices for each generator form a \(\mathbb Z_p(1)\)-torsor, and \(\varphi([z^\flat])=[(z^\flat)^p]\), so these functions generally fail to descend. [Scholze–Weinstein, *Berkeley Lectures*, Lectures 6 and 11](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf)
+
+I think this pinpoints what the analogy with nonabelian Hodge theory asks for. Simpson’s preferred section comes from a harmonic bundle and is holomorphic in the **Deligne–Hitchin** family. If one instead used the constant affine Betti family over \(\mathbb P^1\), its sections would likewise all be constant. Here the analogous missing object is a **different family over \(C\)** whose fiber at \(\infty\) is \(M_{\mathbb C_p}\), but in which the ordinary monodromy traces near \(\infty\) need not extend as scalar-valued regular functions on all of \(C\). That last condition is essential: every trace that does extend globally is forced to take a value in \(\mathbb Q_p\) at \(\infty\). This gives a concrete test for a proposed \(p\)-adic twistor construction. [Simpson, *The Hodge filtration on nonabelian cohomology*](https://arxiv.org/abs/alg-geom/9604005)
+
+
+── USER  13   ·   2026-11-19 11:25 EST ──
+
+Can we construct such a nonconstant family over the Fargues–Fontaine curve, at least in rank one, with a preferred section through every \(\mathbb C_p\)-character?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:25 EST ──
+
+I’ll look for a rank-one construction that keeps the marked fiber equal to the character torus, and check exactly what would make a section through each character preferred.
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:29 EST ──
+
+There’s a construction using diamonds that gives the sections functorially. In rank one, its \(p\)-power torsion also gives a way to check that it differs from the ordinary constant character torus.
+
+
+── ASSISTANT   ·   2026-11-19 11:30 EST ──
+
+**Yes, as a family of diamonds.** There is a functorial construction over the Fargues–Fontaine curve whose marked fiber is the rank-one \(\mathbb C_p\)-character variety and which has a preferred section through every character. It respects tensor products and requires no choice of compatible roots. The price is that the other fibers have a different moduli interpretation.
+
+Let \(F=\mathbb C_p^\flat\), \(S=\operatorname{Spa}(F,\mathcal O_F)\), and \(C=X_{F,\mathbb Q_p}^{\mathrm{FF}}\). Write \(T=M_B(X,1)_{\mathbb C_p}^{\mathrm{an}}\). The chosen untilt identifies \(\operatorname{Spd}\mathbb C_p\) with \(S\), so \(T^\diamond\) is a diamond over \(S\). Use the presentation of the FF curve
+\[
+C^\diamond=
+\frac{S\times\operatorname{Spd}\mathbb Q_p}{(\varphi_S,1)^{\mathbb Z}}.
+\]
+My proposed family is obtained by applying the same construction to \(T^\diamond\):
+\[
+\boxed{\displaystyle
+\mathscr T=
+\frac{T^\diamond\times\operatorname{Spd}\mathbb Q_p}
+     {(\varphi_{T^\diamond},1)^{\mathbb Z}}
+\ \longrightarrow\ C^\diamond .}
+\]
+Here \(\varphi_{T^\diamond}\) is the absolute Frobenius of the diamond, induced by Frobenius on its characteristic-\(p\) perfectoid test spaces. This makes sense even though \(T\) was defined over \(\mathbb C_p\). [Scholze–Weinstein, *Berkeley Lectures*, Proposition 15.2.7](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf)
+
+**The preferred section is explicit.** A character \(\chi\in T(\mathbb C_p)\) is a map \(\chi:S\to T^\diamond\) over \(S\). By naturality of absolute Frobenius,
+\[
+\varphi_{T^\diamond}\circ\chi=\chi\circ\varphi_S.
+\]
+Thus \(\chi\times\mathrm{id}\) descends to a section \(s_\chi:C^\diamond\to\mathscr T\). Pulling back along the marked untilt \(\infty:\operatorname{Spd}\mathbb C_p\to C^\diamond\) gives \(T^\diamond\) as the fiber and \(s_\chi(\infty)=\chi\). In particular \(s_{\chi\psi}=s_\chi s_\psi\). This gives a canonical right inverse to evaluation at \(\infty\).
+
+**There is a concrete check that this differs from the constant Betti family.** Consider one \(\mathbb G_m\) factor. Every \(\zeta\in\mu_{p^n}(\mathbb C_p)\) gives a global \(p^n\)-torsion section \(s_\zeta\). Hence the \(p^n\)-torsion of the constructed family is split constant over \(C^\diamond\). In the ordinary \(\mathbb G_{m,C}\), the \(p^n\)-torsion carries the cyclotomic Galois action: the FF curve has the same finite étale covers as \(\operatorname{Spec}\mathbb Q_p\). For \(n\) large these two group families are therefore distinguishable even on finite étale torsion. [Fargues–Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge \(p\)-adique*](https://smf.emath.fr/publications/courbes-et-fibres-vectoriels-en-theorie-de-hodge-p-adique)
+
+For the Hodge analogy, the limitation is precise. At another untilt \(K\) of \(F\), the fiber is the original \(S\)-diamond \(T^\diamond\) viewed over \(\operatorname{Spd}K\simeq S\). The construction gives no identification of that fiber with the ordinary \(K\)-valued character torus and no formula for shrinking building lengths. In fact it works for *any* pointed \(\mathbb C_p\)-analytic moduli space, without using a harmonic map. So **preferred sections themselves are achievable**. The further Hodge-theoretic problem is to give the varying fibers an intrinsic description in terms of local systems on \(X\) for which those sections transport meaningful spectral or integral data.
+
+
+── USER  14   ·   2026-11-19 11:32 EST ──
+
+Is there still a "scaling action"?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:32 EST ──
+
+I’ll check what happens to Frobenius under the quotient and what the power maps do to the preferred sections and their Hitchin values.
+
+
+── ASSISTANT   ·   2026-11-19 11:33 EST ──
+
+There is a canonical **scaling by positive integers** on the rank-one family. The Frobenius contraction from the earlier construction disappears on taking the Fargues–Fontaine quotient: \((\varphi_{T^\diamond},1)\) is the very automorphism by which we divided, so it induces the identity downstairs. [Scholze–Weinstein, Proposition 15.2.7](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf)
+
+What survives is tensor power. For each \(n\geq 1\), the map \([n]:\chi\mapsto\chi^n\) commutes with descent and gives an endomorphism of \(\mathscr T\) over the FF curve. It acts on the preferred sections and on the marked fiber by
+\[
+[n]\circ s_\chi=s_{\chi^n},
+\qquad
+v\circ\chi^n=n(v\circ\chi).
+\]
+Thus the rank-one Hitchin value scales by \(n\). For a rational scale \(m/n\), there is a canonical **correspondence** given by \(\psi^n=\chi^m\). On a positive-dimensional character torus, the choices of \(\psi\) form a torsor under \(T[n]\).
+
+**One can turn \(1/p\) into an actual contracting automorphism by changing the marked fiber.** For the connected character torus, take the Kummer tower
+\[
+\widetilde T=\varprojlim_{[p]}T
+\]
+and apply the same FF-family construction to \(\widetilde T^\diamond\). A marked point is now a sequence \((\chi_0,\chi_1,\ldots)\) with \(\chi_{i+1}^p=\chi_i\). The shift
+\[
+(\chi_0,\chi_1,\ldots)\longmapsto(\chi_1,\chi_2,\ldots)
+\]
+is an automorphism, carries preferred sections to preferred sections, and divides the valuation character by \(p\). Its iterates therefore contract the Hitchin value to zero.
+
+The tradeoff is precise: the original family gives a preferred section for **each character** and rational scaling correspondences. The tower gives a preferred section for **each character with compatible roots** and a genuine \(p^{\mathbb Z}\)-scaling action. Forgetting the roots loses the contraction, since two towers with the same \(\chi_0\) can have different \(\chi_1\).
+
+
+── USER  15   ·   2026-11-19 11:34 EST ──
+
+OK, try to find an intrinsic description of the other fibers of this family.
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:35 EST ──
+
+I’ll compute the fiber using the rank-one Kummer tower. That should identify both the object over the new untilt and the data it retains from the original \(\mathbb C_p\)-fiber.
+
+
+── ASSISTANT   ·   2026-11-19 11:37 EST ──
+
+For the rank-one family obtained from the relative Fargues–Fontaine construction, the fiber at \(y\) has a concrete description. **Take the perfectoid Kummer cover of the character torus over \(K_y\), and divide by the cyclotomic Tate lattice belonging to the original point \(\infty\).** The distinction between the lattices at \(y\) and at \(\infty\) is visible in the resulting group diamond.
+
+Write \(F=\mathbb C_p^\flat\), let \(K_\infty=\mathbb C_p\), and fix a lift of a closed point \(y\) of the Fargues–Fontaine curve, giving a marked untilt \(K_y^\flat\simeq F\). For either marked untilt \(K_i\), put
+\[
+L_i=\ker\!\left(F^\times\xrightarrow{\sharp_i}K_i^\times\right).
+\]
+Under \(F^\times=\varprojlim_{[p]}K_i^\times\), this is precisely the Tate module of \(\mu_{p^\infty}(K_i)\). In particular, \(L_i\) is a canonically specified subgroup of \(F^\times\) without choosing any roots of unity.
+
+Consider first one multiplicative coordinate, and write \(\mathscr G_y\) for its fiber. Then, as group diamonds over \(K_y\),
+\[
+\boxed{\displaystyle
+\mathscr G_y \simeq
+\widetilde{\mathbb G}_{m,K_y}^{\,\diamond}/\underline{L_\infty},
+\qquad
+\mathbb G_{m,K_y}^{\,\diamond}\simeq
+\widetilde{\mathbb G}_{m,K_y}^{\,\diamond}/\underline{L_y}.}
+\]
+Here \(\widetilde{\mathbb G}_m=\varprojlim_{[p]}\mathbb G_m\), the underline denotes the profinite constant group diamond, and the quotients are taken as \(v\)-sheaves. The reason is that on a perfectoid \(K_y\)-algebra \(R\), the common cover has points \((R^\flat)^\times\). Untilting \(R^\flat\) at \(\infty\) gives a perfectoid \(\mathbb C_p\)-algebra \(R_\infty\), and projection from the Kummer tower to \(R_\infty^\times\) has sheaf kernel \(\underline{L_\infty}\). Projection to \(R^\times\) has kernel \(\underline{L_y}\). [Scholze–Weinstein, *Berkeley Lectures on \(p\)-adic Geometry*, §§7.1, 15.2](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf)
+
+**For \(y\ne\infty\), the first quotient is genuinely different from \(\mathbb G_{m,K_y}^{\diamond}\) as a group diamond over \(K_y\).** To see this, choose a generator \(\epsilon\) of \(L_\infty\). The cyclotomic period \(t_\infty=\log[\epsilon]\) is a section of \(\mathcal O(1)\) with divisor \(\infty\). Evaluating at the chosen lift of \(y\) gives
+\[
+\log(\epsilon^{\sharp_y})=t_\infty(y)\ne 0.
+\]
+Thus the lattice we divide out has a generator whose projection to \(K_y^\times\) has infinite order. [Scholze–Weinstein, Examples 15.2.4 and 15.2.9](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=145)
+
+Indeed, any group map \(\mathscr G_y\to\mathbb G_{m,K_y}^{\diamond}\) pulls back to a character of the perfectoid Kummer cover that kills \(\epsilon\). On the affinoid subgroup \(|X|=1\), every such character is \(X^q\) for some \(q\in\mathbb Z[1/p]\). This follows by comparing Laurent coefficients in \(f(XY)=f(X)f(Y)\). Since \(\epsilon^{\sharp_y}\) has infinite order, killing \(\epsilon\) forces \(q=0\). Every such map therefore kills the image of the entire unit subgroup, which rules out an isomorphism.
+
+For \(X\) itself, the full rank-one fiber is
+\[
+\mathscr T_y =
+\operatorname{Hom}\!\left(H_1(X(\mathbb C),\mathbb Z),\,\mathscr G_y\right).
+\]
+This also describes the preferred section through a character \(\chi\). On a free homology generator, lift its monodromy \(a\in\mathbb C_p^\times\) to any \(\widetilde a\in F^\times\) with \(\widetilde a^{\sharp_\infty}=a\). Its value at \(y\) is the class of \(\widetilde a\) modulo \(L_\infty\), independent of the lift. Trying to assign it the ordinary \(K_y\)-valued monodromy \(\widetilde a^{\sharp_y}\) introduces exactly the ambiguity \(\sharp_y(L_\infty)\). The quotient is what makes the section canonical.
+
+
+── USER  16   ·   2026-11-19 11:39 EST ──
+
+Does this have an analogue in higher rank?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:39 EST ──
+
+I’ll check which parts of the rank-one construction carry over to the full character variety, and what the spectral-curve description adds.
+
+
+── ASSISTANT   ·   2026-11-19 11:41 EST ──
+
+Yes. In every rank, the fiber at \(y\) has an intrinsic description as a moduli problem on the Fargues–Fontaine curve. **A test space over \(K_y\) determines a relative curve with two marked divisors, \(D_y\) and \(D_\infty\). The monodromy matrices have coefficients in the functions on \(D_\infty\).** This works for irreducible representations and across the singular spectral locus.
+
+More explicitly, write \(F=\mathbb C_p^\flat\), fix a marking \(K_y^\flat\simeq F\), and let \(U=\operatorname{Spa}(R,R^+)\) be perfectoid over \(K_y\). On the relative curve attached to \(U^\flat\), the divisor \(D_y\) recovers \(U\). The divisor \(D_\infty\) recovers the untilt of \(U^\flat\) determined by the original \(\mathbb C_p\). Its ring of functions has the concrete formula
+\[
+\mathscr A_{\infty,y}(U)
+=\Gamma(D_\infty,\mathcal O_{D_\infty})
+=\left(W(R^{\flat+})/I_\infty W(R^{\flat+})\right)[1/p],
+\qquad
+I_\infty=\ker\!\left(W(\mathcal O_F)\xrightarrow{\theta_\infty}\mathcal O_{\mathbb C_p}\right).
+\]
+Using \(I_y\) in the same formula gives \(R\). This is the untilting construction applied on the test space. [Scholze–Weinstein, *Berkeley Lectures*, Lemma 6.2.8 and §15.2](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf)
+
+Now put \(\Gamma=\pi_1(X(\mathbb C))\). The **framed** rank-\(r\) fiber is exactly
+\[
+\mathscr R_{r,y}(U)=
+\operatorname{Hom}\!\left(\Gamma,\mathrm{GL}_r(\mathscr A_{\infty,y}(U))\right).
+\]
+Intrinsically, the corresponding stack classifies rank-\(r\) vector bundles on \(D_\infty\) with a \(\Gamma\)-action. For the **coarse character variety** in your question, the precise formula is
+\[
+\mathscr M_{B,r,y}(U)=M_B(X,r)\bigl(\mathscr A_{\infty,y}(U)\bigr),
+\]
+where \(M_B(X,r)\) on the right is the affine GIT quotient. This distinction matters on general test rings. Every \(\mathbb C_p\)-representation gives its preferred section by extending its coefficients along \(\mathbb C_p\to\mathscr A_{\infty,y}(U)\).
+
+There is also a direct link to the rank-one lattice calculation. The coefficient group
+\[
+\mathscr G_{r,y}=\mathrm{GL}_r(\mathscr A_{\infty,y})
+\]
+has center \(\mathscr A_{\infty,y}^{\times}\), precisely the rank-one group \(\widetilde{\mathbb G}_{m,K_y}^{\diamond}/\underline{L_\infty}\). Thus for \(y\ne\infty\), the rank-one calculation already shows that \(\mathscr G_{r,y}\) and the ordinary \(\mathrm{GL}_{r,K_y}^{\diamond}\) are nonisomorphic as group diamonds over \(K_y\). Higher rank also sees the **addition** in the untilted ring. For example, the root subgroup \(a\mapsto 1+aE_{12}\) recovers its additive group. This explains why replacing the multiplicative Tate lattice sufficed in rank one and why the whole coefficient ring enters in higher rank.
+
+For the scaling question, the distinction is that this constructs the **family and its sections** in all ranks. A section transports the original monodromy to \(D_\infty\) over every test space. Contracting that monodromy toward an integral representation would require an additional operation. The rank-one Kummer mechanism does not supply it on noncommuting matrices, since \(g\mapsto g^p\) fails to preserve multiplication. On an actual analytic torus chart from abelianization one can transport the rank-one description chartwise. The repo’s simply ramified correspondence gives a bijection on local-field points under its hypotheses, which by itself is weaker than an identification on perfectoid test spaces. [Simply ramified harmonic fibers](/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/the_nonarchimedean_hitchin_map/notes/abelianization_over_a_local_field/main.tex:1172)
+
+
+── USER  17   ·   2026-11-19 11:52 EST ──
+
+OK, can you construct a contracting operation?
+
+
+── ASSISTANT UPDATE   ·   2026-11-19 11:52 EST ──
+
+I’ll check what kind of contraction the rank-one model permits, then test whether it extends to noncommuting monodromy and to the Fargues–Fontaine family.
+
+
+── ASSISTANT   ·   2026-11-19 11:53 EST ──
+
+There is a genuine contracting operation on a locus containing **irreducible, nonintegral representations**. It extends over the Fargues–Fontaine family. The same locus also gives a counterexample to the stronger requirement that a contraction scale every marked building length by the same factor.
+
+Let \(\Gamma=\pi_1(X)\) and choose a quotient \(\Gamma\twoheadrightarrow F_d\) with free generators \(g_1,\dots,g_d\). Every smooth projective curve of genus at least two admits such a quotient with \(d=2\). Consider the locus of representations factoring through \(F_d\) for which each \(A_i=\rho(g_i)\) is unipotent. Define
+\[
+(C_t\rho)(g_i)=I+t(A_i-I).
+\]
+This is an algebraic action of the multiplicative monoid \(\mathbb A^1\). Indeed, \(A_i-I\) is nilpotent, so the new matrix is again unipotent. Freeness lets us assign the matrices independently, and the formula commutes with simultaneous conjugation. We have
+\[
+C_1=\mathrm{id},\qquad C_sC_t=C_{st},\qquad C_0\rho=\mathbf 1.
+\]
+In particular, **iteration of the single operation \(C_p\) reaches the integral locus in finite time** for every classical point of this locus. In any fixed basis, \(p^n(A_i-I)\) eventually has integral entries for every \(i\). The resulting matrices have determinant one, and hence preserve the standard lattice. Their limit as \(n\to\infty\) is the trivial representation.
+
+This works on the FF family itself. At a marked untilt \(y\), use the same formula with matrix entries and parameter \(t\) in the coefficient ring \(\mathscr A_{\infty,y}(U)=\Gamma(D_\infty,\mathcal O)\) from the fiber description. It is functorial in the perfectoid test space \(U\). In particular \(t=p\) gives an endomorphism over the FF base, and it sends the preferred section through \(\rho\) to the preferred section through \(C_p\rho\). The construction depends on the chosen free quotient and generators.
+
+**The distinction between contraction and uniform scaling is visible in one example.** Take the genus-two quotient onto \(F(a,b)\) and set
+\[
+\rho(a)=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+\qquad
+\rho(b)=\begin{pmatrix}1&0\\p^{-3}&1\end{pmatrix}.
+\]
+The two matrices have distinct invariant lines, so \(\rho\) is absolutely irreducible. Its trace on \(ab\) is \(2+p^{-3}\), so it is nonintegral. Under the contraction,
+\[
+\operatorname{tr}\bigl((C_t\rho)(a^k b)\bigr)=2+k\,t^2p^{-3}.
+\]
+With \(v(p)=1\), the five half-translation lengths on \(a,b,ab,a^pb,a^{p^2}b\) therefore change under \(C_p\) from \((0,0,3,2,1)\) to \((0,0,1,0,0)\). Some lengths reach zero before others. In fact, the repo proves that **no** representation over any valued extension of the fixed \(\mathbb Q_p\) realizes \(s(0,0,3,2,1)\) for \(0<s<1\). Thus even a single exact radial step on all marked lengths is impossible for this \(\rho\), although it admits the explicit contraction above. [Five marked lengths detect the residue prime](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/five_marked_lengths_detect_the_residue_prime.tex:24)
+
+What remains open here is a contraction on the **full** character variety. The formula uses freeness at precisely one step: it allows the generator matrices to move independently. For a general presentation those deformations must continue to satisfy the relators. The five-length example shows that a global construction seeking only an integral endpoint has room to work, but it must allow different lengths to shrink at different rates.

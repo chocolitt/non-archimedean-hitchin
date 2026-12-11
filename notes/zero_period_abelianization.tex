@@ -1,0 +1,656 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Cone}{\operatorname{Cone}}
+
+\title{Zero-period residual deformations are rank-one microlocal local systems}
+\date{August 29, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+For the original $\Z_2$ lattice sheaf with full smooth connected
+embedded spectral surface, we identify its ordinary reduction
+modulo two with the right adjoint of microlocalization applied
+to the microlocal $k$-line, with its actual coefficient action.
+We then identify the entire \emph{zero-period} ordinary
+deformation groupoid with a rank-one local-system groupoid.
+The assertion holds over every Artin local $\Z_2$-algebra
+with residue field $k=\F_2$, retaining the sign twist when
+the coefficient ring does not have characteristic two.
+It does not classify deformations with nonzero period,
+prove ramification parity, or prove flatness of a mixed
+characteristic deformation space.
+
+\section{The original sheaf and the right-adjoint universal property}
+
+Use the geometric hypotheses and clean microlocal inputs of
+\cite{Period,Band}.  Put $A=\Z_2$, $k=\F_2$, and
+$N=X_{\mathbb R}\times\mathbb R/\Z$.
+The ordinary lattice sheaf $P_0$ of a semisimple representation
+$\rho:\pi_1(X)\to\mathrm{GL}_r(\Q_2)$ has finite free
+$A$-stalks of rank $r$ and full-period continuation $2\id$.
+Its single-phase Legendrian $\Lambda\simeq S$ comes from
+a full smooth connected reduced spectral surface
+$S\hookrightarrow T^*X$, finite over $X$.
+Write
+\[
+ \alpha=c_1(\omega_{S/X})\bmod2\in H^2(S,k).
+\]
+With the fixed Morse normalization, the microlocal category
+on $S$ is the sign-twisted category of locally constant
+complexes.  Its heart consists of locally constant coefficient
+modules with transition relation
+\[
+ g_{ij}g_{jk}=(-1)^{\alpha_{ijk}}g_{ik}
+\]
+for a fixed representative of the sign gerbe.
+The normalized microlocal object $m_A=\mu_A P_0$ is locally
+$k$ in degree zero.  The actual band below supplies its
+global $k$-module structure.  Over $k$ the sign twist disappears,
+and this object is denoted $k_S$.
+
+For a coefficient ring $D$, write
+\[
+ \mathcal C_D=\Sh_{\Lambda}(N;D),\qquad
+ \mathcal D_D=\mu\mathrm{sh}_{\Lambda}(S;D),\qquad
+ \mu_D:\mathcal C_D\longrightarrow\mathcal D_D,
+ \quad G_D=\mu_D^r.
+\]
+These are the presentable stable categories and the right
+adjoint of microlocalization; see \cite[Section 3.1]{KL}.
+All Hom complexes used below are global on the compact
+space $N$.  We use cohomological shifts.
+
+Normalize literal time translation by
+$T_uF(x,t)=F(x,t-u)$ and retain the scalar-two deck period
+of $P_0$.  Its positive half-period continuation maps are
+\[
+ P_1=T_{1/2}P_0,\qquad
+ a:P_0\longrightarrow P_1,\qquad
+ b:P_1\longrightarrow P_0,\qquad ba=ab=2.
+\]
+Here $b$ uses the actual time-deck identification; positive-loop
+parallel transport uses the inverse of the deck scalar.
+For applying globally nonnegative-isotopy statements, choose a
+nonnegative homogeneous contact Hamiltonian agreeing with the
+time Hamiltonian $\tau$ near the compact translating orbit of
+$\Lambda\subset\{\tau>0\}$.  Its movie agrees with literal time
+translation on the relevant microsupport.  Thus the cited
+continuation statements apply even though $\tau$ is not
+nonnegative on the whole cosphere bundle.
+Define
+\begin{equation}\label{eq:quotients}
+ Q=P_0/2P_0,\qquad K=P_0/bP_1,\qquad
+ p:P_0\to Q,\quad f:Q\to K,\quad q_0=fp.
+\end{equation}
+Both quotients are ordinary $k$-sheaves.  On $\Lambda$,
+$\mu_Aq_0:m_A\to\mu_AK$ is an equivalence, and
+$\mu_kK=k_S$; these are actual microlocal restriction maps.
+
+\begin{proposition}\label{prop:universal}
+For every $F\in\mathcal C_A$, the actual maps in
+\eqref{eq:quotients} induce natural equivalences
+\begin{equation}\label{eq:universal}
+ \RHom_A(F,Q)\simeq\RHom_A(F,K)
+ \simeq\RHom_{\mathcal D_A}(\mu_AF,m_A).
+\end{equation}
+Consequently $Q\simeq G_A(m_A)$.  Moreover
+\begin{equation}\label{eq:k-adjoint}
+ \boxed{\quad Q\simeq G_k(k_S)\quad}
+\end{equation}
+with the actual $k$-module structure on $Q$, without a shift.
+Under the $A$-linear identification, $p:P_0\to Q$
+is the adjunction unit at $P_0$.
+\end{proposition}
+
+\begin{proof}
+Embeddedness gives
+$\Lambda\cap T_u\Lambda=\varnothing$ for $0<u<1$.
+The positive-gap comparison of \cite[Propositions 3.10--3.11]{KL}
+therefore gives, for every $F$ as above, the actual equivalence
+\[
+ a_*:\RHom_A(F,P_0)\xrightarrow{\sim}\RHom_A(F,P_1).
+\]
+One uses the same translated movie and lattice normalization
+as in \cite{Period}; the argument does not require $F=P_0$.
+The cone square
+\[
+ \begin{array}{ccc}
+ P_0&\xrightarrow{2}&P_0\\
+ a\downarrow&&\downarrow\id\\
+ P_1&\xrightarrow{b}&P_0
+ \end{array}
+\]
+induces precisely $f:Q\to K$.  Applying $\RHom_A(F,-)$
+proves the first equivalence in \eqref{eq:universal}.
+Continue the negative Sato--Sabloff triangle
+\cite[Theorem 3.15]{KL} from a small negative translate
+to $-1/2$.  There are no intervening chords, and its
+first arrow is the actual map $b$.  Its cone identifies
+$\RHom_A(F,K)$ with the last term of \eqref{eq:universal}.
+The map is microlocalization followed by the equivalence
+$\mu_Aq_0$, so its representing counit is
+\[
+ \mu_AQ\xrightarrow{\mu_Af}\mu_AK\simeq m_A.
+\]
+Yoneda proves the $A$-linear assertion.
+
+We retain coefficient actions in passing to $k$.
+Let $L_{\mathcal C},L_{\mathcal D}$ denote derived extension of
+scalars from $A$ to $k$ in the ambient and microlocal categories,
+and let $U_{\mathcal C},U_{\mathcal D}$ denote restriction.
+Coefficient compatibility of the local Morse models gives
+\[
+ \mu_k L_{\mathcal C}\simeq L_{\mathcal D}\mu_A.
+\]
+Taking right adjoints gives the coefficient-safe identity
+\[
+ U_{\mathcal C}G_k\simeq G_AU_{\mathcal D}.
+\]
+The actual $k$-linear map
+$\mu_kf:\mu_kQ\to\mu_kK=k_S$ thus defines
+$Q\to G_k(k_S)$ by adjunction.  After forgetting $k$,
+this is exactly the representing equivalence just proved.
+Restriction of scalars is conservative, proving
+\eqref{eq:k-adjoint} with its specified coefficient action.
+Restriction of scalars is not asserted to be fully faithful.
+No algebra identification between a microlocal endomorphism
+algebra and a naive coefficient reduction is used.
+\end{proof}
+
+\begin{lemma}\label{lem:period}
+Let $z$ be actual full-period continuation on $\mathcal C_D$.
+There is a natural triangle
+\begin{equation}\label{eq:functor-triangle}
+ F\xrightarrow{z_F}F\longrightarrow G_D\mu_DF
+       \longrightarrow F[1].
+\end{equation}
+In particular $z_{G_DL}=0$ for every $L\in\mathcal D_D$.
+\end{lemma}
+\begin{proof}
+Apply the preceding two-variable gap and Sato argument to
+$\RHom_D(H,F)$ for arbitrary $H,F\in\mathcal C_D$.
+The two half-period continuations compose to $z_F$.
+Their Hom cone represents
+$\RHom_{\mathcal D_D}(\mu_DH,\mu_DF)$, proving
+\eqref{eq:functor-triangle} by its universal property.
+The second arrow is the adjunction unit.
+For $F=G_DL$, that unit has the retraction obtained by
+applying $G_D$ to the counit $\mu_DG_DL\to L$.
+Its composite with $z_F$ is zero, so $z_F=0$.
+This argument computes the relevant functor from its universal
+property; it does not assume that a categorical wrap-once
+functor equals a literal time translation.
+\end{proof}
+
+\section{Exactness on finite extensions and free stalks}
+
+Let $\mathcal U_A$ be the full subcategory of the normalized
+microlocal heart consisting of finite successive extensions
+of $m_A$.  It is an abelian extension-closed subcategory:
+kernels and cokernels retain such a finite filtration.
+
+\begin{lemma}\label{lem:flat}
+The right adjoint $G_A$ sends $\mathcal U_A$ to ordinary
+constructible $A$-sheaves and is exact on this abelian
+subcategory.
+Let $R$ be an Artin local $A$-algebra with residue field $k$.
+If $L_R$ is a sign-twisted rank-one $R$ local system on $S$
+with a specified reduction to $k_S$, then
+\[
+ E_R=G_R(L_R)
+\]
+is an ordinary constructible sheaf with free $R$-stalks of
+rank $r$, reducing to the actual $Q$.  This construction
+commutes with Artin coefficient change.
+\end{lemma}
+
+\begin{proof}
+The right adjoint between stable categories is exact.
+By Proposition~\ref{prop:universal}, $G_A(m_A)=Q$ is
+ordinary.  Induction on a finite filtration therefore
+puts $G_A(L)$ in the ordinary sheaf heart for every
+$L\in\mathcal U_A$.  Applying $G_A$ to a short exact
+sequence in $\mathcal U_A$ gives a triangle of ordinary
+sheaves, hence a short exact sequence.  This proves
+the first assertion.
+
+After forgetting coefficients, $G_R(L_R)$ is $G_A(L_R)$
+with its retained $R$-action.  Every $L_R\otimes_R M$, for
+$M$ a finite $R$-module, belongs to $\mathcal U_A$:
+use a composition series for $M$ and the reduction
+$L_R\otimes_R k=k_S$.
+The functor
+\[
+ M\longmapsto G_A(L_R\otimes_R M)
+\]
+is exact on finite $R$-modules.  A finite presentation
+of $M$, together with this exactness and preservation of
+finite direct sums, gives the natural identification
+\begin{equation}\label{eq:finite-tensor}
+ G_A(L_R\otimes_R M)\simeq E_R\otimes_R M
+ \quad\text{as ordinary sheaves}.
+\end{equation}
+Stalks of the right side are therefore flat over $R$.
+They are finite and reduce to the rank-$r$ stalks of $Q$,
+so they are free of rank $r$.
+Taking $M=R'$ gives compatibility with any Artin
+coefficient change $R\to R'$.
+This is an exactness argument on finite modules, not an
+assertion that an arbitrary right adjoint commutes with
+an arbitrary derived tensor product.
+\end{proof}
+
+\section{The ordinary quotient and the nonlinear equivalence}
+
+For an Artin local $A$-algebra $R$, let $\mathfrak D_0(R)$
+be the groupoid of ordinary constructible sheaves $E$ on $N$
+with finite free $R$-stalks, a specified identification
+$E\otimes_R k\simeq Q$, and $z_E=0$.
+Their microsupport is contained in $\Lambda$: their maximal
+ideal filtrations have graded pieces that are sums of $Q$.
+Let $\mathfrak L_\alpha(R)$ be the groupoid of sign-twisted
+rank-one $R$ local systems on $S$ with specified reduction
+to $k_S$.  Morphisms in both groupoids respect the reductions.
+
+\begin{lemma}\label{lem:quotient}
+For $E\in\mathfrak D_0(R)$, put $E_1=T_{1/2}E$ and let
+$a_E:E\to E_1$, $b_E:E_1\to E$ be actual continuation.
+Then
+\begin{equation}\label{eq:KE}
+ K_E=\coker(b_E)
+\end{equation}
+is an ordinary sheaf with free $R$-stalks and reduction $K$.
+Its microsupport is contained in
+$\Lambda\cup T_{1/2}\Lambda$, and
+\[
+ L_E:=\mu_RK_E|_\Lambda
+\]
+is a sign-twisted rank-one $R$ local system in degree zero.
+The actual quotient map induces a canonical identification
+\begin{equation}\label{eq:H0}
+ H^0(\mu_RE)\xrightarrow{\sim}L_E.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $z_E=0$, the two compositions $a_Eb_E$ and $b_Ea_E$
+vanish.  Their reductions form a split exact two-periodic
+complex at every stalk.  Indeed, for the integral injective
+maps $a,b$ with $ab=ba=2$, reduction modulo two has
+$\ker\bar b=\operatorname{im}\bar a$ and
+$\ker\bar a=\operatorname{im}\bar b$; cancellation of two
+in the free integral stalks proves these equalities.
+Over the residue field the equalities split.
+
+At an $R$-stalk, Gaussian elimination at an invertible
+minor puts $b_E$ in the form $\operatorname{diag}(I_s,B)$
+with $\bar B=0$.  The relations $a_Eb_E=b_Ea_E=0$
+then put $a_E$ in the complementary block, which is
+invertible modulo the maximal ideal and hence invertible.
+They force $B=0$.  Thus the two-periodic complex is
+split exact over $R$, and its images, kernels, and
+cokernels are free.  In particular $K_E\otimes_R k=K$.
+
+The maximal ideal filtration of $K_E$ has graded pieces
+that are sums of $K$, so it gives the asserted microsupport
+containment.  At every point of $\Lambda$, its normalized
+Morse complex is perfect over $R$ and reduces to $k[0]$.
+A minimal free complex over the Artin local ring therefore
+identifies it with $R[0]$.  This proves the rank-one
+microlocal assertion, including over caustics.
+
+Similarly, a minimal Morse complex for $E$ is
+$[R\xrightarrow{d}R]$ in degrees $-1,0$, since its
+reduction is $[k\xrightarrow{0}k]$.
+The actual map to the Morse complex $R[0]$ of $K_E$
+reduces to degree-zero projection.  Its degree-zero
+component is a unit.  The chain-map equation consequently
+forces $d=0$, and this map is its degree-zero cohomology
+projection.  These local identifications give the
+canonical global isomorphism \eqref{eq:H0}.
+\end{proof}
+
+\begin{theorem}\label{thm:equivalence}
+There are mutually inverse, coefficient-compatible
+equivalences of ordinary deformation groupoids
+\begin{equation}\label{eq:equivalence}
+ \boxed{\quad
+ \mathfrak L_\alpha(R)\xrightarrow{\ G_R\ }
+ \mathfrak D_0(R),\qquad
+ E\longmapsto\mu_R\coker(b_E)|_\Lambda
+ \quad}
+\end{equation}
+for every Artin local $A$-algebra $R$ with residue field $k$.
+This is a statement about the specified ordinary deformation
+groupoids, not full faithfulness of $G_R$ on all derived objects.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:flat} makes $G_R(L_R)$ an ordinary free-stalk
+deformation of $Q$, and Lemma~\ref{lem:period} makes its
+period zero.
+Conversely, the actual quotient $E\to K_E$ gives
+$\mu_RE\to L_E$, and hence an adjoint map
+\begin{equation}\label{eq:unitE}
+ E\longrightarrow G_R(L_E).
+\end{equation}
+Its reduction is precisely Proposition~\ref{prop:universal},
+because both the quotient and its microlocal restriction
+reduce to the actual $Q\to K$.
+Both sides of \eqref{eq:unitE} are ordinary with finite
+free $R$-stalks.  Reduction is an isomorphism, so Nakayama's
+lemma at every stalk makes \eqref{eq:unitE} an isomorphism.
+
+For $E=G_R(L_R)$, the adjunction counit
+$\mu_RE\to L_R$ factors canonically through
+$H^0(\mu_RE)=L_E$; the source has degrees $-1,0$
+and the target is in degree zero.
+This factorization reduces to the identity of $k_S$,
+so the resulting map of rank-one $R$ local systems
+$L_E\to L_R$ is an isomorphism.
+The unit, counit, quotient, and degree-zero projection
+are natural.  They give inverse functors on morphisms
+as well as on objects, proving the groupoid equivalence.
+The finite-module argument \eqref{eq:finite-tensor} and
+the split-exact quotient calculation give coefficient
+compatibility.
+\end{proof}
+
+\section{The characteristic-two formal space and its limitation}
+
+In characteristic two the sign twist is identically trivial.
+After rigidifying scalar automorphisms by a fiber basis,
+the groupoid $\mathfrak L_\alpha(R)$ becomes the functor
+of characters
+\[
+ \Hom\bigl(H_1(S,\Z),1+\mathfrak m_R\bigr).
+\]
+Write the free and two-primary parts as
+\[
+ H_1(S,\Z)\simeq
+ \Z^b\oplus\bigoplus_{i=1}^{s}\Z/2^{n_i}
+       \oplus T_{\mathrm{odd}},\qquad n_i\geq1.
+\]
+The finite group $1+\mathfrak m_R$ is a two-group,
+so odd torsion contributes no characters.
+For a cyclic generator of order $2^{n_i}$, the relation
+is $(1+y_i)^{2^{n_i}}=1+y_i^{2^{n_i}}=1$.
+Thus Theorem~\ref{thm:equivalence} gives the prorepresenting
+ring for the rigidified zero-period functor
+\begin{equation}\label{eq:character-ring}
+ k[[x_1,\ldots,x_b,y_1,\ldots,y_s]]/
+       (y_1^{2^{n_1}},\ldots,y_s^{2^{n_s}}).
+\end{equation}
+Cellwise framed matrix presentations add formally smooth
+change-of-basis directions; no such directions occur in
+the rigidified rank-one character functor itself.
+
+\begin{corollary}\label{cor:odd}
+Suppose, hypothetically, that $\alpha$ evaluates nontrivially
+on some integral two-cycle on $S$.
+Then the entire characteristic-two ordinary free-stalk
+deformation groupoid of $Q$ is the rank-one character
+groupoid just described, not merely its zero-period
+subgroupoid.  In particular its rigidified formal ring
+is \eqref{eq:character-ring}.
+\end{corollary}
+\begin{proof}
+The formal period-divisibility theorem of \cite{Formal}
+makes full-period continuation zero on every Artin
+characteristic-two deformation under the stated hypothesis.
+Apply Theorem~\ref{thm:equivalence}.
+\end{proof}
+
+\section{A flatness criterion and the remaining obstruction}
+
+Let $\mathcal R_Q$ be the unframed Schur deformation ring
+for all ordinary free-stalk deformations of $Q$, without
+imposing $z=0$.  We use the ring of isomorphism classes,
+or equivalently rigidify the scalar automorphisms; we do
+not include the cellular change-of-basis directions.
+Here $\End_k(Q)=k$ by \cite{Period} (also by
+Proposition~\ref{prop:universal} and the degree-zero
+microlocal calculation above).
+The usual finite cellular matrix presentation gives this
+complete Noetherian ring: its gauge group modulo diagonal
+scalars is smooth and has injective orbit differential,
+so a formal transverse slice removes the smooth gauge
+coordinates.  To check the Schur assertion at every
+Artin lift, induct across small extensions.  An
+endomorphism scalar modulo a small ideal $J$ differs
+from a scalar by a map $Q\to J\otimes_k Q$, hence by
+an element of $J$.  Thus every lifted endomorphism is
+scalar, and scalar automorphisms lift across coefficient
+surjections.  This also ensures that the slice represents
+the isomorphism-class deformation functor.
+The original $P_0$ gives a distinguished $A$-valued point
+of $\mathcal R_Q$.
+
+\begin{proposition}\label{prop:flat-special}
+Suppose $\mathcal R_Q$ is $A$-flat and numerical
+ramification parity fails.
+With the notation of \eqref{eq:character-ring},
+$\mathcal R_Q$ is a relative complete intersection
+\[
+ A[[x_1,\ldots,x_b,y_1,\ldots,y_s]]/(f_1,\ldots,f_s),
+ \qquad \bar f_i=y_i^{2^{n_i}}.
+\]
+Its characteristic-zero completed local ring at the
+distinguished $A$-section has dimension $b=2q(S)$.
+If $s=0$, then $\mathcal R_Q\simeq A[[x_1,\ldots,x_b]]$.
+\end{proposition}
+\begin{proof}
+Corollary~\ref{cor:odd} identifies the special fiber
+with \eqref{eq:character-ring}.  Lift its generators
+to obtain a surjection
+$V=A[[x_1,\ldots,x_b,y_1,\ldots,y_s]]\to\mathcal R_Q$
+with kernel $I$.
+Flatness gives $I\cap2V=2I$.
+Lift the displayed special-fiber equations to $f_i\in I$;
+Nakayama applied to the finite $V$-module $I$ gives
+$I=(f_1,\ldots,f_s)$.
+Their reductions form a regular sequence.  Consequently
+$2,f_1,\ldots,f_s$ is a regular sequence in the regular
+local ring $V$, and so are $f_1,\ldots,f_s$.
+
+Translate the coordinates by their values in $2A$ at
+the distinguished $A$-section.  Each $f_i$ then has
+zero constant term.  Inverting two, localizing at this
+section, and completing gives
+\[
+ \Q_2[[x_1,\ldots,x_b,y_1,\ldots,y_s]]/(f_1,\ldots,f_s).
+\]
+The same equations remain a regular sequence: localization
+and completion are flat, and none becomes a unit since
+they vanish at the section.  The dimension is therefore
+$b+s-s=b$.  For $s=0$, the kernel is zero already over
+$A$, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:flatness}
+The following are sufficient for numerical ramification
+parity:
+\begin{enumerate}
+\item $H_1(S,\Z)$ has no two-primary torsion and
+      $\mathcal R_Q$ is $A$-flat;
+\item $\mathcal R_Q$ is $A$-flat and the full
+      characteristic-zero representation deformation germ
+      at $\rho$ is formally smooth.
+\end{enumerate}
+In the first case the full class $\alpha$ vanishes as well.
+Either condition therefore gives the stable Higgs realization
+with vanishing rational Chern classes by the smooth spectral
+construction of \cite{Period}.
+In particular, if $H_1(S,\Z)$ has no two-primary torsion,
+any hypothetical failure of numerical parity forces
+\emph{nonzero two-torsion in the deformation ring}
+$\mathcal R_Q$, not merely in an Ext group.
+\end{corollary}
+\begin{proof}
+Suppose numerical parity fails.  Write
+$a=h^1(X,\End\rho)$.
+At the distinguished $A$-section, all rationalized
+cellular generization maps are invertible.  The ordinary
+characteristic-zero deformation germ is therefore that
+of the local system on $X\times S^1$ with spatial
+representation $\rho$ and scalar time monodromy two
+(in the chosen deck convention).
+Its unframed tangent dimension is
+\begin{equation}\label{eq:rational-tangent}
+ \dim H^1(X\times S^1,\End\rho)=a+1.
+\end{equation}
+Here $H^0(X,\End\rho)=\Q_2$ by the full smooth connected
+spectrum hypothesis, as in \cite{Period}.
+Hard Lefschetz for semisimple local systems and the trace
+pairing make $a$ even; see \cite[Lemma 2.6]{Simpson} and
+\cite{Period} for descent to the coefficient field.
+Thus \eqref{eq:rational-tangent} is odd, whereas
+$b=2q(S)$ is even.
+
+In the first case $s=0$, and
+Proposition~\ref{prop:flat-special} makes the generic
+formal germ smooth of tangent dimension $b$.
+This contradicts \eqref{eq:rational-tangent}.
+In the second case, Schur's lemma on Artin
+characteristic-zero deformations makes the additional
+commuting time monodromy a scalar unit.  Thus its germ
+is the spatial representation deformation germ times
+one scalar-time formal coordinate.  The assumed formal
+smoothness makes its dimension $a+1$.
+Proposition~\ref{prop:flat-special} instead gives
+dimension $b$, again a contradiction.
+
+When $H_1(S,\Z)$ has no two-primary torsion, neither
+does the torsion subgroup of $H^2(S,\Z)$.
+Numerical divisibility of the integral class $[R]$
+by two then implies actual integral divisibility by
+two, hence $\alpha=0$.
+Finally an $A$-module is flat if and only if it is
+torsion-free, since $A$ is a discrete valuation ring.
+Nonflatness here therefore gives a nonzero element
+killed by two, after taking a suitable multiple of
+any nonzero torsion element.
+\end{proof}
+
+\begin{remark}[No unconditional mixed-characteristic flatness]
+Even a smooth special fiber and a smooth generic fiber of
+the resulting dimensions would not prove $A$-flatness.
+For example, the complete local ring and period function
+\[
+ \mathcal R=A[[u,v,w,x]]/(2x),\qquad t=2(1+u)
+\]
+have smooth characteristic-two fiber of dimension four
+and smooth characteristic-zero formal germ at the origin
+of dimension three.  The latter includes the scalar-time
+coordinate, so it is consistent with an even spatial
+tangent dimension two.  Nevertheless $\mathcal R$ is
+not $A$-flat, and the zero-period locus has ideal $(2)$.
+This ring is only a test of that inference, not a claimed
+realization of all microlocal or representation data.
+The equivalence above does not rule out such vertical
+structure in an actual mixed-characteristic deformation
+space and does not prove ramification parity.
+In the second criterion of Corollary~\ref{cor:flatness},
+formal smoothness concerns the full characteristic-zero
+scheme; generic reducedness or smoothness of its reduction
+is not substituted for that hypothesis.
+\end{remark}
+
+\section{Why full integral circle-bundle abelianization is too strong}
+
+Let $Y\to S$ be the oriented unit-circle bundle of
+$\omega_{S/X}$.  The two-term microlocal complex suggests
+comparing a microlocal adjunction with circle-bundle
+push-pull.  Such a comparison of complexes is not an
+identification of all coalgebra coherences, and a
+characteristic-two comparison alone cannot be applied
+to the integral point $P_0$.
+There is also a direct obstruction to the strongest
+possible deformation-theoretic conclusion.
+
+\begin{proposition}\label{prop:no-full-circle}
+If $\pi:S\to X$ is ramified, the full ordinary free-stalk
+deformation functor of $Q$ over Artin local $A$-algebras
+cannot be coefficient-compatibly equivalent to the
+deformation functor of rank-one local systems on $Y$,
+with the integral point $P_0$ corresponding to a
+rank-one $A$ local system.
+This obstruction is independent of the proposed
+normalization of fiber holonomy or of the period map.
+\end{proposition}
+\begin{proof}
+The nonzero effective ramification divisor has positive
+intersection with an ample divisor on $S$.  Thus
+$c_1(\omega_{S/X})$ is nonzero in $H^2(S,\Q_2)$.
+The Gysin sequence consequently gives
+\[
+ H^1(Y,\Q_2)\simeq H^1(S,\Q_2),
+ \qquad \dim H^1(Y,\Q_2)=2q(S).
+\]
+Every rank-one characteristic-zero local system on $Y$
+has constant endomorphism local system.  Its unframed
+deformation tangent therefore has this even dimension.
+At the actual integral section $P_0$, the generic
+completed germ of the deformation functor of $Q$ has
+tangent dimension $h^1(X,\End\rho)+1$, which is odd by
+\eqref{eq:rational-tangent} and hard Lefschetz.
+An equivalence of the complete deformation functors
+would identify these completed germs at the corresponding
+sections, contradicting the tangent dimensions.
+\end{proof}
+
+The proposition does not contradict the zero-period
+equivalence proved above, which is only a correspondence
+with local systems on $S$ and does not include the
+integral object $P_0$ of period two.  It also does not
+exclude a more limited characteristic-two or
+associated-graded comparison with circle-bundle data.
+In any integral comparison the sign-twisted microlocal
+target must be retained: replacing it by an untwisted
+local-system category, or fixing a fiber-holonomy
+normalization without checking the square-root gerbe,
+would be an additional assertion.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Period}
+\emph{Full-period continuation and a deformation-theoretic parity
+criterion}. Companion note
+\path{full_period_deformation_parity.tex}.
+\bibitem{Band}
+\emph{The canonical ramified extension factors through an actual
+band sheaf}. Companion note \path{ramified_band_factorization.tex}.
+\bibitem{Formal}
+\emph{Numerical ramification and the full formal period map}.
+Companion note \path{formal_period_divisibility.tex}.
+\bibitem{Simpson}
+C.~T.~Simpson, \emph{Higgs bundles and local systems},
+Publ. Math. IH\'ES \textbf{75} (1992), 5--95,
+\href{https://www.numdam.org/item/PMIHES_1992__75__5_0.pdf}{Lemma 2.6}.
+\bibitem{KL}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization---
+An approach by contact isotopies},
+\href{https://arxiv.org/abs/2408.04085}{arXiv:2408.04085},
+Propositions 3.10--3.11 and Theorem 3.15.
+\end{thebibliography}
+\end{document}

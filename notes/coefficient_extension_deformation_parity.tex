@@ -1,0 +1,508 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\red}{\operatorname{red}_2}
+
+\title{Coefficient extensions and conditional deformation-to-parity}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The full-period dimension and phase criteria extend to every
+finite unramified extension of $\Q_2$.  The residual microlocal
+line can have nontrivial monodromy, but its Teichmuller lift
+removes that complication from its derived endomorphisms.
+For ramified coefficients we prove a different, conditional
+result: equality of the spectral first Betti number and the
+representation's first endomorphism-cohomology dimension,
+together with formal smoothness of the \emph{full}
+characteristic-zero representation germ, produces a finite
+microlocal lift long enough to prove numerical parity.
+Reducedness alone is not substituted for formal smoothness.
+Neither result settles the unrestricted $\Q_2$ problem; over
+$\Q_2$ the dimension equality already implies parity.
+
+\section{The coefficient field and the residual line}
+
+Let $K/\Q_2$ be finite, with ring of integers $O$, uniformizer
+$\varpi$, residue field $k=\F_{2^f}$, and $e=v_\varpi(2)$.
+Let $X$ be a connected smooth projective complex surface, and
+let $\rho:\pi_1(X)\to\GL_r(K)$ be semisimple.  Suppose its
+full degree-$r$ spectral cycle is reduced and has a smooth
+connected closed embedding $S\hookrightarrow T^*X$, finite
+over $X$.  Set
+\[
+ \pi:S\to X,\qquad \OO_S(R)=\omega_{S/X},\qquad
+ \alpha=c_1(\omega_{S/X})\bmod2\in H^2(S,\F_2).
+\]
+We use $v_\varpi(\varpi)=1$.  Changing the valuation by a
+positive scalar rescales the Higgs field and does not change
+membership in the Hitchin image.
+
+The normalized strict lattice sheaf $\cP$ on
+$N=X_{\mathbb R}\times S^1$ uses the scalar-$\varpi$ time
+descent.  Its ordinary stalks are free $O$-modules of rank $r$.
+The clean-microsupport construction of \cite{Micro} works
+over $O$ with the same proof: the positive single-phase
+Legendrian is $\Lambda\simeq S$, and its normalized
+microstalk is a one-dimensional $k$-space.  The phase map
+is denoted by $\varphi:S\to S^1$.
+There are no time-translation self-chords of $\Lambda$
+strictly between zero and one.
+
+The normalized microlocal category has the sign twist
+$(-1)^{a_{ijk}}$ for a cocycle representing $\alpha$.
+Since $k^\times$ need not be trivial, the residual
+microlocal object $m=\mu_O\cP$ is a rank-one $k$-local
+system $L$, regarded as an object of this sign-twisted
+category.
+
+\begin{lemma}\label{lem:teich}
+The character of $L$ has a multiplicative lift to $O^\times$.
+Tensoring by the inverse lifted line identifies its derived
+endomorphism complex with that of the standard residual
+line in the sign category.  In particular its local Ext
+sheaves are the constant sheaves $k$ in degrees zero and
+one, and vanish in other degrees.
+\end{lemma}
+\begin{proof}
+Every element of $k^\times$ has a unique lift that is a
+$(2^f-1)$st root of unity.  Existence and uniqueness follow
+from Hensel's lemma, since $2^f-1$ is a unit in $O$.
+Uniqueness makes the lifts multiplicative.  Composing the
+monodromy of $L$ with this section gives an ordinary
+rank-one $O$-local system $\widetilde L$.
+Tensoring by $\widetilde L^{-1}$ is an equivalence of the
+sign-twisted categories and sends $m$ to the standard $k$
+object.  The two-term resolution
+$[O\xrightarrow{\varpi}O]$ then gives the assertion.
+\end{proof}
+
+Put
+\[
+ C=\RHom_{O_N}(\cP,\cP),\qquad
+ M=R\Gamma(\Lambda,\mu\mathrm{hom}_O(\cP,\cP)),
+\]
+\[
+ a=\dim_K H^1(X,\End\rho),\quad b=\dim_k H^1(S,k).
+\]
+The same normalized continuation argument as in
+\cite{Period}, using \cite[Proposition 3.11 and Theorem 3.15]{KL},
+gives a triangle of perfect coefficient complexes
+\begin{equation}\label{eq:period}
+ C\xrightarrow{\varpi}C\longrightarrow M\longrightarrow C[1].
+\end{equation}
+Thus $M\simeq C\otimes_O^L k$ as $O$-complexes; no
+endomorphism-algebra identification is assumed.
+As before, $H^0(M)=k$ forces $H^0(C)$ to have rank one
+and $H^1(C)$ to be torsion-free.  The identity is primitive
+in $H^0(C)$, as can be checked on any ordinary free stalk,
+so $H^0(C)=O$.  Rationalization gives
+\begin{equation}\label{eq:rational}
+ C\otimes_O K\simeq
+ R\Gamma(X,\End\rho)\otimes_KR\Gamma(S^1,K).
+\end{equation}
+In particular $\rho$ is absolutely irreducible.
+
+\section{Unramified coefficient extensions}
+
+Assume in this section that $e=1$ and choose $\varpi=2$.
+The local-to-global Ext sequence, after Lemma~\ref{lem:teich},
+has transgression
+\begin{equation}\label{eq:d2-unram}
+ d_2^{0,1}(1)=\alpha_k:=\alpha\otimes1\in H^2(S,k).
+\end{equation}
+Indeed the local generator has middle module $O/(4)$,
+tensored with $\widetilde L$; its triple-overlap sign is
+$-1=1+2$ modulo four.  This is the same obstruction
+calculation as over $\Z_2$, and there is no additional
+obstruction from the residual character, which has already
+been lifted.
+
+\begin{proposition}\label{prop:unram}
+For every finite unramified $K/\Q_2$,
+\begin{equation}\label{eq:dimension}
+ b+\mathbf1_{\alpha=0}
+ =a+1+\dim_k H^2(C)[2].
+\end{equation}
+Consequently $b\le a$ implies $\alpha=0$.
+The same conclusion holds if $r>1$,
+\[
+ q(S)=q(X)+1,\qquad H_1(S,\Z)[2]=0.
+\]
+In these cases $\omega_{S/X}$ has an actual holomorphic
+square root, and the spectral point is realized by a stable
+Higgs bundle with vanishing rational Chern classes for
+every polarization.
+\end{proposition}
+
+\begin{proof}
+Universal coefficients for \eqref{eq:period} give
+\[
+ 0\to H^1(C)/2H^1(C)\to H^1(M)\to H^2(C)[2]\to0.
+\]
+The first term has dimension $a+1$ by
+\eqref{eq:rational}.  Equation \eqref{eq:d2-unram} gives
+$\dim_kH^1(M)=b+\mathbf1_{\alpha_k=0}$.
+Extension of coefficients from $\F_2$ to $k$ is faithful,
+so $\alpha_k=0$ if and only if $\alpha=0$.
+This proves \eqref{eq:dimension} and its criterion.
+
+Hard Lefschetz and the trace form make
+$H^1(X,\End^0\rho)$ even-dimensional over $K$, by the
+same finitely generated coefficient-field argument as in
+\cite{Period}.  For $r>1$, reducedness rules out projectively
+bounded monodromy.  Esnault--Groechenig integrality and the
+determinant-twist argument of \cite{Arithmetic} therefore
+give $h^1(X,\End^0\rho)\ge2$.
+Under the displayed extra hypotheses,
+\[
+ a=2q(X)+h^1(X,\End^0\rho)
+      \ge2q(X)+2=2q(S)=b.
+\]
+Finally $\alpha=0$ makes $[R]$ divisible by two in integral
+cohomology.  The integral $(1,1)$ theorem and divisibility
+of $\operatorname{Pic}^0(S)$ produce a holomorphic square
+root.  The finite spectral pushforward and its Chern
+calculation are those of \cite{Period}.
+\end{proof}
+
+The phase criterion also survives unchanged.  Let
+$\xi=\varphi^*dt\in H^1(S,\Z)$, and use a bar for its
+image in $H^1(S,k)$.  Denote by $\tau\in H^1(C)$ the
+scalar time extension and by $\sigma_u$ the spatial scalar
+extension associated to $u\in H^1(X,O)$.
+The period derivative of \cite{Derivative} is $O$-linear and
+satisfies
+\[
+ D_z(\tau)=2,\quad D_z(\sigma_u)=0,\qquad
+ \mu(\tau)=\iota(\bar\xi),\quad
+ \mu(\sigma_u)=\iota(\pi^*\bar u).
+\]
+Here $\iota:H^1(S,k)\hookrightarrow H^1(M)$ is the edge
+inclusion.  The last two assertions follow by tensoring
+with the free unipotent local systems and reducing their
+monodromy; the residual line $L$ simply tensors every term
+and introduces no coefficient Bockstein.
+
+\begin{corollary}\label{cor:phase}
+If $K/\Q_2$ is unramified and
+\[
+ \bar\xi\in\pi^*\red H^1(X,O),
+\]
+then $\alpha=0$ and the square-root and Higgs conclusions
+of Proposition~\ref{prop:unram} hold.
+\end{corollary}
+\begin{proof}
+Choose $u$ with $\bar\xi=\pi^*\bar u$.
+The kernel of $H^1(C)\to H^1(M)$ is $2H^1(C)$, so
+$\tau-\sigma_u=2v$ for some $v$.
+Applying the period derivative gives $D_z(v)=1$.
+Its reduction is the nonzero local Ext generator, forcing
+the transgression \eqref{eq:d2-unram} to vanish.
+\end{proof}
+
+Since $O$ is finite free over $\Z_2$, the pullback subspace
+in this criterion is the scalar extension of
+$\pi^*\red H^1(X,\Z_2)$ from $\F_2$ to $k$.
+Thus the condition on the integral phase class is equivalent
+to the corresponding $\F_2$ condition; enlarging the residue
+field does not itself make a failing phase condition hold.
+The disconnected version of the phase criterion in
+\cite[Corollary 6]{Derivative} extends in the same way: keep
+the derivative valued in the torsion-free module
+$\End(\cP)$ and cancel two there.  It gives a polystable
+Higgs bundle, stable on each connected spectral component.
+No disconnected extension of the dimension identity is
+asserted here.
+
+\section{A conditional theorem with ramified coefficients}
+
+Assume now $e\ge2$.  The ring $O/(\varpi^2)$ has
+characteristic two, so the local first extension, tensored
+with $\widetilde L$, descends in the sign category.
+Thus $d_2^{0,1}=0$, and the module property makes all
+$d_2$ zero.  This is why Proposition~\ref{prop:unram}
+does not apply to ramified coefficients.
+
+\begin{theorem}\label{thm:ramified}
+Suppose, in addition to the full smooth connected spectral
+hypotheses, that
+\begin{enumerate}
+\item $a=b$, with dimensions over $K$ and $k$ as above;
+\item the characteristic-zero representation scheme
+$\operatorname{Hom}(\pi_1(X),\GL_r)_K$ is formally smooth
+at $\rho$, including its full scheme structure.
+\end{enumerate}
+Then $[R]$ is even modulo integral torsion.  The spectral
+point is realized by a stable Higgs bundle with vanishing
+rational Chern classes for every polarization.
+
+More precisely, for $B_n=O[\eta]/(\eta^n)$ there are
+compatible ordinary constructible sheaves $\cP_n$ of
+$B_n$-modules, for $1\le n\le e+1$, whose stalks are free
+of rank $r$, with $\cP_1=\cP$, and whose normalized
+$O$-microlocal stalks are $O/(\varpi^n)$.
+Only this finite induction is asserted or needed.
+\end{theorem}
+
+\subsection*{The integral obstruction group and the first extension}
+As $d_2=0$, the full-degree computation of \cite[Appendix]{Period}
+gives, with $u_i=\dim_kH^i(C)[\varpi]$,
+\[
+ u_0=u_1=u_5=0,\qquad
+ u_2=u_4=b-a,\qquad u_3=2(b-a).
+\]
+It uses the same self-intersection equality
+$\chi_{\mathrm{top}}(S)=r^2\chi_{\mathrm{top}}(X)$.
+Hence $a=b$ makes every $H^i(C)$ torsion-free over $O$.
+In particular the coefficient map
+\begin{equation}\label{eq:inject-obstructions}
+ H^2(C)\longrightarrow H^2(C)\otimes_O K
+\end{equation}
+is injective, and
+\[
+ H^1(C)/\varpi H^1(C)\xrightarrow{\sim}H^1(M).
+\]
+The local Ext edge $H^1(M)\to k$ is surjective.
+The period-derivative calculation of \cite{Derivative},
+with $\varpi$ replacing two, therefore gives a class
+$v\in H^1(C)$ with $D_z(v)$ a unit.  Multiply $v$ by
+its inverse so that $D_z(v)=1$.
+This class is an ordinary self-extension
+$0\to\cP\xrightarrow{i}\cP_2\xrightarrow{p}\cP\to0$.
+The nilpotent action $\eta=i\circ p$ equips its middle
+sheaf with a $B_2$-action;
+its stalks are free $B_2$-modules of rank $r$.
+This is the first sheaf $\cP_2$.
+
+\subsection*{Finite constructible derived deformation theory}
+We explain the obstruction theory used in the induction,
+including why it produces ordinary free-stalk sheaves.
+Choose a finite triangulation compatible with $\cP$.
+Its cellular constructible category has a finite incidence
+algebra $\mathcal A_O$, which is finite free over $O$.
+The standard bounded cellular bar resolution identifies
+derived Hom in this category with the constructible
+derived Hom used to define $C$.
+Since the cell stalks of $\cP_n$ are $B_n$-free, that
+resolution also makes $\cP_n$ a perfect
+$\mathcal A_O\otimes_OB_n$-module.
+Thus we use \emph{derived} deformation of perfect cellular
+objects, not an incomplete selection of arrow relations.
+
+For the square-zero extension $B_{n+1}\to B_n$ the kernel
+is $I_n=\eta^nO$, and $\eta I_n=0$.
+The obstruction to lifting $\cP_n$, with its specified
+reduction, lies in
+\begin{equation}\label{eq:obstruction}
+ H^2(C)\otimes_O I_n\simeq H^2(C).
+\end{equation}
+Its vanishing is sufficient, and the construction is
+compatible with localization $O\to K$.
+For a precise primary reference, apply
+\cite[Theorem 5.2]{Lowen} to the flat linear categories
+of finite projective cellular modules over $B_{n+1}$,
+$B_n$, and $O$.
+Idempotents lift over the nilpotent kernel, the Hom modules
+are flat over the coefficient ring, and the controlling
+complex in that theorem is
+$I_n\otimes_O\RHom(\cP,\cP)$, giving
+\eqref{eq:obstruction}.
+Equivalently, a lifted differential on a finite projective
+resolution has a square in that degree-two complex;
+correcting it is possible exactly when its class vanishes.
+
+Every derived lift remains an ordinary free-stalk sheaf.
+Indeed, at a cell its stalk is a perfect $B_{n+1}$-complex
+whose derived reduction modulo $\eta$ is $O^r$ in degree
+zero.  Derived Nakayama, or a minimal finite free complex
+over the local ring $B_{n+1}$, makes the stalk
+$B_{n+1}^r$ in degree zero.  Therefore the lift itself is
+concentrated in degree zero and has the required free
+stalks.  Its $\eta$-adic filtration has successive
+quotients $\cP$, so its microsupport remains contained
+in $\Lambda$.
+
+\subsection*{Why the rational obstruction vanishes}
+Over $K$, all generization maps of $\cP_n\otimes_O K$
+are invertible: their reductions are those of the rational
+local system $\cP\otimes_O K$, and the parameter is
+nilpotent.  Hence the rational deformation is a local
+system on $N$, equivalently a representation of
+$\pi_1(X)\times\Z$.
+
+For any Artin local $K$-algebra $T$ and deformation
+$\rho_T$ of $\rho$, its centralizer is precisely the
+scalar matrices.  To see this, choose finitely many group
+elements whose original matrices form a basis of
+$M_r(K)$, by absolute irreducibility and Burnside.
+Their deformed matrices still form a $T$-basis of
+$M_r(T)$, so every commuting matrix is scalar.
+Consequently the germ for $\pi_1(X)\times\Z$ is the
+product of the germ for $\rho$ and the one-dimensional
+scalar time-unit germ.
+The stated formal smoothness therefore lifts every
+rational $\cP_n$ to the next parameter order.
+
+Its obstruction \eqref{eq:obstruction} becomes zero over
+$K$.  Injectivity \eqref{eq:inject-obstructions} makes it
+zero over $O$, so the derived lift exists and, by the
+preceding paragraph, has ordinary free stalks.
+Starting from $\cP_2$, repeat this only until
+$n=e+1$.  No convergence or algebraization of an infinite
+formal family is used.
+
+\subsection*{The local microlocal modules}
+At any point $s\in S$, take the fixed Maslov normalization.
+A local Morse complex of $\cP_n$ is a perfect
+$B_n$-complex reducing modulo $\eta$ to
+$[O\xrightarrow{\varpi}O]$ in degrees $(-1,0)$.
+Split off contractible free summands, or use its minimal
+complex over the local ring $B_n$, to write it as
+\begin{equation}\label{eq:local-micro}
+ [\,B_n\xrightarrow{g_s(\eta)}B_n\,],\qquad
+ g_s(\eta)=\varpi+\eta u_s+\eta^2v_s+\cdots,
+ \qquad u_s\in O^\times.
+\end{equation}
+Unit rescaling normalizes its constant coefficient to
+$\varpi$.  The unit first coefficient is exactly the
+nonzero local Ext class supplied by $D_z(v)=1$.
+Later lifts retain that first-order class.
+
+Multiplication by $g_s$ on the free $O$-module $B_n$
+has triangular matrix with diagonal entries $\varpi$.
+It is injective and its cokernel has $O$-length $n$.
+Modulo $\varpi$, the polynomial $g_s$ generates the ideal
+$(\eta)$ in $k[\eta]/(\eta^n)$, because $u_s$ is a unit.
+The cokernel modulo $\varpi$ is therefore $k$.
+Nakayama makes the cokernel cyclic over $O$, so it is
+$O/(\varpi^n)$.  This proves the microlocal assertion
+of Theorem~\ref{thm:ramified}.
+No common polynomial presentation or preferred cyclic
+generator is needed: the existing $B_n$-linear comparison
+maps supply the descent.  Only the description as rank-one
+$O/(\varpi^n)$-modules is used in the following argument.
+
+\subsection*{From the finite microlocal lift to numerical parity}
+Take $n=e+1$.  The microlocal object of $\cP_n$ is an
+ordinary rank-one local system over $O/(\varpi^n)$ in
+the sign-twisted category.  Its unit-valued transition
+maps trivialize the image of the sign-gerbe class in
+\[
+ H^2\bigl(S,(O/(\varpi^n))^\times\bigr).
+\]
+For any integral two-cycle $z$, evaluation of this image
+is $(-1)^{\langle\alpha,z\bmod2\rangle}$.
+Since $n>v_\varpi(2)$, the elements $-1$ and $1$ are
+distinct in $O/(\varpi^n)$.  Hence every such evaluation
+of $\alpha$ is zero.  Equivalently,
+\[
+ [R]\in2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+The integral $(1,1)$ theorem supplies a holomorphic line
+bundle with rational first Chern class $[R]/2$.
+Its finite spectral pushforward is stable and has Chern
+character $r$, by the construction in \cite{Period}.
+This proves the remaining claims of
+Theorem~\ref{thm:ramified}.
+
+\section{What the smoothness hypothesis does not mean}
+
+Formal smoothness is required for the full characteristic-zero
+representation scheme, or equivalently its formal deformation
+functor.  It is not enough to discard nilpotents and find
+a smooth reduced germ.  Mere reducedness is also insufficient
+for the induction given here: even the reduced quadratic germ
+$xy=0$ has a tangent vector $(1,1)$ that does not lift to
+second order.
+These are logical countertests, not claimed representation
+germs satisfying the spectral hypotheses.
+
+Likewise torsion-freeness of $H^2(C)$ does not imply
+unobstructedness by itself.  It only makes the comparison
+with the rational obstruction injective.  We separately
+use genuine rational formal smoothness at \emph{every}
+lifting step.  The numerical equality $a=b$ establishes
+the needed integral torsion-freeness, but does not establish
+that rational smoothness hypothesis.
+
+\begin{remark}[A formal torsion countertest]
+Generic smoothness and a primitive period tangent alone
+do not guarantee integral lifts.  For example consider
+\[
+ \mathcal R=O[[x,y]]/(\varpi y-x^2-xy),\qquad
+ f=\varpi+x,
+\]
+at the section $x=y=0$.  The integral tangent has $dy=0$
+and $dx$ arbitrary, so $df$ is primitive.  The generic
+germ is smooth, since $y=x^2/(\varpi-x)$ over $K$.
+But lifting $x=\eta$, $y=0$ from $\eta^2=0$ to
+$\eta^3=0$ requires a coefficient $y_2$ with
+$\varpi y_2=1$, which is impossible in $O$.
+The linearized obstruction cokernel is $O/(\varpi)$.
+Also
+\[
+ \mathcal R/(f)
+ =O[[y]]/(\varpi(2y-\varpi))
+ =O[[y]]/(\varpi^2),
+\]
+because $(2/\varpi)y-1$ is a unit.
+This is only a formal-algebra countertest, not a
+constructible sheaf or representation example.  It
+illustrates the role of the separate torsion-freeness
+hypothesis in the induction above.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lowen}
+W.~Lowen, \emph{Obstruction theory for objects in abelian
+and derived categories}, Comm. Algebra \textbf{33} (2005),
+3195--3223.
+\href{https://arxiv.org/pdf/math/0407019}{arXiv:math/0407019},
+Theorem 5.2; see also Theorems 4.1 and 6.10 for the
+homotopy and derived lifting formulations.
+\bibitem{KL}
+C.~Kuo and W.~Li,
+\emph{Relative Calabi--Yau structure on microlocalization---
+An approach by contact isotopies},
+\href{https://arxiv.org/html/2408.04085v1}{arXiv:2408.04085v1},
+Proposition 3.11 and Theorem 3.15.
+\bibitem{Micro}
+\emph{Clean microsupport of a harmonic norm-lattice sheaf}.
+Companion note \path{harmonic_lattice_microsupport.tex}.
+\bibitem{Period}
+\emph{Full-period continuation and a deformation-theoretic
+parity criterion}.
+Companion note \path{full_period_deformation_parity.tex}.
+\bibitem{Derivative}
+\emph{The central period derivative and a phase-cohomology
+parity criterion}.
+Companion note \path{central_period_derivative.tex}.
+\bibitem{Arithmetic}
+\emph{Global restriction and rigidity tests for smooth
+spectral surfaces}.
+Companion note \path{global_arithmetic_restriction_tests.tex}.
+\end{thebibliography}
+\end{document}

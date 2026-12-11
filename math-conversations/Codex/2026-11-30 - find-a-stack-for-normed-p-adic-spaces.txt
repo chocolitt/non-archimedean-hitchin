@@ -1,0 +1,316 @@
+Find a stack for normed p-adic spaces
+=====================================
+Codex chats in the project folder
+
+
+── USER  1   ·   2026-11-30 20:25 EST ──
+
+Is there a stack X such that coherent sheaves on X are the same as normed p-adic vector spaces?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 20:25 EST ──
+
+I’ll check how the answer depends on the choice of morphisms and on whether the spaces are finite-dimensional or Banach.
+
+
+── ASSISTANT   ·   2026-11-30 20:27 EST ──
+
+If morphisms are **norm-nonincreasing linear maps**, there is a natural stack whose **vector bundles** are precisely the finite-dimensional normed \(\mathbf Q_p\)-vector spaces. Asking for *all coherent sheaves* gives an obstruction already in dimension one.
+
+Indeed, multiplication by \(p\) on the standard normed line \(\mathbf Q_p\) is both monic and epic, since the underlying linear map is bijective. Its inverse has operator norm \(p\), so it is not an isomorphism in the normed category. This rules out \(\operatorname{Coh}(X)\) for any locally Noetherian algebraic stack \(X\), since that category is abelian. [Stacks Project, Lemma 103.17.5](https://stacks.math.columbia.edu/tag/0GR9)
+
+The vector-bundle description is particularly simple when the nonzero norms lie in \(p^{\mathbf Z}\). Then \(X=\operatorname{Spec}\mathbf Z_p\). The closed unit ball is a lattice, it determines the norm, and a linear map is norm-nonincreasing exactly when it carries the source lattice into the target lattice. This also explains the obstruction geometrically. The cokernel of \(p\) on \(\mathcal O_X\) is the skyscraper sheaf \(\mathbf F_p\) at the closed point.
+
+For **arbitrary real-valued ultrametric norms**, one keeps all the balls
+\[
+L_a(V)=\{v\in V:\|v\|\le p^{-a}\},\qquad L_{a+1}(V)=pL_a(V).
+\]
+There is an explicit stack encoding this periodic family. Form the \(\mathbf R\)-graded ring
+\[
+A=\bigoplus_{a\in\mathbf R}p^{\lceil a\rceil}\mathbf Z_p\,T^a
+\subset \mathbf Q_p[\mathbf R],
+\qquad
+X=\bigl[\operatorname{Spec}A/D(\mathbf R)\bigr],
+\]
+where \(D(\mathbf R)\) is the diagonalizable group with character group \((\mathbf R,+)\), and the quotient is taken in the fpqc topology. The equivalence sends \(V\) to the graded module \(\bigoplus_a L_a(V)T^a\). An orthogonal basis \(e_i\) gives a homogeneous free basis \(e_iT^{-\log_p\|e_i\|}\). Conversely, \(A\) has a unique maximal homogeneous ideal, so every finite graded projective is a sum of grading shifts, each coming from a normed line. Degree-preserving maps correspond exactly to linear maps preserving every ball. [Ziegler, *Normed Fiber Functors*, §2](https://arxiv.org/pdf/2203.17073#page=3)
+
+A familiar intermediate case is worth singling out. If the nonzero norms lie in \(p^{\frac1n\mathbf Z}\), the stack is the ordinary **\(n\)-th root stack of the closed point of \(\operatorname{Spec}\mathbf Z_p\)**. The norm then amounts to a chain of \(n\) lattices between \(L_0\) and \(pL_0\). [Borne–Vistoli, *Parabolic sheaves on logarithmic schemes*](https://arxiv.org/abs/1001.0466)
+
+If instead morphisms are **all bounded linear maps**, the finite-dimensional answer is simply \(\operatorname{Coh}(\operatorname{Spec}\mathbf Q_p)\), because every linear map is bounded. Allowing infinite-dimensional Banach spaces gives a different obstruction. Interleaving coordinates yields an isometry \(c_0(\mathbf N,\mathbf Q_p)\simeq c_0(\mathbf N,\mathbf Q_p)^{\oplus 2}\), whereas a coherent sheaf isomorphic to its own double has zero-dimensional fibers everywhere and hence vanishes.
+
+
+── USER  2   ·   2026-11-30 20:29 EST ──
+
+Let Y be a complex projective variety and V a p-adic local system on Y. Gromov-Schoen theory equips V with a norm and hence H^i(Y, V) with a norm, yielding a vector bundle on your X. The philosophy of coefficient objects as sheaves on a stack (Bhatt, Drinfeld, Scholze) suggests that more generally M_B(Y, r)_K^{an} should somehow live as one fiber of a family over X. Do you see a natural such family?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 20:29 EST ──
+
+I’ll look for a family whose generic fiber is the Betti moduli space, and check whether the Gromov–Schoen metric gives a point of that family or a section over \(X\).
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 20:33 EST ──
+
+Filtering parallel transport by path length gives an all-rank candidate. Its sections allow the norm to vary along \(Y\), so even an unbounded character can extend. I’m checking what this construction gives on the coarse character variety and what it says about cohomology.
+
+
+── ASSISTANT   ·   2026-11-30 20:35 EST ──
+
+Yes. There is a family over the norm stack whose generic fiber is the Betti moduli space and to which a local system with a chosen Gromov–Schoen metric extends. One can construct it using a finite triangulation of \(Y\). It also carries a universal complex computing \(R\Gamma(Y,V)\) on the generic fiber. The question that remains is whether the harmonic metric singles out a model independent of the triangulation and recovers the desired norm on cohomology.
+
+Let \(K/\mathbf Q_p\) be finite, let \(X_K\) be the real-graded norm stack for \(K\) from the preceding answer, and write \(\eta=\operatorname{Spec}K\) for its generic point. Assume \(Y\) is smooth projective and connected. The reason to use a triangulation is that a local system of vector bundles on \(X_K\) would require parallel transport to be an isometry. Already a rank-one character taking the value \(\pi\) on a loop admits no invariant norm. A harmonic metric gives something we can use directly instead. In a flat trivialization it gives a *varying* norm, whose oscillation on a sufficiently small simplex is arbitrarily small. [Gromov–Schoen](https://www.numdam.org/articles/10.1007/BF02699433/) · [Deng–Mese](https://arxiv.org/abs/2410.07871)
+
+**The family.** Fix a finite triangulation \(P\) and a real number \(d>0\). Put \(q=|\pi|^{-1}\), and let \(L_d\) be the line on \(X_K\) associated to the norm \(\|1\|=q^d\). The identity on \(K\) gives a contraction \(s_d:L_d\to\mathcal O_{X_K}\). It is canonically invertible on \(\eta\).
+
+Over an \(X_K\)-scheme \(S\), take a rank-\(r\) bundle \(E_\sigma\) for each simplex. For every face \(\tau\subset\sigma\), give maps
+\[
+ f_{\sigma\tau}:E_\sigma\longrightarrow E_\tau,\qquad
+ g_{\tau\sigma}:L_d\otimes E_\tau\longrightarrow E_\sigma.
+\]
+Require the \(f\)'s to compose under face inclusions, and require
+\[
+ f_{\sigma\tau}g_{\tau\sigma}=s_d\otimes\mathrm{id}_{E_\tau},
+ \qquad
+ g_{\tau\sigma}(1\otimes f_{\sigma\tau})=s_d\otimes\mathrm{id}_{E_\sigma}.
+\]
+This defines a relative algebraic stack \(\mathfrak M_{P,d}\) over \(X_K\). After choosing bases it is given by finitely many matrix equations, modulo change of basis at the simplices.
+
+On \(\eta\), the equations say exactly that every face map is invertible. Such a diagram is a local system on the barycentric subdivision of \(Y\). Thus the generic fiber is the Betti representation stack. If one wants the **coarse space** in the question, take the relative spectrum of the invariant algebra of the framed matrix scheme. Inverting \(\pi\) commutes with taking invariants, so its generic fiber analytifies to \(M_B(Y,r)_K^{\mathrm{an}}\). The degeneration is visible in the same equations. On the reduced closed gerbe, \(s_d\) vanishes, and the two composites across each face are zero.
+
+**The harmonic lift.** Given a local system \(V\) with a chosen harmonic metric \(h\), there is a distinguished choice of \(E_\sigma\). Take the space of flat sections on \(\sigma\) with norm
+\[
+                  \|v\|_\sigma=\sup_{y\in\sigma}\|v(y)\|_{h_y}.
+\]
+Restriction to a face is a contraction. Its inverse extends a flat section from the face to the simplex, and has norm at most \(q^d\) as soon as the oscillation of \(h\) on that simplex is at most \(d\), measured in logarithmic norm. This inverse gives \(g_{\tau\sigma}\). Consequently every chosen harmonic metric gives an \(X_K\)-section for sufficiently large \(d\) on a fixed triangulation, or for **any prescribed \(d>0\)** after sufficiently fine subdivision. This works for unbounded monodromy as well.
+
+What makes this construction relevant to the cohomological question is that the universal face diagram has a **perfect complex**
+\[
+                       \mathbf R\!\varprojlim_{\sigma\in P^{\mathrm{op}}}E_\sigma
+\]
+on \(\mathfrak M_{P,d}\). The finite complex indexed by chains of faces computes it. Pulled back along the harmonic section and restricted to \(\eta\), it is canonically \(R\Gamma(Y,V)\).
+
+I would regard comparison under subdivision as the substantive next question. For a fixed harmonic metric there is an intrinsic comparison object, the sheaf on \(Y\times\mathbf R\) of locally flat sections satisfying \(-\log_q\|v(y)\|_{h_y}>a\) at height \(a\). Its periodicity under \(a\mapsto a+1\) records multiplication by \(\pi\). One can ask whether the filtrations on \(H^i(Y,V)\) from the finite face diagrams converge under subdivision to the filtration obtained by pushing forward this sheaf of norm balls. The construction above gives the full Betti generic fiber, harmonic lifts, and a complex on which to test that assertion. A subdivision-independent comparison would explain why the resulting family is attached to the harmonic theory of \(Y\). [Periodic norm sheaf in the project notes](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/lines_from_the_periodic_norm_sheaf.tex:23)
+
+
+── USER  3   ·   2026-11-30 20:39 EST ──
+
+I like the idea of subdividing here. But maybe we can just guess a moduli description of the canonical family over X_K we're looking for?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 20:39 EST ──
+
+I’ll look for a moduli condition that makes sense over every test space \(S\to X_K\), and check it against the generic fiber and a varying rank-one harmonic metric.
+
+
+── ASSISTANT   ·   2026-11-30 20:44 EST ──
+
+I would guess that the family is **the moduli stack obtained by gluing local pluriharmonic norms, with the norm on flat homomorphisms determining which gluings extend over \(X_K\)**. There is a concrete functor of points for this guess, and in rank one its closed fiber remembers the differential of the harmonic metric.
+
+Take \(Y\) smooth projective. On a small simply connected open \(U\subset Y\), a chart is a pluriharmonic field \(h=(h_y)_{y\in U}\) of norms on the constant local system \(K^r\). For two charts \(h,k\), give the space of flat linear maps the norm
+\[
+             \|A\|_{h,k;U}
+             =\sup_{y\in U}\|A:(K^r,h_y)\longrightarrow(K^r,k_y)\|_{\mathrm{op}}.
+\]
+We may shrink \(U\) so both fields stay at bounded distance from a fixed norm. Write \(\mathcal H_U(h,k)\) for the resulting Rees bundle on \(X_K\). Composition and restriction to smaller opens are contractions. Moreover, the norm on \(U\) is recovered by taking the supremum of the norms on any cover. This is where subdivision enters without becoming part of the definition.
+
+**For \(S\to X_K\), an object is locally a harmonic chart on \(Y\), with transition maps given by invertible sections of the pulled-back Hom bundles \(\mathcal H_U(h,k)|_S\), satisfying the cocycle condition.** Here invertibility means that the inverse is a section of \(\mathcal H_U(k,h)|_S\). Take descent in the ordinary topology on \(Y\) and the fpqc topology on \(S\).
+
+Over \(K\), every Hom bundle becomes the full space of matrices, canonically in the chosen flat frames. Thus the generic fiber is the Betti representation stack, with analytic coarse space \(M_B(Y,r)_K^{\mathrm{an}}\). Over \(X_K\), a flat map and its inverse are both contractive precisely when the map is an isometry at every \(y\). A local system with a chosen Gromov–Schoen metric therefore gives a section. The construction allows charts through points where the harmonic map branches in the building. [Deng–Mese](https://arxiv.org/abs/2410.07871)
+
+**Rank one explains the choice of overlap maps.** Put \(q=|\pi|^{-1}\), and write \(h(y)\) and \(k(y)\) for the logarithmic norms \(\log_q\|1\|_y\) in two flat frames. Set \(d=k-h\), and let \(L_a\) denote the norm line with \(\|1\|=q^a\). Composition in the two directions is the map
+\[
+ L_{\sup_U d}\otimes L_{-\inf_U d}
+       =L_{\operatorname{osc}_U d}\longrightarrow\mathcal O_{X_K}.
+\]
+On the reduced closed gerbe this map vanishes whenever \(\operatorname{osc}_U d>0\). Hence two charts can be locally isomorphic there only if \(k-h\) is locally constant. **The holomorphic one-form \(2\partial h\) survives in the closed fiber.** For a character \(\chi\), equivariance gives
+\[
+                h(\gamma y)-h(y)=v_K(\chi(\gamma)),
+\]
+so the real periods of this form recover the valuation of the monodromy.
+
+There is also an intrinsic test for the proposed overlaps. On a holomorphic disk \(D\), a flat map between two harmonic charts is contractive throughout \(D\) if it is contractive on \(\partial D\). Indeed, the logarithm of its operator norm is convex on the product of the two buildings, so its pullback to the disk is subharmonic. This gives a way to recognize the Hom norms from boundary data alone. [Convex pullback theorem](https://arxiv.org/abs/2107.09589)
+
+What I would regard as conjectural is the **completeness of this chart description in families**. It allows transition matrices to vary over \(S\), while its local charts come from harmonic maps over \(K\). The first test is whether, after a valued field extension \(K'/K\), it gives the same moduli problem as constructing the charts directly over \(K'\). The disk criterion suggests how to characterize a larger class of relative charts if that comparison fails.
+
+
+── USER  4   ·   2026-11-30 21:03 EST ──
+
+I don't really understand this definition. What is the fiber over T=0? Does it have a nice description?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 21:03 EST ──
+
+I’ll compute the fiber directly from the Hom bundles, starting with rank one. I’ll also distinguish the reduced closed gerbe from the full fiber cut out by the uniformizer.
+
+
+── ASSISTANT   ·   2026-11-30 21:11 EST ──
+
+For the family I proposed, **a rank-one point over \(T=0\) is a pair \((\omega,\overline V)\)**, where \(\omega\) is a holomorphic one-form on \(Y\) and \(\overline V\) is a rank-one local system on \(Y\) over the residue field. The one-form is a **discrete label** in this moduli problem.
+
+More precisely, let \(k\) be the residue field of \(K\), assume \(Y\) is smooth projective and connected, and choose a geometric point \(0:\operatorname{Spec}\bar k\to X_K\) at the origin. Then the rank-one chart construction gives
+\[
+\mathfrak M_{1,0}\simeq
+\coprod_{\omega\in H^0(Y,\Omega_Y^1)}
+\operatorname{LocSys}_1(Y)_{\bar k}.
+\]
+For example, if \(Y\) is an elliptic curve, the **coarse** geometric fiber is a copy of \(\mathbf G_{m,\bar k}^2\) for each \(\omega\in H^0(Y,\Omega_Y^1)\). The two torus coordinates are the residual monodromies around a basis of \(H_1(Y,\mathbf Z)\).
+
+Here is why the one-form appears. In a flat frame, a harmonic norm on a line is specified by a real pluriharmonic function \(h\), the logarithm of the norm of the frame. Suppose two charts have functions \(h_1,h_2\). In the proposed family, a map from one chart to the other and a map back compose through
+\[
+L_{\operatorname{osc}_U(h_2-h_1)}\longrightarrow\mathcal O,
+\qquad
+\operatorname{osc}_U(f)=\sup_U f-\inf_U f.
+\]
+At the geometric origin this map is zero for every positive oscillation. Thus **two charts can be glued at \(0\) precisely when \(h_2-h_1\) is locally constant**. Equivalently, \(2\partial h_1=2\partial h_2\). These local differentials give \(\omega\). Conversely, every holomorphic one-form on smooth projective \(Y\) is closed, so it has local real primitives \(h_i=\operatorname{Re}\int\omega\). Once the residual weight lines are trivialized at the chosen geometric point, the remaining gluing data are exactly a \(\bar k^\times\)-valued cocycle. That is \(\overline V\).
+
+**In higher rank, the same calculation works sheet by sheet wherever the harmonic metric splits in a flat frame.** If the logarithmic weights are \(h_1,\ldots,h_r\), the sheets are the holomorphic one-forms \(2\partial h_i\). Residual matrix entries between distinct sheets vanish locally. A sheet of multiplicity \(m\) carries a rank-\(m\) residue local system. Thus on the locus of distinct sheets one gets a rank-one residue local system on the spectral cover. What happens where sheets branch is the part for which I do not have a comparable global description. [Deng–Mese, on the spectral forms of a pluriharmonic building map](https://arxiv.org/abs/2410.07871)
+
+There is one distinction about the base. By the *geometric origin* I mean that all positive real powers \(T^a\) vanish and that we have chosen a point of the resulting gerbe \(BD(\mathbf R/\mathbf Z)_k\). Over the gerbe itself, continuation around a loop \(\gamma\) retains the weight \(\operatorname{Re}\int_\gamma\omega\bmod\mathbf Z\). The full fiber cut out by \(\pi=T^1=0\) also has nilpotents coming from the fractional powers of \(T\).
+
+The discreteness of \(\omega\) is the most telling feature of this answer. It comes from having allowed fixed harmonic charts with varying gluing matrices. If the intended special fiber should allow the spectral form itself to move in a connected family, then the chart definition I proposed is too rigid.
+
+
+── USER  5   ·   2026-11-30 21:13 EST ──
+
+I agree this is too rigid. Do you see a plausible fix?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 21:13 EST ──
+
+I’ll test a modification in rank one first, where the periods, the residual character, and the meaning of a varying one-form can all be made explicit.
+
+
+── ASSISTANT   ·   2026-11-30 21:17 EST ──
+
+Yes. I would **let the periods of the harmonic metric be functions on the parameter space**. In rank one there is a natural way to do this using logarithmic geometry. The simplest example already explains what should replace the disjoint union in my previous answer.
+
+Fix \(m\in H^1(Y,\mathbf Z)\), and let \(\omega_m\) be the unique holomorphic one-form with \([\operatorname{Re}\omega_m]=m\). Consider the parameter space
+\[
+                         xy=\pi
+\]
+over \(\mathcal O_K\), pulled back to \(X_K\). On its generic fiber take the family of characters
+\[
+                         \chi(\gamma)=x^{m(\gamma)}.
+\]
+At a point of the annulus skeleton with \(v(x)=s\) and \(v(y)=1-s\), the period character is \(v\circ\chi=sm\). Hence the harmonic one-form is
+\[
+                         \omega_s=s\,\omega_m,\qquad 0\le s\le1.
+\]
+**One family now contains an entire interval of harmonic forms.** Every interior point of that interval reduces to the same node \(x=y=0\). The logarithmic structure at the node remembers the relation \(v(x)+v(y)=1\), so its space of normalized valuations recovers the interval. This also suggests where to subdivide: one can subdivide the *space of periods* to obtain finer integral models of the same analytic family. [Gubler, *A guide to tropicalizations*](https://arxiv.org/abs/1108.6126)
+
+There is a basis-free moduli description behind the example. Equip \(X_K\) with its boundary log structure, and rigidify the local system at a base point of \(Y\). For a logarithmic test space \(S\to X_K\), let \(M_{S,\mathrm{vert}}^{\mathrm{gp}}\) denote the logarithmic sections that become ordinary units over \(S_\eta\). My rank-one candidate is
+\[
+ \mathcal T_Y^{\log}(S)=
+ \operatorname{Hom}\!\left(H_1(Y,\mathbf Z),
+                    \Gamma(S,M_{S,\mathrm{vert}}^{\mathrm{gp}})\right).
+\]
+On the generic fiber this is exactly the rank-one Betti character functor. At the boundary, a normalized valuation \(u\) evaluates a logarithmic character to a class \(\lambda_u\in H^1(Y,\mathbf R)\). The corresponding one-form is determined by \([\operatorname{Re}\omega_u]=\lambda_u\). Ordinary units retain the freedom to twist the character without changing its periods. The logarithmic multiplicative group used here is standard. [Molcho–Wise, §2.2.7](https://arxiv.org/pdf/1807.11364#page=20)
+
+This changes what I would ask of the fiber at \(T=0\). I would ask for **a logarithmic special fiber whose space of valuations carries the harmonic spectral map**. Its underlying scheme can be connected, as the nodal example shows. The real parameters are visible when one evaluates the log structure. That distinction matters even for an elliptic curve: the residual character torus already has dimension two, the full dimension of the generic character variety. Adding an independent algebraic parameter for \(\omega\) while keeping that whole torus over every \(\omega\) would give the wrong dimension for a flat finite-type model over a trait.
+
+In higher rank this gives an immediate test. The family \(\chi\oplus\chi^{-1}\) on the same annulus has spectral forms \(\{s\omega_m,-s\omega_m\}\), and the two sheets meet at \(s=0\). For general monodromy, my guess would be to start with **one family of representations on \(S_\eta\)** and let its harmonic building map vary with the valuation \(u\) of the parameter. The substantive question is whether the resulting norm filtrations on \(Y\) fit together over a logarithmic chart, particularly where spectral sheets branch. The rank-one formula gives an actual moduli functor and a moving family against which to test that higher-rank proposal.
+
+
+── USER  6   ·   2026-11-30 21:18 EST ──
+
+OK, is there a guess as to the moduli problem/its central fiber in higher rank?
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 21:18 EST ──
+
+I’ll test a higher-rank moduli description against two cases where the answer should be explicit: monodromy that permutes lines, and rank-two monodromy acting on a tree with branching.
+
+
+── ASSISTANT   ·   2026-11-30 21:23 EST ──
+
+My guess is that **over a smooth spectral curve, the logarithmic central object is a rank-one logarithmic local system on that curve, with its valuation prescribed by the tautological one-form**. For singular or multiple spectral covers, I would replace the line by the diagram of residue spaces of the harmonic norm filtration. There is a fairly explicit prediction in the smooth case.
+
+Suppose \(Y\) is a smooth projective complex curve. Let \(s\) be a logarithmic parameter with characteristic monoid \(P\). A normalized valuation \(u:P\to\mathbf R_{\ge 0}\), with \(u(\bar\pi)=1\), should determine a degree-\(r\) spectral curve \(\Sigma_u\subset T^*Y\). Write \(\lambda_u\) for its tautological one-form. In a region where the curves are smooth and simply ramified, identify their homology locally by parallel transport and let \(R\) denote the ramification points.
+
+**The proposed moduli datum** is a logarithmic character
+\[
+ \chi:H_1(\Sigma_u\setminus R,\mathbf Z)\longrightarrow M_s^{\mathrm{gp}}
+\]
+satisfying, for every normalized \(u\) in that region,
+\[
+ u\bigl(\overline{\chi(\gamma)}\bigr)
+       =\operatorname{Re}\int_{\gamma_u}\lambda_u .
+\]
+Here the bar means quotient by ordinary units. In the signed spectral-line convention one also prescribes \(\chi(m_b)=-1\) on a small meridian about each simple ramification point. The important point is that **one character gives the periods for the whole family**. As \(u\) moves, its evaluation moves, and so can the spectral curve. This is the logarithmic version of the signed spectral lines in the project’s abelianization notes. For an unramified cover the construction is literal: pushing forward a logarithmic line gives a rank-\(r\) system whose monodromy permutes its line summands. [Spectral lines and the period condition](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:63)
+
+This gives a simple prediction for the fiber. **Fix the smooth spectral cover and the characteristic part \(\bar\chi\).** If one residual lift exists, the isomorphism classes of lifts should form a torsor for
+\[
+                   \operatorname{Hom}(H_1(\Sigma,\mathbf Z),k^\times).
+\]
+Indeed, the ratio of two lifts has zero valuation and trivial ramification signs, so it is an ordinary residue character on the compact curve \(\Sigma\). With determinant fixed downstairs, take the kernel of the norm to the character torus of \(Y\). There is a dimension check here: for \(g(Y)\ge2\), a smooth \(\mathrm{GL}_r\) spectral curve has genus \(1+r^2(g(Y)-1)\). Its residue character torus already has dimension \(2+2r^2(g(Y)-1)\), exactly the dimension of the generic Betti character variety. The motion of the spectral curve takes place in the logarithmic parameter.
+
+**At a singular spectrum, the new ingredient is incidence data.** The simplest calculation is at a vertex of the \(\mathrm{PGL}_2\) tree. Represent the vertex by a lattice \(L\). Each incident edge gives an intermediate lattice
+\[
+                       \pi L\subsetneq L_i\subsetneq L,
+\]
+hence a line \(\ell_i=L_i/\pi L\) in the *same* residue plane \(L/\pi L\). If four labeled edges occur, their four lines can carry a residue-field cross-ratio. The metric star records the four directions and their lengths. The common residue plane records how those directions meet. This is a local constraint on any proposed central fiber, independent of whether a particular star occurs globally.
+
+So the general central object I would try to parametrize is a **sheaf of residue spaces and maps on \(Y\) indexed by norm height**. At a valued lift with additive norm \(\nu_y\), its jump at height \(a\) is
+\[
+ \frac{\{v:\nu_y(v)\ge a\}}{\{v:\nu_y(v)>a\}}.
+\]
+One retains the maps induced by inclusions of neighboring lattices as well as these individual quotients. On a separated spectral sheet the jump is a line. At a collision the maps give flags such as the \(\ell_i\subset L/\pi L\) above. In a logarithmic family these diagrams should agree under subdivision and specialize along faces of the parameter cone. [Norm lattices and their directional jumps](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/abelianization_over_a_local_field/main.tex:395) · [Ziegler on norm filtrations and their stabilizers](https://arxiv.org/abs/2203.17073)
+
+The missing condition is **which residue diagrams are admissible at a singularity**. I do not know an intrinsic criterion in general rank that both characterizes the diagrams arising from harmonic local systems and is stable under logarithmic base change. Thus I would take the logarithmic spectral character as the proposed answer on the smooth locus, and the classification of admissible residue diagrams as the extension problem across its boundary.
+
+
+── USER  7   ·   2026-11-30 21:24 EST ──
+
+Please try to work this out rigorously and in detail.
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 21:24 EST ──
+
+I’ll write a mathematical note that gives the proposed functor on test objects, proves what its central fiber is in the cases we can control, and tests the singular case against explicit lattice diagrams. I’ll also check whether the smooth spectral description actually recovers a Betti family.
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 21:28 EST ──
+
+The smooth-cover calculation gives a stronger result than the earlier guess: on a marked chart, real periods determine the spectral curve locally. At a singularity I also found an exact test for a class of harmonic disk maps, and a global example showing why local flag tests alone cannot characterize liftability. I’ll use the PDF skill to check the finished note.
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 21:37 EST ──
+
+I found a higher-rank example where both kinds of data can be computed from the same representation. The valuations of its eigenvalues determine the spectral forms, while its residual eigenflags vary independently. I’ll include it alongside the local description of harmonic germs, since it tests which parts of the proposed central fiber actually occur in mixed characteristic.
+
+
+── ASSISTANT UPDATE   ·   2026-11-30 21:43 EST ──
+
+The subdivision argument now gives an intrinsic norm on cohomology and an error bound for computing it on a triangulation. I also found a curve-level obstruction to the proposed gluing rule. Even if monodromy looks projective linear on every ball of a prescribed radius in the tree, it can fail to be projective linear globally. The note spells out the missing condition in terms of cross-ratios.
+
+
+── ASSISTANT   ·   2026-11-30 21:48 EST ──
+
+I worked out a moduli problem on the smooth spectral locus and a local description at singularities. The main conclusion is that **a signed logarithmic character determines the moving spectral curve on a marked chart**. At a singular spectrum, residue flags describe the germ of the harmonic map, but their global transport imposes additional conditions.
+
+**The smooth central fiber.** Let \(C\) be a smooth projective curve, let \(\Sigma\to C\) be a smooth connected simply branched spectral cover, and write \(R\) for its ramification set. On a logarithmic boundary test \(S\), the proposed object is a character
+\[
+\chi:H_1(\Sigma\setminus R,\mathbf Z)\longrightarrow \Gamma(S,M_S^{\mathrm{gp}})
+\]
+taking each ramification meridian to \(-1\). Its characteristic \(\bar\chi\) factors through \(H_1(\Sigma,\mathbf Z)\). At each normalized valuation \(u\) of the test, the moving spectral curve \(\Sigma_u\) is determined locally by
+\[
+\operatorname{Re}\int_{\gamma_u}\lambda_{\Sigma_u}
+   =u\bigl(\bar\chi(\gamma)\bigr).
+\]
+The reason is that the real periods of the tautological form are local coordinates on the Hitchin base. On the basic log point at \(T=0\), fixing \(\Sigma\) therefore leaves precisely a torsor under \(\operatorname{Hom}(H_1(\Sigma,\mathbf Z),\mathbf G_m)\) for the framed character. A log point with a larger characteristic monoid can carry a full-dimensional box of moving spectra. [Baraglia–Huang on the period coordinates](https://arxiv.org/abs/1707.04975)
+
+**What happens when sheets collide.** The note constructs an actual rank-four Betti family on \(xy=\pi\). With \(t=v(x)\), its harmonic spectral polynomial is
+\[
+\bigl(\xi^2-(1+t)^2q\bigr)\bigl(\xi^2-(2-t)^2q\bigr)
+\]
+for a fixed nonzero quadratic differential \(q\). At \(t=\tfrac12\) the two factors coincide. On the blowup chart where \(x/y\) is a unit, a normalized monodromy operator on a residual two-plane has eigenvalues \(1\) and \(\overline{x/y}\). Thus a residue parameter varies along the repeated component while the spectral polynomial stays fixed.
+
+There is also a precise limitation on gluing these local data. For every prescribed radius, a surface group can act harmonically on the Bruhat–Tits tree of \(\mathrm{PGL}_2(\mathbf Q_3)\) with every group element projective linear on each ball of that radius, yet with no global projective realization. On the full marked tree, preservation of the \(\mathbf Q_3\)-valued cross-ratios of ends gives an exact global criterion.
+
+The original cohomological motivation also works for an individual chosen harmonic metric. Theorem 10.1 identifies the strict balls in \(H^i(C,V)\) with the images of the cohomology of the strict norm-cut sheaves. Finite subdivisions compute this norm with error bounded by the oscillation of the metric on closed stars. The construction commutes with finite extensions of the coefficient field.
+
+**What remains open** is the passage from the smooth logarithmic character charts to a canonical family over \(X_K\) with generic fiber \(M_B(C,r)_K^{\mathrm{an}}\). Even on a smooth period box, this requires constructing relative nonabelianization and proving that it respects harmonic norms and glues on overlaps. The note proves the comparison on explicit families and formulates this remaining step precisely.
+
+:codex-file-citation{path="/Users/daniellitt/Documents/GitHub/esbt-p-adic/output/pdf/logarithmic_spectral_characters_and_harmonic_specialization.pdf" purpose="output"}
+
+[LaTeX source](/Users/daniellitt/Documents/GitHub/esbt-p-adic/notes/logarithmic_spectral_characters_and_harmonic_specialization.tex)

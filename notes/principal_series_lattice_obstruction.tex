@@ -1,0 +1,285 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\OO}{\mathbf Z_2}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Ind}{\operatorname{Ind}}
+
+\title{Principal-series coefficients and the lattice-inclusion obstruction}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+An infinite-dimensional principal series can have finitely many
+Jacquet weights without supplying a sheaf with those spectral
+sheets.  We test three specific ways of assigning coefficients
+to all lattices: nested subspaces of a representation with
+central character, finite-dimensional stabilizer invariants,
+and averaging as the transition maps.
+The last operation fails a composition law already for
+$\GL_2(\Q_2)$, by a rank defect which scalar normalization
+cannot repair.
+These statements do not exclude all infinite-dimensional,
+derived, or microlocal constructions.
+
+\section{Nested complex subspaces and a central character}
+
+Let $G=\GL_r(\Q_2)$ act on a complex vector space $\Pi$,
+possibly infinite-dimensional.  Assume that its center
+acts through a character, so in particular
+$\Pi(2I)=c\,\operatorname{id}$ for some $c\in\C^\times$.
+Index coefficients by all full $\OO$-lattices
+$L\subset\Q_2^r$, with their actual inclusions.
+
+\begin{proposition}\label{prop:central}
+Suppose $A_L\subseteq\Pi$ is a $G$-equivariant assignment
+of complex linear subspaces such that
+\[
+ L'\subseteq L\quad\Longrightarrow\quad A_{L'}\subseteq A_L.
+\]
+Then all $A_L$ are the same subspace.
+The same conclusion holds for equivariant monotone
+families of quotient spaces of $\Pi$, by considering
+their kernels.
+\end{proposition}
+
+\begin{proof}
+Equivariance and the scalar central action give
+\[
+ A_{2^nL}=\Pi(2^nI)A_L=A_L
+ \qquad(n\in\mathbf Z).
+\]
+If $L'\subseteq L$, choose $n\ge0$ with
+$2^nL\subseteq L'$.  Monotonicity now gives
+$A_L\subseteq A_{L'}\subseteq A_L$.
+Any two lattices have a common lattice contained
+in both, so the entire family is constant.
+The argument for kernels is identical, with
+the direction of monotonicity reversed if necessary.
+\end{proof}
+
+In particular the common subspace is $G$-stable;
+if $\Pi$ is irreducible, it is either $0$ or $\Pi$.
+Normalized parabolic induction from characters,
+including the degenerate unramified principal
+series induced from $\GL_1\times\GL_{r-1}$ with
+trivial second factor, has a scalar central
+character.  Thus using an infinite principal
+series does not evade this obstruction for
+actual nested subspaces or quotient families.
+The assertion concerns complex linear subspaces,
+not integral lattices in a representation over
+a discretely valued coefficient field.
+
+\section{Finite stabilizer invariants have zero wall index}
+
+Let $\Pi$ be a smooth admissible complex representation.
+Assign to a lattice $L$ a compact open subgroup $U_L$
+equivariantly, so that
+$U_{gL}=gU_Lg^{-1}$, and put
+\[
+ E_L=\Pi^{U_L}.
+\]
+All full lattices are $G$-conjugate.  Therefore
+the $E_L$ have the same finite dimension, say $d$.
+Compact-group coinvariants give the same
+finite-dimensional spaces, by averaging.
+
+\begin{proposition}\label{prop:euler}
+Whatever functorial maps might be chosen for
+all lattice inclusions, a generic one-wall
+Morse complex formed from $L'\subset L$ has
+Euler characteristic zero:
+\[
+ [\,E_{L'}\longrightarrow E_L\,],\qquad
+ \chi=d-d=0.
+\]
+It cannot be a single rank-one complex
+vector space in one cohomological degree.
+\end{proposition}
+
+\begin{proof}
+This is the local-cohomology complex for a
+sheaf with value $E_L$ on the open side of
+the front, value $E_{L'}$ on its closed side,
+and the chosen map as generization.
+Its kernel and cokernel have the same
+dimension because its two terms have the
+same dimension.  The assertion is independent
+of that map.
+\end{proof}
+
+Thus finite stabilizer invariants remain a
+finite-coefficient construction even when
+$\Pi$ itself is infinite-dimensional.
+Derived invariants of a compact open group
+do not provide missing higher terms here:
+averaging makes invariants exact on smooth
+complex representations.
+The same Euler-characteristic argument applies
+to a finite-cohomology complex assigned
+equivariantly to each lattice.
+It does not address a further microlocal
+subquotient of the resulting complex.
+
+\section{A pro-two averaging map that does not compose}
+
+We now test the actual averaging prescription.
+Let
+\[
+ G=\GL_2(\Q_2),\quad
+ K=\GL_2(\OO),\quad L=\OO^2,\quad
+ a=\operatorname{diag}(2,1),
+\]
+and let
+\[
+ \Pi=\Ind_B^G(\mathbf1\otimes\mathbf1)
+\]
+be normalized smooth induction from the
+upper-triangular Borel.
+For a compact open subgroup $J$, write $e_J$
+for its normalized averaging idempotent.
+Set
+\[
+ U=1+2M_2(\OO),\qquad U'=aUa^{-1}.
+\]
+For every lattice $L_0=gL$, the subgroup
+$U_{L_0}=gUg^{-1}$ is well-defined, since
+$U$ is normal in $K$.
+The proposed map for $L_0'\subseteq L_0$ is
+\[
+ e_{U_{L_0}}:\Pi^{U_{L_0'}}\longrightarrow
+                      \Pi^{U_{L_0}}.
+ \tag{1}\label{eq:average}
+\]
+
+\begin{proposition}\label{prop:rankdefect}
+The maps \eqref{eq:average} do not define
+a functor on lattice inclusions.
+Along
+\[
+ 2L\subset aL\subset L,
+\]
+the direct map is the identity on the
+three-dimensional space $\Pi^U$, whereas
+the composite has rank two.
+No nonzero scalar renormalizations of these
+maps can fix this rank discrepancy.
+\end{proposition}
+
+\begin{proof}
+Direct matrix calculation gives
+\[
+ U'=\left\{
+ \begin{pmatrix}
+ 1+2\alpha&4\beta\\
+ \gamma&1+2\delta
+ \end{pmatrix}:
+ \alpha,\beta,\gamma,\delta\in\OO
+ \right\}\subset K.
+\]
+Modulo two its image is the lower unipotent
+subgroup of $\GL_2(\F_2)$, which is also the
+full lower Borel because $\F_2^\times=\{1\}$.
+Since $U$ is the kernel of reduction and is
+normal in $K$,
+\[
+ UU'=U'U=I_{\rm lower},
+\]
+where $I_{\rm lower}$ is the lower Iwahori
+subgroup of $K$.
+Convolution of normalized Haar measures
+therefore gives
+\[
+ e_Ue_{U'}=e_{I_{\rm lower}}.
+ \tag{2}\label{eq:product}
+\]
+
+By the compact picture of unramified induction,
+\[
+ \Pi^U\simeq\C[\mathbf P^1(\F_2)],
+ \qquad \dim\Pi^U=3.
+\]
+The lower Borel has two orbits on this
+three-point projective line, one fixed
+point and an orbit of size two.  Hence
+\[
+ \dim\Pi^{I_{\rm lower}}=2.
+\]
+Equation~\eqref{eq:product} is consequently
+a rank-two projection on $\Pi^U$.
+
+But $U_{2L}=U_L=U$.
+The direct map \eqref{eq:average} for
+$2L\subset L$ is $e_U|_{\Pi^U}=\operatorname{id}$.
+The two-step composite is
+$e_Ue_{U'}|_{\Pi^U}$, of rank two as above.
+This proves the failure of functoriality
+and of repair by scalar normalization.
+\end{proof}
+
+\section{Why this does not contradict building coefficient systems}
+
+Schneider--Stuhler's coefficient system
+assigns $\Pi^{U_\sigma^{(e)}}$ to a
+\emph{facet} $\sigma$, with maps for
+facet-face incidences; see
+\cite[\S II.2]{SS}.
+In the idempotent formulation,
+$e_\sigma$ is a product of vertex
+idempotents, and the required consistency
+relations are the ones in
+\cite[\S2.1, Definition 2.1 and Proposition 2.2]{MS}.
+They do not assert that averaging between
+arbitrary lattice stabilizers composes
+on the poset of all lattice inclusions.
+
+In the rank-two example, $L$ and $2L$
+represent the \emph{same} building vertex.
+The intermediate $aL$ represents an
+adjacent vertex.  The two-step lattice
+chain is not a chain of facet-face
+incidences.  The edge space
+$\Pi^{I_{\rm lower}}$ has dimension two
+and maps to the vertex spaces of
+dimension three, exactly as the legitimate
+coefficient system prescribes.
+The product in \eqref{eq:product} records
+that edge projection; it is not supposed
+to be the identity of the endpoint
+vertex space.
+
+\medskip
+These results exclude the specified
+nested-space, finite-invariant, and
+averaging implementations of a
+principal-series lattice enhancement.
+They neither identify a ramification
+sign gerbe nor rule out all constructions
+using additional filtrations, infinite
+complexes, or genuinely microlocal
+operations.
+
+\begin{thebibliography}{9}
+\bibitem{SS}
+P.~Schneider and U.~Stuhler,
+\emph{Representation theory and sheaves on the Bruhat--Tits building},
+Publ.~Math.~IHES \textbf{85} (1997), 97--191, \S II.2.
+\href{https://www.numdam.org/item/PMIHES_1997__85__97_0.pdf}
+{Primary PDF}.
+\bibitem{MS}
+R.~Meyer and M.~Solleveld,
+\emph{Resolutions for representations of reductive $p$-adic
+groups via their buildings}, \S2.1.
+\href{https://arxiv.org/pdf/0902.4856}{arXiv:0902.4856}.
+\end{thebibliography}
+\end{document}

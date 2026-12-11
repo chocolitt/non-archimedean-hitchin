@@ -1,0 +1,553 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Td}{\operatorname{Td}}
+
+\title{Smooth spectral surfaces on quotients of products of curves}
+\date{August 27, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This is a partial result toward the mixed-characteristic $(0,2)$
+Hitchin-image problem.  It treats all ranks on the surfaces specified
+below, including spectra whose eigenforms span both cotangent directions.
+It does not prove the assertion for an arbitrary projective surface.
+Throughout, ``smooth reduced spectral surface'' means that the full
+degree-$r$ spectral cycle is reduced and its embedded support in $T^*X$
+is smooth, not merely that its normalization is smooth.
+
+\begin{theorem}\label{thm:main}
+Let $C_1,C_2$ be smooth projective complex curves, and let a finite group
+$G$ act freely on $C_1\times C_2$ by factor automorphisms and, possibly,
+exchanges of isomorphic factors.  Set
+\[
+ X=(C_1\times C_2)/G.
+\]
+Let $K$ be a finite extension of $\Q_2$, and let
+$\rho:\pi_1(X)\to\GL_r(K)$ be semisimple.  Suppose its harmonic spectral
+cycle is a smooth reduced spectral surface $\pi:S\to X$.
+Then, on each connected component of $S$,
+\[
+ c_1(\omega_{S/X})\in
+ 2\bigl(H^2(S,\Z)/\tors\bigr).
+\]
+Consequently its spectral point is realized by a polystable Higgs bundle
+of rank $r$ on $X$ with vanishing rational Chern classes.
+\end{theorem}
+
+The proof uses the first-order local structure of harmonic maps to
+buildings, but does not assume a characteristic-zero lift of a
+microlocal rank-one sheaf.  The obstruction used below is the ordinary
+topological obstruction for a \emph{projective representation} to lift
+to $\SL_d$.
+
+\section{The parity criterion for a smooth embedded spectrum}
+
+\begin{lemma}\label{lem:grr}
+Let $X$ be a smooth projective complex surface, and let
+$\pi:S\to X$ be a finite smooth embedded Lagrangian multisection of $T^*X$.
+If $c_1(\omega_{S/X})$ is even modulo integral torsion on each connected
+component, then its spectral cycle is realized by a polystable Higgs
+bundle with vanishing rational Chern classes.
+\end{lemma}
+
+\begin{proof}
+Write $R=c_1(\omega_{S/X})$.  The parity assumption and the integral
+$(1,1)$ theorem give a holomorphic line bundle $M$ on $S$ with
+$c_1(M)=R/2$ in rational cohomology.  The Lagrangian normal-bundle
+identification gives the equality
+\[
+ [TS]+[T^*S]=\pi^*([TX]+[T^*X])
+ \qquad\text{in }K^0(S).
+\]
+Using $\Td(E^*)=e^{-c_1(E)}\Td(E)$, and taking the unique square root
+with constant term $1$ in rational cohomology, gives
+\[
+ \frac{\Td(S)}{\pi^*\Td(X)}=e^{-R/2}.
+\]
+The finite map $\pi$ is flat by miracle flatness.  Grothendieck--Riemann--Roch
+therefore yields
+\[
+ \ch(\pi_*M)
+ =\pi_*\!\left(e^{c_1(M)}\frac{\Td(S)}{\pi^*\Td(X)}\right)
+ =\deg(\pi).
+\]
+Multiplication by the tautological covector defines the Higgs field on
+$\pi_*M$.  If $S$ is connected, it is integral; at the generic point,
+the Higgs algebra is the degree-$\deg(\pi)$ field extension defined by
+$S$.  Its one-dimensional module over that field has no proper nonzero
+invariant subspace over $\C(X)$.  Thus the Higgs bundle is stable for
+every polarization.  For disconnected $S$, apply this argument to its
+components and take their direct sum, whose summands all have slope zero.
+\end{proof}
+
+\section{A curve obstruction identity}
+
+An orbicurve in this note is smooth, compact, and effective: its coarse
+space is a smooth projective curve and its nontrivial stabilizers are
+finite cyclic groups at finitely many points.  Cohomology of an
+orbicurve means the cohomology of its topological stack.
+
+For $d$ even let $N_d=2^{v_2(d)}$.  For a topological projective
+$d$-dimensional complex bundle $P$, let
+\[
+ \delta_{N_d}(P)\in H^2(-,\Z/N_d)
+\]
+be the image of the $\SL_d$-lifting obstruction under
+$\mu_d\to\mu_{N_d}$, with sign convention chosen so that
+$\delta_{N_d}(\mathbf P(E))=c_1(\det E)\bmod N_d$.
+Either sign convention gives the same order-two classes below.
+A finitely generated coefficient field of the representations and
+intertwiners may be embedded in $\C$ to define these classes; the
+harmonic maps and their spectra still use the original $2$-adic field.
+
+\begin{lemma}[Even inertia]\label{lem:inertia}
+Let $\tau:T\to Y$ be a connected smooth reduced degree-$d$ spectral curve of a
+projective $2$-adic representation
+$\psi:\pi_1(Y)\to\PGL_d(K)$, and suppose $d$ is even.
+At an orbifold point of $Y$ of even order $m$, one has $m\mid d$,
+there is no zero cotangent point on $T$ above that point, and the
+projective inertia is represented, after finite coefficient extension,
+by $d/m$ regular cyclic $m$-dimensional blocks.
+In particular, $T$ has only odd-order stabilizers.
+\end{lemma}
+
+\begin{proof}
+Subtract the common trace so the spectral curve is in the cotangent
+line of $Y$.  In an orbifold chart the action is
+\[
+ (z,\xi)\longmapsto(\zeta_m z,\zeta_m^{-1}\xi).
+\]
+All nonzero points over $z=0$ occur in free $m$-orbits, with equal
+projection multiplicity within an orbit.  There is at most one zero
+point.  If it exists and its tangent is not vertical, its projection
+multiplicity is $1$.  If its tangent is vertical, smoothness makes
+$\xi$ a parameter and equivariance of the leading term of $z(\xi)$
+gives $e\equiv-1\pmod m$ for its projection multiplicity $e$.
+In either case that multiplicity is odd.  This contradicts even total
+degree.  Thus there is no zero point, $m\mid d$, and points of $T$
+above an even-order point have trivial stabilizer.
+
+Here is the harmonic input for the assertion about inertia.
+Choose a representative $A$ for inertia and, after finite coefficient
+extension, normalize it by $A^m=1$.  The equivariant harmonic map fixes
+a building point over $z=0$.  Its nonzero first-order spectral values
+give a nonzero degree-one intrinsic derivative there.  This derivative
+has image a flat in the tangent building; see the intrinsic
+differentiability theorem of Gromov--Schoen \cite[Theorem 6.3]{GS}
+and the degree-one flat
+statement in \cite[Proposition 2.12]{BDM}.
+To identify the first-order labels explicitly, the spectral expression
+for the energy density has a positive limit at the center, whereas
+an order-greater-than-one point has energy density tending to zero.
+Thus the order is one.  Under the first-order rescaling, the
+holomorphic characteristic coefficients converge to their values at
+$z=0$.  In the Gromov--Schoen splitting, the remaining higher-order
+factor has zero first derivative.  Consequently the flat derivative
+has exactly the limiting spectral roots, with their multiplicities.
+
+The flat supplies opposite flags in the residue vector space, and
+hence a direct-sum decomposition indexed by its distinct weight
+functionals.  More explicitly, opposite generic directions in the
+flat give opposite filtrations, and their intersections are the
+summands.  These summands are independent of the chosen generic
+direction: in an apartment containing the flat, changing the direction
+only reorders the same distinct weight functionals.
+They are labeled by the nonzero complex first-order spectral values.
+Equivariance makes $A$ permute these labels by multiplication by a
+primitive $m$-th root of unity, so every orbit has length $m$.
+
+For completeness, this residue calculation does not require that the
+original fixed building point be a vertex.  Since $A^m=1$, its
+determinant has valuation zero and its action is type-preserving.
+It fixes pointwise the facet containing that point.  Transport the
+tangent data to a rational point of the same facet, then ramify the
+coefficient field so this point is a lattice vertex $[\Lambda]$.
+The action preserves $\Lambda$ itself, since its determinant has
+valuation zero.  The preceding decomposition then takes place in
+$\Lambda/\varpi\Lambda$.
+
+Choose a basis in one summand from each weight orbit and propagate
+it by $A$.  This is a basis of $\Lambda/\varpi\Lambda$ on which $A$
+acts in regular cyclic blocks.  Lift the chosen initial vectors to
+$\Lambda$ and again propagate by $A$.  Their reductions form a basis,
+so they are an integral basis; the relation $A^m=1$ closes the cycles
+exactly.  The resulting matrix is the claimed direct sum of regular
+cyclic blocks.  No semisimplicity of the residue representation was used.
+\end{proof}
+
+\begin{lemma}[Uniform curve identity]\label{lem:curve}
+Under the hypotheses of Lemma~\ref{lem:inertia}, put $N=2^{v_2(d)}$
+and $R_\tau=c_1(\omega_{T/Y})$.  Then
+\begin{equation}\label{eq:curve}
+ \delta_N(\tau^*\psi)=\frac d2 R_\tau
+ \qquad\text{in }H^2(T,\Z/N).
+\end{equation}
+For odd $d$, $\omega_{T/Y}$ has the canonical square root
+$\tau^*K_Y^{(d-1)/2}$.
+\end{lemma}
+
+\begin{proof}
+Adjunction in the cotangent line gives
+\begin{equation}\label{eq:curve-adjunction}
+ \omega_{T/Y}=\tau^*K_Y^{d-1}.
+\end{equation}
+This proves the odd-degree assertion.
+
+For even $d$, at an even-order orbifold point put $n=d/m$.
+By Lemma~\ref{lem:inertia}, a normalized inertia lift $A$ has
+$\det A=(-1)^n$.  After embedding the necessary coefficient field in
+$\C$, the matrix
+\[
+ B=e^{\pi i/m}A\in\SL_d(\C)
+ \quad\text{satisfies}\quad B^m=-I.
+\]
+Thus the local obstruction in
+\[
+ H^2(B\mu_m,\Z/N)=(\Z/N)/m(\Z/N)
+\]
+is represented by $N/2$.  This equals the local restriction of
+$(N/2)c_1(K_Y)$, since the cotangent character is $-1$.
+At odd-order orbifold points these cohomology groups vanish.
+
+Let $q_Y:Y\to |Y|$ be the coarse-space map.  The Leray spectral
+sequence, or Mayer--Vietoris using orbifold disks, shows that a class
+in $H^2(Y,\Z/N)$ restricting trivially to every stabilizer is in
+the image of $q_Y^*:H^2(|Y|,\Z/N)\to H^2(Y,\Z/N)$.
+Indeed the positive-degree higher direct images are skyscraper
+sheaves, so the degree-two filtration has no intervening $H^1$ term.
+Consequently
+\[
+ \delta_N(\psi)-\frac N2 c_1(K_Y)
+ \in\operatorname{im}q_Y^*.
+\]
+The stabilizers of $T$ have odd order, so its $\Z/N$-cohomology is
+the cohomology of $|T|$.  The coarse map $|T|\to |Y|$ has degree $d$;
+its pullback on $H^2(-,\Z/N)$ is multiplication by $d$, and hence zero.
+Pulling back the displayed difference therefore gives zero.  Finally,
+$d/2\equiv N/2\pmod N$ and $d-1$ is odd; now use
+\eqref{eq:curve-adjunction} to obtain \eqref{eq:curve}.
+\end{proof}
+
+\section{Reduction to a tensor block}
+
+After finite coefficient extension, the restriction of $\rho$ to
+\[
+ \Pi=\pi_1(C_1)\times\pi_1(C_2)
+\]
+is a direct sum of absolutely irreducible representations.  Each is
+a tensor product $\sigma_1\boxtimes\sigma_2$; write its factor ranks
+as $a,b$ and its spectral curves as $\Sigma_1,\Sigma_2$.
+This representation-theoretic assertion follows by applying
+irreducibility to the two commuting group algebras.
+
+Its spectral cycle upstairs is
+\[
+ \Sigma_1\times\Sigma_2
+ \subset T^*C_1\times T^*C_2=T^*(C_1\times C_2).
+\]
+To check compatibility with the given harmonic map, take tensor norms
+of harmonic norms for the factors.  On the reduced buildings this
+embeds the product as a complete convex subspace, with the two metrics
+scaled by $b$ and $a$; the central norm coordinate is the sum of the
+central coordinates.  The resulting map is pluriharmonic and has the
+stated eigenforms.  Direct sums are handled in the same way.
+Uniqueness of spectral differentials for equivariant pluriharmonic
+maps, as in \cite[Theorem B]{DM}, then identifies these cycles with
+those of the original map.
+
+Smoothness and reducedness of the full pulled-back cycle imply that
+each $\Sigma_i$ is smooth and reduced.  They are also connected.
+If $g(C_i)\ge2$, two distinct spectral components of degrees $u,v>0$
+must meet: their resultant is a nonzero section of $K_{C_i}^{uv}$,
+which has positive degree.  Such an intersection would make the
+product spectral surface singular.  If $g(C_i)\le1$, every absolutely
+irreducible representation of $\pi_1(C_i)$ has rank one, so its
+spectrum is a single graph.  Thus each tensor summand gives exactly
+one connected product component.  Two summands cannot give the same
+component, or that component would occur with multiplicity.
+
+Fix one product component and let $G_0\subset G$ be its stabilizer.
+The corresponding unique actual summand is preserved by
+$\pi_1(X_0)$, where $X_0=(C_1\times C_2)/G_0$.  We obtain an honest
+linear representation
+\[
+ \rho_0:\pi_1(X_0)\longrightarrow\GL_{ab}(K).
+\]
+The corresponding connected component of the original $S$ is
+\[
+ S_0=(\Sigma_1\times\Sigma_2)/G_0,
+\]
+and its projection factors as $S_0\xrightarrow{\pi_0}X_0\to X$.
+The second map is etale, so $\omega_{S_0/X}=\omega_{S_0/X_0}$.
+In particular we never descend a half-ramification class through an
+even-degree etale covering; the spectral source itself is unchanged.
+
+\section{Projective descent and the tensor obstruction}
+
+Assume first that the component stabilizer $G_0$ preserves the factors.
+Let $G_i$ be the effective image of $G_0$ on $C_i$, and put
+\[
+ Y_i=[C_i/G_i],\qquad T_i=[\Sigma_i/G_i].
+\]
+We justify both the action on $\Sigma_i$ and the required projective
+representations.  If $\Gamma_i=\pi_1(Y_i)$, then
+\[
+ \pi_1(X_0)=
+ \{(\gamma_1,\gamma_2)\in\Gamma_1\times\Gamma_2:
+       (\bar\gamma_1,\bar\gamma_2)\in G_0\},
+\]
+and both projections to $\Gamma_i$ are surjective.  Conjugation by
+$\rho_0$ preserves the full matrix subalgebras
+$\End(V_1)\otimes1$ and $1\otimes\End(V_2)$.
+Their automorphisms are inner.  Moreover, the kernel of the projection
+to $\Gamma_i$ commutes with $\pi_1(C_i)$, hence acts trivially on
+$\End(V_i)$ by absolute irreducibility.  Thus the two projective
+actions factor to
+\[
+ \psi_1:\Gamma_1\to\PGL_a(K),\qquad
+ \psi_2:\Gamma_2\to\PGL_b(K),
+\]
+and $\mathbf P(\rho_0)$ is their pulled-back tensor product.
+
+The intertwining equations also show that each $\sigma_i$ is carried
+to an isomorphic representation by the action of $G_i$ on $C_i$.
+Spectral uniqueness therefore makes $\Sigma_i$ invariant under $G_i$.
+After removing the invariant common trace, $T_i\to Y_i$ is precisely
+the smooth orbifold spectral curve of $\psi_i$.  Using effective
+images $G_i$ is important: the $G_0$-action on an individual factor
+need not be faithful.
+
+Write $\tau_i:T_i\to Y_i$ and $R_i=c_1(\omega_{T_i/Y_i})$.
+The quotient construction gives maps $p_i:S_0\to T_i$ and
+equivariant relative adjunction gives
+\begin{equation}\label{eq:ram-sum}
+ R:=c_1(\omega_{S_0/X_0})=p_1^*R_1+p_2^*R_2.
+\end{equation}
+If $ab$ is odd, the canonical halves in Lemma~\ref{lem:curve}
+already provide a square root of this relative canonical line.
+
+Suppose $ab$ is even and put
+\[
+ d=ab,\quad N=2^{v_2(d)},\quad
+ N_a=2^{v_2(a)},\quad N_b=2^{v_2(b)}.
+\]
+For projective bundles the tensor-product obstruction formula is
+\begin{equation}\label{eq:tensor}
+ \delta_N(P\otimes Q)
+   =b\,\delta_{N_a}(P)+a\,\delta_{N_b}(Q).
+\end{equation}
+The coefficient maps on the right are
+\[
+ \Z/N_a\longrightarrow\Z/N,\ x\longmapsto bx,
+ \qquad
+ \Z/N_b\longrightarrow\Z/N,\ y\longmapsto ay.
+\]
+They are well-defined since $N$ divides both $bN_a$ and $aN_b$.
+The group $\Z/1$ is zero.  One can check \eqref{eq:tensor} on
+fundamental groups: $\PGL_a\to\PGL_{ab}$ sends the generator of
+$\Z/a$ to $b\in\Z/(ab)$, and similarly for the other factor.
+
+Apply Lemma~\ref{lem:curve} and pull back to $S_0$.  Formula
+\eqref{eq:tensor} becomes
+\begin{equation}\label{eq:total}
+ \delta_N\bigl(\mathbf P(\pi_0^*\rho_0)\bigr)
+   =\frac d2 R\quad\text{in }H^2(S_0,\Z/N).
+\end{equation}
+If one factor rank is odd, its $R_i$ is even, so adding the
+corresponding term $(d/2)p_i^*R_i$ does not change this equality.
+
+The actual linear representation supplies a flat complex vector
+bundle after embedding its finitely generated coefficient field in
+$\C$.  Its determinant Chern class is integral torsion.  Hence the
+left side of \eqref{eq:total} is the reduction of an integral torsion
+class.  Since the kernel of integral reduction modulo $N$ is
+$N H^2(S_0,\Z)$, we conclude in
+$\Lambda_{S_0}=H^2(S_0,\Z)/\tors$ that
+\[
+ \frac d2 R\in N\Lambda_{S_0}.
+\]
+Writing $d=Nq$ with $q$ odd and cancelling $N/2$ in the torsion-free
+lattice gives $qR\in2\Lambda_{S_0}$, hence $R\in2\Lambda_{S_0}$.
+This proves the required parity for factor-preserving component
+stabilizers.
+
+\section{The factor-exchanging case}
+
+Suppose now that $G_0$ contains a factor-exchanging element.  Its
+preservation of the chosen product spectral component forces both
+factor ranks to equal some $n$.  Write a mixed element as
+$(a,b)\mathrm{swap}$ and identify $C_2$ with $C_1=C$ using $b^{-1}$.
+It becomes $(c,1)\mathrm{swap}$ with $c=ab$, and the two spectral
+curves become the same curve $\Sigma$.
+
+Let $G_0^+$ be the factor-preserving subgroup.  Its two effective
+projections are the same group $J\subset\operatorname{Aut}(C)$:
+this follows by conjugating by the chosen mixed element.  Since its
+square is $(c,c)\in G_0^+$, also $c\in J$.  Consequently
+\[
+ G_0\subset (J\times J)\rtimes C_2.
+\]
+Set $Y=[C/J]$, $T=[\Sigma/J]$, and $\tau:T\to Y$.
+There are finite etale maps induced by subgroup inclusions
+\[
+ X_0\longrightarrow [Y^2/C_2],\qquad
+ S_0\longrightarrow [T^2/C_2],
+\]
+and the square they form with $\pi_0$ and the map induced by $\tau^2$
+is Cartesian.
+
+\subsection*{The projective representation}
+Put $\Gamma=\pi_1(Y)$.  The group $\pi_1(X_0)$ is the inverse image
+of $G_0$ in $(\Gamma\times\Gamma)\rtimes C_2$.
+Choose $\gamma\in\Gamma$ mapping to $c$; then
+$s=(\gamma,1)\mathrm{swap}$ belongs to $\pi_1(X_0)$.
+Its conjugation action identifies the two actual irreducible factor
+representations on $\pi_1(C)$; choose bases so they are both $\sigma$.
+
+On the factor-preserving subgroup, the preceding argument gives
+projective extensions $\psi_1,\psi_2$ to $\Gamma$.
+Conjugation by $s$ identifies them.  More explicitly, Schur's lemma
+gives
+\[
+ \rho_0(s)=(A\otimes I)\operatorname{Flip}
+ \quad\text{up to a scalar},
+\]
+and the second projective factor in its conjugation of
+$(\alpha,\beta)$ is the first projective factor of $(\alpha,\beta)$.
+Surjectivity of the projections of $\pi_1(X_0)^+$ to $\Gamma$
+therefore gives $\psi_1=\psi_2=:\psi$.
+The equality $s^2=(\gamma,\gamma)$ gives
+$[A]\otimes[A]=\psi(\gamma)\otimes\psi(\gamma)$, whence
+$[A]=\psi(\gamma)$.  Here the map
+$\PGL_n\times\PGL_n\to\PGL_{n^2}$ is injective.
+It follows that $\mathbf P(\rho_0)$ is the restriction of the
+tensor-square wreath projective representation on $[Y^2/C_2]$.
+The Schur argument concerns exact intertwiners of the actual
+irreducible representation $\sigma$; it does not assume that the
+centralizer of its projective image is trivial.
+
+\subsection*{A topological lift and its determinant}
+Every topological complex projective bundle on $Y$ has a vector-bundle
+lift, since $H^3(Y,\Z)=0$.  One can see this vanishing by covering
+$Y$ with the punctured coarse curve and orbifold disks $B\mu_m$:
+the relevant degree-three groups of the pieces and degree-two groups
+of the circle intersections all vanish.  The only obstruction to a
+$\mathrm{PU}(n)$-bundle lifting to $\mathrm U(n)$ is in this $H^3$.
+Choose a topological rank-$n$ complex vector-bundle lift $E$ of the
+projective bundle of $\psi$.  No flatness of $E$ is asserted.
+
+For a topological line bundle $L$ on $T$, denote by $\mathscr N(L)$
+the line $L\boxtimes L$ on $[T^2/C_2]$ with its ordinary exchange
+linearization.  This is an additive operation on line-bundle classes.
+If $n$ is odd, the canonical half of $\omega_{T/Y}$ from
+Lemma~\ref{lem:curve} has such a norm, which already supplies the
+desired half on $S_0$.
+
+For even $n$ put $N=2^{v_2(n)}$, and write
+$D=\det(\tau^*E)$, $L_R=\omega_{T/Y}$.
+Lemma~\ref{lem:curve} and the exact sequence for reduction modulo $N$
+give a topological line bundle $A_T$ on $T$ such that
+\[
+ c_1(D)=\frac n2c_1(L_R)+N c_1(A_T)
+ \qquad\text{in }H^2(T,\Z).
+\]
+The tensor-square bundle $E\boxtimes E$, with tensor flip, descends
+to a rank-$n^2$ bundle $F$ on $[Y^2/C_2]$.  On $[T^2/C_2]$,
+\[
+ \det(F_T)=\mathscr N(D)^n\otimes\chi,
+\]
+where $\chi$ is the flat line associated to the character
+\[
+ \mathrm{swap}\longmapsto (-1)^{n(n-1)/2}.
+\]
+This is the determinant of the flip on an $n$-dimensional vector
+space tensored with itself.  Hence
+\begin{equation}\label{eq:mixed-det}
+ c_1(\det F_T)
+ =\frac{n^2}{2}c_1(\mathscr N(L_R))
+   +nN c_1(\mathscr N(A_T))+c_1(\chi),
+\end{equation}
+and the last term is integral torsion.
+
+\subsection*{Ramification and cancellation}
+The exchange of two curve factors acts with a minus sign on their
+top exterior cotangent power.  That sign occurs both on the source
+and on the base, and cancels in the relative canonical line.
+Thus the relative canonical line of
+$[T^2/C_2]\to[Y^2/C_2]$ is exactly $\mathscr N(L_R)$, whose pullback
+to $S_0$ is $\omega_{S_0/X_0}$.
+
+The restriction of $F$ to $X_0$ and the actual flat bundle of $\rho_0$
+have isomorphic projectivizations.  Their determinant Chern classes
+therefore differ by $n^2$ times an integral line-bundle class.
+Pulling back \eqref{eq:mixed-det} and discarding integral torsion yields,
+for suitable $u,v\in\Lambda_{S_0}$,
+\[
+ \frac{n^2}{2}R+nN u=n^2v,
+ \qquad R=c_1(\omega_{S_0/X_0}).
+\]
+Write $n=Nq$, $q$ odd.  Cancelling $N^2/2$ in the torsion-free lattice
+gives $q^2R+2qu=2q^2v$, so $R$ is even modulo torsion.
+Together with the factor-preserving case and Lemma~\ref{lem:grr},
+this proves Theorem~\ref{thm:main}.
+
+\begin{remark}
+The cancellation proves evenness \emph{modulo torsion}.  It does not
+in general prove $R\bmod2=0$ in $H^2(S,\mathbf F_2)$, nor does it
+construct a lift of a prescribed characteristic-two microlocal line.
+\end{remark}
+
+\begin{remark}[First genuinely two-directional case]
+For two rank-two curve representations with eigenforms $\{\alpha,-\alpha\}$
+and $\{\beta,-\beta\}$, the tensor spectrum has eigenforms
+\[
+ \alpha+\beta,\quad\alpha-\beta,\quad-\alpha+\beta,\quad-\alpha-\beta.
+\]
+These generically span both cotangent directions.  Thus rank four
+already lies beyond the collinear argument.  The theorem controls
+the nontrivial parity descent when such data descend to a free finite
+quotient of the product.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BDM}
+C. Breiner, B. K. Dees, and C. Mese,
+\emph{Harmonic maps into Euclidean buildings and non-Archimedean
+superrigidity}, Proposition 2.12,
+\url{https://arxiv.org/abs/2408.02783}.
+
+\bibitem{DM}
+Y. Deng and C. Mese,
+\emph{Existence and unicity of pluriharmonic maps to Euclidean
+buildings and applications}, Theorem B,
+\url{https://ydeng.perso.math.cnrs.fr/harmonic2.pdf}.
+
+\bibitem{GS}
+M. Gromov and R. Schoen,
+\emph{Harmonic maps into singular spaces and $p$-adic superrigidity
+for lattices in groups of rank one},
+Publ. Math. IHES \textbf{76} (1992), 165--246,
+Sections 3, 5, and 6,
+\url{https://numdam.org/item/PMIHES_1992__76__165_0.pdf}.
+\end{thebibliography}
+\end{document}

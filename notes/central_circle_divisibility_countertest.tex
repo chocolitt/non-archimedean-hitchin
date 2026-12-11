@@ -1,0 +1,181 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{Coherent circle actions do not divide with their tangent class}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+An actual action of circle local systems, with all its monoidal
+coherences, does not force the square of a cohomologically divided
+circle class to vanish.  The example below has finite free
+coefficient stalks and a bounded perfect endomorphism complex.
+It is not a clean harmonic lattice-sheaf model, has no asserted
+Sato comparison, and does not identify its nonzero square with
+ramification evaluated on a free integral two-cycle.  It refutes
+the proposed formal square-zero inference, not numerical
+ramification parity.
+
+\section{A finite directed algebra}
+
+Let $\OO$ be a discrete valuation ring with uniformizer $\varpi$,
+residue field $k$ of characteristic two, and fraction field $K$.
+For the dyadic application one may take
+$\OO=\mathbf Z_2[1+\sqrt3]$ and $\varpi=1+\sqrt3$.
+Consider the quiver with vertices $0,1,2$ and three arrows
+\[
+ u_i,x_i,y_i:i\longrightarrow i+1\qquad(i=0,1).
+\]
+Let $\mathcal A$ be its $\OO$-path algebra with relations
+\begin{equation}\label{eq:relations}
+ x_1u_0=u_1x_0,\qquad
+ y_1u_0=u_1y_0,\qquad
+ x_1x_0=\varpi y_1u_0.
+\end{equation}
+There are no paths of length three.  The three relations have
+independent monic leading paths, so $\mathcal A$ is finite free
+over $\OO$.  Define a module $P$ with $P_i=\OO$ at every vertex
+and arrow maps
+\[
+ u_i=1,\qquad x_i=y_i=\varpi.
+\]
+They satisfy \eqref{eq:relations}.  Set
+$C=\RHom_{\mathcal A}(P,P)$.
+
+\begin{proposition}\label{prop:bounded}
+The complex $C$ is perfect over $\OO$, with
+\[
+ H^0(C)=\OO,\qquad H^1(C)=\OO e,\qquad
+ H^2(C)=k,\qquad H^j(C)=0\quad(j\notin\{0,1,2\}).
+\]
+The Yoneda square $e^2$ generates $H^2(C)$.
+\end{proposition}
+
+\begin{proof}
+The directed quiver has a projective resolution of $P$ using
+vertices, arrows, and relations, in lengths zero, one, and two.
+There are no overlapping relations in paths of length three;
+the relation terms are supported at the terminal vertex and
+are projective.  Since every $P_i$ is free over $\OO$, this
+is also an ordinary projective resolution, not just a relative
+resolution that might omit coefficient Ext groups.
+Applying $\operatorname{Hom}_{\mathcal A}(-,P)$ gives
+\[
+ \OO^3\longrightarrow\OO^6\longrightarrow\OO^3.
+\]
+The first differential is infinitesimal vertex gauge change.
+The two unit arrows $u_i$ cancel two gauge directions, leaving
+the scalar stabilizer $H^0(C)=\OO$ and four arrow variations
+\[
+ a_0=dx_0,\quad a_1=dx_1,\quad
+ b_0=dy_0,\quad b_1=dy_1.
+\]
+The remaining differential is
+\[
+ (a_0,a_1,b_0,b_1)\longmapsto
+ (a_1-a_0,\ b_1-b_0,\ \varpi(a_1+a_0-b_1)).
+\]
+Cancel the first two unit relations.  The resulting positive
+degree complex is
+\begin{equation}\label{eq:complex}
+ [\,\OO^2\xrightarrow{(a,b)\mapsto\varpi(2a-b)}\OO\,]
+       \quad\text{in degrees one and two}.
+\end{equation}
+This gives the stated cohomology, with $e$ represented by
+$(a,b)=(1,2)$.
+
+To calculate its square, take the first-order deformation
+over $\OO[\eta]/(\eta^2)$ given by
+\[
+ u_i=1,\qquad x_i=\varpi+\eta,\qquad
+ y_i=\varpi+2\eta.
+\]
+The quadratic coefficient of the last relation is $1$.
+Allowing arbitrary second-order corrections gives
+\[
+ x_i=\varpi+\eta+a\eta^2,\qquad
+ y_i=\varpi+2\eta+b\eta^2,
+\]
+after the unit gauge and first two relations have been imposed.
+The last relation has quadratic coefficient
+$1+\varpi(2a-b)$, which cannot vanish.
+In the vertex--arrow--relation resolution, the Yoneda product
+of two degree-one cocycles is exactly this quadratic
+substitution into the relations.  Its class is therefore
+$1\bmod\varpi$ in the cokernel of \eqref{eq:complex}.
+Thus $e^2$ is the nonzero generator of $H^2(C)$.
+\end{proof}
+
+\section{The coherent circle action and its divisible class}
+
+Give the arrows $u_i,x_i,y_i$ weights $0,1,2$, respectively.
+All three relations are homogeneous.  For a circle local
+system $V$ with monodromy $U$, tensor a quiver module with $V$
+and give its arrows the maps
+\begin{equation}\label{eq:action}
+ u_i\otimes\id,\qquad x_i\otimes U,\qquad y_i\otimes U^2.
+\end{equation}
+The relations remain true because both sides have equal weight.
+The usual tensor associativity, unit, and symmetry maps give
+an actual monoidal action of circle local systems on the
+derived module category.  Equivalently, the graded algebra
+has the coaction of the Hopf algebra $\OO[z,z^{-1}]$ sending
+an arrow of weight $w$ to that arrow tensored with $z^w$.
+Thus the endomorphisms of the tensor unit,
+$C^*(S^1,\OO)$, act through the derived center, with their
+coherent structure retained.  This is stronger than assigning
+a square-zero class on cohomology.  Restricting the central
+action to $P$ gives the corresponding action on $C$.
+
+Let $\tau\in H^1(C)$ be the image of the standard circle class.
+The unipotent unit extension has monodromy
+$U=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$.
+Formula \eqref{eq:action} varies the two $x$ arrows by $\varpi$
+and the two $y$ arrows by $2\varpi$.  Consequently
+\begin{equation}\label{eq:division}
+ \tau=\varpi e,\qquad \tau^2=0,\qquad e^2\ne0.
+\end{equation}
+The vanishing of $\tau^2$ is compatible with the entire circle
+action, not just with a chosen second-order nullhomotopy:
+for every unipotent monodromy $U$, the choices
+$x_i=\varpi U$, $y_i=\varpi U^2$ satisfy the relations exactly.
+
+After tensoring with $K$, the endomorphism cohomology is the
+exterior algebra on one degree-one class.  Thus $e=\tau/\varpi$
+is rationally pure time.  Its rational higher deformation is
+also explicit here:
+\[
+ x_i=\varpi+\eta,\qquad
+ y_i=\varpi+2\eta+\eta^2/\varpi.
+\]
+The final term is precisely the nonintegral correction that
+the integral model does not admit.  No coherent division of
+the central action by $\varpi$ has been constructed.
+
+\section{What the test leaves open}
+
+The example proves that even a bounded perfect algebra, a
+genuine coherent circle action, torsion-free $H^1$, and the
+relation $\tau=\varpi e$ do not imply $e^2=0$.
+It does not supply a smooth spectral surface or an integral
+two-cycle, and it does not identify $e^2$ with the
+microlocal sign-gerbe class.  Nor does it impose all
+Sato--Sabloff duality and full-period comparison data of the
+actual harmonic sheaf.  In particular no degree-zero central
+period transformation with derivative $D_{\varpi}(e)=1$ is
+asserted for this finite quiver model.  Those additional structures
+could still constrain the numerical image of the square.
+In particular no conclusion here refutes numerical parity
+for the quadratically ramified sheaf coming from an actual
+$\mathbf Q_2$-representation.
+
+\end{document}

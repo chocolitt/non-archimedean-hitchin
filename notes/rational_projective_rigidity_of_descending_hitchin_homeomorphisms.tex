@@ -1,0 +1,783 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\DeclareMathOperator{\trop}{trop}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\title{Rational projective rigidity of descending Hitchin homeomorphisms}
+\date{}
+\begin{document}
+\maketitle
+
+Let $C$ be a compact Riemann surface of genus $g\ge2$, let
+$K=\C_p$, and normalize the additive valuation by $v(p)=1$.
+Write $Y=M_B(C,\mathrm{SL}_2)^{\mathrm{an}}_K$,
+$B=H^0(C,K_C^2)$, and let $h:Y\to B$ be the continuous building
+Hitchin map. Write $B^\circ$ for the differentials with simple
+zeros, $\Delta=B\setminus B^\circ$, and $m=6g-6$. A homeomorphism
+$H$ of $Y$ descends to a homeomorphism $b$ of $B$ if $hH=bh$.
+On $B^\circ$ use the real absolute periods of the tautological
+one-form on the spectral double cover, divided by $\log p$, in a
+locally transported rational basis of the anti-invariant homology.
+These charts have linear rational transition maps. In these
+coordinates $D_t(q)=t^2q$ corresponds to multiplication by $t>0$.
+
+\begin{theorem}\label{main}
+Every descending $H$ preserves $h^{-1}(B^\circ)$, and its induced $b$
+preserves $B^\circ$. In the real period coordinates on this locus,
+$b$ is locally rational linear. More precisely, if $V$ is the
+rational period space at a basepoint, $\Gamma\subset\GL(V)$ its
+monodromy group, and $\operatorname{dev}:\widetilde{B^\circ}\to V_\R$
+the developing map, any lift $\widetilde b$ satisfies
+\[
+ \operatorname{dev}\circ\widetilde b=A\circ\operatorname{dev},
+ \qquad A\in N_{\GL(V)}(\Gamma).
+\]
+Changing the lift changes $A$ by period monodromy. On the entire
+base $b D_t=D_t b$ for $t>0$. The group of base homeomorphisms
+induced in this way is at most countable.
+\end{theorem}
+
+\section{Period coordinates and topological germs}
+We recall the inputs concerning $h$. It is surjective for a closed
+surface by rank-two image equality and the complex Hitchin section
+\cite{images}. It is proper by the trace bounds over bounded spectral
+sets, as recalled in \cite[proof of the local dimension theorem]{dim}.
+On $B^\circ$ the real periods give coordinates \cite{periods}. For
+each $x$ over a period chart $P$, on an ordinary open analytic
+neighborhood of $x$ one has
+\begin{equation}\label{units}
+ N P h=\trop f,\qquad f=(f_1,\ldots,f_m):U\longrightarrow
+ T=(\Gm^m)^{\mathrm{an}}_K
+\end{equation}
+with analytic units $f_i$ and an integer $N>0$ depending on the
+neighborhood \cite[period-unit theorem]{units}. A rational change
+of basis is handled by clearing denominators and taking products
+of the units. The spectral cover on $B^\circ$ is connected, since
+the zeros are simple; thus the transitive spectral-monodromy
+hypothesis giving irreducibility in that theorem applies at every
+point in question.
+
+For a map $a$ and a point $x$, say its local image has germ $G$ at
+$a(x)$ if the images of all sufficiently small neighborhoods of $x$
+have the same set germ $G$. For an analytic torus moment map on a
+good strictly analytic space this germ exists and is the germ of a
+finite fan with rational directions, by the local tropicalization
+theorem \cite[3.3--3.5]{GJR}. In fact one first uses the theorem for
+a cofinal system of compact strictly analytic neighborhoods. Any
+smaller ordinary neighborhood between two members of that system
+has the same image germ. This also shows that an ordinary
+commutative square of homeomorphisms transports the local image
+germ. Applied to \eqref{units}, the germs are polyhedral in period
+coordinates.
+
+\begin{lemma}\label{open}
+Let $f:U\to T$ be an analytic map from an open subset of a good
+boundaryless $K$-analytic space and $f(x)=\eta_w$, the monomial
+Gauss point of weight $w\in\R^m$. On some ordinary open
+neighborhood of $x$, the map $f$ is open.
+\end{lemma}
+\begin{proof}
+The local ring $\mathcal O_{T,\eta_w}$ is a field. In fact
+$\eta_w$ is an Abhyankar point of the smooth $m$-torus, so its
+local ring is both reduced and artinian
+\cite[Example 3.2.10]{Duc}. Thus the map is naively flat at $x$.
+The source is boundaryless over $K$, hence also over $T$ by the
+composition property of the relative interior. Inner naive flatness
+implies flatness, its locus is Zariski-open in the source, and a
+boundaryless flat morphism is open \cite[Theorems 8.3.4, 10.3.2
+and 9.2.3]{Duc}. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{line}
+For every $y$ in a full open period chart and every rational affine
+line $L$ through $y$, some $x_L\in(Ph)^{-1}(y)$ has local period
+image exactly the germ of $L$. A rational point $y$ of the chart
+is characterized by the existence of a preimage where $h$ is
+locally constant.
+\end{lemma}
+\begin{proof}
+Choose $y_j\to y$ in the chart so that $1,y_{j,1},\ldots,y_{j,m}$
+are linearly independent over $\Q$. Lift these points to $x_j$ by
+surjectivity. Properness over a compact subchart gives a convergent
+subnet with limit $x$. Use \eqref{units} at $x$. For large $j$ in
+this subnet $f(x_j)=\eta_{Ny_j}$. Indeed each Laurent polynomial
+has a unique term of least valuation at that weight, and its value
+therefore agrees with the Gauss value. Continuity of the Gauss
+section gives $f(x)=\eta_{Ny}$. By Lemma~\ref{open} we can shrink
+to an open set $U$ on which $f$ is open. In particular $f(U)$
+contains an ordinary neighborhood of $\eta_{Ny}$.
+
+An integral unimodular monomial coordinate change makes $NL$ the
+line $w_2=c_2,\ldots,w_m=c_m$ with $c_i\in\Q$. Every neighborhood
+of $\eta_{Ny}$ contains the Gauss point $z$ of weight $(Ny)_1$ on
+a line of the form $T_i=d_i$ ($i\ge2$), with $v(d_i)=c_i$.
+To verify this, take a basic neighborhood specified by finitely many
+strict inequalities on Laurent polynomial norms. Write each nonzero
+polynomial as $\sum_j T_1^j a_j(T_2,\ldots,T_m)$. Fix elements
+of valuations $c_i$. After this substitution and division by one
+coefficient of least valuation, every nonzero $a_j$ has a nonzero
+Laurent initial polynomial over $\overline{\mathbf F}_p$. Choose
+the residual unit parts of the $d_i$ outside the finitely many zero
+sets. Then the indicated norm tests all take precisely their Gauss
+values at $z$. This works also for irrational $(Ny)_1$.
+
+Choose such $z\in f(U)$ and lift it to $x_L\in U$. The inequalities
+$|T_i/d_i-1|<1$ for $i\ge2$ confine the tropical image near $z$
+to $NL$. In every neighborhood of $z$ the Gauss points of the same
+line yield an open interval about $(Ny)_1$. Openness of $f$ at
+$x_L$ now gives the asserted local image.
+
+When all coordinates of $y$ are rational, the same avoidance
+argument with all coordinates specialized gives a rigid
+$z\in f(U)$ of height $Ny$. At $z$ all heights are locally
+constant, as they are at each of its lifts. Conversely, if $h$ is
+constant on an open neighborhood, take a rigid point in that
+neighborhood inside a unit chart. Its period vector belongs to
+$\Q^m$ by \eqref{units} and $v(K^\times)=\Q$.
+\end{proof}
+
+\begin{lemma}\label{arc}
+A local period image germ homeomorphic as a pointed germ to an open
+interval with its midpoint is a straight line germ.
+\end{lemma}
+\begin{proof}
+By local tropicalization it consists of exactly two distinct rays.
+If these are not opposite, choose an integral linear form strictly
+positive on both. By \eqref{units}, a positive multiple of that form
+is the valuation of an analytic unit $a$ and has a local minimum
+at the character, while being nonconstant in every neighborhood.
+This is impossible. Indeed $a(x)$ must be the one-dimensional
+Gauss point at its height. At any other point of the analytic
+multiplicative group the height is locally constant, by the usual
+disc description of the Berkovich line over an algebraically closed
+field. Lemma~\ref{open} for $a$ now gives images on both sides of
+the height of $a(x)$.
+\end{proof}
+
+\begin{corollary}\label{projective}
+In two smooth period charts the germ of an induced base
+homeomorphism is the germ of an element of $\PGL_{m+1}(\Q)$.
+\end{corollary}
+\begin{proof}
+Work on a small convex open ball taken by $b$ inside the other chart.
+Lemmas~\ref{line} and \ref{arc} imply that every rational affine
+line in the ball is mapped locally into a straight line at every
+point of that line. Connectedness and overlapping intervals show
+that the entire line segment is mapped into a single line.
+Approximating any real collinear triple in the ball by triples on
+rational affine lines proves collinearity for every real line
+segment. The local fundamental theorem of projective geometry
+therefore identifies $b$ with a projective transformation on the
+ball \cite[Theorem 5.6, after Shiffman]{AS}. Lemma~\ref{line}
+shows that $b$ preserves the rational points there. Choose a
+rational projective frame of $m+2$ points inside the ball. Its
+image is another rational frame, so the unique projective matrix
+between the frames is rational up to scalar.
+\end{proof}
+
+\section{Monodromy and the discriminant}
+The natural projective structure on $B^\circ$ has holonomy the
+classes of $\operatorname{diag}(M,1)$ for the real absolute period
+monodromy matrices $M\in\Gamma$. We record two facts about this
+local system, including the exceptional bicanonical geometry in
+genus two.
+
+\begin{lemma}\label{mono}
+Every neighborhood of every point of $\Delta$ contains a loop in
+$B^\circ$ with nontrivial projective period holonomy. Neither $V$
+nor $V^*$ has a $\Gamma$-invariant rational line.
+\end{lemma}
+\begin{proof}
+For $g\ge3$, the bicanonical bundle is very ample. Its discriminant
+is an irreducible hypersurface whose general point is a section with
+one double zero and otherwise simple zeros. These facts, together
+with the Picard--Lefschetz description, are recalled in
+\cite[Sections 4 and 6]{Bar}. The general spectral curve there
+has one ordinary node and is irreducible, since it has simple
+branch zeros elsewhere. The node has a nonseparating vanishing
+cycle. The deck involution reverses this cycle (the lift of the
+arc between two branch points), hence it belongs to the
+anti-invariant space. A small transverse meridian gives the
+nonidentity transvection in that cycle. These meridians occur in
+every open neighborhood meeting $\Delta$, by density of the general
+locus and by shrinking the transversal disc.
+
+Moreover, the transvections in the vanishing cycles span in the
+following sense. There is a collection of anti-invariant vanishing
+cycles spanning their rational homology space, with the corresponding
+transvections in the monodromy group \cite[Theorem 4.4,
+Proposition 4.6 and Section 5.1]{Bar}. Any line invariant under
+all those unipotents is fixed by each, so its vectors pair to zero
+with every cycle in the collection. The anti-invariant intersection
+form is nondegenerate, which proves the assertion about lines and
+also its dual.
+
+For $g=2$ write the hyperelliptic map as $C\to\mathbb P^1$ with
+six distinct branch points $e_i$. Choose the infinity coordinate
+away from the relevant branch points and roots. In affine
+coordinates write $y^2=P_6(z)$ and
+\[
+ q=f_2(z)(dz/y)^2,\qquad
+ \Sigma_q:\ y^2=P_6(z),\quad w^2=f_2(z).
+\]
+Here $f_2$ is more intrinsically a binary quadratic. The formula
+follows from $K_C$ being the pullback of $\mathcal O(1)$ and
+$h^0(K_C^2)=3$. The generic discriminant branches are exactly a
+simple root of $f_2$ meeting one of the $e_i$, or a double root
+of $f_2$ away from those six points. These give six planes and the
+quadratic discriminant cone in the three-dimensional space of
+binary quadratics. Their generic loci are dense in every component.
+
+Over $B^\circ$ the smooth genus-three hyperelliptic curve
+$D_f:u^2=P_6 f_2$ is the quotient of $\Sigma_q$ by
+$(y,w)\mapsto(-y,-w)$, with $u=yw$. Pullback gives a rational
+isomorphism from $H^1(D_f,\Q)$ to $H^1(\Sigma_q,\Q)^-$ for the
+spectral involution $w\mapsto-w$. Indeed pullback is injective by
+trace, its image is anti-invariant since the induced involution
+on $D_f$ is hyperelliptic, and both spaces have dimension six.
+This identification commutes with monodromy. Moving a variable
+root once around a fixed $e_i$ is a full braid, giving the square
+of the Dehn twist on the lift to $D_f$ of a joining arc. A transverse
+meridian around a double root exchanges the two variable roots by
+a half braid. It gives the single Dehn twist on their joining arc
+upstairs on $D_f$. To see these statements directly, near a
+collision the moving factor is $(z-a)(z-b)$ times a holomorphic
+unit. The smoothing parameter for the node on $D_f$ is a unit
+times $(a-b)^2$. This has order two when a labeled root crosses a
+fixed root and order one for a transverse loop in the space of
+unordered pairs at the diagonal. The pinching cycle is
+nonseparating: the normalization of the double cover after
+collision is connected, since six other simple branch points
+remain. Both actions on $H^1(D_f,\Q)$ are nonidentity. In the
+double-root case $\Sigma_q$ itself has two nodes over the two
+points of $C$ above the root. Passage to $D_f$ computes the
+action on the entire anti-invariant summand and accounts for
+both nodes.
+
+For the spanning assertion, fix one variable root and draw an
+embedded star on the sphere joining it to each of the other seven
+branch points, with disjoint arc interiors. The lifts of the seven
+arcs to $D_f$ span its first rational homology. Indeed the
+preimage of the tree has two edges over each of its seven edges
+and a single vertex over each of its eight vertices. The seven
+edge-pair cycles form a basis for the homology of this connected
+graph. Its complement is the union of the two disks over the
+complement of the tree, so its homology surjects onto that of
+$D_f$. Each star transvection or its square occurs in monodromy:
+move the chosen variable root around a fixed root along the
+corresponding arc, or interchange the two variable roots along
+their joining arc. One may use monic polynomials and keep the
+motions away from infinity. The same unipotent argument proves
+the assertion for $V$ and its dual.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $y\in B^\circ$ and $b(y)\in\Delta$. Take a period chart
+ball $U$ about $y$. Each component of $b(U)\setminus\Delta$
+inherits a projective structure with trivial projective holonomy:
+on the preimage under $b$ of that component one has the single
+source period chart $U$, and Corollary~\ref{projective} makes $b$
+a projective isomorphism on the component. Lemma~\ref{mono} gives
+a loop inside $b(U)\setminus\Delta$ contradicting trivial holonomy.
+Applying this to the inverse proves $b(B^\circ)=B^\circ$.
+
+This locus is connected, being the complement of a proper complex
+algebraic hypersurface in a complex vector space. After passing to
+the universal cover and analytically continuing the local comparison
+from Corollary~\ref{projective}, one obtains a single rational
+projectivity $A'$ relating its projective developing map and that
+map after $\widetilde b$. Indeed two projectivities agreeing on
+an open set coincide. Equivariance of the developing map then
+shows that $A'$ normalizes the projective holonomy group,
+using $\widetilde b^{-1}$ for the opposite inclusion.
+
+In homogeneous coordinates on $V\oplus\Q$, the rational line
+$0\oplus\Q$ is the unique invariant rational line: the projection
+of any other to $V$ would be an invariant rational line in $V$.
+The same argument on the dual identifies $V\oplus0$ as the unique
+invariant rational hyperplane. Hence $A'$ fixes the affine origin
+and preserves the hyperplane at infinity. Its affine action is a
+rational linear map $A$, which normalizes $\Gamma$ itself because
+of the final homogeneous coordinate $1$. The continuation and
+the monodromy ambiguity give the developing-map assertion.
+In period charts this linearity carries the Euler vector field
+$v\mapsto v$ to itself. Its flow on $B^\circ$ is $D_{\exp(t)}$.
+Commutation extends to all of $B$ by continuity and density.
+
+Finally choose a countable period atlas and fix one point in
+$B^\circ$ with a source chart. A target chart containing its image
+and a matrix in $\PGL_{m+1}(\Q)$ determine the germ there. On
+the connected projective manifold $B^\circ$ a projective
+self-map is determined by one germ, by continuation, and
+continuity determines it on $B$. Both choices range over countable
+sets. This proves countability without any assumption that the
+developing map is injective.
+\end{proof}
+
+\begin{corollary}
+A topological group acting continuously on $Y$ by descending
+homeomorphisms has identity component acting trivially on $B$.
+\end{corollary}
+\begin{proof}
+The orbit in $B$ of any point under the identity component is
+connected and countable. A real linear functional separating any
+two points would map it onto a set containing a nontrivial interval.
+\end{proof}
+
+Theorem~\ref{main} gives necessary conditions on the induced group.
+In particular, rational homotheties commute with the period
+monodromy. Deciding which of them lift requires additional
+information about the fibers of $h$ and their attachment.
+
+There is also a proof of countability using only smooth-to-smooth
+projectivity. Suppose $b_1,b_2$ agree on a nonempty open set,
+and remove $\Delta,b_1^{-1}\Delta,b_2^{-1}\Delta$ from $B$.
+The resulting open set is connected and dense. Indeed each of the
+three closed sets individually has arbitrarily small open
+neighborhoods of every point whose complements in those
+neighborhoods are path-connected and dense. For $\Delta$ one
+uses small complex balls minus a complex hypersurface, and for
+its inverse images one pulls those neighborhoods back. Removing
+any one of the three sets from a connected open manifold therefore
+leaves it connected: a separation of the complement would
+partition the manifold by the disjoint closures of the separating
+open subsets. This argument applies successively inside each
+remaining open set. Both homeomorphisms are real analytic in period
+charts on the common connected open set, so the identity theorem
+and then density give $b_1=b_2$. Any induced map sends some source
+ball in a fixed countable basis into a smooth target chart from a
+countable atlas. Two maps sharing the source ball, target chart and
+rational projective matrix there coincide. This recovers
+countability without a calculation of discriminant monodromy.
+
+\section{The determinant-one group in arbitrary rank}
+Let $r\ge2$, replace $Y$ by the determinant-one rank-$r$ character
+space, and put $B_r=\bigoplus_{j=2}^r H^0(C,K_C^j)$. Write
+$D_z(b_2,\ldots,b_r)=(z^2 b_2,\ldots,z^r b_r)$.
+
+\begin{theorem}\label{all-ranks}
+Every induced base homeomorphism of $B_r$ preserves the locus of
+smooth spectral curves. There it is rational linear in local real
+Prym period coordinates. On the entire base it commutes with every
+$D_t$ for $t>0$. The induced group is at most countable.
+If $D_z$ for $z\in\C^\times$ lifts, then $z\in\Q^\times$.
+\end{theorem}
+\begin{proof}
+It suffices to verify the inputs to the rank-two argument. The
+project's degree theorem gives surjectivity for all ranks on the
+closed curve \cite[corollary for curves]{degree}, and the spectral
+properness estimate applies in all ranks \cite{dim}. A smooth monic
+spectral curve $\pi:S\to C$ is connected. Otherwise its disjoint
+components define two positive-degree monic factors of the spectral
+polynomial: take the characteristic polynomials of the tautological
+coordinate on the two finite flat parts. Their resultant is a
+nowhere vanishing section of $K_C^{r_1r_2}$, impossible in positive
+degree. The transitivity criterion and the period units in
+\cite{units} thus apply at every point over this locus.
+
+Let $V_\Q=\ker(\pi_*:H_1(S,\Q)\to H_1(C,\Q))$, or its dual for
+the period representation. The tautological one-form $\lambda$
+has trace zero, so its periods are determined by $V_\Q$.
+These real periods form a full chart, as also shown in
+\cite{periods}. Explicitly, differentiation of spectral periods
+in a deformation of the spectral equation identifies $T_bB_r$
+with the trace-zero summand of $H^{1,0}(S)$. The infinitesimal
+form is the contraction of the holomorphic symplectic form of
+$T^*C$ with the normal deformation of the smooth embedded curve.
+By adjunction this is holomorphic across every ramification point.
+Away from ramification it is the derivative of each root times
+the base differential, so the trace is zero and vanishing forces
+every coefficient variation to vanish. Both complex dimensions
+are $(r^2-1)(g-1)$, by adjunction for $S$ and Riemann--Roch on
+$C$. Taking real parts of the periods gives a real isomorphism
+on tangent spaces by Hodge theory. The charts have rational
+linear transition functions.
+
+Lemmas~\ref{open}--\ref{arc} and Corollary~\ref{projective} now
+apply verbatim to the full charts of dimension $2(r^2-1)(g-1)$.
+For $r\ge3$, the canonical Hitchin discriminant is an irreducible
+hypersurface with dense locus of irreducible curves having one
+ordinary node. Its meridian acts by a nontrivial transvection on
+Prym homology \cite[Section 6]{Bar}. The vanishing classes with
+transvections in the group span $V_\Q$ by
+\cite[Theorem 1.3 and Definition 1.2]{Bar}. Hence the two
+conclusions of Lemma~\ref{mono} apply. Its rank-two proof covers
+the exceptional genus-two discriminant separately. The
+projective continuation, the passage to linearity, and the
+countability proof of Theorem~\ref{main} all follow. The Euler
+field of these periods integrates to $D_{\exp(t)}$ because
+scaling the tautological one-form multiplies its periods by the
+same factor.
+
+For the scalar claim, identify $S_b$ with $S_{D_z b}$ by
+fiberwise multiplication by $z$. In a flat Prym basis let $u+iw$
+be the complex period vector. In these matched charts the local
+linearity just proved reads
+\[
+       (\Re z)u-(\Im z)w=A u,\qquad A\in\GL_m(\Q),
+       \qquad m=2(r^2-1)(g-1).
+\]
+If $z$ is real, the openness of the real chart implies $A=zI$.
+Otherwise $w$ is a fixed real linear function of $u$ on each
+chart. Their differentials then identify the trace-zero
+$H^{1,0}$ summand with a fixed graph in the flat cohomology,
+using the tangent-space identification above. In particular
+the monodromy preserves both this Hodge filtration and the
+polarization, hence a positive definite metric. A nonidentity
+unipotent transvection cannot do this. This proves the scalar
+assertion.
+\end{proof}
+
+\begin{corollary}\label{discrete}
+For each $r\ge2$, give the group of descending homeomorphisms its
+compact-open topology on maps and inverses. Its fiber-preserving
+subgroup is open and closed. In particular its countable image on
+the base has discrete quotient topology. For any jointly continuous
+action by descending homeomorphisms, the subgroup acting trivially
+on the base is open in the parameter group.
+\end{corollary}
+\begin{proof}
+Choose a closed ball $K_0$ in a smooth real period chart,
+contained in a larger open ball $U_0$ of that chart. Write $m$
+for the real chart dimension. Pick a rational projective frame
+$b_0,\ldots,b_{m+1}$ in the interior of $K_0$. By
+Lemma~\ref{line} and its all-rank proof, there are points
+$x_i$ in the ordinary interiors of the fibers over $b_i$.
+Impose the following conditions on a descending homeomorphism $H$:
+\[
+ H(h^{-1}(K_0))\subset h^{-1}(U_0),\qquad
+ H(x_i)\in\operatorname{int}(h^{-1}(b_i))\quad(0\le i\le m+1).
+\]
+These define an open neighborhood of the identity because
+$h^{-1}(K_0)$ is compact. In the chosen coordinates the induced
+map on the interior of $K_0$ is a single projectivity, by
+connectedness and uniqueness on overlaps. It fixes the chosen
+projective frame, so equals the identity there. Continuation
+on the connected smooth spectral locus and continuity give the
+identity on $B_r$. Thus the kernel is open, and all its cosets
+are open. Joint continuity gives continuity of the parameter
+map in the indicated topology by compactness on compact test sets.
+\end{proof}
+
+Consequently the positive rationals with their ordinary subspace
+topology cannot act jointly continuously with the prescribed
+faithful base dilations. Equipping them with the discrete topology
+removes this particular obstruction. Existence of individual
+nontrivial rational lifts is still required even then.
+
+\section{A rational scale character and the integral period action}
+Let $L_h$ be the induced group on the determinant-one base in rank
+$r\ge2$, and put $m=2(r^2-1)(g-1)$. Use the rational polarization
+to identify the period space $V$ with rational Prym homology. Write
+$\Omega$ for the resulting symplectic form and $\Gamma$ for period
+monodromy in this marking. For $(g,r)=(2,2)$ we can equivalently
+use the intersection form on the rationally identified genus-three
+homology of $D_f$ in Lemma~\ref{mono}. Multiplying $\Omega$ by a
+fixed rational constant leaves its similitude factors unchanged.
+
+\begin{theorem}\label{meridianscale}
+There is a full monodromy-invariant lattice $\Lambda_{\rm van}$ in
+$V$ with the following property. If $A$ represents the action of
+$b\in L_h$ on the developing map, then
+\[
+ s(b)=|\det A|^{1/m}\in\Q_{>0},\qquad
+ s(b)^{-1}A\in N_{\operatorname{Sp}^{\pm}(\Lambda_{\rm van})}(\Gamma).
+\]
+Here $\operatorname{Sp}^{\pm}(\Lambda_{\rm van})$ consists of the
+lattice automorphisms taking $\Omega$ to $\pm\Omega$. The formula
+defines a homomorphism
+\[
+ L_h\longrightarrow \Q_{>0}^{\times}\times
+ \bigl(N_{\operatorname{Sp}^{\pm}(\Lambda_{\rm van})}(\Gamma)/\Gamma\bigr),
+ \qquad b\longmapsto\bigl(s(b),[A/s(b)]\bigr).
+\]
+The second factor is finite. For every positive dilation $D_a$ that
+lifts, the image is $(a,1)$.
+\end{theorem}
+
+\begin{proof}
+First, $\Gamma$ is arithmetic in the rational symplectic group of
+$V$. Outside the exceptional pair this follows from Baraglia's
+vanishing lattice theorem \cite[Theorem 1.3]{Bar} and Janssen's
+congruence theorem \cite[Theorem 2.5]{Janssen}. In detail, if
+$\Lambda$ is the Prym lattice and $j:\Lambda\to\Lambda^*$ is
+given by intersection, $\Gamma$ contains the subgroup of
+$\operatorname{Sp}(\Lambda)$ acting trivially on
+$\Lambda^*/j(2\Lambda)$. This quotient is finite since the form
+is nondegenerate over $\Q$.
+
+For the exceptional pair choose one branch point of the fixed
+genus-two curve as infinity. The other five are the roots of a
+monic polynomial $P_5$. Fix a sixth finite point $v$, and take
+the subfamily of monic binary quadratics $(z-u)(z-v)$. The
+genus-three quotient family in Lemma~\ref{mono} is exactly
+\[
+                 D_u:\quad d^2=P_5(z)(z-u)(z-v).
+\]
+Moving $u$ around the six fixed finite points gives the subgroup
+of the seven-strand pure braid group obtained by pushing one
+strand. Its action on $H_1(D_u,\Z)$ is the integral Burau
+representation at $-1$: the double cover of a disk containing the
+seven finite points has one boundary component and capping it
+preserves first homology. The image of this one-strand subgroup
+contains $\operatorname{Sp}_6(\Z)[4]$
+\cite[Theorem 5.1(1), including the correction]{BMbraid}.
+Pullback from $D_u$ identifies the rational local systems, so this
+also proves arithmeticity on the Prym side. In particular in
+every case $\Gamma$ is Zariski dense in $\operatorname{Sp}(V)$.
+
+Theorems~\ref{main} and~\ref{all-ranks} give $A\in N_{\GL(V)}(\Gamma)$.
+The form $A^*\Omega$ is $\Gamma$-invariant. The defining
+representation of the symplectic group has a one-dimensional space
+of invariant alternating forms, so $A^*\Omega=\mu\Omega$ with
+$\mu\in\Q^\times$.
+
+Transport the meridians of the generic discriminant to the
+basepoint by all possible paths. Their monodromies, up to orientation,
+are $T_\delta^e$ with
+$T_\delta(x)=x+\Omega(\delta,x)\delta$. Use the ordinary intersection
+pairing on the chosen homology model in this formula. Outside the
+exceptional pair the generic discriminant is irreducible and
+one-nodal, $e=1$, and $\delta$ is a primitive integral vanishing
+cycle. For the exceptional pair use $H_1(D_f,\Z)$. There $e=1$ on
+the cone where the two variable roots coincide and $e=2$ on each
+of the six planes where a variable and a fixed branch point
+coincide, by the braid computation in Lemma~\ref{mono}. A base
+homeomorphism preserves the cone and permutes the planes: the cone
+has vertex link $\mathbb{RP}^3$ and the planes have vertex link
+$S^3$, as also shown in \cite[section on the square locus]{algsquares}.
+Thus $e$ is preserved in every case.
+
+In any discriminant component one can choose a generic meridian
+whose image is also at a generic point, since the two required
+loci are dense and relatively open there. A homeomorphism of the
+ambient pair sends the local meridian generator to a generator up
+to sign. Generic meridians of a fixed component are conjugate,
+and changing the connecting path accounts for all conjugates.
+By equivariance of the developing map, conjugation by $A$ therefore
+permutes these monodromies up to sign of the exponent. Write one
+such equality as $A T_\delta^e A^{-1}=T_{\delta'}^{\epsilon e}$,
+$\epsilon\in\{1,-1\}$. Comparing the images after subtracting
+the identity gives $A\delta=c_\delta\delta'$ with
+$c_\delta\in\Q^\times$. Applying the transvection formula and
+$A^*\Omega=\mu\Omega$ gives $c_\delta^2=\epsilon\mu$, hence
+$|c_\delta|=\sqrt{|\mu|}$ for every meridian.
+
+Define $\Lambda_{\rm van}$ to be the integral span of all these
+signed vanishing cycles. It is contained in the homology lattice,
+and has full rank since it contains the $\Gamma$-orbit of a
+nonzero vector and the symplectic representation is irreducible.
+Consequently $s=\sqrt{|\mu|}$ is positive rational and $A/s$
+permutes the signed cycles and preserves their lattice in both
+directions. The symplectic similitude identity gives
+$|\det A|=s^m$. The scalar and the normalized coset are unchanged
+by replacing the lift by a deck translate; composition gives the
+stated homomorphism. Stabilizers of commensurable full lattices in
+the rational symplectic group are commensurable, as one sees by
+reducing modulo an integer clearing both lattice inclusions.
+Thus $\Gamma$ has finite index in
+$\operatorname{Sp}^{\pm}(\Lambda_{\rm van})$, proving finiteness.
+Radial transport realizes $D_a$ on periods by $aI$.
+\end{proof}
+
+The kernel has a geometric description. On the cover of the smooth
+base corresponding to the kernel of period monodromy, the deck
+group is $\Gamma$ and the period developing map is a local
+homeomorphism. Every $b$ with $(s(b),[A/s(b)])=(1,1)$ has a
+unique lift to this cover preserving the developing map pointwise
+on its target. Existence follows by changing a lift by its inverse
+monodromy matrix. Uniqueness follows since a deck matrix fixing
+the open image of a period chart is the identity. These lifts
+commute with $\Gamma$ and act freely and properly discontinuously
+on the cover. To see the last assertion, two points with different
+periods have neighborhoods with disjoint period images. At two
+points with equal periods take chart neighborhoods identified
+with the same connected open ball. If a lift carries any point
+from the first neighborhood into the second, it equals the chart
+identification throughout the first: the coincidence set is open
+by local injectivity and closed by Hausdorffness. Two such lifts
+therefore agree everywhere by connectedness. This also proves
+freeness. The size of this kernel and the realization of the
+candidate period actions are further questions. In particular
+$s(b)$ for a general $b$ need not be assumed to lift as a pure
+dilation.
+
+\begin{corollary}\label{strictstabilizer}
+Fix a smooth ray with marked period vector $v\in V_{\R}$ whose $m$
+coordinates are linearly independent over $\Q$. Let $L(v)$ be
+its stabilizer in $L_h$, and $R$ the subgroup of pure positive
+dilations in $L_h$. Define the period module and its multiplier
+ring by
+\[
+ P_v=\{\ell(v):\ell\in\Lambda_{\rm van}^{*}\}\subset\R,\qquad
+ \mathcal O_v=\{u\in\R:uP_v\subseteq P_v\}.
+\]
+Then $L(v)$ is abelian, and there is an embedding
+\[
+                L(v)/R\ \lhook\joinrel\longrightarrow\
+                \{u\in\mathcal O_v^\times:u>0\}.
+\]
+In particular $L(v)/R$ is free abelian of finite rank. If the only
+positive unit of $\mathcal O_v$ is $1$, the stabilizer is exactly
+the pure radial subgroup.
+\end{corollary}
+\begin{proof}
+Each $b\in L(v)$ sends the chosen basepoint of the ray to its
+dilate $D_t$ for a unique $t=t(b)>0$, and $t$ is multiplicative
+because all induced base maps commute with dilations. Match target
+and source markings by transport along this ray. Then $A_bv=tv$.
+The normalized lattice automorphism $S_b=A_b/s(b)$ satisfies
+$S_bv=(t/s(b))v$. Evaluating covectors on this identity gives
+$(t/s(b))P_v=P_v$, using also $S_b^{-1}$. When $t/s(b)=1$,
+the rational independence of the entries forces $S_b=I$. Thus
+$b$ agrees near the chosen point with $D_{s(b)}$, and the maps
+agree everywhere by continuation on the connected smooth base
+and continuity on its closure. Conversely $t=s(b)$ for every
+pure dilation. The same argument with $A_b$ shows that $t=1$
+forces $b=\mathrm{id}$, so $t$ embeds $L(v)$ into the positive
+reals.
+
+The unital ring $\mathcal O_v$ embeds in
+$\operatorname{End}_{\Z}(P_v)$ by multiplication. It is a finite
+free abelian group and a domain, so it is an order in its
+finite-dimensional field of fractions over $\Q$. The units of
+this order form a finitely generated abelian group by the unit
+theorem. The chosen real embedding makes its positive units
+torsion-free, proving the assertion.
+\end{proof}
+
+\section{Base maps differentiable at the origin}
+Return to rank two. Write $L_h$ for the group of induced base maps, and set
+\[
+ R_X=\{a>0:D_a\in L_h\}.
+\]
+Let $J_X$ denote the image on $B$ of conformal and anticonformal
+automorphisms of $C$. Their actions are $q\mapsto f^*q$ and
+$q\mapsto\overline{f^*q}$ respectively. Both lift on $Y$ by
+precomposition of the representation, by conformal invariance of
+harmonicity and the transformation law of the Hopf differential.
+
+\begin{corollary}\label{at-origin}
+The subgroup of $L_h$ whose elements are real differentiable at
+the origin in the ordinary vector space $B$ is precisely
+\[
+                \{D_a:a\in R_X\}\times J_X .
+\]
+In particular its holomorphic subgroup has the same description
+with $J_X$ replaced by the image of the holomorphic automorphisms
+of $C$. One has $\{1\}\subseteq R_X\subseteq\Q_{>0}$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main} gives $b(sq)=s b(q)$ for all $s>0$ and
+$b(0)=0$. Thus differentiability at $0$ gives $b(q)=d b_0(q)$,
+an invertible real linear map preserving $\Delta$.
+
+We show that such a real linear map is complex linear or conjugate
+linear. Identify the real dual of $B$ with $B^*$ by taking real
+parts of complex linear functionals. At a smooth point of $\Delta$
+the real conormal plane is then the underlying real plane of a
+complex line. For $g\ge3$ the closure of the family of these
+lines, viewed in $\mathbb P(B^*)$, is the bicanonical image of $C$.
+Indeed at a differential with a single double zero at $z$, a
+first-order perturbation is tangent to $\Delta$ precisely when
+it vanishes at $z$. This gives the bicanonical evaluation line.
+The single-double-zero sections are dense, and the incidence of
+such sections with their double zeros is dense in the irreducible
+incidence variety, so these evaluations are dense on the curve.
+Equivalently, this is projective biduality for the bicanonical
+curve \cite[Proposition 4.2]{BGM}. For $g=2$ the conic component
+of the projectivized discriminant of binary quadratics contributes
+the dual conic to the conormal family. The six plane components
+give its six distinguished points of evaluation at the branch
+values. They lie on that same dual conic. A real linear
+automorphism preserving $\Delta$ permutes the six planes since
+they are the maximal real linear subspaces of dimension four
+contained in $\Delta$. Indeed each such subspace must lie in one
+component by the real polynomial identity principle. A linear
+space contained in the quadratic cone has complex span totally
+isotropic for its nondegenerate ternary quadratic form, so has
+real dimension at most two.
+
+In both cases the conormal family gives a nondegenerate complex
+projective curve $C_0\subset\mathbb P(B^*)$. The inverse transpose
+$T$ of $b$ over the reals permutes the underlying real planes of
+the lines in $C_0$. Split $T=T_1+T_2$ into complex linear and
+conjugate linear parts. If both are nonzero, on a nonempty open
+subset of $C_0$ neither vanishes, since $C_0$ is irreducible and
+spans. There $T_1v$ and $T_2v$ lie in the same complex line:
+both are complex linear combinations of $T(v)$ and $T(iv)$.
+The map $[v]\mapsto[T_1v]=[T_2v]$ of this open curve is at once
+holomorphic and antiholomorphic, hence locally constant. This
+contradicts the injectivity of $T$ on the family of real planes.
+Thus $T$, and hence $b$, is complex linear or conjugate linear.
+
+For $g\ge3$ the induced projective map on $C_0$ gives a conformal
+or anticonformal automorphism of $C$ via the bicanonical
+embedding. In genus two the induced map of the conic permutes
+the six branch values, hence lifts to such an automorphism of its
+hyperelliptic double cover. This last assertion also holds in the
+antiholomorphic case by viewing the action as a holomorphic map
+from the conjugate marked sphere. Choose the corresponding
+pullback or its inverse so its conormal action agrees with $T$.
+After composition with its inverse, the resulting map is complex
+linear and its dual fixes every point of $C_0$ projectively.
+A linear map with this property is scalar, since the irreducible
+nondegenerate curve cannot lie in a finite union of proper
+projective eigenspaces. The remaining scalar has a lift and hence
+is $a^2$ with $a\in\Q_{>0}$ by \cite[Theorem 1]{scalars}.
+By definition $a\in R_X$. Conversely all maps displayed in the
+statement lift. The two factors commute and intersect trivially,
+since $J_X$ is finite and a positive real scalar of finite order
+is the identity.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{AS} S. Artstein-Avidan and B. A. Slomka,
+\href{https://arxiv.org/abs/1604.01762}{The fundamental theorems of
+affine and projective geometry revisited}.
+\bibitem{Bar} D. Baraglia,
+\href{https://arxiv.org/abs/1612.01583}{Monodromy of the
+$\mathrm{SL}(n)$ and $\mathrm{GL}(n)$ Hitchin fibrations}.
+\bibitem{Janssen} W. A. M. Janssen,
+\href{https://doi.org/10.1007/BF01458708}{Skew-symmetric vanishing
+lattices and their monodromy groups}, Math. Ann. 266 (1983), 115--133.
+\bibitem{BMbraid} T. Brendle and D. Margalit,
+\href{https://arxiv.org/abs/1410.7416}{The level four braid group},
+revised version including the correction.
+\bibitem{algsquares} \emph{Algebraic automorphisms descending through the
+harmonic Hitchin map},
+\nolinkurl{algebraic_automorphisms_descending_through_the_harmonic_hitchin_map.tex}.
+\bibitem{BGM} I. Biswas, T. L. G\'omez and V. Mu\~noz,
+\href{https://arxiv.org/abs/1202.2961}{Automorphisms of moduli
+spaces of vector bundles over a curve}.
+\bibitem{scalars} \emph{Complex scalars lifting the harmonic
+Hitchin map}, \nolinkurl{complex_scalars_lifting_the_harmonic_hitchin_map.tex}.
+\bibitem{Duc} A. Ducros, \href{https://arxiv.org/abs/1107.4259}{Families
+of Berkovich spaces}, Ast\'erisque 400 (2018).
+\bibitem{GJR} W. Gubler, P. Jell and J. Rabinoff,
+\href{https://arxiv.org/abs/2111.05741}{Forms on Berkovich spaces
+based on harmonic tropicalizations}.
+\bibitem{units} \emph{Analytic units for periods of reduced building
+spectra}, \nolinkurl{analytic_units_for_periods_of_reduced_building_spectra.tex}.
+\bibitem{dim} \emph{Local dimension and an exact fixed-scale period-rank
+criterion}, \nolinkurl{local_dimension_and_exact_fixed_scale_period_rank_criterion.tex}.
+\bibitem{degree} \emph{A compactly supported degree argument for
+fixed-scale Hitchin images},
+\nolinkurl{fixed_scale_hitchin_image_by_compactly_supported_degree.tex}.
+\bibitem{periods} \emph{Period polyhedra and classical lifts at a
+fixed prime}, \nolinkurl{period_polyhedra_and_classical_lifts_at_a_fixed_prime.tex}.
+\bibitem{images} \emph{The rank-two complex and mixed-characteristic
+Hitchin images}, \nolinkurl{rank_two_mixed_characteristic_image_equality.tex}.
+\end{thebibliography}
+\end{document}

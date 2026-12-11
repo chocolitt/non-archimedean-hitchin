@@ -1,0 +1,206 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathrsfs,microtype}
+\usepackage[letterpaper,left=1in,right=1in,top=1in,bottom=.93in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{link}{RGB}{0,49,99}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,pdftitle={Mathematical review of The non-archimedean Hitchin map and integrality of rigid local systems}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The non-archimedean Hitchin map and integrality of rigid local systems}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\V}{\mathbb V}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\entry}[2]{\par\medskip\noindent\textbf{#1.}\enspace{\small\color{link}#2.}\enspace\ignorespaces}
+\newcommand{\pagehead}[2]{\clearpage\phantomsection\pdfbookmark[1]{#1}{#2}\noindent{\Large\bfseries #1\par}\medskip\noindent\ignorespaces}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Findings}{findings}
+\begin{center}
+{\Large\bfseries A review of the proof of integrality and\\[2pt] the spectral correspondence\par}
+\smallskip
+{\small\texttt{integrality-shorter.tex}\quad$\cdot$\quad 10 December 2026\quad$\cdot$\quad SHA-256 prefix \texttt{be11ac2fb838311f}\par}
+\end{center}
+\noindent
+I found no counterexample to Theorems A--F or obstruction to completing their proofs. My strongest conclusion concerns integrality. Once the expansion in Lemma~6.1.1 and the homotopy invariance in Lemma~6.2.1 are in place, one can construct the required family of representations directly. Page~\pageref{direct} gives the argument. In particular the existence and uniqueness of a continuation for an \emph{arbitrary} microlocal sheaf can be set aside when checking Theorems A, B and F.
+
+\entry{Where the proof needs particular care}{\S\S4--6}
+There are three successive questions. Do the projections converge, even over a field with dense value group? Do only finitely many changes with bounded parameter occur on a general path, even if their norms tend to zero? Can one prescribe the changes on a wall from flatness and the changes already known? The answers use different arguments. I give details of the first on page~\pageref{proj}, of the second on page~\pageref{support}, and of the third on page~\pageref{forward}.
+
+The most important qualification is at line~1463. Uniqueness requires agreement on the part of the wall where the \emph{moving} parameter is less than~$A$. The last sentence of Lemma~6.3.2 supplies this condition. The other conditions alone admit several solutions, even for two ordinary sheets. At lines~1259 and~1496--1502 two identifications of limiting subspaces deserve explicit proofs. Both follow from data already constructed. The comparison of energies used at line~2202 also follows from local minimality. I give a direct proof on page~\pageref{energy}.
+
+\entry{Corrections to the introduction}{Lines 99 and 253--258}
+The action on polystable Higgs bundles at line~99 is by nonzero scalars. For example, on a curve of genus at least two take $E=K_C^{1/2}\oplus K_C^{-1/2}$ and the Higgs field with only the identity $K_C^{1/2}\to K_C^{-1/2}\otimes K_C$ nonzero. The only saturated invariant line is $K_C^{-1/2}$, of negative degree, but $(E,0)$ is unstable. The proof uses only nonzero scalars.
+
+ \href{https://arxiv.org/pdf/2601.07933\#page=7}{Lam--Litt, Question~1.3.3}, concerns containment of Hopf differentials in the span of the quadratic Hitchin image for $\mathrm{SL}_n$. I would describe that question as motivation for the equality of full images in Theorem~C. The historical account of the earlier square-root argument also needs a twist and a distinction between numerical and actual square roots. Page~\pageref{historical} gives explicit tests.
+
+\entry{Scope of the review}{Lines 1--2292}
+I read the named source, including the six main theorems, the proofs of the 42 lemmas and 13 propositions, the examples and the dependencies between sections. Three additional AI readers checked overlapping parts independently. I compared selected external inputs with their statements and rebuilt the 63-page paper separately. The final log had no warnings or unresolved references. This is a mathematical reading, without formal verification. I have not re-proved the external theorems or audited the separate historical Floer construction.
+
+\pagehead{1. A direct check of the integrality argument}{arithmetic}\label{direct}
+The following deduction of the family used in Proposition~7.3.2 tests how much of Theorem~D the arithmetic actually needs. Use the field $F$ of \S2.1, a harmonic metric on $\V$ of spectral cycle $Y$ and $\theta\in\Theta_Y$. Put $c=\cos\theta>0$ and choose a homomorphism $\sigma\colon\R\to F^\times$ with $v\sigma=\id$. For $s>0$ put $\chi_s(d)=\sigma((s-1)d)$.
+
+\entry{Weight the expansion}{Lines 1336--1391 and 1684--1689}
+For any two general points $x,x'$ and a general path $\gamma$ between them define a map $U_s(\gamma)\colon\V_x\to\V_{x'}$ by
+\begin{equation*}
+ U_s(\gamma)=\sum_Z\chi_s(\re Z)\,\mathsf T_Z(\gamma)
+ =\sum_{\widetilde\gamma}\chi_s\bigl(\re Z(\widetilde\gamma)\bigr)B_{\widetilde\gamma}\,.
+\end{equation*}
+For a lift with changes of parameters $a_j$, put $d=\re Z(\widetilde\gamma)$. If $\gamma$ has length $l$, then $d\ge-Cl+c\sum_j a_j$ and $\|B_{\widetilde\gamma}\|\le e^{-d}$. Lemma~5.4.1 gives only finitely many terms below each bound on $d$. The weighted terms have norm at most $e^{-sd}$. This proves unconditional convergence for every $s>0$, including $s<1$.
+
+By Lemma~6.2.1 the first sum depends only on the homotopy class. Concatenation of lifts gives convolution of the coefficients, and $\chi_s$ is multiplicative on sums. The same finiteness justifies regrouping the double series. Terms with different sheets at the join compose to zero. The constant path gives the identity, so reversal gives the inverse. Fixing an orthonormal frame at $x$ gives representations $\rho_s$ with $\rho_1=\rho$ and $\|\rho_s(\gamma)^{\pm1}\|\le e^{sCl}$.
+
+\entry{The determinant and the component}{Lines 1691--1710}
+Truncate at the same crossings in both expansions. Each crossing is triangular in an order extending its directed arrows, since a cycle would have a positive aligned period. Its diagonal blocks are unchanged isometries. Between crossings a lift of real integral $d'$ on a sheet of multiplicity $m$ changes the determinant by the factor $\chi_s(md')$. In orthonormal frames $md'$ is the valuation of the unweighted determinant on that block. The unweighted determinants converge to a nonzero limit, so their valuations are eventually constant. Thus the limiting determinant ratio is $\chi_s(v(\det\rho(\gamma)))$. In particular finite-order determinant is preserved.
+
+For any polynomial in generator and inverse entries, a nonzero grouped series has a least exponent $d_0$. After division by $\chi_s(d_0)$ the remaining terms tend uniformly to zero as $s\to\infty$ by the coefficient bound at line~1702. Hence all equations of a component visited for unbounded $s$ vanish for every $s$. The choice of a point on just one component at line~1732 is essential.
+
+\entry{All finite places}{Lines 1732--1772}
+Use Lemma~7.3.1 for a point of the representation scheme, even a nonsplit extension. After diagonal conjugation its transition maps are uniformly within distance $<1$ of isometries on the finite cover. The compact polydisc argument as $s\downarrow0$ gives an integral point in the same matrix coordinates at each finite place, including the inverse entries. \href{https://math.uchicago.edu/~shmuel/lg-readings/Rumley.pdf\#page=2}{Rumely's Theorem~1} applies to the fixed geometrically irreducible affine model. Saturated intersections with the lattice have projective successive quotients whose direct sum is free. An isolated point of the finite-order determinant locus descends to a zero-dimensional component over $\overline{\Q}$, giving B even if its local ring has nilpotents. For F use the representation scheme before semisimplification. On the chosen component containing a faithful complex point, the equation killing any fixed nonidentity element cuts out a closed set of empty interior in a smooth integral ball. Apply Baire there.
+
+\pagehead{2. The finite splittings and their limit}{projections}\label{proj}
+Proposition~4.1.4 needs both the strict improvement of Lemma~4.4.1 and the estimate of Lemma~4.5.1. I checked their quantifiers separately. The point is to compare one construction with \emph{every} sufficiently accurate competitor.
+
+\entry{The first splitting}{Lines 901--950}
+For a cut after whole groups of sheets, the lower exterior bound is the increment of the real part of a single sum of primitives. In a regular chart an exterior coordinate attaining that bound continues to do so, since its derivative is least in every direction of the cone. The minimum increment is a continuous function of the endpoint norms by the exterior operator norm formula. Thus translation past the exceptional set preserves attainment, even if the minimizing vectors in the translated problems have no convergent subsequence.
+
+In the resolved orthant of line~938 the unit contributes $O(r)$ to the logarithmic derivative. The monomial contributes at least $1/2$ on the second segment and at least $1/t$ on the first. The order is therefore strict away from the initial endpoint. A single basis orthogonal at the two fixed ends works for every intermediate point. One takes limits at the boundary only after establishing the norm identities.
+
+\entry{The square system}{Lines 964--990}
+On an arc the unknown for an unordered pair has $m_y m_z$ entries, directed from lower to higher real part. At a marked point where only the real parts for this pair agree there are twice this many equations. Where the transverse values agree there are none. The two exceptional counts are both $2n$ for winding number $n$, including after the power map. A simultaneous event for several pairs is counted once per pair. In the homogeneous problem the shear preserves the weight filtration at angle zero. Rotation on the circle and intersection of the two nearly opposite flags force the shear to preserve each summand. Its off-diagonal part is therefore zero.
+
+\entry{The uniform estimate}{Lines 1009--1065}
+At line~1013 one may first refine $P$ by the fixed $P^0$, independently of $Q$. This makes the comparison at line~1039 literal on each open face. A newly introduced face of $P$ has identity comparison. In the substitution formula the error is at most $\max(e(Q),\delta^2)$, since all discarded products contain two small factors or one error block for $Q$.
+
+Before stopping, every multiplying block has norm $>\epsilon$. Comparison with $P^0$ then fixes its norm and its aligned primitive increment. Along a branch the transverse level is constant, while the real coordinate strictly increases between crossings and never decreases at a substitution. Uniform finiteness counts the points on the lifted level meeting the arcs. Strict increase prevents revisiting a lifted point. Merely counting the faces would be insufficient. The annulus choice supplies a common $l>0$ independently of $P$ and $Q$.
+
+If $d_*=\inf e(P)>0$, take $\delta=e(P)$ close enough to $d_*$ that $\max(\delta^2,e^{-l}\delta)<d_*$. The \emph{same} $P'$ satisfies $e(P')\le e(Q)$ for every $Q$ with $e(Q)\le\delta$. Hence it attains $d_*$, contrary to strict improvement. No discreteness of the value group enters.
+
+\pagehead{3. Support and finiteness of the changes of sheets}{support}\label{support}
+The issue for dilation is whether very small matrix entries can occur at arbitrarily many crossings of bounded parameter. A positive lower bound on the norm of a block is useful for detecting it, but cannot by itself answer this question.
+
+\entry{Which group contains a reduced sheet?}{Lines 924--928 and 1259}
+Let $R_q$ be the fixed parallel projection onto the group specializing to $q\in S_p$. Preservation of the rotated flags implies that $\overline R_q$ at $p$ preserves every reduced sheet summand. To identify its action, take an ordinary point $x$ inside the chamber and an orthogonal basis adapted to the splitting $P$ there. The extremal exterior minors in Lemma~4.3.1 show that the reduction of the group at $x$ is the sum of the ordinary reductions belonging to $q$. The same holds for the complementary groups. Thus at $x$ the diagonal block $P_yR_qP_y$ acts on the reduction of the $y$-summand by $\mathbf 1_{S_{x,q}}(y)$.
+
+To pass from a basis orthonormal at $p$ to one orthonormal at $x$, each vector on that summand is multiplied by the same scalar of absolute value $e^{h_y(x)}$. It cancels in the diagonal block. This proves the same assertion at $p$, and the invariance already proved eliminates the other blocks. This supplies the implication needed to start the induction at norm one.
+
+\entry{A fixed threshold}{Lines 1261--1280 and 1293--1305}
+For a forbidden pair at norm $0<s<1$, a term involving only factors of norm $>s$ has norm $<s$ by concatenation. Every remaining term surviving reduction at scale $s$ has exactly one factor of norm $s$. All other factors have norm one and preserve the groups on reduction. The resulting contributions add in a fixed space of maps. The direct sum of Lemma~5.3.5 separates them even when several pairs cross together.
+
+For a block of norm $n$ and parameter $a\le A$ put $k=ne^{ca}$. Follow it backwards using a single splitting of error $<ke^{-cA}/10$. Along an arc the product of the norm and $e^{c a}$ is constant. At a vertex let $a_v,n_v$ be the limiting parameter and norm of the block being followed. The selected factors satisfy $\sum_i a_i=a_v$ and $\prod_i n_i\ge n_v$. Since $n_i e^{ca_i}\le1$, each $n_i e^{ca_i}\ge n_v e^{ca_v}\ge k$. Consequently $n_i\ge ke^{-cA}$ throughout the tree. This explains why the approximation never ceases to detect a needed block.
+
+\entry{Uniformity as $k$ tends to zero}{Lines 1307--1315}
+On an annulus $r_1\le |w|\le r_2$ let $\mu>0$ bound the absolute values of the restricted differences below. For a stopping radius in $[r_-,r_+]\subset(r_1,r_2)$ the decrease before exiting is at least $\mu(r_--r_1)$. The remaining parameter is at least $\mu\min(r_--r_1,r_2-r_+)$, by temporarily continuing to an annulus boundary. Taking minima over the finite cover bounds the depth and the number of exits per disk independently of $k$. Marked leaves contribute zero to $Z-f_H$. Switching disks on the same lifted face changes this constant only by a value of $f_H-f_{H'}$. There are finitely many such values. This proves the required finiteness without a lower bound on the original norm.
+
+\entry{Zero relative periods}{Lines 1276--1279 and 1315}
+Distinct ordinary points may be joined by a path of integral zero. Exclusion of nonzero aligned periods alone does not rule this out. For an actual change with positive limiting norm, the assertion at the new center would also give a \emph{positive} aligned integral if the two limiting sheets were distinct. Subtracting the zero integral now gives the contradiction. It is essential here to follow changes with nonzero coefficients.
+
+\pagehead{4. Continuation through a multiple crossing}{forward}\label{forward}
+Lemma~6.3.2 determines blocks of a new central parameter $A$ on a box. The two parameters in the lemma have different roles. The central parameter is $|d_{q'q}|$ at the chosen center $p$, while the moving parameter on a wall is $a=|d_{q'q}+H(z)-H(y)|$.
+
+\entry{The uniqueness condition}{Lines 1462--1469 and 1476--1486}
+I would include the last sentence of the statement in the uniqueness clause. At an ordinary point with two sheets and one active wall of central parameter $A$, one can put $1+bE_{21}$ on a positive crossing and $1-bE_{21}$ on a negative crossing. In parallel frames any sufficiently small $b$ obeys the bound. Every loop has identity product, and the blocks of central parameter $<A$ are unchanged. Such a box occurs on the two graphs of $0$ and a form $\alpha$ near a simple zero, at an ordinary point where the primitive difference based at that zero is $Ae^{i\theta}$. The known values where $a<A$ fix $b$. This is precisely the information used near $s_1=-\delta$.
+
+\entry{Reusing finiteness}{Line 1467}
+Start at $a_0<A$ and choose $a_0<b<A'<A$ once for the entire backward tree. At an unmarked vertex the circuit identity modulo central parameters $>b$ expresses the outgoing comparison through the other crossings. An immediate backtrack supplies its inverse in this quotient. Every chain contributing to the chosen block has total parameter at the vertex at most $a_0$. Thus no factor meets the cutoff, and one uses the two annulus bounds of page~\pageref{support}. A small rectangle across a clean piece of a candidate wall forces the block to be constant across an artificial subdivision, including when one value is zero.
+
+\entry{The exceptional vertical segments}{Lines 1496--1502}
+A reference segment may lie in the discriminant. At a point $w$ of this segment, group the summands from a nearby ordinary chamber by their limiting transverse values at $w$. Every incident comparison preserves these groups. Sheet permutations at a collision also preserve them. Hence they give well-defined subspaces of $W_q$ and $W_{q'}$. Decompose $\Hom(W_q,W_{q'})$ by the sign of the difference of transverse values. The ordered difference-quotient estimate of line~1215 moves the whole zero part $M_w$ from negative to positive at $w$. This proves the required direct sum even on that segment.
+
+Choose the short interval about each tie and its transverse neighborhood so that only strata incident to that tie occur. Every factor in the two short products and their endpoint comparisons respects the limiting groups there. Flatness in the smaller blocks leaves only a difference in $M_w$. In the constant $W$ coordinates the diagonal transports act by the identity on this difference. Thus the differences add, and agreement of the total products forces each to vanish. This gives flat frames between the ties and the claimed comparison on every open face.
+
+\entry{Transport after dilation}{Lines 1541--1553 and 1639--1652}
+There is also a direct check of the componentwise dilation used for Theorem~C. Keep the original norm at each general point and compare these norms by the maps $U_s$ of page~\pageref{direct}. In the resulting local system their variation is bounded by $sCl$ along a path of length $l$, by the estimates in both directions. Hence they extend locally Lipschitzly. Near an ordinary point no change has parameter below some $\eps>0$. The difference between $U_s$ and its sum over lifts without changes has norm at most $e^{sCl-sc\eps}$. For $2Cl<c\eps$ this is less than $e^{-sCl}$, a lower bound for the least expansion of that sum. The two maps therefore induce the same norm. The individual summands have increments $s\re\int\lambda$, which gives the desired apartment and spectral cycle. Removability as in Lemma~2.4.1 and semisimplification finish this check. 
+
+\pagehead{5. Recovering the microlocal sheaf}{recovery}
+For Theorem~D the assignment in both directions has to recover the prescribed changes, including at the discriminant. I checked this separately from the arithmetic deduction on page~\pageref{direct}.
+
+\entry{The representative of a germ}{Lines 621--669}
+The finite cosphere fiber is exactly the hypothesis of \href{https://arxiv.org/pdf/2007.10154v4\#page=32}{Nadler--Shende, Proposition~7.9}. The decomposition there is in the quotient by locally constant complexes. Taking the cofiber of evaluation from the top stalk kills those complexes and gives a representative vanishing at the top. This explains why the decomposition can be used to split the successive quotients in line~641. For the sheaf on the open lower half-line the shift by $[1]$ is required to obtain the microstalk in degree zero.
+
+The cone in \href{https://arxiv.org/pdf/2505.10364\#page=6}{Schapira, Lemma~2.6}, is closed. Line~665 uses its interior together with the origin. For any open set $B$ the two sums $B+C$ and $B+\overline C$ are equal. Move a point of $B$ slightly upwards and its cone vector equally far downwards. Thus the topologies agree and the polar estimate is unchanged. This applies at line~1860 as well.
+
+\entry{Extracting a coefficient}{Lines 1371--1413}
+After fixing a cutoff and shrinking about $p$, all retained terms between two fixed endpoint sheets have integral $d_{q'q}+H(z)-H(y)$, whenever such a term exists. Consequently the estimate for the entire transport bounds the error for each coefficient separately on a small rectangle. The grid in line~1388 can be taken with comparable side lengths, with perturbations smaller than the mesh and of total added length less than one. The intermediate row paths have bounded length. Ultrametricity prevents an error proportional to the number of rectangles.
+
+For exact recovery choose $b<A$ and $2\sup|H|<c(A-b)$. An omitted change then contributes real part $>cb$ after subtracting its endpoint correction. All retained changes have nonnegative corrected real part. No omitted term can occur in the coefficient under consideration. Taking $b=0$ recovers the diagonal transports and the $W_q$ without any assertion of local constancy of the limiting projections.
+
+\entry{Changing the center and descending}{Lines 1520--1526 and 1558--1609}
+At a nearby center the integral of a chain acquires just the difference of the endpoint primitives. Hence a chain excluded by the strict separation at line~1520 cannot contribute to a required block there. Every factor of a contributing chain has new central parameter at most the total. This justifies changing the quotient in the circuit identity.
+
+In Lemma~6.4.1 the number of chamber intervals can grow with the bound $A$. On any one chart the operator norms are uniformly equivalent to a fixed flat norm. Subdivision into short intervals and the ultrametric inequality therefore bound the error of the transported projections by $O(e^{-cA})$ independently of the number of intervals. In particular the same projections are recovered even if the lengths of the paths chosen inside the chambers are unbounded as $A$ grows.
+
+The two field embeddings used for descent have equalizer $K$. Multiplicativity follows from \href{https://arxiv.org/pdf/1302.1381\#page=3}{Ben Yaacov, Theorem~9}, also for a trivial base valuation. The finite-dimensional linear-form estimate supplies nondegeneracy. For the reverse construction each correction uses only projections and maps over the original field. Completeness puts the limits there. The shear arguments compare morphisms for different choices of metric or norm, including identity maps.
+
+\pagehead{6. The curve criterion and comparison of images}{images}
+Theorem~E concerns actual representations over a given local field. Theorem~C allows analytic points and therefore arbitrary completed residue fields. The distinction matters already for the periods of one differential.
+
+\entry{Necessity and sufficiency on a curve}{Lines 1782--1894}
+An orthogonal basis over $k$ has an intrinsic multiset of heights modulo $\Gamma=v(k^\times)$, with multiplicities given by the residue quotients at line~1793. On an overlap the generic matching pairs equal real analytic functions modulo the discrete group $\Gamma$. It therefore respects their derivatives. Summing in one spectral group gives the primitive modulo $\Gamma$ of $m_\alpha\re\lambda_\alpha$. The exceptional set of Hausdorff dimension zero can be avoided by translating each of a finite number of generating curves in a transverse interval.
+
+On one analytic branch the extra turn used in the flag construction is justified by $m>e$ on the normalized space of pairs. The common opposite flag exists even over $\mathbb F_2$, since two proper linear subspaces cannot cover a vector space. Taking determinants through the crossings gives the sign $(-1)^{n-1}$. Riemann--Hurwitz makes the signs satisfy the meridian relation. Independent rescalings of the branch lattices explain why no condition on periods obtained by switching branches is needed. Finally an Eisenstein extension of degree $m_\alpha$ gives value group $m_\alpha^{-1}\Gamma$. After restriction of scalars there are $m_\alpha$ conjugates with the same spectral cycle, also in the wildly ramified case.
+
+\entry{The limiting coefficients}{Lines 1919--2014 and 2124--2164}
+The minors give convexity of all partial sums of the ordered vector distance, with equality for the total. Majorization gives the factor two in the energy estimate. The pullback convergence used in \href{https://intlpress.com/site/pub/files/_fulltext/journals/cag/1997/0005/0002/CAG-1997-0005-0002-a004.pdf\#page=46}{Korevaar--Schoen, Theorem~3.11}, includes the iterated geodesic points. The common Lipschitz bound gives their equicontinuity and the required bound for energy near the boundary. To apply the theorem on a fixed ball, local minimizers agree with their Dirichlet replacements there by subharmonicity of the distance.
+
+For a real tangent direction the highest Fourier coefficient of the degree-$j$ elementary symmetric function extracts the holomorphic coefficient with factor $2^{-j}$ and the usual characteristic-polynomial sign. In the Hermitian argument the quotient norms of the flag record exactly the diagonal entries in an adapted orthonormal frame. Equality of limiting energies removes the off-diagonal entries in $L^2$. The normalization $2\phi$ is thus consistent with the ray $n\phi/2$. \href{https://arxiv.org/pdf/2502.01395\#page=33}{Sagman--Smillie, Proposition~8.10}, is used for this fixed ray. The approximating representations in the other direction require the separate energy bound on the next page.
+
+\entry{Continuity and properness}{Lines 2030--2071}
+If the weighted coefficient norm tends to infinity along a convergent sequence, rescaling makes all limiting eigenvalues units. This uses the characteristic polynomials for both a word and its inverse. The trace pairing is applied on the full matrix algebra of each simple constituent, where it is nondegenerate even when the characteristic divides the rank. The resulting bounded semisimplification contradicts the normalized coefficient norm one. For the bounded case the limiting seminorm identifies the completed residue field. \href{https://arxiv.org/pdf/1105.0250}{Poineau's Th\'eor\`eme~5.3} permits the sequential test. Bounded generator displacements give a compact polydisc before passage to the quotient, proving properness.
+
+\pagehead{7. The energy and the change of place}{energy}\label{energy}
+The comparison in Theorem~C uses a global energy bound on a curve after a definition of harmonicity by local minimization. Here are details for that passage and for the change of field.
+
+\entry{Local and global minima}{Lines 295--305 and 2198--2202}
+\href{https://arxiv.org/pdf/2408.02783}{Breiner--Dees--Mese, Theorems~1.1, 1.3 and~7.5}, give the regularity, pluriharmonicity and fixed-ray alternative used in \S2.1. For a simple summand the reduced building has no invariant point at infinity, as such a point gives a proper invariant flag. The determinant supplies the central factor. To infer the equivariant comparison at line~2202 directly from local minimality one can use the following calculation.
+
+Let $u$ be the equivariant locally minimizing map and $v$ a Lipschitz equivariant competitor on the universal cover of a compact manifold. Take a smooth partition of unity $\psi_1,\dots,\psi_N$ subordinate to balls on which $u$ minimizes, pulled back from the quotient. Put $u_i=[u,v]_{t\psi_i}$, where brackets denote geodesic interpolation and $0<t<1$. Local minimality gives $E(u_i)\ge E(u)$ on the quotient.
+
+For nearby points $x,y$ write $A=d(u_x,u_y)^2$, $B=d(v_x,v_y)^2$, $C=d(v_x,u_y)^2$, $D=d(u_x,v_y)^2$, and $R_x=d(u_x,v_x)^2$. Put $a=t\psi_i(x)$ and $b=t\psi_i(y)$. Applying the squared distance inequality twice in the $\mathrm{CAT}(0)$ target gives
+\begin{align*}
+ d(u_i(x),u_i(y))^2\le{}& A+a(C-A-R_x)+b(D-A-R_y)\\
+ &+ab(A+B-C-D+R_x+R_y)+(a-b)(aR_x-bR_y)\,.
+\end{align*}
+Sum over $i$. The quadrilateral inequality $C+D\le A+B+R_x+R_y$ bounds the sum of the linear terms by $t(B-A)$. Its other ordering gives $R_x+R_y\le A+B+C+D$, so the coefficient of $ab$ is at most $2(A+B)$. The last term is $O(t^2 d(x,y)^2)$ by Lipschitz continuity on the compact quotient. Passing to speeds and integrating gives
+\begin{equation*}
+ 0\le\sum_i\big(E(u_i)-E(u)\big)\le t\big(E(v)-E(u)\big)+O(t^2)\,.
+\end{equation*}
+This proves the comparison with the coned triangulation used at line~2202. Equivalently, at the finite place one may use a minimizing metric on the curve and recover the same coefficients by independence.
+
+\entry{Recovering the original character}{Lines 2169--2223}
+A normal crossings model simultaneously monomializes each finite list of tests. The units remain bounded above and away from zero near the chosen closed point at the chosen place. Diagonalization over all nonzero elements of the countable algebra embeds its fraction field isometrically in the limit field. The changes of basis can destroy convergence of the original entries, but traces survive. In characteristic zero they determine the semisimplification. Surjectivity on fundamental groups and injectivity on symmetric differentials then give the assertion on $X$.
+
+\pagehead{8. The earlier square-root argument}{historical}\label{historical}
+The two mathematical points below concern the account at lines~257--258. The current proofs do not use the proposed historical constructions. In particular the proof of the comparison in \S9 does not use a result from Floer theory.
+
+\entry{Which extension gives the half-canonical class?}{Line 257}
+Suppose the full spectral cover $\pi\colon Y\to X$ is smooth and reduced. Write $R=\sum_i(e_i-1)R_i$ for its ramification divisor. Assume that the residue field is finite of odd characteristic. For a residual line with meridian $(-1)^{e_i-1}$ choose a character of the multiplicative group of the residue field taking $-1$ to $-1$. Use the convention that residue $\alpha$ gives monodromy $\exp(-2\pi i\alpha)$. The Deligne extension $D$ with residues in $[0,1)$ has residue $1/2$ for even $e_i$ and zero for odd $e_i$. The required logarithmic lattice is
+\begin{equation*}
+ M=D\otimes\OO_Y\Big(\sum_i\lfloor e_i/2\rfloor R_i\Big)\,.
+\end{equation*}
+Indeed its residue at $R_i$ is $-(e_i-1)/2$. This computation can be made at the generic points of the divisors and the line extended across codimension two on the smooth variety. For any even $N$ killing the finite monodromy, a horizontal section gives $M^N\simeq\OO_Y(NR/2)$. Hence $2c_1(M)=c_1(\omega_{Y/X})$ rationally. Already for a simply branched curve the unmodified $D$ has degree $-\deg R/2$.
+
+The conclusion for $M$ is numerical. For example, on an elliptic curve take a $\Q_5$-character sending one generator to a primitive fourth root of unity and the other to one. The spectral cover is the zero section. A residual character preserving $-1$ gives a complex line of order four. Its holomorphic square is nontrivial, although $\omega_{Y/X}$ is trivial. This tests the assertion about the particular line produced by the construction.
+
+For the application it suffices to find a numerical square root. The Lagrangian normal bundle identity gives $\operatorname{td}(Y)/\pi^*\operatorname{td}(X)=\exp(-[R]/2)$. Thus Grothendieck--Riemann--Roch gives $\operatorname{ch}(\pi_*M)=\pi_*\exp(c_1(M)-[R]/2)=r$. The converse for a specified line on a disconnected cover would need care. Lines of degrees $1$ and $-1$ on two disjoint graphs on an elliptic curve have pushforward of degree zero without either being a numerical root.
+
+\entry{Which norm sheaf?}{Line 258}
+With the additive norm of \S2.1 the stalk is $\{v:\nu_x(v)>a\}$, or equivalently $\{v:\|v\|_x<e^{-a}\}$. Strictness ensures that these are the stalks of a subsheaf of the flat system. A vector at equality cannot extend to larger nearby heights. Translation by $v(\varpi)$ is identified with multiplication by the uniformizer $\varpi$. In the degree convention of \S3 one takes the shift by $[1]$. At a simple jump the change complex is $[\OO_k\xrightarrow{\varpi}\OO_k]$ in degrees $-1,0$. Its cohomology is the residue line in degree zero. Reducing the sheaf first would give the zero differential and two nonzero cohomology groups.
+
+\entry{Scope of the earlier work}{Line 258}
+The project notes distinguish a conditional argument via localization from a later periodic construction using Floer theory. The latter review discusses the quantization step only. I would specify which construction the historical assertion refers to. The fact that the present argument proves the desired comparison does not verify either earlier route.
+\end{document}

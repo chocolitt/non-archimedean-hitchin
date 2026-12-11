@@ -1,0 +1,202 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbf C}\newcommand{\Q}{\mathbf Q}
+\newcommand{\OO}{\mathcal O}\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Nm}{\operatorname{Nm}}\newcommand{\rk}{\operatorname{rk}}
+\title{Extracting a spectral sheet of odd multiplicity}
+\date{}
+\begin{document}\maketitle
+
+Let $X$ be a smooth connected projective complex variety of dimension
+$n\geq1$, with an ample line bundle $H$. Suppose a zero-Chern
+polystable Higgs bundle $(E,\theta)$ has spectral cycle
+$\sum_i m_i[S_i]$, where the reduced support $S=\coprod_i S_i$
+is smooth and embedded in $T^*X$. The $S_i$ are its connected
+components. Write $\pi_i:S_i\to X$ for the finite projections and
+$R_i=c_1(\omega_{S_i/X})$. The component decomposition splits the
+spectral sheaf, including its nilpotent structure, and splits
+$(E,\theta)=\bigoplus_i(E_i,\theta_i)$. Each summand is a direct
+summand in the nonabelian Hodge category and has vanishing rational
+Chern classes.
+
+\begin{theorem}\label{main}
+For every $i$ there is a line bundle $B_i$ on $S_i$ such that
+\[
+ c_1(B_i)=m_iR_i/2\text{ in }H^2(S_i,\Q),\qquad
+ \Nm_{\pi_i}(B_i)\otimes(\det\pi_{i*}\OO_{S_i})^{m_i}
+       \simeq\det E_i.
+\]
+If $m_i$ is odd, the single sheet $[S_i]$ is realized by a stable
+zero-Chern Higgs bundle on $X$ with determinant $\det E_i$. Thus any
+collection of odd multiplicities may be reduced to one while retaining
+the total determinant. If the resulting trace changes, subtract its
+mean one-form to obtain a trace-free Higgs field.
+
+In particular, for a trace-free smooth multiplicity-one spectral
+cycle $[S]$ and odd $m$, the rank-$m\deg(S/X)$ special-linear complex
+Hitchin image contains $m[S]$ if and only if the rank-$\deg(S/X)$
+image contains $[S]$. Here $m[S]$ means repetition of every sheet.
+\end{theorem}
+
+The spectral sheaf of the given Higgs bundle may have a nonzero
+nilpotent action in the normal directions to $S$. We account for this
+action by specializing it to a nilpotent Higgs field on $S$ itself.
+
+\begin{lemma}\label{degenerate}
+Fix one connected component and suppress its index. There is a
+torsion-free slope-semistable Higgs sheaf $F$ on $(S,\pi^*H)$ of
+rank $m$, with nilpotent Higgs field and
+$[\pi_*F]=[E_i]$ in the integral Grothendieck group $G_0(X)$.
+\end{lemma}
+\begin{proof}
+Choose $q$ so that the $q$th power of the ideal of $S$ in $T^*X$
+annihilates the component spectral sheaf. Its $q$th infinitesimal
+neighborhood is finite over $X$: the reduction is finite, the map is
+affine, and the successive ideal quotients are coherent on $S$.
+Let $A$ be its finite algebra on $X$, and $J$ the ideal of the reduced
+cover in $A$. In $A[t,t^{-1}]$ form the extended Rees algebra
+\[
+          \mathscr A=\sum_{a=0}^{q-1}t^{-a}J^a[t],
+          \qquad J^0=A.
+\]
+This algebra is finite over $\OO_X[t]$ and flat over $\C[t]$ by
+torsion-freeness. Away from zero it is the original algebra. The
+special fibre is $\bigoplus_{a=0}^{q-1} J^a/J^{a+1}$. The embedding
+of $S$ is regular, so this is the algebra over $X$ of the truncated
+normal bundle, with degrees $\geq q$ removed. The cover $S$ is
+projective and the restriction of the Liouville form is a closed
+holomorphic one-form. Hence $S$ is Lagrangian and its normal bundle
+is $T^*S$.
+
+The relative spectrum of $\mathscr A$ is projective over the
+$t$-line, polarized by the pullback of $H$, since it is finite over
+$X\times\mathbb A^1$. On the generic fibre the given pure spectral
+sheaf is Gieseker semistable for this polarization. Indeed its
+submodules are the Higgs subsheaves, and its slope-stable zero-Chern
+summands all have the same reduced Hilbert polynomial. Langton
+semistable reduction for pure sheaves on a flat polarized projective
+family gives a flat extension over a DVR at zero with pure semistable
+special fibre \cite[Theorem~5.10]{Li}. A finite base extension, if made,
+retains residue field $\C$. The special sheaf is supported on the
+truncated cotangent bundle of $S$. Its pushforward along this finite
+thickening to $S$ is a nilpotent Higgs sheaf $F$. It is torsion-free:
+any torsion subsheaf of its underlying module would be preserved by
+the Higgs action and contradict purity. Gieseker semistability on
+the thickening is Gieseker semistability for Higgs subsheaves on $S$,
+so $F$ is slope semistable.
+
+Push the family forward by its finite map to $X$ over the DVR. This
+gives a flat sheaf $\mathscr E$ on $X_{\rm DVR}$ whose generic fibre
+is the constant extension of $E_i$ and whose special fibre is
+$\pi_*F$. For the closed fibre inclusion $j$, localization in $G_0$
+places $[\mathscr E]-[E_{i,\rm DVR}]$ in the image of $j_*$. Its
+derived restriction to $X$ is zero because $j^*j_*=0$: the normal
+line to this principal fibre is trivial. Flatness identifies the
+derived restrictions with the ordinary fibres. This proves the
+integral $G_0$ equality. Comparing ranks gives $\rk F=m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Keep the notation of the lemma. The tangent and normal sequences give
+$[TS]+[T^*S]=\pi^*([TX]+[T^*X])$; consequently
+$\operatorname{Td}(S)/\pi^*\operatorname{Td}(X)=\exp(-R/2)$.
+Set $h=c_1(\pi^*H)$ and $a=c_1(F)-mR/2$. By Grothendieck--Riemann--Roch
+and Lemma~\ref{degenerate}, $\pi_*a=c_1(E_i)=0$ rationally, hence
+$\int_S ah^{n-1}=0$. If $n=1$ this already gives $a=0$. For $n\geq2$
+write $\Delta(F)=2mc_2(F)-(m-1)c_1(F)^2$. The degree-four part of
+the same formula, paired with $c_1(H)^{n-2}$, yields
+\[
+       0=\int_S (a^2-\Delta(F))h^{n-2}.
+\]
+The Higgs Bogomolov inequality gives $\int_S\Delta(F)h^{n-2}\geq0$
+\cite[\S 3.2]{Langer}. The Hodge index theorem for the primitive real
+$(1,1)$ class $a$ gives $\int_S a^2h^{n-2}\leq0$, with equality only
+for $a=0$. Thus $B=\det F$ has $c_1(B)=mR/2$ rationally.
+
+The finite map $\pi$ is flat by miracle flatness. With
+$D=\det\pi_*\OO_S$ one has
+$\det(\pi_*F)=\Nm(B)\otimes D^m$. This is the determinant formula
+for finite flat pushforward on the locally free locus of $F$. The
+exceptional locus of a torsion-free sheaf on smooth $S$ and its
+finite image have codimension at least two, so the line-bundle
+identity extends over $X$. Taking determinants in the integral
+$G_0$ equality of Lemma~\ref{degenerate} gives $\det(\pi_*F)=\det E_i$.
+
+For odd $m$, define the line
+$M=B\otimes\omega_{S/X}^{-(m-1)/2}$. Then $c_1(M)=R/2$ rationally.
+By finite flat duality $\pi_*\omega_{S/X}\simeq(\pi_*\OO_S)^\vee$,
+so $\Nm(\omega_{S/X})=D^{-2}$. It follows that
+\[
+       \det(\pi_*M)=\Nm(M)\otimes D
+             =\Nm(B)\otimes D^m=\det E_i.
+\]
+The Higgs field on $\pi_*M$ is tautological, its Chern character is
+$\pi_*\exp(c_1(M)-R/2)=\deg(S/X)$, and it is stable because its
+generic module is a line over the spectral field. Taking direct
+sums over components proves the extraction assertion. In the other
+direction take $m$ copies of a realizing special-linear system.
+\end{proof}
+
+In particular a smooth spectral cover with non-even $R$ modulo
+integral torsion stays outside the complex Hitchin image after every
+odd repetition, including when candidate Higgs fields are generically
+nonsemisimple along that support.
+
+\section*{Immersed normalizations and fixed-scale realization}
+Theorem~\ref{main} also applies when $S_i$ denote the components of
+a smooth normalization $S$ whose map $g:S\to T^*X$ is an immersion,
+provided its identifications lie over a subset of codimension at
+least two in $X$. We explain the nonreduced spectral module in this
+case. For $\mathcal I=\ker(g^{-1}\OO_{T^*X}\to\OO_S)$ in the
+analytic topology, the thickening on the space $S$ with sheaf
+$g^{-1}\OO_{T^*X}/\mathcal I^q$ is locally the ordinary $q$th
+neighborhood of the corresponding embedded branch. It is finite
+over $X$, as its reduced map is finite and its ideal quotients are
+the coherent sheaves $\operatorname{Sym}^a N_g^*$ on $S$. The finite
+algebra and its ideal algebraize by GAGA on $X$.
+
+At a point of $X$ partition the finite preimage of a small neighborhood
+into branch neighborhoods, one at each normalization point above the
+center, each embedded by $g$. Off the identification locus the
+corresponding parts of the spectral support are disjoint. Their
+idempotents in the Higgs endomorphisms of the locally free bundle
+$E$ extend across the codimension-two locus by Hartogs, and still
+split it into Higgs summands. On each such summand a power of the
+branch ideal acts as zero: this holds generically, hence everywhere
+by local freeness over $X$. For a sufficiently large common $q$ this
+gives a module over the branch thickening above. These local actions
+agree on overlaps by their agreement on the dense open set and the
+same torsion-freeness. GAGA algebraizes the module. Its submodules
+push to Higgs subsheaves, so the Gieseker semistability used in
+Lemma~\ref{degenerate} holds. Its associated graded normal algebra
+is the truncated algebra of $N_g=T^*S$ because the map is locally
+a Lagrangian embedding. The Rees argument and the determinant
+calculation now apply verbatim.
+
+For example, if a trace-free cycle $m[S]$ with $m$ odd is complex
+realizable and its support has such an immersed normalization, the
+single cycle $[S]$ belongs to $B_{\C}$ by extraction and to $B_K$
+for every finite $K/\Q_p$ by \cite{Imm}. Taking $m$ direct copies
+of a realizing building character yields $m[S]\in B_K$. Direct sum
+has this spectral effect at all Berkovich points by continuity from
+classical points. The same conclusion holds if arbitrary additional
+singularities are confined over a subset of codimension at least three:
+the detecting surface of \cite{Imm} gives an immersed normalization,
+where extraction realizes the restricted single cycle on the complex
+side. Its representation extends back to $X$ by the isomorphism on
+fundamental groups. Apply \cite{Imm} on $X$ to that single cycle.
+
+\begin{thebibliography}{9}
+\bibitem{Li} S. Li, \href{https://arxiv.org/abs/1704.03109}{On rigid
+varieties with projective reduction}.
+\bibitem{Langer} A. Langer, \href{https://doi.org/10.1007/s00222-014-0534-z}{Bogomolov's
+inequality for Higgs sheaves in positive characteristic}, Invent.
+Math. 199 (2015), 889--920.
+\bibitem{Imm} \emph{Hitchin image comparison at immersed spectral
+supports}, \path{spectral_support_regular_in_codimension_two.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,185 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\title{Intrinsic complex period ranks and real Hitchin conicity}
+\date{}
+\begin{document}\maketitle
+
+Fix a smooth projective complex variety $X$, a rank $r$, and a finite
+extension $K/\Q_p$. Write $J$ for the full Berkovich determinant-one
+Hitchin image and $B$ for the complex nonabelian Hodge image. Use
+$v(p)=1$ for real periods, so a common positive change of units is
+understood for the holomorphic forms. For each geometric irreducible
+component $V$ of the characteristic-zero Betti space, $J_V$ denotes
+its image at the chosen place, computed after extension of the
+coefficient field. For $b\in J$ put
+\[
+        d(b)=\max\{\dim V:\ b\in J_V\}.
+\]
+Choose a smooth projective resolution $W\to X$ of the finite
+Galois ordering cover for the distinct sheets of $b$. The global
+holomorphic sheets on $W$ are denoted $\alpha_i$. Define
+\[
+ P_X(b)=\sum_i\left\{\int_c\alpha_i:c\in H_1(W,\Q)\right\}
+       \subset\C,\qquad k_X(b)=\dim_\Q P_X(b).
+\]
+Repeating a sheet does not change this space. On a further smooth
+projective generically finite dominant cover the same rational
+periods are obtained. Indeed its fundamental group image has
+finite index, by restriction to dense opens where the map is a
+finite covering. Common resolutions then give independence from
+the chosen ordering and resolution. The forms themselves extend
+since roots are integral in the pulled-back cotangent bundle over
+the normal cover. Equivalently take their maps to $T^*X$ and pull
+back the tautological form.
+
+\begin{theorem}\label{test}
+Each of the following conditions is equivalent to $J=B$, and
+hence to positive weighted real conicity of $J$:
+\begin{enumerate}
+\item $k_X(b)\le d(b)$ for every $b\in J$.
+\item $k_X(b)\le d(b)+1$ for every $b\in J$.
+\end{enumerate}
+In particular, if conicity fails, some $b\in J\setminus B$
+satisfies $k_X(b)\ge d(b)+2$. No classicality is asserted for
+this high-rank witness.
+\end{theorem}
+
+\begin{lemma}\label{real}
+If $b\in J_V$, then
+$\dim_\Q(\Q+\Rea P_X(b))\le\dim V+1$.
+For any smooth projective curve $C\to X$, the span of all complex
+periods on the normalized reduced spectrum of $b|_C$ lies in $P_X(b)$.
+\end{lemma}
+\begin{proof}
+For the first assertion compute $P_X(b)$ on a smooth very ample
+complete-intersection curve $D$ in the ordering resolution $W$
+(take $D=W$ in dimension one). Lefschetz makes $H_1(D,\Q)\to
+H_1(W,\Q)$ surjective. The sheets restrict to global holomorphic
+one-forms on $D$, whose graphs are the normalized reduced spectrum
+after repetitions are discarded. Take the closure of the image of
+$V$ under restriction to $D$. Its dimension is at most $\dim V$.
+The mixed-characteristic period bound for a closed Betti subvariety
+\cite[section on the rank of the period group]{Per} applies on
+$D$ itself. One may choose $D$ individually for this $b$. A
+zero-dimensional $X$ has zero periods.
+
+For the second assertion choose a normalized spectral component
+$S$ on $C$. On a smooth projective curve mapping to $W\times_X S$
+and finite surjectively to $S$ the tautological sheet on $S$ equals
+one of the pulled-back $\alpha_i$. Such a curve is the normalization
+of the closure of a closed point of the generic fibre over $S$.
+Indeed the polynomial on that curve splits in all the listed
+forms and its tautological root is one of them in the function
+field. Properness extends the equality. The finite cover of $S$
+surjects on rational first homology by transfer, so its periods
+recover the claimed periods on $S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+The equivalence between positive conicity and $J=B$ follows from
+the large-scale limit \cite{Zoom}. If $J=B$ all complex scalings
+$D_zb=(z^jb_j)_j$ are attained. Since there are finitely many
+closed $J_V$, a neighborhood of $b$ meets only components whose
+images contain $b$. For $z$ near $1$, Lemma~\ref{real} gives
+$\dim_\Q(\Q+\Rea(zP_X(b)))\le d(b)+1$. The ordered sheets scale
+by $z$. Avoid the countably many real lines $\Rea(z u)=0,1$ for
+$0\ne u\in P_X(b)$. For the remaining $z$ the dimension on the
+left is $1+k_X(b)$. This proves (1), which implies (2).
+
+Suppose $J\ne B$ and take a geometric component $V$ of maximal
+dimension $d$ among those with $Y_V=J_V\setminus B$ nonempty.
+The full-complex-amplitude theorem \cite{Amplitude} gives
+$\dim_\R\pi(Y_V)=d$ in weighted projective space. In particular
+$\bigcup_{z\ne0}D_zY_V$ has real dimension $d+2$. Indeed its
+projection has fibres complex orbits of dimension one with finite
+scalar stabilizers, and the sets are definable. On $Y_V$ we have
+$d(a)=d$: any component containing $a$ also meets the complement
+of $B$.
+
+Restrict to a single smooth projective detecting curve on $X$.
+The restriction is injective on the coefficient space. On the
+finite smooth spectral strata with simultaneous normalization,
+real marked absolute periods are locally immersive
+\cite[section on choosing a stratum]{Endpoint}. Choose a stratum
+containing a smooth $(d+2)$-dimensional real patch of the complex
+saturation, and choose a period chart on it. If (2) held, then
+at every point $D_z a$ of this patch, the joint real marked period
+vector would have rational rank at most $d+1$: its entries lie
+in $\Rea(zP_X(a))$ by Lemma~\ref{real}. In chart coordinates such
+vectors lie in the union of the countably many rational real
+planes of dimension at most $d+1$. None contains a relatively
+open subset of the immersed patch. Baire's theorem on a small
+closed chart ball excludes their covering it. This proves the
+contrapositive of (2).
+\end{proof}
+
+The rank test also applies with genuinely singular supports. For
+example, suppose that at every nonzero $b\in J\setminus B$ the
+periods of all sheets lie in the rational span of a single lattice
+in $\C$, allowed to depend on $b$. If such a $b$ is always attained
+on a positive-dimensional component, then $J=B$. Indeed the
+hypotheses give $k_X(b)\le2\le d(b)+1$ at every possibly
+exceptional value, contradicting the witness in Theorem~\ref{test}.
+This includes the case when all the sheets on the ordering cover
+come by pullback of a fixed invariant form on one elliptic curve
+(the maps can be different). It suffices to compute $P_X(b)$
+using one resolution of each component of the reduced spectral
+support and its own tautological form: $W$ dominates these
+resolutions after a common modification, with finite-index
+fundamental group image, and deck conjugation supplies all labels.
+
+\section*{Two cycles at a classical witness}
+If $J\ne B$, another consequence is a simultaneous local certificate
+with rational homology classes. There is a relatively open set in
+$J\setminus B$ containing a classical value and admitting two
+persistent rational combinations of marked spectral cycles
+$\gamma_1,\gamma_0$ on the detecting curve. Their complex periods
+$Z_1,Z_0$ satisfy throughout this open set
+\[
+                 \Rea Z_1=1,\qquad \Rea Z_0=0,\qquad
+                 \Ima Z_0\ne0.
+\]
+In particular the two real constraints on $z$,
+$\Rea(zZ_1)=1$ and $\Rea(zZ_0)=0$, isolate $z=1$ over $\R$.
+
+To obtain the cycles, take the open set of \cite{Amplitude} on
+which $T_bJ\cap\C E_b=0$ in a locally confining spectral stratum.
+Use a real marked period chart $P=\Rea Z$, in which the image is
+locally a finite union of rational polyhedra \cite{Poly}. Take an
+open patch in the relative interior of a maximal facet, shrinking
+so the germ is in its affine span $y+T$, $y=P(b)$. Write
+$v=\Ima Z(b)$. The derivative on the orbit has image
+$\langle y,v\rangle_\R$, a two-plane disjoint from $T$. A rational
+linear form annihilating $T$ has constant nonzero value on the
+facet for a suitable choice, as $y\notin T$. This constant is
+rational because the affine span is rational. Normalize it to one.
+A second rational form vanishes on the rational space
+$T+\R y$ but has nonzero value on $v$. The latter remains nonzero
+after shrinking the patch. Applying the two forms to the marked
+cycles gives $\gamma_1,\gamma_0$. Density of finite-extension
+characters supplies a classical point in this open set. This
+last density assertion does not transfer the Baire high-rank
+conclusion to classical points.
+
+\begin{thebibliography}{9}
+\bibitem{Amplitude}\emph{Finite complex amplitudes of exceptional
+Hitchin values}, \nolinkurl{finite_complex_amplitudes_of_exceptional_hitchin_values.tex}.
+\bibitem{Endpoint}\emph{Classical endpoints of exceptional fixed-prime
+Hitchin rays}, \nolinkurl{classical_endpoints_of_exceptional_hitchin_rays.tex}.
+\bibitem{Per}\emph{Rational affine absolute periods on a character
+tropicalization}, \nolinkurl{rational_affine_spectral_periods_on_character_tropicalizations.tex}.
+\bibitem{Poly}\emph{Local period polyhedra and classical representatives
+of building spectra}, \nolinkurl{period_polyhedra_and_classical_lifts_at_a_fixed_prime.tex}.
+\bibitem{Zoom}\emph{Limits of the complex and building Hitchin
+images}, \nolinkurl{asymptotic_complex_and_building_hitchin_images.tex}.
+\end{thebibliography}
+\end{document}

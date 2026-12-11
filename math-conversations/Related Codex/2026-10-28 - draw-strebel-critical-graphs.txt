@@ -1,0 +1,346 @@
+Draw Strebel critical graphs
+============================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-10-28 10:06 EDT ──
+
+I'm interested in understanding strebel differentials. Can you draw some typical pictures of the critical graphs of strebel differentials on compact Riemann surfaces?
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:06 EDT ──
+
+I’ll draw a few examples on low-genus surfaces and explain how the graphs encode the differential. I’ll also check the standard conventions for trajectories and poles.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:07 EDT ──
+
+There are two common settings: meromorphic Strebel differentials with double poles, and holomorphic Jenkins–Strebel differentials on closed surfaces. I’ll include both. The key distinction in the pictures is that poles sit inside faces; zeros are the vertices of the critical graph.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:08 EDT ──
+
+A useful subtlety is that a theta graph can occur on either a sphere or a torus. The cyclic order of its edges at the vertices determines the difference. I’ll show the torus as a square with opposite sides identified so that embedding is unambiguous.
+
+
+── ASSISTANT   ·   2026-10-28 10:09 EDT ──
+
+Yes. **The critical graph consists of zeros and horizontal saddle connections joining them**, including connections from a zero back to itself. A zero of order \(m\) has \(m+2\) incident half-edges, so simple zeros give trivalent vertices. ([Mulase–Penkava, §4](https://arxiv.org/html/math-ph/9811024v2#S4))
+
+Below, **red is the critical graph**, blue curves are sample regular horizontal trajectories, and crosses mark double poles. The drawings are schematic topological embeddings.
+
+![Four critical graphs of meromorphic Strebel differentials](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-meromorphic.png)
+
+These illustrate the usual **meromorphic Strebel differential** with prescribed double poles:
+
+- **A: theta graph on the sphere.** Two simple zeros, three edges, and three faces.
+- **B: dumbbell on the sphere.** Another possible graph with three poles. If the face perimeters are \(p_1,p_2,p_3\), this occurs when \(p_3>p_1+p_2\); the theta graph occurs when all three triangle inequalities hold.
+- **C: tetrahedral graph.** Four simple zeros and four faces, each containing one pole.
+- **D: theta graph on a torus.** Identify opposite sides of the square. The pieces labelled \(b\) join across the vertical sides, and those labelled \(c\) across the horizontal sides. There is just **one complementary face**.
+
+In this setting, each face minus its pole is a semi-infinite flat cylinder filled by closed trajectories. The graph is a **metric ribbon graph**: its cyclic orders and lengths
+\[
+\ell(e)=\int_e|\sqrt q|
+\]
+encode the surface and differential. In particular, A and D have the same abstract graph but different cyclic orders. ([Mulase–Penkava, §§1, 5](https://arxiv.org/html/math-ph/9811024v2))
+
+For a **holomorphic Jenkins–Strebel differential on a closed surface**, the complementary regions are finite cylinders. Here is an explicit genus-two example:
+
+![Holomorphic Jenkins–Strebel differential on an L-shaped genus-two surface](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-holomorphic-genus-two.png)
+
+Glue matching boundary labels by translations and take \(q=dz^2\) in the polygon coordinates. All red dots become **one point**: a zero of order \(4\). The critical graph is three loops \(a,b,c\) at this six-valent vertex, and its complement consists of the two cylinders shown. This example has a higher-order zero; with simple zeros, the vertices are trivalent. The cylinder-decomposition viewpoint is discussed in [Arana-Herrera–Calderon](https://arxiv.org/html/2305.01717v1).
+
+
+── USER  2   ·   2026-10-28 10:14 EDT ──
+
+I'd like you to draw some real examples, not schematics (i.e. choose a uniformization and an honest strebel differential and draw the leaves of the corresponding foliation).
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:14 EDT ──
+
+I’ll choose explicit differentials and numerically trace their horizontal trajectories in stated uniformizing coordinates, including the critical leaves through their zeros.
+
+
+── TRANSCRIPT NOTE ──
+
+The following prompt revises the preceding one. Both versions are preserved here.
+
+
+── USER  3   ·   2026-10-28 10:14 EDT ──
+
+I'd like you to draw some real examples, not schematics (i.e. choose a uniformization and an honest holomorphic strebel differential and draw the leaves of the corresponding foliation).
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:14 EDT ──
+
+I’ll choose explicit holomorphic differentials and draw their actual horizontal trajectories in uniformizing coordinates, with the critical leaves highlighted.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:15 EDT ──
+
+I’m using a genus-two surface uniformized by a regular hyperbolic octagon in the Poincaré disk. A Schwarz triangle map will give an explicit holomorphic quadratic differential there; I’ll use that map to compute the leaves and check that they match across paired sides.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:20 EDT ──
+
+The maps pass the side-pairing checks: positions agree to about \(10^{-15}\), and tangent directions agree to about \(10^{-9}\). The sampled regular leaves close after the identifications. I’m plotting two periodic directions in genus two and one in genus three, alongside a lift to the disk.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:22 EDT ──
+
+The three examples are computed. Each genus-two differential has two cylinders of closed leaves; the genus-three example has three. I’m finishing the figures, including copies under the Fuchsian group so the continuation of the leaves is visible.
+
+
+── ASSISTANT   ·   2026-10-28 10:24 EDT ──
+
+Here are **three explicit holomorphic Jenkins–Strebel differentials, numerically plotted in Poincaré uniformizations**. Red curves are critical trajectories; blue curves are regular leaves, which close after the side identifications.
+
+![Computed Strebel foliations in Poincaré uniformizations](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-poincare-foliations.png)
+
+The construction is precise. For \(n=8,12\), take the hyperbolic polygon \(\Omega_n\subset\mathbb D\) with vertices
+\[
+z_k=\sqrt{\cos(2\pi/n)}\,e^{(2k+1)\pi i/n},
+\]
+and identify opposite sides by hyperbolic translations. These give compact surfaces of genus \(2\) and \(3\), respectively; the genus-two surface is the Bolza surface. ([Uniformization reference](https://jocg.org/index.php/jocg/article/view/3141))
+
+Let \(F_n:\Omega_n\to P_n\) be the conformal map to the regular Euclidean polygon with vertices \(e^{(2k+1)\pi i/n}\), normalized by \(F_n(0)=0\) and \(F_n'(0)>0\). The differential
+\[
+q_{n,\theta}=e^{-2i\theta}F_n'(z)^2\,dz^2
+\]
+descends holomorphically to the compact quotient. Its actual horizontal leaves satisfy
+\[
+\operatorname{Im}\!\left(e^{-i\theta}F_n(z)\right)=\text{constant}.
+\]
+
+The plotted choices are:
+
+- **A:** \(n=8,\theta=0\): two cylinders, three saddle connections.
+- **B:** \(n=8,\theta=\pi/8\): a different periodic direction, again two cylinders.
+- **C:** \(n=12,\theta=\pi/12\): three cylinders, five saddle connections.
+- **D:** the lift of B across 289 fundamental domains.
+
+All polygon vertices represent **one zero** on the quotient: order \(4\) in A/B and order \(8\) in C.
+
+I computed \(F_n\) using explicit hypergeometric Schwarz triangle maps. Numerical checks confirm side matching and closure of sampled regular leaves. The [exact formulas and construction](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-uniformization.txt), [reproducible Python code](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/uniformized_strebel.py), and [zoomable vector figure](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-poincare-foliations.svg) are available.
+
+
+── USER  4   ·   2026-10-28 10:30 EDT ──
+
+Can you redraw B on a compact surface?
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:30 EDT ──
+
+I’ll draw B on a closed genus-two surface, carrying over its actual foliation and side identifications.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:38 EDT ──
+
+I’m constructing an explicit map from the identified octagon to an embedded surface with two handles, then transporting B’s computed leaves through it. The embedding will distort lengths and angles, but preserve the closed leaves and critical graph.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:40 EDT ──
+
+The map now agrees across the octagon’s paired edges to about \(2\times10^{-14}\). I’m using the visualization skill to let you rotate the closed surface and follow leaves around its back.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 10:43 EDT ──
+
+The closed mesh has no boundary and Euler characteristic \(-2\), as required for genus two. B’s three critical loops meet at one point on it, and all the transported regular leaves close. I’m preparing the rendered view and rotation controls.
+
+
+── ASSISTANT   ·   2026-10-28 10:47 EDT ──
+
+Here is B’s computed foliation transported to an embedded **closed genus-two surface**. Drag to rotate it.
+
+[Visualization: strebel-b-compact.html]
+
+The three critical loops meet at the single zero of order \(4\). The spatial embedding distorts lengths and angles while preserving the foliation.
+
+[Still image](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-b-compact.png) · [Explicit construction](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-b-compact-construction.txt)
+
+
+── USER  5   ·   2026-10-28 11:06 EDT ──
+
+There seem to be some "kinks" in the leaves. Can you diagnose and fix this?
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 11:06 EDT ──
+
+I’ll check where the kinks enter the map from the octagon to the 3D surface, then fix that map while preserving B’s leaves.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 11:08 EDT ──
+
+The kinks come from my piecewise linear display map: adjoining patches agree in position but not in tangent. That turns smooth leaves into curves with corners. I’m replacing the map globally and checking both smoothness and preservation of the foliation.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 11:17 EDT ──
+
+The replacement map is smooth across the old patch boundaries. I’m now checking its local orientation: smoothing must also avoid introducing folds that could make neighboring leaves cross.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 11:21 EDT ──
+
+The new map passed orientation checks at 80,000 surface points and in charts around all six branch points. At one old patch seam, the measured tangent jump dropped from about \(88^\circ\) to \(0.0005^\circ\). I also found a precision issue near the critical zero and am fixing that before rendering.
+
+
+── ASSISTANT UPDATE   ·   2026-10-28 11:24 EDT ──
+
+The corrected render is ready, with the visible corners gone. The leaves still close, and their critical graph is preserved. I’m updating the interactive view and saved image together.
+
+
+── ASSISTANT   ·   2026-10-28 11:25 EDT ──
+
+Yes—the kinks came from my display map: adjacent patches matched in position but not in tangent. I replaced it with a smooth map of the whole surface and corrected numerical precision near the critical zero. The computed leaves are preserved; closure and numerical orientation checks pass.
+
+[Visualization: strebel-b-compact.html]
+
+[Updated still image](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-b-compact.png) · [Diagnosis and checks](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/strebel-b-compact-construction.txt)
+
+
+── USER  6   ·   2026-10-29 10:15 EDT ──
+
+Great. Can you draw a more generic example, i.e. draw a generic singular foliation with a six prong singularity (so no saddle connectors)? The visualization on the upper half plane is along the lines of what I want.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:16 EDT ──
+
+I’ll use the octagon uniformization again, with a direction that has no saddle connections, and draw the leaves in the upper half plane. I’ll also check the singularity’s prong count against the differential.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:17 EDT ──
+
+The same genus-two surface gives an explicit example: take \(q=e^{-2i\theta}\omega^2\) with \(\tan\theta=\pi/10\). Its single zero has six prongs. Every saddle-connection slope of the regular octagon is algebraic, so this transcendental slope rules them out exactly.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:20 EDT ──
+
+The six separatrices now join smoothly across the uniformizing polygons, with numerical join errors below \(3\times10^{-14}\). I’m filling in the surrounding regular leaves and checking that the upper-half-plane view makes the six prongs clear.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:23 EDT ──
+
+The drawing is complete. The zero at \(i\) has six highlighted separatrices; the smaller dots are other lifts of that same zero. None of the separatrices connects to another zero, and the regular leaves are dense on the compact quotient.
+
+
+── ASSISTANT   ·   2026-10-29 10:24 EDT ──
+
+Here is an actual example on the same genus-two surface, lifted to the upper half plane. Red highlights the **six separatrices from \(i\)**; the smaller dots are other lifts of the same zero.
+
+![Computed six-prong foliation without saddle connections](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-upper-half-plane.png)
+
+I used
+\[
+q=e^{-2i\theta}\omega^2,\qquad \tan\theta=\pi/10,
+\]
+where \(\omega=dw\) in the regular-octagon translation coordinate. Every saddle-connection slope of this octagon is algebraic, so the transcendental slope \(\pi/10\) guarantees **no saddle connections**.
+
+This is no longer Strebel: its regular leaves are dense on the compact quotient. See [Masur–Tabachnikov, Theorem 1.8](https://www.math.uchicago.edu/~masur/handbook1.pdf).
+
+[Vector image](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-upper-half-plane.svg) · [Exact construction and checks](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-construction.txt)
+
+
+── USER  7   ·   2026-10-29 10:38 EDT ──
+
+Ah sorry, can you visualize it in the unit disc as in picture D in your earlier visualization?
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:38 EDT ──
+
+I’ll redraw the same foliation in the unit disc, with the surrounding octagon tiling as in picture D.
+
+
+── ASSISTANT   ·   2026-10-29 10:40 EDT ──
+
+Here is the same foliation in the **Poincaré unit disc**, centred at one six-prong zero. Red highlights its six separatrices; faint edges show the octagon tiling.
+
+![Generic six-prong foliation in the unit disc](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-unit-disc.png)
+
+[Full-resolution vector image](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-unit-disc.svg)
+
+
+── USER  8   ·   2026-10-29 10:41 EDT ──
+
+Hmm, the octagon tiling looks different from the one in the previous picture D.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:41 EDT ──
+
+I centred the last picture at a zero, which puts eight octagons around the disc centre. Picture D had one octagon centred there. I’ll restore D’s normalization so you can compare them directly.
+
+
+── ASSISTANT   ·   2026-10-29 10:42 EDT ──
+
+Yes—I had applied a Möbius transformation moving a vertex to the centre, so eight octagons met there. Picture D instead had an **octagon centred at \(0\)**.
+
+Here is the generic foliation using **exactly D’s octagon, orientation, and tiling**:
+
+![Generic foliation with the same octagon tiling as picture D](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-disc-matching-d.png)
+
+[Vector image](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-disc-matching-d.svg)
+
+
+── USER  9   ·   2026-10-29 10:43 EDT ──
+
+You've only drawn one copy of the critical graph; shouldn't it be periodic?
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:43 EDT ──
+
+Yes—the full critical set must be invariant under the deck group. I highlighted only the six separatrices from one lift of the zero. I’ll include their translates throughout the displayed tiling.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:45 EDT ──
+
+There’s also a distinction from the Strebel example: these separatrices are dense on the compact surface, so the full critical set is not a finite graph. I’ll draw equal finite lengths of them in every octagon to make the deck symmetry visible.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:47 EDT ──
+
+The revised drawing repeats the same separatrix portions in every displayed octagon. All eight vertices of the central octagon now have six outgoing prongs, and the side-pairing and deck-transformation checks pass.
+
+
+── ASSISTANT   ·   2026-10-29 10:47 EDT ──
+
+Yes—the full critical set is invariant under the **Fuchsian deck group**. My previous colouring showed only one lift.
+
+This version repeats the first four flat units of every separatrix in each octagon. Visible endpoints are truncations; the full separatrices continue and are dense on the compact quotient.
+
+![Deck-invariant separatrix pattern in the unit disc](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-disc-periodic.png)
+
+[Vector image](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-disc-periodic.svg)
+
+
+── USER  10   ·   2026-10-29 10:48 EDT ──
+
+Can you try to make it a bit more attractive? E.g. extend the critical leaves so that there are no visible endpoints.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:48 EDT ──
+
+I’ll extend the red trajectories to the edge of the disc and adjust the line weights so the six-prong structure stays clear without visible cutoffs.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:51 EDT ──
+
+I’m continuing each displayed critical ray along the computed foliation. I’ll taper the strokes near the disc boundary as well, where the compressed tiling made the red rim heavy.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:55 EDT ──
+
+The rays now continue to within a small fraction of a pixel of the ideal boundary, and the earlier repeated red arcs are retained. I’m checking the composition and contrast of the finished drawing.
+
+
+── ASSISTANT UPDATE   ·   2026-10-29 10:58 EDT ──
+
+The full-resolution checks passed. The earlier periodic arcs are preserved, and the extended rays end less than \(0.002\) pixels from the rim in the drawing’s coordinates. I’m saving the finished image now.
+
+
+── ASSISTANT   ·   2026-10-29 11:00 EDT ──
+
+I extended the computed critical leaves to the rim and softened the tiling and regular leaves, with finer strokes and no visible cutoffs.
+
+![Extended critical leaves in the unit disc](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-disc-extended.png)
+
+[Vector image](/Users/daniellitt/Documents/Codex/2026-10-28/i/outputs/generic-six-prong-disc-extended.svg)

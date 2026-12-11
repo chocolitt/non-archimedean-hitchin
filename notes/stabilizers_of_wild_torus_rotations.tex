@@ -1,0 +1,392 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}\newcommand{\Cp}{\mathbf C_p}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\Stab}{\operatorname{Stab}}
+\title{Wild rotation stabilizers of individual points of a Berkovich torus}
+\date{}
+\begin{document}\maketitle
+Let $T=\Gm^d$ over $K=\Cp$, normalize $v(p)=1$, and write
+$\tau:T^{\rm an}\to\R^d$ for the coordinate valuations.
+Let $A_m=\mu_{p^m}^d(K)$ act by translations. Its orbits are the
+point fibers of $[p^m]$ over the image of the point in question
+\cite[cyclotomic threshold theorem]{shell}. Write $A=\bigcup_{m\ge1}A_m$.
+
+\begin{theorem}\label{stabilizer}
+For each $x\in T^{\rm an}$ there is a unique largest algebraic subtorus
+$S_x\subset T$ whose unit-valued translations fix $x$. The stabilizer
+$H_x=\Stab_A(x)$ contains $S_x[p^\infty](K)$ with finite index $e_x$,
+and this subgroup is its maximal divisible subgroup. For all sufficiently
+large $m$ there is an exact orbit-size formula
+\[
+                 |A_m x|=e_x^{-1}p^{m(d-\dim S_x)} .
+\]
+More precisely, decompose a Laurent polynomial $f=\sum_\chi f_\chi$
+according to characters $\chi$ of $S_x$. Then
+\[
+                    |f(x)|=\max_\chi |f_\chi(x)|.                 \tag{1}
+\]
+For each algebraic subtorus $S$, its $p$-power rotations fix $x$ if
+and only if (1) holds for the $S$-character decomposition.
+\end{theorem}
+\begin{proof}
+The abstract group $A$ satisfies the descending chain condition on
+subgroups. In dimension one every proper subgroup of a Pr\"ufer group
+is finite cyclic. The chain condition passes to extensions by testing
+successive subgroups on a kernel and its quotient, hence to finite
+products and their subgroups. It follows that $p^nH_x$ eventually
+stabilizes at a divisible group $D$: multiplication by $p$ is onto
+there, and multiplication by every prime distinct from $p$ is an
+automorphism of this abelian $p$-group. Every divisible subgroup of
+$H_x$ is contained in $D$. Moreover $D=p^nH_x$ implies
+$H_x=D+H_x[p^n]$, by taking a $p^n$th root in $D$ of $p^nh$ for
+each $h\in H_x$. The latter torsion group is finite.
+
+Let $S$ be the Zariski closure of $D$, an algebraic subgroup of $T$.
+The image of $D$ in its finite component group is trivial by
+divisibility. Thus $S$ is a subtorus. For distinct characters of $S$
+on the finite support of $f$, their quotient is nontrivial on $D$.
+Its image there is a nonzero divisible subgroup of $\mu_{p^\infty}$,
+hence is all of $\mu_{p^\infty}$.
+
+We can choose a sequence $t_n\in D$ for which every such quotient
+character takes values of order tending to infinity. Indeed for
+$t$ uniform on the finite group $D[p^n]$ the image of each quotient
+character is uniform on its image. These images exhaust
+$\mu_{p^\infty}$ as $n$ increases. For any fixed bound on the order,
+the proportion of bad elements tends to zero, even after summing
+over the finite list of quotient characters. A diagonal choice
+gives the desired sequence.
+
+Write $\chi_1,\ldots,\chi_l$ for the character classes in $f$. Evaluate
+$f$ on $t_n^j x$, $0\le j<l$, using the coordinate tuple for $x$ in
+its completed residue field. The vector of these evaluations is the
+Vandermonde matrix on the units $\chi_i(t_n)$ applied to
+$(f_{\chi_i}(x))_i$. Every evaluation has norm $|f(x)|$ since $D$
+fixes $x$. The cofactors have norm at most one. For a primitive
+$p^s$th root $\zeta$ the valuation of $1-\zeta$ is
+$1/(p^{s-1}(p-1))$, by $\Phi_{p^s}(1)=p$ and conjugacy. Thus the
+absolute value of the determinant tends to one by the choice of
+$t_n$. Matrix inversion gives $\max_i |f_{\chi_i}(x)|\le |f(x)|$,
+including when the right side is zero. The reverse inequality is
+ultrametric. This also proves (1) if one begins instead with any
+subtorus whose full $p$-power torsion fixes $x$.
+
+For a unit-valued $s\in S(K)$ the new character blocks are
+$\chi(s)f_\chi$. Applying (1) to the translated polynomial proves
+that $sx=x$, as Laurent polynomials determine the seminorm. Thus
+$S[p^\infty](K)\subset H_x$ is divisible and contained in $D$.
+The reverse inclusion follows from its construction. Every other
+subtorus whose units fix $x$ has $p$-power torsion in $D$, hence
+is contained in $S$ by Zariski density of that torsion in a split
+torus. This proves maximality and the equivalence. For large $m$
+each of the finitely many cosets of $D$ in $H_x$ has a representative
+in $A_m$. Since $|D\cap A_m|=p^{m\dim S}$, the orbit formula follows.
+\end{proof}
+
+\begin{corollary}\label{collapse}
+The Gauss section $w\mapsto\eta_w$ is the locus of finite $A$-orbits.
+Let $P\subset\R^d$ be compact, and let $m_j\to\infty$ and
+$\tau(x_j)\in P$. If the integers $|A_{m_j}x_j|$ are bounded, then
+every cluster point of the $x_j$ is on the Gauss section. For any
+fixed bound $L\ge1$ the loci $|A_m x|\le L$ over $P$ converge in
+Hausdorff topology to that section over $P$.
+\end{corollary}
+\begin{proof}
+Boundedness forces a fixed $b$ with $p^b A_{m_j}$ fixing $x_j$ for
+all large $j$: the order of the quotient by the stabilizer is a
+bounded $p$-power. This subgroup contains $A_s$ for any fixed $s$
+and all sufficiently large $j$. Thus every cluster point is fixed
+by $A$. Formula (1) for the full torus is precisely the Laurent
+Gauss norm at the prescribed weights. Conversely every Gauss
+point is fixed by all rotations. A finite orbit likewise forces
+the stabilizer to be all of $A$ by divisibility. Finally $\tau$ is
+proper, the finite-level loci are closed (test the finitely many
+subgroups of $A_m$ of bounded index), and each contains the section.
+Compactness and metrizability give the Hausdorff assertion.
+\end{proof}
+
+\begin{theorem}\label{shear}
+Let $d\ge2$. On a saturated box about any rational weight $w$ there
+is a single analytic weight-preserving automorphism $U$ and there
+are $x_j\to\eta_w$ in $\tau^{-1}(w)$ such that for every $j,m\ge1$
+\[
+                     |A_m x_j|=p^m,\qquad
+                     |A_m Ux_j|=p^{dm}.
+\]
+The map $U$ fixes the Gauss section and preserves every initial
+residual carrier at every weight in the box. In particular the
+eventual exponent of orbit growth above is not determined by
+the topological tropicalization map even as a germ along that section.
+\end{theorem}
+\begin{proof}
+Normalize $w=0$ by constants. Use $d-1$ coordinates $X_i$ and a
+coordinate $Y$. Choose $\epsilon\ne0$ with
+$|\epsilon|\max_i |X_i|<1$ on the whole box. Put
+\[
+       U(X,Y)=\bigl(X,Y(1+\epsilon\textstyle\sum_{i=1}^{d-1}X_i)\bigr).
+\]
+This has an analytic inverse by division by the displayed unit.
+It preserves weights and each grade-zero initial monomial, hence
+all residual carriers. It fixes the Gauss point of each shell
+since that point uniquely has full carrier.
+
+For $j\ge1$ take the generic unit Gauss tuple for all $X_i$ and put
+$Y=X_1^j$. The $A_m$-stabilizer of this point consists exactly of
+the rotations $(\xi_1,\dots,\xi_{d-1},\xi_1^j)$: the Gauss
+marginal is invariant under the spectator rotations and the graph
+equation detects all other rotations. Its index is $p^m$.
+After applying $U$, preservation of the new graph requires
+\[
+ \xi_Y(1+\epsilon\textstyle\sum X_i)
+           =\xi_1^j(1+\epsilon\textstyle\sum \xi_i X_i).
+\]
+This is a polynomial identity since the spectator tuple is
+algebraically independent. Comparing constant and linear terms
+forces every $\xi_i$ and $\xi_Y$ to be one.
+
+For a fixed Laurent polynomial the substitution $Y=X_1^j$ sends
+its finitely many distinct monomials to distinct monomials for all
+sufficiently large $j$. Its norm at $x_j$ then equals its norm at
+$\eta_0$. This gives the claimed convergence and, by continuity,
+the same convergence for the images. A global extension of $U$ to
+the Hitchin character space is not needed for this local conclusion.
+\end{proof}
+
+\begin{theorem}\label{stage}
+Let $H:\tau^{-1}(P)\to\tau^{-1}(aP)$ lift $w\mapsto aw$ on a nonempty
+open set $P\subset\R^d$, $d\ge2$, $a>0$. Write $A_m'$ for the
+target rotations and $L_m=H A_m H^{-1}$. Give the target vertical
+homeomorphism group the compact-open topology on maps and inverses.
+For every compact subset $C$ and fixed integer $k$, for all large $m$,
+\[
+ \frac{|\{u\in A'_{m+k}:u^{-1}L_m\cap C\ne\varnothing\}|}{|A'_{m+k}|}
+       \ \le\ p^{-d\max(0,k+\lceil\log_p a\rceil)} .             \tag{2}
+\]
+Consequently, if the two towers can be identified in both directions
+up to these compact errors with a level shift $k$, namely
+\[
+ A'_{m+k}\subset L_m C,\qquad L_m\subset A'_{m+k} C
+\]
+along unbounded levels $m$, then $a=p^{-k}$.
+\end{theorem}
+\begin{proof}
+Fix one rational anchor. For each of its $d$ coordinates $Y$, use
+any other coordinate $X$ as a varying spectator. Displace its weight
+by $h>0$ holding the other weights fixed. On this segment let
+$J_{Y,h}$ have Gauss spectator marginal and an independent
+transverse disc of depth $h$ at a unit center. By the shallow join
+theorem of \cite{shell}, for all sufficiently small $h$ its image is
+the corresponding target $J'_{Y,ah}$ centered at a fixed unit.
+Put $c_m=1/(p^{m-1}(p-1))$. Every element of $A_m$ fixes every
+$J_{Y,c_m}$, by the distance formula for cyclotomic roots. Hence
+$L_m$ fixes every indicated $J'_{Y,ac_m}$.
+
+The subgroup elements in $C$ fixing all residual labels of the
+anchor form a compact subset, since each label is an open plateau
+component. The compact-uniform shallow join assertion of
+\cite[proof of the compact rotation corollary]{shell} shows that
+its members fix all $J'_{Y,ac_m}$ once $m$ is large, simultaneously
+for finitely many $Y$. Indeed the two auxiliary graphs at the anchor
+give strict norm bounds uniformly on the compact family; their
+common ancestor at nearby weights is the indicated shallow disc.
+All elements in $u^{-1}L_m$ fix these initial labels because
+$p$-power roots have residue one and $H$ transports the labels.
+Thus $u^{-1}L_m\cap C\ne\varnothing$ implies $uJ'_{Y,ac_m}
+=J'_{Y,ac_m}$ for all coordinates $Y$.
+
+For each $Y$ this condition asks independently that the corresponding
+root have $v(1-\xi_Y)\ge ac_m$. Its order must divide
+$p^{m-\lceil\log_p a\rceil}$ for large $m$. Taking all coordinates
+in the target group of level $m+k$ gives (2).
+
+The first inclusion in the two-sided hypothesis, after replacing
+$C$ by $C\cup C^{-1}$, yields $k+\lceil\log_p a\rceil\le0$.
+Apply (2) to $H^{-1}$, with the level shift $-k$ and the conjugated
+compact correction set, using the second inclusion. This gives
+$-k+\lceil-\log_p a\rceil\le0$. Together the inequalities force
+$\log_p a=-k$.
+\end{proof}
+
+\begin{theorem}\label{unfiltered}
+Use the same charts and $H$ and put $A'=\bigcup_m A'_m$.
+If $a\notin p^\Z$, then for every compact set $C$ of target vertical
+homeomorphisms the set of pairs
+\[
+       \{(t,u)\in A\times A':\ u^{-1}HtH^{-1}\in C\}
+\]
+is finite. If $a=p^s$, $s\in\Z$, a compact family of corrections can
+match a coordinate of sufficiently large exact order $p^n$ in $t$
+only to the same coordinate of exact order $p^{n-s}$ in $u$.
+The threshold on $n$ is uniform over the pairs and the finitely many
+coordinates. This assertion does not fix the levels of $t$ or $u$ in
+advance and requires no group homomorphism matching the rotations.
+\end{theorem}
+\begin{proof}
+As above, all corrections $c=u^{-1}HtH^{-1}$ fix the closed initial
+labels at the rational anchor. The compact-uniform join argument gives
+one $\delta>0$ such that $c$ fixes every $J'_{Y,ah}$ for all rational
+$0<h<\delta$ and all coordinates $Y$, and $H(J_{Y,h})=J'_{Y,ah}$
+on the same segments. At such a point $HtH^{-1}=uc$ has exactly the
+same value as $u$. Thus
+\[
+             tJ_{Y,h}=J_{Y,h}\quad\Longleftrightarrow\quad
+                         uJ'_{Y,ah}=J'_{Y,ah}.
+\]
+Let $p^n$ and $p^k$ be the exact orders of the two $Y$-coordinates,
+with $c_0=+\infty$ for the identity rotation and
+$c_i=1/(p^{i-1}(p-1))$ for $i\ge1$. The equivalence states that
+the rational sublevel cuts $h\le c_n$ and $ah\le c_k$ agree
+throughout $(0,\delta)$. Whenever $c_n<\delta$ or $c_k<a\delta$,
+it follows that $c_n=c_k/a$. In particular $n,k\ge1$ and
+$a=p^{n-k}$. If $a\notin p^\Z$ both $n$ and $k$ must therefore
+stay bounded in every coordinate. There are finitely many such
+rotation pairs. For $a=p^s$ the same equality gives the stated
+shift at every sufficiently high coordinate order.
+\end{proof}
+
+\begin{corollary}\label{ambient}
+Assume $a\notin p^\Z$ and let $\mathcal G$ be the target vertical
+group with the preceding topology. Regard $A$ and $A'$ as discrete
+groups for indexing rotations. Then the map
+\[
+          A\times A'\longrightarrow\mathcal G,\qquad
+             (t,u)\longmapsto u^{-1}HtH^{-1}
+\]
+is proper. Its image is closed discrete, and the two subgroups
+$HAH^{-1}$ and $A'$ have finite intersection. There is an open
+identity neighborhood $V$ in $\mathcal G$ such that
+\[
+ A'\cap (HAH^{-1})V\quad\text{and}\quad
+ (HAH^{-1})\cap A'V \qquad\text{both finite}.
+\]
+\end{corollary}
+\begin{proof}
+The theorem gives properness directly. The group $\mathcal G$ is
+metrizable: the chart is locally compact and second countable, and
+one may use compact-open convergence on maps and their inverses.
+A sequence of distinct image elements converging anywhere would
+lie in one compact set, contrary to the theorem. Thus the image
+is closed discrete, and the fiber of the identity is finite.
+Choose a symmetric identity neighborhood meeting this image only
+in the identity. Either of the two displayed inclusions for a
+particular pair then forces the two elements to coincide, and
+there are only finitely many coincidences.
+\end{proof}
+
+\begin{corollary}\label{allscales}
+For every $a\ne1$, including powers of $p$, the actual subgroups
+$HAH^{-1}$ and $A'$ have finite intersection. More generally, for
+every compact correction set $C$ there are only finitely many
+pairs $(t,u)$ satisfying $u^{-1}HtH^{-1}\in C$ and
+$\operatorname{ord}(t)=\operatorname{ord}(u)$. For a pair with at
+least one order sufficiently large and lying in a compact correction
+set, the necessary order relation is
+\[
+                       \operatorname{ord}(u)
+                          =a^{-1}\operatorname{ord}(t).
+\]
+\end{corollary}
+\begin{proof}
+When $a\notin p^\Z$ all such pairs are already finite in number.
+Otherwise write $a=p^s$. The total order in the direct product
+is the maximum of the coordinate orders. Above a fixed threshold
+the high coordinate exponents change by precisely $-s$ by
+Theorem~\ref{unfiltered}. A bounded source exponent permits only
+bounded target exponents by the same cuts in its proof (or by
+applying it to $H^{-1}$). Thus for pairs escaping bounded orders,
+the maximum exponent changes by $-s$. For $a\ne1$ this excludes
+equal total orders. An element in the actual intersection gives
+a pair with trivial correction and equal orders by conjugacy.
+\end{proof}
+
+\begin{corollary}\label{shearcontrol}
+On the same box as Theorem~\ref{shear} there is an analytic
+weight-preserving automorphism $V$ with $VAV^{-1}\cap A=\{1\}$.
+It fixes the Gauss section and preserves all initial residual
+carriers. For this $V$ the entire comparison
+$(t,u)\mapsto u^{-1}VtV^{-1}$ from $A\times A$ is proper, with
+the same topologies as in Corollary~\ref{ambient}. Thus even this
+compact-uniform separation occurs at scale one.
+\end{corollary}
+\begin{proof}
+After applying $U$ in Theorem~\ref{shear}, write
+$Y'=Y(1+\epsilon\sum X_i)$. Apply the second shear
+$X_1\mapsto X_1(1+\delta Y')$, keeping $Y'$ and every other
+spectator fixed. Choose $\delta\ne0$ with $|\delta Y'|<1$
+throughout the box so that this shear and its inverse again
+preserve weights and initial forms. Call the composite $V$.
+The equality $Vt=uV$ for input rotations $(\xi_i,\xi_Y)$ and
+output rotations $(\nu_i,\nu_Y)$ gives in its final $Y'$ coordinate
+\[
+  \xi_Y(1+\epsilon\textstyle\sum \xi_iX_i)
+              =\nu_Y(1+\epsilon\textstyle\sum X_i).
+\]
+The classical tuples in the box are Zariski dense, so this is a
+polynomial identity. Thus every $\xi_i=1$ and $\nu_Y=\xi_Y$. The final
+$X_1$ coordinate now gives $1+\delta\xi_Y Y'=\nu_1(1+\delta Y')$,
+so $\xi_Y=1$ too. The input rotation is trivial as claimed.
+
+For properness restrict to the normalized classical unit shell.
+Both shears and their inverses are $1$-Lipschitz there for the
+supremum norm: the defining polynomials have integral coefficients
+and all denominators in the indicated inverses have norm one.
+For the inverse bounds one also uses $|b^{-1}-c^{-1}|=|b-c|$
+for units. Rotations and the shears are therefore isometries of
+these classical tuples. If comparison maps
+$c_j=u_j^{-1}Vt_jV^{-1}$ belong to a compact set, extract a
+convergent subsequence in the homeomorphism group. Then
+$c_i^{-1}c_j\to1$ as $i,j\to\infty$ along this subsequence.
+At each classical unit tuple $z$, convergence to $z$ in the ordinary
+Berkovich topology between classical points implies convergence
+in the field metric, by the open conditions $|T_l-z_l|<r$.
+As $c_i$ are isometries, the tuples $c_j(z)$ are consequently
+Cauchy in the field metric.
+
+Choose $d$ classical unit tuples $(X,Y)$ with $Y=1$ whose row
+vectors $(1,X_1,\ldots,X_{d-1})$ are independent. For example
+start with all $X_i=1$ and multiply one coordinate in turn by
+$-1$. At $z=V(X,Y)$ the last output coordinate of $c_j(z)$ is
+\[
+  \frac{\xi_{Y,j}}{\nu_{Y,j}}\left(1+
+                      \epsilon\sum_i \xi_{i,j}X_i\right).
+\]
+Solving the fixed invertible linear system shows the coefficient
+sequences are Cauchy. Distinct elements of $\mu_{p^\infty}$
+have distances bounded below by $|1-\zeta_p|>0$ by the cyclotomic
+formula. Thus $\xi_{Y,j}/\nu_{Y,j}$ and every $\xi_{i,j}$ are
+eventually constant (division by a fixed nonzero $\epsilon$ is
+continuous). Write $\xi_i$ for the latter constants.
+
+At the same fixed tuple of spectators and at two distinct choices
+$Y=1,-1$, the first output coordinate of $c_j(V(X,Y))$ now is
+\[
+  \frac{\xi_1 X_1}{\nu_{1,j}}\left(
+       1+\delta\xi_{Y,j}Y(1+\epsilon\textstyle\sum_i \xi_i X_i)
+                              \right).
+\]
+The two evaluations again imply that $1/\nu_{1,j}$ and
+$\xi_{Y,j}/\nu_{1,j}$ are Cauchy and eventually constant.
+The remaining outputs equal $\xi_i X_i/\nu_{i,j}$ for
+$i=2,\ldots,d-1$, which recovers the remaining rotations.
+Thus the pairs themselves are eventually constant along this
+subsequence. An infinite preimage of a compact set would supply
+a sequence of distinct pairs, proving properness.
+\end{proof}
+
+These statements apply to each saturated torus chart of the harmonic
+Hitchin map. Their orbit counts use the specified power maps of the
+torus. They leave open which radial homeomorphisms of the entire
+character space exist without rotation data.
+
+\begin{thebibliography}{1}\raggedright
+\bibitem{shell} \emph{Analytic rational shells obstruct topological
+Hitchin scaling}, companion note,
+\nolinkurl{analytic_rational_shell_obstruction_to_hitchin_scaling.tex}.
+\end{thebibliography}
+\end{document}

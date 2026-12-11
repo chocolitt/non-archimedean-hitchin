@@ -1,0 +1,259 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+
+\title{Smooth spectral parity on surfaces not of general type}
+\date{August 27, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+This note proves the mixed-characteristic $(0,2)$ assertion in
+every rank when the base surface has Kodaira dimension at most one,
+without any hypothesis on the branch divisor.
+The new reduction is geometric: a minimal elliptic surface of
+positive Euler number cannot carry any full smooth reduced finite
+spectral surface of degree greater than one.
+On a ruled surface the ramification line has an actual square
+root, again without a representation.
+The remaining properly elliptic, zero-Euler-number case uses the
+previously proved product-quotient representation theorem.
+The general-type case with non-normal-crossing branch remains open
+in these notes.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a connected smooth projective complex surface with
+$\kappa(X)\le1$, let $K/\Q_2$ be finite, and let
+\[
+ \rho:\pi_1(X)\longrightarrow\GL_r(K)
+\]
+be semisimple.  Suppose that its full degree-$r$ harmonic spectral
+cycle is reduced and its embedded spectral surface
+$S\subset T^*X$ is smooth.
+Then, on each connected component,
+\[
+ c_1(\omega_{S/X})\in
+ 2\bigl(H^2(S,\Z)/\mathrm{tors}\bigr).
+\]
+The spectral point is realized by a polystable Higgs bundle with
+vanishing rational Chern classes.  If $S$ is connected, the Higgs
+bundle can be chosen stable for every polarization.
+No regularity assumption on the reduced branch divisor is imposed.
+\end{theorem}
+
+We consistently require the entire spectral cycle to be reduced
+and its embedded support to be smooth.  Smoothness of the
+normalization alone would not suffice for the arguments below.
+
+\section{The restriction to a genus-zero or genus-one fiber}
+
+All the results in this section are geometric and require no
+representation.  A smooth finite spectral surface is projective
+and finite flat over $X$.  Its tautological holomorphic one-form
+is closed, so it is Lagrangian.
+
+\begin{lemma}\label{lem:fibers}
+Let $f:X\to C$ be a morphism with connected fibers and smooth
+general fiber of genus zero or one.  If
+$S\subset T^*X$ is a smooth finite reduced spectral surface,
+then every connected component of $\pi^{-1}F$ maps isomorphically
+to a general fiber $F$ of $f$.  In particular the branch of
+$\pi$ is vertical for $f$.
+\end{lemma}
+
+\begin{proof}
+Choose a general fiber $F$ so that both $F$ and $\pi^{-1}F$
+are smooth.  For a connected component $D$ of $\pi^{-1}F$,
+write $g:D\to F$.  The vector bundle $V=\Omega_X^1|_F$ fits
+into the conormal exact sequence
+\[
+ 0\longrightarrow\OO_F\longrightarrow V
+   \longrightarrow\Omega_F^1\longrightarrow0.
+\]
+If $F\simeq\mathbf P^1$, the quotient of $g^*V$ has negative
+degree.  Every global section of $g^*V$ therefore lies in the
+constant conormal line and descends to $F$.
+
+If $F$ is elliptic, $V$ is an extension of $\OO_F$ by itself.
+If it splits, both $V$ and $g^*V$ have only constant global
+sections, so every section again descends.
+If it does not split, its extension class stays nonzero under
+$H^1(F,\OO_F)\to H^1(D,\OO_D)$: this map is injective, since
+the trace composed with pullback is multiplication by
+$\deg g\ne0$.  The extension sequence then shows that the
+only sections of $g^*V$ are those in its constant conormal
+line.  They descend as well.
+
+Apply this to the tautological section defining the closed
+embedding $D\hookrightarrow\operatorname{Tot}(V)$.
+It factors through the graph of a section on $F$.
+The finite surjective map $g$ is consequently also a closed
+immersion, and is an isomorphism.
+Since $S\to C$ is smooth along this general fiber, the
+isomorphism on its tangent direction implies that $d\pi$ has
+full rank there.  Thus the branch is vertical.
+\end{proof}
+
+\begin{proposition}\label{prop:elliptic}
+Suppose that $X$ has a genus-one fibration, $K_X^2=0$, and
+$c_2(X)>0$.  There is no smooth reduced embedded spectral
+surface finite of degree $r>1$ over $X$, irrespective of
+its branch singularities.
+In particular this applies to every minimal properly elliptic
+surface with positive Euler number.
+\end{proposition}
+
+\begin{proof}
+First $S$ would be connected: disjoint nonempty unions of
+components of degrees $a,b$ have compact-cycle intersection
+$ab\,c_2(X)>0$ in $T^*X$, a contradiction.
+Take a connected component $D$ of the inverse image of a
+general elliptic fiber.  Lemma~\ref{lem:fibers} makes $D$
+elliptic.  It is a component of a smooth fiber of $S\to C$,
+so $D^2=0$.  Adjunction gives $K_SD=0$.
+Hodge index therefore implies $K_S^2\le0$, since $D$ is
+nonzero and effective.
+
+On the other hand, the general Lagrangian Chern identities give
+\[
+ c_2(S)=r^2c_2(X),\qquad
+ K_S^2=rK_X^2+2r(r-1)c_2(X).
+\]
+The first is the self-intersection calculation
+$[S]^2=r^2[X]^2$ with $N_{S/T^*X}\simeq T^*S$.
+For the second take the degree-four Chern character of
+$[T_S]+[T^*S]=\pi^*([T_X]+[T^*X])$.
+Since $K_X^2=0$, the second formula is strictly positive
+for $r>1$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:ruled}
+If $f:X\to C$ is a geometrically ruled surface and
+$S\subset T^*X$ is a smooth finite reduced spectral surface,
+then $\OO_S(R)$ has a holomorphic square root.
+More precisely, $S$ is pulled back from a monic spectral
+curve in $T^*C$, and
+\[
+ \OO_S(R)\simeq\pi^*f^*K_C^{\otimes(r-1)}.
+\]
+\end{proposition}
+
+\begin{proof}
+The genus-zero part of Lemma~\ref{lem:fibers} shows that all
+spectral covectors annihilate the tangent directions of a
+general ruling fiber.  By holomorphicity this holds everywhere
+on the reduced surface $S$.
+Thus the closed embedding factors through the actual line
+subbundle $L=f^*K_C\subset\Omega_X^1$.
+
+A finite flat degree-$r$ cover embedded in a line bundle is
+monic: locally the single coordinate generates the fiber
+algebra, whose first $r$ powers are a basis, and its
+Cayley--Hamilton polynomial is the defining equation.
+Its coefficients here belong to
+\[
+ H^0(X,L^{\otimes j})=H^0(C,K_C^{\otimes j}),
+\]
+because $f_*\OO_X=\OO_C$.  This proves the pullback assertion.
+Monic hypersurface adjunction in $\operatorname{Tot}(L)$ gives
+$\omega_{S/X}=\pi^*L^{\otimes(r-1)}$.
+Choose a theta characteristic $A$ on the ordinary smooth
+curve $C$, with $A^{\otimes2}=K_C$.
+Then $\pi^*f^*A^{\otimes(r-1)}$ is the desired square root.
+\end{proof}
+
+\section{Completion of the non-general-type theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $r=1$, the spectrum is a graph, $R=0$, and the trivial line
+bundle with the specified Higgs one-form suffices.
+Assume $r>1$.
+The nonminimal-base theorem of \cite{Tri} excludes a $(-1)$-curve
+on $X$.  Thus $X$ is minimal.
+
+If $\kappa(X)=-\infty$, then $X$ is either $\mathbf P^2$ or
+a geometrically ruled surface $f:X\to C$.
+The projective plane has no nonzero symmetric differentials
+of positive degree, so its only spectral cycle is repeated
+zero, incompatible with reducedness for $r>1$.
+For a ruled surface, Proposition~\ref{prop:ruled} supplies
+an actual square root of the ramification line.
+
+If $\kappa(X)=0$, the projective classification gives K3,
+Enriques, abelian, or bielliptic surfaces.
+For K3, the symmetric differentials of positive degree vanish
+by \cite[Corollary 8]{Kob}; the same follows for Enriques
+by the finite etale K3 cover.  These surfaces again cannot
+carry a full reduced spectral cycle of degree $r>1$.
+For abelian and bielliptic surfaces, take a finite etale
+abelian cover.  The cotangent bundle there is trivial and all
+spectral coefficients are constant.  The pulled-back smooth
+reduced spectrum is a disjoint union of graphs of constant
+one-forms.  Hence the original spectral projection is etale
+and $R=0$; no parity descent is needed.
+
+Finally suppose $\kappa(X)=1$.
+The minimal surface has an elliptic fibration.
+Its canonical square is zero and its Euler number is
+nonnegative.  Proposition~\ref{prop:elliptic} excludes the
+case $c_2(X)>0$.
+When $c_2(X)=0$, the classification in
+\cite[Theorem 1.1 and the discussion after Example 1.3]{HS}
+gives an actual free diagonal quotient
+\[
+ X\simeq(C_0\times E_0)/G,
+\]
+where $E_0$ is elliptic.
+The arbitrary-rank product-quotient parity theorem of \cite{Prod}
+applies directly to this presentation.  It requires no hypothesis
+on the branch divisor.
+
+These cases prove parity in every instance.
+For completeness, choose on each component a holomorphic line
+bundle $M$ with $c_1(M)=R/2$ in rational cohomology, using the
+integral $(1,1)$ theorem.  The Lagrangian tangent identity gives
+\[
+ \frac{\operatorname{Td}(S)}{\pi^*\operatorname{Td}(X)}=e^{-R/2},
+ \qquad
+ \operatorname{ch}(\pi_*M)
+   =\pi_*e^{c_1(M)-R/2}=r.
+\]
+Multiplication by the tautological covector supplies the Higgs
+field.  A connected spectral component has a field as its generic
+Higgs algebra, giving stability for every polarization.
+The direct sum over the components is polystable of slope zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Kob} S.~Kobayashi,
+\emph{The first Chern class and holomorphic symmetric tensor fields},
+J. Math. Soc. Japan \textbf{32} (1980), no.~2, 325--329,
+Corollaries 8--9.
+\href{https://www.jstage.jst.go.jp/article/jmath1948/32/2/32_2_325/_pdf}
+{Publisher's PDF}.
+\bibitem{HS} F.~Hao and S.~Schreieder,
+\emph{Equality in the Bogomolov--Miyaoka--Yau inequality in the
+non-general type case}.
+\url{https://www.iag.uni-hannover.de/fileadmin/iag/homepages/schreieder/publications/c1c2_0.pdf}.
+\bibitem{Prod} Companion note,
+\emph{Smooth spectral surfaces on quotients of products of curves},
+\path{smooth_spectral_product_quotients.tex}.
+\bibitem{Tri} Companion note,
+\emph{Geometric constraints on smooth triple spectral surfaces},
+\path{smooth_triple_spectral_constraints.tex},
+the nonminimal-base theorem, valid in every degree.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,242 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{A positive curve does not detect a rank-three central-extension class}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+We construct a smooth projective surface, a smooth very ample
+curve carrying its entire fundamental group, and an unbounded
+strongly absolutely irreducible $\SL_3(\Q_2)$ representation.
+The representation's wild metaplectic class is nonzero on a
+free two-cycle of the surface, but vanishes on the curve.
+It can even equal the reduction of the chosen curve's divisor
+class.  The curve here is \emph{not} a spectral ramification
+curve.  No full smooth spectral surface or ambient lattice
+sheaf with this prescribed microlocal sign class is constructed.
+The conclusion is only that positivity, fundamental-group
+surjectivity, and simple rank-three monodromy do not make this
+restriction test sufficient.
+
+\section{A curve representation with nonzero wild class}
+
+Let $\kappa\in H^2(\SL_3(\Q_2)^\delta,\mu_2)$ be the
+normalized Matsumoto class: start with the $K_2$-extension
+corresponding to the Weyl-invariant quadratic form
+\[
+ Q(n)=\frac12\sum_{i=1}^3 n_i^2,\qquad
+ \sum_i n_i=0,
+\]
+and push out by the quadratic Hilbert symbol
+$\{u,v\}\mapsto(u,v)_2$.
+The superscript $\delta$ indicates ordinary group cohomology
+of the underlying discrete group.
+The normalization is \cite[Proposition 4.15]{BD}.
+For cocharacters $n,m$ and any lifts to the double cover,
+\begin{equation}\label{eq:torus}
+ [\widetilde{n(u)},\widetilde{m(v)}]
+       =(u,v)_2^{\,n\cdot m};
+\end{equation}
+this is \cite[Corollary 3.14]{BD} followed by the Hilbert
+pushout.  The formula applies over $\Q_2$ without a
+tameness hypothesis.
+
+For the adjacent simple coroots
+$n=(1,-1,0)$ and $m=(0,1,-1)$, put
+\[
+ A=n(-1)=\diag(-1,-1,1),\qquad
+ B=m(-1)=\diag(1,-1,-1).
+\]
+They commute in $\SL_3(\Q_2)$, but
+\begin{equation}\label{eq:minus}
+ [\widetilde A,\widetilde B]
+    =(-1,-1)_2^{-1}=-1.
+\end{equation}
+For completeness, $(-1,-1)_2=-1$ follows from the norm
+criterion: $-1$ is not a norm from $\Q_2(i)$.
+Otherwise $x^2+y^2=-1$; clearing denominators gives a
+nonzero integral solution of $X^2+Y^2+Z^2=0$ with at
+least one coordinate odd.  Reduction modulo four is
+impossible, since the number of odd coordinates is
+between one and three.
+
+Let $C_1$ be a smooth projective curve of genus $g_1\ge5$,
+and fix its usual presentation
+\[
+ \pi_1(C_1)=
+ \left\langle a_i,b_i\ (1\le i\le g_1):
+                  \prod_i[a_i,b_i]=1\right\rangle.
+\]
+Write $x_{ij}(t)=I+tE_{ij}$.  Define a representation
+$\rho_1:\pi_1(C_1)\to\SL_3(\Q)\subset\SL_3(\Q_2)$ by
+\begin{equation}\label{eq:rep}
+\begin{gathered}
+ \rho_1(a_1)=A,\quad \rho_1(b_1)=B,\quad
+ \rho_1(a_2)=\diag(2,1,1/2),\\
+ \rho_1(a_3)=x_{12}(1),\quad
+ \rho_1(a_4)=x_{23}(1),\quad
+ \rho_1(a_5)=x_{31}(1),\\
+ \rho_1(b_i)=I\quad(i\ge2),\qquad
+ \rho_1(a_i)=I\quad(i>5).
+\end{gathered}
+\end{equation}
+The defining relation holds because $A,B$ commute and
+every other commutator is trivial.
+
+\begin{lemma}\label{lem:curve}
+The representation $\rho_1$ is unbounded and Zariski
+dense in $\SL_3$.  It is strongly absolutely irreducible,
+and $\rho_1^*\kappa$ is the nonzero element of
+$H^2(C_1,\mu_2)$.
+\end{lemma}
+\begin{proof}
+Powers of $\diag(2,1,1/2)$ prove unboundedness.
+The Zariski closure contains the root groups
+$x_{12}(\mathbb G_a),x_{23}(\mathbb G_a),x_{31}(\mathbb G_a)$:
+the powers of each displayed unipotent give infinitely
+many points of its one-parameter group.
+Their Lie brackets give the other three root spaces
+and the diagonal Cartan subalgebra.  They therefore
+generate $\SL_3$ algebraically.
+A finite-index subgroup of a Zariski-dense subgroup of
+the connected group $\SL_3$ is still Zariski dense.
+The standard representation remains absolutely
+irreducible on every such subgroup.
+
+The value of a central-extension class on the oriented
+surface is the product of commutators of lifts of its
+standard generators.  In \eqref{eq:rep}, this product
+is $-1$ by \eqref{eq:minus}, with all other factors
+equal to $1$.  This is the nonzero class in
+$H^2(C_1,\mu_2)\simeq\F_2$.
+\end{proof}
+
+\section{A positive curve seeing the entire same image}
+
+Choose a second smooth projective curve $C_2$ of genus
+$g_2\ge2$ and put $T=C_1\times C_2$.
+Let $\eta_i$ be the pullback of the positive generator
+of $H^2(C_i,\Z)$, so
+$\eta_1^2=\eta_2^2=0$ and $\eta_1\eta_2=1$.
+Choose integers $a,b$ with
+\[
+ a\ge2g_1+1\text{ odd},\qquad
+ b\ge2g_2+1\text{ even},
+\]
+and line bundles $L_i$ on $C_i$ of the respective degrees.
+They are very ample, so the external product
+$L_1\boxtimes L_2$ is very ample.
+Bertini supplies a smooth irreducible member
+$R\subset T$ with
+\begin{equation}\label{eq:class}
+ [R]=a\eta_1+b\eta_2,\qquad R^2=2ab>0.
+\end{equation}
+Let $\rho=\rho_1\circ\operatorname{pr}_{1*}$.
+
+\begin{proposition}\label{prop:failure}
+The map $\pi_1(R)\to\pi_1(T)$ is surjective.
+Both $\rho$ and its restriction to $R$ have the entire
+same unbounded Zariski-dense image in $\SL_3(\Q_2)$.
+Nevertheless, identifying $\mu_2$ with the additive
+group $\F_2$,
+\[
+ \rho^*\kappa=\overline{\eta_1}
+       =\overline{[R]}\ne0
+       \quad\text{in }H^2(T,\F_2),\qquad
+ (\rho|_{\pi_1(R)})^*\kappa=0.
+\]
+The nonzero class evaluates to one on the free integral
+cycle $C_1\times\{\mathrm{point}\}$; it remains nonzero
+after $\mu_2\hookrightarrow\C^\times$ with constant
+coefficients.  Also $\OO_T(R)|_R$ has a holomorphic square
+root, whereas $[R]$ is not even modulo integral torsion
+on $T$.
+\end{proposition}
+\begin{proof}
+Fundamental-group surjectivity is the Lefschetz
+hyperplane theorem; alternatively
+\cite[Introduction, IV(A)]{Nori} gives index at most
+$R^2/R^2=1$.
+This proves the assertion about the monodromy image.
+Lemma~\ref{lem:curve} and the factorization through
+$C_1$ identify $\rho^*\kappa$ with
+$\overline{\eta_1}$.  Equation~\eqref{eq:class} gives
+the equality with $\overline{[R]}$.
+The projection $R\to C_1$ has degree $b$, so its
+pullback on degree-two cohomology with $\F_2$
+coefficients is multiplication by the even integer
+$b$.  This proves vanishing on $R$.
+
+On $C_1\times\{\mathrm{point}\}$ the class has value
+one, or $-1$ in multiplicative notation, and this
+value survives in constant $\C^\times$.
+The integral divisor class has value $a$, which is
+odd, so it is not even modulo torsion.
+Finally $\deg(\OO_T(R)|_R)=R^2=2ab$ is even.
+Multiplication by two on $\operatorname{Pic}^0(R)$
+is surjective, so every line bundle of even degree
+on $R$ has a square root.
+\end{proof}
+
+\section{The precise descent gap}
+
+This example concerns a genuine, rational-matrix,
+strongly absolutely irreducible representation; it
+does not depend on a nonsemisimple or finite-image
+substitute.  Nonetheless the class used is the
+\emph{wild Matsumoto class}.  We have not identified
+it with any microlocal ramification class, and $R$
+was chosen independently of the harmonic spectrum.
+The equality $\rho^*\kappa=\overline{[R]}$ above is an
+arranged cohomological equality, not a comparison
+theorem for a spectral cover.
+
+The missing descent datum can be made explicit.
+Put $\Pi=\pi_1(R)$, $\Gamma=\pi_1(T)$ and
+$N=\ker(\Pi\to\Gamma)$.  Both spaces are aspherical,
+so their cohomology equals their group cohomology.
+The Hochschild--Serre five-term sequence contains
+\[
+ H^1(\Pi,\F_2)\longrightarrow H^1(N,\F_2)^\Gamma
+ \xrightarrow{d_2}H^2(\Gamma,\F_2)
+ \longrightarrow H^2(\Pi,\F_2).
+\]
+Thus the nonzero class in Proposition~\ref{prop:failure}
+is a transgression from the kernel, despite
+surjectivity and equality of the monodromy images.
+A lift over $\Pi$ cannot be chosen to descend over
+$\Gamma$.  Any affirmative argument using restriction
+to the actual ramification curve must supply additional
+control on this kernel or on the ambient microlocal
+extension.  Positivity and the image statement alone
+do not supply that control.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BD}
+J.-L.~Brylinski and P.~Deligne,
+\emph{Central extensions of reductive groups by $K_2$},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{94} (2001), 5--85.
+\href{https://www.numdam.org/item/PMIHES_2001__94__5_0.pdf}{Primary text}.
+\bibitem{Nori}
+M.~V.~Nori, \emph{Zariski's conjecture and related problems},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{16} (1983), 305--344.
+\href{https://www.numdam.org/article/ASENS_1983_4_16_2_305_0.pdf}{Primary text}.
+\end{thebibliography}
+\end{document}

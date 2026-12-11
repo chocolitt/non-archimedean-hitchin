@@ -1,0 +1,593 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Lie}{\operatorname{Lie}}
+
+\title{Monodromy and limits of functorial reduction for smooth spectra}
+\date{August 28, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.}
+The first result restricts the Zariski closure of an actual
+nonarchimedean representation with a full smooth reduced spectral
+surface.  In the stable cusp case the derived group must be the
+full special linear group.  Subsequent results explain limitations
+of deformation and representation-functor reductions to
+normal-crossing branch.  An incidence formula gives a conditional
+parity transfer for exterior powers.  None of these assertions is
+a general ramification-parity theorem.
+
+\section{A single Weyl orbit}
+
+Let $X$ be a connected smooth projective complex surface with
+$c_2(X)\ne0$, let $K$ be a nonarchimedean local field of
+characteristic zero, and let
+\[
+ \rho:\pi_1(X)\longrightarrow\GL(V)
+\]
+be a semisimple representation, with $\dim_K V=r>1$.
+Suppose its \emph{full} degree-$r$ harmonic spectral cycle is
+reduced, and its closed embedding
+$S\hookrightarrow T^*X$ has smooth source.  Write
+$\pi:S\to X$ for the resulting finite map.
+We never replace a nonreduced cycle by its reduced support.
+Let $G$ be the identity component of the Zariski closure of
+$\rho(\pi_1(X))$.
+
+\begin{theorem}\label{thm:minuscule}
+The representation of $G$ on $V$ is absolutely irreducible.
+Over a finite extension splitting $G$, its weights have
+multiplicity one and constitute a single Weyl-group orbit.
+In particular this is a minuscule representation.
+
+After a connected finite \'etale base change making the Zariski
+closure connected, the spectral monodromy on the $r$ sheets
+is contained in the permutation action of the Weyl group on
+these weights.
+\end{theorem}
+
+\begin{proof}
+\emph{Connectedness and irreducibility.}
+The spectrum remains connected after every connected finite
+\'etale cover $X'\to X$.  Indeed, two disjoint connected spectral
+components of degrees $a,b>0$ would have compact-cycle
+intersection
+\[
+ [S_1]\cdot[S_2]=ab\,c_2(X')
+                 =ab\,\deg(X'/X)c_2(X)\ne0
+\]
+in $T^*X'$, contradicting disjointness.  Here each component
+has class its degree times the zero-section class; the
+self-intersection of the zero section is $c_2(X')$.
+This also applies if there are more than two components.
+
+Restriction to a finite-index subgroup remains semisimple:
+the identity component of the reductive Zariski closure is
+unchanged, and a finite component group causes no obstruction
+to complete reducibility in characteristic zero.
+An absolute direct-sum decomposition after such a restriction
+would split the harmonic spectrum into smaller positive-degree
+cycles.  To see this, take the direct sum of pluriharmonic norm
+maps for the summands, and compare with the original map by
+\cite[Theorem B]{DM}.  A full smooth reduced connected cycle
+cannot split in this way.  The representation is consequently
+strongly absolutely irreducible, proving the first assertion.
+
+Pass to a connected finite \'etale cover and a finite coefficient
+extension so that the Zariski closure is connected and split.
+Compatible normalization of valuations identifies the original
+$\GL(V)$-spectrum with its scalar extension: the extension-of-norms
+embedding is isometric and equivariant, and Theorem B of
+\cite{DM} compares the resulting pluriharmonic maps.
+We retain the notation $X,K,G,V$.
+
+\emph{The split building embedding.}
+For a faithful representation of a split reductive group over
+a characteristic-zero nonarchimedean local field, there is a
+toral equivariant isometric embedding
+\[
+ j:\mathcal B(G,K)\longrightarrow\mathcal B(\GL(V),K).
+ \tag{1}\label{eq:building}
+\]
+The invariant metric on the source is chosen compatibly with
+the representation.  This is precisely
+\cite[Proposition 1.2.3 and \S1.2.12]{KP}: the latter paragraph
+constructs the requisite integral models for an arbitrary
+characteristic-zero representation of a split group.
+No minuscule hypothesis is imposed here.
+Section 1.1.1 of that paper allows every residue prime,
+including $2$.  We use neither its later tame-descent arguments
+nor the restriction $p>2$ in its Shimura-variety applications.
+All building comparisons are made over the splitting field;
+no compatibility with descent through a wildly ramified
+extension is asserted.
+
+By \cite[Theorem A]{DM}, there is a $\rho$-equivariant
+pluriharmonic map $u_G$ from the universal cover of $X$
+to $\mathcal B(G,K)$.
+The image of the isometry $j$ is closed and convex.
+Nearest-point projection to this image is distance
+nonincreasing, so a diskwise harmonic map into the source
+remains harmonic after composition with $j$.
+Thus $j\circ u_G$ is pluriharmonic.
+Theorem B of \cite{DM}, which does not require Zariski density
+in the ambient general linear group, identifies its spectral
+forms with those of $\rho$.
+
+\emph{Weights and monodromy.}
+On a maximal-torus apartment, the linear part of $j$ is
+the list of weights $\chi$ of $V$, each repeated
+$\dim V_\chi$ times.  Indeed equivariance under cocharacter
+translations determines this linear part.  Additive offsets
+of apartments do not affect differentials.
+The spectral covectors on a regular apartment chart are
+therefore
+\[
+ \chi(du_G)^{1,0},
+ \quad\text{with multiplicity }\dim V_\chi.
+ \tag{2}\label{eq:weights}
+\]
+Since the spectrum is reduced, each weight has multiplicity
+one.
+
+Let $B$ denote the branch locus.  By
+\cite[Theorem A(iv)]{DM}, the singular locus of $u_G$
+is contained in a proper Zariski closed subset $\Xi$ of $X$.
+On
+\[
+ U=X\setminus(B\cup\Xi)
+\]
+apartment charts label the distinct covectors
+\eqref{eq:weights} by weights.  Changes between building
+apartment charts have linear part in the Weyl group, and
+their affine translations disappear on differentiation.
+Distinctness of the spectral covectors makes the induced
+permutation unambiguous, even if an apartment transition is
+not uniquely determined on a smaller intersection.
+The resulting monodromy on $U$ is therefore contained in
+the Weyl permutation action.
+The inclusion $U\hookrightarrow X\setminus B$ is surjective
+on fundamental groups: a loop can be moved off an additional
+proper complex algebraic subset.
+Consequently the same containment holds for the full
+spectral monodromy.
+
+The cover $S$ is connected, so this monodromy is transitive.
+The weights thus form a single Weyl orbit.  This is the
+minuscule condition; compare \cite[\S1.2.9]{KP}.
+\end{proof}
+
+\section{Stable cusps force the full special linear group}
+
+The \emph{stable branch conditions} mean the conditions of
+\cite{Stable}: the source has only ordinary folds and cusps,
+there is one fold over a general branch point, and the only
+branch nodes come from two distinct fold points with
+independent transverse branch images.  A corank-two source
+point is not included in these conditions.
+
+\begin{corollary}\label{cor:sl}
+If the full smooth spectrum of $\rho$ satisfies the stable
+branch conditions and has at least one cusp, then, after
+extension of coefficients to an algebraic closure,
+\[
+ G^{\mathrm{der}}=\SL(V)\subseteq\GL(V).
+\]
+\end{corollary}
+
+\begin{proof}
+The geometric theorem of \cite{Stable} gives $c_2(X)>0$
+and full symmetric spectral monodromy $S_r$.  It applies
+again after any connected finite \'etale base change;
+the cusp condition and the stable local models persist.
+Theorem~\ref{thm:minuscule} therefore shows that the Weyl
+permutation image on the $r$ distinct weights is all of $S_r$.
+
+Here is an elementary argument that avoids a classification
+of minuscule representations.  Label the weights
+$\chi_1,\ldots,\chi_r$.  The equivariant linear map
+\[
+ \R^r\longrightarrow \operatorname{span}_{\R}\{\chi_i\},
+ \qquad e_i\longmapsto\chi_i
+\]
+is nonzero on the sum-zero standard representation of $S_r$.
+That representation is irreducible, so its restriction is
+injective.  Hence the ordered differences
+$\chi_i-\chi_j$ for $i\ne j$ are all distinct.
+
+The connected group $G$ acts irreducibly in dimension
+greater than one, so it is not a torus and has a root.
+Choose a nonzero root operator of $\Lie(G)$.
+Faithfulness of the representation implies that it acts
+nontrivially.  A root operator moves weight spaces by its
+root; the distinct-difference property and one-dimensional
+weight spaces imply that its matrix is a nonzero scalar
+multiple of a single matrix unit $E_{ij}$.
+Conjugating by representatives of the Weyl group yields
+all $E_{ij}$ with $i\ne j$.  Their brackets yield every
+traceless diagonal matrix.  Thus
+$\Lie(G^{\mathrm{der}})$ contains $\mathfrak{sl}(V)$.
+The reverse containment follows because determinant is
+trivial on the derived group.  Equality of these Lie
+algebras gives equality of the connected subgroups.
+\end{proof}
+
+\section{Which representation functors can preserve smoothness?}
+
+\begin{corollary}\label{cor:functors}
+Under the hypotheses of Corollary~\ref{cor:sl}, let $F$ be
+a nonzero algebraic representation of $\GL(V)$.  If the full
+harmonic spectrum of $F\circ\rho$ is smooth and reduced,
+then, over an algebraic closure, $F$ has the form
+\[
+ (\det V)^a\otimes\bigwedge^k V,
+ \qquad a\in\Z,\quad 0\le k\le r.
+ \tag{3}\label{eq:exterior}
+\]
+For $r=3$, the positive-rank possibilities are characters,
+the original representation, and its dual, up to character
+twist.  In the latter two cases the spectral covering and
+its ramification class are unchanged, up to the natural
+identification.
+\end{corollary}
+
+\begin{proof}
+The connectedness argument in Theorem~\ref{thm:minuscule}
+applies to the new full smooth spectrum as well.
+Thus $F$ is irreducible, and its restriction to the derived
+group $\SL(V)$ is minuscule, unless it is a character.
+For type $A_{r-1}$ this forces the highest weight to be a
+single fundamental weight: its pairing with the highest
+coroot is the sum of its nonnegative Dynkin labels, and
+the root-string condition for a minuscule representation
+bounds this sum by one.  The corresponding representations
+are precisely the exterior powers.  Irreducible algebraic
+$\GL(V)$ representations with these restrictions differ
+by integral determinant twists, giving \eqref{eq:exterior}.
+
+In rank three, $\bigwedge^2V=V^\vee\otimes\det V$.
+Duality negates every spectral covector, and a character
+twist translates them all by the same holomorphic one-form.
+Neither operation changes the finite spectral covering
+or its ramification divisor.
+\end{proof}
+
+For example, $\Sym^m(V)$ for $m\ge2$ has more than one
+Weyl orbit of weights, so cannot have a full smooth reduced
+spectrum in this setting.  The adjoint representation has
+both root and zero weights, with zero-weight multiplicity
+$r-1$; $\operatorname{End}(V)$ has zero-weight multiplicity
+$r$.  Tensor powers $V^{\otimes m}$, $m\ge2$, have repeated
+mixed weights.  Thus these familiar functors leave the full
+smooth reduced category.  Exterior powers are not asserted
+to stay in that category; \eqref{eq:exterior} gives only
+necessary possibilities.
+
+\section{A deformation obstruction to normal-crossing branch}
+
+We say that $X$ is \emph{isogenous to a product} here if it
+admits a finite \'etale cover by a product of two smooth
+projective curves of genus at least two.
+The next proposition is purely geometric.
+
+\begin{proposition}\label{prop:deformation}
+Let $c_2(X)\ne0$, and suppose $X$ is not isogenous to a
+product.  Let $S\subset T^*X$ be a full smooth reduced
+finite spectral surface with ramification divisor $R$.
+If $R^2\ne0$, then $S$ cannot be joined, through smooth
+finite embedded spectral surfaces over the fixed base
+$X$, to a spectrum whose reduced branch divisor has
+ordinary normal crossings.
+The obstruction persists after any connected finite
+\'etale base change.
+
+In particular it applies to a stable cusp spectrum, for
+which $R^2=2c/3>0$, where $c$ is the number of cusps.
+\end{proposition}
+
+\begin{proof}
+The geometric dichotomy of \cite[Theorem 1]{SNC}, including
+the extension to nonsimple ordinary normal crossings in
+\cite[final proposition]{Global}, says that a ramified
+normal-crossing spectrum on this $X$ must be collinear.
+Its reduced branch divisor is then smooth.
+The ramification components are disjoint, and each has
+square zero: for a component $A$ of ramification index
+$m$, the Lagrangian normal-bundle and leading normal-jet
+identifications give $N_{A/S}^{m+1}\simeq\OO_A$.
+Allowing the multiplicities $m-1$ in $R$ still gives
+$R^2=0$.  An \'etale spectrum has $R=0$.
+
+In a proper smooth family of finite spectral surfaces
+over $X$, the ramification class is the relative canonical
+class
+\[
+ c_1(\omega_{S_t})-\pi_t^*c_1(\omega_X).
+\]
+It is locally constant under a differentiable marking.
+Its self-intersection is therefore constant throughout
+each such deformation class.  This contradicts $R^2\ne0$.
+
+For an \'etale base change of degree $d$, the pulled-back
+ramification divisor has square $dR^2$.  If that base change
+admitted a finite \'etale product cover, composing the
+covers would give one for $X$.  The same argument therefore
+applies after every connected finite \'etale base change.
+The stable-cusp value of $R^2$ is proved in \cite{Stable}.
+\end{proof}
+
+\begin{remark}\label{rem:periods}
+There are also more elementary restrictions on attempts
+to deform an actual lattice norm.  Changing the
+pluriharmonic map for a fixed representation does not
+change its spectrum, by \cite[Theorem B]{DM}.
+A coefficient extension with compatible valuation does
+not change it either; a different normalization merely
+dilates the covectors and leaves the branch divisor
+unchanged.
+
+Furthermore, the marked real Liouville-period map is a
+local real-analytic diffeomorphism on the smooth spectral
+deformation space, by \cite[Theorem 1]{Periods}.
+A continuous path whose marked periods remain in a
+fixed discrete lattice is consequently locally constant.
+This statement does not assert continuity of the map
+from a space of nonarchimedean representations to the
+spectral base.  Nor does it apply to an unlimited sequence
+of ramified coefficient extensions whose normalized
+period denominators are unbounded.
+\end{remark}
+
+\section{An exterior-power incidence formula}
+
+This last statement identifies exactly what one natural
+odd-multiplicity correspondence would transfer.  It
+assumes parity for the exterior resolvent; it does not
+prove that hypothesis.
+
+Retain a degree-$r$ smooth spectral cover satisfying the
+stable branch conditions and having at least one cusp.
+Its Galois group is $S_r$ and its smooth Galois closure
+is denoted by $Y$, as in \cite{Stable}.
+For $1\le k\le r-1$ let $T_k$ be the cover whose sheets
+are the $k$-element subsets of the original $r$ sheets.
+Let $Z_k$ be the cover whose sheets are the flags
+$i\in I$, with $|I|=k$.  There are finite maps
+\[
+ S\ \xleftarrow{\ q\ }\ Z_k\
+       \xrightarrow{\ p\ }\ T_k,
+ \qquad \pi_k:T_k\longrightarrow X.
+\]
+Equivalently these are quotients of $Y$ by the
+stabilizers of a sheet, a flag, or a subset, respectively.
+They are abstract finite covers at this stage; in
+particular the map
+\[
+ T_k\longrightarrow T^*X,\qquad
+ I\longmapsto\sum_{i\in I}\lambda_i
+ \tag{4}\label{eq:sum}
+\]
+is not assumed to be an embedding.
+
+Write $R_k$ for the ramification divisor of $\pi_k$,
+and $B$ for the original reduced branch divisor.
+Put
+\[
+ D_0=\pi^*B-2R,\qquad
+ m=\binom{r-2}{k-1},\qquad
+ b=\binom{r-3}{k-2};
+\]
+binomial coefficients outside their usual range mean
+zero.  The divisor $D_0$ is the effective residual
+divisor over $B$.
+
+\begin{proposition}\label{prop:incidence}
+The surfaces $Z_k$ and $T_k$ are smooth, and the following
+identity holds as an integral divisor class on $S$:
+\[
+ q_*p^*R_k=mR+bD_0=(m-2b)R+b\pi^*B.
+ \tag{5}\label{eq:incidence}
+\]
+If $m$ is odd and $[R_k]$ is even in
+$H^2(T_k,\Z)/\mathrm{tors}$, then $[R]$ is even in
+$H^2(S,\Z)/\mathrm{tors}$.
+For a middle exterior power $r=2k$, $k>1$, one has
+$m=2b$, so \eqref{eq:incidence} reduces to $b\pi^*B$
+and loses the primitive ramification class entirely.
+\end{proposition}
+
+\begin{proof}
+\emph{Smoothness of the intermediate covers.}
+The local inertia groups of $Y\to X$ are $C_2$ at a
+fold, $S_3$ in its two-dimensional reflection
+representation at a cusp, and $C_2\times C_2$ acting
+by independent coordinate reflections at a branch
+node.  Each intersection of such an inertia group
+with a subset or flag stabilizer is generated by
+reflections.  At a cusp it is a product of symmetric
+groups on the active letters having the same
+membership and marked-letter status.  At a node it
+is generated by those independent transpositions
+that individually preserve the subset and the flag.
+A product of two disjoint transpositions cannot
+preserve such data unless each factor preserves it.
+The local quotients are consequently smooth:
+they are the elementary reflection quotients for
+$1,C_2,S_3$, or coordinate subgroups of $C_2^2$.
+
+\emph{The divisor coefficients.}
+It suffices to compute at the generic point of $B$,
+where inertia is one transposition.  If the marked
+sheet is ramified, label it $1$ and let the
+transposition be $(12)$.  The map $q$ is unramified
+over the corresponding divisor of $S$.
+Among subsets containing $1$, precisely those not
+containing $2$ contribute to $p^*R_k$.  There are
+$\binom{r-2}{k-1}=m$ of them.  This gives coefficient
+$m$ along $R$.
+
+If the marked sheet is unramified, label it $1$
+and write inertia as $(23)$.  A subset containing
+$1$ is moved precisely when it contains exactly
+one of $2,3$.  These subsets form
+$\binom{r-3}{k-2}=b$ inertia pairs.  Each pair gives
+one divisor above the corresponding component of
+$D_0$, ramified for $q$ and unramified for $p$
+onto the ramification divisor of $T_k$.
+Its divisor pushforward has coefficient one,
+not two; the inertia ramification index is not
+the residue-field degree.  This gives coefficient
+$b$ along $D_0$.  There are no other divisorial
+contributions.  The cusps and nodes have codimension
+two on the base and do not alter this identity.
+
+Write $\pi_*\OO_S=\OO_X\oplus E^\vee$.
+The determinant of the trace pairing has simple
+divisorial zero $B$, so
+\[
+ \OO_X(B)\simeq(\det E)^{\otimes2},\qquad
+ \OO_S(D_0)\simeq
+ \bigl(\pi^*\det E\otimes\OO_S(-R)\bigr)^{\otimes2}.
+ \tag{6}\label{eq:d0}
+\]
+Pullback and integral Gysin pushforward preserve
+torsion cohomology classes.  If $R_k$ is even modulo
+torsion, \eqref{eq:incidence} and \eqref{eq:d0}
+therefore make $mR$ even modulo torsion.
+When $m$ is odd this gives the asserted parity.
+
+Finally, for $r=2k$,
+$m=\binom{2k-2}{k-1}=2\binom{2k-3}{k-2}=2b$,
+which proves the middle-exterior assertion.
+\end{proof}
+
+\begin{remark}
+The subset resolvent does not eliminate a cusp.
+The local $S_3$ acts on the three active sheets.
+Subsets meeting them in one or two letters give
+three-element orbits, and hence ordinary degree-three
+cusp blocks in $T_k\to X$.
+Such an orbit occurs for every $1\le k\le r-1$.
+For $1<k<r-1$ the degree $\binom rk$ exceeds $r$.
+Thus, even when \eqref{eq:sum} is an embedding, this
+operation retains cusps and increases degree; it is
+not a reduction to the normal-crossing theorem.
+\end{remark}
+
+\begin{corollary}\label{cor:exterioreuler}
+Let $r\ge4$ and $2\le k\le r-2$.  Put
+\[
+ d=\binom rk,\qquad h=\binom{r-4}{k-2}.
+\]
+For the smooth subset resolvent above,
+\[
+ c_2(T_k)=d[1+k(r-k)]c_2(X)+hn.
+ \tag{7}\label{eq:subseteuler}
+\]
+If its weight-sum map \eqref{eq:sum} is an embedding into
+$T^*X$, necessarily
+\[
+ hn=d[d-1-k(r-k)]c_2(X).
+ \tag{8}\label{eq:subsetnecessary}
+\]
+In particular, if the original stable spectrum has cusps
+but no nodes, no interior exterior power can have a full
+smooth reduced spectrum.
+\end{corollary}
+
+\begin{proof}
+The numbers of points in a geometric fiber of $T_k$
+off the branch, on its smooth part, at a cusp, and
+at a node are respectively
+\[
+ d,\qquad d-m,\qquad d-2m,\qquad d-2m+h.
+\]
+For a cusp, the nontrivial $S_3$-orbits have length
+three; there are
+$\binom{r-3}{k-1}+\binom{r-3}{k-2}=m$ such orbits.
+At a node, the independent transpositions each move
+$2m$ subsets, and their common four-element orbits
+are counted by $h$.  Counting their orbits gives
+the last fiber cardinality.
+
+The smooth part of $B$ has Euler characteristic
+$\chi_{\rm top}(R)-c-2n$, whereas
+$\chi_{\rm top}(B)=\chi_{\rm top}(R)-n$.
+Additivity using the four fiber counts yields
+\[
+ c_2(T_k)=d\,c_2(X)-m\chi_{\rm top}(R)-mc+hn.
+\]
+By \cite{Stable},
+$-\chi_{\rm top}(R)=r(r-1)c_2(X)+c$.
+Since $m r(r-1)=d k(r-k)$, this proves
+\eqref{eq:subseteuler}.
+
+A smooth embedded finite spectral surface is
+Lagrangian, so its degree-$d$ self-intersection
+identity is $c_2(T_k)=d^2c_2(X)$.
+This gives \eqref{eq:subsetnecessary}.
+For an interior $k$, count subsets by their distance
+from a fixed $k$-subset:
+\[
+ d=\sum_{j\ge0}\binom kj\binom{r-k}{j}
+   >1+k(r-k),
+\]
+because the $j=2$ term is positive.
+The stable cusp hypotheses give $c_2(X)>0$.
+Thus \eqref{eq:subsetnecessary} is impossible when
+$n=0$.
+If the full exterior-power spectrum were smooth
+and reduced, the distinct generic subset sums
+would identify its normalization with $T_k$;
+smoothness would then make \eqref{eq:sum} precisely
+its spectral embedding.  This proves the last
+assertion as well.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{DM}
+Y.~Deng and C.~Mese,
+\emph{Existence and unicity of pluriharmonic maps to
+Euclidean buildings and applications},
+preprint, February 12, 2025.
+\href{https://ydeng.perso.math.cnrs.fr/harmonic2.pdf}
+{Authors' PDF}.
+\bibitem{KP}
+M.~Kisin and G.~Pappas,
+\emph{Integral models of Shimura varieties with
+parahoric level structure},
+Publ.~Math.~IHES \textbf{128} (2018), 121--218.
+\href{https://numdam.org/item/10.1007/s10240-018-0100-0.pdf}
+{Published PDF}.
+\bibitem{Global}
+\emph{Global constraints in the ordinary spectral-cusp case}.
+Companion note \path{global_cusp_constraints.tex}.
+\bibitem{Periods}
+\emph{Integral real periods in smooth spectral deformation classes}.
+Companion note \path{integral_period_deformations.tex}.
+\bibitem{SNC}
+\emph{Normal-crossing branch divisors of smooth spectral surfaces}.
+Companion note \path{snc_branch_spectral_reduction.tex}.
+\bibitem{Stable}
+\emph{Stable branch curves of smooth spectral surfaces
+in arbitrary degree}.
+Companion note \path{stable_branch_spectral_constraints.tex}.
+\end{thebibliography}
+\end{document}

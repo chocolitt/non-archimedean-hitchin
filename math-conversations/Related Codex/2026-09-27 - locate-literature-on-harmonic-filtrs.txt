@@ -1,0 +1,556 @@
+Locate literature on harmonic filtrs
+====================================
+Related Codex chats from other folders
+
+
+── USER  1   ·   2026-09-27 11:01 EDT ──
+
+Let $X$ be a smooth projective complex variety, and $V$ a semisimple $p$-adic local system on $X$. The theory of harmonic maps to buildings (Gromov-Schoen, Korevaar-Schoen) endows V with a harmonic norm, and an associated spectral variety $Y\subset T^*X$, arising from the symmetric polynomials in the derivatives of the harmonic functions associated to the map from the universal cover of X to the building. One may also associate to this data a Z_p-sheaf on X\times \mathbb{R} whose singular support is the conification of Y, by recording the corresponding filtration on $V$. Is this latter construction in the literature?
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:01 EDT ──
+
+I’ll look for references to the filtered-sheaf construction and its relation to the building-valued harmonic map, especially in the microlocal and nonabelian Hodge literature.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:02 EDT ──
+
+The first references I found use Novikov-valued sheaves and spectral curves from WKB analysis. I’m checking whether any of them actually constructs the sheaf from a building-valued harmonic norm, rather than just providing a related formalism.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:04 EDT ──
+
+I found a close explicit reference: Haiden–Katzarkov–Kontsevich–Pandit construct a Rees sheaf from a nonarchimedean norm filtration on \(B\times\mathbb R\) and study its reduced singular support. Their setting is toric mirror symmetry; I haven’t found the specific \(p\)-adic harmonic-local-system construction in that paper.
+
+
+── ASSISTANT   ·   2026-09-27 11:05 EDT ──
+
+**I found an explicit reference for the norm-filtration-to-sheaf mechanism, but not for your precise \(p\)-adic harmonic-local-system construction together with the global singular-support statement.** The closest references are:
+
+1. **Haiden–Katzarkov–Kontsevich–Pandit, *Towards Categorical Kähler Geometry*, [§3.5.2](https://arxiv.org/html/2609.00978v1#S3.SS5.SSS2)**, posted September 1, 2026. They explicitly construct a **Rees sheaf** on \(B\times\mathbb R\) from a nonarchimedean norm filtration, then define its reduced singular support using Kashiwara–Schapira microsupport. Their metrized-line example recovers \(\operatorname{graph}(df)\), and §3.5.3 interprets microlocal stalks through the associated graded of the norm filtration. This is quite close to what you describe. However, the setting is toric mirror symmetry with Novikov coefficients; I did not find your application to building-valued harmonic maps there.
+
+2. **Tatsuki Kuwagaki, *An introduction to sheaf quantization*, [§5.2, especially Definition 5.2 and Remark 5.4](https://arxiv.org/html/2205.02661v2#S5.SS2)** (2022). This explains translation-equivariant sheaves on \(M\times\mathbb R\), their nonconic microsupport, and how Novikov or formal-power-series coefficients arise from translation equivariance. It provides the relevant microlocal framework, but does not construct the sheaf from a \(p\)-adic harmonic norm.
+
+3. **Kuwagaki, *Almost equivalences between Tamarkin category and Novikov sheaves*, [§§6–7](https://arxiv.org/html/2406.08245v2#S7)** (2024). This develops the relation between Tamarkin’s extra real variable and valuation coefficients, including nonconic microsupport for valuation-ring sheaves. Again, I found no harmonic-building application.
+
+There is a small precision about “conification” that matters when matching references. On an apartment, write
+\[
+\Bigl\|\sum_i a_i e_i\Bigr\|_x=\max_i |a_i|_p e^{f_i(x)}.
+\]
+For the convention \(F_{(x,t)}=\{v:\|v\|_x<e^{-t}\}\), the filtration jumps along
+\[
+t=-f_i(x)+k\log p,\qquad k\in\mathbb Z.
+\]
+The local calculation gives one-sided conormals to these graphs, together with the zero section. Normalizing the nonzero \(t\)-covector and projecting to \(T^*X_{\mathbb R}\) recovers the \(df_i\), hence the realification of the spectral forms, up to normalization. Thus the actual conic support remembers **heights modulo the valuation group**, which \(Y\) alone forgets.
+
+That apartment calculation explains the connection to the cited formalism. The identification across the singular locus of the harmonic map is an additional assertion; I did not locate a reference proving it in your generality. I would therefore cite the first paper for the Rees-sheaf mechanism, but would not attribute the full statement you propose to it.
+
+
+── USER  2   ·   2026-09-27 11:09 EDT ──
+
+Now let V be a semisimple p-adic local system equipped with a norm (not necessarily harmonic), and consider the corresponding sheaf on X\times R. Is there a characterization of harmonicity of the norm in terms of the singular support? (E.g. if it is the conification, in the sense above, of an analytic subvariety of T^*X, does this suffice?)
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:09 EDT ──
+
+I’ll check whether holomorphic spectral support forces harmonicity, especially at points where the norm changes apartments or branches.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:12 EDT ──
+
+The full singular support imposes more than holomorphic symmetric derivative data. A simple fold can preserve those symmetric polynomials while introducing an interval of extra microlocal slopes. I’m checking whether excluding such slopes also controls the more complicated changes of apartments.
+
+
+── ASSISTANT   ·   2026-09-27 11:14 EDT ──
+
+**For a locally Lipschitz norm, your condition looks like a plausible characterization, but I cannot justify the converse in full generality.** It does imply harmonicity under an additional apartment-regularity hypothesis. The missing step is precisely whether the microsupport condition forces that regularity.
+
+Here is what can be established directly. Write \(\Sigma_h\subset T^*X\) for the reduced microsupport, using
+\[
+(x,t;\xi,\tau)\longmapsto \bigl(x,(\xi/\tau)^{1,0}\bigr),
+\qquad \tau>0.
+\]
+On an open set where the norm has a smooth apartment presentation
+\[
+\Bigl\|\sum_i a_i e_i\Bigr\|_x
+=\max_i |a_i|_p e^{f_i(x)}
+\]
+in a flat basis, the calculation from before gives
+\[
+\Sigma_h=\bigcup_i\operatorname{graph}(\partial f_i).
+\]
+If this is contained in a complex analytic spectral variety finite over \(X\), its sheets are holomorphic away from their discriminant. Consequently
+\[
+\bar\partial\partial f_i=0:
+\]
+the apartment coordinates are pluriharmonic. In particular, **for smooth rank-one norms on compact Kähler \(X\), the proposed condition is equivalent to harmonicity**.
+
+More generally, the following sufficient condition follows by the same argument:
+
+> Suppose the norm map is locally Lipschitz and, outside a proper complex analytic subset \(D\subset X\), locally takes values in an apartment with smooth coordinates. If its reduced microsupport is contained in a complex analytic spectral variety finite over \(X\), then the norm is harmonic.
+
+Indeed, after enlarging \(D\) by the spectral discriminant, the map is pluriharmonic on its complement. Harmonicity extends across \(D\): locally compare the map with its CAT(0) harmonic replacement. Their distance is bounded and subharmonic off \(D\); removability across the locally polar analytic set and the maximum principle give equality. This is an argument for the stated sufficient condition, rather than a microlocal theorem I found in the literature.
+
+The distinction between **full microsupport** and **holomorphic symmetric derivative data** is essential. For example, locally on a disk, consider
+\[
+\|(a,b)\|_z
+=\max\!\left(|a|_p e^{|\operatorname{Re}z|},
+             |b|_p e^{-|\operatorname{Re}z|}\right).
+\]
+This folds an apartment coordinate by \(x\mapsto |x|\), so it is not harmonic. Nevertheless, away from \(x=0\), its unordered spectral forms are constantly
+\[
+\left\{\tfrac12 dz,-\tfrac12 dz\right\}.
+\]
+Their symmetric polynomials therefore extend holomorphically. **This is not a counterexample to your full microsupport condition:** at the fold, the sheaf acquires additional covectors whose normalized slopes fill an interval between the two spectral slopes. Those extra slopes prevent the reduced support from being a finite complex analytic spectral variety.
+
+Thus, to prove your proposed converse, one needs a statement of the following kind:
+\[
+\text{finite holomorphic reduced microsupport}
+\quad\Longrightarrow\quad
+\text{local apartment regularity off a complex analytic subset}.
+\]
+The elementary fold calculation supports this, but does not prove it for arbitrary changes of apartments and coefficient gluing. I did not find that implication in the references checked. The nearby building literature explicitly establishes local apartment behavior before concluding harmonicity—for example, [Katzarkov–Noll–Pandit–Simpson, Proposition 4.8](https://arxiv.org/html/1311.7101).
+
+So I would regard your condition as a serious candidate, not dismiss it on the grounds that “singular support forgets the metric”; but I would presently leave the general sufficiency assertion unproved.
+
+
+── USER  3   ·   2026-09-27 11:19 EDT ──
+
+Try to establish the converse now.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:19 EDT ──
+
+I’ll try to prove the missing local statement: that finite holomorphic reduced microsupport forces the norm map to lie locally in an apartment. I’ll keep track of any regularity assumptions the argument needs.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:25 EDT ──
+
+There’s a useful way around the full splitting statement. Microsupport propagation appears to force finitely many analytic jump hypersurfaces. Across a generic wall between them, the two neighboring building simplices lie in a common apartment, where the scalar corner calculation can rule out a fold. I’m checking the propagation and removability steps to make this into a proof.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:29 EDT ──
+
+The codimension-one step checks out: two neighboring lattice flags admit a common adapted basis. In that basis, a derivative jump contributes an interval of slopes to the singular support of a rank-one summand, which contradicts finite spectral support. The remaining exceptional strata have zero Sobolev \(2\)-capacity, giving a route to remove them for a locally Lipschitz norm.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:33 EDT ──
+
+The argument now gives a converse for locally Lipschitz norms. The key is that a fold creates a whole interval of covectors in the actual singular support, even when its derivatives away from the fold still lie on finitely many holomorphic sheets. I’m checking whether the microsupport condition also forces the needed Lipschitz regularity.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 11:34 EDT ──
+
+The microsupport condition also forces local Lipschitz regularity, provided the norm is continuous. A finite spectral variety bounds the allowed slopes, and propagation along paths steeper than that bound gives a uniform Lipschitz estimate for the logarithmic norms. So the converse can be stated for continuous norms, with the condition imposed on the full singular support.
+
+
+── ASSISTANT   ·   2026-09-27 11:38 EDT ──
+
+I think the converse can be proved for **continuous norms**, provided the hypothesis concerns the **full singular support**, including its behavior over the walls. The key is that a fold produces an interval of microlocal slopes, which a finite spectral variety cannot accommodate.
+
+Here is a precise statement and argument.
+
+Let \(h\) be a continuous family of ultrametric norms on \(V\), and use the decreasing-filtration convention
+\[
+(F_h)_{(x,t)}=\{v\in V_x:\|v\|_x<e^{-t}\}.
+\]
+Write real cotangent coordinates as \((x,t;\xi,\tau)\), and define
+\[
+\Sigma_h=
+\left\{\left(x,(\xi/\tau)^{1,0}\right):
+(x,t;\xi,\tau)\in SS(F_h),\ \tau>0\right\}
+\subset T^{*1,0}X.
+\]
+
+**Claim.** Suppose
+\[
+SS(F_h)\setminus 0\subset\{\tau>0\},
+\qquad
+\Sigma_h=Y,
+\]
+where \(Y\) is a closed complex analytic subvariety finite over \(X\). Then \(h\) is harmonic, for every Kähler metric on \(X\).
+
+Here \(0\) denotes the zero section. Thus the first condition explicitly excludes additional horizontal microsupport at \(\tau=0\).
+
+1. **The support condition forces local Lipschitz regularity.**
+
+   Work in a coordinate ball where \(V\) is trivial. Finiteness of \(Y\to X\) gives, after shrinking,
+   \[
+   SS(F_h)\setminus0\subset
+   \{\tau>0,\ |\xi|\le C\tau\}.
+   \]
+   Given nearby \(x,y\), put \(d=|x-y|\), choose \(C'>C\), and consider
+   \[
+   \gamma(s)=\bigl(x+s(y-x),\,t+C'd(1-s)\bigr).
+   \]
+   Every nonzero microsupport covector evaluates strictly negatively on \(\gamma'\). Consequently \(\gamma\) is noncharacteristic and
+   \[
+   SS(\gamma^{-1}F_h)\subset\{\eta\le0\}.
+   \]
+
+   A subsheaf of a constant sheaf on an interval with only negative microsupport has increasing stalk submodules: if a constant section ceased to belong at some point, its failure to extend from the left would give a positive-direction Morse group. Hence
+   \[
+   (F_h)_{(x,t+C'd)}\subset(F_h)_{(y,t)}.
+   \]
+   Reversing \(x,y\), varying \(t\), and letting \(C'\downarrow C\) gives
+   \[
+   \bigl|\log\|v\|_x-\log\|v\|_y\bigr|
+   \le C|x-y|
+   \qquad(v\ne0).
+   \]
+   The supremum over \(v\) is a metric on norms equivalent to the building metric. Thus \(h\) is locally Lipschitz.
+
+2. **Microlocal propagation gives finitely many pluriharmonic fronts.**
+
+   Remove a proper complex analytic subset \(D\subset X\) so that, on a small ball \(B\subset X\setminus D\),
+   \[
+   Y|_B=\bigcup_i\operatorname{graph}(\theta_i)
+   \]
+   for distinct holomorphic one-forms \(\theta_i\). Set
+   \[
+   \beta_i=2\operatorname{Re}\theta_i.
+   \]
+
+   We first need to know that these forms are closed. Near a microsupport direction belonging to the \(i\)-th sheet, the functions
+   \[
+   q_j=\xi_j-\tau\beta_{i,j}(x)
+   \]
+   vanish on \(SS(F_h)\). The propagation consequence of involutivity says that microsupport contained in \(q_j=0\) is locally invariant under its Hamiltonian flow. This follows from Kashiwara–Schapira’s strong involutivity theorem and tangent-cone criterion for flow invariance; these are recalled in [Nadler–Shende, Remark 8.20](https://arxiv.org/pdf/2007.10154v1#page=49).
+
+   Since every \(q_k\) remains zero along this flow,
+   \[
+   \{q_j,q_k\}
+   =\pm\tau(d\beta_i)_{jk}=0
+   \quad\text{on }SS(F_h).
+   \]
+   Each sheet occurs over every point of \(B\), by \(\Sigma_h=Y\). Therefore \(d\beta_i=0\). Locally,
+   \[
+   \beta_i=df_i,\qquad \partial f_i=\theta_i,
+   \]
+   with \(f_i\) real pluriharmonic.
+
+   The characteristic leaves for the \(i\)-th sheet have
+   \[
+   t+f_i(x)=c.
+   \]
+   Propagation therefore transports every microsupport ray along such a front to the fiber over a fixed \(x_0\in B\).
+
+   Now use the discreteness of the valuation. The filtration at \(x_0\) has finitely many jumps modulo \(\log p\), and
+   \[
+   (F_h)_{(x,t+\log p)}=p(F_h)_{(x,t)}.
+   \]
+   At a nonjump height over \(x_0\), continuity makes \(F_h\) locally constant in a full neighborhood. Consequently, after shrinking \(B\), all singularities in a bounded height strip lie on finitely many fronts
+   \[
+   t=c_\alpha-f_{i_\alpha}(x).
+   \]
+
+3. **Between front crossings, the norm lies in a fixed apartment and is pluriharmonic.**
+
+   Choose a height interval \([a,a+\log p]\) whose endpoints avoid the jumps at \(x_0\). After shrinking \(B\), its endpoint lattices are fixed:
+   \[
+   (F_h)_{(x,a)}=L,\qquad
+   (F_h)_{(x,a+\log p)}=pL.
+   \]
+   Thus the filtration in this interval is a flag in the fixed vector space \(L/pL\).
+
+   The equalities between front heights form a finite real analytic wall arrangement in \(B\). On each open chamber, the front ordering is fixed. Between successive fronts the sheaf is locally constant, so its embedded lattice chain is fixed as well.
+
+   A basis adapted to that chain diagonalizes the norm throughout the chamber:
+   \[
+   \left\|\sum_j a_je_j\right\|_x
+   =\max_j |a_j|_p e^{g_j(x)}.
+   \]
+   Each \(g_j\) is one of the \(f_i\) plus a constant. Hence the apartment coordinates are pluriharmonic.
+
+4. **Finite spectral support rules out folds across generic walls.**
+
+   This is the essential step.
+
+   Near a generic codimension-one wall there are two neighboring chambers. Their two flags in \(L/pL\) admit a simultaneous adapted basis. Lifting that basis gives a single apartment containing the norm on both sides; continuity includes the wall itself.
+
+   In this fixed basis, \(F_h\) is a direct sum of rank-one filtration sheaves. The corresponding functions \(g_j\) are continuous and pluriharmonic on either side.
+
+   Suppose one coordinate has a derivative jump:
+   \[
+   dg_j^-\ne dg_j^+.
+   \]
+   Near one of its filtration jumps, quotienting by a constant lattice reduces its sheaf to
+   \[
+   \mathbf F_{p,\{t+g_j(x)<0\}}.
+   \]
+   The scalar corner calculation gives a nontrivial interval of normalized positive conormals at the corner:
+   \[
+   \frac{\xi}{\tau}
+   \in[dg_j^-,dg_j^+].
+   \]
+   To see the calculation, restrict transversely to the wall and straighten the two smooth branches. One obtains the open subgraph of a piecewise linear function with slopes \(a\ne b\); every intermediate slope has a nonzero microlocal Morse group. This holds for both convex and concave corners.
+
+   Since microsupport of a finite direct sum is the union of the summands’ microsupports, these additional directions cannot cancel. They contradict the finiteness of \(Y_x\).
+
+   Therefore the derivatives match across every generic wall. Since the spectral sheets are distinct on \(B\), a coordinate cannot switch to a different sheet there; its pluriharmonic expression extends across the wall.
+
+   Thus \(h\) is harmonic near all generic walls, as well as inside the chambers. Here apartment harmonicity implies building harmonicity because nearest-point projection onto a convex apartment decreases the energy of competitors.
+
+5. **The remaining exceptional sets are removable.**
+
+   Choose a finite real analytic stratification compatible with the wall arrangement. After the preceding step, the only remaining exceptional strata have real codimension at least two. Their union has locally zero Sobolev \(2\)-capacity.
+
+   A locally Lipschitz map into a CAT(0) space that is harmonic away from such a set is harmonic everywhere. One way to see this is to compare it on a small ball with its harmonic replacement \(v\). The bounded function
+   \[
+   d(h,v)
+   \]
+   is subharmonic off the exceptional set. Zero-capacity removability extends subharmonicity across that set; its boundary values are zero, so the maximum principle gives \(h=v\).
+
+   This proves harmonicity on \(X\setminus D\). The complex analytic set \(D\) also has locally zero \(2\)-capacity, so the same argument removes it.
+
+The crucial additional information supplied by **actual singular support** is the interval of covectors at a fold. Recording only the holomorphic derivatives on the open chambers would miss that obstruction. Semisimplicity and projectivity are not used in this direction; the converse is local.
+
+
+── USER  4   ·   2026-09-27 12:03 EDT ──
+
+Can you explain the details of 4? Explain the terminology you are using, and write your answer in the style of some of my recent papers.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 12:03 EDT ──
+
+I’ll expand the local argument at a wall, including the sheaf calculation, and consult a few of your recent papers to match the exposition.
+
+
+── ASSISTANT UPDATE   ·   2026-09-27 12:05 EDT ──
+
+The scalar calculation has two cases: switching branches gives either the minimum or the maximum of two smooth functions. Both produce the extra covectors, but the nonzero local cohomology groups occur in different degrees. I’ll state this as a lemma and explain why a single basis diagonalizes the norms on both sides of the wall.
+
+
+── ASSISTANT   ·   2026-09-27 12:09 EDT ──
+
+Here is a local formulation of step 4. I have used the presentation in your papers [*p-Curvature and Non-Abelian Cohomology*](https://arxiv.org/html/2601.07933v1) and [*Density of integral points in the Betti moduli of quasi-projective varieties*](https://arxiv.org/html/2507.00167v1) as models for the exposition.
+
+The assertion we need is that, after choosing a basis which diagonalizes the norms on both sides of a hypersurface, a discontinuity in the differential of any diagonal weight produces infinitely many points in the corresponding spectral fiber. We explain the simultaneous diagonalization first, and then prove the required assertion about singular support directly.
+
+Throughout, we work on a sufficiently small complex ball \(B\subset X\), on which \(V\) is trivialized. We retain the conclusions of steps 2–3: there are pluriharmonic functions \(f_1,\ldots,f_m\) on \(B\), with pairwise distinct differentials at every point, and the jumps of the norm filtration occur along finitely many hypersurfaces
+\[
+t=c_\alpha-f_{i_\alpha}(x)
+\]
+in \(B\times\mathbb R\). These hypersurfaces were called *fronts* in the previous answer.
+
+A *chamber* is a connected component of the locus in \(B\) where these jump-height functions have a fixed strict ordering. By a *generic wall point* we mean a point \(x_0\) with a neighborhood, again denoted \(B\), in which the locus where this ordering changes is a smooth real hypersurface \(W\), with
+\[
+B\setminus W=B_+\sqcup B_-.
+\]
+Several jump heights may coincide along \(W\); we do not require that only two of them coincide.
+
+Choose a height interval of length \(\log p\) whose endpoint lattices are constant on \(B\), say \(L\) and \(pL\). Here a *lattice* in \(V\) means a free \(\mathbb Z_p\)-submodule of rank \(\dim_{\mathbb Q_p}V\) which spans \(V\). On each of \(B_+\) and \(B_-\), the intermediate lattices form a fixed chain. Reducing modulo \(pL\) gives two flags—i.e. nested sequences of subspaces—in
+\[
+E=L/pL.
+\]
+
+**Lemma 1.** There is a basis \(e_1,\ldots,e_r\) of \(L\) which simultaneously diagonalizes all the norms on \(B_+\cup B_-\). More precisely, there are continuous functions \(g_1,\ldots,g_r\) on \(B\) such that
+\[
+\left\|\sum_{j=1}^r a_je_j\right\|_x
+=
+\max_j |a_j|_p e^{g_j(x)}
+\tag{1}
+\]
+for all \(x\in B\). On each of \(B_+\) and \(B_-\), every \(g_j\) is the restriction of one of the \(f_i\), up to an additive constant.
+
+*Proof.* Any two flags in a finite-dimensional vector space admit a simultaneously adapted basis. We recall the linear algebra. Write the flags as \(F_\bullet,G_\bullet\), including \(0\) and \(E\) in each. Choose subspaces \(E_{ab}\subset F_a\cap G_b\) complementary to
+\[
+(F_{a-1}\cap G_b)+(F_a\cap G_{b-1}).
+\]
+Induction gives
+\[
+F_a\cap G_b
+=
+\bigoplus_{i\le a,\ j\le b}E_{ij}.
+\]
+Taking bases of the \(E_{ij}\) gives a basis of \(E\) in which every subspace in either flag is spanned by a subset of the basis.
+
+Lift this basis to a basis \(e_1,\ldots,e_r\) of \(L\). Every lattice \(M\) in either chain then has the form
+\[
+M=
+\bigoplus_{j\in I}\mathbb Z_pe_j
+\;\oplus\!
+\bigoplus_{j\notin I}p\mathbb Z_pe_j
+\]
+for some subset \(I\). Periodicity under multiplication by \(p\) gives the same assertion for the full lattice filtration. Since the filtration determines the norm, the norm is diagonal in this basis on both chambers.
+
+Set \(g_j(x)=\log\|e_j\|_x\). These functions are continuous, so (1) extends to \(W\). Their expressions on each chamber follow from the description of the jump heights. \(\square\)
+
+The collection of norms diagonal in one fixed basis is an *apartment* of the extended Bruhat–Tits building. Thus Lemma 1 gives the precise meaning of the assertion that the two chambers lie in a common apartment.
+
+We next explain the sheaf attached to a single diagonal weight. Write
+\[
+\mathcal F_h=\bigoplus_{j=1}^r\mathcal F_j,
+\qquad
+(\mathcal F_j)_{(x,t)}
+=
+\{ae_j:|a|_p e^{g_j(x)}<e^{-t}\}.
+\tag{2}
+\]
+Fix \(j\), and put \(t_0=-g_j(x_0)\). On a sufficiently small neighborhood \(N\) of \((x_0,t_0)\), there is an exact sequence
+\[
+0\longrightarrow
+\underline{p\mathbb Z_p}\,e_j
+\longrightarrow
+\mathcal F_j
+\longrightarrow
+k_{\{t+g_j(x)<0\}}
+\longrightarrow0,
+\qquad k=\mathbb F_p.
+\tag{3}
+\]
+Here \(k_U\), for an open subset \(U\subset N\), denotes the constant sheaf on \(U\), extended by zero to \(N\). In particular, its stalk is zero on the boundary of \(U\).
+
+Indeed, on \(N\) the stalk of \(\mathcal F_j\) is \(\mathbb Z_pe_j\) where \(t+g_j(x)<0\), and \(p\mathbb Z_pe_j\) where \(t+g_j(x)\ge0\). The strict inequality in the definition of the filtration accounts for the stalk on the boundary.
+
+The first term of (3) is locally constant. Consequently \(\mathcal F_j\) and its quotient in (3) have the same singular support away from the zero section. Moreover, (2) gives
+\[
+SS(\mathcal F_h)=\bigcup_j SS(\mathcal F_j).
+\tag{4}
+\]
+It therefore suffices to study the singular support of the scalar sheaf \(k_{\{t+g(x)<0\}}\).
+
+For clarity, we recall the part of the definition of singular support used below. If \(\mathcal G\) is a sheaf on a real manifold \(M\), \(z\in M\), and \(\varphi\) is a smooth real function near \(z\), consider the local cohomology complex
+\[
+\mathcal M_{z,\varphi}(\mathcal G)
+:=
+\left(R\Gamma_{\{\varphi\ge\varphi(z)\}}\mathcal G\right)_z.
+\tag{5}
+\]
+This is a *local Morse complex*. If it is nonzero, then
+\[
+(z,d\varphi_z)\in SS(\mathcal G).
+\]
+We will exhibit nonzero complexes (5) for a one-parameter family of differentials.
+
+**Lemma 2.** Let \(W\subset B\) be a smooth real hypersurface separating \(B\) into \(B_+\) and \(B_-\). Let \(u,v\) be smooth real functions on \(B\) which agree on \(W\), and define
+\[
+g(x)=
+\begin{cases}
+u(x),&x\in B_-,\\
+v(x),&x\in B_+.
+\end{cases}
+\]
+Suppose \(du_{x_0}\ne dv_{x_0}\) at \(x_0\in W\), and put \(t_0=-g(x_0)\). Then, for every \(0<\lambda<1\),
+\[
+\left(x_0,t_0;\
+(1-\lambda)du_{x_0}+\lambda dv_{x_0},\ 1\right)
+\in SS\!\left(k_{\{t+g(x)<0\}}\right).
+\tag{6}
+\]
+
+*Proof.* Set
+\[
+a=\frac{u+v}{2},
+\qquad
+s=\frac{v-u}{2}.
+\]
+Since \(u=v\) on \(W\) and \(ds_{x_0}\ne0\), the function \(s\) is a local coordinate normal to \(W\). Complete it to real coordinates \((s,y)\) on \(B\), and change the height coordinate by setting
+\[
+r=t+a(x).
+\]
+The point \((x_0,t_0)\) has \(s=r=0\). According to which side of \(W\) corresponds to \(s>0\), the open set \(\{t+g(x)<0\}\) becomes one of
+\[
+U_+=\{r+|s|<0\},
+\qquad
+U_-=\{r-|s|<0\}.
+\tag{7}
+\]
+The remaining coordinates \(y\) play no role in the calculation.
+
+Fix \(-1<c<1\), and consider
+\[
+\varphi_c=r+cs.
+\]
+In the original coordinates,
+\[
+d\varphi_c
+=
+dt+\frac{1-c}{2}\,du+\frac{1+c}{2}\,dv.
+\tag{8}
+\]
+We claim that the local Morse complex for \(\varphi_c\) is nonzero in both cases of (7).
+
+Let \(N\) be a sufficiently small coordinate neighborhood of the origin and put
+\[
+H=N\cap\{\varphi_c<0\},
+\qquad
+Z_\pm=N\setminus U_\pm.
+\]
+The stalk of \(k_{U_\pm}\) at the origin is zero. The local-cohomology triangle therefore identifies the local Morse complex with
+\[
+R\Gamma(H;k_{U_\pm})[-1],
+\tag{9}
+\]
+where, formally, one takes the direct limit over shrinking neighborhoods \(N\). All the following calculations are unchanged upon shrinking.
+
+Apply \(R\Gamma(H;-)\) to the triangle
+\[
+k_{U_\pm}\longrightarrow k_N
+\longrightarrow k_{Z_\pm}\overset{+1}{\longrightarrow}.
+\tag{10}
+\]
+
+For \(U_+\), the space \(H\) is contractible, whereas \(H\cap Z_+\) has two contractible components, one with \(s>0\) and one with \(s<0\). Explicitly, they are described by
+\[
+-|s|\le r<-cs.
+\]
+There are no points with \(s=0\). Thus (10) gives
+\[
+R\Gamma(H;k_{U_+})
+\simeq
+\operatorname{Cone}\bigl(k\xrightarrow{\Delta}k\oplus k\bigr)[-1]
+\simeq k[-1],
+\]
+where \(\Delta\) is the diagonal map. By (9), the local Morse complex is \(k[-2]\), and in particular is nonzero.
+
+For \(U_-\), we have \(H\subset U_-\). Indeed, if \(r\ge |s|\), then
+\[
+r+cs\ge (1-|c|)|s|\ge0,
+\]
+so such a point cannot belong to \(H\). Hence \(k_{U_-}|_H=k_H\), and
+\[
+R\Gamma(H;k_{U_-})\simeq k.
+\]
+In this case the local Morse complex is \(k[-1]\), which is again nonzero.
+
+It follows that \(d\varphi_c\) belongs to the singular support for every \(-1<c<1\). Taking \(\lambda=(1+c)/2\) in (8) proves (6). \(\square\)
+
+Thus both possible orientations of the corner contribute all the intermediate covectors. The difference between the two cases is the degree of the nonzero local cohomology group.
+
+We now apply the lemma to complete step 4. For each \(j\), write the two expressions supplied by Lemma 1 as
+\[
+g_j|_{B_-}=f_{i_-}+b_-,
+\qquad
+g_j|_{B_+}=f_{i_+}+b_+.
+\tag{11}
+\]
+Continuity implies that the two functions on the right agree along \(W\).
+
+Suppose their differentials differ at \(x_0\). By Lemma 2, (3), and (4), \(SS(\mathcal F_h)\) contains all the covectors
+\[
+\left(x_0,-g_j(x_0);\
+(1-\lambda)df_{i_-}(x_0)+\lambda df_{i_+}(x_0),\ 1\right),
+\qquad 0<\lambda<1.
+\tag{12}
+\]
+These are distinct because the endpoint differentials differ.
+
+Here is the meaning of *normalized slope* in the previous answer. A covector on \(B\times\mathbb R\) is written \(\xi+\tau\,dt\); when \(\tau>0\), its normalized slope is \(\xi/\tau\). For a smooth hypersurface \(t+g(x)=0\), its positive conormals are
+\[
+\tau\bigl(dt+dg(x)\bigr),\qquad \tau>0,
+\]
+so their normalized slope is \(dg(x)\). Formula (12) says that at a corner the normalized slopes contain the entire open segment between the two limiting differentials.
+
+By the spectral-support hypothesis, every normalized slope \(\beta\) over \(x_0\) satisfies
+\[
+\beta^{1,0}\in Y_{x_0}.
+\]
+The map from real covectors to their \((1,0)\)-parts is injective. Consequently (12) would give infinitely many points of \(Y_{x_0}\), contradicting its finiteness. We conclude that
+\[
+df_{i_-}(x_0)=df_{i_+}(x_0).
+\]
+
+The differentials \(df_i\) are pairwise distinct on \(B\), so \(i_-=i_+\). Equality of the values along \(W\) then gives \(b_-=b_+\). Thus the two expressions in (11) are the same pluriharmonic function on \(B\).
+
+This holds for every diagonal weight \(g_j\). Hence the norm is given throughout \(B\) by pluriharmonic coordinates in one fixed apartment. It is therefore harmonic: the coordinates minimize energy within the Euclidean apartment, and nearest-point projection onto that apartment decreases the energy of any building-valued competitor. \(\square\)
