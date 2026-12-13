@@ -10,9 +10,9 @@ Chern classes?
 The draft studies these questions by describing the fibers of the
 non-archimedean Hitchin map in terms of microlocal sheaves on the spectral
 variety. The key observation is that one can dilate the spectral cover while
-staying in a single irreducible component of the character variety. Section 7
+staying in a single irreducible component of the character variety. Section 8
 uses this observation to deduce the integrality of rigid local systems with
-determinant of finite order. Section 9 gives the argument for the equality of
+determinant of finite order. Section 10 gives the argument for the equality of
 the two Hitchin images in characteristic zero.
 
 ## Notes and conversations
